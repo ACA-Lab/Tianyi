@@ -638,6 +638,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pig-encoder/deps:/opt/tianyi/pig-encoder/comfy:/opt/tianyi/pig-encoder/nodes:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --waifu-jit)
+        runtime=(--entrypoint bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e TIANYI_INFER_MODULE=tianyi.platforms.MLU_590.ruwwww_waifu_diffusion.infer
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace)
+        shift
+        ;;
     --anigan-stylegan-score)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace
