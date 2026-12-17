@@ -727,6 +727,16 @@ RUN . /tmp/video-sources.env \
         diffusers==0.24.0 torch-dct==0.1.6 huggingface-hub==0.23.5 accelerate==0.25.0 \
         transformers==4.40.2 tokenizers==0.19.1 peft==0.10.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         tensorboard==2.19.0 absl-py==2.3.1 tensorboard-data-server==0.7.2
+ARG OPENSORA_V2_REVISION=7ad6a96a135feb81f755c84fb391818718f6beb2
+RUN --mount=type=bind,source=opensora-v2-inference.patch,target=/tmp/opensora.patch \
+    --mount=type=bind,source=opensora-v2_MLU590.patch,target=/tmp/opensora-mlu.patch \
+    root=/opt/tianyi/opensora-v2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hpcaitech/Open-Sora/tar.gz/$OPENSORA_V2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/opensora' '*/configs/diffusion/inference' '*/scripts/diffusion/inference.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        mmengine==0.10.3 av==13.1.0 markdown-it-py==3.0.0 mdurl==0.1.2 rich==13.9.4 termcolor==2.5.0
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/wan21-wrapper \
     && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
