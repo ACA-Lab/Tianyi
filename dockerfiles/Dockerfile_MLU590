@@ -5827,3 +5827,21 @@ RUN --mount=type=bind,source=one2345_MLU590,target=/tmp/one2345 \
         pyhocon==0.3.63 icecream==2.2.0 colorama==0.4.6 executing==2.3.0 asttokens==3.0.2 \
         rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 \
         tensorboard==2.19.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3
+
+ARG CHRONOMAGIC_REVISION=e6b75ffc53c20dfea9c1704024d5167845534b63
+ARG CHSCORE_COTRACKER_REVISION=6d62d873faafec671d3eb2188424778f84104a66
+RUN --mount=type=bind,source=chronomagic_MLU590,target=/tmp/chronomagic \
+    root=/opt/tianyi/chronomagic \
+    && source="ChronoMagic-Bench-$CHRONOMAGIC_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/ChronoMagic-Bench/tar.gz/$CHRONOMAGIC_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --exclude='*/__pycache__' \
+            "$source/LICENSE" "$source/CHScore/step0-get_CHScore.py" "$source/CHScore/cotracker/__init__.py" \
+            "$source/CHScore/cotracker/predictor.py" "$source/CHScore/cotracker/models" \
+    && mv "$root/CHScore/step0-get_CHScore.py" "$root/CHScore/chronomagic_author_score.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/facebookresearch/co-tracker/$CHSCORE_COTRACKER_REVISION/LICENSE.md" \
+        -o "$root/CHScore/cotracker/LICENSE.md" \
+    && patch --fuzz=0 -p1 -d "$root/CHScore/cotracker" < /tmp/chronomagic/tracker.patch \
+    && /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 /tmp/chronomagic/conv.mlu -o "$root/conv.so" -lcnrt \
+    && g++ -std=c++17 -O3 -mavx2 -mfma -ffp-contract=off -fopenmp -fPIC -shared /tmp/chronomagic/tracker.cpp -o "$root/tracker.so" \
+    && ln -s /opt/tianyi/wan21-vae/imageio /opt/tianyi/one-to-all/deps/imageio_ffmpeg /opt/tianyi/one-to-all/deps/numpy* "$root/deps/"

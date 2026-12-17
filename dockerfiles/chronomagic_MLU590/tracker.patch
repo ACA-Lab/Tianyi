@@ -1,0 +1,37 @@
+--- a/predictor.py
++++ b/predictor.py
+@@ -97 +97 @@
+-        video = F.interpolate(video, tuple(self.interp_shape), mode="bilinear", align_corners=True)
++        video = F.interpolate(video.cpu(), tuple(self.interp_shape), mode="bilinear", align_corners=True).to(video.device)
+@@ -111 +111 @@
+-            grid_pts = get_points_on_a_grid(grid_size, self.interp_shape, device=video.device)
++            grid_pts = get_points_on_a_grid(grid_size, self.interp_shape).to(video.device)
+--- a/models/core/cotracker/blocks.py
++++ b/models/core/cotracker/blocks.py
+@@ -201 +201 @@
+-                x,
++                x.cpu(),
+@@ -205 +205 @@
+-            )
++            ).to(x.device)
+--- a/models/core/cotracker/cotracker.py
++++ b/models/core/cotracker/cotracker.py
+@@ -11,0 +12 @@
++from tianyi.platforms.MLU_590.chronomagic_chscore.sampling import get_2d_embedding
+@@ -13 +13,0 @@
+-    get_2d_embedding,
+@@ -226 +226 @@
+-        video = 2 * (video / 255.0) - 1.0
++        video = 2 * (video * (1.0 / 255.0)) - 1.0
+--- a/models/core/model_utils.py
++++ b/models/core/model_utils.py
+@@ -190,0 +191,3 @@
++from tianyi.platforms.MLU_590.chronomagic_chscore.sampling import sample_plane, sample_video
++
++
+@@ -219 +222 @@
+-    feats = bilinear_sampler(input, coords)
++    feats = sample_plane(input, coords)
+@@ -252 +255 @@
+-    feats = bilinear_sampler(input, coords)
++    feats = sample_video(input, coords)

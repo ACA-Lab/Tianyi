@@ -1717,6 +1717,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stable-fast-3d/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis2/deps:/workspace)
         shift
         ;;
+    --chronomagic-chscore)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e PYTHONPATH=/opt/tianyi/chronomagic/CHScore:/opt/tianyi/chronomagic/deps:/workspace)
+        shift
+        ;;
     --one2345)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
