@@ -17,7 +17,8 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/dreamcube/run.s
 ```
 
 The evaluation scores radial depth on the five unobserved faces of three
-fixed Holo360D panoramas. [Holo360D evaluation](../../../../evaluation/holo360d_depth/README.md)
+fixed Holo360D panoramas. See the [Holo360D evaluation](../../../../evaluation/holo360d_depth/README.md#metax-c500)
+for the dataset and output paths.
 
 ```sh
 python3 -m evaluation.holo360d_depth.evaluate_MUXIC500 --model dreamcube

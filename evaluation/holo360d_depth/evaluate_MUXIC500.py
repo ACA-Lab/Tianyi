@@ -12,7 +12,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=("dreamcube",), required=True)
     parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/dreamcube/holo360d_depth")
+        "--output-dir",
+        type=Path,
+        default=Path("outputs/dreamcube/holo360d_depth-muxic500"),
     )
     args = parser.parse_args()
     subprocess.run(
