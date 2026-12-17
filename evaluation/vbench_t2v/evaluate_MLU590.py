@@ -101,6 +101,7 @@ RUNTIMES = {
     "ltx23_claymation": "--vbench-cpu",
     "ltx23_crt_animation": "--vbench-cpu",
     "ltx23_fantasy_realism": "--vbench-cpu",
+    "ltx23_mlx_fp16_cuda": "--vbench-cpu",
     "ltx23_pixar_toon": "--vbench-cpu",
     "ltx23_post_apocalyptic": "--vbench-t2v",
     "ltx23_product_commercial": "--vbench-cpu",

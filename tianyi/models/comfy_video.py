@@ -239,6 +239,7 @@ def run_text_workflow(
     format_prompt=str,
     encode=None,
     server_module=None,
+    resolve=download_weight,
 ):
     requests = text_requests(description)
 
@@ -250,7 +251,7 @@ def run_text_workflow(
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
         prepare_workspace(
-            work, config["models"], custom_nodes=config.get("custom_nodes")
+            work, config["models"], resolve, custom_nodes=config.get("custom_nodes")
         )
         if prepare_adapter:
             prepare_adapter(work, config)
