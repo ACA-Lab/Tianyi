@@ -5715,3 +5715,8 @@ RUN --mount=type=bind,source=stable-animator-model-paths.patch,target=/tmp/stabl
     && sed -i 's/torch.cuda\./torch.mlu./g' "$root/animation/pipelines/inference_pipeline_animation.py" \
     && ln -s /opt/tianyi/imgedit/peft* "$root/" \
     && rm -rf "$root/.git"
+
+RUN --mount=type=bind,source=drbaph-ltx23_MLU590.patch,target=/tmp/drbaph-ltx23.patch \
+    root=/opt/tianyi/drbaph-ltx23-fp8 \
+    && cp -a /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/drbaph-ltx23.patch

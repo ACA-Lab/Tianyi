@@ -1,0 +1,34 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1389,0 +1390,2 @@
++    if is_device_type(device, "mlu"):
++        return torch.mlu.current_stream(device)
+@@ -1516 +1518,2 @@
+-    elif is_device_xpu(device):
++    elif is_device_xpu(device) or is_device_type(device, "mlu"):
++        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+@@ -1519,2 +1522,2 @@
+-            s1 = torch.xpu.Stream(device=device, priority=0)
+-            s1.as_context = torch.xpu.stream
++            s1 = accelerator.Stream(device=device, priority=0)
++            s1.as_context = accelerator.stream
+@@ -1941,0 +1945,2 @@
++    if is_mlu() and not cpu_mode() and (device is None or device.type == "mlu"):
++        return not FORCE_FP32 and torch.mlu.is_bf16_supported()
+@@ -2095,0 +2101,2 @@
++    if is_mlu():
++        return torch.mlu.synchronize()
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -267,3 +267 @@
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
+-                )
++                repeated_last_channel = torch.cat([last_channel] * (sample.shape[1] - 2), dim=1)
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -520 +520 @@
+-        theta_numerator = torch.arange(0, head_dim, 2, device=device).float()
++        theta_numerator = torch.arange(0, head_dim, 2, device="cpu").float()
+@@ -528,0 +529 @@
++        inv_freq = inv_freq.to(device)
