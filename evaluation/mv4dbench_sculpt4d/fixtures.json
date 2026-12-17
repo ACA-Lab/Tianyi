@@ -1,0 +1,167 @@
+[
+  {
+    "asset": "avacado",
+    "revision": "7d9f00f1a5fe31d1b729f8864f908f4783fca3aa",
+    "seed": 42,
+    "frames": [
+      0,
+      7,
+      15,
+      22,
+      30,
+      37,
+      45,
+      52
+    ],
+    "gt_rows": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "files": {
+      "meta.json": "d6bdfbc53d57187189426b125a08e3ca69adccb2c068cc45f2c1fb17378e4b2c",
+      "gt_surfaces.npy": "84db695040c09f1225d22e1215d984178a1a9d017c207ec067f4cabf807ed072",
+      "anim_4views/view_az000.mp4": "44f3e68fe6aa3b3ae20fb7e501f57373307c27bfd97aad47eb69e53d4dcc0f21"
+    },
+    "author": "Batuhan13 (https://sketchfab.com/Batuhan13)",
+    "source": "https://sketchfab.com/3d-models/avacado-c8b416221569445382a3a0f3bcc792ec",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+    "asset": "rabbit_rigged",
+    "revision": "f6f91901a605f8644ae1c20f7ddf5633a05e6abc",
+    "seed": 43,
+    "frames": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "gt_rows": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "files": {
+      "meta.json": "b1935f81c83050099b2899de3889e3a527747452906eb0a96f9c07d1ada7eaa8",
+      "gt_surfaces.npy": "1a346c6a891004b5028a995657aa8134c2c0ad73186b6c05c31cdefd9e484b38",
+      "anim_4views/view_az000.mp4": "25a48aa8c6f541ef76dfdd25a3fc35f6f06f5b5e060b2118f6e2afc40f84b5d3"
+    },
+    "author": "FourthGreen (https://sketchfab.com/FourthGreen)",
+    "source": "https://sketchfab.com/3d-models/rabbit-rigged-e7213589744d436b9d96e2dbb31198a5",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+    "asset": "red_gummy_bear",
+    "revision": "2bc8276a1f819087b5e70d85b07e3a9673a61a3b",
+    "seed": 44,
+    "frames": [
+      0,
+      19,
+      38,
+      57,
+      76,
+      95,
+      114,
+      133
+    ],
+    "gt_rows": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "files": {
+      "meta.json": "64db917954fdbe44bba4fb39a3bc4379b05bf5b84983e1eba5e56630b86c1d8c",
+      "gt_surfaces.npy": "5561a84b5a1891e17c16cc7886712db5fc826d137dfe5bcf9f75155c2ca2a074",
+      "anim_4views/view_az000.mp4": "f8d4a02eefc59ceff439a5e15c086ea7e97cb8b6cb6884629f7f4719d5eaa7cb"
+    },
+    "author": "Urielgc (https://sketchfab.com/Urielgc)",
+    "source": "https://sketchfab.com/3d-models/red-gummy-bear-326120e2a8174590925622fcef09e3c8",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+    "asset": "simple_metal_pot",
+    "revision": "b06c69e3a50a5e1cfbe4b6793e28ace467977769",
+    "seed": 45,
+    "frames": [
+      0,
+      21,
+      43,
+      64,
+      85,
+      107,
+      128,
+      149
+    ],
+    "gt_rows": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "files": {
+      "meta.json": "823aa98342346c4f366d1914f78c25c7276753ce7776715eb3a85a9282ce5385",
+      "gt_surfaces.npy": "b8b3e5f3aa6ea717a9d1ad51b9af6b4e14e4c8b67350a2c842c184e2d5c94eee",
+      "anim_4views/view_az000.mp4": "bbc6ac648139e577de59152e29a04764f54386fd53de600bb9fbb74168ba5dfc"
+    },
+    "author": "Blender3D (https://sketchfab.com/Blender3D)",
+    "source": "https://sketchfab.com/3d-models/simple-metal-pot-4a4c9c5257084d08b3d5ac8b599db027",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+    "asset": "toon_cat_free",
+    "revision": "0e2268131857ffabe8859094f5740554e2926a2b",
+    "seed": 46,
+    "frames": [
+      0,
+      3,
+      5,
+      8,
+      11,
+      13,
+      16,
+      19
+    ],
+    "gt_rows": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "files": {
+      "meta.json": "c2521d46e80c4bcdce653cf26bc261c3f5ab293afb51d654dcb921df9cff8fad",
+      "gt_surfaces.npy": "0523c9d9ab12276734005d66a08038a9560ae39141371ba7a3318afb062cf04d",
+      "anim_4views/view_az000.mp4": "6dca7bcf50ab375928890bfef6c0acf81846f93db20ac90e3386444d8f915000"
+    },
+    "author": "Omabuarts Studio (https://sketchfab.com/omabuarts)",
+    "source": "https://sketchfab.com/3d-models/toon-cat-free-b2bd1ee7858444bda366110a2d960386",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+  }
+]

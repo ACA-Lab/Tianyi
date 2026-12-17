@@ -5736,3 +5736,17 @@ RUN --mount=type=bind,source=dreammat-unipc_MLU590.patch,target=/tmp/dreammat-un
         -o "$root/dreammat_unipc.py" \
     && echo "3d420d56b70a6b6cf1a2293cbed9d41dd9c51f1ba72cefcac5ef0ef3c0fce9a7  $root/dreammat_unipc.py" | sha256sum -c - \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dreammat-unipc.patch
+
+ARG SCULPT4D_REVISION=af98626378c9d4a9a59bd683c474e00bf8e8f61e
+RUN --mount=type=bind,source=sculpt4d_MLU590.patch,target=/tmp/sculpt4d.patch \
+    root=/opt/tianyi/sculpt4d \
+    && source="Sculpt4D-$SCULPT4D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/Sculpt4D/tar.gz/$SCULPT4D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/inference_4d.py" "$source/configs" "$source/hy3dshape" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sculpt4d.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.15.0 huggingface-hub==0.36.2 pytorch-lightning==2.5.3 torchmetrics==1.6.1 \
+        lightning-utilities==0.12.0 torchdiffeq==0.2.5 POT==0.9.5 einops==0.8.2 \
+        numpy==1.26.4 scipy==1.14.1 trimesh==4.5.3 opencv-python-headless==4.11.0.86 \
+        scikit-image==0.26.0 imageio==2.37.0 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.2.18
