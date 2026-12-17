@@ -3164,6 +3164,17 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --hy-motion)
+        runtime=(--entrypoint bash
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e HY_MOTION_ROOT=/opt/tianyi/hy-motion -e NODE_PATH=/opt/tianyi/hy-render/node_modules
+            -e PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers -e FORCE_QWENVL_VIDEO_READER=decord
+            -e PYTHONPATH=/workspace:/opt/tianyi/hy-motion:/opt/tianyi/hy-motion/deps)
+        shift
+        set -- -c 'cd "$HY_MOTION_ROOT" && export PATH="/opt/tianyi/hy-render/bin:/opt/tianyi/ffmpeg44/bin:$PATH" && exec /torch/venv3/pytorch_infer/bin/python "$@"' bash "$@"
+        ;;
     --qwen25-vl-awq)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

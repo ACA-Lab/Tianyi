@@ -34,7 +34,7 @@ def ask(model, processor, video, prompt):
         padding=True,
         return_tensors="pt",
         **options,
-    ).to("cuda")
+    ).to(model.device)
     tokens = model.generate(**inputs, max_new_tokens=512, do_sample=False)
     response = processor.batch_decode(
         tokens[:, inputs.input_ids.shape[1] :], skip_special_tokens=True
@@ -61,7 +61,7 @@ def normalize(answer, question):
     raise ValueError(f"Invalid SSAE answer {answer!r} for {question!r}")
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     output = parser.parse_args().output_dir
@@ -72,7 +72,7 @@ def main():
     )
     processor = AutoProcessor.from_pretrained(judge)
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        judge, torch_dtype=torch.float16, device_map="cuda"
+        judge, torch_dtype=torch.float16, device_map=device
     ).eval()
     yes = total = 0
     with (output / "answers.jsonl").open("w") as answers:
