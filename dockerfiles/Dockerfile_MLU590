@@ -1659,6 +1659,16 @@ mkdir /opt/tianyi/opencv410 \
     && ln -s /opt/tianyi/clip-cpu/cv2 /opt/tianyi/clip-cpu/opencv_python_headless.libs /opt/tianyi/opencv410/
 )
 (
+root=/opt/tianyi/imm
+mkdir -p "$root"
+curl -fsSL --retry 3 "https://codeload.github.com/lumalabs/imm/tar.gz/e124a9d40ffa4ace9680a0bbbae6894e2fabc250" -o /tmp/imm.tgz
+echo 'f073eb7d5a47ea089107e9ad8c57265529fbb763fa3c52f13234003af2e6e16b  /tmp/imm.tgz' | sha256sum -c -
+tar xzf /tmp/imm.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/dnnlib' '*/torch_utils' '*/training' '*/configs/im256_generate_images.yaml'
+rm /tmp/imm.tgz
+"$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+    timm==1.0.8 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
+)
+(
 root=/opt/tianyi/projected-gan
 mkdir -p "$root"
 curl -fsSL --retry 3 "https://codeload.github.com/autonomousvision/projected-gan/tar.gz/e1c246b8bdce4fac3c2bfcb69df309fc27df9b86" -o /tmp/projected-gan.tgz

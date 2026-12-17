@@ -682,6 +682,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/raena-comfy/deps:/opt/tianyi/gguf017:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --imm)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/imm:/opt/tianyi/pool3-fid:/workspace)
+        shift
+        ;;
     --projected-gan)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
