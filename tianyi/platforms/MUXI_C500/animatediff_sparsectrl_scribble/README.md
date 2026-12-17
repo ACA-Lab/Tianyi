@@ -6,7 +6,8 @@ motion LoRA, and SparseCtrl weights as A100. The FP16 pipeline generates a
 16-frame clip at 512 × 288 and 8 fps with 25 denoising steps and guidance 7.5.
 [SparseCtrl weights](https://huggingface.co/guoyww/animatediff-sparsectrl-scribble/tree/e684fe698719a84cd874620f4f4aa6bbdced7178)
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
+and set `MUXI_RENDER_DEVICE` to the allocated render
 node. Place three contour PNGs in the mounted output directory. The launcher
 downloads the pinned weights on first use.
 
@@ -17,8 +18,9 @@ bash tianyi/platforms/MUXI_C500/animatediff_sparsectrl_scribble/run.sh \
 ```
 
 The DAVIS evaluation rebuilds the contours from public masks and compares the
-decoded videos against 240 paired reference frames.
-[DAVIS protocol](../../../../evaluation/davis_scribble/README.md)
+decoded videos against 240 paired reference frames. Follow the
+[DAVIS protocol](../../../../evaluation/davis_scribble/README.md#compare-both-runs-with-the-same-decoder)
+to score both sets of videos with the same FFmpeg version.
 
 ```sh
 python3 -m evaluation.davis_scribble.evaluate_MUXIC500 --model animatediff_sparsectrl_scribble

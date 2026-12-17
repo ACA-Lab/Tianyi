@@ -11,11 +11,29 @@ The scorer decodes the generated H.264 videos to RGB, pools the squared pixel er
 
 ## MetaX C500
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` for inference. The evaluator
-downloads DAVIS from its public source, recreates the three contours per clip and
-uses the same 15 captions, seeds, and metric as A100. The C500 acceptance score
-was **10.449298 dB**. [SparseCtrl inference](../../tianyi/platforms/MUXI_C500/animatediff_sparsectrl_scribble/README.md)
+The [C500 runner](../../tianyi/platforms/MUXI_C500/animatediff_sparsectrl_scribble/README.md)
+uses the same contours, captions and seeds as A100. Set `MUXI_RENDER_DEVICE`
+to your assigned render node. The evaluator writes 15 MP4s and `metrics.json`
+to `outputs/animatediff_sparsectrl_scribble/davis-muxic500/`.
 
 ```sh
 python3 -m evaluation.davis_scribble.evaluate_MUXIC500 --model animatediff_sparsectrl_scribble
 ```
+
+### Compare both runs with the same decoder
+
+FFmpeg versions can produce different RGB values from the same H.264 clip.
+The C500 evaluator uses FFmpeg 4.2.2. To score the A100 videos with that
+decoder, copy the 15 MP4s from the A100 run's
+`outputs/animatediff_sparsectrl_scribble/davis_scribble/` to a separate
+directory on the C500 host. Keep their original filenames.
+
+```sh
+python3 -m evaluation.davis_scribble.evaluate_MUXIC500 \
+  --model animatediff_sparsectrl_scribble --score-only \
+  --output-dir outputs/animatediff_sparsectrl_scribble/a100-clips
+```
+
+This command runs on CPU and writes `metrics.json` alongside the copied
+videos. With the same decoder, mean PSNR was **10.345681 dB** for A100 and
+**10.449298 dB** for C500.
