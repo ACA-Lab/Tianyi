@@ -5927,3 +5927,17 @@ RUN --mount=type=bind,source=dreamx-world_MLU590.patch,target=/tmp/dreamx-world.
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.36.0 peft==0.17.1 huggingface-hub==0.36.2 \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
+
+ARG LIVETALK_REVISION=e0d555fc5edf8516fbed2c955f1c0f4b32476abb
+ARG LIVETALK_OMNIAVATAR_REVISION=1536bf31abaec74364fb7d5883470d5b23ffa7f8
+RUN --mount=type=bind,source=livetalk_MLU590.patch,target=/tmp/livetalk.patch \
+    root=/opt/tianyi/livetalk \
+    && mkdir -p "$root/OmniAvatar" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/LiveTalk/tar.gz/$LIVETALK_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/configs' '*/demo_utils' '*/model' '*/pipeline' '*/scripts' '*/utils' '*/wan' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Omni-Avatar/OmniAvatar/tar.gz/$LIVETALK_OMNIAVATAR_REVISION" \
+        | tar -xz -C "$root/OmniAvatar" --strip-components=1 --wildcards '*/OmniAvatar' '*/scripts' \
+    && cd "$root" \
+    && bash -e scripts/add_patch.sh \
+    && patch --fuzz=0 -p1 < /tmp/livetalk.patch

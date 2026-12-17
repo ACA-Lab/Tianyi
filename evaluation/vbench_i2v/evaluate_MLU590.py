@@ -39,6 +39,8 @@ def main():
         runtime = "--vbench-i2v-native-warp"
         frames = settings["frames"]
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "livetalk":
+        inference_args = settings["vbench_i2v_inference_args"]
     elif args.model == "stable_animator":
         frames = 16
         inference_args = settings["vbench_i2v_inference_args"]

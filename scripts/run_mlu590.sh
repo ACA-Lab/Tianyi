@@ -1023,6 +1023,15 @@ case "${1:-}" in
             -e PYTHONPATH="$root_dreamx:$root_dreamx/deps:/workspace")
         shift
         ;;
+    --livetalk)
+        livetalk=/opt/tianyi/livetalk
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e NUMBA_CACHE_DIR=/tmp/numba -e LIVETALK_SOURCE="$livetalk"
+            -e PYTHONPATH="$livetalk:$livetalk/OmniAvatar:/opt/tianyi/dreamx-world/deps:/workspace")
+        shift
+        ;;
     --da3)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
