@@ -59,3 +59,93 @@
 -            layer.weight = torch.nn.Parameter(layer.weight.to(torch.float8_e4m3fn))
 +            layer.weight = torch.nn.Parameter(narrow(layer.weight))
              setattr(layer, "fp8_scale", fp8_map[key].to(dtype=original_dtype))
+--- a/hyvideo/inference.py
++++ b/hyvideo/inference.py
+@@ -22,16 +22 @@
+-try:
+-    import xfuser
+-    from xfuser.core.distributed import (
+-        get_sequence_parallel_world_size,
+-        get_sequence_parallel_rank,
+-        get_sp_group,
+-        initialize_model_parallel,
+-        init_distributed_environment
+-    )
+-except:
+-    xfuser = None
+-    get_sequence_parallel_world_size = None
+-    get_sequence_parallel_rank = None
+-    get_sp_group = None
+-    initialize_model_parallel = None
+-    init_distributed_environment = None
++from tianyi.platforms.MLU_590.hunyuan_video_fp8.attention import gather, parallel_attention
+@@ -57 +42 @@
+-        if x.shape[-2] // 2 % get_sequence_parallel_world_size() == 0:
++        if x.shape[-2] // 2 % dist.get_world_size() == 0:
+@@ -60 +45 @@
+-        elif x.shape[-1] // 2 % get_sequence_parallel_world_size() == 0:
++        elif x.shape[-1] // 2 % dist.get_world_size() == 0:
+@@ -64 +49 @@
+-            raise ValueError(f"Cannot split video sequence into ulysses_degree x ring_degree ({get_sequence_parallel_world_size()}) parts evenly")
++            raise ValueError(f"Cannot split video sequence into ulysses_degree x ring_degree ({dist.get_world_size()}) parts evenly")
+@@ -69 +54 @@
+-        x = torch.chunk(x, get_sequence_parallel_world_size(),dim=split_dim)[get_sequence_parallel_rank()]
++        x = torch.chunk(x, dist.get_world_size(),dim=split_dim)[dist.get_rank()]
+@@ -73 +58 @@
+-        freqs_cos = torch.chunk(freqs_cos, get_sequence_parallel_world_size(),dim=split_dim - 1)[get_sequence_parallel_rank()]
++        freqs_cos = torch.chunk(freqs_cos, dist.get_world_size(),dim=split_dim - 1)[dist.get_rank()]
+@@ -77 +62 @@
+-        freqs_sin = torch.chunk(freqs_sin, get_sequence_parallel_world_size(),dim=split_dim - 1)[get_sequence_parallel_rank()]
++        freqs_sin = torch.chunk(freqs_sin, dist.get_world_size(),dim=split_dim - 1)[dist.get_rank()]
+@@ -80 +64,0 @@
+-        from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+@@ -83 +67 @@
+-            block.hybrid_seq_parallel_attn = xFuserLongContextAttention()
++            block.hybrid_seq_parallel_attn = parallel_attention
+@@ -99 +83 @@
+-        sample = get_sp_group().all_gather(sample, dim=split_dim)
++        sample = gather(sample, dim=split_dim)
+@@ -158,12 +142,3 @@
+-            assert xfuser is not None, \
+-                "Ulysses Attention and Ring Attention requires xfuser package."
+-
+-            assert args.use_cpu_offload is False, \
+-                "Cannot enable use_cpu_offload in the distributed environment."
+-
+-            dist.init_process_group("nccl")
+-
+-            assert dist.get_world_size() == args.ring_degree * args.ulysses_degree, \
+-                "number of GPUs should be equal to ring_degree * ulysses_degree."
+-
+-            init_distributed_environment(rank=dist.get_rank(), world_size=dist.get_world_size())
++            if (args.ulysses_degree, args.ring_degree) != (2, 1) or args.use_cpu_offload:
++                raise ValueError("HunyuanVideo FP8 requires Ulysses 2, ring 1 and resident weights")
++            dist.init_process_group("cncl")
+@@ -171,6 +146,3 @@
+-            initialize_model_parallel(
+-                sequence_parallel_degree=dist.get_world_size(),
+-                ring_degree=args.ring_degree,
+-                ulysses_degree=args.ulysses_degree,
+-            )
+-            device = torch.device(f"cuda:{os.environ['LOCAL_RANK']}")
++            if dist.get_world_size() != 2:
++                raise ValueError("Launch one worker per MLU590 on two cards")
++            device = torch.device("mlu", int(os.environ["LOCAL_RANK"]))
+--- a/hyvideo/modules/models.py
++++ b/hyvideo/modules/models.py
+@@ -14 +14 @@
+-from .attenion import attention, parallel_attention, get_cu_seqlens
++from .attenion import attention, get_cu_seqlens
+@@ -215,2 +215 @@
+-            attn = parallel_attention(
+-                self.hybrid_seq_parallel_attn,
++            attn = self.hybrid_seq_parallel_attn(
+@@ -379,2 +378 @@
+-            attn = parallel_attention(
+-                self.hybrid_seq_parallel_attn,
++            attn = self.hybrid_seq_parallel_attn(
+--- a/hyvideo/diffusion/pipelines/pipeline_hunyuan_video.py
++++ b/hyvideo/diffusion/pipelines/pipeline_hunyuan_video.py
+@@ -838 +838 @@
+-        device = torch.device(f"cuda:{dist.get_rank()}") if dist.is_initialized() else self._execution_device
++        device = torch.device(f"mlu:{dist.get_rank()}") if dist.is_initialized() else self._execution_device

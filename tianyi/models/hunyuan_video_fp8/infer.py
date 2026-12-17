@@ -14,9 +14,11 @@ MODEL = Path(__file__).resolve().parent
 CHECKPOINT_DIR = "hunyuan-video-t2v-720p"
 
 
-def generate(root, requests, config):
+def generate(root, requests, config, *, device="cuda", prepare=None):
     # The author resolves checkpoint paths when hyvideo is first imported.
     os.environ["MODEL_BASE"] = str(root)
+    if prepare is not None:
+        prepare(root)
     from hyvideo.config import parse_args
     from hyvideo.inference import HunyuanVideoSampler
     from hyvideo.utils.file_utils import save_videos_grid
@@ -58,7 +60,7 @@ def generate(root, requests, config):
             embedded_guidance_scale=sampler.args.embedded_cfg_scale,
             **sampling,
         )["samples"][0]
-        torch.cuda.synchronize()
+        torch.get_device_module(device).synchronize()
         if rank == 0:
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
@@ -67,7 +69,7 @@ def generate(root, requests, config):
     torch.distributed.destroy_process_group()
 
 
-def main():
+def main(*, device="cuda", prepare=None):
     requests = read_requests(__doc__)
     config = json.loads((MODEL / "config.json").read_text())
     base = Path(snapshot_download(**config["base"]))
@@ -82,7 +84,7 @@ def main():
         for folder in ("text_encoder", "tokenizer"):
             for source in (llama / folder).iterdir():
                 (text_encoder / source.name).symlink_to(source)
-        generate(root, requests, config)
+        generate(root, requests, config, device=device, prepare=prepare)
 
 
 if __name__ == "__main__":

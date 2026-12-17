@@ -4664,15 +4664,32 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --hunyuan-video-fp8)
+    --hunyuan-video-fp8|--hunyuan-video-fp8-tp2)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=512m -e TRITON_CACHE_DIR=/triton-cache
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TOKENIZERS_PARALLELISM=false
             -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
             -e PYTHONPATH=/opt/tianyi/hunyuan-video/fp8-deps:/opt/tianyi/hunyuan-video:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
+        if [ "$1" = --hunyuan-video-fp8-tp2 ]; then
+            if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
+                [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
+                echo "MLU_CARDS must contain two distinct card indices" >&2
+                exit 2
+            fi
+            devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+            logical=0
+            for ordinal in "${BASH_REMATCH[@]:1}"; do
+                devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$logical"
+                    --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$logical")
+                logical=$((logical + 1))
+            done
+            runtime+=(-e MLU_VISIBLE_DEVICES=0,1 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        fi
         shift
         ;;
     --clear-cogvideox)
