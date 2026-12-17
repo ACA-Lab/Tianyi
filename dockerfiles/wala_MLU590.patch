@@ -1,0 +1,63 @@
+--- a/src/clip_mod.py
++++ b/src/clip_mod.py
+@@ -23 +23 @@
+-from pkg_resources import packaging
++import packaging
+--- a/src/model_utils.py
++++ b/src/model_utils.py
+@@ -106 +106 @@
+-            torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++            torch.device("mlu:0")
+@@ -158 +158 @@
+-        device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++        device = torch.device("mlu:0")
+--- a/src/latent_module.py
++++ b/src/latent_module.py
+@@ -290 +290 @@
+-                    data[key] = item.cuda()
++                    data[key] = item.to(self.device)
+@@ -331 +331 @@
+-            image = data["images"].type(torch.FloatTensor).cuda()
++            image = data["images"].to(device=self.device, dtype=torch.float32)
+--- a/src/diffusion_modules/sparse_network.py
++++ b/src/diffusion_modules/sparse_network.py
+@@ -6,3 +6,6 @@
+-from spconv.core import AlgoHint, ConvAlgo
+-import spconv.pytorch as spconv
+-from spconv.pytorch.hash import HashTable
++try:
++    from spconv.core import AlgoHint, ConvAlgo
++    import spconv.pytorch as spconv
++    from spconv.pytorch.hash import HashTable
++except ImportError:
++    spconv = None
+@@ -14 +17 @@
+-device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++device = torch.device("mlu:0")
+@@ -634 +637,10 @@
+-        ### initalize module
++        # Single-view inference only needs the coefficient shapes.
++        if spconv is None:
++            self.shape_list = [list(input_shape)]
++            for _ in range(self.J):
++                self.shape_list.append([
++                    pywt.dwt_coeff_len(n, self.h0_row.numel(), mode=self.mode)
++                    for n in self.shape_list[-1]
++                ])
++            return
++
+@@ -647,0 +660,2 @@
++        if spconv is None:
++            raise RuntimeError("Sparse convolution requires spconv")
+--- a/src/latent_model/gaussian_diffusion.py
++++ b/src/latent_model/gaussian_diffusion.py
+@@ -1,0 +2 @@
++from tianyi.platforms.MLU_590.wala_sv_1b.noise import sample_noise
+@@ -505 +506,2 @@
+-        noise = torch.randn_like(x)
++        draw = self.num_timesteps - int(t[0].item())
++        noise = sample_noise(torch.randn_like(x), draw)
+@@ -585 +587,2 @@
+-            img = torch.randn(shape, device=device)
++            torch.mlu.manual_seed_all(torch.initial_seed())
++            img = sample_noise(torch.randn(shape, device=device), 0)
