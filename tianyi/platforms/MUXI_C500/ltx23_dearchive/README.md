@@ -9,7 +9,7 @@ tianyi/platforms/MUXI_C500/ltx23_dearchive/run.sh \
   --frames /outputs/guides --seed 42 --output /outputs/restored.mp4
 ~~~
 
-The [DAVIS evaluation][evaluation] restores five paired clips after the fixed synthetic degradation. It reports RGB PSNR and SSIM.
+The [DAVIS evaluation][evaluation] restores five paired clips with the same 85 grayscale guide frames as A100. It reports RGB PSNR and SSIM.
 
 ~~~sh
 python3 -m evaluation.davis_video_restoration.evaluate_MUXIC500 --model ltx23_dearchive
@@ -17,5 +17,5 @@ python3 -m evaluation.davis_video_restoration.evaluate_MUXIC500 --model ltx23_de
 
 [adapter]: https://huggingface.co/oumoumad/ltx-2.3-dearchive-lora/tree/c106f0fa10519cb9cbb5aedaea2a4c562790c9f2
 [base]: https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9
-[image]: ../../../../dockerfiles/Dockerfile_MUXIC500
+[image]: ../whitebox_cartoonizer/README.md#inference
 [evaluation]: ../../../../evaluation/davis_video_restoration/README.md

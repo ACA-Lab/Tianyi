@@ -78,10 +78,15 @@ def prepare_target(archive, frames, sequence, start, target):
     )
 
 
-def prepare_cases(config, output, *, x264_avx2=()):
+def prepare_cases(config, output):
     cases = []
     spec = config["degradation"]
-    decode_flags = ["-cpuflags", "0"] if spec.get("scalar_ffmpeg") else []
+    decode_flags = []
+    encoder_flags = []
+    if spec.get("scalar_ffmpeg"):
+        # FFmpeg's -cpuflags does not control libx264's SIMD selection.
+        decode_flags = ["-cpuflags", "0"]
+        encoder_flags = ["-x264-params", "asm=avx2"]
     with ZipFile(validation_archive()) as archive, TemporaryDirectory() as temp:
         frames = Path(temp)
         for position, sequence, start in WINDOWS:
@@ -109,7 +114,7 @@ def prepare_cases(config, output, *, x264_avx2=()):
                 "yuv420p",
                 "-threads",
                 10,
-                *(["-x264-params", "asm=avx2"] if position in x264_avx2 else []),
+                *encoder_flags,
                 degraded,
             )
             ffmpeg(
