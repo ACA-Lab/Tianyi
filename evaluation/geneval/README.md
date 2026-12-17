@@ -2232,6 +2232,14 @@ To score existing images in the default output directory, run
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_live_3d --score-only
 ```
 
+[FLUX Isometric Skeumorphic 3D on C500](../../tianyi/platforms/MUXI_C500/flux_isometric_skeumorphic/README.md)
+uses the first 100 GenEval prompts and seeds 42–141. Each 512 × 512 image
+takes 20 steps with guidance 3.5. GenEval scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_isometric_skeumorphic
+```
+
 [FLUX Isometric 3D on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_isometric_3d/README.md)
 uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 42 to 141. Scoring runs on CPU for C500.
