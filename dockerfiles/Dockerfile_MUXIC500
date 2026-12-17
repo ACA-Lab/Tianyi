@@ -5415,3 +5415,17 @@ RUN root=/opt/tianyi/ctm && mkdir -p "$root/deps" \
     && sed -i '/^from xformers.components.attention import ScaledDotProduct$/d' "$root/code/cm/unet.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3 \
     && cd /tmp/ctm && bash build.sh
+
+ARG INFINITEYOU_REVISION=aaa6ea5f75ba2ff58b9025fa7df45e4a139ed717
+COPY infiniteyou-a100.patch /tmp/infiniteyou-a100.patch
+RUN root=/opt/tianyi/infiniteyou \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/InfiniteYou/tar.gz/$INFINITEYOU_REVISION" -o /tmp/infiniteyou.tgz \
+    && tar -xzf /tmp/infiniteyou.tgz -C "$root" --strip-components=1 \
+        --wildcards '*/LICENSE' '*/pipelines' '*/assets/examples/man.jpg' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou-a100.patch \
+    && sed -i 's/from diffusers.models.controlnet_flux import/from diffusers.models.controlnets.controlnet_flux import/' \
+        "$root/pipelines/pipeline_flux_infusenet.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.51.3 scikit-learn==1.5.2 joblib==1.6.0 threadpoolctl==3.8.0 \
+    && rm /tmp/infiniteyou.tgz /tmp/infiniteyou-a100.patch

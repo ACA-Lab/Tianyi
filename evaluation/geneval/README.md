@@ -4571,3 +4571,14 @@ A100 preset uses strength 1.0. GenEval scores the images on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nerijs_flux_animation2k
 ```
+
+### InfiniteYou on MetaX C500
+
+[InfiniteYou](../../tianyi/platforms/MUXI_C500/infiniteyou/README.md) uses the
+author's example portrait for all 100 prompts. Each call seeds the global
+generator with 42 plus the prompt index. The CPU scorer reports the mean of
+single-object and two-object accuracy.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model infiniteyou
+```
