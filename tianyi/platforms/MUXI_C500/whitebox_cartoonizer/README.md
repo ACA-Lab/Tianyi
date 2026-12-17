@@ -4,10 +4,11 @@ White-box Cartoonizer turns a photo into a cartoon. On C500 it uses the same pub
 
 ## Inference
 
-On a MetaX host with `mx-model-adapter:3.5.3`, build the image from the repository root.
+Build the shared image from the repository root on a MetaX host with Docker Buildx and `mx-model-adapter:3.5.3`.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
+docker buildx build --builder default --load \
+  -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
 [Select your assigned GPU](../README.md#setup) and put `input.jpg` in the input directory.

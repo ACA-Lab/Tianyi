@@ -6,12 +6,14 @@ Run the commands below in Bash from the repository root.
 
 ## Setup
 
-Build the image on a MetaX host with `mx-model-adapter:3.5.3` available locally.
+Use a MetaX host with Docker Buildx and a local `mx-model-adapter:3.5.3` image.
+The Dockerfile uses BuildKit mounts to apply the model patches.
 The [launcher](../../../scripts/run_muxic500.sh) mounts the host's MACA 3.5.3
 runtime, driver and CUDA bridge.
 
 ```bash
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
+docker buildx build --builder default --load \
+  -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
 For a single GPU, copy the full PCI address of your assigned card from
