@@ -2229,6 +2229,10 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/svd-xt-onnx \
+        onnx==1.22.0 ml-dtypes==0.5.4 protobuf==7.34.0 numpy==1.26.4 \
+        pillow==11.0.0 accelerate==1.13.0 huggingface-hub==0.36.2
+
 RUN --mount=type=bind,source=univa_MLU590.patch,target=/tmp/univa.patch \
     mkdir /opt/tianyi/univa \
     && cp -a /opt/tianyi/mmlu-tr450/transformers* /opt/tianyi/univa/ \
