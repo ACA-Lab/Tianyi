@@ -25,6 +25,10 @@ def score_answer(text, label):
 
 def answer_shard(model_name, directory, rows, device):
     infer = import_module(f"tianyi.models.{model_name}.infer")
+    return answer_rows(infer, directory, rows, device)
+
+
+def answer_rows(infer, directory, rows, device):
     processor, model = infer.load(directory, device)
     results = []
     for position, row in rows:
@@ -45,15 +49,19 @@ def answer_shard(model_name, directory, rows, device):
     return results
 
 
+def load_questions():
+    return [
+        json.loads(line)
+        for line in Path(__file__).with_name("questions.jsonl").read_text().splitlines()
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    rows = [
-        json.loads(line)
-        for line in Path(__file__).with_name("questions.jsonl").read_text().splitlines()
-    ]
+    rows = load_questions()
     directory = import_module(f"tianyi.models.{args.model}.infer").checkpoint()
     with ProcessPoolExecutor(
         max_workers=2, mp_context=multiprocessing.get_context("spawn")
@@ -69,6 +77,10 @@ def main():
             for i in (0, 50)
         ]
         answers = [item for shard in shards for item in shard.result()]
+    write_results(args.output_dir, answers)
+
+
+def write_results(output_dir, answers):
     correct = sum(item["correct"] for item in answers)
     metrics = {
         "accuracy": correct / len(answers),
@@ -81,10 +93,10 @@ def main():
             "correct": sum(item["correct"] for item in group),
             "total": len(group),
         }
-    (args.output_dir / "answers.jsonl").write_text(
+    (output_dir / "answers.jsonl").write_text(
         "".join(json.dumps(item) + "\n" for item in answers)
     )
-    (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    (output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
 
 

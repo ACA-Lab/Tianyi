@@ -3143,6 +3143,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wan22-scat-t2v:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
+    --qwen25-vl-awq)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e OMP_NUM_THREADS=8 -e TRITON_CACHE_DIR=/tmp/triton -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/qwen25-vl-awq:/workspace)
+        shift
+        ;;
     --sdxl-turbo-onnx)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

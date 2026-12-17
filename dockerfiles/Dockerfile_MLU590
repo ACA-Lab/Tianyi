@@ -5205,6 +5205,13 @@ RUN --mount=type=bind,source=magihuman-fp8-a100.patch,target=/tmp/magi-fp8.patch
         transformers==4.56.2 tokenizers==0.22.1 pydantic-settings==2.16.3 python-dotenv==1.2.4 \
         typing-inspection==0.4.5 openai-whisper==20250625 unfoldNd==0.2.3
 
+RUN --mount=type=bind,source=kairos/awq4571_MLU590.patch,target=/tmp/awq.patch \
+    root=/opt/tianyi/qwen25-vl-awq \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.34.4 \
+    && ln -s /opt/tianyi/kairos/deps/awq /opt/tianyi/kairos/deps/autoawq-0.2.9.dist-info "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/awq.patch
+
 ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
 RUN --mount=type=bind,source=matrix-game-3_MLU590.patch,target=/tmp/matrix-game-3.patch \
     root=/opt/tianyi/matrix-game-3 && mkdir -p "$root" \
