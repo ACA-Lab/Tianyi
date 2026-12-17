@@ -7,3 +7,17 @@ The score samples 10,000 points per surface using seed 417, applies the GSO refe
 ```sh
 bash scripts/run_a100.sh a100-cu124-instantmesh python -m evaluation.gso_instantmesh.evaluate
 ```
+
+## MetaX C500
+
+Follow the [InstantMesh setup](../../tianyi/platforms/MUXI_C500/instantmesh/README.md#inference)
+and keep `TIANYI_ASSET_DIR` set. The evaluator downloads the same ten
+registered GSO inputs and reference meshes as the A100 run. It generates
+six views per object on C500 and runs FP32 reconstruction and scoring on CPU.
+
+```sh
+python3 -m evaluation.gso_instantmesh.evaluate_MUXIC500 --model instantmesh
+```
+
+The mean squared Chamfer distance was **0.00559991** on C500 and **0.00574114**
+on A100. The per-object scores are in `outputs/instantmesh/gso_instantmesh/metrics.json`.

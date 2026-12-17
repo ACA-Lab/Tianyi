@@ -1,0 +1,27 @@
+--- a/src/models/lrm_mesh.py
++++ b/src/models/lrm_mesh.py
+@@ -18 +17,0 @@
+-import nvdiffrast.torch as dr
+@@ -25 +23,0 @@
+-from .geometry.render.neural_render import NeuralRender
+@@ -78,2 +76,5 @@
+-        camera = PerspectiveCamera(fovy=fovy, device=device)
+-        renderer = NeuralRender(device, camera_model=camera)
++        renderer = None
++        if device != "cpu":
++            from .geometry.render.neural_render import NeuralRender
++            camera = PerspectiveCamera(fovy=fovy, device=device)
++            renderer = NeuralRender(device, camera_model=camera)
+@@ -369,0 +371 @@
++        import nvdiffrast.torch as dr
+--- a/src/utils/mesh_util.py
++++ b/src/utils/mesh_util.py
+@@ -10 +9,0 @@
+-import xatlas
+@@ -14 +12,0 @@
+-import nvdiffrast.torch as dr
+@@ -157,0 +156 @@
++    import nvdiffrast.torch as dr
+@@ -161,0 +161,2 @@
++    import nvdiffrast.torch as dr
++    import xatlas
