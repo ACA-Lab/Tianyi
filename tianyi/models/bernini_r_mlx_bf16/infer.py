@@ -33,11 +33,12 @@ def prepare_checkpoint(config):
     return cache
 
 
-def main():
+def main(device="cuda:0"):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
 
     import torch
+    from bernini import attention
     from bernini.cli import (
         add_common_args,
         build_pipeline,
@@ -45,7 +46,13 @@ def main():
         resolve_system_prompt,
         setup_logging,
     )
+    from bernini.parallel import init_parallel_state
 
+    device = torch.device(device)
+    if device.type == "cuda":
+        torch.cuda.set_device(device)
+    init_parallel_state(ulysses_size=1)
+    attention._BACKEND = "sdpa"
     cache = prepare_checkpoint(config)
     parser = add_common_args(argparse.ArgumentParser())
     parser.set_defaults(**config["sampling"])
@@ -53,8 +60,6 @@ def main():
     args.high_noise_ckpt = str(cache / "high_noise")
     args.low_noise_ckpt = str(cache / "low_noise")
     setup_logging()
-    device = torch.device("cuda:0")
-    torch.cuda.set_device(device)
     with TemporaryDirectory(prefix="bernini-config-") as directory:
         base = cache / "wan22_base"
         renderer = {

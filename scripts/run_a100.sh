@@ -2937,7 +2937,7 @@ case "$profile" in
             a100-cu124-bernini-mlx)
                 required_label=io.github.aca-lab.tianyi.bernini-mlx
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bernini-mlx:/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/bernini-mlx -e FAST=0
                     -e TOKENIZERS_PARALLELISM=false)
                 ;;
             a100-cu124-bernini-renderer)

@@ -4020,6 +4020,19 @@ RUN --mount=type=bind,source=fancyvideo_MLU590.patch,target=/tmp/fancyvideo.patc
     && ln -s /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 \
         /opt/tianyi/hairfastgan/deps/ftfy "$root/deps/"
 
+RUN --mount=type=bind,source=bernini-mlx.patch,target=/tmp/renderer.patch \
+    --mount=type=bind,source=bernini-mlx_MLU590.patch,target=/tmp/bernini-mlu.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/bernini-mlx \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" \
+        diffusers==0.35.2 accelerate==0.34.2 transformers==4.57.3 tokenizers==0.22.1 \
+        huggingface-hub==0.36.2 safetensors==0.8.0 einops==0.8.1 decord==0.6.0 ftfy==6.3.1 \
+        imageio==2.38.0 imageio-ffmpeg==0.8.1 numpy==2.2.6 scipy==1.15.3 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Bernini/tar.gz/$BERNINI_RENDERER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/bernini' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/renderer.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bernini-mlu.patch
+
 RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.patch \
     . /tmp/video-sources.env \
     && root=/opt/tianyi/bernini-diffusers \

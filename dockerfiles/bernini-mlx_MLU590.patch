@@ -1,0 +1,78 @@
+--- a/bernini/models/renderer.py
++++ b/bernini/models/renderer.py
+@@ -353 +353 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/bernini/models/transformer_wan.py
++++ b/bernini/models/transformer_wan.py
+@@ -53,0 +54,3 @@
++    device = x.device
++    if device.type == "mlu":
++        x = x.cpu()
+@@ -56 +59 @@
+-    return x_out.type_as(x)
++    return x_out.type_as(x).to(device)
+@@ -259 +262,3 @@
+-        self.freqs = self.freqs.to(hidden_states.device)
++        # Preserve the original complex128 phase arithmetic on the MLU route.
++        phase_device = torch.device("cpu") if hidden_states.device.type == "mlu" else hidden_states.device
++        self.freqs = self.freqs.to(phase_device)
+@@ -282 +287 @@
+-            pos = torch.tensor([float(source_id)], dtype=torch.float64, device=hidden_states.device)
++            pos = torch.tensor([float(source_id)], dtype=torch.float64, device=phase_device)
+@@ -445,0 +451,6 @@
++    def _embed(self, hidden_states):
++        # Round the convolution to BF16 before adding the patch bias.
++        layer = self.patch_embedding
++        values = nn.functional.conv3d(hidden_states, layer.weight, stride=layer.stride)
++        return values + layer.bias[None, :, None, None, None]
++
+@@ -449 +460 @@
+-        hidden_states = self.patch_embedding(hidden_states)
++        hidden_states = self._embed(hidden_states)
+@@ -455 +466 @@
+-        hidden_states = self.patch_embedding(hidden_states)
++        hidden_states = self._embed(hidden_states)
+--- a/bernini/models/wan_diffusion.py
++++ b/bernini/models/wan_diffusion.py
+@@ -101 +101,5 @@
+-    v0, v1 = diff.double(), base_pred.double()
++    # Keep FP64 casting and projection behind the CPU transfer on MLU.
++    v0, v1 = diff, base_pred
++    if diff.device.type == "mlu":
++        v0, v1 = v0.cpu(), v1.cpu()
++    v0, v1 = v0.double(), v1.double()
+@@ -105 +109,2 @@
+-    diff_parallel, diff_orthogonal = v0_parallel.to(diff.dtype), v0_orthogonal.to(diff.dtype)
++    diff_parallel = v0_parallel.to(diff.dtype).to(diff.device)
++    diff_orthogonal = v0_orthogonal.to(diff.dtype).to(diff.device)
+@@ -351 +356 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -374 +379 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+--- a/bernini/pipeline.py
++++ b/bernini/pipeline.py
+@@ -333 +333 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -365 +365 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -374 +374 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/bernini/weights.py
++++ b/bernini/weights.py
+@@ -105,0 +106,2 @@
++    if miss or unexpected:
++        raise RuntimeError(f"High-noise state mismatch: {miss}, {unexpected}")
+@@ -110,0 +113,2 @@
++    if miss or unexpected:
++        raise RuntimeError(f"Low-noise state mismatch: {miss}, {unexpected}")
+--- a/diffusers/schedulers/scheduling_unipc_multistep.py
++++ b/diffusers/schedulers/scheduling_unipc_multistep.py
+@@ -899 +899 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)
