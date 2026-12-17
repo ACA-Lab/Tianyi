@@ -47,7 +47,7 @@ def reference_images():
         return torch.stack(list(pool.map(fetch, manifest)))
 
 
-def main():
+def main(compute=score):
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
@@ -65,7 +65,7 @@ def main():
         "dataset_revision": REVISION,
         "reference_count": len(reference),
         "generated_count": len(generated),
-        **score(reference, torch.stack(generated)),
+        **compute(reference, torch.stack(generated)),
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 

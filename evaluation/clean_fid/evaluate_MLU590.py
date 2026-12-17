@@ -56,6 +56,7 @@ def main():
             "latent_32_ga8",
             "ddpm_anime_faces_64",
             "laikadream_v1",
+            "mineskin_diffusion",
             "yi_syllable_diffusion",
             *SHARED_CPU_MODELS,
         ),
@@ -87,6 +88,10 @@ def main():
         profile = "--pool3-fid"
         scorer = "evaluation.pokemon_genix._score"
         config = Path("tianyi/models") / args.model / "config.json"
+    elif args.model == "mineskin_diffusion":
+        profile = "--projected-gan"
+        scorer = "evaluation.minecraft_skins._score_MLU590"
+        config = None
     elif args.model == "yi_syllable_diffusion":
         profile = "--clean-fid-cpu"
         scorer = "evaluation.nuosu_sil._score"
@@ -114,7 +119,7 @@ def main():
             profile,
             "-m",
             scorer,
-            config,
+            *([config] if config else []),
             *score_options,
         ],
         env=env,
