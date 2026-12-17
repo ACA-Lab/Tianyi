@@ -85,6 +85,18 @@ RUN root=/tmp/lgm-raster && mkdir -p "$root" /tmp/lgm-wheels \
     && cp "$root/LICENSE.md" /tmp/lgm-wheels/RASTER_LICENSE.md \
     && cp "$root/third_party/glm/copying.txt" /tmp/lgm-wheels/GLM_LICENSE.txt
 
+FROM llama_metax_build AS scenedreamer_build
+
+ARG SCENEDREAMER_REVISION=e0ead8a70ea2497942e9e3481b0e3ff2f7001b68
+COPY build-scenedreamer-muxic500.sh /tmp/
+RUN root=/opt/tianyi/scenedreamer \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/FrozenBurning/SceneDreamer/tar.gz/$SCENEDREAMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && bash /tmp/build-scenedreamer-muxic500.sh \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        noise==1.2.2 imageio-ffmpeg==0.6.0
+
 FROM llama_metax_build AS human3r_build
 
 COPY build-human3r-muxic500.sh human3r-inference.patch /tmp/
@@ -2363,6 +2375,8 @@ RUN root=/opt/tianyi/hunyuanworld-panorama && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 "$source/pano_generator.py" "$source/pipelines.py"
 
 ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
+COPY --from=scenedreamer_build /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
+
 COPY --from=lgm_raster_build /tmp/lgm-wheels /tmp/lgm-wheels
 RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
     && source="LGM-$LGM_REVISION" \
