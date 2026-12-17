@@ -3894,11 +3894,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers-036:/workspace)
         shift
         ;;
-    --diffusers036-tr457)
+    --diffusers036-tr457|--qwen-edit-036-457)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
             -e PYTHONPATH=/opt/tianyi/diffusers-036:/opt/tianyi/pid/deps:/opt/tianyi/flux2:/workspace)
+        if [[ $1 == --qwen-edit-036-457 ]]; then
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        else
+            runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+        fi
         shift
         ;;
     --diffusers036-tr456)
