@@ -5081,7 +5081,7 @@ RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir
     && rm /tmp/int8-fast.tgz
 
 ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
-COPY lingbot-world-v2-a100.patch lingbot-world-v2_MLU590.patch /tmp/
+COPY lingbot-world-v2-a100.patch lingbot-world-v2_MLU590.patch lingbot-world-v2-diffusers_MLU590.patch /tmp/
 RUN root=/opt/tianyi/lingbot-world-v2 \
     && git init -q "$root" \
     && git -C "$root" config http.version HTTP/1.1 \
@@ -5092,6 +5092,10 @@ RUN root=/opt/tianyi/lingbot-world-v2 \
     && git -C "$root" checkout -q --detach FETCH_HEAD \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2_MLU590.patch \
+    && mkdir "$root/diffusers-fp32" \
+    && cp -r "$root/wan" "$root/diffusers-fp32/" \
+    && patch --fuzz=0 -p1 -d "$root/diffusers-fp32" < /tmp/lingbot-world-v2-diffusers_MLU590.patch \
+    && rm /tmp/lingbot-world-v2-diffusers_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         ftfy==6.3.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 easydict==1.13 \
     && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch /tmp/lingbot-world-v2_MLU590.patch
