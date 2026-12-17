@@ -768,18 +768,6 @@ ImgEdit Judge with FlashAttention 2.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_klein_9b_kv_gguf
 ```
 
-[FLUX.2 Klein 4B ERP Outpaint](../../tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/)
-projects each source image onto a green panoramic canvas before running
-inference. The A100 Judge scored the same 50 requests on both sets of
-outputs, giving **0.486** for C500 and **0.464** for A100.
-
-```bash
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
-```
-
-To repeat the paired comparison, generate with `--phase prepare` and
-`--phase generate`, then score on the A100 Judge as in the Hosoda example above.
-
 [Klein 4B Object Remove LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_object_remove_lora/README.md)
 uses the 50 original ImgEdit inputs without adding highlights. Generation uses a Lanczos thumbnail within 512 × 512 and the prefix `Remove the highlighted object from the scene`. The judge receives the original image and instruction.
 
@@ -1598,6 +1586,40 @@ uses PyTorch rotary embeddings with FlashAttention 2. The mean score over
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_pruning
+```
+
+### Klein 4B ERP Outpaint on C500
+
+[FLUX.2 Klein 4B ERP Outpaint](../../tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/README.md)
+uses the projected panorama for generation. The Judge sees the original
+photo, the edit instruction and the generated panorama.
+
+Run the complete Diffusers evaluation on C500 with the following command.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
+```
+
+For the published comparison, both sets of 50 images were scored with
+the A100 Judge. The normalized means were **0.486** for C500 and **0.464**
+for A100. These scores apply to the Diffusers pipeline.
+
+To reproduce that comparison, prepare the inputs and generate on C500.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint \
+  --phase prepare --output-dir outputs/erp-c500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint \
+  --phase generate --output-dir outputs/erp-c500
+```
+
+Make the entire `outputs/erp-c500` directory available at the same relative
+path on the A100 host. Score it there and run the A100 reference separately.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/erp-c500" bash scripts/run_a100.sh \
+  a100-cu124-imgedit-eval python -m evaluation.imgedit._judge
+python3 -m evaluation.imgedit.evaluate --model klein_360_erp_outpaint
 ```
 
 ### ICEdit Normal LoRA on C500

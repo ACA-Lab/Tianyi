@@ -1,19 +1,32 @@
 # FLUX.2 Klein 4B 360° ERP Outpaint on MetaX C500
 
-This LoRA extends a pinhole image into a seamless 360° equirectangular
-panorama. Inference projects the reference onto the author's green canvas
-and fills the missing area. Both platforms use the BF16 Klein Base 4B
-checkpoint, LoRA strength 0.9, 20 steps and guidance 5 at 2048 × 1024.
-[Base weights](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/tree/a3b4f4849157f664bdbc776fd7453c2783562f4d) · [LoRA](https://huggingface.co/nomadoor/flux-2-klein-4B-360-erp-outpaint-lora/tree/124129f3ebce357c007ffca177d19567246f8bff) · [Projection source](https://github.com/nomadoor/ComfyUI-Panorama-Stickers/tree/732146a0f1dcbafe9ce331401e4465d95e42abe1)
+This LoRA extends a single photo into a 360° panorama. The runner uses
+the [author's projection](https://github.com/nomadoor/ComfyUI-Panorama-Stickers/tree/732146a0f1dcbafe9ce331401e4465d95e42abe1)
+to place the photo on a green canvas. The Diffusers pipeline fills the
+remaining area and joins the left and right edges.
 
-Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` and place the reference in `outputs/`.
+## Inference
 
-```bash
-tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/run.sh \
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference),
+set `MUXI_RENDER_DEVICE` to your card's render node and save the photo as
+`outputs/reference.jpg`. The first run downloads the [Klein Base 4B weights](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/tree/a3b4f4849157f664bdbc776fd7453c2783562f4d)
+and the [ERP LoRA](https://huggingface.co/nomadoor/flux-2-klein-4B-360-erp-outpaint-lora/tree/124129f3ebce357c007ffca177d19567246f8bff).
+
+```sh
+bash tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/run.sh \
   --image /outputs/reference.jpg --prompt 'Keep the afternoon lighting and landscape' \
   --seed 42 --output /outputs/panorama.png
 ```
 
-The [ImgEdit evaluation](../../../../evaluation/imgedit/) uses fifty
-source images, the frozen edit instructions and seeds 42–91.
+## Evaluation
+
+Both platforms use the [same Diffusers settings](../../../models/klein_360_erp_outpaint/config.json)
+for the 50 ImgEdit inputs. They generate 2048 × 1024 panoramas in BF16
+with LoRA strength 0.9, 20 steps, guidance 5 and CPU seeds 42–91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
+```
+
+The [ImgEdit guide](../../../../evaluation/imgedit/README.md#klein-4b-erp-outpaint-on-c500)
+shows how to score both sets of outputs with the same A100 Judge.
