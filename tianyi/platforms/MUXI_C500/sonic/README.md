@@ -20,8 +20,10 @@ bash tianyi/platforms/MUXI_C500/sonic/run.sh \
 ## Evaluation
 
 The HDTF evaluator scores audio and video synchronization with Wav2Lip
-SyncNet on 100 fixed four-second clips. Sync-C was **5.26993** on C500
-and **5.22170** on A100. [HDTF evaluation](../../../../evaluation/sonic_hdtf/README.md)
+SyncNet on 100 fixed four-second clips. Each clip uses seed 42 plus its
+position in the full HDTF list. Mean Sync-C was **5.26993** on C500 and
+**5.22170** on A100. See the [HDTF guide](../../../../evaluation/sonic_hdtf/README.md#metax-c500)
+to reuse the A100 inputs or rescore saved videos.
 
 ```sh
 python3 -m evaluation.sonic_hdtf.evaluate_MUXIC500

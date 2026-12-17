@@ -12,12 +12,31 @@ The archived mean Sync-C was **5.2217026806**, Sync-D **8.6420821571**, absolute
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE`. The evaluator
-downloads the published HDTF clips, prepares the same 100 portrait and
-audio pairs as A100, and runs the same SyncNet scorer. Use
-`--use-prepared` to work with previously prepared inputs or `--score-only`
-to score existing videos. [C500 inference](../../tianyi/platforms/MUXI_C500/sonic/README.md)
+[Set up Sonic on C500](../../tianyi/platforms/MUXI_C500/sonic/README.md#inference).
+The evaluator prepares the 100 image and audio pairs in
+[fixtures.json](fixtures.json), generates a video for each pair and writes
+the SyncNet results to `outputs/sonic_hdtf_muxic500/syncnet.json`.
 
 ```sh
 python3 -m evaluation.sonic_hdtf.evaluate_MUXIC500
+```
+
+For a paired run, copy the A100 run's `inputs/` directory into
+`outputs/sonic_hdtf_muxic500/` and add `--use-prepared`. Both runners check
+the first frame and audio against the same fixture hashes. To repeat only
+the SyncNet scoring, use `--score-only` with the existing `videos/` directory
+in place.
+
+The comparison uses mean Sync-C across all 100 clips. The C500 run scored
+**5.26993** on Sync-C and **8.61878** on Sync-D, with a mean absolute offset
+of **1.65 frames**.
+
+VBench motion smoothness is a separate A100 measurement. To compute it for
+the C500 videos with the same scorer, copy `videos/` to
+`outputs/sonic_hdtf_muxic500/` on the A100 host and run from the repository root.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/sonic_hdtf_muxic500" \
+  bash scripts/run_a100.sh a100-cu117-vbench-custom100 \
+  python -m evaluation.sonic_hdtf.score smoothness
 ```
