@@ -14,7 +14,7 @@ BASE = "black-forest-labs/FLUX.1-dev"
 BASE_REVISION = "7a2a78fe44f3a51c8ab95f1b6de4de8148def560"
 
 
-def load_pipeline():
+def load_pipeline(*, device="cuda:0"):
     base = snapshot_download(
         BASE,
         revision=BASE_REVISION,
@@ -43,20 +43,20 @@ def load_pipeline():
         str(adapter.parent), weight_name=adapter.name, adapter_name="subject"
     )
     pipe.set_adapters(["subject"], adapter_weights=[1.0])
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 @torch.inference_mode()
-def infer(pipe, image, prompt, seed, output):
+def infer(pipe, image, prompt, seed, output, *, device="cuda:0"):
     with Image.open(image) as source:
         reference = source.convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    torch.get_device_module(torch.device(device)).manual_seed_all(seed)
     result = generate(
         pipe,
         prompt=prompt,
         conditions=[Condition(reference, "subject", position_delta=(0, 32))],
-        generator=torch.Generator(device="cuda:0").manual_seed(seed),
+        generator=torch.Generator(device=device).manual_seed(seed),
         num_inference_steps=24,
         height=512,
         width=512,
@@ -68,7 +68,7 @@ def infer(pipe, image, prompt, seed, output):
     result.convert("RGB").save(output)
 
 
-def main():
+def read_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -88,6 +88,11 @@ def main():
             )
         ]
 
+    return requests
+
+
+def main():
+    requests = read_requests()
     torch.set_num_threads(4)
     pipe = load_pipeline()
     for request in requests:

@@ -10,6 +10,20 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --ominicontrol)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/ominicontrol:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
+    --ominicontrol-eval)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            -e HOME=/hf-cache -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1
+            -e PYTHONPATH=/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --handpose)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python

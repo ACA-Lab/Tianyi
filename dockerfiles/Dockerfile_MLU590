@@ -5384,3 +5384,14 @@ RUN --mount=type=bind,source=qwen-layered-fp8_MLU590.patch,target=/tmp/qwen-laye
     root=/opt/tianyi/qwen-layered-fp8 && mkdir "$root" \
     && cp -al /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info "$root/" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/qwen-layered-fp8_MLU590.patch
+
+ARG OMINICONTROL_REVISION=65d929e390a3f785b11e71344de082bb58a2c527
+ARG OMINICONTROL_DIFFUSERS_REVISION=d1b988b08f51110670a0a187f998470d913fb85a
+RUN root=/opt/tianyi/ominicontrol && mkdir "$root" \
+    && source="OminiControl-$OMINICONTROL_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Yuanshi9815/OminiControl/tar.gz/$OMINICONTROL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/omini/__init__.py" "$source/omini/pipeline" \
+    && cp -al /opt/tianyi/imgedit/diffusers "$root/" \
+    && pipeline="$root/diffusers/pipelines/flux/pipeline_flux.py" && rm "$pipeline" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/obvious-research/diffusers/$OMINICONTROL_DIFFUSERS_REVISION/src/diffusers/pipelines/flux/pipeline_flux.py" -o "$pipeline" \
+    && echo "ac0613aca45759fc2a5f4b5310ac9f2d8ea7f4cc34f04adada03b80896eaec92  $pipeline" | sha256sum -c -
