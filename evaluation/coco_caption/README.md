@@ -25,3 +25,6 @@ The Stable Diffusion 3.5 Large evaluation downloads the COCO val2014 captions. I
 ```sh
 python3 -m evaluation.coco_caption.evaluate_MUXIC500
 ```
+
+For a [matching A100 run](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/README.md#matching-a100-run),
+use `dataset=coco_caption` to generate images from the same prompts and seeds.

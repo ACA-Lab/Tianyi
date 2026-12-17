@@ -5,3 +5,6 @@ The Stable Diffusion 3.5 Large evaluation downloads the 1,632 prompts in their p
 ```sh
 python3 -m evaluation.partiprompts.evaluate_MUXIC500
 ```
+
+For a [matching A100 run](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/README.md#matching-a100-run),
+use `dataset=partiprompts` to generate images from the same prompts and seeds.
