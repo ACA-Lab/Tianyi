@@ -3830,15 +3830,20 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --turbowan|--turbowan13)
+    --turbowan|--turbowan13|--turbowan720)
         source_dir=src
         if [ "$1" = --turbowan13 ]; then
             source_dir=wan13
+        elif [ "$1" = --turbowan720 ]; then
+            source_dir=wan720
         fi
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e "PYTHONPATH=/opt/tianyi/turbodiffusion/$source_dir/turbodiffusion:/opt/tianyi/turbodiffusion/deps:/workspace")
+        if [ "$1" = --turbowan720 ]; then
+            runtime+=(-e OMP_NUM_THREADS=8 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        fi
         shift
         ;;
     --moviigen)

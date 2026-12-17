@@ -180,6 +180,7 @@ RUNTIMES = {
     "tuneavideo_redshift_man_skiing": "--vbench-cpu",
     "turbowan21_13b_480p": "--vbench-t2v",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "turbowan21_14b_720p": "--vbench-cpu",
     "unsloth_ltx2_dev_q4": "--vbench-cpu",
     "ursa_06b_fsq320": "--vbench-cpu",
     "ursa_17b_fsq320": "--vbench-cpu",
