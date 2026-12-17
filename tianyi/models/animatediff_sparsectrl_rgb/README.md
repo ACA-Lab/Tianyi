@@ -6,7 +6,7 @@ The RGB reference is center-cropped to 384 × 384 and conditions frame zero at s
 bash tianyi/models/animatediff_sparsectrl_rgb/run.sh --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/animatediff_sparsectrl_rgb/sample.mp4
 ```
 
-The 15-video evaluation scored **0.760479** across 10 VBench dimensions. [Evaluation protocol and dataset](../../../evaluation/vbench_i2v/README.md)
+The VAE uses a separate seed for the reference images, so their order matters. With that seed fixed, the 15-video evaluation scored **0.739921** across 10 VBench dimensions. [Evaluation protocol and dataset](../../../evaluation/vbench_i2v/README.md)
 
 ```sh
 python3 evaluation/vbench_i2v/evaluate.py --model animatediff_sparsectrl_rgb

@@ -46,6 +46,13 @@ def load_pipeline(config):
     return pipe
 
 
+def load_cuda_pipeline(config):
+    pipe = load_pipeline(config)
+    # SparseCtrl samples the conditioning frame with the default CUDA generator.
+    torch.cuda.manual_seed(config["posterior_seed"])
+    return pipe
+
+
 def conditioning_frames(image, sampling):
     size = (sampling["width"], sampling["height"])
     return {
@@ -57,7 +64,7 @@ def conditioning_frames(image, sampling):
 
 if __name__ == "__main__":
     run_cli(
-        load_pipeline,
+        load_cuda_pipeline,
         Path(__file__).with_name("config.json"),
         image_conditioned=True,
         prepare_condition=conditioning_frames,
