@@ -4,9 +4,14 @@ import numpy as np
 
 
 def philox_words(seed, counter, threads):
-    x = np.full(threads, counter, dtype=np.uint64)
-    y = w = np.zeros(threads, dtype=np.uint64)
-    z = np.arange(threads, dtype=np.uint64)
+    return philox_subsequences(seed, counter, np.arange(threads, dtype=np.uint64))
+
+
+def philox_subsequences(seed, counter, indices):
+    """Generate four words for each selected CUDA thread."""
+    z = np.asarray(indices, dtype=np.uint64)
+    x = np.full_like(z, counter)
+    y = w = np.zeros_like(z)
     mask = (1 << 32) - 1
     key_x, key_y = seed & mask, (seed >> 32) & mask
     for _ in range(10):

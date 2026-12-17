@@ -13,8 +13,10 @@ from tianyi.models.modelscope_files import download_files
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model():
+def load_model(*, device=None):
     config = json.loads(CONFIG.read_text())
+    if device is not None:
+        config["generation"]["device"] = device
     adapter = snapshot_download(**config["adapter"])
     base = download_files(**config["base"])
     return BrickGPT(
@@ -36,13 +38,13 @@ def generate(model, prompt, seed, output):
     return bricks
 
 
-def main():
+def main(*, device=None, generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    generate(load_model(), args.prompt, args.seed, args.output_dir)
+    generate_fn(load_model(device=device), args.prompt, args.seed, args.output_dir)
 
 
 if __name__ == "__main__":

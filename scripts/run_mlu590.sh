@@ -10,6 +10,14 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --brickgpt)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e OMP_NUM_THREADS=4 -e HOME=/hf-cache
+            -e PYTHONPATH=/opt/tianyi/brickgpt/src:/opt/tianyi/brickgpt/deps:/opt/tianyi/fastwan-deps:/workspace)
+        shift
+        ;;
     --freesplatter)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

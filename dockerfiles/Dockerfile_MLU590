@@ -5438,3 +5438,13 @@ RUN --mount=type=bind,source=freesplatter-pose-imports.patch,target=/tmp/freespl
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         numpy==1.26.4 scipy==1.15.3 pillow==12.3.0 opencv-python-headless==4.11.0.86 \
         einops==0.8.2 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 imageio==2.38.2 pyarrow==19.0.1
+
+ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
+RUN --mount=type=bind,source=brickgpt-inference.patch,target=/tmp/brickgpt-inference.patch \
+    root=/opt/tianyi/brickgpt && mkdir -p "$root" \
+    && source="BrickGPT-$BRICKGPT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AvaLovelace1/BrickGPT/tar.gz/$BRICKGPT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/brickgpt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 safetensors==0.8.0 huggingface-hub==0.36.2 networkx==3.4.2 pyarrow==19.0.1
