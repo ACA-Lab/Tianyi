@@ -4588,10 +4588,10 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --hunyuan-video|--hunyuan-video-sdpa|--hunyuan-anime-shots)
+    --hunyuan-video|--hunyuan-video-sdpa|--hunyuan-anime-shots|--hunyuan-video-lora)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
-        if [ "$1" = --hunyuan-anime-shots ]; then
+        if [[ $1 == --hunyuan-anime-shots || $1 == --hunyuan-video-lora ]]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/hunyuan-video:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/workspace
                 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
                 -e OMP_NUM_THREADS=6 -e MKL_NUM_THREADS=6 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
