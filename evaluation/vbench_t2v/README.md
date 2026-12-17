@@ -1777,12 +1777,37 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_abandoned_plac
 The [two-card runner](../../tianyi/platforms/MUXI_C500/flow_oil_wan14b/README.md)
 generates 15 clips at 832 × 480. Seeds 42 and 43 use uncached T5 embeddings.
 The next 13 prompts reuse the negative prompt embedding in a fresh process.
-The CPU scorer averages 16 VBench dimensions. Compare this result with the
-832 × 480 A100 run. The earlier A100 example used 480 × 320.
+The CPU scorer averages 16 VBench dimensions.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model flow_oil_wan14b
 ```
+
+The [original A100 example](../../tianyi/models/flow_oil_wan14b/README.md)
+uses 480 × 320. For a paired 832 × 480 run, use the A100 Wan2.1 image with
+the same Python entry point. On the A100 host, export `GPU_ID` with the two
+assigned indices separated by a comma. Generate both batches from the frozen prompts.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/flow_oil_wan14b/a100-832x480"
+python3 -B -c 'from pathlib import Path; from evaluation.vbench_t2v.evaluate import write_requests; write_requests(Path("outputs/flow_oil_wan14b/a100-832x480"), {})'
+head -n 2 "$TIANYI_OUTPUT_DIR/requests.jsonl" > "$TIANYI_OUTPUT_DIR/first.jsonl"
+tail -n +3 "$TIANYI_OUTPUT_DIR/requests.jsonl" > "$TIANYI_OUTPUT_DIR/remaining.jsonl"
+for batch in first remaining; do
+    bash scripts/run_a100.sh a100-cu124-wan21 \
+        env OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
+        NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1 GLOO_SOCKET_IFNAME=lo \
+        python -m torch.distributed.run --standalone --nproc-per-node=2 \
+        --module tianyi.platforms.MUXI_C500.flow_oil_wan14b.infer \
+        --requests "/outputs/$batch.jsonl"
+done
+bash scripts/run_a100.sh a100-cu117-vbench-cpu \
+    python -m evaluation.vbench_t2v._score --expected-frames 9 --device cpu \
+    --metric-name vbench_macro_mean_16dims_T2V_proxy_15prompts_9f_832x480_12step
+```
+
+The 16-dimension mean at 832 × 480 was **0.622011** on A100 and **0.625329**
+on C500.
 
 ### T2V-Turbo VC2 on MetaX C500
 

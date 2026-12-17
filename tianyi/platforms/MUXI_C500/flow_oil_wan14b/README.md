@@ -15,15 +15,13 @@ bash tianyi/platforms/MUXI_C500/flow_oil_wan14b/run.sh \
   --prompt "a person swimming in ocean" --seed 42 --output /outputs/oil.mp4
 ```
 
-The author recommends this adapter for 480p. To reproduce the paired run
-on A100, set `sampling.size` to `[832, 480]` in the [A100 configuration](../../../models/flow_oil_wan14b/config.json).
-The C500 runner already uses that size. Both runs use 12 UniPC steps,
-guidance 5 and shift 5. Each clip has nine frames at 8 fps.
+The author recommends 480p. Both platforms used 832 × 480, 12 UniPC steps,
+guidance 5 and shift 5 for the comparison. Each clip has nine frames at 8 fps.
 
 ## Evaluation
 
-Run the [15-prompt VBench evaluation](../../../../evaluation/vbench_t2v/README.md)
-from the repository root.
+The [VBench guide](../../../../evaluation/vbench_t2v/README.md#flow-oil-wan-14b-on-metax-c500)
+covers the 15 prompts and the matching A100 run at 832 × 480.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model flow_oil_wan14b
