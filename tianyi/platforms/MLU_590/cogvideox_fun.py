@@ -7,18 +7,9 @@ from pathlib import Path
 import torch
 
 from tianyi.models.video_diffusion import read_requests
-from tianyi.platforms.MLU_590.a100_noise import normal_noise
+from tianyi.platforms.MLU_590.a100_noise import initial_noise
 from tianyi.platforms.MLU_590.cogvideox_timesteps import set_time_projection
 from tianyi.platforms.MLU_590.precision import set_precision
-
-
-def initial_noise(shape, *, generator, device, dtype):
-    from diffusers.utils.torch_utils import randn_tensor
-
-    # Advance the MLU generator once before replacing the draw with A100 noise.
-    native = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
-    noise, _ = normal_noise(generator.initial_seed(), native.numel())
-    return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
 
 
 def run(model, description, *, resident, frequency_sha256=None):

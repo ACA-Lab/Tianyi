@@ -197,6 +197,7 @@ RUNTIMES = {
     "wan13b_causvid_musubi": "--vbench-t2v-eight-threads",
     "wan21_fun_reward_loras": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
+    "wan21_fun_v11_1_3b_inp": "--vbench-cpu",
     "wan21_t2v_1_3b": "--vbench-cpu",
     "wan21_t2v_1_3b_f16_gguf": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",

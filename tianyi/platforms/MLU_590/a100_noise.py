@@ -150,3 +150,13 @@ def draw_fp16_latents(shape, *, generator, device, dtype):
     )
     generator.set_offset(offset)
     return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)
+
+
+def initial_noise(shape, *, generator, device, dtype):
+    import torch
+    from diffusers.utils.torch_utils import randn_tensor
+
+    # Advance the MLU generator once before replacing the draw with A100 noise.
+    native = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
+    noise, _ = normal_noise(generator.initial_seed(), native.numel())
+    return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
