@@ -1,0 +1,19 @@
+--- a/wan/distributed/sequence_parallel.py
++++ b/wan/distributed/sequence_parallel.py
+@@ -136 +136,3 @@
+-        t = t.expand(t.size(0), seq_len)
++        # Each token uses the same diffusion timestep. Broadcast the projection
++        # in the transformer blocks instead of allocating it for every token.
++        t = t.unsqueeze(1)
+@@ -138 +140 @@
+-        bt = t.size(0)
++        bt, time_len = t.shape
+@@ -142 +144 @@
+-                                    t).unflatten(0, (bt, seq_len)).float())
++                                    t).unflatten(0, (bt, time_len)).float())
+@@ -190,2 +192,3 @@
+-    e = torch.chunk(e, get_world_size(), dim=1)[get_rank()]
+-    e0 = torch.chunk(e0, get_world_size(), dim=1)[get_rank()]
++    if time_len > 1:
++        e = torch.chunk(e, get_world_size(), dim=1)[get_rank()]
++        e0 = torch.chunk(e0, get_world_size(), dim=1)[get_rank()]

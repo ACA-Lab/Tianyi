@@ -1397,3 +1397,25 @@ The CPU judges report the mean of the ten VBench I2V dimensions in
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model aisha_wan22_wideview
 ```
+
+### LingBot World Base Cam on MetaX C500
+
+The [Base Cam runner](../../tianyi/platforms/MUXI_C500/lingbot_world_base_cam/README.md)
+uses two cards for each of the 15 image and prompt pairs. It generates
+161 frames at 16 fps with seeds 42–56 and no camera trajectory. The
+evaluator computes the mean of ten VBench I2V dimension scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_base_cam
+```
+
+The [A100 evaluation](../../tianyi/models/lingbot_world_base_cam/README.md)
+uses GPU judges. To compare both sets of videos with the same CPU judges,
+place the A100 run's `inputs/`, `videos/` and `annotations.json` in a separate
+directory on the C500 host. Keep the original GPU scores in the A100 run
+directory.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_base_cam \
+  --score-only --output-dir outputs/lingbot_world_base_cam/a100-clips
+```

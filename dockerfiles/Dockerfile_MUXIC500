@@ -5557,3 +5557,16 @@ cp -a /build-context/sama-inference.patch /tmp/sama-inference.patch &&
         ftfy==6.2.0 wcwidth==0.2.13 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
     && ln -s /opt/tianyi/transformers-4.51/transformers* /opt/tianyi/transformers-4.51/tokenizers* "$root/" )
 INSTALL
+
+ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
+RUN --mount=type=bind,source=lingbot-world-muxic500.patch,target=/tmp/lingbot-world-muxic500.patch \
+    root=/opt/tianyi/lingbot-world \
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-muxic500.patch
