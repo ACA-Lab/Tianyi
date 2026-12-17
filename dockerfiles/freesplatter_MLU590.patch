@@ -1,0 +1,18 @@
+--- a/freesplatter/models/model.py
++++ b/freesplatter/models/model.py
+@@ -33,6 +33 @@
+-        if not use_2dgs:
+-            from .renderer.gaussian_renderer import GaussianRenderer
+-        else:
+-            from .renderer_2dgs.gaussian_renderer import GaussianRenderer
+-        self.gs_renderer = GaussianRenderer(renderer_config=renderer_config)
+-
++        # Pose estimation uses the Gaussian parameters directly.
+--- a/freesplatter/models/transformer.py
++++ b/freesplatter/models/transformer.py
+@@ -7 +6,0 @@
+-import xformers.ops as xops
+@@ -47 +46,2 @@
+-        out = xops.memory_efficient_attention(q, k, v)
++        scores = torch.bmm(q, k.transpose(1, 2)) * (1.0 / math.sqrt(q.shape[-1]))
++        out = torch.bmm(torch.softmax(scores, dim=-1), v)

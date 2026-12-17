@@ -18,14 +18,17 @@ from torchvision.transforms import InterpolationMode, v2
 SOURCE = Path("/opt/tianyi/freesplatter")
 
 
-def load_model():
+def load_model(*, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     torch.set_num_threads(4)
+    if torch.device(device).type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     native = OmegaConf.load(SOURCE / "configs/freesplatter-scene.yaml")
     model = instantiate_from_config(native.model)
     model.load_state_dict(load_file(checkpoint), strict=True)
-    return model.eval().cuda(), config
+    return model.eval().to(device), config
 
 
 def image_tensor(path, size):
@@ -45,7 +48,7 @@ def predict_poses(model, config, images, seed):
     torch.manual_seed(seed)
     cv2.setRNGSeed(seed)
     views = torch.stack([image_tensor(path, config["image_size"]) for path in images])
-    views = views.cuda()
+    views = views.to(model.pp.device)
     gaussians = model.forward_gaussians(views.unsqueeze(0))
     if not torch.isfinite(gaussians).all():
         raise ValueError("FreeSplatter produced non-finite Gaussians")
@@ -61,13 +64,13 @@ def predict_poses(model, config, images, seed):
     return poses.cpu().numpy(), focals.cpu().numpy()
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs=2, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    model, config = load_model()
+    model, config = load_model(device=device)
     poses, focals = predict_poses(model, config, args.images, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, c2w=poses, focals=focals, seed=args.seed)
