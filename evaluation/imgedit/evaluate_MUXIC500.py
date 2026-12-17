@@ -100,6 +100,7 @@ def main(
         "icedit_moe_lora",
         "icedit_normal_lora",
         "spatialedit_16b",
+        "tryon7_kontext_lora",
         "plushie_kontext_lora",
         "flux2_klein_4b_nvfp4_edit",
         "glittering_portrait_kontext_lora",
@@ -306,6 +307,7 @@ def main(
         if args.model in (
             "icedit_normal_lora",
             "spatialedit_16b",
+            "tryon7_kontext_lora",
             "plushie_kontext_lora",
             "flux2_klein_4b_nvfp4_edit",
         ):

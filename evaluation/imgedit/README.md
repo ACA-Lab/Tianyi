@@ -1799,3 +1799,27 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/magicquill/README.md) t
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model magicquill
 ```
+
+### TryOn7 Kontext on MetaX C500
+
+Follow the [TryOn7 setup](../../tianyi/platforms/MUXI_C500/tryon7_kontext_lora/README.md).
+On C500, download the [ImgEdit benchmark](https://huggingface.co/datasets/sysuyy/ImgEdit)
+and generate the 50 edits with the original instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase generate
+```
+
+Copy `outputs/tryon7_kontext_lora/imgedit50_muxic500/` to the same relative
+path on the A100 host. The Judge scores each edit on three dimensions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase score
+```
+
+On a host with both devices, run all three phases together.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora
+```
