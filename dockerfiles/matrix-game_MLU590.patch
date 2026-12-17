@@ -1,0 +1,173 @@
+--- a/parallel_infer.py
++++ b/parallel_infer.py
+@@ -134,4 +134,4 @@
+ def gpu_memory_usage():
+-    free = torch.cuda.mem_get_info()[0] / 1024 ** 3
+-    total = torch.cuda.mem_get_info()[1] / 1024 ** 3
++    free = torch.mlu.mem_get_info()[0] / 1024 ** 3
++    total = torch.mlu.mem_get_info()[1] / 1024 ** 3
+     return [free, total]
+@@ -175,23 +175,5 @@
+
+-        if 1 or args.ulysses_degree > 1 or args.ring_degree > 1:
+-            assert xfuser is not None, "Ulysses Attention and Ring Attention requires xfuser package."
+-            local_rank = int(os.environ['LOCAL_RANK'])
+-            device = torch.device(f"cuda:{local_rank}")
+-            torch.cuda.set_device(local_rank)
+-            dist.init_process_group("nccl")
+-            rank = dist.get_rank()
+-            world_size = dist.get_world_size()
+-            assert world_size == args.ring_degree * args.ulysses_degree, \
+-                "number of GPUs should be equal to ring_degree * ulysses_degree."
+-            init_distributed_environment(rank=rank, world_size=world_size)
+-            initialize_model_parallel(
+-                sequence_parallel_degree=world_size,
+-                ring_degree=args.ring_degree,
+-                ulysses_degree=args.ulysses_degree,
+-            )
+-        else:
+-            rank = 0
+-            world_size = 1
+-            if device is None:
+-                device = "cuda" if torch.cuda.is_available() else "cpu"
++        device = torch.device("mlu:0")
++        torch.mlu.set_device(device)
++        rank, world_size = 0, 1
+
+@@ -208,3 +190,4 @@
+                 pretrained_model_path, dtype=torch.bfloat16)
+-            model = model.to(device)
++            if not args.use_cpu_offload:
++                model = model.to(device)
+             model.requires_grad_(False)
+@@ -324,3 +307,2 @@
+         self.default_negative_prompt = "deformation, a poor composition and deformed video, bad teeth, bad eyes, bad limbs"
+-        parallelize_transformer(self.pipeline)
+
+@@ -477,3 +459,3 @@
+             num_videos_per_prompt=num_videos_per_prompt,
+-            generator=torch.Generator(device="cuda").manual_seed(42),
++            generator=torch.Generator(device=self.device).manual_seed(seeds[0]),
+             data_type=data_type,
+--- a/matrixgame/model_variants/matrixgame_dit_src/motion_module.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/motion_module.py
+@@ -2,3 +2,2 @@
+ from einops import rearrange
+-from flash_attn import flash_attn_func
+ import torch
+@@ -13,3 +12,20 @@
+
+-from xfuser.core.long_ctx_attention import xFuserLongContextAttention
++try:
++    from flash_attn import flash_attn_func
++except ImportError:
++    def flash_attn_func(q, k, v, softmax_scale=None, causal=False):
++        value = F.scaled_dot_product_attention(
++            q.transpose(1, 2),
++            k.transpose(1, 2),
++            v.transpose(1, 2),
++            dropout_p=0.0,
++            is_causal=causal,
++            scale=softmax_scale,
++        )
++        return value.transpose(1, 2)
++
++try:
++    from xfuser.core.long_ctx_attention import xFuserLongContextAttention
++except ImportError:
++    xFuserLongContextAttention = None
+ import torch.distributed as dist
+@@ -167,3 +183,5 @@
+         # self.unpatchify_channels = unpatchify_channels # 16 VAE.config.latent_channels * patch_size ** 2
+-        if dist.get_world_size() > 1:
++        if dist.is_initialized() and dist.get_world_size() > 1:
++            if xFuserLongContextAttention is None:
++                raise RuntimeError("distributed attention requires xFuser")
+             self.hybrid_seq_parallel_attn = xFuserLongContextAttention()
+--- a/matrixgame/model_variants/matrixgame_dit_src/layernorm.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/layernorm.py
+@@ -6,2 +6,3 @@
+ import torch
++import torch.nn.functional as F
+ from torch import Tensor
+@@ -39,3 +40,8 @@
+
+-from apex.normalization.fused_layer_norm import fused_layer_norm
++try:
++    from apex.normalization.fused_layer_norm import fused_layer_norm
++except ImportError:
++    def fused_layer_norm(input, normalized_shape, eps, memory_efficient=False):
++        del memory_efficient
++        return F.layer_norm(input, normalized_shape, None, None, eps)
+
+@@ -167,6 +173,2 @@
+
+-        if not persist_layer_norm and not HAVE_FUSED_LAYER_NORM:
+-            # TODO: Add pytorch only layer norm
+-            raise ValueError(f'Apex must be installed to use FusedLayerNorm.')
+-
+         if isinstance(hidden_size, numbers.Integral):
+@@ -213,2 +215,5 @@
+         weight = self.weight + 1 if self.zero_centered_gamma else self.weight
++
++        if not HAVE_PERSIST_LAYER_NORM and not HAVE_FUSED_LAYER_NORM:
++            return F.layer_norm(input, self.normalized_shape, weight, self.bias, self.eps)
+
+--- a/matrixgame/model_variants/matrixgame_dit_src/posemb_layers.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/posemb_layers.py
+@@ -50,3 +50,3 @@
+         a, b, n = start[i], stop[i], num[i]
+-        g = torch.linspace(a, b, n + 1, dtype=torch.float32, device=torch.cuda.current_device())[:n]
++        g = torch.linspace(a, b, n + 1, dtype=torch.float32, device="mlu:0")[:n]
+         axis_grid.append(g)
+@@ -289,3 +289,3 @@
+     if isinstance(pos, int):
+-        pos = torch.arange(pos, device=torch.cuda.current_device()).float()
++        pos = torch.arange(pos, device="mlu:0").float()
+
+@@ -297,3 +297,3 @@
+     freqs = 1.0 / (
+-        theta ** (torch.arange(0, dim, 2, device=torch.cuda.current_device())[: (dim // 2)].float() / dim)
++        theta ** (torch.arange(0, dim, 2, device="mlu:0")[: (dim // 2)].float() / dim)
+     )  # [D/2]
+--- a/matrixgame/model_variants/matrixgame_dit_src/attenion.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/attenion.py
+@@ -45,3 +45,3 @@
+
+-    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device="cuda")
++    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device=text_mask.device)
+
+@@ -70,3 +70,3 @@
+
+-    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device="cuda")
++    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device=text_mask.device)
+
+@@ -117,2 +117,6 @@
+     """
++    if mode == "flash":
++        from tianyi.platforms.MLU_590.matrix_game.ops import packed_sdpa
++
++        return packed_sdpa(q, k, v, cu_seqlens_q, cu_seqlens_kv)
+     pre_attn_layout, post_attn_layout = MEMORY_LAYOUT[mode]
+--- a/matrixgame/sample/pipeline_matrixgame.py
++++ b/matrixgame/sample/pipeline_matrixgame.py
+@@ -41,3 +41,3 @@
+ )
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.MLU_590.matrix_game.ops import initial_noise
+ from diffusers.pipelines.pipeline_utils import DiffusionPipeline
+@@ -438,3 +438,3 @@
+         if latents is None:
+-            latents = randn_tensor(
++            latents = initial_noise(
+                 shape, generator=generator, device=device, dtype=dtype
+@@ -975,3 +975,3 @@
+                 with torch.autocast(
+-                    device_type="cuda", dtype=target_dtype, enabled=autocast_enabled
++                    device_type=device.type, dtype=target_dtype, enabled=autocast_enabled
+                 ):
+@@ -1066,3 +1066,3 @@
+             with torch.autocast(
+-                device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled
++                device_type=device.type, dtype=vae_dtype, enabled=vae_autocast_enabled
+             ):

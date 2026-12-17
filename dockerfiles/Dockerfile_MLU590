@@ -5750,3 +5750,22 @@ RUN --mount=type=bind,source=sculpt4d_MLU590.patch,target=/tmp/sculpt4d.patch \
         lightning-utilities==0.12.0 torchdiffeq==0.2.5 POT==0.9.5 einops==0.8.2 \
         numpy==1.26.4 scipy==1.14.1 trimesh==4.5.3 opencv-python-headless==4.11.0.86 \
         scikit-image==0.26.0 imageio==2.37.0 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.2.18
+
+ARG MATRIX_GAME_REVISION=51913b2bfa78a6d54de912b8348b1d318f4d36e2
+RUN --mount=type=bind,source=matrix-game_MLU590.patch,target=/tmp/matrix-game.patch \
+    root=/opt/tianyi/matrix-game \
+    && source="Matrix-Game-$MATRIX_GAME_REVISION/Matrix-Game-1" \
+    && idm="$source/GameWorldScore/GameWorld/third_party/IDM" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/Matrix-Game/tar.gz/$MATRIX_GAME_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 "$source/NOTICE" "$source/matrixgame" "$source/config.py" \
+            "$source/parallel_infer.py" "$source/tools/visualize.py" "$source/GameWorldScore/LICENSE" \
+            "$idm/__init__.py" "$idm/IDM_bench.py" "$idm/lib" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/SkyworkAI/Matrix-Game/$MATRIX_GAME_REVISION/LICENSE" -o "$root/LICENSE" \
+    && touch "$root/tools/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/matrix-game.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.47.1 tokenizers==0.21.4 huggingface-hub==0.36.2 accelerate==1.13.0 \
+        loguru==0.7.3 imageio==2.37.4 imageio-ffmpeg==0.6.0 numpy==1.26.4 Pillow==11.0.0 \
+        opencv-python-headless==4.11.0.86 einops==0.8.2 gym==0.26.2 gym3==0.3.3 gym_notices==0.0.8 \
+        attrs==26.1.0 cffi==2.1.1 pycparser==3.11

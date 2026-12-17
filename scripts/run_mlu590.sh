@@ -1602,6 +1602,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --matrix-game|--matrix-game-eval)
+        runtime=(-e HOME=/tmp -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/matrix-game:/opt/tianyi/matrix-game/deps:/opt/tianyi/matrix-game/GameWorldScore:/opt/tianyi/matrix-game/GameWorldScore/GameWorld/third_party/IDM:/workspace)
+        if [ "$1" = --matrix-game-eval ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        fi
+        shift
+        ;;
     --sculpt4d|--sculpt4d-eval)
         runtime=(-e HOME=/tmp -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e TOKENIZERS_PARALLELISM=false
