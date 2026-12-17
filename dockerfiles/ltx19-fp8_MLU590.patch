@@ -1,0 +1,31 @@
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -520,0 +521,2 @@
++        if theta_numerator.device.type == "mlu":
++            t = torch.tensor(t, dtype=theta_numerator.dtype, device="cpu").to(theta_numerator.device)
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -76 +76,2 @@
+-            rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
++            rng_dtype = torch.int32 if value.device.type == "mlu" and dtype == torch.float8_e4m3fn else torch.uint8
++            rng = torch.randint(0, 256, value.size(), dtype=rng_dtype, layout=value.layout, device=value.device, generator=generator).to(torch.uint8)
+--- a/comfy_kitchen/backends/eager/quantization.py
++++ b/comfy_kitchen/backends/eager/quantization.py
+@@ -9,0 +10,2 @@
++
++from tianyi.platforms.MLU_590.fp8 import narrow, widen
+@@ -58,0 +61,2 @@
++    if x.device.type == "mlu" and x.dtype in (torch.float16, torch.bfloat16) and output_type == torch.float8_e4m3fn:
++        return narrow(temp)
+@@ -63,0 +68,2 @@
++    if x.device.type == "mlu" and x.dtype == torch.float8_e4m3fn:
++        return widen(x, output_type) * scale.to(dtype=output_type)
+@@ -71 +77 @@
+-        (abs_x / (2.0 ** (exponent - EXPONENT_BIAS)) - 1.0) * (2**MANTISSA_BITS),
++        (abs_x / (torch.exp2(exponent - EXPONENT_BIAS)) - 1.0) * (2**MANTISSA_BITS),
+@@ -110 +116 @@
+-        (2.0 ** (exponent - EXPONENT_BIAS)) * (1.0 + abs_x),
++        (torch.exp2(exponent - EXPONENT_BIAS)) * (1.0 + abs_x),
+@@ -115,0 +122,2 @@
++    if x.device.type == "mlu" and x.dtype in (torch.float16, torch.bfloat16) and output_type == torch.float8_e4m3fn:
++        return narrow(sign)

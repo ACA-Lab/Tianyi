@@ -5094,6 +5094,17 @@ RUN root=/opt/tianyi/ltx23-dev-fp8 \
         /opt/tianyi/wan22-a14b-int8/numpy* "$root/" \
     && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/custom_nodes/Lightricks-ComfyUI-LTXVideo"
 
+RUN --mount=type=bind,source=ltx19-fp8_MLU590.patch,target=/tmp/ltx19.patch \
+    root=/opt/tianyi/ltx19-fp8 \
+    && cp -al /opt/ComfyUI-0.37 "$root" \
+    && cp --remove-destination /opt/tianyi/ltx23-dev-fp8/comfy/model_management.py "$root/comfy/" \
+    && cp -a /opt/tianyi/ooo-anima/deps/comfy_kitchen "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx19.patch \
+    && mkdir "$root/custom_nodes/LTXVideo" \
+    && nodes=/opt/ComfyUI-LTX/custom_nodes/LTXVideo && cp "$nodes/nodes_registry.py" "$nodes/tiled_vae_decode.py" "$root/custom_nodes/LTXVideo/" \
+    && printf '%s\n' 'from .tiled_vae_decode import LTXVTiledVAEDecode' \
+        'NODE_CLASS_MAPPINGS = {"LTXVTiledVAEDecode": LTXVTiledVAEDecode}' > "$root/custom_nodes/LTXVideo/__init__.py"
+
 ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
 COPY joyai-echo-gguf.env joyai-echo-surgical_MLU590.patch /tmp/
 RUN . /tmp/joyai-echo-gguf.env \

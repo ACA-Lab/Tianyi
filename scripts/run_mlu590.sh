@@ -3863,6 +3863,15 @@ case "${1:-}" in
             -e TOKENIZERS_PARALLELISM=false -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --ltx19-deepzoom)
+        comfy=/opt/tianyi/ltx19-fp8
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TIANYI_COMFY_ROOT="$comfy" -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH="$comfy:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:/workspace")
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift
