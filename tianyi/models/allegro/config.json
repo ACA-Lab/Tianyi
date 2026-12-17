@@ -32,6 +32,6 @@
     "max_sequence_length": 512,
     "num_frames": 88,
     "negative_prompt": "nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit,\nfewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts,\nsignature, watermark, username, blurry.",
-    "clean_caption": false
+    "clean_caption": true
   }
 }

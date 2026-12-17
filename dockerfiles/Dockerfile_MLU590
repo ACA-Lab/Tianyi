@@ -2269,6 +2269,7 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && mkdir "$root/deps" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         ftfy==6.3.1 wcwidth==0.2.14 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/allegro-caption beautifulsoup4==4.12.3 soupsieve==2.6 ftfy==6.3.1 wcwidth==0.2.13 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 

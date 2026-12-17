@@ -2462,6 +2462,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/mocha/syncnet:/opt/tianyi/mocha/syncnet/deps:/opt/tianyi/opencv410:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
         shift
         ;;
+    --allegro-t2v)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/allegro-caption:/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --allegro-ti2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -5332,7 +5340,7 @@ case "${1:-}" in
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-two-threads|--vbench-t2v-four-threads|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)
+    --vbench-t2v|--vbench-t2v-two-threads|--vbench-t2v-four-threads|--vbench-t2v-eight-threads|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)
         tf32=0
         threads=8
         if [[ "$1" == --vbench-t2v-single-thread || "$1" == --vbench-t2v-no-fallback ]]; then
@@ -5351,6 +5359,9 @@ case "${1:-}" in
             runtime+=(-e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2)
         elif [ "$1" = --vbench-t2v-four-threads ]; then
             runtime+=(-e MKL_NUM_THREADS=4)
+        elif [ "$1" = --vbench-t2v-eight-threads ]; then
+            runtime+=(-e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
         fi
         if [ "$1" = --vbench-t2v-no-fallback ]; then
             runtime+=(-e MLU_VISIBLE_DEVICES=0 -e MKL_NUM_THREADS=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
