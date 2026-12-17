@@ -44,6 +44,7 @@ RUNTIMES = {
     "causvid": "--vbench-t2v",
     "cogvideox_disney_3000": "--vbench-cpu",
     "cogvideox_disney_4000": "--vbench-cpu",
+    "cogvideox_fun_v15_5b_inp": "--vbench-cpu",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "contentv_8b": "--vbench-t2v-no-fallback",
     "damo_text_to_video": "--vbench-t2v",

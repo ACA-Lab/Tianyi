@@ -1,4 +1,4 @@
-"""Animate a reference image with CogVideoX-Fun InP on MLU590."""
+"""Generate text- or image-conditioned videos with CogVideoX-Fun InP on MLU590."""
 
 import json
 import sys
@@ -12,8 +12,8 @@ from tianyi.platforms.MLU_590.cogvideox_timesteps import set_time_projection
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def run(model, description, *, resident, frequency_sha256=None):
-    requests = read_requests(description, image_conditioned=True)
+def run(model, description, *, resident, image_conditioned=True, frequency_sha256=None):
+    requests = read_requests(description, image_conditioned=image_conditioned)
     set_precision()
     torch.set_num_threads(8)
     # Load Transformers' T5LayerNorm before VideoX-Fun imports the text encoder.
@@ -29,4 +29,4 @@ def run(model, description, *, resident, frequency_sha256=None):
     if frequency_sha256 is not None:
         set_time_projection(pipe.transformer.time_proj, frequency_sha256)
     pipeline_cogvideox_fun_inpaint.randn_tensor = initial_noise
-    render(pipe, config, requests, image_conditioned=True, device="mlu:0")
+    render(pipe, config, requests, image_conditioned=image_conditioned, device="mlu:0")
