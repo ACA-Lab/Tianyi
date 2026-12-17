@@ -4012,12 +4012,18 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_GGUF=1)
         shift
         ;;
-    --comfy-ltx-distilled-q6|--comfy-ltx-dev-gguf)
+    --comfy-ltx-distilled-q6|--comfy-ltx-dev-gguf|--comfy-ltx-gguf-rope)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_LTX_CNNL_TF32=1
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        if [ "$1" = --comfy-ltx-gguf-rope ]; then
+            runtime+=(-e TIANYI_MLU_LTX_ROPE=1 -e TIANYI_MLU_LTX_CNNL_TF32=0
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OPENBLAS_NUM_THREADS=1)
+        else
+            runtime+=(-e TIANYI_MLU_LTX_CNNL_TF32=1)
+        fi
         shift
         ;;
     --comfy-ltx-10eros|--comfy-ltx-quants|--comfy-hunyuan-rapid|--comfy-sulphur|--comfy-ltx-storyboard)

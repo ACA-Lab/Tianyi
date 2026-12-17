@@ -38,10 +38,10 @@ def prepare_gguf_server(work, config):
     headless_server(work, config)
 
 
-def prepare_ancestral_gguf_server(work, config):
+def prepare_ancestral_gguf_server(work, config, *, nodes="ltx_ancestral_nodes.py"):
     prepare_gguf_server(work, config)
     (work / "custom_nodes" / "ltx_sampling.py").symlink_to(
-        Path(__file__).with_name("ltx_ancestral_nodes.py")
+        Path(__file__).with_name(nodes)
     )
 
 
