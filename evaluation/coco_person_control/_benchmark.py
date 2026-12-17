@@ -19,7 +19,7 @@ def main():
         config = json.loads(
             Path("tianyi/models", args.model, "config.json").read_text()
         )
-        prepare_cases(output, config, config["condition"])
+        prepare_cases(output, config, config.get("condition", "canny"))
     elif args.stage == "requests":
         with requests.open("w") as stream:
             for index, row in enumerate(captions()):
@@ -32,10 +32,12 @@ def main():
                     "seed": 42 + index,
                     "output": f"/outputs/images/{name}",
                 }
+                if args.model == "xinsir_canny_sdxl":
+                    request["condition"] = request["image"]
                 stream.write(json.dumps(request) + "\n")
     else:
         cases = [json.loads(line) for line in requests.read_text().splitlines()]
-        result = measure(cases, output, score_edges=False)
+        result = measure(cases, output, score_edges=args.model == "xinsir_canny_sdxl")
         (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))
 

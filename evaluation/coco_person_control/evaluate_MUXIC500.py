@@ -19,6 +19,7 @@ def main():
             "diffusers_depth_sdxl",
             "diffusers_zoe_depth_sdxl",
             "xinsir_openpose_sdxl",
+            "xinsir_canny_sdxl",
             "xinsir_union_sdxl",
         ],
     )
@@ -61,7 +62,10 @@ def main():
         "TIANYI_MUXI_OMP_NUM_THREADS": "6",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
-    if args.model == "xinsir_openpose_sdxl" and args.conditions_dir is None:
+    if (
+        args.model in {"xinsir_canny_sdxl", "xinsir_openpose_sdxl"}
+        and args.conditions_dir is None
+    ):
         subprocess.run(
             [runner, "--cpu", "-m", BENCHMARK, "prepare", args.model],
             env=env,

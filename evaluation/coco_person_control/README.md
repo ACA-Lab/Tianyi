@@ -100,3 +100,18 @@ between each generated image and its original caption.
 python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
   --model xinsir_union_sdxl --conditions-dir /path/to/conditions
 ```
+
+## Xinsir Canny ControlNet SDXL on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/xinsir_canny_sdxl/README.md)
+downloads the COCO 2014 validation images and annotations, extracts Canny
+maps on CPU and generates 100 images with seeds 42–141. To reuse existing
+maps, pass `--conditions-dir /path/to/conditions`.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 --model xinsir_canny_sdxl
+```
+
+The evaluator writes per-image CLIP cosine and one-pixel Canny F1 to
+`samples.jsonl` and their means to `metrics.json` under
+`outputs/xinsir_canny_sdxl/coco_person_control_muxic500/`.
