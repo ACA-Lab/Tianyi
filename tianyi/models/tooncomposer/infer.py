@@ -13,7 +13,7 @@ MODEL_REVISION = "a166c2c0f0755af6b1876586739e818e92e5c44f"
 WAN_REVISION = "6b73f84e66371cdfe870c72acd6826e1d61cf279"
 
 
-def load_model():
+def load_model(device="cuda"):
     model_dir = Path(
         snapshot_download(
             "TencentARC/ToonComposer",
@@ -34,17 +34,19 @@ def load_model():
         model_root=model_root, checkpoint_path=str(model_dir / "480p/tooncomposer.ckpt")
     )
     model = ToonComposer(**config).eval()
-    model.pipe.device = "cuda"
+    model.pipe.device = device
     model.pipe.enable_vram_management(num_persistent_param_in_dit=0)
     # The VRAM manager wraps modules, so it leaves this bare parameter on the CPU.
     identifier = model.pipe.dit.sequence_cond_identifier
-    identifier.data = identifier.data.to(device="cuda", dtype=model.pipe.torch_dtype)
+    identifier.data = identifier.data.to(device=device, dtype=model.pipe.torch_dtype)
     return model
 
 
-def condition_video(keyframes, num_frames, height, width, sketch=False):
-    video = torch.zeros((1, 3, num_frames, height, width), device="cuda")
-    mask = torch.zeros((1, num_frames), device="cuda")
+def condition_video(
+    keyframes, num_frames, height, width, sketch=False, *, device="cuda"
+):
+    video = torch.zeros((1, 3, num_frames, height, width), device=device)
+    mask = torch.zeros((1, num_frames), device=device)
     for frame, path in keyframes:
         with Image.open(path) as image:
             pixels = np.array(image.convert("RGB"))
@@ -58,7 +60,7 @@ def condition_video(keyframes, num_frames, height, width, sketch=False):
             else (int(h * (width / w)), width)
         )
         tensor = F.interpolate(
-            tensor[None].to("cuda"), size=(new_h, new_w), mode="bilinear"
+            tensor[None].to(device), size=(new_h, new_w), mode="bilinear"
         )
         top, left = (new_h - height) // 2, (new_w - width) // 2
         video[:, :, frame] = tensor[:, :, top : top + height, left : left + width]
@@ -83,10 +85,15 @@ def generate(model, image, sketches, prompt, seed, output_dir, num_frames=33):
         raise ValueError(
             "Use 4n+1 frames and distinct sketch indices within the video."
         )
-    rgb, rgb_mask = condition_video([(0, image)], num_frames, height, width)
-    ink, ink_mask = condition_video(sketches, num_frames, height, width, sketch=True)
+    device = model.pipe.device
+    rgb, rgb_mask = condition_video(
+        [(0, image)], num_frames, height, width, device=device
+    )
+    ink, ink_mask = condition_video(
+        sketches, num_frames, height, width, sketch=True, device=device
+    )
     dtype = model.pipe.torch_dtype
-    with torch.inference_mode(), torch.autocast("cuda", dtype=dtype):
+    with torch.inference_mode(), torch.autocast(device, dtype=dtype):
         generated = model.pipe(
             prompt=[prompt],
             negative_prompt=[model.negative_prompt],
@@ -103,7 +110,7 @@ def generate(model, image, sketches, prompt, seed, output_dir, num_frames=33):
             input_condition_video_sketch=ink.to(dtype),
             input_condition_preserved_mask_sketch=ink_mask.to(dtype),
             sketch_local_mask=torch.ones(
-                (1, 1, num_frames, height, width), device="cuda", dtype=dtype
+                (1, 1, num_frames, height, width), device=device, dtype=dtype
             ),
         )
     frames = model.pipe.tensor2video(generated[0].cpu())
@@ -121,7 +128,7 @@ def generate(model, image, sketches, prompt, seed, output_dir, num_frames=33):
         frames[index].save(output_dir / f"frame_{index:02d}.png")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(
         description="Generate a ToonComposer clip from an RGB frame and timed sketches."
     )
@@ -161,7 +168,7 @@ def main():
                 num_frames=args.num_frames,
             )
         ]
-    model = load_model()
+    model = load_model(device)
     for request in requests:
         generate(model, **request)
 

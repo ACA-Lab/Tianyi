@@ -4056,6 +4056,22 @@ RUN --mount=type=bind,source=stepvideo-t2v_MLU590.patch,target=/tmp/stepvideo-t2
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/stepvideo-xfuser.patch
 
 ARG MOCHA_DEMO_REVISION=7cb2420a055f9380d03f63ef366c5c5f03171bdb
+ARG TOONCOMPOSER_REVISION=53dc3df95eca4f6a2e3e4c9dea0160a339b12f1c
+RUN --mount=type=bind,source=tooncomposer-a100.patch,target=/tmp/tooncomposer-a100.patch \
+    --mount=type=bind,source=tooncomposer_MLU590.patch,target=/tmp/tooncomposer-mlu.patch \
+    root=/opt/tianyi/tooncomposer && source="ToonComposer-$TOONCOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/ToonComposer/tar.gz/$TOONCOMPOSER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/tooncomposer.py" \
+            "$source/model" "$source/pipeline" "$source/scheduler" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tooncomposer-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tooncomposer-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffsynth==1.1.7 \
+    && cd "$root/diffsynth" \
+    && for file in __init__.py models/__init__.py pipelines/__init__.py prompters/__init__.py; do : > "$file"; done \
+    && sed -i '1cfrom __future__ import annotations' prompters/base_prompter.py \
+    && sed -i 's/torch\.cuda\.empty_cache()/torch.mlu.empty_cache()/' pipelines/base.py
+
 ARG LIVE_AVATAR_REVISION=c3c47d031d8bf3247428333c1fe610579c71a551
 RUN --mount=type=bind,source=live-avatar-a100.patch,target=/tmp/live-avatar-a100.patch \
     --mount=type=bind,source=live-avatar_MLU590.patch,target=/tmp/live-avatar-mlu.patch \

@@ -2402,6 +2402,12 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
+    --tooncomposer)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/tooncomposer:/workspace)
+        shift
+        ;;
     --terra-4m)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e JAX_PLATFORMS=cpu
