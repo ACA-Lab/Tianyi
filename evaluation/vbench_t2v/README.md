@@ -1771,3 +1771,15 @@ from each clip and reports the mean across 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_abandoned_places
 ```
+
+### Flow Oil Wan 14B on MetaX C500
+
+The [two-card runner](../../tianyi/platforms/MUXI_C500/flow_oil_wan14b/README.md)
+generates 15 clips at 832 × 480. Seeds 42 and 43 use uncached T5 embeddings.
+The next 13 prompts reuse the negative prompt embedding in a fresh process.
+The CPU scorer averages 16 VBench dimensions. Compare this result with the
+832 × 480 A100 run. The earlier A100 example used 480 × 320.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model flow_oil_wan14b
+```

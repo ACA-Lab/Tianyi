@@ -114,6 +114,7 @@ FRAMES = {
     "remade_zoom_call": 29,
     "remade_pov_driving": 29,
     "remade_abandoned_places": 33,
+    "flow_oil_wan14b": 9,
     "remade_eye_close_up": 33,
     "remade_pixar": 33,
     "remade_vintage_vhs": 29,
@@ -432,6 +433,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_zoom_call",
         "remade_pov_driving",
         "remade_abandoned_places",
+        "flow_oil_wan14b",
         "remade_eye_close_up",
         "remade_pixar",
         "remade_vintage_vhs",
@@ -519,6 +521,10 @@ def evaluate_variant(model, output, score_only, variant=None):
     }:
         config = ROOT / "tianyi/models" / model / "config.json"
         options = json.loads(config.read_text())
+    if model == "flow_oil_wan14b":
+        options["vbench_metric"] = (
+            "vbench_macro_mean_16dims_T2V_proxy_15prompts_9f_832x480_12step"
+        )
     metric = options.get("vbench_metric", METRICS.get(model))
     cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
     if not score_only:
@@ -538,7 +544,17 @@ def evaluate_variant(model, output, score_only, variant=None):
         write_requests(
             output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
         )
-        if model in {
+        if model == "flow_oil_wan14b":
+            # The first two seeds use uncached T5 in a separate process group.
+            rows = (output / "requests.jsonl").read_text().splitlines(keepends=True)
+            for name, batch in (("first", rows[:2]), ("remaining", rows[2:])):
+                (output / f"{name}.jsonl").write_text("".join(batch))
+                subprocess.run(
+                    [launcher, "--requests", f"/outputs/{name}.jsonl"],
+                    env=env,
+                    check=True,
+                )
+        elif model in {
             "hunyuan_video_t2v_q4_k_m",
             "ltx2_fluid_burst",
             "scrappy_pixar_toon",
