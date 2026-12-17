@@ -4592,3 +4592,13 @@ uses the A100 two-card layout and CPU seeds 42–141. Score the first
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lite_8b_alpha
 ```
+
+### Chroma1 HD on MetaX C500
+
+The [Chroma1 HD runner](../../tianyi/platforms/MUXI_C500/chroma1_hd/README.md)
+uses the A100 two-card layout and CPU seeds 42–141. Score the first
+100 prompts using the mean of single-object and two-object accuracy.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_hd
+```
