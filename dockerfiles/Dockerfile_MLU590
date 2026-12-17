@@ -5925,4 +5925,5 @@ RUN --mount=type=bind,source=dreamx-world_MLU590.patch,target=/tmp/dreamx-world.
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs/wan2.2' '*/models' '*/pipeline' '*/utils' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/dreamx-world.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 peft==0.17.1 huggingface-hub==0.36.2 \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
