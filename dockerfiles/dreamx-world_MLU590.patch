@@ -1,0 +1,81 @@
+--- a/models/wan_transformer3d.py
++++ b/models/wan_transformer3d.py
+@@ -15 +15 @@
+-import torch.cuda.amp as amp
++from tianyi.platforms.MLU_590.dreamx_world_5b_cam.time_embedding import project_time
+@@ -25,6 +24,0 @@
+-# for inference only
+-from dist import (get_sequence_parallel_rank,
+-                    get_sequence_parallel_world_size, get_sp_group,
+-                    usp_attn_forward, sp_prope_forward,
+-                    )
+-
+@@ -40 +34,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+@@ -46,4 +41,4 @@
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@torch.autocast("mlu", enabled=False)
+@@ -60 +55 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -62,0 +58,3 @@
++    # Keep the author’s complex128 frequencies and rotation on CPU.
++    device = x.device
++    x, grid_sizes = x.cpu(), grid_sizes.cpu()
+@@ -89 +87 @@
+-    return torch.stack(output).to(x.dtype)
++    return torch.stack(output).to(x.dtype).to(device)
+@@ -742,17 +739,0 @@
+-    def enable_multi_gpus_inference(self,):
+-        self.sp_world_size = get_sequence_parallel_world_size()
+-        self.sp_world_rank = get_sequence_parallel_rank()
+-        self.all_gather = get_sp_group().all_gather
+-        self.sp_group = None # None for inference
+-
+-        # For RoPE self-attention.
+-        for block in self.blocks:
+-            block.self_attn.forward = types.MethodType(
+-                usp_attn_forward, block.self_attn)
+-
+-            # For PRoPE parallel branch (cam_self_attn).
+-            if hasattr(block, 'cam_self_attn'):
+-                block.cam_self_attn.forward = types.MethodType(
+-                    sp_prope_forward, block.cam_self_attn)
+-
+-    # @cfg_skip()
+@@ -794,2 +774,0 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
+@@ -820 +799 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -829 +808 @@
+-                e = self.time_embedding(
++                e = project_time(self.time_embedding,
+@@ -832 +811 @@
+-                e0 = self.time_projection(e).unflatten(2, (6, self.dim))
++                e0 = project_time(self.time_projection, e).unflatten(2, (6, self.dim))
+@@ -834 +813 @@
+-                e = self.time_embedding(
++                e = project_time(self.time_embedding,
+@@ -836 +815 @@
+-                e0 = self.time_projection(e).unflatten(1, (6, self.dim))
++                e0 = project_time(self.time_projection, e).unflatten(1, (6, self.dim))
+--- a/models/attention_utils.py
++++ b/models/attention_utils.py
+@@ -73 +73 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'mlu' and q.size(-1) <= 256
+--- a/pipeline/pipeline_dreamxworld.py
++++ b/pipeline/pipeline_dreamxworld.py
+@@ -792 +792 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast("mlu", dtype=weight_dtype), torch.mlu.device(device):

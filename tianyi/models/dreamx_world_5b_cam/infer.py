@@ -8,7 +8,7 @@ from tianyi.models.video_diffusion import read_requests, write_rounded_video
 SOURCE_CONFIG = Path("/opt/tianyi/dreamx-world/configs/wan2.2/wan_ti2v_5b.yaml")
 
 
-def load_pipeline(recipe):
+def load_pipeline(recipe, *, device="cuda"):
     import torch
     from diffusers import FlowMatchEulerDiscreteScheduler
     from huggingface_hub import snapshot_download
@@ -53,7 +53,7 @@ def load_pipeline(recipe):
         text_encoder=text_encoder,
         scheduler=scheduler,
     )
-    pipeline.enable_model_cpu_offload(device="cuda")
+    pipeline.enable_model_cpu_offload(device=device)
     return pipeline, transformer_config.get("boundary", 0.875)
 
 
@@ -70,12 +70,12 @@ def camera_input(inference, camera):
     return camera
 
 
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__, image_conditioned=True)
     import torch
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipeline, boundary = load_pipeline(config)
+    pipeline, boundary = load_pipeline(config, device=device)
     camera = camera_input(config["inference"], config["camera"])
     for request in requests:
         with torch.no_grad():

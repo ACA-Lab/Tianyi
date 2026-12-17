@@ -5916,3 +5916,13 @@ RUN root=/opt/tianyi/instantx-flux-ip-adapter \
     && for file in attention_processor.py infer_flux_ipa_siglip.py pipeline_flux_ipa.py transformer_flux.py; do \
         curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
     done
+
+ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
+RUN --mount=type=bind,source=dreamx-world_MLU590.patch,target=/tmp/dreamx-world.patch \
+    root=/opt/tianyi/dreamx-world \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs/wan2.2' '*/models' '*/pipeline' '*/utils' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/dreamx-world.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
