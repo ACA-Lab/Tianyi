@@ -2967,6 +2967,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/imgedit-slow:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --ltx097-pose)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        shift
+        ;;
     --ltx-pose-guides)
         devices=()
         runtime=(-e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8

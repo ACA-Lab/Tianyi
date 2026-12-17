@@ -17,12 +17,13 @@ def frequencies(name, digest):
     return torch.frombuffer(bytearray(data), dtype=torch.float32)
 
 
-def install_embeddings(model):
+def install_embeddings(model, *, inner_dim=2048):
     time = frequencies("freq256.f32", FREQUENCY_SHA256[256])
-    grid = frequencies(
-        "ltxv2048.f32",
-        "2f8a34c810b856448466cf8760fccab12ce52ac9acd81a042ab02ef8137673e9",
-    )
+    digests = {
+        2048: "2f8a34c810b856448466cf8760fccab12ce52ac9acd81a042ab02ef8137673e9",
+        4096: "1a774836324c20131276748c647fd4bb9f0be5303e1e7d9f29b8b23ef678a3c4",
+    }
+    grid = frequencies(f"ltxv{inner_dim}.f32", digests[inner_dim])
     original_time = model.get_timestep_embedding
     original_grid = model.generate_freq_grid_pytorch
 
@@ -49,21 +50,23 @@ def install_embeddings(model):
             timesteps.device
         )
 
-    def rotary_grid(theta, axes, inner_dim, device):
-        if (theta, axes, inner_dim) == (10000, 3, 2048):
+    def rotary_grid(theta, axes, width, device):
+        if (theta, axes, width) == (10000, 3, inner_dim):
             return grid.to(device)
-        return original_grid(theta, axes, inner_dim, device)
+        return original_grid(theta, axes, width, device)
 
     model.get_timestep_embedding = embedding
     model.generate_freq_grid_pytorch = rotary_grid
 
 
-def tiled_attention(query, key, value, mask):
-    # A100 visits the last 128 keys first and rounds probabilities before PV.
+def tiled_attention(query, key, value, mask, tile=128):
+    # A100 visits the last key tile first and rounds probabilities before PV.
     q, k, v = (x.flatten(0, 1).float() for x in (query, key, value))
     maximum = total = result = None
-    for start in reversed(range(0, k.shape[1], 128)):
-        scores = torch.bmm(q, k[:, start : start + 128].transpose(1, 2)) * 0.125
+    for start in reversed(range(0, k.shape[1], tile)):
+        scores = torch.bmm(q, k[:, start : start + tile].transpose(1, 2)) * (
+            query.size(-1) ** -0.5
+        )
         if mask is not None:
             scores.view(*query.shape[:3], 128).add_(mask.float())
         peak = scores.amax(-1, keepdim=True)
@@ -74,7 +77,7 @@ def tiled_attention(query, key, value, mask):
             total.mul_(factor)
         weights = scores.sub_(peak).exp_()
         mass = weights.sum(-1, keepdim=True)
-        block = torch.bmm(weights.bfloat16().float(), v[:, start : start + 128])
+        block = torch.bmm(weights.bfloat16().float(), v[:, start : start + tile])
         if maximum is None:
             result, total = block, mass
         else:
@@ -84,7 +87,7 @@ def tiled_attention(query, key, value, mask):
     return result.div_(total).bfloat16().view_as(query)
 
 
-def install_attention():
+def install_attention(*, shape=(32, 4992, 64), tile=128):
     original = F.scaled_dot_product_attention
 
     def attention(q, k, v, *args, **kwargs):
@@ -92,7 +95,7 @@ def install_attention():
         if (
             q.device.type == "mlu"
             and q.dtype == torch.bfloat16
-            and q.shape[1:] == (32, 4992, 64)
+            and q.shape[1:] == shape
             and k.shape == v.shape
             and not args
             and kwargs.keys() <= {"attn_mask", "dropout_p", "is_causal"}
@@ -100,7 +103,7 @@ def install_attention():
             and not kwargs.get("is_causal")
         ):
             if k.shape == q.shape and mask is None:
-                return tiled_attention(q, k, v, None)
+                return tiled_attention(q, k, v, None, tile)
             if k.size(2) == 128 and mask is not None:
                 return tiled_attention(q, k, v, mask)
         return original(q, k, v, *args, **kwargs)
