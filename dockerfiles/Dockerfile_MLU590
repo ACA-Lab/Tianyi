@@ -5769,3 +5769,7 @@ RUN --mount=type=bind,source=matrix-game_MLU590.patch,target=/tmp/matrix-game.pa
         loguru==0.7.3 imageio==2.37.4 imageio-ffmpeg==0.6.0 numpy==1.26.4 Pillow==11.0.0 \
         opencv-python-headless==4.11.0.86 einops==0.8.2 gym==0.26.2 gym3==0.3.3 gym_notices==0.0.8 \
         attrs==26.1.0 cffi==2.1.1 pycparser==3.11
+
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
+    torchmetrics==1.7.2 lightning-utilities==0.15.2 huggingface-hub==0.36.2 \
+    transformers==4.51.3 tokenizers==0.21.4 Pillow==11.0.0 numpy==1.26.4

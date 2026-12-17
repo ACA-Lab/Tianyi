@@ -1602,6 +1602,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --lucy-edit|--fivebench)
+        deps=/opt/tianyi/wan21-longcat:/opt/tianyi/hypermotion/deps
+        if [ "$1" = --fivebench ]; then
+            deps="/opt/tianyi/fivebench:$deps"
+        fi
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e OMP_NUM_THREADS=6 -e TOKENIZERS_PARALLELISM=false -e PYTHONPATH="$deps:/workspace")
+        shift
+        ;;
     --matrix-game|--matrix-game-eval)
         runtime=(-e HOME=/tmp -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e TOKENIZERS_PARALLELISM=false
