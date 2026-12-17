@@ -4615,7 +4615,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-flux2-lcs|--pixelsmile)
+    --scail2-prepare)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/scail2-sat/deps:/workspace)
+        shift
+        ;;
+    --comfy-flux2-lcs|--pixelsmile|--scail2-sat)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
             echo "MLU_CARDS must contain two distinct card indices" >&2
@@ -4629,7 +4637,15 @@ case "${1:-}" in
             logical=$((logical + 1))
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1)
-        if [ "$1" = --pixelsmile ]; then
+        if [ "$1" = --scail2-sat ]; then
+            runtime+=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+                -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+                -e SCAIL2_COMPONENT_OFFLOAD=1 -e SCAIL2_SLICE_FULL_CHECKPOINT=1
+                -e SCAIL2_CHECKPOINT_MMAP=1 -e SCAIL2_INFERENCE_NO_TRAINING_IMPORT=1
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH=/opt/tianyi/scail2-sat:/opt/tianyi/scail2-sat/deps:/workspace)
+        elif [ "$1" = --pixelsmile ]; then
             runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0
                 -e PYTHONPATH=/opt/tianyi/pixelsmile/pixelsmile:/opt/tianyi/joyai-image-edit:/workspace)
         else
@@ -5683,7 +5699,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-i2v-native-warp|--vbench-i2v-clip|--vbench-i2v-gather-5d|--vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
+    --vbench-i2v-cpu-border|--vbench-i2v-native-warp|--vbench-i2v-clip|--vbench-i2v-gather-5d|--vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -5691,7 +5707,9 @@ case "${1:-}" in
         if [ "$1" = --vbench-i2v-gather-5d ]; then
             runtime+=(-e TIANYI_VBENCH_GATHER_5D=1 -e TIANYI_VBENCH_CLAMP_4D)
         fi
-        if [ "$1" = --vbench-i2v-native-warp ]; then
+        if [ "$1" = --vbench-i2v-cpu-border ]; then
+            runtime+=(-e TIANYI_VBENCH_CPU_BORDER=1)
+        elif [ "$1" = --vbench-i2v-native-warp ]; then
             runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1)
         elif [ "$1" = --vbench-i2v-clip ]; then
             runtime+=(-e TIANYI_VBENCH_I2V_CLIP=1 -e TIANYI_VBENCH_LEGACY_RESIZE=1)

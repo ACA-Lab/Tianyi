@@ -1,0 +1,284 @@
+{
+  "dataset": {
+    "repo_id": "MCG-NJU/X-Dance",
+    "revision": "da23eb05841d22367d69505bc8deb42a9e9f181f",
+    "repo_type": "dataset"
+  },
+  "dimensions": [
+    "i2v_subject",
+    "i2v_background",
+    "camera_motion",
+    "subject_consistency",
+    "background_consistency",
+    "aesthetic_quality",
+    "imaging_quality",
+    "temporal_flickering",
+    "motion_smoothness",
+    "dynamic_degree"
+  ],
+  "files": {
+    "Ref-Cartoon-Movie/00006.png": "faaadcb01c004def081bbfabd449f893c5aded7bc1491c979063672fe5f1948b",
+    "Ref-Cartoon-Movie/00007.png": "e32f1840218055eb7d23edfcfc7e7647e8ed53695497509008cb5caeb00a97f2",
+    "Ref-Cartoon-Movie/00009.png": "4a2fac64bb28fc65a074fa2d48087640661dda9e3d55e3cb8d2ecc24ecdaf5c7",
+    "Ref-Cartoon-Movie/00011.png": "0a772b73eb11fcc9062e4c3824f52177852a3b293cd75ec4a9275e4c88868b45",
+    "Ref-Cartoon-Movie/00013.png": "edc6dd1aee6f0139e3e11ad49aaabf376feb6d016dcedd9d896db921edea0db9",
+    "Ref-Cartoon-Movie/00014.png": "fcfdf1bdaf5a6b59e857ced2076e45e350ef967f3ea0fe256d15eb129e46d21d",
+    "Ref-Cartoon-Movie/00015.png": "e72f5275aea3aaa129720dd26d079265b081158f3869494c2f107e67d9006ff1",
+    "Ref-Cartoon-Movie/00018.png": "55fdeca69482eddbf8cbf812d83267a646e73ef69cbf12bfa6faee489cfe9240",
+    "Ref-Female-Upper-Body/00001.png": "8bfc9b5f0b98f4186da7357cc0ea417f85f3b61aa725879ac9e1cd2e9dc2b4c7",
+    "Ref-Female-Upper-Body/00004.png": "52d8c11ff4c5cd97f9fd7f0fe8222d49c479cf3640ce73649cc924610fd56270",
+    "Ref-Female-Upper-Body/00006.png": "7f6c06ccf17ba6304f06c15de4cc50ec8de32d8a4c5ab4d093ff15bc893f4668",
+    "Ref-Female-Upper-Body/00009.png": "d2eb5a8ecdd13dbdb1ec4ff66cc4ebf05f7422db3a3dc11b3b95825aa2fb9496",
+    "Ref-Female-Whole-Body/00002.png": "693132129ec96a208740901425b1687243e96e31a47cae68756c048a2b25311d",
+    "Ref-Male-Upper-Body/00003.png": "1299a6d17b945954b01ff87319fbf0cb748dd828f6adf2052a7da1381bd09f38",
+    "Ref-Male-Whole-Body/00001.png": "5d8e6253b9dd737422c21ec15b70a0d1a142621bd16ad3b5318add3e7e05261d",
+    "Video-Complex/00001/pose.mp4": "a077dc825739ce8b457025e5de40224c17f92fc7d50d9bec84346820ef92cf3c",
+    "Video-Complex/00001/prompt.txt": "9fad80623cdbd0597b9fda24aacc3be5675139ee8a74b206a3ce1436e1fd7345",
+    "Video-Complex/00001/video.mp4": "0faefdf6829bccc1b4aca586afb630412d6be467c27c08975959656759ef803f",
+    "Video-Complex/00002/pose.mp4": "59825357d2da24f6ab323360017a6197186ed8d27981afdd18cc0a72f98415bc",
+    "Video-Complex/00002/prompt.txt": "28534b0886aad8642ea79a5498cb8877369799a8e510cad436438a8e96e93ca4",
+    "Video-Complex/00002/video.mp4": "448fa9b1bdcf42c7053a5b0e3e1feedf1226f319eaab19af25a28169f556c949",
+    "Video-Complex/00003/pose.mp4": "a385da67e0b0221800d3bfe9f3a84151f81162a9e56237c87e7d4b9415f9a8e7",
+    "Video-Complex/00003/prompt.txt": "65a77438067b3e9748f385fb3ada7c458e54aee85d8c88585ddb5025b34dcb6b",
+    "Video-Complex/00003/video.mp4": "643d99e4de0b2decbde297fba231f2a87e402415ca5a0eeb0982151835957174",
+    "Video-Complex/00004/pose.mp4": "b31a64f0fec12d9bac3e7a38f7263b3d9f5de4bb50db92abe521f04933c585e4",
+    "Video-Complex/00004/prompt.txt": "e5c52b110276002ab96f54b019de56b7e68cd8d95f92a288340ef2f3c503343d",
+    "Video-Complex/00004/video.mp4": "7dab74e0014e10a9d2c3cba4cde503732b6e7e98936111ccc52defe9437bb5c0",
+    "Video-Complex/00005/pose.mp4": "23bdf2ce67b69a69208fca38296dce5ca35c1d12e9ec2de08bfde38beb06a7ac",
+    "Video-Complex/00005/prompt.txt": "a506146d81cda9a912ff3e73c2697de6937af44f8141dbd8ac7ef43f3ef4c743",
+    "Video-Complex/00005/video.mp4": "86a289def802ddc05f34399f5a1b0c7fae1a3e7e4ee6c08dd79839367df4bea7",
+    "Video-Complex/00006/pose.mp4": "ab600da709f6019d501784b74b224692de468f48f061db7e46c36ba63e1c30c5",
+    "Video-Complex/00006/prompt.txt": "14a992f81fa6058a357073f099df057b68094ed79f0cc864d958bb8b514f2e0d",
+    "Video-Complex/00006/video.mp4": "fd9f0443109f61484d2ce1bb91f02d45486131d4cdbfde035339d4d1dea1e609",
+    "Video-Complex/00007/pose.mp4": "b0cd10dc9d012cf7ca86ad0cf850b89a97f04a91ae085e55b9eccc303a42e21c",
+    "Video-Complex/00007/prompt.txt": "ce54f03192379c926846b8c9a118c9adddb3815a864edb21afe76998b0a0b4db",
+    "Video-Complex/00007/video.mp4": "d752565dd25a8c3987c2f8331faba93a1115bbf84d4b9fe6b805c29361988408",
+    "Video-Complex/00008/pose.mp4": "2767362c354c029a0b2111c45e3353f5aa3a89c1288e3308488808956ff26f35",
+    "Video-Complex/00008/prompt.txt": "8a1a322b3ea0ab4eb43d13c25afadf553ca9a4f1855d438c122fb5eb34491bbc",
+    "Video-Complex/00008/video.mp4": "ab50881d08c33ebc0c8a41ba4a1ae3949c7aecd1c3f2b19aea7a2804dcfde691",
+    "Video-Simple/00001/pose.mp4": "1d9522f6c6ba8b1ea6bca12a9fc24a8b195873526164061bead13338a48c498a",
+    "Video-Simple/00001/prompt.txt": "38831b4abdecb68c496881de0597d7b06ca4cd9e4da4fdc20109c8192390140f",
+    "Video-Simple/00001/video.mp4": "96567a61946db731a03d9bca94f06ea732ef5b5120935baf851cfc7e32cdab8e",
+    "Video-Simple/00002/pose.mp4": "04f7217dcb06b67ad49d494817d62b80afcbb8741415fe1e70d474d29a15e740",
+    "Video-Simple/00002/prompt.txt": "3a3b1a94d5becd4020f1ffd9fc8a0a86eeed3013722a8427f3612cfb3d7cf61e",
+    "Video-Simple/00002/video.mp4": "4ebd62ead7acf0da64b94defb70b2f421893227d84916b5e2c259be74b541417",
+    "Video-Simple/00003/pose.mp4": "fdb24679854c1d510e32878a7ce1af05e201bd011ac56af4844c8967ad8b185f",
+    "Video-Simple/00003/prompt.txt": "9aa1d645c95bc695a9ccd877bf7a4797f7c897000a13d03b4e4fdbbed60f5c2c",
+    "Video-Simple/00003/video.mp4": "96dfcc596dc19a802b8a7b39ff4e6f77d4c624866a54081b839b28ed97f0ded7",
+    "Video-Simple/00004/pose.mp4": "858db1cb236fb13f22b6a7593ca9f5f24c44d5c8195ee7184f583e7b05eb1a34",
+    "Video-Simple/00004/prompt.txt": "2a4cb799ee686961d8889c3b1b111f221a8469af1248bcb63d65145680738300",
+    "Video-Simple/00004/video.mp4": "b0aa9ca72296d353a712b34164d83e090e2d4144741fdd25ed45c85530c8ad6c"
+  },
+  "fixtures": [
+    {
+      "fixture_id": "xdance-b2-00",
+      "source_manifest_row": 0,
+      "seed": 42,
+      "image_name": "xdance-b2-00.png",
+      "prompt": "A person stands in a room, facing the camera, performing a series of expressive hand and arm gestures. The performance begins with hands slightly raised, then one hand is brought to the chest, followed by pointing upward with both index fingers. One arm is raised high, transitioning into a waving motion with the right hand, continuing with fluid, rhythmic movements—swaying arms side to side, clapping hands above the head, and moving arms in circular motions. Movements are deliberate and coordinated, suggesting a dance or performance routine, with a consistent, upright posture and engaged expression throughout.",
+      "video_alias": "camera static xdance-b2-00",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00013.png",
+        "driving_video": "Video-Complex/00001/video.mp4",
+        "pose_video": "Video-Complex/00001/pose.mp4",
+        "prompt_file": "Video-Complex/00001/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-01",
+      "source_manifest_row": 1,
+      "seed": 43,
+      "image_name": "xdance-b2-01.png",
+      "prompt": "A person performs a lively, rhythmic dance routine on a rooftop under a clear blue sky. Moving with energy and confidence, weight shifts from side to side while arms extend in expressive, flowing gestures—sometimes raised above the head, sometimes swept outward. Movements remain fluid and coordinated, emphasizing the upper body and legs as light steps keep a steady rhythm. Transitions between poses are smooth, with occasional pauses to gesture directly toward the camera with a thumbs-up, adding a playful, engaging element to the performance.",
+      "video_alias": "camera static xdance-b2-01",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00015.png",
+        "driving_video": "Video-Complex/00002/video.mp4",
+        "pose_video": "Video-Complex/00002/pose.mp4",
+        "prompt_file": "Video-Complex/00002/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-02",
+      "source_manifest_row": 2,
+      "seed": 44,
+      "image_name": "xdance-b2-02.png",
+      "prompt": "A person performs a lively, rhythmic dance routine in an outdoor urban setting. Energy and fluidity guide the motion as weight shifts from side to side, steps and pivots executed with precision. Arms swing and gesture expressively—sometimes raised, sometimes bent at the elbows, often in sync with footwork. Dynamic poses appear, with knees bending and body leaning into movements, one leg occasionally lifting or hips shifting. The dance remains playful and confident, driven by a strong sense of rhythm and timing, transitions between steps and gestures flowing smoothly while consistent, engaging energy is maintained throughout.",
+      "video_alias": "camera static xdance-b2-02",
+      "assets": {
+        "reference_image": "Ref-Female-Whole-Body/00002.png",
+        "driving_video": "Video-Complex/00003/video.mp4",
+        "pose_video": "Video-Complex/00003/pose.mp4",
+        "prompt_file": "Video-Complex/00003/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-03",
+      "source_manifest_row": 3,
+      "seed": 45,
+      "image_name": "xdance-b2-03.png",
+      "prompt": "A person stands in a dimly lit room, facing forward with the back slightly angled to the camera. Movements are fluid and deliberate, beginning with a slight sway, then arms rise to adjust a cap and run hands through hair. Weight shifts from one leg to the other, the body bending slightly at the waist and hips to create a rhythmic, dance-like motion. Gestures remain expressive and confident, emphasizing the upper body and midsection, while arms move in a coordinated, almost choreographed way, suggesting a performance or stylized posing.",
+      "video_alias": "camera static xdance-b2-03",
+      "assets": {
+        "reference_image": "Ref-Female-Upper-Body/00006.png",
+        "driving_video": "Video-Complex/00004/video.mp4",
+        "pose_video": "Video-Complex/00004/pose.mp4",
+        "prompt_file": "Video-Complex/00004/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-04",
+      "source_manifest_row": 4,
+      "seed": 46,
+      "image_name": "xdance-b2-04.png",
+      "prompt": "A dancer performs a dynamic and expressive routine in a dimly lit space with a dark backdrop. Movement begins from a poised stance, then launches into sharp, rhythmic gestures—one arm raised high, hips swaying, hair whipping with each turn. Actions remain confident and controlled, blending elements of hip-hop and contemporary styles, with strong emphasis on arm extensions, body rolls, and quick directional shifts. Focus is maintained throughout, highlighting the precision and energy of the performance.",
+      "video_alias": "camera static xdance-b2-04",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00014.png",
+        "driving_video": "Video-Complex/00005/video.mp4",
+        "pose_video": "Video-Complex/00005/pose.mp4",
+        "prompt_file": "Video-Complex/00005/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-05",
+      "source_manifest_row": 5,
+      "seed": 47,
+      "image_name": "xdance-b2-05.png",
+      "prompt": "A person gracefully performs a fluid dance routine outdoors on a sunny day. Movement is poised and elegant, arms extending in sweeping gestures while weight shifts smoothly from one foot to the other. Motions are expressive and rhythmic, incorporating turns, bends, and delicate hand movements that suggest a blend of contemporary and ballet-inspired choreography. A bright, cheerful demeanor is maintained throughout, with an upright, controlled posture that emphasizes the grace and precision of the performance.",
+      "video_alias": "camera static xdance-b2-05",
+      "assets": {
+        "reference_image": "Ref-Male-Whole-Body/00001.png",
+        "driving_video": "Video-Complex/00006/video.mp4",
+        "pose_video": "Video-Complex/00006/pose.mp4",
+        "prompt_file": "Video-Complex/00006/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-06",
+      "source_manifest_row": 6,
+      "seed": 48,
+      "image_name": "xdance-b2-06.png",
+      "prompt": "A person stands in a bright, ornately framed doorway, performing a lively and rhythmic dance routine. Movement is energetic and graceful, weight shifting side to side, arms extending outward, one leg lifting at a time in playful, synchronized motion. Motions stay fluid and expressive—hands often meeting above the head or gesturing outward—while a smile and upbeat presence suggest engagement with the music. A cheerful, confident demeanor is maintained throughout, body language radiating joy and rhythm as the dancer stays in place, creating a dynamic and spirited performance.",
+      "video_alias": "camera static xdance-b2-06",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00018.png",
+        "driving_video": "Video-Complex/00007/video.mp4",
+        "pose_video": "Video-Complex/00007/pose.mp4",
+        "prompt_file": "Video-Complex/00007/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-07",
+      "source_manifest_row": 7,
+      "seed": 49,
+      "image_name": "xdance-b2-07.png",
+      "prompt": "A person dances energetically in a cozy, softly lit room, moving with playful grace and expressive gestures. Light twirls and steps carry them across the floor, arms swinging and hands gesturing fluidly while weight shifts from foot to foot. Movements stay rhythmic and joyful—turning to show one angle before facing forward again with a bright smile. An occasional playful kick lifts one leg, keeping the vibe lively and upbeat. The dance feels spontaneous and cheerful, as if the performer is fully immersed in the music projected on the wall behind them.",
+      "video_alias": "camera static xdance-b2-07",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00007.png",
+        "driving_video": "Video-Complex/00008/video.mp4",
+        "pose_video": "Video-Complex/00008/pose.mp4",
+        "prompt_file": "Video-Complex/00008/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-08",
+      "source_manifest_row": 8,
+      "seed": 50,
+      "image_name": "xdance-b2-08.png",
+      "prompt": "A person stands on a dimly lit stage, speaking directly to the audience with expressive hand gestures. The person begins with hands clasped in front, then opens them wide to emphasize words, conveying a sense of openness and reflection. Movements are deliberate and measured, often bringing hands together again during thoughtful pauses. Weight shifts slightly from side to side, maintaining an engaged posture that suggests a personal story is being shared. Gestures vary from expansive to more contained, mirroring the emotional tone of the speech as the journey and motivations are discussed.",
+      "video_alias": "camera static xdance-b2-08",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00006.png",
+        "driving_video": "Video-Simple/00001/video.mp4",
+        "pose_video": "Video-Simple/00001/pose.mp4",
+        "prompt_file": "Video-Simple/00001/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-09",
+      "source_manifest_row": 9,
+      "seed": 51,
+      "image_name": "xdance-b2-09.png",
+      "prompt": "A person stands in a dimly lit outdoor setting, likely a parking lot. Initially looking down, they slowly lift their head and turn slightly toward the camera, tilting their head to the side in a relaxed, playful manner. With a smooth motion, they raise their right hand and form a peace sign, holding it steadily as they maintain eye contact with the camera. Their posture is casual and confident, suggesting a lighthearted, posed moment meant for the viewer.",
+      "video_alias": "camera static xdance-b2-09",
+      "assets": {
+        "reference_image": "Ref-Female-Upper-Body/00009.png",
+        "driving_video": "Video-Simple/00002/video.mp4",
+        "pose_video": "Video-Simple/00002/pose.mp4",
+        "prompt_file": "Video-Simple/00002/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-10",
+      "source_manifest_row": 10,
+      "seed": 52,
+      "image_name": "xdance-b2-10.png",
+      "prompt": "The video features a person seated indoors, engaging directly with the camera through a series of expressive hand gestures and facial expressions. The person begins by placing both hands gently on their cheeks, then transitions into pointing both index fingers forward with a cheerful smile. Movements continue fluidly as the hands come together in front, palms facing outward, followed by crossing both arms over the chest in a relaxed, playful manner. The gesture of extending both hands outward, palms up, is repeated as if presenting or emphasizing a point, before returning to the pointing gesture. Throughout, steady eye contact is maintained with the camera, a warm smile is present, and the person appears to communicate or interact with the viewer. Gestures are deliberate and rhythmic, suggesting a demonstration or guidance through a sequence. The video concludes with a transition to a static screen displaying a social-media profile, indicating the end of the interaction.",
+      "video_alias": "camera static xdance-b2-10",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00009.png",
+        "driving_video": "Video-Simple/00003/video.mp4",
+        "pose_video": "Video-Simple/00003/pose.mp4",
+        "prompt_file": "Video-Simple/00003/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-11",
+      "source_manifest_row": 11,
+      "seed": 53,
+      "image_name": "xdance-b2-11.png",
+      "prompt": "A person gracefully poses in a modern office setting, moving slowly and deliberately to showcase an outfit. The body turns from front to side while a poised and confident posture is maintained throughout. Movements are smooth and controlled, with subtle gestures—such as lightly touching a shoulder or letting a hand rest on the back of a chair—while shifting stance. Occasional glances toward the camera are made with a soft, composed expression, conveying elegance and self-assurance. The sequence is captured in a continuous, fluid motion, emphasizing poise and the flow of the attire.",
+      "video_alias": "camera static xdance-b2-11",
+      "assets": {
+        "reference_image": "Ref-Male-Upper-Body/00003.png",
+        "driving_video": "Video-Simple/00004/video.mp4",
+        "pose_video": "Video-Simple/00004/pose.mp4",
+        "prompt_file": "Video-Simple/00004/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-12",
+      "source_manifest_row": 12,
+      "seed": 54,
+      "image_name": "xdance-b2-12.png",
+      "prompt": "A person stands on a dimly lit stage, speaking directly to the audience with expressive hand gestures. The person begins with hands clasped in front, then opens them wide to emphasize words, conveying a sense of openness and reflection. Movements are deliberate and measured, often bringing hands together again during thoughtful pauses. Weight shifts slightly from side to side, maintaining an engaged posture that suggests a personal story is being shared. Gestures vary from expansive to more contained, mirroring the emotional tone of the speech as the journey and motivations are discussed.",
+      "video_alias": "camera static xdance-b2-12",
+      "assets": {
+        "reference_image": "Ref-Cartoon-Movie/00011.png",
+        "driving_video": "Video-Simple/00001/video.mp4",
+        "pose_video": "Video-Simple/00001/pose.mp4",
+        "prompt_file": "Video-Simple/00001/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-13",
+      "source_manifest_row": 13,
+      "seed": 55,
+      "image_name": "xdance-b2-13.png",
+      "prompt": "A person stands in a dimly lit outdoor setting, likely a parking lot. Initially looking down, they slowly lift their head and turn slightly toward the camera, tilting their head to the side in a relaxed, playful manner. With a smooth motion, they raise their right hand and form a peace sign, holding it steadily as they maintain eye contact with the camera. Their posture is casual and confident, suggesting a lighthearted, posed moment meant for the viewer.",
+      "video_alias": "camera static xdance-b2-13",
+      "assets": {
+        "reference_image": "Ref-Female-Upper-Body/00001.png",
+        "driving_video": "Video-Simple/00002/video.mp4",
+        "pose_video": "Video-Simple/00002/pose.mp4",
+        "prompt_file": "Video-Simple/00002/prompt.txt"
+      }
+    },
+    {
+      "fixture_id": "xdance-b2-14",
+      "source_manifest_row": 14,
+      "seed": 56,
+      "image_name": "xdance-b2-14.png",
+      "prompt": "The video features a person seated indoors, engaging directly with the camera through a series of expressive hand gestures and facial expressions. The person begins by placing both hands gently on their cheeks, then transitions into pointing both index fingers forward with a cheerful smile. Movements continue fluidly as the hands come together in front, palms facing outward, followed by crossing both arms over the chest in a relaxed, playful manner. The gesture of extending both hands outward, palms up, is repeated as if presenting or emphasizing a point, before returning to the pointing gesture. Throughout, steady eye contact is maintained with the camera, a warm smile is present, and the person appears to communicate or interact with the viewer. Gestures are deliberate and rhythmic, suggesting a demonstration or guidance through a sequence. The video concludes with a transition to a static screen displaying a social-media profile, indicating the end of the interaction.",
+      "video_alias": "camera static xdance-b2-14",
+      "assets": {
+        "reference_image": "Ref-Female-Upper-Body/00004.png",
+        "driving_video": "Video-Simple/00003/video.mp4",
+        "pose_video": "Video-Simple/00003/pose.mp4",
+        "prompt_file": "Video-Simple/00003/prompt.txt"
+      }
+    }
+  ]
+}

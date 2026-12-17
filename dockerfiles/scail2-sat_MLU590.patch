@@ -1,0 +1,162 @@
+--- a/arguments.py
++++ b/arguments.py
+@@ -93,2 +93,11 @@
+-    import deepspeed
+-    parser = deepspeed.add_config_arguments(parser)
++    try:
++        import deepspeed
++        parser = deepspeed.add_config_arguments(parser)
++    except ModuleNotFoundError as exc:
++        if exc.name != "deepspeed":
++            raise
++        # Inference uses SAT model parallelism and never constructs a
++        # DeepSpeed engine. Keep the config attribute expected by the caller
++        # while avoiding an unrelated training-only runtime dependency.
++        parser.add_argument('--deepspeed', action='store_true', default=False)
++        parser.add_argument('--deepspeed_config', type=str, default=None)
+@@ -288 +297 @@
+-        init_method=init_method, device_id=torch.device(f"cuda:{args.local_rank}"))
++        init_method=init_method)
+--- a/sample_video.py
++++ b/sample_video.py
+@@ -14,0 +15,4 @@
++import torch_mlu.utils.gpu_migration
++
++if __name__ == "__main__":
++    torch.mlu.set_device(int(os.environ["LOCAL_RANK"]))
+@@ -353,3 +357 @@
+-                    text_parts = text.split('@@')
+-                    text = text_parts[0]
+-                    input_dir = text_parts[1]
++                    text, input_dir, seed = text.rsplit('@@', 2)
+@@ -421,0 +424,3 @@
++                # Sparse 33-frame driver MP4 metadata carries the effective
++                # cadence; use it for both model FPS conditioning and output encoding.
++                case_sampling_fps = driving_fps
+@@ -484,0 +490,6 @@
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        # The author VAE must encode several 81-frame inputs.
++                        # Move the denoiser out before that stage, then restore
++                        # it after the visual and text encoders finish below.
++                        model.model.cpu()
++                        torch.cuda.empty_cache()
+@@ -539,0 +551,3 @@
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        model.model.cpu()
++                        torch.cuda.empty_cache()
+@@ -579,0 +594,3 @@
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        torch.cuda.empty_cache()
++                        model.model.to('cuda')
+@@ -626,0 +644,2 @@
++                        from sat.arguments import set_random_seed
++                        set_random_seed(int(seed))
+@@ -633 +652 @@
+-                            fps = torch.tensor([args.sampling_fps]).to('cuda'),
++                            fps = torch.tensor([case_sampling_fps]).to('cuda'),
+--- a/dit_video_crossattn_sc_xc.py
++++ b/dit_video_crossattn_sc_xc.py
+@@ -91 +91,13 @@
+-        variance = hidden_states.pow(2).mean(-1, keepdim=True)
++        if (self.elementwise_affine and os.environ.get('SCAIL2_SLICE_FULL_CHECKPOINT') == '1' and
++                hidden_states.shape[-1] * mpu.get_model_parallel_world_size() == self.weight.numel()):
++            # SAT returns a hidden shard here with TP=2. Match the full-width
++            # RMSNorm: sum squared values across ranks, then use this rank's
++            # exact slice of the published full-width scale vector.
++            variance = hidden_states.pow(2).sum(-1, keepdim=True)
++            torch.distributed.all_reduce(variance, group=mpu.get_model_parallel_group())
++            variance = variance / self.weight.numel()
++            rank = mpu.get_model_parallel_rank()
++            scale = self.weight.narrow(0, rank * hidden_states.shape[-1], hidden_states.shape[-1])
++        else:
++            variance = hidden_states.pow(2).mean(-1, keepdim=True)
++            scale = self.weight if self.elementwise_affine else None
+@@ -94 +106 @@
+-            hidden_states = self.weight * hidden_states
++            hidden_states = scale * hidden_states
+--- a/configs/video_model/Wan2.1-i2v-14Bsc-pose-xc-latent.yaml
++++ b/configs/video_model/Wan2.1-i2v-14Bsc-pose-xc-latent.yaml
+@@ -52 +52 @@
+-        model_parallel_size: 1
++        model_parallel_size: 2
+@@ -88,2 +88,2 @@
+-              checkpoint_path: SCAIL-2/umt5-xxl/models_t5_umt5-xxl-enc-bf16.pth
+-              tokenizer_path: SCAIL-2/umt5-xxl
++              checkpoint_path: /model/umt5-xxl/models_t5_umt5-xxl-enc-bf16.pth
++              tokenizer_path: /model/umt5-xxl
+@@ -95 +95 @@
+-      checkpoint_path: SCAIL-2/models_clip_open-clip-xlm-roberta-large-vit-huge-14-onlyvisual.pth
++      checkpoint_path: /model/models_clip_open-clip-xlm-roberta-large-vit-huge-14-onlyvisual.pth
+@@ -100 +100 @@
+-      vae_pth: SCAIL-2/Wan2.1_VAE.pth
++      vae_pth: /model/Wan2.1_VAE.pth
+--- a/sat/__init__.py
++++ b/sat/__init__.py
+@@ -5,8 +5,4 @@
+-try:
+-    from .training.deepspeed_training import training_main
+-except ModuleNotFoundError as e:
+-    if 'deepspeed' in str(e):
+-        from sat.helpers import print_rank0
+-        print_rank0('DeepSpeed Not Installed, you cannot import training_main from sat now.', level="WARNING")
+-    else:
+-        raise e
++def training_main(*args, **kwargs):
++    """Load training-only dependencies when training is actually requested."""
++    from .training.deepspeed_training import training_main as run_training
++    return run_training(*args, **kwargs)
+--- a/sat/model/base_model.py
++++ b/sat/model/base_model.py
+@@ -397,0 +398 @@
++    import os
+@@ -437 +438,9 @@
+-            model = model.to(args.device)
++            if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1' and args.mode == 'inference':
++                # Keep the author T5 and visual encoder on CPU between their
++                # dedicated encoding stages. Only the denoiser and VAE need
++                # to be resident for video sampling.
++                model.model.to(args.device)
++                # WanVAE is a wrapper, not an nn.Module. Its constructor has
++                # already placed the inner VAE and normalization on CUDA.
++            else:
++                model = model.to(args.device)
+--- a/sat/model/transformer.py
++++ b/sat/model/transformer.py
+@@ -20,0 +21 @@
++import os
+@@ -577 +578,6 @@
+-        from sat.training.deepspeed_training import _fsdp2_enabled
++        if os.environ.get('SCAIL2_INFERENCE_NO_TRAINING_IMPORT') == '1':
++            # Inference does not activate training FSDP2. Importing the
++            # training entrypoint here would unnecessarily require wandb.
++            _fsdp2_enabled = False
++        else:
++            from sat.training.deepspeed_training import _fsdp2_enabled
+--- a/sat/training/model_io.py
++++ b/sat/training/model_io.py
+@@ -381 +381 @@
+-    sd = torch.load(checkpoint_name, map_location='cpu')
++    sd = torch.load(checkpoint_name, map_location='cpu', mmap=True, weights_only=False)
+@@ -397,0 +398,2 @@
++    from tianyi.platforms.MLU_590.scail2_sat.partition import partition
++    partition(module, sd['module'])
+--- a/sgm/__init__.py
++++ b/sgm/__init__.py
+@@ -1 +0,0 @@
+-from .models import AutoencodingEngine, DiffusionEngine
+--- a/sgm/models/__init__.py
++++ b/sgm/models/__init__.py
+@@ -1,4 +0,0 @@
+-from .autoencoder import AutoencodingEngine
+-from .diffusion import DiffusionEngine
+-
+-#XuDwndGaCFo
+--- a/sgm/modules/diffusionmodules/util.py
++++ b/sgm/modules/diffusionmodules/util.py
+@@ -215,0 +216,6 @@
++    # CNNL cannot multiply the FP32 timestep by FP64 frequencies. Keep
++    # the original FP64 math and final cast together on CPU for MLU only.
++    if not repeat_only and timesteps.device.type == "mlu":
++        with torch.device("cpu"):
++            result = timestep_embedding(timesteps.cpu(), dim, max_period, False, dtype)
++        return result.to(device=timesteps.device)
