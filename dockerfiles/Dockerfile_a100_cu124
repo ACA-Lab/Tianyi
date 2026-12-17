@@ -1123,6 +1123,8 @@ LABEL io.github.aca-lab.tianyi.vace-preview=1
 # GGUF 0.13 requires SentencePiece 0.2.0 for the Wan and LightX2V loaders.
 RUN python -m pip install --no-deps --target /opt/tianyi/gguf gguf==0.13.0 sentencepiece==0.2.0 \
     && PYTHONPATH=/opt/tianyi/gguf python -c "from gguf import GGUFReader; import sentencepiece"
+RUN /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/motif-gguf \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 peft==0.21.0
 LABEL io.github.aca-lab.tianyi.diffusers-gguf=1
 
 RUN . /opt/tianyi/video-sources.env \

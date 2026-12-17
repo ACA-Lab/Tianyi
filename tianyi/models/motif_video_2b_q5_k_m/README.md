@@ -6,7 +6,7 @@ Generate 121 frames at 1280 × 736 and 24 fps on one A100. The native pipeline u
 bash tianyi/models/motif_video_2b_q5_k_m/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/motif_video_2b_q5_k_m/swimming.mp4
 ```
 
-Run `M001298-t2v-163` generated and decoded all 15 frozen videos (seeds 42–56). The unweighted mean of 16 VBench dimension scores was **0.561760**. [VBench T2V protocol](../../../evaluation/vbench_t2v/README.md)
+With the author’s Diffusers video export, all 15 clips decoded successfully (seeds 42–56). The mean across 16 VBench dimensions was **0.570108**. [VBench T2V protocol](../../../evaluation/vbench_t2v/README.md)
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model motif_video_2b_q5_k_m

@@ -319,7 +319,7 @@ COPY invsr_MLU590.patch invsr-dataset-import.patch /tmp/
 COPY pixnerd_MLU590.patch /tmp/
 COPY multitalk_MLU590.patch hdtf-syncnet_MLU590.patch /tmp/
 COPY meissonic_MLU590.patch /tmp/
-COPY longcat-image_MLU590.patch motif-video_MLU590.patch /tmp/
+COPY longcat-image_MLU590.patch motif-video_MLU590.patch motif-gguf_MLU590.patch /tmp/
 COPY longcat-video_MLU590.patch /tmp/
 COPY longcat-avatar_MLU590.patch longcat-avatar-syncnet_MLU590.patch /tmp/
 COPY krea2-diffsynth_MLU590.patch /tmp/
@@ -1329,6 +1329,9 @@ RUN root=/opt/tianyi/diffusers040 \
         tokenizers==0.22.1 safetensors==0.8.0 numpy==1.26.4 \
         filelock==3.25.2 fsspec==2025.3.0 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch \
+    && mkdir /opt/tianyi/motif-gguf \
+    && cp -a "$root/diffusers" /opt/tianyi/motif-gguf/ \
+    && patch --fuzz=0 -d /opt/tianyi/motif-gguf -p1 < /tmp/motif-gguf_MLU590.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/motif-video_MLU590.patch \
     && root=/opt/tianyi/cogvideox040 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.40.0 \

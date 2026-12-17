@@ -1984,6 +1984,13 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/ffmpeg42/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
+    --motif-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" -e MLU_VISIBLE_DEVICES=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/motif-gguf:/opt/tianyi/diffusers040:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/video-encoder:/opt/tianyi/ltx:/workspace)
+        shift
+        ;;
     --motif-video)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace

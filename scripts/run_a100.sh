@@ -2428,7 +2428,7 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.diffusers-gguf
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/gguf)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/motif-gguf:/opt/tianyi/diffusers040:/opt/tianyi/gguf)
                 ;;
             a100-cu124-diffusers040-tr581)
                 required_label=io.github.aca-lab.tianyi.cogvideox040
