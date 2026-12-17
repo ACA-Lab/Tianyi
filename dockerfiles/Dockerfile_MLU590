@@ -718,6 +718,16 @@ RUN . /tmp/video-sources.env \
             '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
     && patch --fuzz=0 -d /opt/tianyi/allegro -p1 < /tmp/allegro-ti2v_MLU590.patch
 RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/cinemo && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/maxin-cn/Cinemo/tar.gz/$CINEMO_REVISION" -o /tmp/cinemo.tgz \
+    && tar -xzf /tmp/cinemo.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/models' '*/datasets/video_transforms.py' '*/pipelines/animation.py' '*/pipelines/pipeline_videogen.py' '*/utils.py' '*/LICENSE' \
+    && touch "$root/datasets/__init__.py" && rm /tmp/cinemo.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.24.0 torch-dct==0.1.6 huggingface-hub==0.23.5 accelerate==0.25.0 \
+        transformers==4.40.2 tokenizers==0.19.1 peft==0.10.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        tensorboard==2.19.0 absl-py==2.3.1 tensorboard-data-server==0.7.2
+RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/wan21-wrapper \
     && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
     && vhs="$root/custom_nodes/ComfyUI-VideoHelperSuite" \
