@@ -4582,3 +4582,13 @@ single-object and two-object accuracy.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model infiniteyou
 ```
+
+### FLUX.1 Lite 8B Alpha on MetaX C500
+
+The [FLUX.1 Lite 8B Alpha runner](../../tianyi/platforms/MUXI_C500/flux_lite_8b_alpha/README.md)
+uses the A100 two-card layout and CPU seeds 42–141. Score the first
+100 prompts using the mean of single-object and two-object accuracy.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lite_8b_alpha
+```
