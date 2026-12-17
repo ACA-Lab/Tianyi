@@ -12,7 +12,7 @@ from openvid.registry import MODELS, SCHEDULERS, build_module
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     dtype = torch.bfloat16
     vae = build_module(
         {
@@ -61,8 +61,8 @@ def load_pipeline(config):
         SCHEDULERS,
     )
     return (
-        model.to("cuda", dtype).eval(),
-        vae.to("cuda", dtype).eval(),
+        model.to(device, dtype).eval(),
+        vae.to(device, dtype).eval(),
         encoder,
         scheduler,
         latent_size,
@@ -70,12 +70,13 @@ def load_pipeline(config):
 
 
 @torch.no_grad()
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
-    model, vae, encoder, scheduler, latent_size = load_pipeline(config)
+    if torch.device(device).type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    model, vae, encoder, scheduler, latent_size = load_pipeline(config, device=device)
     for request in requests:
         set_random_seed(seed=request["seed"])
         latents = scheduler.sample(
@@ -83,7 +84,7 @@ def main():
             encoder,
             z_size=(vae.out_channels, *latent_size),
             prompts=[request["prompt"]],
-            device="cuda",
+            device=device,
         )
         video = vae.decode(latents.to(torch.bfloat16))[0]
         output = Path(request["output"])

@@ -1,0 +1,37 @@
+--- a/openvid/models/layers/blocks.py
++++ b/openvid/models/layers/blocks.py
+@@ -21 +21 @@
+-import xformers.ops
++from tianyi.platforms.MLU_590.openvid_stdit.sampling import cross_attention
+@@ -359,4 +359 @@
+-        attn_bias = None
+-        if mask is not None:
+-            attn_bias = xformers.ops.fmha.BlockDiagonalMask.from_seqlens([N] * B, mask)
+-        x = xformers.ops.memory_efficient_attention(q, k, v, p=self.attn_drop.p, attn_bias=attn_bias)
++        x = cross_attention(q, k, v, N, mask, self.attn_drop.p)
+@@ -393,0 +391 @@
++        import xformers.ops
+@@ -441,0 +440 @@
++        import xformers.ops
+--- a/openvid/schedulers/iddpm/__init__.py
++++ b/openvid/schedulers/iddpm/__init__.py
+@@ -67 +67,3 @@
+-        z = torch.randn(n, *z_size, device=device)
++        from tianyi.platforms.MLU_590.openvid_stdit.sampling import Noise
++        self.noise = Noise(torch.initial_seed())
++        z = self.noise((n, *z_size), device)
+--- a/openvid/schedulers/iddpm/gaussian_diffusion.py
++++ b/openvid/schedulers/iddpm/gaussian_diffusion.py
+@@ -398 +398 @@
+-        noise = th.randn_like(x)
++        noise = self.noise(x.shape, x.device)
+@@ -846 +846 @@
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+--- a/openvid/utils/ckpt_utils.py
++++ b/openvid/utils/ckpt_utils.py
+@@ -204,2 +204,2 @@
+-        print(f"Missing keys: {missing_keys}")
+-        print(f"Unexpected keys: {unexpected_keys}")
++        if set(missing_keys) != {"pos_embed", "pos_embed_temporal"} or unexpected_keys:
++            raise ValueError(f"Unexpected STDiT weights: {missing_keys=}, {unexpected_keys=}")

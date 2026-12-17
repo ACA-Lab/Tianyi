@@ -10,6 +10,15 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --openvid)
+        runtime=(--entrypoint bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e CNNL_ALLOW_TF32=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/openvid:/opt/tianyi/fastwan-deps:/workspace)
+        shift
+        set -- /workspace/tianyi/models/openvid_stdit/author_source.sh --patch \
+            /workspace/tianyi/platforms/MLU_590/openvid_stdit/inference.patch /usr/local/bin/tianyi-mlu-python "$@"
+        ;;
     --brickgpt)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True

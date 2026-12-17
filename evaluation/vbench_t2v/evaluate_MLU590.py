@@ -123,6 +123,7 @@ RUNTIMES = {
     "modelscope_text_to_video_legacy": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "nova_d48w1024_osp480": "--vbench-t2v",
+    "openvid_stdit": "--vbench-t2v-native-warp",
     "phymotion_causal_forcing": "--vbench-cpu",
     "potat1": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
@@ -344,6 +345,7 @@ def main():
         )
     if frame_batch == 1 and args.model not in {
         "kairos_robot_distilled_480p",
+        "openvid_stdit",
         "scaled_ltxv_fp16",
     }:
         score.append("--framewise-background")
