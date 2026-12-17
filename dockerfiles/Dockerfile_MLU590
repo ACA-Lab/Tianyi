@@ -5728,3 +5728,11 @@ RUN --mount=type=bind,source=ernie-image_MLU590,target=/tmp/ernie-ops \
     && for kernel in mma8 gemv kv; do \
         /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 "$kernel.mlu" -o "$root/$kernel.so" -lcnrt || exit 1; \
     done
+
+RUN --mount=type=bind,source=dreammat-unipc_MLU590.patch,target=/tmp/dreammat-unipc.patch \
+    root=/opt/tianyi/dreammat \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/huggingface/diffusers/v0.30.3/src/diffusers/schedulers/scheduling_unipc_multistep.py \
+        -o "$root/dreammat_unipc.py" \
+    && echo "3d420d56b70a6b6cf1a2293cbed9d41dd9c51f1ba72cefcac5ef0ef3c0fce9a7  $root/dreammat_unipc.py" | sha256sum -c - \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dreammat-unipc.patch

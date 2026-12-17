@@ -1,0 +1,64 @@
+--- a/controlnet_train/blender_script_geometry.py
++++ b/controlnet_train/blender_script_geometry.py
+@@ -10,7 +10,9 @@
+ import numpy as np
+ import bpy
+ parser = argparse.ArgumentParser()
+-parser.add_argument("--object_path", type=str, required=True)
++source = parser.add_mutually_exclusive_group(required=True)
++source.add_argument("--object_path")
++source.add_argument("--object_list_json", type=Path)
+ parser.add_argument("--output_dir", type=str, required=True)
+ parser.add_argument("--num_images", type=int, default=16)
+ parser.add_argument("--elevation", type=float, default=30)
+@@ -209,7 +211,7 @@
+     node_group.links.new(mask_ma.outputs[0], map2.inputs[0])
+
+     #output
+-    combine = node_group.nodes.new("CompositorNodeCombineXYZ")
++    combine = node_group.nodes.new("CompositorNodeCombRGBA")
+     node_group.links.new(map0.outputs[0],combine.inputs[0])
+     node_group.links.new(map1.outputs[0],combine.inputs[1])
+     node_group.links.new(map2.outputs[0],combine.inputs[2])
+@@ -334,4 +336,8 @@
+
+
+ if __name__ == "__main__":
+-    save_images(args.object_path)
++    if args.object_list_json:
++        for object_file in json.loads(args.object_list_json.read_text(encoding="utf-8")):
++            save_images(object_file)
++    else:
++        save_images(args.object_path)
+--- a/controlnet_train/blender_script_light.py
++++ b/controlnet_train/blender_script_light.py
+@@ -10,7 +10,9 @@
+ import numpy as np
+ import bpy
+ parser = argparse.ArgumentParser()
+-parser.add_argument("--object_path", type=str, required=True)
++source = parser.add_mutually_exclusive_group(required=True)
++source.add_argument("--object_path")
++source.add_argument("--object_list_json", type=Path)
+ parser.add_argument("--output_dir", type=str, required=True)
+ parser.add_argument("--env_dir", type=str, required=True)
+ parser.add_argument("--num_images", type=int, default=16)
+@@ -207,7 +209,7 @@
+     cam_poses = []
+
+     render.image_settings.color_mode = "RGBA"
+-    for env in range(5):
++    for env in (0,):
+         env_map = bpy.data.images.load(os.path.abspath(os.path.join(map_path,'map'+str(env+1), 'map'+str(env+1)+".exr")))
+         env_texture_node.image = env_map
+         for i in range(args.num_images):
+@@ -236,4 +238,8 @@
+
+
+ if __name__ == "__main__":
+-    save_images(args.object_path)
++    if args.object_list_json:
++        for object_file in json.loads(args.object_list_json.read_text(encoding="utf-8")):
++            save_images(object_file)
++    else:
++        save_images(args.object_path)

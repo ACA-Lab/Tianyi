@@ -70,6 +70,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/magihuman-fp8/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --dreammat)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e USE_SAGEATTN=0 -e CA_USE_SAGEATTN=0
+            -e PYTHONPATH=/opt/tianyi/dreammat:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --ominicontrol)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
