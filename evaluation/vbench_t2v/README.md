@@ -492,6 +492,18 @@ LTX-Video 0.9.1 generates one 161-frame clip per prompt at 704 × 480 and 24 fps
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_0_9_1
 ```
 
+The [Lightricks LTX-Video 0.9.1 release](../../tianyi/platforms/MUXI_C500/ltx_video_091/README.md) uses the original decoder defaults. It generates 15 clips of 161 frames each with seeds 42–56. Score both sets on CPU and compare the mean of the 16 VBench dimensions. Use a copy of the A100 videos to keep the original metrics intact.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_091
+
+# After running the A100 evaluation
+comparison=$(mktemp -d)
+cp -r outputs/ltx_video_091/vbench-t2v15/videos "$comparison/"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_091 \
+  --score-only --output-dir "$comparison"
+```
+
 FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C500 scorer uses the same 15 prompts and seeds as A100 and averages the 16 VBench dimensions. [FastWan QAD inference](../../tianyi/platforms/MUXI_C500/fastwan_qad_1_3b/README.md)
 
 ```sh
