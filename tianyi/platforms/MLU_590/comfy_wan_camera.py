@@ -49,3 +49,19 @@ def run_frame_export(model, description, *, preset=None):
         prepare_adapter=partial(prepare_server, low_vram=True),
         encode=partial(encode_frames, preset=preset),
     )
+
+
+def run_cached(model, description, *, cache_gib):
+    def prepare(work, config):
+        prepare_server(work, config)
+        nodes = work / "custom_nodes" / "wan_cache"
+        nodes.mkdir(parents=True)
+        (nodes / "__init__.py").symlink_to(
+            Path(__file__).with_name("comfy_wan_cache.py")
+        )
+        os.environ["TIANYI_MLU_WAN_CACHE_GIB"] = str(cache_gib)
+        config["server_args"].extend(
+            ("--base-directory", work, "--whitelist-custom-nodes", "wan_cache")
+        )
+
+    run_adapter(MODELS / model, description, prepare_adapter=prepare)

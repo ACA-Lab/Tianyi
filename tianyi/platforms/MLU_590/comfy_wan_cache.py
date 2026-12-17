@@ -1,5 +1,6 @@
 """Reuse dequantized Wan weights across the 30 steps of one sample."""
 
+import os
 from contextvars import ContextVar
 from functools import wraps
 
@@ -8,7 +9,7 @@ from comfy import sample
 from comfy.ldm.wan.model import WanModel
 from comfy.quant_ops import TensorCoreFP8E4M3Layout
 
-CACHE_LIMIT = 28 << 30
+CACHE_LIMIT = int(os.environ["TIANYI_MLU_WAN_CACHE_GIB"]) << 30
 sample_cache = ContextVar("sample_cache", default=None)
 in_wan = ContextVar("in_wan", default=False)
 sample_video = sample.sample
