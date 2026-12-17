@@ -1,0 +1,26 @@
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -2 +1,0 @@
+-from modelscope import snapshot_download
+@@ -9,0 +9 @@
++    from modelscope import snapshot_download
+--- a/diffsynth/models/lora.py
++++ b/diffsynth/models/lora.py
+@@ -239,2 +239,2 @@
+-            if torch.cuda.is_available():
+-                computation_device = torch.device("cuda")
++            if torch.mlu.is_available():
++                computation_device = torch.device("mlu:0")
+--- a/diffsynth/pipelines/base.py
++++ b/diffsynth/pipelines/base.py
+@@ -121 +121 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/diffsynth/pipelines/wan_video.py
++++ b/diffsynth/pipelines/wan_video.py
+@@ -451 +451 @@
+-    t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep))
++    t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep.cpu()).to(timestep.device))
+@@ -468 +468 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)

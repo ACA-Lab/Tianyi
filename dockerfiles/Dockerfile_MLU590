@@ -5960,3 +5960,13 @@ RUN --mount=type=bind,source=stepvideo-ti2v_MLU590.patch,target=/tmp/stepvideo-t
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/api' '*/stepvideo' \
     && cp -a /opt/tianyi/stepvideo-t2v/deps/xfuser "$root/" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/stepvideo-ti2v.patch
+
+ARG CINESCALE_REVISION=01d0dcb91c6acc300714878f3d02d3d3cc83485b
+RUN --mount=type=bind,source=cinescale_MLU590.patch,target=/tmp/cinescale.patch \
+    root=/opt/tianyi/cinescale && mkdir -p "$root" \
+    && source="CineScale-$CINESCALE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Eyeline-Labs/CineScale/tar.gz/$CINESCALE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cinescale.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.15.0 huggingface-hub==0.36.2

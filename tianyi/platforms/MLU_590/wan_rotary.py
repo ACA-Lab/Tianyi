@@ -56,19 +56,13 @@ def rotate_torch(host, phase):
     return torch.view_as_real(pairs * phase).flatten(-2).float().to(host.dtype)
 
 
-def cached_rotation():
+def phase_rotation():
     rotate = compile_rotation()
     checked = False
 
-    def apply(x, grid_sizes, freqs):
+    def apply(x, phase):
         nonlocal checked, rotate
         batch, length, heads, dim = x.shape
-        grids = grid_sizes.tolist()
-        if not all(grid == grids[0] for grid in grids):
-            raise ValueError("Wan InP requires a single grid size per batch")
-        if freqs.dtype != torch.complex128 or freqs.device.type != "cpu":
-            raise ValueError("Expected complex128 CPU frequencies")
-        phase = phases(freqs, *grids[0])
         if phase.shape != (length, 1, dim // 2) or dim % 4:
             raise ValueError("Incompatible Wan rotary dimensions")
         host = x.detach().cpu().contiguous()
@@ -95,5 +89,20 @@ def cached_rotation():
                 out = reference
             checked = True
         return out.to(x.device)
+
+    return apply
+
+
+def cached_rotation():
+    rotate = phase_rotation()
+
+    def apply(x, grid_sizes, freqs):
+        grids = grid_sizes.tolist()
+        if not all(grid == grids[0] for grid in grids):
+            raise ValueError("Wan InP requires a single grid size per batch")
+        if freqs.dtype != torch.complex128 or freqs.device.type != "cpu":
+            raise ValueError("Expected complex128 CPU frequencies")
+        phase = phases(freqs, *grids[0])
+        return rotate(x, phase)
 
     return apply
