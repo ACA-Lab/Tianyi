@@ -127,6 +127,7 @@ RUNTIMES = {
     "potat1": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
     "pyramid_flow_sd3": "--vbench-cpu",
+    "remade_animal_documentary": "--vbench-t2v",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "rolling_forcing": "--vbench-t2v-no-fallback",

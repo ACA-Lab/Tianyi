@@ -2,8 +2,10 @@
 
 import json
 import os
+from contextlib import nullcontext
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
 import torch.distributed as dist
@@ -58,7 +60,21 @@ def sdpa(
     return output
 
 
-def run(model, description):
+def initial_noise():
+    from tianyi.platforms.MLU_590.a100_noise import normal_noise
+
+    randn = torch.randn
+
+    def draw(*args, generator, **kwargs):
+        # Preserve Wan's generator state for the solver.
+        native = randn(*args, generator=generator, **kwargs)
+        values, _ = normal_noise(generator.initial_seed(), native.numel())
+        return torch.from_numpy(values).reshape_as(native).to(native)
+
+    return patch.object(torch, "randn", draw)
+
+
+def run(model, description, *, format_prompt=str, use_a100_noise=False):
     requests = read_requests(description)
     config = json.loads((MODELS / model / "config.json").read_text())
     options = json.loads((MODELS / "remade_wan_t2v.json").read_text())
@@ -71,7 +87,7 @@ def run(model, description):
         raise RuntimeError("Remade Wan2.1 T2V requires two MLU cards")
     device = torch.device("mlu", local_rank)
     torch.mlu.set_device(device)
-    torch.set_num_threads(4)
+    torch.set_num_threads(config.get("threads", 4))
     set_precision()
     install()
 
@@ -106,9 +122,12 @@ def run(model, description):
 
         pipe.text_encoder = encode_prompt
         for request in requests:
-            with torch.inference_mode():
+            noise = initial_noise() if use_a100_noise else nullcontext()
+            with torch.inference_mode(), noise:
                 video = pipe.generate(
-                    request["prompt"], seed=request["seed"], **config["sampling"]
+                    format_prompt(request["prompt"]),
+                    seed=request["seed"],
+                    **config["sampling"],
                 )
             dist.barrier()
             if rank == 0:
