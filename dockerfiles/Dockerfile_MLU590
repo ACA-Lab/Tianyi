@@ -5352,3 +5352,11 @@ RUN root=/opt/tianyi/kandinsky-5 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.37.1 transformers==4.57.1 tokenizers==0.22.2 peft==0.20.0 \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
+
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ctm && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/sony/ctm/tar.gz/$SONY_CTM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/code/LICENSE' '*/code/image_sample.py' '*/code/cm' '*/code/pg_modules/diffaug.py' \
+    && sed -i 's/assert qkv.is_cuda$/assert qkv.device.type == "mlu"/' "$root/code/cm/unet.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3
