@@ -1761,3 +1761,13 @@ frames at 832 × 480. The CPU scorer averages all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model followcam_redmond_wan
 ```
+
+### Remade Abandoned Places on MetaX C500
+
+The [Abandoned Places runner](../../tianyi/platforms/MUXI_C500/remade_abandoned_places/README.md)
+generates 15 clips with seeds 42–56. The CPU evaluator reads all 33 frames
+from each clip and reports the mean across 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_abandoned_places
+```
