@@ -24,7 +24,8 @@ bash tianyi/platforms/MLU_590/remade_crush/run.sh \
 
 [VBench I2V](../../../../evaluation/vbench_i2v/README.md) downloads the 15
 reference images and uses the original prompts and seeds. The CPU scorer
-averages ten dimensions. The subset scored **0.762431** on MLU590 and
+keeps CLIP in mixed precision for background consistency and aesthetic
+quality. The ten-dimension mean was **0.762457** on MLU590 and
 **0.760910** on A100.
 
 ```sh

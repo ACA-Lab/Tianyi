@@ -33,6 +33,8 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     if memory := settings.get("vbench_i2v_amt_memory_mib"):
         env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
+    if settings.get("vbench_i2v_mixed_clip"):
+        env["TIANYI_VBENCH_MIXED_CLIP"] = "1"
     runtime = "--vbench"
     inference_args = []
     if args.model == "lingbot_world_v2_causal_fast":

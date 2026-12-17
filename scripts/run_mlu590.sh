@@ -5694,7 +5694,7 @@ case "${1:-}" in
     --vbench-cpu|--vbench-i2v-cpu|--vbench-cpu-legacy-resize)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_CPU=1
-            -e TIANYI_VBENCH_AMT_MEMORY_MIB)
+            -e TIANYI_VBENCH_AMT_MEMORY_MIB -e TIANYI_VBENCH_MIXED_CLIP)
         if [ "$1" = --vbench-cpu-legacy-resize ]; then
             runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)
         fi
