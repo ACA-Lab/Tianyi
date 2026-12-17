@@ -6,7 +6,9 @@ Kandinsky 2.1 uses a text-conditioned prior and an image decoder to edit a sourc
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+Place a source photo in `outputs/input.jpg`. The first run downloads the
+[Kandinsky prior](https://huggingface.co/kandinsky-community/kandinsky-2-1-prior/tree/b726af62d69111bbf62b5d71bb9d90d9867fbce4) and
+[decoder](https://huggingface.co/kandinsky-community/kandinsky-2-1/tree/04b366659663bf60deacb96fd3e38f1cb39a3be4) from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kandinsky_2_1_img2img/run.sh \
@@ -14,7 +16,10 @@ bash tianyi/platforms/MUXI_C500/kandinsky_2_1_img2img/run.sh \
   --seed 42 --output /outputs/result.png
 ```
 
-The FP16 pipeline uses 25 prior steps and a 100-step decoder schedule with strength 0.3 and guidance 4. On C500, MoVQ computes group normalization in FP32 and returns FP16 activations. The output is 512 × 512.
+The runner fits the photo within 768 × 768 pixels and preserves its aspect ratio.
+The FP16 prior uses 25 steps. The decoder uses a 100-step schedule with
+strength 0.3 and outputs a 512 × 512 image. Both stages use guidance 4.
+On C500, MoVQ computes group normalization in FP32 and returns FP16 activations.
 
 ## Evaluation
 
