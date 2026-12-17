@@ -5452,3 +5452,16 @@ RUN root=/opt/tianyi/skyreels-t2v-offload \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/load-shards.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/t2v-offload.patch \
     && rm /tmp/load-shards.patch /tmp/t2v-offload.patch
+
+ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
+COPY sama-inference.patch /tmp/sama-inference.patch
+RUN root=/opt/tianyi/sama \
+    && source="SAMA-$SAMA_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Cynthiazxy123/SAMA/tar.gz/$SAMA_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+            "$source/infer_sh/inference.py" "$source/examples/wanvideo/model_training/custom_utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sama-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.26.0 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13 \
+    && rm /tmp/sama-inference.patch
