@@ -42,15 +42,22 @@
          device = pos.device
 --- a/comfy/text_encoders/llama.py
 +++ b/comfy/text_encoders/llama.py
-@@ -534,6 +534,11 @@
+@@ -534,7 +534,17 @@
          base = t
          if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
              base = torch.full_like(exponent, t)
-+        if (
+-        inv_freq = 1.0 / (base ** exponent)
++        flux2_qwen = (
 +            comfy.model_management.flux2_edit and exponent.device.type == "mlu"
 +            and head_dim == 128 and t == 1_000_000.0 and rope_scale is None and rope_dims is None
-+        ):
-+            base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
-         inv_freq = 1.0 / (base ** exponent)
++        )
++        if flux2_qwen and os.environ.get("TIANYI_MLU_KLEIN_FP8") == "1":
++            # Qwen3-8B uses CPU scalar power and takes the reciprocal on MLU.
++            inv_freq = 1.0 / (t ** exponent.cpu()).to(exponent.device)
++        else:
++            if flux2_qwen:
++                base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
++            inv_freq = 1.0 / (base ** exponent)
 
          if rope_scale is not None:
+             if isinstance(rope_scale, list):
