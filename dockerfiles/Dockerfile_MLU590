@@ -4084,10 +4084,27 @@ RUN --mount=type=bind,source=fancyvideo_MLU590.patch,target=/tmp/fancyvideo.patc
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/360CVGroup/FancyVideo/tar.gz/$FANCYVIDEO_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/fancyvideo' '*/README.md' \
+    && mkdir /opt/tianyi/fancyvideo-i2v \
+    && cp -r "$root/fancyvideo" /opt/tianyi/fancyvideo-i2v/ \
     && patch --fuzz=0 -l -p1 -d "$root" < /tmp/fancyvideo.patch \
     && mkdir "$root/deps" \
     && ln -s /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 \
         /opt/tianyi/hairfastgan/deps/ftfy "$root/deps/"
+
+# FancyVideo I2V uses the Transformers 4.25 slow tokenizer on Python 3.12.
+RUN root=/opt/tianyi/fancyvideo-i2v \
+    && sed -i 's/torch.device("cuda" if torch.cuda.is_available() else "cpu")/torch.device("mlu:0")/' \
+        "$root/fancyvideo/pipelines/fancyvideo_infer_pipeline.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.11.1 transformers==4.25.1 peft==0.7.1 accelerate==0.25.0 huggingface-hub==0.25.2 \
+        imageio==2.27.0 imageio-ffmpeg==0.6.0 scikit-image==0.22.0 tifffile==2025.5.10 \
+        numpy==1.26.4 pillow==11.0.0 opencv-python-headless==4.11.0.86 safetensors==0.8.0 \
+        ftfy==6.3.1 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 av==14.2.0 decord==0.6.0 setuptools==70.2.0 \
+    && ln -s setuptools/_distutils "$root/deps/distutils" \
+    && packages=$("$MLU_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && mkdir "$root/site" \
+    && find "$packages" -mindepth 1 -maxdepth 1 ! -name 'tokenizers*' ! -name 'transformer_engine*' \
+        ! -name 'typing.py' ! -name '*.pth' -exec ln -s -t "$root/site" {} +
 
 RUN --mount=type=bind,source=bernini-mlx.patch,target=/tmp/renderer.patch \
     --mount=type=bind,source=bernini-mlx_MLU590.patch,target=/tmp/bernini-mlu.patch \
