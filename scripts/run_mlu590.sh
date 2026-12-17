@@ -4610,13 +4610,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/void:/opt/tianyi/void/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
-    --ltx-restoration)
+    --ltx-restoration|--ltx-video-edit)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e MLU_VISIBLE_DEVICES=0
             -e TIANYI_MLU_LTX_RESTORATION=1
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
             -e PYTHONPATH=/opt/tianyi/ltx-restoration:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
+        if [ "$1" = --ltx-video-edit ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=16 -e MKL_NUM_THREADS=16)
+        else
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+        fi
         shift
         ;;
     --comfy-wan-int8)

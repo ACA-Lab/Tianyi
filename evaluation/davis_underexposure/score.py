@@ -11,6 +11,7 @@ import numpy as np
 from scipy.ndimage import correlate1d
 
 from evaluation.davis_underexposure.data import prepare_cases
+from tianyi.models.comfy_video import comfy_server
 from tianyi.models.ltx_video_edit import edit_videos
 
 
@@ -80,14 +81,14 @@ def score_clip(reference, output):
     }
 
 
-def main():
+def main(*, server=comfy_server):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["ltx23_black_magic"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     model_dir = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
     cases = prepare_cases(args.output_dir)
-    edit_videos(model_dir, cases)
+    edit_videos(model_dir, cases, server=server)
     rows = []
     for case in cases:
         target = decode(case["target"])

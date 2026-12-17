@@ -9,14 +9,14 @@ from tempfile import TemporaryDirectory
 from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_output
 
 
-def edit_videos(model_dir, requests):
+def edit_videos(model_dir, requests, *, server=comfy_server):
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     default_prompt = graph["5"]["inputs"]["text"]
     with TemporaryDirectory(prefix="ltx-video-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"])
-        with comfy_server(work, config["server_args"]) as server:
+        with server(work, config["server_args"]) as client:
             for i, request in enumerate(requests):
                 name = f"input-{i:03d}.mp4"
                 shutil.copyfile(request["video"], work / "input" / name)
@@ -24,14 +24,14 @@ def edit_videos(model_dir, requests):
                 graph["5"]["inputs"]["text"] = request.get("prompt") or default_prompt
                 graph["16"]["inputs"]["noise_seed"] = request["seed"]
                 graph["26"]["inputs"]["filename_prefix"] = f"edited-{i:03d}"
-                save_output(server, work, graph, request["output"], save_node="26")
+                save_output(client, work, graph, request["output"], save_node="26")
 
 
-def run_cli(model_dir, description):
+def run_cli(model_dir, description, *, server=comfy_server):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--prompt")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    edit_videos(model_dir, [vars(args)])
+    edit_videos(model_dir, [vars(args)], server=server)
