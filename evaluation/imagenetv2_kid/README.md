@@ -10,9 +10,10 @@ The reference is the complete matched-frequency ImageNetV2 split, with ten photo
 
 ## MetaX C500
 
-Use `reference_inception_features.npy` from the A100 evaluation above.
-The same 10,000 ImageNetV2 features serve all AiM checkpoints. Place this
-file beside the [AiM rounding tables](../../tianyi/platforms/MUXI_C500/aim_base/README.md)
+Copy `outputs/aim_base/imagenetv2_kid/reference_inception_features.npy`
+from the A100 run above. All three checkpoints use the same 10,000
+ImageNetV2 reference features. Place the file beside the
+[AiM rounding tables](../../tianyi/platforms/MUXI_C500/aim_base/README.md)
 in `outputs/` on the C500 host. Set `MUXI_RENDER_DEVICE` to the assigned
 render node.
 
@@ -24,8 +25,9 @@ python3 -m evaluation.imagenetv2_kid.evaluate_MUXIC500 --model aim_xlarge
 ```
 
 One C500 generates seeds 42–141. Clean-FID 0.1.35 extracts features on
-the CPU in batches of 32 and computes polynomial KID with the same row
-order, subsets and seed as A100. Use `--score-only` to score existing PNGs.
+the CPU in batches of 32. Both platforms set the KID subset limit to 1,000.
+With 100 generated images, each of the 100 draws uses all 100 generated
+images and 100 reference images. Use `--score-only` to score existing PNGs.
 
 | Model | A100 KID | C500 KID |
 | --- | ---: | ---: |

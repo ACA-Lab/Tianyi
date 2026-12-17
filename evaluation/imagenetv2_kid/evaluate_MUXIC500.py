@@ -33,7 +33,7 @@ def score():
         raise ValueError("Expected 10,000 ImageNetV2 images and 100 AiM samples")
     np.random.seed(0)
     kid = fid.kernel_distance(
-        reference, generated, num_subsets=100, max_subset_size=100
+        reference, generated, num_subsets=100, max_subset_size=1000
     )
     np.save(output / "generated_inception_features.npy", generated)
     result = {
