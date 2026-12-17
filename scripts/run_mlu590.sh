@@ -4418,14 +4418,19 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --flux2-iq4)
+    --flux2-iq4|--wan22-native-shards)
         flux=/opt/tianyi/flux2-iq4
+        deps="$flux/deps"
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e TIANYI_COMFY_ROOT="$flux/comfy"
-            -e PYTHONPATH="$flux/deps:/opt/tianyi/comfy-ltx-gguf:$flux/comfy:/opt/tianyi/anima/deps:/workspace")
+            -e TIANYI_COMFY_ROOT="$flux/comfy")
+        if [ "$1" = --wan22-native-shards ]; then
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+            deps="$deps:/opt/tianyi/video-encoder"
+        fi
+        runtime+=(-e PYTHONPATH="$deps:/opt/tianyi/comfy-ltx-gguf:$flux/comfy:/opt/tianyi/anima/deps:/workspace")
         shift
         ;;
     --comfy-anima)
