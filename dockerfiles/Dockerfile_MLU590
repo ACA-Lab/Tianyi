@@ -4428,6 +4428,47 @@ RUN --mount=type=bind,source=v-express_MLU590.patch,target=/tmp/v-express.patch 
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         accelerate==1.10.1 antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 yt-dlp==2026.12.6
 
+ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
+ARG WBENCH_REVISION=22d92e689761ba8fbf41d43c60dac6fac4e6e25c
+ARG MEGASAM_REVISION=a27b4e633c5cc0828a62ed943ef9f6505705fd3f
+ARG MEGASAM_BASE_REVISION=ee9ac6af512c09ed48264c6933eeeb66d31a0dc9
+ARG MEGASAM_LIETORCH_REVISION=0fa9ce8ffca86d985eca9e189a99690d6f3d4df6
+ARG MEGASAM_NYSTROM_REVISION=f7e46d514577d549a8c7216e3f3dd983e83cdf1f
+RUN --mount=type=bind,source=gamecraft,target=/tmp/gamecraft <<'INSTALL'
+set -eu
+game=/opt/tianyi/gamecraft
+root=/opt/tianyi/wbench
+mega="$root/third_party/mega-sam"
+base="$mega/base"
+inputs=/tmp/gamecraft
+fetch_source() {
+    mkdir -p "$2"
+    curl -fsSL --retry 3 "https://codeload.github.com/$1" | tar -xz --strip-components=1 -C "$2"
+}
+fetch_source "Tencent-Hunyuan/Hunyuan-GameCraft-1.0/tar.gz/$GAMECRAFT_REVISION" "$game"
+fetch_source "meituan-longcat/WBench/tar.gz/$WBENCH_REVISION" "$root"
+fetch_source "mega-sam/mega-sam/tar.gz/$MEGASAM_REVISION" "$mega"
+fetch_source "mega-sam/base/tar.gz/$MEGASAM_BASE_REVISION" "$base"
+fetch_source "princeton-vl/lietorch/tar.gz/$MEGASAM_LIETORCH_REVISION" "$base/thirdparty/lietorch"
+patch --ignore-whitespace --fuzz=0 -p1 -d "$game" < "$inputs/gamecraft-requests.patch"
+patch --ignore-whitespace --fuzz=0 -p1 -d "$game" < "$inputs/gamecraft_MLU590.patch"
+patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < "$inputs/gamecraft-wbench.patch"
+patch --ignore-whitespace --fuzz=0 -p1 -d "$mega" < "$inputs/gamecraft-megasam.patch"
+patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < "$inputs/wbench_MLU590.patch"
+mkdir -p "$mega/torchhub" "$root/compat"
+ln -s /opt/tianyi/mapanything/dinov2 "$mega/torchhub/facebookresearch_dinov2_main"
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/facebookresearch/xformers/$MEGASAM_NYSTROM_REVISION/xformers/components/attention/nystrom.py" \
+    -o "$root/compat/xformers024_nystrom.py"
+"$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==1.0.19
+cd /tmp
+cncc=/usr/local/neuware/bin/cncc
+"$cncc" --bang-mlu-arch=mtp_592 -O2 -fno-fast-math -ffp-contract=off -fPIC -c "$inputs/altcorr_fused.mlu" -o altcorr_fused.o
+g++ -std=c++17 -O2 -fPIC -I/usr/local/neuware/include -c "$inputs/altcorr_host.cpp" -o altcorr_host.o
+"$cncc" -shared -Wl,-z,defs -o "$root/libaltcorr.so" altcorr_host.o altcorr_fused.o \
+    -L/usr/local/neuware/lib64 -lcnrt -Wl,-rpath,/usr/local/neuware/lib64
+rm altcorr_host.o altcorr_fused.o
+INSTALL
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \

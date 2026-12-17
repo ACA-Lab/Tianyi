@@ -1,0 +1,86 @@
+#include <bang.h>
+#include <stdint.h>
+
+enum { SAMPLES = 1, H = 42, W = 72, C = 128, PIXELS = H * W,
+       RADIUS = 3, SIDE = 7, BINS = SIDE * SIDE, CHANNEL_TILE = 32 };
+
+extern "C" __mlu_global__ void altcorr_fp32(
+    const float* left, const float* right, const float* coords,
+    float* output, unsigned right_h, unsigned right_w, unsigned edges) {
+  __nram__ float left_tile[CHANNEL_TILE];
+  __nram__ float right_tile[CHANNEL_TILE];
+  __nram__ float corr[BINS];
+
+  for (unsigned task = taskId; task < edges * SAMPLES * PIXELS; task += taskDim) {
+    const unsigned pixel = task % PIXELS;
+    const unsigned edge = task / (SAMPLES * PIXELS);
+    const float x = coords[2 * task];
+    const float y = coords[2 * task + 1];
+
+    // The frozen fixture contains only finite coordinates in this domain.
+    // Leave the output poison in place if the diagnostic caller violates it.
+    if (!(x >= -1048576.0f && x <= 1048576.0f &&
+          y >= -1048576.0f && y <= 1048576.0f)) {
+      continue;
+    }
+    const int tx = (int)x;
+    const int ty = (int)y;
+    const int fx = tx - (x < (float)tx);
+    const int fy = ty - (y < (float)ty);
+    const float dx = x == 0.0f ? 0.0f : x - (float)fx;
+    const float dy = y == 0.0f ? 0.0f : y - (float)fy;
+    const float mx = 1.0f - dx;
+    const float my = 1.0f - dy;
+    const float nw = dy * dx;
+    const float ne = dy * mx;
+    const float sw = my * dx;
+    const float se = my * mx;
+    for (unsigned bin = 0; bin < BINS; ++bin) {
+      corr[bin] = 0.0f;
+    }
+
+    for (int channel = 0; channel < C; channel += CHANNEL_TILE) {
+      __memcpy(left_tile, left + (edge * PIXELS + pixel) * C + channel,
+               CHANNEL_TILE * sizeof(float), GDRAM2NRAM);
+      for (int iy = 0; iy <= SIDE; ++iy) {
+        for (int ix = 0; ix <= SIDE; ++ix) {
+          const int h2 = fy - RADIUS + iy;
+          const int w2 = fx - RADIUS + ix;
+          if (h2 >= 0 && h2 < (int)right_h && w2 >= 0 && w2 < (int)right_w) {
+            const unsigned offset = ((edge * right_h + h2) * right_w + w2) * C;
+            __memcpy(right_tile, right + offset + channel,
+                     CHANNEL_TILE * sizeof(float), GDRAM2NRAM);
+          } else {
+            for (int k = 0; k < CHANNEL_TILE; ++k) {
+              right_tile[k] = 0.0f;
+            }
+          }
+
+          float dot = 0.0f;
+          for (int k = 0; k < CHANNEL_TILE; ++k) {
+            dot = __cn_scalar_fma_f32(left_tile[k], right_tile[k], dot);
+          }
+          if (iy > 0 && ix > 0) {
+            const int bin = (iy - 1) + SIDE * (ix - 1);
+            corr[bin] = __cn_scalar_fma_f32(dot, nw, corr[bin]);
+          }
+          if (iy > 0 && ix < SIDE) {
+            const int bin = (iy - 1) + SIDE * ix;
+            corr[bin] = __cn_scalar_fma_f32(dot, ne, corr[bin]);
+          }
+          if (iy < SIDE && ix > 0) {
+            const int bin = iy + SIDE * (ix - 1);
+            corr[bin] = __cn_scalar_fma_f32(dot, sw, corr[bin]);
+          }
+          if (iy < SIDE && ix < SIDE) {
+            const int bin = iy + SIDE * ix;
+            corr[bin] = __cn_scalar_fma_f32(dot, se, corr[bin]);
+          }
+        }
+      }
+    }
+    for (unsigned bin = 0; bin < BINS; ++bin) {
+      output[(edge * BINS + bin) * PIXELS + pixel] = corr[bin];
+    }
+  }
+}

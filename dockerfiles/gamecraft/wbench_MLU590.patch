@@ -1,0 +1,375 @@
+--- a/third_party/mega-sam/Depth-Anything/run_videos.py
++++ b/third_party/mega-sam/Depth-Anything/run_videos.py
+@@ -10,4 +10,7 @@
+ import numpy as np
+ import torch
++from tianyi.platforms.MLU_590.precision import set_precision
++
++set_precision()
+ import torch.nn.functional as F
+ from torchvision.transforms import Compose
+@@ -43,5 +46,5 @@
+         out_channels=[48, 96, 192, 384],
+         localhub=args.localhub,
+-    ).cuda()
++    ).to("mlu:0")
+   elif args.encoder == 'vitb':
+     depth_anything = DPT_DINOv2(
+@@ -50,5 +53,5 @@
+         out_channels=[96, 192, 384, 768],
+         localhub=args.localhub,
+-    ).cuda()
++    ).to("mlu:0")
+   else:
+     depth_anything = DPT_DINOv2(
+@@ -57,5 +60,5 @@
+         out_channels=[256, 512, 1024, 1024],
+         localhub=args.localhub,
+-    ).cuda()
++    ).to("mlu:0")
+
+   total_params = sum(param.numel() for param in depth_anything.parameters())
+@@ -99,5 +102,5 @@
+
+     image = transform({'image': image})['image']
+-    image = torch.from_numpy(image).unsqueeze(0).cuda()
++    image = torch.from_numpy(image).unsqueeze(0).to("mlu:0")
+
+     # start = timer()
+--- a/third_party/mega-sam/UniDepth/scripts/demo_mega-sam.py
++++ b/third_party/mega-sam/UniDepth/scripts/demo_mega-sam.py
+@@ -8,4 +8,7 @@
+ from PIL import Image
+ import torch
++from tianyi.platforms.MLU_590.precision import set_precision
++
++set_precision()
+ import tqdm
+ from unidepth.models import UniDepthV2
+@@ -76,5 +79,5 @@
+   # model = UniDepthV2.from_pretrained("lpiccinelli/unidepth-v2-vitl14")
+   model = UniDepthV2.from_pretrained("lpiccinelli/unidepth-v2-vitl14", revision="1d0d3c52f60b5164629d279bb9a7546458e6dcc4").eval()
+-  device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++  device = torch.device("mlu:0")
+   model = model.to(device)
+   demo(model, args)
+--- a/third_party/mega-sam/base/droid_slam/depth_video.py
++++ b/third_party/mega-sam/base/droid_slam/depth_video.py
+@@ -16,5 +16,5 @@
+
+   def __init__(
+-      self, image_size=[480, 640], buffer=1024, stereo=False, device="cuda:0"
++      self, image_size=[480, 640], buffer=1024, stereo=False, device="mlu:0"
+   ):
+     # current keyframe count
+@@ -30,41 +30,41 @@
+     ### state attributes ###
+     self.tstamp = torch.zeros(
+-        buffer, device="cuda", dtype=torch.float
++        buffer, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.images = torch.zeros(
+-        buffer, 3, ht, wd, device="cuda", dtype=torch.uint8
++        buffer, 3, ht, wd, device="mlu:0", dtype=torch.uint8
+     )
+     self.dirty = torch.zeros(
+-        buffer, device="cuda", dtype=torch.bool
++        buffer, device="mlu:0", dtype=torch.bool
+     ).share_memory_()
+     self.red = torch.zeros(
+-        buffer, device="cuda", dtype=torch.bool
++        buffer, device="mlu:0", dtype=torch.bool
+     ).share_memory_()
+     self.poses = torch.zeros(
+-        buffer, 7, device="cuda", dtype=torch.float
++        buffer, 7, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.disps = torch.ones(
+-        buffer, ht // 8, wd // 8, device="cuda", dtype=torch.float
++        buffer, ht // 8, wd // 8, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.disps_sens = torch.zeros(
+-        buffer, ht // 8, wd // 8, device="cuda", dtype=torch.float
++        buffer, ht // 8, wd // 8, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     # self.disps_sens_hd = torch.zeros(buffer, ht//2, wd//2, device="cuda", dtype=torch.float).share_memory_()
+
+     self.motion_masks = torch.zeros(
+-        buffer, ht // 8, wd // 8, device="cuda", dtype=torch.float
++        buffer, ht // 8, wd // 8, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.motion_w = torch.ones(
+-        buffer, ht // 8, wd // 8, device="cuda", dtype=torch.float
++        buffer, ht // 8, wd // 8, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+
+     self.disps_up = torch.zeros(
+-        buffer, ht, wd, device="cuda", dtype=torch.float
++        buffer, ht, wd, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.intrinsics = torch.zeros(
+-        buffer, 4, device="cuda", dtype=torch.float
++        buffer, 4, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+     self.intrinsics_init = torch.zeros(
+-        buffer, 4, device="cuda", dtype=torch.float
++        buffer, 4, device="mlu:0", dtype=torch.float
+     ).share_memory_()
+
+@@ -74,16 +74,16 @@
+     ### feature attributes ###
+     self.fmaps = torch.zeros(
+-        buffer, c, 128, ht // 8, wd // 8, dtype=torch.half, device="cuda"
++        buffer, c, 128, ht // 8, wd // 8, dtype=torch.half, device="mlu:0"
+     ).share_memory_()
+     self.nets = torch.zeros(
+-        buffer, 128, ht // 8, wd // 8, dtype=torch.half, device="cuda"
++        buffer, 128, ht // 8, wd // 8, dtype=torch.half, device="mlu:0"
+     ).share_memory_()
+     self.inps = torch.zeros(
+-        buffer, 128, ht // 8, wd // 8, dtype=torch.half, device="cuda"
++        buffer, 128, ht // 8, wd // 8, dtype=torch.half, device="mlu:0"
+     ).share_memory_()
+
+     # initialize poses to identity transformation
+     self.poses[:] = torch.as_tensor(
+-        [0, 0, 0, 0, 0, 0, 1], dtype=torch.float, device="cuda"
++        [0, 0, 0, 0, 0, 0, 1], dtype=torch.float, device="mlu:0"
+     )
+
+@@ -130,6 +130,7 @@
+
+     if item[5] is not None:
+-      self.intrinsics[index] = item[5]
+-      self.intrinsics_init[index] = item[5]
++      intrinsics_fp32 = item[5].float()
++      self.intrinsics[index] = intrinsics_fp32
++      self.intrinsics_init[index] = intrinsics_fp32
+
+     if item[6] is not None:
+@@ -198,6 +199,6 @@
+       jj = torch.as_tensor(jj)
+
+-    ii = ii.to(device="cuda", dtype=torch.long).reshape(-1)
+-    jj = jj.to(device="cuda", dtype=torch.long).reshape(-1)
++    ii = ii.to(device="mlu:0", dtype=torch.long).reshape(-1)
++    jj = jj.to(device="mlu:0", dtype=torch.long).reshape(-1)
+
+     return ii, jj
+--- a/third_party/mega-sam/base/droid_slam/droid.py
++++ b/third_party/mega-sam/base/droid_slam/droid.py
+@@ -51,5 +51,5 @@
+     self.net = DroidNet()
+     state_dict = OrderedDict([
+-        (k.replace("module.", ""), v) for (k, v) in torch.load(weights).items()
++        (k.replace("module.", ""), v) for (k, v) in torch.load(weights, map_location="cpu").items()
+     ])
+
+@@ -64,5 +64,5 @@
+
+     self.net.load_state_dict(state_dict, strict=True)
+-    self.net.to("cuda:0").eval()
++    self.net.to("mlu:0").eval()
+
+   def track(self, tstamp, image, depth=None, intrinsics=None, mask=None):
+@@ -96,5 +96,5 @@
+     """terminate the visualization process, return poses [t, q]"""
+     del self.frontend
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     print("#" * 32)
+
+@@ -110,5 +110,5 @@
+       )
+       median_hessian, median_calib = median_stats
+-      print("median_hessian, median_calib ", median_hessian, median_calib)
++      print("median_hessian, median_calib ", median_hessian.detach().cpu(), median_calib.detach().cpu())
+
+     # we cannot observe focal length parameters
+@@ -148,5 +148,5 @@
+     if full_ba:
+       print("\nGLOBAL FRAME BA " + "#" * 32, " use_mono ", use_mono)
+-      torch.cuda.empty_cache()
++      torch.mlu.empty_cache()
+       _, mot_prob = self.backend(
+           15,
+--- a/third_party/mega-sam/base/droid_slam/factor_graph.py
++++ b/third_party/mega-sam/base/droid_slam/factor_graph.py
+@@ -19,5 +19,5 @@
+       video,
+       update_op,
+-      device="cuda:0",
++      device="mlu:0",
+       corr_impl="volume",
+       max_factors=-1,
+@@ -106,5 +106,5 @@
+     self.inp = None
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True)
+   def add_factors(self, ii, jj, remove=False):
+     """add edges to factor graph"""
+@@ -146,5 +146,5 @@
+       self.inp = inp if self.inp is None else torch.cat([self.inp, inp], 1)
+
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False):
+       target, _ = self.video.reproject(ii, jj)
+       weight = torch.zeros_like(target)
+@@ -160,5 +160,5 @@
+     self.weight = torch.cat([self.weight, weight], 1)
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True)
+   def rm_factors(self, mask, store=False):
+     """drop edges from factor graph"""
+@@ -187,5 +187,5 @@
+     self.weight = self.weight[:, ~mask]
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True)
+   def rm_keyframe(self, ix):
+     """drop edges from factor graph"""
+@@ -220,5 +220,5 @@
+     self.rm_factors(m, store=False)
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True)
+   def update(
+       self,
+@@ -235,5 +235,5 @@
+
+     # motion features
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False):
+       coords1, mask = self.video.reproject(self.ii, self.jj)
+       motn = torch.cat([coords1 - self.coords0, self.target - coords1], dim=-1)
+@@ -335,5 +335,5 @@
+       t0 = max(1, self.ii.min().item() + 1)
+
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False):
+       self.target = coords1 + delta.to(dtype=torch.float)
+       self.weight = weight.to(dtype=torch.float)
+@@ -380,5 +380,5 @@
+     return error
+
+-  @torch.cuda.amp.autocast(enabled=False)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False)
+   def estimate_preconditor(self):
+     """run update operator on factor graph - reduced memory implementation"""
+@@ -391,5 +391,5 @@
+     return median_hessian
+
+-  @torch.cuda.amp.autocast(enabled=False)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False)
+   def update_lowmem(
+       self,
+@@ -418,5 +418,5 @@
+     for step in range(steps):
+       print("Global BA Iteration #{}".format(step + 1))
+-      with torch.cuda.amp.autocast(enabled=False):
++      with torch.autocast(device_type="mlu",dtype=torch.float16,enabled=False):
+         coords1, mask = self.video.reproject(self.ii, self.jj)
+         motn = torch.cat(
+@@ -435,5 +435,5 @@
+         )
+
+-        with torch.cuda.amp.autocast(enabled=True):
++        with torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True):
+           # self.net, delta, weight, damping, upmask, mot_prob, upmask_m
+           net, delta, weight_, damping, upmask, mot_prob, refined_w = (
+--- a/third_party/mega-sam/base/droid_slam/geom/projective_ops.py
++++ b/third_party/mega-sam/base/droid_slam/geom/projective_ops.py
+@@ -278,5 +278,5 @@
+
+   Gij.data[:, ii == jj] = torch.as_tensor(
+-      [-0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], device="cuda"
++      [-0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], device=Gij.data.device
+   )
+   X1, Ja = actp(Gij, X0, jacobian=jacobian)
+--- a/third_party/mega-sam/base/droid_slam/motion_filter.py
++++ b/third_party/mega-sam/base/droid_slam/motion_filter.py
+@@ -12,5 +12,5 @@
+   """This class is used to filter incoming frames and extract features"""
+
+-  def __init__(self, net, video, thresh=2.5, device="cuda:0"):
++  def __init__(self, net, video, thresh=2.5, device="mlu:0"):
+
+     # split net modules
+@@ -33,5 +33,5 @@
+     ]
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True)
+   def __context_encoder(self, image):
+     """context features"""
+@@ -39,10 +39,10 @@
+     return net.tanh().squeeze(0), inp.relu().squeeze(0)
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True)
+   def __feature_encoder(self, image):
+     """features for correlation volume"""
+     return self.fnet(image).squeeze(0)
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True)
+   @torch.no_grad()
+   def track(
+@@ -96,5 +96,5 @@
+
+       # check motion magnitue / add new frame to video
+-      if delta.norm(dim=-1).mean().item() > self.thresh or last_frame:
++      if (motion_score := delta.norm(dim=-1).mean().item()) > self.thresh or last_frame:
+         print("ADDING KEYFRAMES %d" % tstamp)
+         self.count = 0
+--- a/third_party/mega-sam/base/droid_slam/trajectory_filler.py
++++ b/third_party/mega-sam/base/droid_slam/trajectory_filler.py
+@@ -12,5 +12,5 @@
+   """This class is used to fill in non-keyframe poses"""
+
+-  def __init__(self, net, video, device="cuda:0"):
++  def __init__(self, net, video, device="mlu:0"):
+
+     # split net modules
+@@ -31,5 +31,5 @@
+     ]
+
+-  @torch.cuda.amp.autocast(enabled=True)
++  @torch.autocast(device_type="mlu",dtype=torch.float16,enabled=True)
+   def __feature_encoder(self, image):
+     """features for correlation volume"""
+@@ -39,5 +39,5 @@
+     """fill operator"""
+
+-    tt = torch.as_tensor(tstamps, device="cuda")
++    tt = torch.as_tensor(tstamps, device=self.device)
+     images = torch.stack(images, 0)
+     intrinsics = torch.stack(intrinsics, 0)
+@@ -88,6 +88,6 @@
+
+     graph = FactorGraph(self.video, self.update)
+-    graph.add_factors(t0.cuda(), torch.arange(N, N + M).cuda())
+-    graph.add_factors(t1.cuda(), torch.arange(N, N + M).cuda())
++    graph.add_factors(t0.to(self.device), torch.arange(N, N + M).to(self.device))
++    graph.add_factors(t1.to(self.device), torch.arange(N, N + M).to(self.device))
+
+     for itr in range(6):
+@@ -104,5 +104,5 @@
+     """fill operator"""
+
+-    tt = torch.as_tensor(tstamps, device="cuda")
++    tt = torch.as_tensor(tstamps, device=self.device)
+     images = torch.stack(images, 0)
+     if depths is not None:
+--- a/third_party/mega-sam/camera_tracking_scripts/test_demo.py
++++ b/third_party/mega-sam/camera_tracking_scripts/test_demo.py
+@@ -31,4 +31,7 @@
+ import numpy as np
+ import torch
++from tianyi.platforms.MLU_590.precision import set_precision
++
++set_precision()
+ import cv2
+ import os

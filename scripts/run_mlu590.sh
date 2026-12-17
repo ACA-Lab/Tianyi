@@ -3150,6 +3150,20 @@ case "${1:-}" in
             -e PYTHONPATH=/workspace/tianyi/platforms/MLU_590/qwen3_vl_8b_thinking_max_gguf:/workspace)
         shift
         ;;
+    --gamecraft|--wbench)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        if [ "$1" = --gamecraft ]; then
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit -e CPU_OFFLOAD=1 -e DISABLE_SP=1 -e NUM_GPU=1
+                -e PYTHONPATH=/opt/tianyi/gamecraft:/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/video-encoder:/workspace)
+        else
+            wbench=/opt/tianyi/wbench
+            base="$wbench/third_party/mega-sam/base"
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e CUDA_VISIBLE_DEVICES=
+                -e PYTHONPATH="/workspace/evaluation/wbench_navigation/megasam:$base/droid_slam:$base/thirdparty/lietorch:$wbench/deps:$wbench:/workspace")
+        fi
+        shift
+        ;;
     --qwen25-vl-awq)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

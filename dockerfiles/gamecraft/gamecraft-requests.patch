@@ -1,0 +1,45 @@
+--- a/hymm_sp/sample_batch.py
++++ b/hymm_sp/sample_batch.py
+@@ -1,3 +1,4 @@
+ import os
++import json
+ from pathlib import Path
+ from loguru import logger
+@@ -126,5 +127,22 @@
+         logger.info("Enabled CPU offloading for transformer blocks")
+
+-    # Process each batch in the dataset
++    # Keep the author sampler loaded between the input requests.
++    requests_path = Path(os.environ["TIANYI_GAMECRAFT_REQUESTS"])
++    for request in json.loads(requests_path.read_text()):
++        args.prompt = request["prompt"]
++        args.image_path = request["image"]
++        args.action_list = [request["action"]]
++        args.action_speed_list = [request["speed"]]
++        args.seed = request["seed"]
++        args.output_file = request["output"]
++        generate_case(args, hunyuan_video_sampler, rank, device, Path(args.output_file).parent)
++
++
++def generate_case(args, hunyuan_video_sampler, rank, device, case_out):
++    os.makedirs(case_out, exist_ok=True)
++    save_path = str(case_out)
++    action_list = args.action_list
++    action_speed_list = args.action_speed_list
++    negative_prompt = args.add_neg_prompt
+
+     prompt = args.prompt
+@@ -132,5 +150,5 @@
+     logger.info(f"Prompt: {prompt}, Image Path {args.image_path}")
+     # Generate random seed for reproducibility
+-    seed = args.seed if args.seed else random.randint(0, 1_000_000)
++    seed = args.seed
+
+     # Define image transformation pipeline for input reference images
+@@ -291,5 +309,5 @@
+
+             # Save final combined video
+-            save_path_mp4 = f"{save_path}/{os.path.basename(args.image_path).split('.')[0]}.mp4"
++            save_path_mp4 = args.output_file
+             save_videos_grid(out_cat, save_path_mp4, n_rows=1, fps=24)
+             logger.info(f"Saved generated video to: {save_path_mp4}")
