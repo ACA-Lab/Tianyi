@@ -21,7 +21,8 @@ bash tianyi/platforms/MUXI_C500/terra_4m/run.sh --seed 42 --output-dir /outputs/
 
 The [USGS 3DEP evaluation](../../../../evaluation/usgs_terrain/README.md)
 compares 100 generated images with 100 elevation windows from five public
-USGS tiles. It reports KID and FID for the two image collections.
+USGS tiles. The shared Clean-FID scorer extracts features on CPU in batches
+of 16. It reports KID and FID in `outputs/terra_4m/usgs_muxic500/metrics.json`.
 
 ```sh
 python3 -m evaluation.usgs_terrain.evaluate_MUXIC500

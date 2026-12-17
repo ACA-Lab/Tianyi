@@ -31,10 +31,19 @@ with seeds 42–141. The evaluator downloads the five USGS GeoTIFFs listed in
 python3 -m evaluation.usgs_terrain.evaluate_MUXIC500
 ```
 
-The C500 run extracts features on CPU. Both archived runs used batches of
-eight images and two workers. The current A100 script defaults to 16 images
-per batch. With 100 subsets of 50 images and subset seed 20261109, KID was
-**0.216603** on C500 and **0.221812** on A100, a relative difference of 2.35%.
+Both platforms use the same Clean-FID scorer, with 16 images per batch
+and two workers. KID averages 100 subsets of 50 images with seed 20261109.
+The C500 command extracts features on CPU and writes
+`outputs/terra_4m/usgs_muxic500/metrics.json`.
 
-Results go to `outputs/terra_4m/usgs_muxic500/metrics.json`. Use
-`--score-only` to reuse the generated heightmaps.
+To score both sets of heightmaps on the same CPU, copy the A100 run's
+`generated/` directory to `outputs/terra_4m/a100_cpu/generated/` on the
+C500 host. Keep the original A100 scores in their run directory.
+
+```sh
+python3 -m evaluation.usgs_terrain.evaluate_MUXIC500 --score-only \
+  --output-dir outputs/terra_4m/a100_cpu
+```
+
+With this scorer the archived A100 images yielded KID **0.221665** and
+the C500 images **0.216603**, a relative difference of 2.28%.
