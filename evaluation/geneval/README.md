@@ -3894,6 +3894,8 @@ images correct. The two category accuracies average to **0.11875** on both platf
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model instantx_flux_ip_adapter
 ```
 
+### Proteus v0.1 on C500
+
 [Proteus v0.1 on C500](../../tianyi/platforms/MUXI_C500/proteus_v0_1/README.md)
 uses the FP16 20-step KDPM2 Ancestral configuration. Set the render node
 and place both lookup tables in `outputs/` as described in the model guide.
@@ -3903,6 +3905,42 @@ two-object images correct. Mean category accuracy was **0.86875**.
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_1
+```
+
+For a matched A100 run, use the [20-step configuration](../../tianyi/platforms/MUXI_C500/proteus_v0_1/config.json)
+with the A100 loader. The standalone A100 command defaults to 25 Euler
+Ancestral steps in FP32. Both benchmark runs used the bundled VAE and
+the same negative prompt.
+
+On the A100 host, prepare the first 100 GenEval requests and generate images.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/proteus-a100"
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-py310 python3 -c '
+from pathlib import Path
+from tianyi.models.proteus_v0_1.infer import load_pipeline, run_cli
+
+config = Path("tianyi/platforms/MUXI_C500/proteus_v0_1/config.json")
+run_cli(load_pipeline, config, "Proteus v0.1 on A100")
+' --requests /outputs/requests.jsonl
+```
+
+Make the resulting directory available as `outputs/proteus-a100` on the C500
+host. Score those images with the same CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 \
+  --model proteus_v0_1 --score-only --output-dir outputs/proteus-a100
 ```
 
 [Pattern Diffusion on C500](../../tianyi/platforms/MUXI_C500/pattern_diffusion/README.md)

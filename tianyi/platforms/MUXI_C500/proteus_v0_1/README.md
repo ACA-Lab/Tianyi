@@ -3,7 +3,7 @@
 [Proteus v0.1](https://huggingface.co/dataautogpt3/ProteusV0.1)
 is an SDXL text-to-image model. The shared loader downloads the Diffusers
 components, including the bundled VAE used for both benchmark runs.
-The publisher's example loads a separate VAE.
+The publisher's example loads [a different VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix).
 
 ## Inference
 
@@ -31,8 +31,9 @@ The UNet attention output projections accumulate in FP32 and return FP16.
 
 ## Evaluation
 
-Keep the same environment. [GenEval](../../../../evaluation/geneval/README.md)
-scores the first 100 prompts with seeds 42–141. Mean category accuracy
+[GenEval](../../../../evaluation/geneval/README.md#proteus-v01-on-c500)
+scores the first 100 prompts with seeds 42–141. Use the paired A100 command
+in the evaluation guide to match the C500 settings. Mean category accuracy
 was **0.86875** on C500 and **0.90000** on A100.
 
 ```sh
