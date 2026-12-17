@@ -1,6 +1,6 @@
 # HiDream O1 Image Dev FP8 on MetaX C500
 
-HiDream O1 Image Dev FP8 generates images directly in pixel space. Both platforms load the FP8 checkpoint into BF16, run 28 steps at guidance 0 with the same CPU seeds and resize the native 2048 × 2048 result to 1024 × 1024 with Lanczos. [Model](https://modelscope.cn/models/drbaph/HiDream-O1-Image-Dev-FP8/files?Revision=6cfc7861f1e3cfbf22e1eb2f2619005fe9bac0a7) · [Sampling settings](../../../models/hidream_o1_dev_fp8/config.json)
+HiDream O1 Image Dev FP8 generates images directly in pixel space. Both platforms load the FP8 checkpoint into BF16 and run 28 steps with guidance 0 and FlashAttention disabled. They use the same CPU seeds and resize the native 2048 × 2048 result to 1024 × 1024 with Lanczos. [Model](https://modelscope.cn/models/drbaph/HiDream-O1-Image-Dev-FP8/files?Revision=6cfc7861f1e3cfbf22e1eb2f2619005fe9bac0a7) · [Sampling settings](../../../models/hidream_o1_dev_fp8/config.json)
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
 
