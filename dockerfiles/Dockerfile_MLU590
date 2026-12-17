@@ -422,9 +422,15 @@ ADD --checksum=sha256:09cbe1f78182715549d23189ea29bc9b5f5bd55e0d4bc1d9fdbde26a67
 COPY trellis_gguf_MLU590/ /native/
 RUN bash /native/build.sh
 
-FROM ${MLU_BASE_IMAGE} AS dreamomni_llama
+FROM ${MLU_BASE_IMAGE} AS llama_vision_source
 ADD --checksum=sha256:af433e4cfa960c3f257c9cba972a95e69108306368301e35da7be3df5383fb05 \
     https://codeload.github.com/ggml-org/llama.cpp/tar.gz/836d57176dc699a726c55418e4f96b8ca628e1bf /build/llama-source.tgz
+
+FROM llama_vision_source AS qwen3_vl_gguf
+COPY qwen3-vl-gguf/ /build/qwen3-vl-gguf/
+RUN bash /build/qwen3-vl-gguf/build.sh
+
+FROM llama_vision_source AS dreamomni_llama
 COPY ggml_MLU590.patch build_dreamomni2_MLU590.sh /build/
 RUN bash /build/build_dreamomni2_MLU590.sh
 
@@ -5356,6 +5362,7 @@ RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
 
 COPY --from=dreamomni_llama /build/dist/ /opt/tianyi/llama-vision/
+COPY --from=qwen3_vl_gguf /build/dist/ /opt/tianyi/qwen3-vl-gguf/
 
 RUN --mount=from=aim_source,target=/src/aim \
     --mount=type=bind,source=aim_MLU590.patch,target=/tmp/aim.patch \

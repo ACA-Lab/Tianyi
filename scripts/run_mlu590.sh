@@ -3143,6 +3143,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wan22-scat-t2v:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
+    --qwen3-vl-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/workspace/tianyi/platforms/MLU_590/qwen3_vl_8b_thinking_max_gguf:/workspace)
+        shift
+        ;;
     --qwen25-vl-awq)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

@@ -19,7 +19,7 @@ def final_caption(stdout):
     )
 
 
-def main():
+def main(llama=LLAMA):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = {"repo_id": config["repo_id"], "revision": config["revision"]}
@@ -28,7 +28,7 @@ def main():
     for request in requests:
         output = subprocess.run(
             [
-                LLAMA,
+                llama,
                 "-m",
                 model,
                 "--mmproj",
