@@ -5806,3 +5806,24 @@ RUN --mount=type=bind,source=one-to-all_MLU590.patch,target=/tmp/one-to-all.patc
         decord==0.6.0 imageio==2.37.0 timm==1.0.12 huggingface-hub==0.28.1 imageio-ffmpeg==0.6.0 \
         numpy==1.26.4 sentencepiece==0.2.0 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
         ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1
+
+ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
+RUN --mount=type=bind,source=one2345_MLU590,target=/tmp/one2345 \
+    root=/opt/tianyi/one2345 && mkdir -p "$root/deps" \
+    && source="One-2-3-45-$ONE2345_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/One-2-3-45/One-2-3-45/tar.gz/$ONE2345_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" "$source/configs" \
+            "$source/ldm" "$source/elevation_estimate" "$source/reconstruction" "$source/utils" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/one2345/inference.patch \
+    && curl -fsSL --retry 3 https://codeload.github.com/mit-han-lab/torchsparse/tar.gz/refs/tags/v1.4.0 \
+        | tar -xz -C "$root/deps" --strip-components=1 torchsparse-1.4.0/torchsparse torchsparse-1.4.0/LICENSE \
+    && cp /tmp/one2345/backend.py "$root/deps/torchsparse/" \
+    && cp /tmp/one2345/inplace_abn.py "$root/deps/" \
+    && ln -s /opt/tianyi/hunyuanportrait/deps/onnxruntime* /opt/tianyi/one-to-all/deps/coloredlogs* \
+        /opt/tianyi/one-to-all/deps/humanfriendly* /opt/tianyi/one-to-all/deps/flatbuffers* "$root/deps/" \
+    && printf '%s\n' 'import sys' 'sys.modules["deepspeed"] = None' > "$root/sitecustomize.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 scipy==1.14.1 kornia==0.8.3 kornia-rs==0.2.0 yacs==0.1.8 imageio==2.37.4 \
+        pyhocon==0.3.63 icecream==2.2.0 colorama==0.4.6 executing==2.3.0 asttokens==3.0.2 \
+        rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 \
+        tensorboard==2.19.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3

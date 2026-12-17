@@ -1717,6 +1717,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stable-fast-3d/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis2/deps:/workspace)
         shift
         ;;
+    --one2345)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e XFORMERS_DISABLED=1 -e MPLBACKEND=Agg -e NUMBA_CACHE_DIR=/outputs/.numba-cache
+            -e PYTHONPATH=/opt/tianyi/one2345:/opt/tianyi/one2345/deps:/opt/tianyi/sd-image-conditioned:/opt/tianyi/triposr/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/triposg/deps:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --triplanegaussian)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
