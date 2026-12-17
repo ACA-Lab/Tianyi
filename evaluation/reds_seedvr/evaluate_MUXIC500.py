@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -38,10 +39,9 @@ def prepare(output, frames):
     )
 
 
-def score(output, references):
+def score(output, references, folder):
     from evaluation.reds_seedvr.score import score_sequence
 
-    folder = output / VIDEO
     predictions = sorted(folder.glob("*.png"))
     summary = score_sequence(references, predictions, folder / "frames.jsonl")
     (output / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -51,41 +51,45 @@ def score(output, references):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/seedvr2_reds"
+        "--model", choices=("seedvr2_comfy", "seedvr2_7b"), default="seedvr2_comfy"
     )
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--phase", choices=("prepare", "score"), help=argparse.SUPPRESS)
     args = parser.parse_args()
+    standard = args.model == "seedvr2_7b"
     if args.phase:
         from evaluation.reds_seedvr.data import frame_paths
 
         if args.phase == "prepare":
-            prepare(OUTPUT, frame_paths("input"))
+            frames = frame_paths("input")
+            if standard:
+                folder = OUTPUT / "input"
+                folder.mkdir(exist_ok=True)
+                for frame in frames:
+                    shutil.copyfile(frame, folder / frame.name)
+            else:
+                prepare(OUTPUT, frames)
         else:
-            score(OUTPUT, frame_paths("reference"))
+            folder = OUTPUT / ("standard" if standard else VIDEO)
+            score(OUTPUT, frame_paths("reference"), folder)
         return
 
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    default = "seedvr2_7b/reds" if standard else "seedvr2_reds"
+    output = args.output_dir or ROOT / "outputs" / default
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     runner = ROOT / "scripts/run_muxic500.sh"
-    subprocess.run(
-        [runner, "--cpu", "-m", MODULE, "--phase", "prepare"], check=True, env=env
-    )
-    subprocess.run(
-        [
-            ROOT / "tianyi/platforms/MUXI_C500/seedvr2_comfy/run.sh",
-            "--video",
-            OUTPUT / f"{VIDEO}.mkv",
-            "--output-dir",
-            OUTPUT,
-        ],
-        check=True,
-        env=env,
-    )
+    evaluate = [runner, "--cpu", "-m", MODULE, "--model", args.model, "--phase"]
+    subprocess.run([*evaluate, "prepare"], check=True, env=env)
+    launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+    if standard:
+        inputs = ["--frames", OUTPUT / "input", "--output-dir", OUTPUT / "standard"]
+    else:
+        inputs = ["--video", OUTPUT / f"{VIDEO}.mkv", "--output-dir", OUTPUT]
+    subprocess.run([launcher, *inputs], check=True, env=env)
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/seedvr2-comfy/video:/opt/tianyi/clean-fid"
     )
-    subprocess.run(
-        [runner, "--cpu", "-m", MODULE, "--phase", "score"], check=True, env=env
-    )
+    subprocess.run([*evaluate, "score"], check=True, env=env)
 
 
 if __name__ == "__main__":

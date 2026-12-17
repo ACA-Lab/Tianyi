@@ -4470,11 +4470,11 @@ RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/seedvr2 \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/SeedVR/tar.gz/$SEEDVR2_REVISION" \
-        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/common/*' '*/configs_3b/*' \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/common/*' '*/configs_3b/*' '*/configs_7b/*' \
             '*/data/*' '*/models/*' '*/projects/*' '*/pos_emb.pt' '*/neg_emb.pt' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/seedvr2-a100.patch \
     && mv /tmp/seedvr2_attention.py "$root/" \
-    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_3b/main.yaml" \
+    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_3b/main.yaml" "$root/configs_7b/main.yaml" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         rotary-embedding-torch==0.9.1 mediapy==1.2.7 einops==0.8.1 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
         matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.61.1 kiwisolver==1.4.9 \

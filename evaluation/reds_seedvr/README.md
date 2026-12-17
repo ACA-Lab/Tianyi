@@ -22,3 +22,15 @@ Set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator packs the
 It writes per-frame scores and averages RGB PSNR and SSIM across the full clip.
 The archived C500 result was 21.3583 dB PSNR and 0.58754 SSIM, compared with
 21.1142 dB and 0.58212 on A100 using the same video runner and settings.
+
+## SeedVR2 7B standard checkpoint on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/seedvr2_7b/README.md).
+The standard checkpoint uses the same 25 five-frame windows and seeds 42–66
+as the A100 run. The evaluator averages RGB PSNR and SSIM over all 100 frames
+without cropping. The C500 run scored 20.5582 dB and 0.56439, compared with
+20.4678 dB and 0.55790 on A100.
+
+```sh
+python3 -m evaluation.reds_seedvr.evaluate_MUXIC500 --model seedvr2_7b
+```
