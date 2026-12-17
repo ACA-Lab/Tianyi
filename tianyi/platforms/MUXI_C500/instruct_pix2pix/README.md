@@ -6,7 +6,8 @@ InstructPix2Pix edits a source image from a written instruction without a mask.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+Place a source photo in `outputs/input.jpg`. The first run downloads the
+[InstructPix2Pix checkpoint](https://huggingface.co/timbrooks/instruct-pix2pix/tree/31519b5cb02a7fd89b906d88731cd4d6a7bbf88d) from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/instruct_pix2pix/run.sh \
@@ -14,7 +15,9 @@ bash tianyi/platforms/MUXI_C500/instruct_pix2pix/run.sh \
   --seed 42 --output /outputs/result.png
 ```
 
-The FP16 pipeline keeps the input resolution and runs ten Euler ancestral steps with text guidance 7 and image guidance 1. For large images the VAE splits attention queries into blocks and keeps all keys and values.
+The FP16 pipeline takes the original RGB image and runs ten Euler ancestral
+steps with text guidance 7 and image guidance 1. For large images, the VAE
+processes attention queries in blocks, keeping all keys and values.
 
 ## Evaluation
 
