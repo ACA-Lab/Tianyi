@@ -190,7 +190,10 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_inpaint
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamer_sdxl_controlnet_inpaint
 ```
 
-Run [LCM-LoRA for SD1.5 on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sd15/README.md) with four LCM steps and strength 0.6.
+[LCM-LoRA for SD1.5 on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sd15/README.md)
+edits 50 images with four LCM steps, strength 0.6 and guidance 1.0.
+The ImgEdit Judge runs on C500 in BF16 with SDPA and uses the same default
+image processor as the A100 evaluator.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_lora_sd15

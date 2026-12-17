@@ -540,7 +540,7 @@ def main(
         if (
             judge_fast_processor
             or options.get("imgedit_fast_processor")
-            or args.model in ("keras_zero_dce", "lcm_lora_sd15")
+            or args.model == "keras_zero_dce"
         ):
             judge.append("--fast-processor")
         if args.model in (
