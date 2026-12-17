@@ -182,6 +182,7 @@ RUNTIMES = {
     "ursa_06b_fsq320": "--vbench-cpu",
     "ursa_17b_fsq320": "--vbench-cpu",
     "vantage_ltx2_dev_q4": "--vbench-cpu",
+    "vantage_ltx23_dev_q4": "--vbench-cpu",
     "vdo_animov_512x": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",
     "videocrafter2": "--vbench-cpu",
