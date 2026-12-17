@@ -5906,3 +5906,13 @@ RUN --mount=type=bind,source=chronomagic_MLU590,target=/tmp/chronomagic \
     && /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 /tmp/chronomagic/conv.mlu -o "$root/conv.so" -lcnrt \
     && g++ -std=c++17 -O3 -mavx2 -mfma -ffp-contract=off -fopenmp -fPIC -shared /tmp/chronomagic/tracker.cpp -o "$root/tracker.so" \
     && ln -s /opt/tianyi/wan21-vae/imageio /opt/tianyi/one-to-all/deps/imageio_ffmpeg /opt/tianyi/one-to-all/deps/numpy* "$root/deps/"
+
+ARG INSTANTX_FLUX_IP_ADAPTER_REVISION=e44c6d889c951cac03ac806991e8d46c9ce1ddba
+RUN root=/opt/tianyi/instantx-flux-ip-adapter \
+    && source="https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/raw/$INSTANTX_FLUX_IP_ADAPTER_REVISION" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.39.0 transformers==4.57.1 tokenizers==0.22.2 peft==0.20.0 \
+        accelerate==1.13.0 safetensors==0.8.0 huggingface-hub==0.36.2 pillow==11.0.0 \
+    && for file in attention_processor.py infer_flux_ipa_siglip.py pipeline_flux_ipa.py transformer_flux.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done

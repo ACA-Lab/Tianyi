@@ -18,7 +18,7 @@ def open_reference(path):
         return resize_img(source.convert("RGB"))
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(4)
     base = download_files(**config["base"])
     transformer = FluxTransformer2DModel.from_pretrained(
@@ -31,7 +31,7 @@ def load_pipeline(config):
         pipe,
         snapshot_download(**config["siglip"]),
         hf_hub_download(**config["adapter"]),
-        device="cuda",
+        device=device,
         num_tokens=config["num_tokens"],
     )
     reference = open_reference(hf_hub_download(**config["reference"]))
