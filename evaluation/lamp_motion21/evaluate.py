@@ -28,9 +28,12 @@ def main():
         "--output-dir", type=Path, default=Path("/outputs/lamp_motion21")
     )
     output = parser.parse_args().output_dir
+    evaluate(output, load_model(), generate)
+
+
+def evaluate(output, model, generate):
     output.mkdir(parents=True, exist_ok=True)
     fixtures = json.loads(FIXTURES.read_text())["samples"]
-    model = load_model()
     samples = []
     for row in fixtures:
         response = generate(model, row["prompt"], row["seed"])
