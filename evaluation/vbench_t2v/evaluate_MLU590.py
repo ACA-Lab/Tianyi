@@ -188,6 +188,7 @@ RUNTIMES = {
     "vdo_animov_512x": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",
     "videocrafter2": "--vbench-cpu",
+    "wan13b_causvid_musubi": "--vbench-t2v-eight-threads",
     "wan21_fun_reward_loras": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b": "--vbench-cpu",
@@ -370,6 +371,7 @@ def main():
         "kairos_robot_distilled_480p",
         "openvid_stdit",
         "scaled_ltxv_fp16",
+        "wan13b_causvid_musubi",
     }:
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:
