@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/runway_stable_diffusion_v1_5/run.sh \
 
 ## Evaluation
 
-GenEval uses the first 100 prompts with seeds 42–141. With the same CPU scorer, the C500 run scored **0.65625** and the A100 run scored **0.66250**. [GenEval setup](../../../../evaluation/geneval/README.md)
+GenEval uses the first 100 prompts with seeds 42–141. With the same CPU scorer, the C500 run scored **0.65625** and the A100 run scored **0.66250**. [GenEval and matched A100 instructions](../../../../evaluation/geneval/README.md#runway-stable-diffusion-v15-on-c500)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
