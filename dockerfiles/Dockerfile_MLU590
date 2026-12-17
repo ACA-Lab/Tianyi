@@ -5372,3 +5372,10 @@ RUN set -eu; root=/opt/tianyi/wan-alpha-v2; source="Wan-Alpha-$WAN_ALPHA_REVISIO
     && rm /tmp/wan-alpha-v2-mlu590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.31.0 numpy==1.26.4 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13
+
+RUN root=/opt/tianyi/handpose \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        mediapipe==0.10.21 protobuf==4.25.9 sounddevice==0.5.1 numpy==1.26.4 pillow==12.3.0 \
+    && curl -fsSL --retry 3 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
+        -o "$root/hand_landmarker.task" \
+    && echo "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  $root/hand_landmarker.task" | sha256sum -c -

@@ -10,6 +10,12 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --handpose)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            -e PYTHONPATH=/opt/tianyi/handpose:/workspace)
+        shift
+        ;;
     --wan-alpha-v2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
