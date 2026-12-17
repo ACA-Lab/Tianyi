@@ -10,6 +10,15 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --craftsman)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e WANDB_MODE=disabled
+            -e PYTHONPATH=/opt/tianyi/craftsman:/opt/tianyi/craftsman/deps:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/mvsplat/deps:/workspace)
+        shift
+        ;;
     --openvid)
         runtime=(--entrypoint bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e CNNL_ALLOW_TF32=1

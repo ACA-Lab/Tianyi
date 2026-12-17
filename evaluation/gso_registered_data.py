@@ -38,17 +38,24 @@ def fetch_reference(row, directory):
     return path
 
 
-def prepare_registered_rgb(output, count):
-    fixtures = json.loads(FIXTURES.read_text())
-    registered = [
-        (index, row) for index, row in enumerate(fixtures) if "gt_transform" in row
-    ]
-    with ZipFile(rendering_archive()) as archive:
-        for index, row in registered[:count]:
+def prepare_rgb(output, fixtures, *, cache=None):
+    with ZipFile(rendering_archive(cache)) as archive:
+        for row in fixtures:
             key = row["object_key"]
             directory = output / key.rsplit("/", 1)[-1]
             directory.mkdir(parents=True, exist_ok=True)
             rgb = archive.read(f"{key}/rgb/000000.png")
             save_checked(directory / "input.png", rgb, row["rgb_sha256"])
-            fetch_reference(row, directory)
-            yield index, row, directory
+            yield row, directory
+
+
+def prepare_registered_rgb(output, count):
+    fixtures = json.loads(FIXTURES.read_text())
+    indexed = [
+        (index, row) for index, row in enumerate(fixtures) if "gt_transform" in row
+    ][:count]
+    for (index, _), (row, directory) in zip(
+        indexed, prepare_rgb(output, [row for _, row in indexed])
+    ):
+        fetch_reference(row, directory)
+        yield index, row, directory
