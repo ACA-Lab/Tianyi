@@ -4544,3 +4544,11 @@ GenEval scores 100 images on CPU using prompts 0–99 and seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_4_0
 ```
+
+[ChenkinNoob XL v0.5 on C500](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_5/README.md)
+uses 28 Euler steps at 1024 × 1024 with guidance 5.5.
+GenEval scores 100 images on CPU using prompts 0–99 and seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_5
+```

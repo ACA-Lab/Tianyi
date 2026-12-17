@@ -94,6 +94,7 @@ def main():
             "charhelper",
             "chenkinnoob_xl_v0_1",
             "chenkinnoob_xl_v0_2",
+            "chenkinnoob_xl_v0_5",
             "noobai_xl_1_1",
             "noobai_xl_vpred_1_0",
             "semi_real_mix",
@@ -936,6 +937,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model in (
         "animagine_xl_4_0",
+        "chenkinnoob_xl_v0_5",
         "kipaki_egyptian_scifi",
         "openfree_flux_ghibli",
         "proteus_v0_1",
