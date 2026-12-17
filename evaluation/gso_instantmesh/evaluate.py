@@ -19,7 +19,7 @@ from tianyi.models.instantmesh.infer import (
 )
 
 
-def main():
+def main(*, device="cuda", view_generator=generate_views):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_instantmesh")
@@ -27,14 +27,14 @@ def main():
     output = parser.parse_args().output_dir
     fixtures = list(prepare_registered_rgb(output, count=10))
     sources = load_sources()
-    diffusion = load_diffusion(sources)
+    diffusion = load_diffusion(sources, device=device)
     for _, row, directory in fixtures:
         with Image.open(directory / "input.png") as image:
-            views = generate_views(diffusion, image, row["seed"], steps=8)
+            views = view_generator(diffusion, image, row["seed"], steps=8)
         views.save(directory / "views.png")
     del diffusion
-    torch.cuda.empty_cache()
-    reconstructor = load_reconstructor(sources)
+    torch.get_device_module(torch.device(device)).empty_cache()
+    reconstructor = load_reconstructor(sources, device=device)
     scores = []
     for _, row, directory in fixtures:
         mesh = directory / "mesh.obj"
