@@ -12,7 +12,7 @@ from evaluation.arpg_imagenetv2.evaluate import COUNT, ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/arpg_imagenetv2")
+        "--output-dir", type=Path, default=Path("outputs/arpg_imagenetv2_muxic500")
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()

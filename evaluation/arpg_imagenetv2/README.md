@@ -14,7 +14,19 @@ allocated cards and scores the images on CPU.
 python3 -m evaluation.arpg_imagenetv2.evaluate_MUXIC500
 ```
 
-Use `--score-only` to score an existing output directory. The 10,000
+The C500 run writes images to `outputs/arpg_imagenetv2_muxic500/generated/`
+and scores to `outputs/arpg_imagenetv2_muxic500/metrics.json`. The
+[A100 runner](../../tianyi/models/arpg/README.md) uses `outputs/arpg_imagenetv2/`.
+To rescore a previous C500 run, point `--output-dir` at the directory
+containing its `generated/` folder.
+
+```sh
+python3 -m evaluation.arpg_imagenetv2.evaluate_MUXIC500 \
+  --score-only --output-dir /path/to/c500-run
+```
+
+Both scorers read even-numbered images first, then odd-numbered images.
+This keeps the seeded KID subsets the same across runs. The 10,000
 archived C500 outputs scored **29.981042 FID** and **0.01753919 KID**
 with the A100 image order.
 [Inference setup](../../tianyi/platforms/MUXI_C500/arpg/README.md)
