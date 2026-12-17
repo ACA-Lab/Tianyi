@@ -11,7 +11,7 @@ from PIL import Image
 
 
 @torch.inference_mode()
-def run_cli(config_path):
+def run_cli(config_path, *, device="cuda", latent=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -24,12 +24,15 @@ def run_cli(config_path):
     )
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(state)
-    model.cuda().eval()
+    model.to(device).eval()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
         torch.manual_seed(args.seed + index)
-        image = model(torch.randn(1, 256, device="cuda"), c=None)
+        noise = torch.randn(1, 256, device=device)
+        if latent is not None:
+            noise = latent(args.seed + index, noise)
+        image = model(noise, c=None)
         pixels = image[0].permute(1, 2, 0) * 127.5 + 128
         rgb = pixels.clamp(0, 255).to(torch.uint8).cpu().numpy()
         Image.fromarray(rgb).save(args.output_dir / f"{index:04d}.png")

@@ -1659,6 +1659,14 @@ mkdir /opt/tianyi/opencv410 \
     && ln -s /opt/tianyi/clip-cpu/cv2 /opt/tianyi/clip-cpu/opencv_python_headless.libs /opt/tianyi/opencv410/
 )
 (
+root=/opt/tianyi/projected-gan
+mkdir -p "$root"
+curl -fsSL --retry 3 "https://codeload.github.com/autonomousvision/projected-gan/tar.gz/e1c246b8bdce4fac3c2bfcb69df309fc27df9b86" -o /tmp/projected-gan.tgz
+echo 'e1c2fb4a22181b85ce1672760b962e97661eff17c92945d4d397b07eb4ac1e9f  /tmp/projected-gan.tgz' | sha256sum -c -
+tar xzf /tmp/projected-gan.tgz -C "$root" --strip-components=1 --wildcards '*/pg_modules/blocks.py' '*/pg_modules/networks_fastgan.py' '*/LICENCE'
+rm /tmp/projected-gan.tgz
+)
+(
 "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fbanime-gan \
     onnx==1.18.0 onnx2torch==1.5.15 protobuf==5.29.5 pillow==11.3.0 \
     torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
