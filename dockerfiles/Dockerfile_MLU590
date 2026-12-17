@@ -5952,3 +5952,11 @@ RUN --mount=type=bind,source=craftsman_MLU590.patch,target=/tmp/craftsman.patch 
     && patch --fuzz=0 -p1 -d "$root" < /tmp/craftsman.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==1.0.19 typeguard==2.13.3 gdown==5.2.0 scikit-image==0.25.2 scipy==1.15.3 trimesh==4.4.9
+
+ARG STEPVIDEO_TI2V_REVISION=27f252d14eece208fcf3d13b5faf3e048047046f
+RUN --mount=type=bind,source=stepvideo-ti2v_MLU590.patch,target=/tmp/stepvideo-ti2v.patch \
+    root=/opt/tianyi/stepvideo-ti2v && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 600 "https://codeload.github.com/stepfun-ai/Step-Video-TI2V/tar.gz/$STEPVIDEO_TI2V_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/api' '*/stepvideo' \
+    && cp -a /opt/tianyi/stepvideo-t2v/deps/xfuser "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/stepvideo-ti2v.patch

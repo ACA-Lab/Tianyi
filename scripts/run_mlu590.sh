@@ -5550,7 +5550,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --stepvideo-t2v|--lingbot-world-v2|--lingbot-world-v2-diffusers)
+    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-v2|--lingbot-world-v2-diffusers)
         visible=0,1,2,3
         if [ "$1" = --lingbot-world-v2 ]; then
             visible=0,1,2,3,4
@@ -5579,6 +5579,10 @@ case "${1:-}" in
             runtime+=(-e MKL_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
                 -e PYTHONPATH=/opt/tianyi/lingbot-world-v2/diffusers-fp32:/opt/tianyi/lingbot-world-v2:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        elif [ "$1" = --stepvideo-ti2v ]; then
+            runtime+=(-e MKL_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH=/opt/tianyi/stepvideo-ti2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
         elif [ "$1" = --lingbot-world-v2 ]; then
             runtime+=(-e MKL_NUM_THREADS=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/hunyuan3d2/deps:/workspace)
