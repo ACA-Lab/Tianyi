@@ -61,7 +61,7 @@ def normal_noise(seed, counter, count, *, round_words=False):
     return noise
 
 
-def sine(words, *, integer_bins=False):
+def sine(words, *, integer_bins=False, cosine=False):
     # Round the quarter turn down to FP32 before reflecting odd quadrants.
     step = np.float32(2 * np.pi / (1 << 32))
     phase = ((words.astype(np.float32).astype(np.float64) + 0.5) * float(step)).astype(
@@ -71,7 +71,7 @@ def sine(words, *, integer_bins=False):
     rounded = turns.astype(np.float32)
     rounded = np.where(rounded > turns, np.nextafter(rounded, np.float32(0)), rounded)
     unit = 1 << 23
-    index = (rounded * unit).astype(np.int64)
+    index = (rounded * unit).astype(np.int64) + cosine * unit
     fraction = np.where(index & unit, ~index, index) & (unit - 1)
     angle = fraction * np.pi / (2 * unit)
     sign = np.where(index & (2 * unit), -1.0, 1.0)

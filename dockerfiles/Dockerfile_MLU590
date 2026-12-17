@@ -5789,3 +5789,20 @@ RUN --mount=type=bind,source=infiniteyou-a100.patch,target=/tmp/infiniteyou.patc
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.31.0 accelerate==1.6.0 huggingface-hub==0.28.1 peft==0.14.0 \
         tokenizers==0.21.0 transformers==4.48.0 onnx2torch==1.5.15 numpy==1.26.4 sentencepiece==0.2.0
+
+ARG ONE_TO_ALL_REVISION=b3c9d886c93c43e767b995e93968708ee2d410cb
+RUN --mount=type=bind,source=one-to-all_MLU590.patch,target=/tmp/one-to-all.patch \
+    root=/opt/tianyi/one-to-all \
+    && source="One-to-All-Animation-$ONE_TO_ALL_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ssj9596/One-to-All-Animation/tar.gz/$ONE_TO_ALL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/video-generation" \
+    && patch --fuzz=0 -d "$root/video-generation" -p1 < /tmp/one-to-all.patch \
+    && mv "$root/video-generation/inference_1.3b.py" "$root/video-generation/one_to_all_author.py" \
+    && printf '%s\n' 'import sys' 'sys.modules.update(transformer_engine=None, deepspeed=None, xformers=None)' > "$root/video-generation/sitecustomize.py" \
+    && ln -s /opt/tianyi/hunyuanportrait/deps/onnxruntime* "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        diffusers==0.33.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 accelerate==0.29.3 \
+        decord==0.6.0 imageio==2.37.0 timm==1.0.12 huggingface-hub==0.28.1 imageio-ffmpeg==0.6.0 \
+        numpy==1.26.4 sentencepiece==0.2.0 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+        ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1
