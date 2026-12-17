@@ -16,6 +16,7 @@ def main():
         required=True,
         choices=(
             "cfm_cifar10_32",
+            "ctm_lsun_bedroom",
             "ddpm_anime_faces_64",
             "ddpm_cifar10_demo",
             "ddpm_colage",

@@ -111,3 +111,13 @@ Both platforms generate 100 golden retriever images with seeds 42 through 141. T
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model jit_h_32
 ```
+
+### CTM LSUN Bedroom on MetaX C500
+
+Follow the [CTM setup](../../tianyi/platforms/MUXI_C500/ctm_lsun_bedroom/README.md#inference)
+to prepare the math tables. The scorer extracts features in batches of 32
+from 100 generated samples and 300 validation JPEGs, with KID seed 42.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ctm_lsun_bedroom
+```
