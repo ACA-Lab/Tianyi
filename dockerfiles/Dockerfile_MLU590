@@ -5700,3 +5700,18 @@ RUN --mount=type=bind,source=ltx-iced-insight_MLU590.patch,target=/tmp/ltx-iced-
     && patch --fuzz=0 -d "$root/ltx_vendor" -p1 < /tmp/ltx-iced-insight.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         av==16.0.1 einops==0.8.2 safetensors==0.8.0 scipy==1.14.1
+
+ARG STABLE_ANIMATOR_REVISION=020e7f23a768410e0183ce943397d96a609f4ec1
+RUN --mount=type=bind,source=stable-animator-model-paths.patch,target=/tmp/stable-animator-model-paths.patch \
+    root=/opt/tianyi/stable-animator \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAnimator.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set animation \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_ANIMATOR_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && sed -i 's/\r$//' "$root/animation/modules/face_model.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stable-animator-model-paths.patch \
+    && sed -i 's/torch.cuda\./torch.mlu./g' "$root/animation/pipelines/inference_pipeline_animation.py" \
+    && ln -s /opt/tianyi/imgedit/peft* "$root/" \
+    && rm -rf "$root/.git"
