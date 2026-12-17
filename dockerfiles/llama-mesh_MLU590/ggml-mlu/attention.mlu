@@ -1,0 +1,236 @@
+#include <cnrt.h>
+
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+
+#define MT 128
+#define NT 64
+#define KT 64
+
+static __mlu_func__ float h2f(uint16_t h);
+
+static __mlu_func__ uint32_t f32_bits(float value) {
+    union {
+        float f;
+        uint32_t u;
+    } bits;
+    bits.f = value;
+    return bits.u;
+}
+
+static __mlu_func__ float f32_from_bits(uint32_t value) {
+    union {
+        float f;
+        uint32_t u;
+    } bits;
+    bits.u = value;
+    return bits.f;
+}
+
+static __mlu_func__ uint16_t f32_to_f16(float value) {
+    const float scale_to_inf = f32_from_bits(0x77800000u);
+    const float scale_to_zero = f32_from_bits(0x08800000u);
+    float base = (fabsf(value) * scale_to_inf) * scale_to_zero;
+    const uint32_t w = f32_bits(value);
+    const uint32_t shl1_w = w + w;
+    const uint32_t sign = w & 0x80000000u;
+    uint32_t bias = shl1_w & 0xFF000000u;
+    if (bias < 0x71000000u)
+        bias = 0x71000000u;
+    base = f32_from_bits((bias >> 1) + 0x07800000u) + base;
+    const uint32_t bits = f32_bits(base);
+    const uint32_t exp_bits = (bits >> 13) & 0x00007C00u;
+    const uint32_t mantissa_bits = bits & 0x00000FFFu;
+    const uint32_t nonsign = exp_bits + mantissa_bits;
+    return (uint16_t)((sign >> 16) | (shl1_w > 0xFF000000u ? 0x7E00u : nonsign));
+}
+
+static __mlu_func__ float load_f16_scalar(const uint8_t *p) {
+    const uint16_t h = (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
+    return h2f(h);
+}
+
+static __mlu_func__ float load_f32_scalar(const uint8_t *p) {
+    const uint32_t u =
+        (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+    return f32_from_bits(u);
+}
+
+static __mlu_func__ void store_f16_scalar(uint8_t *p, float value) {
+    const uint16_t h = f32_to_f16(value);
+    p[0] = (uint8_t)h;
+    p[1] = (uint8_t)(h >> 8);
+}
+
+static __mlu_func__ void store_f32_scalar(uint8_t *p, float value) {
+    const uint32_t u = f32_bits(value);
+    p[0] = (uint8_t)u;
+    p[1] = (uint8_t)(u >> 8);
+    p[2] = (uint8_t)(u >> 16);
+    p[3] = (uint8_t)(u >> 24);
+}
+
+static __mlu_func__ float h2f(uint16_t h) {
+    const uint32_t w = (uint32_t)h << 16;
+    const uint32_t s = w & 0x80000000u;
+    const uint32_t x = w + w;
+    union {
+        uint32_t u;
+        float f;
+    } scale, ne, de, out;
+    scale.u = 0x7800000u;
+    ne.u = (x >> 4) + (0xE0u << 23);
+    de.u = (x >> 17) | (126u << 23);
+    const float nv = ne.f * scale.f;
+    const float dv = de.f - 0.5f;
+    out.u = (x < (1u << 27) ? f32_bits(dv) : f32_bits(nv)) | s;
+    return out.f;
+}
+
+__mlu_global__ void f16_matmul_f32acc(const uint8_t *a, const float *b, float *out, int M, int K,
+                                      int N, uint64_t ab0, uint64_t ab1, uint64_t bb0, uint64_t bb1,
+                                      uint64_t cb0, uint64_t cb1) {
+    __nram__ float at[MT * KT];
+    __nram__ float bt_stage[NT * KT];
+    __wram__ float bt[NT * KT];
+    __nram__ float ct[MT * NT];
+    __nram__ float acc[MT * NT];
+    __nram__ uint16_t ah[KT];
+    __nram__ float bh[KT];
+    __nram__ float out_column[MT];
+    for (int mt = 0; mt < M; mt += MT) {
+        const int mc = M - mt < MT ? M - mt : MT;
+        for (int nt = 0; nt < N; nt += NT) {
+            const int nc = N - nt < NT ? N - nt : NT;
+            for (int i = 0; i < MT * NT; ++i)
+                acc[i] = 0.0f;
+            for (int kt = 0; kt < K; kt += KT) {
+                const int kc = K - kt < KT ? K - kt : KT;
+                for (int i = 0; i < MT * KT; ++i)
+                    at[i] = 0.0f;
+                for (int i = 0; i < NT * KT; ++i)
+                    bt_stage[i] = 0.0f;
+                for (int r = 0; r < mc; ++r) {
+                    __memcpy(ah, a + (uint64_t)(mt + r) * ab1 + (uint64_t)kt * ab0,
+                             kc * sizeof(uint16_t), GDRAM2NRAM);
+                    for (int k = 0; k < kc; ++k)
+                        at[r * KT + k] = h2f(ah[k]);
+                }
+                for (int n = 0; n < nc; ++n) {
+                    __memcpy(bh, (const uint8_t *)b + (uint64_t)(nt + n) * bb1 + (uint64_t)kt * bb0,
+                             kc * sizeof(float), GDRAM2NRAM);
+                    for (int k = 0; k < kc; ++k)
+                        bt_stage[n * KT + k] = bh[k];
+                }
+                __memcpy(bt, bt_stage, sizeof(bt_stage), NRAM2WRAM);
+                __sync();
+                __bang_matmul(ct, at, bt, MT, KT, NT);
+                for (int i = 0; i < MT * NT; ++i)
+                    acc[i] += ct[i];
+            }
+            for (int n = 0; n < nc; ++n) {
+                for (int r = 0; r < mc; ++r)
+                    out_column[r] = acc[r * NT + n];
+                __memcpy((uint8_t *)out + (uint64_t)(nt + n) * cb1 + (uint64_t)mt * cb0, out_column,
+                         mc * sizeof(float), NRAM2GDRAM);
+            }
+        }
+    }
+}
+
+/* Generic logical-order copy for the exact CPY/CONT contracts in the b4132
+ * graph.  Source and destination ranks may differ; equal element counts are
+ * checked by the host ABI below. */
+__mlu_global__ void copy_convert_f32_f16(const uint8_t *src, uint8_t *dst, int src_kind,
+                                         int dst_kind, int sn0, int sn1, int sn2, int sn3, int dn0,
+                                         int dn1, int dn2, int dn3, uint64_t snb0, uint64_t snb1,
+                                         uint64_t snb2, uint64_t snb3, uint64_t dnb0, uint64_t dnb1,
+                                         uint64_t dnb2, uint64_t dnb3) {
+    const int64_t total = (int64_t)dn0 * dn1 * dn2 * dn3;
+    for (int64_t q = 0; q < total; ++q) {
+        int64_t r = q;
+        const int ds0 = (int)(r % dn0);
+        r /= dn0;
+        const int ds1 = (int)(r % dn1);
+        r /= dn1;
+        const int ds2 = (int)(r % dn2);
+        r /= dn2;
+        const int ds3 = (int)r;
+        r = q;
+        const int ss0 = (int)(r % sn0);
+        r /= sn0;
+        const int ss1 = (int)(r % sn1);
+        r /= sn1;
+        const int ss2 = (int)(r % sn2);
+        r /= sn2;
+        const int ss3 = (int)r;
+        const uint64_t so = (uint64_t)ss0 * snb0 + (uint64_t)ss1 * snb1 + (uint64_t)ss2 * snb2 +
+                            (uint64_t)ss3 * snb3;
+        const uint64_t doff = (uint64_t)ds0 * dnb0 + (uint64_t)ds1 * dnb1 + (uint64_t)ds2 * dnb2 +
+                              (uint64_t)ds3 * dnb3;
+        const float value = src_kind == 1 ? load_f16_scalar(src + so) : load_f32_scalar(src + so);
+        if (dst_kind == 1)
+            store_f16_scalar(dst + doff, value);
+        else
+            store_f32_scalar(dst + doff, value);
+    }
+}
+
+#define CHECK_CNRT(call)                                                                           \
+    do {                                                                                           \
+        const cnrtRet_t result_ = (call);                                                          \
+        if (result_ != cnrtSuccess)                                                                \
+            return (int)result_ + 100;                                                             \
+    } while (0)
+
+extern "C" int ggml_mlu_f16_matmul_dev(const void *a, const float *b, float *out, int M, int K,
+                                       int N, uint64_t ab0, uint64_t ab1, uint64_t bb0,
+                                       uint64_t bb1, uint64_t cb0, uint64_t cb1) {
+    if (M <= 0 || K <= 0 || N <= 0 || ab0 != sizeof(uint16_t) || bb0 != sizeof(float) ||
+        cb0 != sizeof(float))
+        return 2;
+    unsigned int count = 0;
+    CHECK_CNRT(cnrtGetDeviceCount(&count));
+    if (count != 1)
+        return 3;
+    CHECK_CNRT(cnrtSetDevice(0));
+    cnrtQueue_t q;
+    CHECK_CNRT(cnrtQueueCreate(&q));
+    const cnrtDim3_t dim = {1, 1, 1};
+    f16_matmul_f32acc<<<dim, cnrtFuncTypeBlock, q>>>((const uint8_t *)a, b, out, M, K, N, ab0, ab1,
+                                                     bb0, bb1, cb0, cb1);
+    CHECK_CNRT(cnrtPeekAtLastError());
+    CHECK_CNRT(cnrtQueueSync(q));
+    cnrtQueueDestroy(q);
+    return 0;
+}
+
+extern "C" int ggml_mlu_copy_dev(const void *src, void *dst, int src_kind, int dst_kind, int sn0,
+                                 int sn1, int sn2, int sn3, int dn0, int dn1, int dn2, int dn3,
+                                 uint64_t snb0, uint64_t snb1, uint64_t snb2, uint64_t snb3,
+                                 uint64_t dnb0, uint64_t dnb1, uint64_t dnb2, uint64_t dnb3) {
+    if (!src || !dst || src_kind < 0 || src_kind > 1 || dst_kind < 0 || dst_kind > 1 || sn0 <= 0 ||
+        sn1 <= 0 || sn2 <= 0 || sn3 <= 0 || dn0 <= 0 || dn1 <= 0 || dn2 <= 0 || dn3 <= 0) {
+        return 2;
+    }
+    const int64_t source_count = (int64_t)sn0 * sn1 * sn2 * sn3;
+    const int64_t destination_count = (int64_t)dn0 * dn1 * dn2 * dn3;
+    if (source_count != destination_count)
+        return 4;
+    unsigned int count = 0;
+    CHECK_CNRT(cnrtGetDeviceCount(&count));
+    if (count != 1)
+        return 3;
+    CHECK_CNRT(cnrtSetDevice(0));
+    cnrtQueue_t q;
+    CHECK_CNRT(cnrtQueueCreate(&q));
+    const cnrtDim3_t dim = {1, 1, 1};
+    copy_convert_f32_f16<<<dim, cnrtFuncTypeBlock, q>>>(
+        (const uint8_t *)src, (uint8_t *)dst, src_kind, dst_kind, sn0, sn1, sn2, sn3, dn0, dn1, dn2,
+        dn3, snb0, snb1, snb2, snb3, dnb0, dnb1, dnb2, dnb3);
+    CHECK_CNRT(cnrtPeekAtLastError());
+    CHECK_CNRT(cnrtQueueSync(q));
+    cnrtQueueDestroy(q);
+    return 0;
+}
