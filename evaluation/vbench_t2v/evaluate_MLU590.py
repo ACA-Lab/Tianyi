@@ -206,6 +206,7 @@ RUNTIMES = {
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
     "wan22_unifiedreward_flex": "--vbench-cpu",
     "wan_1_3b_exp_e14": "--vbench-cpu",
+    "wan_13b_motion_helper": "--vbench-t2v",
     "wan_alpha_comfy": "--vbench-cpu",
     "wan_alpha_v2": "--vbench-cpu",
     "wan_flat_color_v2": "--vbench-cpu",
@@ -267,6 +268,7 @@ CLIP_ON_MLU = {
     "skyreels_v2_t2v_14b_720p",
     "skyreels_v2_df_14b_540p",
     "skyreels_v2_df_1_3b_540p_native",
+    "wan_13b_motion_helper",
     "wan21_lightx2v_t2v_14b",
     "wan21_t2v_1_3b_q4_0",
     "wan21_t2v_14b_q3_k_m",
@@ -324,8 +326,8 @@ def main():
             "first_request.jsonl": requests[:1],
             "requests.jsonl": requests[1:],
         }
-    elif args.model == "moviigen_1_1_q4_k_m":
-        # Each 720p clip started in a fresh ComfyUI process.
+    elif args.model in {"moviigen_1_1_q4_k_m", "wan_13b_motion_helper"}:
+        # Each clip started in a fresh ComfyUI process.
         batches = {
             f"clip-{i:03d}.jsonl": [request] for i, request in enumerate(requests)
         }

@@ -7,7 +7,7 @@ def enable_contiguous_self_attention(shape):
     enable_contiguous_attention(shape)
 
 
-def enable_contiguous_attention(shape, *, context_length=None):
+def enable_contiguous_attention(shape, *, context_length=None, flash_only=False):
     import comfy.ops
 
     key_shapes = {shape}
@@ -29,7 +29,7 @@ def enable_contiguous_attention(shape, *, context_length=None):
             with torch.backends.mlu.sdp_kernel(
                 enable_flash=True,
                 enable_math=False,
-                enable_mem_efficient=True,
+                enable_mem_efficient=not flash_only,
                 enable_cudnn=False,
             ):
                 return original_attention(
