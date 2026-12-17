@@ -491,6 +491,7 @@ def main():
             "multimodalart_flux_vintage_ads",
             "multimodalart_flux_tarot",
             "multimodalart_product_design",
+            "nerijs_flux_animation2k",
             "nerijs_flux_dark_fantasy",
             "neta_lumina_v1",
             "netayume_v35",

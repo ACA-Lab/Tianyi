@@ -4560,3 +4560,14 @@ only to the transformer. The CPU evaluator scores all 100 images.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_krea_extracted_rank256
 ```
+
+### Animation2K on MetaX C500
+
+[Animation2K](../../tianyi/platforms/MUXI_C500/nerijs_flux_animation2k/README.md)
+uses LoRA strength 1.2 on both devices. For an A100 comparison, run the
+same module in the A100 image with the same 100 requests. The original
+A100 preset uses strength 1.0. GenEval scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nerijs_flux_animation2k
+```
