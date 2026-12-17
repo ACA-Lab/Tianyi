@@ -389,6 +389,7 @@ def main():
             "flux_fusion_ds_v0_fp8",
             "flux_hanbok_lora",
             "flux_turbo_alpha",
+            "flux_midjourney_anime",
             "flux_monochrome_manga",
             "flux_plushy_world",
             "flux_pokemon_trainer_sprites",
