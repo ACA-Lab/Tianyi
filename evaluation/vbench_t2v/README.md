@@ -1742,3 +1742,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motif_video_2b_q5_k_m
 ~~~
 
 The evaluator checks for 121 frames per video and scores all 16 VBench dimensions on CPU. The per-dimension scores and their mean are in `outputs/motif_video_2b_q5_k_m/vbench-t2v15-muxic500/vbench_metrics.json`.
+
+### FollowCam Redmond on MetaX C500
+
+The [FollowCam runner](../../tianyi/platforms/MUXI_C500/followcam_redmond_wan/README.md)
+uses both Wan2.2 adapters and CPU seeds 42–56. It generates 15 clips of 81
+frames at 832 × 480. The CPU scorer averages all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model followcam_redmond_wan
+```
