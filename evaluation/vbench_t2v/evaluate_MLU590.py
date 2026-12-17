@@ -130,6 +130,7 @@ RUNTIMES = {
     "remade_animal_documentary": "--vbench-t2v",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
+    "remade_tsunami": "--vbench-t2v",
     "rolling_forcing": "--vbench-t2v-no-fallback",
     "sana_video_2b_480p": "--vbench-cpu",
     "sana_video_2b_480p_native": "--vbench-cpu",
