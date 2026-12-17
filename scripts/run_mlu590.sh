@@ -2980,12 +2980,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-pruning:/workspace)
         shift
         ;;
-    --wan-modelopt-fp8)
+    --wan-modelopt-fp8|--wan-modelopt-nvfp4)
+        deps=/opt/tianyi/qwen-pruning
+        if [ "$1" = --wan-modelopt-nvfp4 ]; then
+            deps=/opt/tianyi/imgedit
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
-            -e PYTHONPATH=/opt/tianyi/qwen-pruning:/opt/tianyi/video-encoder:/workspace)
+            -e PYTHONPATH=$deps:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
     --mcm-t2v)

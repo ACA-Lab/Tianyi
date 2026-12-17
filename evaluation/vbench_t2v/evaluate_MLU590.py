@@ -137,6 +137,7 @@ RUNTIMES = {
     "musev": "--vbench-t2v-no-fallback",
     "nova_d48w1024_osp480": "--vbench-t2v",
     "nvidia_wan22_t2v_a14b_fp8": "--vbench-t2v-no-fallback",
+    "nvidia_wan22_t2v_a14b_nvfp4": "--vbench-t2v-no-fallback",
     "opensora_v2": "--vbench-t2v-no-fallback",
     "openvid_stdit": "--vbench-t2v-native-warp",
     "phymotion_causal_forcing": "--vbench-cpu",
