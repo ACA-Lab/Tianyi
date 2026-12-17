@@ -5685,3 +5685,7 @@ sed -i 's/elif not torch.cuda.is_available()/elif not torch.mlu.is_available()/;
     numpy==1.26.4 scipy==1.14.1 pillow==11.0.0
 ln -s /opt/tianyi/hotshot/tokenizers* deps/
 INSTALL
+
+RUN root=/opt/tianyi/vbvr-wan22 && mkdir "$root" \
+    && ln -s /opt/tianyi/comfy-ltx098/deps/accelerate* /opt/tianyi/comfy-ltx098/deps/peft* \
+        /opt/tianyi/kairos/deps/ftfy* /opt/tianyi/kairos/deps/wcwidth* "$root/"

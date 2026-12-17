@@ -45,6 +45,9 @@ def main():
         frames = 1 + 4 * (settings["sampling"]["video_length"] - 1)
     elif args.model == "cinemo":
         frames = settings["sampling"]["video_length"] + 1
+    elif args.model == "vbvr_wan22":
+        runtime = "--vbench-i2v-gather"
+        frames = 97
     elif args.model == "matrix_game_3":
         runtime = "--vbench-i2v-disable-custom-tf32"
         frames = 57
