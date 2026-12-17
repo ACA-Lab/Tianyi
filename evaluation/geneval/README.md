@@ -2240,6 +2240,14 @@ uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_isometric_3d
 ```
 
+[Shakker Film Portrait on C500](../../tianyi/platforms/MUXI_C500/shakker_film_portrait/README.md)
+generates one 768 × 1024 image for each of the first 100 GenEval prompts.
+The runner uses seeds 42–141, 24 steps and guidance 3.5.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_film_portrait
+```
+
 [Shakker FLUX Vector Journey on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_vector_journey/README.md)
 adds the author's trigger phrase during generation. The BF16 pipeline
 fuses the adapter at strength 1.0 and generates 768 × 1024 images in 24
