@@ -727,6 +727,14 @@ RUN . /tmp/video-sources.env \
         diffusers==0.24.0 torch-dct==0.1.6 huggingface-hub==0.23.5 accelerate==0.25.0 \
         transformers==4.40.2 tokenizers==0.19.1 peft==0.10.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         tensorboard==2.19.0 absl-py==2.3.1 tensorboard-data-server==0.7.2
+ARG SWIFTVR_REVISION=dbec2f993ab5b0abf9a2ae2eae67117d5cadb8a7
+RUN root=/opt/tianyi/swiftvr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/H-oliday/SwiftVR/tar.gz/$SWIFTVR_REVISION" -o /tmp/swiftvr.tgz \
+    && echo '6a754e7a0bb579cf7cbee230c8ec617271d557bfefdcc833ac80a0e904ebcefc  /tmp/swiftvr.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/swiftvr.tgz -C "$root" --strip-components=1 "SwiftVR-$SWIFTVR_REVISION/swiftvr" "SwiftVR-$SWIFTVR_REVISION/LICENSE" \
+    && rm /tmp/swiftvr.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" decord==0.6.0
+
 ARG OPENSORA_V2_REVISION=7ad6a96a135feb81f755c84fb391818718f6beb2
 RUN --mount=type=bind,source=opensora-v2-inference.patch,target=/tmp/opensora.patch \
     --mount=type=bind,source=opensora-v2_MLU590.patch,target=/tmp/opensora-mlu.patch \

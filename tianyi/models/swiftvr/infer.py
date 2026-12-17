@@ -10,7 +10,7 @@ from swiftvr import SwiftVRPipeline
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(checkpoint, runtime):
+def load_model(checkpoint, runtime, device="cuda"):
     weights = snapshot_download(
         **checkpoint,
         allow_patterns=[
@@ -19,10 +19,10 @@ def load_model(checkpoint, runtime):
             "transformer/*",
         ],
     )
-    return SwiftVRPipeline.from_pretrained(weights).to("cuda", **runtime)
+    return SwiftVRPipeline.from_pretrained(weights).to(device, **runtime)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     inputs = parser.add_mutually_exclusive_group(required=True)
@@ -46,7 +46,7 @@ def main():
             }
         ]
     )
-    model = load_model(config["checkpoint"], config["runtime"])
+    model = load_model(config["checkpoint"], config["runtime"], device)
     for request in requests:
         model.restore_video(**request, **config["restoration"])
 
