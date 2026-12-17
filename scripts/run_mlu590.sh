@@ -4824,6 +4824,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --joyai-echo)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TOKENIZERS_PARALLELISM=false -e ENABLE_FALLBACK_TO_CPU=0
+            -e PYTHONPATH=/opt/tianyi/joyai-echo:/opt/tianyi/comfy-ltx-av17:/workspace)
+        shift
+        ;;
     --joyai-echo-gguf)
         comfy=/opt/tianyi/joyai-echo-gguf/comfy
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -5566,7 +5573,7 @@ case "${1:-}" in
         ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
-            -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
+            -e "TIANYI_VBENCH_AMT_MEMORY_MIB=${TIANYI_VBENCH_AMT_MEMORY_MIB:-40441.35}" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
     --vbench-t2v|--vbench-t2v-two-threads|--vbench-t2v-four-threads|--vbench-t2v-eight-threads|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)

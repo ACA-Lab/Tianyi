@@ -5284,6 +5284,17 @@ RUN --mount=type=bind,source=ltx19-fp8_MLU590.patch,target=/tmp/ltx19.patch \
     && printf '%s\n' 'from .tiled_vae_decode import LTXVTiledVAEDecode' \
         'NODE_CLASS_MAPPINGS = {"LTXVTiledVAEDecode": LTXVTiledVAEDecode}' > "$root/custom_nodes/LTXVideo/__init__.py"
 
+ARG JOYAI_ECHO_REVISION=072cd07c454a2d6bf66957dbf8ddb86cc958dbd7
+RUN --mount=type=bind,source=joyai-echo-native_MLU590.patch,target=/tmp/joyai-echo-native.patch \
+    root=/opt/tianyi/joyai-echo && source="JoyAI-Echo-$JOYAI_ECHO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jd-opensource/JoyAI-Echo/tar.gz/$JOYAI_ECHO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/THIRD_PARTY_NOTICES.md" \
+            "$source/inference.py" "$source/ltx-core/src" "$source/ltx-pipelines/src" "$source/ltx-distillation/src" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyai-echo-native.patch \
+    && mv "$root/inference.py" "$root/joyai_echo_author.py" \
+    && ln -s /opt/tianyi/flux2/tokenizers* "$root/"
+
 ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
 COPY joyai-echo-gguf.env joyai-echo-gguf-a100.patch joyai-echo-gguf_MLU590.patch joyai-echo-surgical_MLU590.patch /tmp/
 RUN . /tmp/joyai-echo-gguf.env \

@@ -80,6 +80,7 @@ RUNTIMES = {
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
     "infinite_zoom_mochi": "--vbench-cpu",
     "joyai_echo_gguf": "--vbench-cpu",
+    "joyai_echo_native": "--vbench-t2v-native-amt",
     "joyai_echo_surgical": "--vbench-t2v",
     "kairos_pretrained_480p": "--vbench-cpu",
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
@@ -383,6 +384,8 @@ def main():
         score.append("--clip-on-mlu")
     if cpu_dimensions := config.get("vbench_cpu_dimensions"):
         score.extend(("--cpu-dimensions", *cpu_dimensions))
+    if memory := config.get("vbench_amt_memory_mib"):
+        env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
     subprocess.run(score, env=env, check=True)
 
 
