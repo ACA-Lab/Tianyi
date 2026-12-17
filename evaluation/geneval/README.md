@@ -4602,3 +4602,13 @@ uses the A100 two-card layout and CPU seeds 42–141. Score the first
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_hd
 ```
+
+### OpenFree Boris Yeltsin LoRA on MetaX C500
+
+The [Boris Yeltsin runner](../../tianyi/platforms/MUXI_C500/openfree_flux_boris_yeltsin/README.md)
+shares the A100 sampling configuration. It generates one 512 × 512 image
+for each of the first 100 prompts with seeds 42–141 and 20 steps.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_boris_yeltsin
+```

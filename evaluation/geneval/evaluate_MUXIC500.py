@@ -511,6 +511,7 @@ def main():
             "openfree_flux_paul_cezanne",
             "openfree_flux_pierre_auguste_renoir",
             "openfree_flux_president_k_dj",
+            "openfree_flux_boris_yeltsin",
             "openfree_flux_string_sandal",
             "openflux_1_fp8",
             "ponpoke_flux2_klein_4b_text_encoder",
