@@ -5465,3 +5465,8 @@ RUN root=/opt/tianyi/sama \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.26.0 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/sama-inference.patch
+
+RUN root=/opt/tianyi/flax-sd \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.22.0 \
+    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download/; /# community pipeline on GitHub/a\        from huggingface_hub import cached_download' \
+        "$root/diffusers/utils/dynamic_modules_utils.py"

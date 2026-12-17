@@ -4654,3 +4654,13 @@ two objects, for a mean category accuracy of **0.875**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_midjourney_anime
 ```
+
+### Flax Midjourney v4 Diffusion on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/flax_midjourney_v4/README.md)
+uses the first 100 prompts and seeds 42–141. It generates one 512 × 512
+image per prompt with 50 Flax PNDM steps and guidance 7.5.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flax_midjourney_v4
+```

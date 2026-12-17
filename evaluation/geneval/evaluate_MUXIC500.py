@@ -46,6 +46,7 @@ def main():
             "a_certain_thing",
             "mickey_1928",
             "nunchaku_031_flux1_dev",
+            "flax_midjourney_v4",
             "svdq_int4_flux1_dev",
             "nunchaku_qwen_image",
             "nunchaku_sdxl",
