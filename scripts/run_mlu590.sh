@@ -10,6 +10,17 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --face-mesh|--face-mesh-score)
+        runtime=(-e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/face-mesh:/opt/tianyi/handpose:/opt/tianyi/controlnet-shuffle:/opt/tianyi/imgedit:/workspace)
+        if [[ "$1" == --face-mesh-score ]]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        fi
+        shift
+        ;;
     --lamp)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8

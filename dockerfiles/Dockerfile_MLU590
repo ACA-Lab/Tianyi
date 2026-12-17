@@ -5395,3 +5395,6 @@ RUN root=/opt/tianyi/ominicontrol && mkdir "$root" \
     && pipeline="$root/diffusers/pipelines/flux/pipeline_flux.py" && rm "$pipeline" \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/obvious-research/diffusers/$OMINICONTROL_DIFFUSERS_REVISION/src/diffusers/pipelines/flux/pipeline_flux.py" -o "$pipeline" \
     && echo "ac0613aca45759fc2a5f4b5310ac9f2d8ea7f4cc34f04adada03b80896eaec92  $pipeline" | sha256sum -c -
+
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/face-mesh \
+        mediapipe==0.10.18 opencv-python-headless==4.11.0.86
