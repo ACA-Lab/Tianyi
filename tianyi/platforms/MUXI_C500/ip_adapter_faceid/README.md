@@ -21,9 +21,9 @@ bash tianyi/platforms/MUXI_C500/ip_adapter_faceid/run.sh \
 ## Evaluation
 
 Both platforms use 100 COCO val2014 captions and the same face reference.
-AntelopeV2 measures the largest detected face against that reference and
-counts an image with no detected face as zero. The coverage-adjusted mean
-cosine was 0.451553 on C500 and 0.458718 on A100.
+AntelopeV2 detected a face in 97 of the 100 C500 outputs. The three images
+without a detection each scored zero. The mean cosine similarity over all
+100 images was 0.451553 on C500 and 0.458718 on A100.
 [COCO identity evaluation](../../../../evaluation/coco_face_identity/README.md)
 
 ```sh

@@ -25,8 +25,13 @@ and mask on A100 and C500. The CPU evaluator uses InsightFace buffalo_l.
 python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model storymaker
 ```
 
-C500 runs the IP-Adapter FaceID benchmark with the same 100 captions and fixed
-reference. The AntelopeV2 evaluator runs on CPU.
+## IP-Adapter FaceID on MetaX C500
+
+Both platforms use the same 100 captions and reference portrait. The CPU
+scorer normalizes the AntelopeV2 embeddings in float64 and compares the
+largest face in each output with the reference. Missing detections count
+as zero. The scorer writes the per-image cosines, mean and 95% bootstrap
+interval to `metrics.json`.
 [C500 FaceID inference](../../tianyi/platforms/MUXI_C500/ip_adapter_faceid/README.md)
 
 ```sh

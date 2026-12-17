@@ -1,6 +1,7 @@
 """Evaluate face identity on MetaX C500 with 100 COCO captions."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -49,16 +50,13 @@ def main():
         check=True,
     )
     score_path = "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
-    face_model, bootstrap_seed = {
-        "instantid": ("antelopev2", "899"),
-        "ip_adapter_faceid": ("antelopev2", "2042"),
-        "kolors_faceid_plus": ("antelopev2", "2049"),
-        "photomaker_v1": ("buffalo_l", "2042"),
-        "storymaker": ("buffalo_l", "1686"),
-    }[args.model]
-    score_options = ["--bootstrap-seed", bootstrap_seed]
-    if args.model in ("instantid", "ip_adapter_faceid"):
-        score_options.append("--native-normalization")
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    face_model = json.loads(config.read_text())["face_model"]
+    score_options = {
+        "instantid": ["--bootstrap-seed", "899", "--native-normalization"],
+        "kolors_faceid_plus": ["--bootstrap-seed", "2049"],
+        "storymaker": ["--bootstrap-seed", "1686"],
+    }.get(args.model, [])
     if args.model != "instantid":
         score_path = f"/opt/tianyi/hunyuanportrait/deps:{score_path}"
     subprocess.run(
