@@ -1,0 +1,23 @@
+# Wan 2.2 Scat I2V on MLU590
+
+This image-to-video workflow applies the two Scat LoRAs to the high-noise and low-noise experts of Wan 2.2 I2V. Both strengths are 1.0. The launcher downloads the [pinned adapters](../../../models/wan22_scat_i2v/config.json) and [base model](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) from Hugging Face.
+
+## Inference
+
+Place a landscape or wildlife image at `outputs/input.jpg` in the repository.
+
+```bash
+bash tianyi/platforms/MLU_590/wan22_scat_i2v/run.sh \
+  --image /outputs/input.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --seed 42 --output /outputs/wan.mp4
+```
+
+The MLU runs both denoisers with 8 UniPC steps, flow shift 4 and guidance 5. The CPU solves the small UniPC coefficient system. Output is 9 frames at 448 × 256 and 8 fps.
+
+## Evaluation
+
+```bash
+python3 evaluation/vbench_i2v/evaluate_MLU590.py --model wan22_scat_i2v
+```
+
+VBench I2V uses 15 image and prompt pairs with seeds 42–56. The mean over ten dimensions was 0.766965 on MLU590 and 0.765940 on A100.
