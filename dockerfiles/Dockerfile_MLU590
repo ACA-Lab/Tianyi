@@ -5032,12 +5032,18 @@ RUN --mount=type=bind,source=moviigen_MLU590.patch,target=/tmp/moviigen.patch \
     && rm /tmp/moviigen.tgz
 
 ARG OMNIWEAVING_REVISION=8a741ab251939eff1f0ee25f3de59fbf7b8ac3fe
-RUN --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.patch \
+RUN --mount=type=bind,source=omniweaving_q5_MLU590.patch,target=/tmp/omniweaving-q5.patch \
+    --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.patch \
     root=/opt/tianyi/omniweaving && source="OmniWeaving-$OMNIWEAVING_REVISION" && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/Tencent-Hunyuan/OmniWeaving/tar.gz/$OMNIWEAVING_REVISION" -o /tmp/omniweaving.tgz \
     && echo 'a1e7b31f1de8adb63276e3e9ac624e89f21f81d50f8364237972bbb06f6bfc01  /tmp/omniweaving.tgz' | sha256sum -c - \
     && tar -xzf /tmp/omniweaving.tgz -C "$root" --strip-components=1 \
         "$source/hyvideo" "$source/generate.py" "$source/License.txt" "$source/Notice.txt" \
+    && cp -a "$root" "$root-q5" \
+    && patch --fuzz=0 -p1 -d "$root-q5" < /tmp/omniweaving-q5.patch \
+    && mkdir "$root-q5/deps" \
+    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/fastmochi-nf4/huggingface_hub* \
+        /opt/tianyi/fastmochi-nf4/peft* "$root-q5/deps/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/omniweaving.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.57.1 diffusers==0.36.0 peft==0.17.0 huggingface-hub==0.34.0 loguru==0.7.3 \

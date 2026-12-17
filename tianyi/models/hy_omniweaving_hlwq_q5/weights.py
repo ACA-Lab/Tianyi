@@ -8,7 +8,6 @@ import requests
 from filelock import FileLock
 from huggingface_hub import hf_hub_url, snapshot_download
 from huggingface_hub.constants import HF_HOME
-from omniweaving_quant import build_H, dequant_component, get_centroids, trim_shapes
 from safetensors.torch import save_file
 
 COMPONENTS = {
@@ -33,6 +32,8 @@ def tensor_shapes(base, filename):
 
 
 def write_component(root, name, filename, shapes, centroids, hadamard):
+    from omniweaving_quant import dequant_component, trim_shapes
+
     tensors = dequant_component(
         str(root / f"polarquant/codes/{name}_codes.safetensors"),
         str(root / f"polarquant/bf16/{name}_bf16.safetensors"),
@@ -60,9 +61,19 @@ def write_component(root, name, filename, shapes, centroids, hadamard):
     temporary.replace(output)
 
 
+def cache_path(config):
+    return (
+        Path(HF_HOME)
+        / "tianyi/hy_omniweaving_hlwq_q5"
+        / config["checkpoint"]["revision"]
+    )
+
+
 def prepare_weights(config):
+    from omniweaving_quant import build_H, get_centroids
+
     source = config["checkpoint"]
-    root = Path(HF_HOME) / "tianyi/hy_omniweaving_hlwq_q5" / source["revision"]
+    root = cache_path(config)
     root.mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / ".prepare.lock")):
         pending = {
@@ -104,3 +115,8 @@ def prepare_weights(config):
         for name, filename in pending.items():
             write_component(root, name, filename, shapes[name], centroids, hadamard)
     return root
+
+
+if __name__ == "__main__":
+    config = json.loads(Path(__file__).with_name("config.json").read_text())
+    print(prepare_weights(config))

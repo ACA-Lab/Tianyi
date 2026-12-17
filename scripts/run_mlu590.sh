@@ -4684,12 +4684,18 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
-    --omniweaving)
+    --omniweaving|--omniweaving-q5)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e RANK=0 -e LOCAL_RANK=0 -e WORLD_SIZE=1 -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29629
             -e GLOO_SOCKET_IFNAME=lo -e NCCL_SOCKET_IFNAME=lo -e OMP_NUM_THREADS=8
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/omniweaving/deps:/opt/tianyi/omniweaving:/workspace)
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false)
+        omni=/opt/tianyi/omniweaving
+        if [ "$1" = --omniweaving-q5 ]; then
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH="$omni-q5/deps:$omni/deps:$omni-q5:/workspace")
+        else
+            runtime+=(-e PYTHONPATH="$omni/deps:$omni:/workspace")
+        fi
         shift
         ;;
     --cogvideo-sat)

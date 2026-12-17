@@ -11,10 +11,10 @@ from tianyi.models.video_diffusion import read_requests
 SOURCE = Path("/opt/tianyi/omniweaving/generate.py")
 
 
-def main():
+def generate(command, load_weights):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    weights = prepare_weights(config)
+    weights = load_weights(config)
     options = [
         argument
         for name, value in config["sampling"].items()
@@ -25,12 +25,7 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
-                sys.executable,
-                "-m",
-                "torch.distributed.run",
-                "--standalone",
-                "--nproc_per_node=1",
-                str(SOURCE),
+                *command,
                 "--model_path",
                 str(weights),
                 "--prompt",
@@ -46,4 +41,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    generate(
+        [
+            sys.executable,
+            "-m",
+            "torch.distributed.run",
+            "--standalone",
+            "--nproc_per_node=1",
+            str(SOURCE),
+        ],
+        prepare_weights,
+    )
