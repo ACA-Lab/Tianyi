@@ -16,6 +16,7 @@ def main():
         required=True,
         choices=(
             "abot_world_0_5b_lf",
+            "aisha_wan22_wideview",
             "allegro_ti2v",
             "alayaworld",
             "animatediff_sparsectrl_rgb",
@@ -235,6 +236,7 @@ def main():
     metric = config.get("vbench_i2v_metric")
     gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
+        "aisha_wan22_wideview",
         "allegro_ti2v",
         "animatelcm_i2v",
         "ati",

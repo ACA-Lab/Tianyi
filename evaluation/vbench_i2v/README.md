@@ -1386,3 +1386,14 @@ before running inference and CPU scoring.
 ```sh
 TIANYI_ASSET_DIR="$PWD/outputs" python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model dreamx_world_5b
 ```
+
+### Aisha Wan 2.2 Wideview on MetaX C500
+
+Follow the [Wideview setup](../../tianyi/platforms/MUXI_C500/aisha_wan22_wideview/README.md#inference).
+The runner uses seeds 42–56 and generates one 17-frame video per image.
+The CPU judges report the mean of the ten VBench I2V dimensions in
+`outputs/aisha_wan22_wideview/vbench-i2v15-muxic500/vbench_metrics.json`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model aisha_wan22_wideview
+```
