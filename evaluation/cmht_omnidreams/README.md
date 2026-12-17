@@ -3,8 +3,9 @@
 OmniDreams generates 29 frames for each of 15 windows from the
 [CMHT dusk drive](https://macdrive.mcmaster.ca/d/2d54f23bc41f48bd9a2d/files/?p=%2Fdrive_dusk_clear_0.zip&dl=1).
 Each window starts with a front camera image. Ludus renders 29 condition
-images from the annotated 3D boxes using a fixed camera. The score measures
-how well the generated subjects resemble the initial image across frames.
+images from the annotated 3D boxes using a fixed camera. VBench-I2V compares
+each video with the initial image and measures consistency across frames.
+DINO scores the subject and DreamSim scores the background.
 
 ## A100
 
@@ -35,6 +36,6 @@ python3 -m evaluation.cmht_omnidreams.evaluate_MUXIC500
 ```
 
 C500 writes the videos and `metrics.json` to `outputs/omnidreams/cmht15-c500`.
-The CPU runs the VBench-I2V DINO subject judge. The mean was 0.984990 on
-C500 and 0.984014 on A100. The A100 run also reports DreamSim background
-consistency. The C500 evaluation covers DINO only.
+Both judges run on CPU. The file contains the mean subject and background
+scores and both scores for each seed. Use the subject score for the original
+CMHT comparison and report the background score separately.

@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 from evaluation.cmht_omnidreams.evaluate import ROOT
-from evaluation.vbench_i2v._judge_assets import REPO, REVISION
+from evaluation.vbench_i2v._judge_assets import prepare_judges
 from evaluation.vbench_i2v._score import decode_all_frames
 
 
@@ -27,8 +27,6 @@ def prepare_requests(data, output):
 
 def score(output):
     import torch
-    from huggingface_hub import hf_hub_download
-    from vbench2_beta_i2v.i2v_subject import i2v_subject
 
     rows = [
         json.loads(line)
@@ -41,23 +39,36 @@ def score(output):
 
     torch.set_num_threads(8)
     torch.manual_seed(0)
-    weight = hf_hub_download(
-        REPO, "dino_model/dino_vitbase16_pretrain.pth", revision=REVISION
-    )
-    dino = torch.hub.load("/opt/dino", "dino_vitb16", source="local", pretrained=False)
-    dino.load_state_dict(torch.load(weight, map_location="cpu"))
-    dino.eval().requires_grad_(False)
-    mean, scores = i2v_subject(dino, pairs, "cpu")
+    work = output / "judges"
+    with prepare_judges(work):
+        from dreamsim import dreamsim
+        from vbench2_beta_i2v.i2v_background import i2v_background
+        from vbench2_beta_i2v.i2v_subject import i2v_subject
+
+        dino = torch.hub.load("/opt/dino", "dino_vitb16", source="local").eval()
+        dino.requires_grad_(False)
+        subject, subject_rows = i2v_subject(dino, pairs, "cpu")
+        del dino
+        dream, _ = dreamsim(
+            pretrained=True, device="cpu", cache_dir=str(work / "models")
+        )
+        background, background_rows = i2v_background(dream, pairs, "cpu")
+
+    per_sample = [
+        {
+            "seed": request["seed"],
+            "video": request["output"],
+            "i2v_subject": float(subject_row["video_results"]),
+            "i2v_background": float(background_row["video_results"]),
+        }
+        for request, subject_row, background_row in zip(
+            rows, subject_rows, background_rows, strict=True
+        )
+    ]
     metrics = {
-        "vbench_i2v_subject_proxy": float(mean),
-        "per_sample": [
-            {
-                "seed": row["seed"],
-                "video": row["output"],
-                "i2v_subject": float(sample["video_results"]),
-            }
-            for row, sample in zip(rows, scores, strict=True)
-        ],
+        "vbench_i2v_subject_proxy": float(subject),
+        "vbench_i2v_background_proxy": float(background),
+        "per_sample": per_sample,
     }
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))

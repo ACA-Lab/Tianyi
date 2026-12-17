@@ -29,7 +29,8 @@ TIANYI_ASSET_DIR="$PWD/outputs/omnidreams/cmht15/inputs/00" \
 
 Prepare the [15 CMHT windows](../../../../evaluation/cmht_omnidreams/README.md)
 once using the CUDA Ludus renderer. C500 reads the same images and prompts
-as A100 and scores subject consistency with DINO.
+as A100. The CPU evaluates subject consistency with DINO and background
+consistency with DreamSim.
 
 ```sh
 python3 -m evaluation.cmht_omnidreams.evaluate_MUXIC500
