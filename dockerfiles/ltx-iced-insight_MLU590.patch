@@ -1,0 +1,84 @@
+--- a/ltx_core/layer_streaming.py
++++ b/ltx_core/layer_streaming.py
+@@ -132,2 +132,2 @@
+-        self._stream = torch.cuda.Stream(device=store.target_device)
+-        self._events: dict[int, torch.cuda.Event] = {}
++        self._stream = torch.mlu.Stream(device=store.target_device)
++        self._events: dict[int, torch.mlu.Event] = {}
+@@ -139 +139 @@
+-        with torch.cuda.stream(self._stream):
++        with torch.mlu.stream(self._stream):
+@@ -141 +141 @@
+-            event = torch.cuda.Event()
++            event = torch.mlu.Event()
+@@ -149 +149 @@
+-            torch.cuda.current_stream(self._store.target_device).wait_event(event)
++            torch.mlu.current_stream(self._store.target_device).wait_event(event)
+@@ -231 +231 @@
+-        compute_stream = torch.cuda.current_stream(self._target_device)
++        compute_stream = torch.mlu.current_stream(self._target_device)
+@@ -287 +287 @@
+-        torch.cuda.synchronize(device=self._target_device)
++        torch.mlu.synchronize(device=self._target_device)
+--- a/ltx_core/loader/fuse_loras.py
++++ b/ltx_core/loader/fuse_loras.py
+@@ -11,2 +11,2 @@
+-    if torch.cuda.is_available():
+-        return torch.device("cuda", torch.cuda.current_device())
++    if torch.mlu.is_available():
++        return torch.device("mlu", torch.mlu.current_device())
+--- a/ltx_core/model/transformer/attention.py
++++ b/ltx_core/model/transformer/attention.py
+@@ -10,4 +9,0 @@
+-try:
+-    from xformers.ops import memory_efficient_attention
+-except ImportError:
+-    memory_efficient_attention = None
+@@ -135,0 +132,2 @@
++            if hasattr(torch, "mlu") and torch.mlu.is_available():
++                return PytorchAttention()
+--- a/ltx_core/model/video_vae/convolution.py
++++ b/ltx_core/model/video_vae/convolution.py
+@@ -8,0 +9 @@
++from tianyi.platforms.MLU_590.ltx23_iced_insight.spatial import SpatialReflectConv3d
+@@ -292 +293 @@
+-        self.conv = nn.Conv3d(
++        self.conv = SpatialReflectConv3d(
+--- a/ltx_core/model/video_vae/video_vae.py
++++ b/ltx_core/model/video_vae/video_vae.py
+@@ -307,2 +307 @@
+-            # Repeat logvar N times to match means channels
+-            # Use expand/repeat pattern that works for both 4D and 5D tensors
++            # CNNL cannot repeat the channel dimension of this 5D tensor.
+@@ -310,2 +309 @@
+-            repeat_shape = [1, num_channels] + [1] * (sample.ndim - 2)
+-            repeated_logvar = logvar.repeat(*repeat_shape)  # (B, N, ...)
++            repeated_logvar = torch.cat([logvar] * num_channels, dim=1)  # (B, N, ...)
+--- a/ltx_core/text_encoders/gemma/encoders/encoder_configurator.py
++++ b/ltx_core/text_encoders/gemma/encoders/encoder_configurator.py
+@@ -157 +157,2 @@
+-    v_model = model.model.vision_tower.vision_model
++    vision_tower = model.model.vision_tower
++    v_model = getattr(vision_tower, "vision_model", vision_tower)
+--- a/ltx_pipelines/utils/blocks.py
++++ b/ltx_pipelines/utils/blocks.py
+@@ -110 +110 @@
+-        torch.cuda.synchronize(device=target_device)
++        torch.mlu.synchronize(device=target_device)
+--- a/ltx_pipelines/utils/gpu_model.py
++++ b/ltx_pipelines/utils/gpu_model.py
+@@ -26 +26 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+--- a/ltx_pipelines/utils/helpers.py
++++ b/ltx_pipelines/utils/helpers.py
+@@ -31,2 +31,2 @@
+-    if torch.cuda.is_available():
+-        return torch.device("cuda", torch.cuda.current_device())
++    if torch.mlu.is_available():
++        return torch.device("mlu", torch.mlu.current_device())
+@@ -38,2 +38,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.synchronize()
++    torch.mlu.empty_cache()
++    torch.mlu.synchronize()

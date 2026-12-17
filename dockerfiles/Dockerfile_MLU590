@@ -5689,3 +5689,14 @@ INSTALL
 RUN root=/opt/tianyi/vbvr-wan22 && mkdir "$root" \
     && ln -s /opt/tianyi/comfy-ltx098/deps/accelerate* /opt/tianyi/comfy-ltx098/deps/peft* \
         /opt/tianyi/kairos/deps/ftfy* /opt/tianyi/kairos/deps/wcwidth* "$root/"
+
+ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
+RUN --mount=type=bind,source=ltx-iced-insight_MLU590.patch,target=/tmp/ltx-iced-insight.patch \
+    root=/opt/tianyi/ltx-iced-insight \
+    && source="LTX2-ICEdit-Insight-$LTX_ICEDIT_INSIGHT_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/joyfoxai/LTX2-ICEdit-Insight/tar.gz/$LTX_ICEDIT_INSIGHT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/run_pipeline.py" "$source/ltx_vendor" "$source/release/hf/LTX2.3-ICEdit-Insight/LICENSE" \
+    && patch --fuzz=0 -d "$root/ltx_vendor" -p1 < /tmp/ltx-iced-insight.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==16.0.1 einops==0.8.2 safetensors==0.8.0 scipy==1.14.1
