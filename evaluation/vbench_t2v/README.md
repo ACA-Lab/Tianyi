@@ -1783,3 +1783,14 @@ The CPU scorer averages 16 VBench dimensions. Compare this result with the
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model flow_oil_wan14b
 ```
+
+### T2V-Turbo VC2 on MetaX C500
+
+The [T2V-Turbo VC2 runner](../../tianyi/platforms/MUXI_C500/t2v_turbo_vc2/README.md)
+generates 15 clips using four steps, guidance 7.5 and seeds 42–56. VBench
+decodes all 16 frames per clip, scores background consistency frame by
+frame and reports the mean across 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model t2v_turbo_vc2
+```
