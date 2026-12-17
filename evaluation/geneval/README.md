@@ -4633,3 +4633,13 @@ for each of the first 100 prompts with seeds 42–141 and 20 steps.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_pjh
 ```
+
+### SVDQuant INT4 FLUX.1-dev on MetaX C500
+
+The [SVDQuant runner](../../tianyi/platforms/MUXI_C500/svdq_int4_flux1_dev/README.md)
+uses the first 100 prompts with device seeds 42–141. Each 768 × 768 image
+uses 20 steps, guidance 3.5 and a 512-token limit.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model svdq_int4_flux1_dev
+```
