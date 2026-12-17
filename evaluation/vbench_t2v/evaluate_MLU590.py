@@ -134,6 +134,7 @@ RUNTIMES = {
     "motif_video_2b": "--vbench-t2v-native-amt",
     "motif_video_2b_q5_k_m": "--vbench-t2v-no-fallback",
     "motion_consistency_model": "--vbench-t2v-no-fallback",
+    "musev": "--vbench-t2v-no-fallback",
     "nova_d48w1024_osp480": "--vbench-t2v",
     "nvidia_wan22_t2v_a14b_fp8": "--vbench-t2v-no-fallback",
     "opensora_v2": "--vbench-t2v-no-fallback",

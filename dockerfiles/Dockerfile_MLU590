@@ -5666,3 +5666,22 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/o
 RUN --mount=type=bind,source=wan_causvid_MLU590.cpp,target=/tmp/wan_causvid.cpp \
     g++ -O3 -mavx2 -ffp-contract=off -fopenmp -shared -fPIC \
         /tmp/wan_causvid.cpp -o /opt/tianyi/wan_causvid.so
+
+RUN --mount=type=bind,source=install-musev.sh,target=/tmp/install-musev.sh <<'INSTALL'
+set -eu
+bash /tmp/install-musev.sh
+cd /opt/tianyi/musev
+sed -i 's/device = "cuda" if torch.cuda.is_available() else "cpu"/device = "mlu:0"/; /^import torch$/a import torch_mlu' scripts/inference/text2video.py
+sed -i 's/torch.Generator("cuda")/torch.Generator("mlu:0")/' MMCM/mmcm/utils/seed_util.py
+sed -i 's/device: str = "cuda"/device: str = "mlu:0"/g; s/torch.cuda.empty_cache()/torch.mlu.empty_cache()/' \
+    musev/models/ip_adapter_loader.py musev/pipelines/pipeline_controlnet_predictor.py
+sed -i 's/elif not torch.cuda.is_available()/elif not torch.mlu.is_available()/; s/device="cuda"/device="mlu:0"/g' \
+    diffusers/src/diffusers/models/attention_processor.py
+"$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target deps \
+    transformers==4.26.1 peft==0.8.2 accelerate==0.25.0 huggingface-hub==0.23.5 safetensors==0.8.0 \
+    ffmpeg-python==0.2.0 h5py==3.11.0 webp==0.3.0 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 \
+    scikit-image==0.25.2 tifffile==2025.5.10 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    timm==0.9.12 decord==0.6.0 easydict==1.13 future==1.0.0 einops==0.8.2 \
+    numpy==1.26.4 scipy==1.14.1 pillow==11.0.0
+ln -s /opt/tianyi/hotshot/tokenizers* deps/
+INSTALL
