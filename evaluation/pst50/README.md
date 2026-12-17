@@ -6,11 +6,14 @@ For each model, `pst50.json` contains its editing instruction and the named role
 
 ## MUXI C500
 
-Build the shared image and set `MUXI_RENDER_DEVICE` using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md). Run the paired relighting benchmark with:
+Build the shared image and set `MUXI_RENDER_DEVICE` using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md). For [color grading](../../tianyi/platforms/MUXI_C500/qwen_2511_color_grade_transfer/README.md),
+the Judge sees the original, its paired reference and the edited result in
+that order. Run the command for the desired transfer task.
 
 ```sh
 python3 -m evaluation.pst50.evaluate_MUXIC500 --model qwen_light_migration
 python3 -m evaluation.pst50.evaluate_MUXIC500 --model qwen_2511_style_transfer
+python3 -m evaluation.pst50.evaluate_MUXIC500 --model qwen_2511_color_grade_transfer
 ```
 
 Requests, edited images and Judge scores are written to `outputs/<model>/pst50_muxic500/`.
