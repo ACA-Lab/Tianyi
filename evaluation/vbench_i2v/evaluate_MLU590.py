@@ -39,6 +39,8 @@ def main():
         runtime = "--vbench-i2v-native-warp"
         frames = settings["frames"]
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "cosmos_7b_video2world_fp8":
+        frames = 49
     elif args.model == "cinemo":
         frames = settings["sampling"]["video_length"] + 1
     elif args.model == "matrix_game_3":
