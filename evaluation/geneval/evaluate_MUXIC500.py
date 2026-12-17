@@ -153,6 +153,7 @@ def main():
             "elden_ring_diffusion",
             "archer_diffusion",
             "arcane_diffusion",
+            "flux_krea_extracted_rank256",
             "flux_schnell_dev_merged",
             "flux_schnell_dev_merged_fp8",
             "voxo",

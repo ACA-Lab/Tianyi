@@ -4552,3 +4552,11 @@ GenEval scores 100 images on CPU using prompts 0–99 and seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_5
 ```
+
+[FLUX Krea rank 256 on C500](../../tianyi/platforms/MUXI_C500/flux_krea_extracted_rank256/README.md)
+uses the first 100 prompts with seeds 42–141. The rank-256 LoRA applies
+only to the transformer. The CPU evaluator scores all 100 images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_krea_extracted_rank256
+```
