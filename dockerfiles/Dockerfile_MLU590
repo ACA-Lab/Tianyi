@@ -717,6 +717,22 @@ RUN . /tmp/video-sources.env \
         | tar -xz --strip-components=1 -C /opt/tianyi/allegro --wildcards \
             '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
     && patch --fuzz=0 -d /opt/tianyi/allegro -p1 < /tmp/allegro-ti2v_MLU590.patch
+ARG GRANITE_WXC_REVISION=a6c4f3165660e93d7d8cb7da2dce6f5e8e9abd80
+ARG PRITHVI_WXC_REVISION=79dabfcd17abe77e2d5c696707c0164a04f2ec01
+RUN root=/opt/tianyi/granite-wxc \
+    && granite="granite-wxc-$GRANITE_WXC_REVISION" \
+    && prithvi="Prithvi-WxC-$PRITHVI_WXC_REVISION" \
+    && mkdir -p "$root/prithvi" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/IBM/granite-wxc/tar.gz/$GRANITE_WXC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$granite/LICENSE" "$granite/granitewxc" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/NASA-IMPACT/Prithvi-WxC/tar.gz/$PRITHVI_WXC_REVISION" \
+        | tar xz -C "$root/prithvi" --strip-components=1 "$prithvi/LICENSE" "$prithvi/PrithviWxC" \
+    && ln -s prithvi/PrithviWxC "$root/PrithviWxC" \
+    && sed -i 's/x = x.transpose(1, 2).view(B, S, C)/x = x.transpose(1, 2).reshape(B, S, C)/' "$root/PrithviWxC/model.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        h5netcdf==1.3.0 h5py==3.11.0 pandas==2.2.3 python-dateutil==2.9.0.post0 \
+        huggingface-hub==0.36.2 pytz==2026.1 tzdata==2026.1 xarray==2024.9.0
+
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/cinemo && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/maxin-cn/Cinemo/tar.gz/$CINEMO_REVISION" -o /tmp/cinemo.tgz \

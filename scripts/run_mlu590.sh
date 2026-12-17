@@ -3294,6 +3294,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/swiftvr:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/triposg/deps:/workspace)
         shift
         ;;
+    --granite-wxc)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/granite-wxc:/opt/tianyi/granite-wxc/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --cinemo)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
