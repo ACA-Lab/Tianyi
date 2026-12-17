@@ -1377,3 +1377,12 @@ Follow the [inference setup](../../tianyi/platforms/MUXI_C500/stable_avatar/READ
 ~~~sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_avatar
 ~~~
+
+[DreamX-World-5B on C500](../../tianyi/platforms/MUXI_C500/dreamx_world_5b/README.md)
+uses the same forward camera path for all 15 clips. Each clip has 33 frames at
+1280 × 704 and 16 fps. Place the shared A100 rounding table in `outputs/`
+before running inference and CPU scoring.
+
+```sh
+TIANYI_ASSET_DIR="$PWD/outputs" python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model dreamx_world_5b
+```

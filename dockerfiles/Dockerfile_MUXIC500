@@ -4434,10 +4434,12 @@ RUN root=/opt/tianyi/dreamx-world \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards \
-            '*/configs/wan2.2' '*/pipeline' '*/utils' '*/models' '*/dist' '*/LICENSE' \
+            '*/inference_ar_forcing.py' '*/configs/dreamx-ar' '*/configs/wan2.2' \
+            '*/pipeline' '*/utils' '*/wan' '*/models' '*/dist' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamx-world-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/dreamx-world-muxic500.patch
 
 ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
