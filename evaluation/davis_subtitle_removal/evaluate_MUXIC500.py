@@ -15,6 +15,9 @@ def main():
         type=Path,
         default=ROOT / "outputs/clear_cogvideox/davis-muxic500",
     )
+    parser.add_argument(
+        "--input-dir", type=Path, help="A100 directory with the 15 subtitled MP4s"
+    )
     args = parser.parse_args()
     env = {
         **os.environ,
@@ -24,20 +27,19 @@ def main():
         ),
         "PYTORCH_ENABLE_SAME_RAND_A100": "1",
     }
-    subprocess.run(
-        [
-            ROOT / "scripts/run_muxic500.sh",
-            "-c",
-            "from evaluation.davis_subtitle_removal.score import main; "
-            "main(encoder_args=('-threads:v', '15', '-x264-params', 'asm=avx2'))",
-            "--model",
-            "clear_cogvideox",
-            "--output-dir",
-            "/outputs",
-        ],
-        check=True,
-        env=env,
-    )
+    command = [
+        ROOT / "scripts/run_muxic500.sh",
+        "-m",
+        "evaluation.davis_subtitle_removal.score",
+        "--model",
+        "clear_cogvideox",
+        "--output-dir",
+        "/outputs",
+    ]
+    if args.input_dir is not None:
+        env["TIANYI_ASSET_DIR"] = str(args.input_dir.resolve(strict=True))
+        command.extend(["--input-dir", "/assets"])
+    subprocess.run(command, check=True, env=env)
 
 
 if __name__ == "__main__":

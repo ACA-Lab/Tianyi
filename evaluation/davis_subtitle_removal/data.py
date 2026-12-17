@@ -12,13 +12,18 @@ from PIL import Image, ImageDraw, ImageFont
 from evaluation.davis_video_vae.data import validation_archive
 
 
-def subtitle_clip(source, sequence, text, path, font, *, encoder_args=()):
-    bounds = font.getbbox(text, stroke_width=2)
-    left, top, right, bottom = bounds
-    x = (720 - (right - left)) // 2 - left
-    y = 480 - 18 - (bottom - top) - top
-    roi = (x + left - 4, y + top - 4, x + right + 4, y + bottom + 4)
+def clean_frames(source, sequence):
     targets = []
+    for index in range(49):
+        member = f"DAVIS/JPEGImages/480p/{sequence}/{index:05d}.jpg"
+        with Image.open(io.BytesIO(source.read(member))) as image:
+            start = (image.width - 720) // 2
+            clean = image.convert("RGB").crop((start, 0, start + 720, 480))
+        targets.append(np.asarray(clean))
+    return np.stack(targets)
+
+
+def subtitle_clip(targets, text, path, font, xy):
     command = [
         "/opt/tianyi/ffmpeg44/bin/ffmpeg",
         "-loglevel",
@@ -44,19 +49,17 @@ def subtitle_clip(source, sequence, text, path, font, *, encoder_args=()):
         "yuv420p",
         "-movflags",
         "+faststart",
-        *encoder_args,
+        "-threads:v",
+        "15",
+        "-x264-params",
+        "asm=avx2",
         path,
     ]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
-        for index in range(49):
-            member = f"DAVIS/JPEGImages/480p/{sequence}/{index:05d}.jpg"
-            with Image.open(io.BytesIO(source.read(member))) as image:
-                start = (image.width - 720) // 2
-                clean = image.convert("RGB").crop((start, 0, start + 720, 480))
-            targets.append(np.asarray(clean))
-            overlay = clean.copy()
+        for frame in targets:
+            overlay = Image.fromarray(frame)
             ImageDraw.Draw(overlay).text(
-                (x, y),
+                xy,
                 text,
                 font=font,
                 fill="white",
@@ -67,10 +70,9 @@ def subtitle_clip(source, sequence, text, path, font, *, encoder_args=()):
         encoder.stdin.close()
         if encoder.wait():
             raise subprocess.CalledProcessError(encoder.returncode, command)
-    return np.stack(targets), roi
 
 
-def clips(folder, *, encoder_args=()):
+def clips(folder, *, input_dir=None):
     font = ImageFont.truetype(
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 25
     )
@@ -78,8 +80,13 @@ def clips(folder, *, encoder_args=()):
     with ZipFile(validation_archive()) as source:
         for row in captions:
             sequence = row["sequence"]
-            path = folder / f"{sequence}-subtitled.mp4"
-            targets, roi = subtitle_clip(
-                source, sequence, row["subtitle"], path, font, encoder_args=encoder_args
-            )
+            targets = clean_frames(source, sequence)
+            text = row["subtitle"]
+            left, top, right, bottom = font.getbbox(text, stroke_width=2)
+            x = (720 - (right - left)) // 2 - left
+            y = 480 - 18 - bottom
+            roi = (x + left - 4, y + top - 4, x + right + 4, y + bottom + 4)
+            path = (input_dir or folder) / f"{sequence}-subtitled.mp4"
+            if input_dir is None:
+                subtitle_clip(targets, text, path, font, (x, y))
             yield sequence, path, targets, roi

@@ -14,9 +14,20 @@ The primary score compares decoded MPEG-4 Part 2 output frames against the origi
 | Decoder RGB | 11.325890 | 19.030921 | 0.108298 | 0.631309 |
 | Output MP4 | 11.306767 | 19.024771 | 0.106155 | 0.627683 |
 
-The C500 evaluation uses the same clips, seeds and scoring code. Its archived
-output MP4 scored 11.30200 dB subtitle PSNR. [C500 inference](../../tianyi/platforms/MUXI_C500/clear_cogvideox/README.md)
+## MetaX C500
+
+For a paired comparison, run the A100 evaluation above and copy its 15
+`*-subtitled.mp4` files to `outputs/clear_cogvideox/davis_subtitle_removal/`
+on the C500 host. This keeps the encoded inputs identical even when x264
+produces different pixels on different CPUs.
 
 ```sh
-python3 -m evaluation.davis_subtitle_removal.evaluate_MUXIC500
+python3 -m evaluation.davis_subtitle_removal.evaluate_MUXIC500 \
+  --input-dir outputs/clear_cogvideox/davis_subtitle_removal
 ```
+
+The evaluator reads those clips from a read-only mount and recreates the
+clean crops from DAVIS. For a standalone run, omit `--input-dir` to render
+the captions locally. Both runs write results to `outputs/clear_cogvideox/davis-muxic500/`.
+[C500 inference](../../tianyi/platforms/MUXI_C500/clear_cogvideox/README.md)
+scored 11.30200 dB subtitle PSNR on the original paired clips.

@@ -9,13 +9,14 @@ tianyi/platforms/MUXI_C500/clear_cogvideox/run.sh \
   --video /outputs/subtitled.mp4 --output /outputs/clean.mp4 --seed 42
 ~~~
 
-The [DAVIS evaluation][evaluation] generates 15 clips with synthetic subtitles and reports PSNR and SSIM on both the full frame and the subtitle region.
+The [DAVIS evaluation][evaluation] reports PSNR and SSIM for the full frame and the subtitle region. For a paired run, use the 15 subtitled MP4s from the A100 evaluation. Omit `--input-dir` to generate the clips locally.
 
 ~~~sh
-python3 -m evaluation.davis_subtitle_removal.evaluate_MUXIC500
+python3 -m evaluation.davis_subtitle_removal.evaluate_MUXIC500 \
+  --input-dir outputs/clear_cogvideox/davis_subtitle_removal
 ~~~
 
 [base]: https://huggingface.co/zai-org/CogVideoX-2b/tree/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01
 [adapter]: https://huggingface.co/charlesw09/CLEAR-mask-free-video-subtitle-removal-CogvideoX/tree/95f38e7d6014fe1e64c1dd7f57c0fc2d0bebee3a
-[image]: ../../../../dockerfiles/Dockerfile_MUXIC500
+[image]: ../whitebox_cartoonizer/README.md#inference
 [evaluation]: ../../../../evaluation/davis_subtitle_removal/README.md
