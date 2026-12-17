@@ -1819,3 +1819,18 @@ frame and reports the mean across 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model t2v_turbo_vc2
 ```
+
+### HunyuanVideo-tuxemons on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/hunyuanvideo_tuxemons/README.md)
+generates one 33-frame clip per [VBench prompt](fixtures.json) at 768 × 768
+and 15 fps. It uses seeds 42–56, 30 steps and LoRA strength 1.2.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuanvideo_tuxemons
+```
+
+The CPU judges write the 16 scores and their unweighted mean
+`vbench_macro_mean_16` to
+`outputs/hunyuanvideo_tuxemons/vbench-t2v15-muxic500/vbench_metrics.json`.
+Use `--score-only` to score the existing clips again.
