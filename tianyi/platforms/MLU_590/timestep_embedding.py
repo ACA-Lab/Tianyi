@@ -13,14 +13,17 @@ FREQUENCY_SHA256 = {
 }
 
 
-def use_timestep_embedding(module):
-    width = module.num_channels
+def timestep_frequencies(width):
     raw = (cache_directory() / f"freq{width}.f32").read_bytes()
     if hashlib.sha256(raw).hexdigest() != FREQUENCY_SHA256[width]:
         raise ValueError(
             "Rebuild the timestep frequencies with scripts.build_mlu590_sincos"
         )
-    frequencies = torch.frombuffer(bytearray(raw), dtype=torch.float32).to("mlu:0")
+    return torch.frombuffer(bytearray(raw), dtype=torch.float32)
+
+
+def use_timestep_embedding(module):
+    frequencies = timestep_frequencies(module.num_channels).to("mlu:0")
     module.forward = partial(time_embedding, frequencies)
 
 

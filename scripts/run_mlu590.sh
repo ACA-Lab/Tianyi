@@ -4766,12 +4766,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-zeta-chroma|--comfy-spark-chroma|--chroma2-kaleidoscope)
+    --comfy-zeta-chroma|--comfy-spark-chroma|--chroma2-kaleidoscope|--spark-chroma-v1)
         runtime=(-e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_ZETA_CHROMA=1
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
-        if [ "$1" = --chroma2-kaleidoscope ]; then
+        if [[ "$1" == --chroma2-kaleidoscope || "$1" == --spark-chroma-v1 ]]; then
             runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
                 -e MLU_VISIBLE_DEVICES=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
