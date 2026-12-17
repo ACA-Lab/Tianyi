@@ -1,0 +1,57 @@
+# MetaX C500
+
+Each model directory contains a Python inference entry point and a `run.sh`
+launcher. The launchers share one [Docker image](../../../dockerfiles/Dockerfile_MUXIC500).
+Run the commands below in Bash from the repository root.
+
+## Setup
+
+Build the image on a MetaX host with `mx-model-adapter:3.5.3` available locally.
+The [launcher](../../../scripts/run_muxic500.sh) mounts the host's MACA 3.5.3
+runtime, driver and CUDA bridge.
+
+```bash
+docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
+```
+
+For a single GPU, copy the full PCI address of your assigned card from
+`mx-smi` when prompted. For models that need several GPUs, follow the
+device settings in the model README.
+
+```bash
+mx-smi
+unset MUXI_RENDER_DEVICE MUXI_RENDER_DEVICES MUXI_SECOND_RENDER_DEVICE
+read -rp 'PCI address of the assigned card > ' pci &&
+  MUXI_RENDER_DEVICE=$(readlink -e "/dev/dri/by-path/pci-${pci}-render") &&
+  export MUXI_RENDER_DEVICE
+```
+
+## Inference
+
+[HighRiseMixV2](highrise_mix/) generates an image from a text prompt.
+Set `work` to a writable directory on your data volume. The example assumes
+the repository is on that volume.
+
+```bash
+work="$PWD/outputs"
+export HF_HOME="$work/huggingface"
+export TIANYI_OUTPUT_DIR="$work/images"
+bash tianyi/platforms/MUXI_C500/highrise_mix/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+```
+
+The image appears at `$work/images/bench.png`. For models that take input
+files, set `TIANYI_ASSET_DIR` to the host directory. The launcher mounts it
+read-only at `/assets`. See [White-box Cartoonizer](whitebox_cartoonizer/)
+for a photo editing example.
+
+## Evaluation
+
+Run [GenEval](../../../evaluation/geneval/README.md) on the first 100 prompts
+with seeds 42–141. Use `--output-dir` to keep the generated images and
+`geneval_metrics.json` together.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model highrise_mix \
+  --output-dir "$work/highrise_mix/geneval100"
+```

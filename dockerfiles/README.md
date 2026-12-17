@@ -1,4 +1,10 @@
-# NVIDIA A100 images
+# Docker images
+
+## MetaX C500
+
+The C500 launchers use [tianyi:muxic500](Dockerfile_MUXIC500) for inference and evaluation. Follow the [C500 setup](../tianyi/platforms/MUXI_C500/README.md#setup) to build the image and select a GPU.
+
+## NVIDIA A100 images
 
 | Image | Runtime | Models and evaluations |
 | --- | --- | --- |

@@ -10,15 +10,15 @@ On a MetaX host with `mx-model-adapter:3.5.3`, build the image from the reposito
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
+[Select your assigned GPU](../README.md#setup) and put `input.jpg` in the input directory.
 The first run downloads the SavedModel from Hugging Face.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/whitebox_cartoonizer/run.sh \
   --image /assets/input.jpg --output /outputs/whitebox.png
 ```
 
-The example writes `outputs/whitebox.png`.
+The example writes `whitebox.png` in `TIANYI_OUTPUT_DIR`, which defaults to `outputs/`.
 
 ## Evaluation
 
