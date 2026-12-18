@@ -164,6 +164,7 @@ RUNTIMES = {
     "sana_video_2b_720p_native": "--vbench-cpu",
     "scaled_ltxv_fp16": "--vbench-t2v-two-threads",
     "scrappy_pixar_toon": "--vbench-cpu",
+    "shine_shuttle_v1": "--vbench-t2v",
     "shotstream": "--vbench-t2v",
     "spectro_2b": "--vbench-t2v",
     "t2v_sketch_checkpoint": "--vbench-cpu",
