@@ -45,6 +45,7 @@ def main():
         choices=(
             "a_certain_model",
             "a_certain_thing",
+            "alt_diffusion_m9",
             "mickey_1928",
             "nunchaku_031_flux1_dev",
             "flax_midjourney_v4",

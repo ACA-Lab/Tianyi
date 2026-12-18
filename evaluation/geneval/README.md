@@ -4875,3 +4875,13 @@ GenEval averages the single-object and two-object accuracies equally.
 C500 scored 73/80 and 11/20, giving **0.73125**. The paired A100 reference
 for this C500 evaluation scored 77/80 and 11/20, giving **0.75625**.
 The earlier A100 score of 0.2375 belongs to a separate run.
+
+### AltDiffusion-m9 on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/alt_diffusion_m9/README.md#inference)
+to prepare the A100 lookup table. The runner keeps the safety checker enabled
+and uses 25 PNDM steps and guidance 7.5 for all 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model alt_diffusion_m9
+```
