@@ -1856,3 +1856,14 @@ all 33 frames per clip and reports the mean of 16 dimension scores.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model arcane_jinx_ltx
 ```
+
+### Wan2.2 T2V A14B Diffusers on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan22_t2v_a14b/README.md#inference)
+to build the shared image with the patch projection kernel. The evaluator
+generates 15 clips of 81 frames with CPU seeds 42–56 and averages 16
+VBench dimension scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b
+```

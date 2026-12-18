@@ -5657,6 +5657,10 @@ RUN --mount=type=bind,source=physx-anything-inference.patch,target=/tmp/physx-an
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-metax-sparse.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-muxic500.patch
 
+RUN --mount=type=bind,source=wan22-patch-muxic500.cpp,target=/tmp/wan22-patch.cpp \
+    g++ -O3 -shared -fPIC -fopenmp -ffp-contract=off -mavx2 \
+        /tmp/wan22-patch.cpp -o /opt/tianyi/wan22-patch.so
+
 ARG HUNYUAN3D_21_REVISION=82920d643c0dc2f7bfd7255f45f62d386edfe60c
 RUN root=/opt/tianyi/hunyuan3d21 \
     && mkdir -p "$root" \
