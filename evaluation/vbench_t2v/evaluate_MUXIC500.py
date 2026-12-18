@@ -78,6 +78,7 @@ FRAMES = {
     "linum_v2_720p": 49,
     "long_animatediff": 32,
     "krea_realtime_video": 105,
+    "krea_realtime_video_fp8": 102,
     "ltx_2_19b": 121,
     "ltx23_90s_animation": 17,
     "ltx23_distilled_nvfp4": 33,
@@ -255,6 +256,7 @@ METRICS = {
     "hunyuan_video15_rapid_aio": "vbench_macro_mean_16",
     "hyv_reward": "vbench_macro_mean_16",
     "krea_realtime_video": "vbench_macro_mean_16",
+    "krea_realtime_video_fp8": "vbench_macro_mean_16",
     "ghibli_zeroscope_motiondirector": "vbench_macro_mean_16",
     "linum_v2_720p": "vbench_macro_mean_16",
     "ltx_2_19b": "vbench_macro_mean_16",
@@ -339,6 +341,30 @@ METRICS = {
 }
 
 
+def write_krea_fp8_requests(output, score_only):
+    rows = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+    rows[10] = {
+        "fixture_id": "vbench-15-010-alt643",
+        "source_index": 643,
+        "prompt": (
+            "A boat sailing leisurely along the Seine River with the Eiffel Tower "
+            "in background, in super slow motion"
+        ),
+        "seed": 52,
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "fixtures.json").write_text(json.dumps(rows, indent=2) + "\n")
+    if not score_only:
+        with (output / "requests.jsonl").open("w") as stream:
+            for row in rows:
+                request = {
+                    "prompt": row["prompt"],
+                    "seed": row["seed"],
+                    "output": f"/outputs/videos/{row['fixture_id']}.mp4",
+                }
+                stream.write(json.dumps(request) + "\n")
+
+
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
@@ -402,6 +428,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "linum_v2_720p",
         "long_animatediff",
         "krea_realtime_video",
+        "krea_realtime_video_fp8",
         "ltx_2_19b",
         "ltx_video_091",
         "ltx23_90s_animation",
@@ -533,6 +560,8 @@ def evaluate_variant(model, output, score_only, variant=None):
         )
     metric = options.get("vbench_metric", METRICS.get(model))
     cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
+    if model == "krea_realtime_video_fp8":
+        write_krea_fp8_requests(output, score_only)
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         prompts = None
@@ -547,9 +576,10 @@ def evaluate_variant(model, output, score_only, variant=None):
                     f"Capture the A100 initial noise in {output / 'a100-noise'}"
                 )
             initial_noise_dir = "/outputs/a100-noise"
-        write_requests(
-            output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
-        )
+        if model != "krea_realtime_video_fp8":
+            write_requests(
+                output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
+            )
         if model == "flow_oil_wan14b":
             # The first two seeds use uncached T5 in a separate process group.
             rows = (output / "requests.jsonl").read_text().splitlines(keepends=True)
@@ -644,7 +674,9 @@ def evaluate_variant(model, output, score_only, variant=None):
         )
         return
     fixtures = []
-    if count := options.get("vbench_sample_count"):
+    if model == "krea_realtime_video_fp8":
+        fixtures = ["--fixtures", "/outputs/fixtures.json"]
+    elif count := options.get("vbench_sample_count"):
         fixtures = [
             "--fixtures",
             f"/workspace/evaluation/vbench_t2v/fixtures{count}.json",

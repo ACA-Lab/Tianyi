@@ -1834,3 +1834,15 @@ The CPU judges write the 16 scores and their unweighted mean
 `vbench_macro_mean_16` to
 `outputs/hunyuanvideo_tuxemons/vbench-t2v15-muxic500/vbench_metrics.json`.
 Use `--score-only` to score the existing clips again.
+
+### Krea Realtime Video FP8 on MetaX C500
+
+The [two-card runner](../../tianyi/platforms/MUXI_C500/krea_realtime_video_fp8/README.md)
+uses the revised 15-prompt set. At position 10, seed 52 uses VBench
+source index 643, a boat sailing along the Seine. Each clip contains 102
+frames at 24 fps. The CPU judges average 16 dimensions with equal weight.
+The archived scores were 0.714917 on A100 and 0.717099 on C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video_fp8
+```
