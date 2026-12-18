@@ -38,25 +38,25 @@ def author_inputs():
     return frames, trajectories
 
 
-def load_models():
+def load_models(device="cuda"):
     options = dict(revision=REVISION, code_revision=REVISION, trust_remote_code=True)
     tokenizer = AutoModel.from_pretrained(
         REPO, subfolder="lfq_tokenizer_B_256_ema", **options
     )
     model = AutoModel.from_pretrained(REPO, subfolder="world_model_v2", **options)
-    return tokenizer.to("cuda").eval(), model.to("cuda").eval()
+    return tokenizer.to(device).eval(), model.to(device).eval()
 
 
-def load_frames(paths):
+def load_frames(paths, device="cuda"):
     frames = []
     for path in paths:
         with Image.open(path) as image:
             rgb = np.asarray(image.convert("RGB").resize((WIDTH, HEIGHT)))
         frames.append((rgb / 127.5 - 1.0).astype(np.float32))
-    return torch.from_numpy(np.stack(frames)).permute(0, 3, 1, 2).to("cuda")
+    return torch.from_numpy(np.stack(frames)).permute(0, 3, 1, 2).to(device)
 
 
-def action_inputs(trajectories, command, start, count):
+def action_inputs(trajectories, command, start, count, device="cuda"):
     times = np.arange(0.0, 3.0, 0.05)[9::10][:6]
     coordinates = np.asarray(
         trajectories[command]["instruction_trajs"][start : start + count]
@@ -64,28 +64,29 @@ def action_inputs(trajectories, command, start, count):
     points = coordinates[:, 9::10, :][:, :6, [1, 0]]
     time_column = np.broadcast_to(times[None, :, None], (count, 6, 1))
     actions = np.concatenate((points, time_column), axis=2).reshape(1, -1, 3)
-    return torch.from_numpy(actions).to(device="cuda", dtype=torch.float32)
+    return torch.from_numpy(actions).to(device=device, dtype=torch.float32)
 
 
 def generate(images, trajectories, command, seed, count=7):
     if not CONTEXT < count <= MAX_FRAMES:
         raise ValueError(f"Expected {CONTEXT + 1} to {MAX_FRAMES} frames")
+    device = images.device.type
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed(seed)
+    torch.get_device_module(device).manual_seed(seed)
     torch.backends.cudnn.deterministic = True
-    tokenizer, model = load_models()
+    tokenizer, model = load_models(device)
 
-    with torch.inference_mode(), torch.autocast("cuda"):
+    with torch.inference_mode(), torch.autocast(device, dtype=torch.float16):
         inputs = tokenizer.tokenize(images).detach().unsqueeze(0)
     chunks = []
     step = FRAMES_PER_ROUND - CONTEXT
     overlap = CONTEXT * TOKENS_PER_FRAME
     for start in range(0, count - CONTEXT, step):
         length = min(FRAMES_PER_ROUND, count - start)
-        actions = action_inputs(trajectories, command, start, length)
-        with torch.inference_mode(), torch.autocast("cuda"):
+        actions = action_inputs(trajectories, command, start, length, device)
+        with torch.inference_mode(), torch.autocast(device, dtype=torch.float16):
             tokens = model.generate(
                 input_ids=inputs,
                 actions=actions,
@@ -103,7 +104,7 @@ def generate(images, trajectories, command, seed, count=7):
     config = tokenizer.config.encoder_decoder_config
     factor = math.prod(config["ch_mult"])
     shape = (count, HEIGHT // factor, WIDTH // factor, config["z_channels"])
-    with torch.inference_mode(), torch.autocast("cuda"):
+    with torch.inference_mode(), torch.autocast(device, dtype=torch.float16):
         frames = tokenizer.decode_tokens(torch.cat(chunks), shape)
     frames = (frames.cpu().clamp(-1, 1) + 1) / 2
     return (255 * frames.permute(0, 2, 3, 1).numpy()).astype(np.uint8)
@@ -114,7 +115,7 @@ def write_video(path, frames):
     imageio.mimwrite(path, frames, fps=10)
 
 
-def main():
+def main(*, device="cuda", generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs=CONTEXT)
     parser.add_argument("--trajectories", type=Path)
@@ -127,8 +128,8 @@ def main():
         author_frames, author_trajectories = author_inputs()
         args.images = args.images or author_frames
         args.trajectories = args.trajectories or author_trajectories
-    frames = generate(
-        load_frames(args.images),
+    frames = generate_fn(
+        load_frames(args.images, device),
         json.loads(args.trajectories.read_text()),
         args.command,
         args.seed,
