@@ -285,6 +285,7 @@ COPY modelscope142-damo_MLU590.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
+COPY geoquery-a100.patch geoquery_MLU590.patch requirements-geoquery_MLU590.txt /tmp/
 COPY sd35-canny-tokenizers.patch sd35-canny_MLU590.patch /tmp/
 COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch allegro-ti2v_MLU590.patch /tmp/
 COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
@@ -6052,3 +6053,18 @@ RUN . /tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         fire==0.7.1 termcolor==2.5.0 transformers==4.57.1 tokenizers==0.22.2 \
         opencv-python-headless==4.11.0.86 numpy==1.26.4 Pillow==11.0.0 sentencepiece==0.2.0
+
+ARG GEOQUERY_REVISION=8439c4ffdf87783c9dbc29329c72df77ab13e01d
+ARG GEOQUERY_PYCOLMAP_REVISION=cc7ea4b7301720ac29287dbe450952511b32125e
+RUN root=/opt/tianyi/geoquery && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Xiaoc7/GeoQuery/tar.gz/$GEOQUERY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nerfstudio-project/gsplat/tar.gz/v1.5.3" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards "gsplat-1.5.3/gsplat/*.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/nerfstudio-project/gsplat/v1.5.3/LICENSE" -o "$root/gsplat/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/rmbrualla/pycolmap/tar.gz/$GEOQUERY_PYCOLMAP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "pycolmap-$GEOQUERY_PYCOLMAP_REVISION/pycolmap" "pycolmap-$GEOQUERY_PYCOLMAP_REVISION/LICENSE.txt" \
+    && mv "$root/LICENSE.txt" "$root/pycolmap/LICENSE.txt" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/geoquery-a100.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/geoquery_MLU590.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" -r /tmp/requirements-geoquery_MLU590.txt

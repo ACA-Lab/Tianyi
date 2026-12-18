@@ -1,0 +1,68 @@
+--- a/src/model.py
++++ b/src/model.py
+@@ -1,3 +1,4 @@
++import os
+ import sys
+ import time
+ import numpy as np
+@@ -13,7 +14,7 @@
+
+
+ def make_1step_sched():
+-    noise_scheduler_1step = DDPMScheduler.from_pretrained("stabilityai/sd-turbo", subfolder="scheduler")
++    noise_scheduler_1step = DDPMScheduler.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="scheduler")
+     noise_scheduler_1step.set_timesteps(1, device="cuda")
+     noise_scheduler_1step.alphas_cumprod = noise_scheduler_1step.alphas_cumprod.cuda()
+     return noise_scheduler_1step
+@@ -78,13 +79,13 @@
+         print("Initializing GeoQuery")
+         print("="*70)
+
+-        self.tokenizer = AutoTokenizer.from_pretrained("stabilityai/sd-turbo", subfolder="tokenizer")
+-        self.text_encoder = CLIPTextModel.from_pretrained("stabilityai/sd-turbo", subfolder="text_encoder").cuda()
++        self.tokenizer = AutoTokenizer.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="tokenizer")
++        self.text_encoder = CLIPTextModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="text_encoder").cuda()
+         self.sched = make_1step_sched()
+         self.neighborhood_size = neighborhood_size
+         self.low_res_only = low_res_only
+
+-        vae = AutoencoderKL.from_pretrained("stabilityai/sd-turbo", subfolder="vae")
++        vae = AutoencoderKL.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="vae")
+         vae.encoder.forward = my_vae_encoder_fwd.__get__(vae.encoder, vae.encoder.__class__)
+         vae.decoder.forward = my_vae_decoder_fwd.__get__(vae.decoder, vae.decoder.__class__)
+
+@@ -97,14 +98,14 @@
+
+         from geoquery_unet import UNet2DConditionModel, init_geoquery_modules, set_geometry_context, clear_geometry_context
+         print("Initializing multi-view UNet with GeoQuery attention...")
+-        unet = UNet2DConditionModel.from_pretrained("stabilityai/sd-turbo", subfolder="unet")
++        unet = UNet2DConditionModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="unet")
+
+
+         self.set_geometry_context = set_geometry_context
+         self.clear_geometry_context = clear_geometry_context
+
+         if pretrained_path is not None:
+-            sd = torch.load(pretrained_path, map_location="cpu")
++            sd = torch.load(pretrained_path, map_location="cpu", weights_only=False)
+             vae_lora_config = LoraConfig(r=sd["rank_vae"], init_lora_weights="gaussian",
+                                         target_modules=sd["vae_lora_target_modules"])
+             vae.add_adapter(vae_lora_config, adapter_name="vae_skip")
+--- a/examples_geoquery/gsplat/datasets/colmap_sparse_depth.py
++++ b/examples_geoquery/gsplat/datasets/colmap_sparse_depth.py
+@@ -376,7 +376,14 @@
+
+         # load one image to check the size. In the case of tanksandtemples dataset, the
+         # intrinsics stored in COLMAP corresponds to 2x upsampled images.
+-        actual_image = imageio.imread(self.image_paths[0])[..., :3]
++        # Strict heldout protocol: select the dimension-probe image from the
++        # declared training views, not the first filename (which can be test).
++        shape_probe_index = 0
++        if self.dataset_type == "mipnerf360" and self.n_views > 0:
++            split_probe = _load_split_json(data_dir, self.n_views)
++            if split_probe and split_probe.get("train_ids"):
++                shape_probe_index = int(split_probe["train_ids"][0])
++        actual_image = imageio.imread(self.image_paths[shape_probe_index])[..., :3]
+         actual_height, actual_width = actual_image.shape[:2]
+         colmap_width, colmap_height = self.imsize_dict[self.camera_ids[0]]
+         s_height, s_width = actual_height / colmap_height, actual_width / colmap_width
