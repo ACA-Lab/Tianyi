@@ -4847,3 +4847,21 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lexa862_flux_lora
 ```
+
+### UNO on C500
+
+The [UNO runner](../../tianyi/platforms/MUXI_C500/uno/README.md) uses the
+[same reference mapping as A100](uno_coco_references.jsonl). The evaluator
+downloads 93 individual COCO val2014 photos and builds seven two-object
+references from pairs of crops. It uses seeds 42–141 for the initial noise.
+The VAE also samples from the device's default random stream, so the seed
+alone does not reproduce every pixel.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model uno
+```
+
+GenEval averages the single-object and two-object accuracies equally.
+C500 scored 73/80 and 11/20, giving **0.73125**. The paired A100 reference
+for this C500 evaluation scored 77/80 and 11/20, giving **0.75625**.
+The earlier A100 score of 0.2375 belongs to a separate run.
