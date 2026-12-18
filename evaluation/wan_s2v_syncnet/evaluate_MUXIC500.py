@@ -8,6 +8,46 @@ from pathlib import Path
 from evaluation.wan_s2v_syncnet.evaluate import ROOT
 
 
+def evaluate_avatar(output, model, fixtures):
+    runner = ROOT / "scripts/run_muxic500.sh"
+    launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    subprocess.run(
+        [
+            runner,
+            "--cpu",
+            "-m",
+            "evaluation.wan_s2v_syncnet._dataset",
+            "--fixtures",
+            fixtures,
+            "--synthetic-portrait",
+        ],
+        env={
+            **env,
+            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/reactivegwm:/opt/tianyi/humo/deps",
+        },
+        check=True,
+    )
+    subprocess.run(
+        [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+    )
+    env["TIANYI_MUXI_PYTHONPATH"] = (
+        "/opt/tianyi/syncnet:/opt/tianyi/syncnet/deps:/opt/tianyi/latentsync/deps"
+    )
+    subprocess.run(
+        [
+            runner,
+            "-m",
+            "evaluation.wan_s2v_syncnet._score",
+            "--fixtures",
+            fixtures,
+            "--muxed-audio",
+        ],
+        env=env,
+        check=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

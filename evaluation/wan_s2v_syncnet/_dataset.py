@@ -14,7 +14,9 @@ from evaluation.commons_portraits.data import references
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
-def prepare(output, fixtures=FIXTURES, *, initial_noise_dir=None):
+def prepare(
+    output, fixtures=FIXTURES, *, initial_noise_dir=None, synthetic_portrait=False
+):
     fixture = json.loads(fixtures.read_text())
     cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
     if not cache.is_file():
@@ -25,8 +27,15 @@ def prepare(output, fixtures=FIXTURES, *, initial_noise_dir=None):
     inputs = output / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     portrait = inputs / "portrait.png"
-    _, image = next(references(positions={fixture["portrait_position"]}))
-    image.save(portrait)
+    if synthetic_portrait:
+        from evaluation.kdtalker_vbench._prepare_MUXIC500 import (
+            portrait as synthetic_image,
+        )
+
+        portrait.write_bytes(synthetic_image())
+    else:
+        _, image = next(references(positions={fixture["portrait_position"]}))
+        image.save(portrait)
 
     selected = {clip["source_member"] for clip in fixture["clips"]}
     with tarfile.open(cache, "r|gz") as archive:
@@ -88,5 +97,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
     parser.add_argument("--initial-noise-dir", type=Path)
+    parser.add_argument("--synthetic-portrait", action="store_true")
     args = parser.parse_args()
-    prepare(Path("/outputs"), args.fixtures, initial_noise_dir=args.initial_noise_dir)
+    prepare(
+        Path("/outputs"),
+        args.fixtures,
+        initial_noise_dir=args.initial_noise_dir,
+        synthetic_portrait=args.synthetic_portrait,
+    )

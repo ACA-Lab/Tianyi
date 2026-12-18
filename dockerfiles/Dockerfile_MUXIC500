@@ -4401,6 +4401,8 @@ ARG MOBILEWAN_REVISION=89b12e5df0d3c53dd7cec488628f49873117b3f7
 ARG HUNYUANIMAGE21_REVISION=307df8801d176740dafb67b2872c831cb9362cf9
 ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
 ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
+ARG SKYREELS_V3_A2V_REVISION=28c771e8456341be6a213e3d1133ed1fd19bf75d
+ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb970951d5512d22d0288016ef737afb4ee5af159823c5886dbb3ede1d4/torchao-0.10.0-py3-none-any.whl
 RUN \
     --mount=type=bind,source=chroma2-muxic500.patch,target=/build-context/chroma2-muxic500.patch \
     --mount=type=bind,source=ltx23-fantasy-muxic500.patch,target=/build-context/ltx23-fantasy-muxic500.patch \
@@ -4409,6 +4411,7 @@ RUN \
     --mount=type=bind,source=joyai-echo-gguf.env,target=/build-context/joyai-echo-gguf.env \
     --mount=type=bind,source=joyai-echo-gguf-a100.patch,target=/build-context/joyai-echo-gguf-a100.patch \
     --mount=type=bind,source=krea-a100.patch,target=/build-context/krea-a100.patch \
+    --mount=type=bind,source=skyreels-v3-a2v-muxic500.patch,target=/build-context/skyreels-v3-a2v-muxic500.patch \
     --mount=type=bind,source=causal-forcing-muxic500.patch,target=/build-context/causal-forcing-muxic500.patch \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
     --mount=type=bind,source=cogvideox-i2v-muxic500.patch,target=/build-context/cogvideox-i2v-muxic500.patch \
@@ -4502,6 +4505,15 @@ cp -a /build-context/causal-forcing-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/mobilewan && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Qualcomm-AI-Research/mobilewan/tar.gz/$MOBILEWAN_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/mobilewan' '*/scripts/sample.py' '*/LICENSE.txt' ) &&
+( root=/opt/tianyi/skyreels-v3-a2v \
+    && source="SkyReels-V3-$SKYREELS_V3_A2V_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-V3/tar.gz/$SKYREELS_V3_A2V_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/skyreels_v3" \
+    && patch --fuzz=0 -d "$root" -p1 < /build-context/skyreels-v3-a2v-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        "$SKYREELS_V3_TORCHAO_WHEEL" pyloudnorm==0.1.1 future==1.0.0 \
+        kornia==0.7.4 kornia-rs==0.1.10 av==13.1.0 ftfy==6.3.1 wcwidth==0.2.13 ) &&
 cp -a /build-context/video-sources.env /tmp/ &&
 ( . /tmp/video-sources.env \
     && mkdir /opt/krea \
