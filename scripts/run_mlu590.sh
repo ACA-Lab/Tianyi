@@ -4219,11 +4219,15 @@ case "${1:-}" in
             -e TIANYI_MLU_WAN_DEQUANTIZE_FP8=1)
         shift
         ;;
-    --comfy-wan-wrapper)
+    --comfy-wan-wrapper|--comfy-wan-square)
         comfy=/opt/tianyi/wan21-wrapper/ComfyUI
         runtime=(--device "/dev/cambricon_ipcm$card" -e "TIANYI_COMFY_ROOT=$comfy"
             -e "PYTHONPATH=$comfy:/opt/tianyi/comfy-ltx:/workspace"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [ "$1" = --comfy-wan-square ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e MLU_VISIBLE_DEVICES=0)
+        fi
         shift
         ;;
     --comfy-wan-camera|--comfy-wan-camera-low-vram)
