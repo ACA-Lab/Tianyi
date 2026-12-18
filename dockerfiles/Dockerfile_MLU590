@@ -6201,3 +6201,17 @@ RUN . /tmp/model-sources.env \
 RUN --mount=type=bind,source=flux_clip_norm_MLU590.cpp,target=/tmp/flux_clip_norm.cpp \
     g++ -O3 -mavx2 -mfma -ffp-contract=off -shared -fPIC \
         /tmp/flux_clip_norm.cpp -o /opt/tianyi/flux_clip_norm.so
+
+COPY ati_MLU590.patch ati_rope_MLU590.c /tmp/
+RUN root=/opt/tianyi/ati \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/bytedance/ATI/tar.gz/1a002caf7bb55cfb016dcc670c357bd803af3a0d -o /tmp/ati.tgz \
+    && echo "95b637a65e870c3d8229677b4ae9fc40878a64e1e5426b4e9970259ac90df0dc  /tmp/ati.tgz" | sha256sum -c - \
+    && tar xzf /tmp/ati.tgz -C "$root" --strip-components=1 --wildcards '*/wan/*' '*/examples/tracks/fish.pth' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ati_MLU590.patch \
+    && gcc -O3 -mavx2 -fopenmp -ffp-contract=off -shared -fPIC /tmp/ati_rope_MLU590.c -o /opt/tianyi/ati_rope.so \
+    && rm /tmp/ati.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 transformers==4.57.1 tokenizers==0.22.1 peft==0.21.0 \
+        huggingface-hub==0.36.0 accelerate==1.15.0 safetensors==0.8.0 ftfy==6.3.1 \
+        numpy==1.26.4 einops==0.8.2 imageio==2.37.4 imageio-ffmpeg==0.6.0

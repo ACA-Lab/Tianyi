@@ -10,6 +10,13 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --ati)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/ati:/opt/tianyi/ati/deps:/workspace)
+        shift
+        ;;
     --conflux|--conflux-cpu)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             -e OMP_NUM_THREADS=8 -e PYTHONPATH=/opt/tianyi/conflux:/workspace)
