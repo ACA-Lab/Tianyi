@@ -376,10 +376,7 @@ def main():
         "zai_cogvideox_5b_i2v",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
-    disable_tf32 = (
-        config.get("vbench_i2v_disable_tf32")
-        or args.model == "remade_robot_face_reveal"
-    )
+    disable_tf32 = config.get("vbench_i2v_disable_tf32", False)
     refusal = config.get("vbench_i2v_guardrail_refusal")
     subprocess.run(
         [

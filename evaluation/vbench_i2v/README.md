@@ -1261,7 +1261,7 @@ Follow the [inference setup](../../tianyi/platforms/MUXI_C500/remade_robot_face_
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_robot_face_reveal
 ```
 
-The evaluator generates 33 frames for each of the 15 fixed image and prompt pairs, using seeds 42–56. It scores all ten dimensions on C500 with TF32 disabled. Clips and metrics are saved in `outputs/remade_robot_face_reveal/vbench-i2v15-muxic500/`.
+The evaluator generates 33 frames for each of the 15 fixed image and prompt pairs, using seeds 42–56. Both platforms use the default VBench precision settings for all ten dimensions. Clips and metrics are saved in `outputs/remade_robot_face_reveal/vbench-i2v15-muxic500/`.
 
 ### LingBot World Base Cam NF4 on MetaX C500
 
