@@ -37,7 +37,7 @@ def main():
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
-    output = args.output_dir or ROOT / "outputs" / args.model / "nouns"
+    output = args.output_dir or ROOT / "outputs" / args.model / "nouns_muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     subprocess.run(
         [

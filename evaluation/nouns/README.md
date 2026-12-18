@@ -14,7 +14,9 @@ The command writes native PNGs and their seed manifest under `outputs/<model>/no
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Alpacadabraz and Azuki extract Inception features from 32 × 32 images in batches of 128. The other HuggingNFT models use 256 × 256 images and a feature batch size of 64. By default the evaluator extracts features and computes KID on C500. Bored Ape Yacht Club and Etherbears compute KID on the host CPU, as in their archived rescores. CryptoAdz, NFTrex and TrippyToadz run the entire scorer on the host CPU. On the first run, the evaluator builds the reference feature cache using the public Nouns Parquet. Scores are written to `metrics.json` within `--output-dir`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+C500 runs save the images and seed manifest in `outputs/<model>/nouns_muxic500/generated/` and write `metrics.json` in the parent directory. Use `--output-dir` to choose another directory for both.
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Alpacadabraz and Azuki extract Inception features from 32 × 32 images in batches of 128. The other HuggingNFT models use 256 × 256 images and a feature batch size of 64. By default the evaluator extracts features and computes KID on C500. Bored Ape Yacht Club and Etherbears compute KID on the host CPU, as in their archived rescores. CryptoAdz, NFTrex and TrippyToadz run the entire scorer on the host CPU. On the first run, the evaluator builds the reference feature cache using the public Nouns Parquet. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_alpacadabraz
@@ -46,4 +48,4 @@ python3 -m evaluation.nouns.evaluate_MUXIC500 --model crypto_gan
 
 Across 10,000 generated and 49,859 reference images, FID was **187.022709**
 and KID was **0.224519 ± 0.003495**. The evaluator writes both metrics
-to `outputs/crypto_gan/nouns/metrics.json`.
+to `outputs/crypto_gan/nouns_muxic500/metrics.json`.
