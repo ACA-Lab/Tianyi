@@ -36,3 +36,20 @@ def install(module):
 
     module.QwenEmbedRope.forward = frequencies
     module.apply_rotary_emb_qwen = rotate
+
+
+def cache_frequencies(rope):
+    forward = rope.forward
+    cache = {}
+
+    def frequencies(video_fhw, device=None, max_txt_seq_len=None):
+        key = (repr(video_fhw), device, max_txt_seq_len)
+        if key not in cache:
+            if len(cache) == 8:
+                cache.pop(next(iter(cache)))
+            cache[key] = forward(
+                video_fhw, device=device, max_txt_seq_len=max_txt_seq_len
+            )
+        return cache[key]
+
+    rope.forward = frequencies

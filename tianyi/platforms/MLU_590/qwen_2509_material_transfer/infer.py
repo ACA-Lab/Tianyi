@@ -7,24 +7,7 @@ import torch
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.platforms.MLU_590.precision import set_precision
-from tianyi.platforms.MLU_590.qwen_image_rope import install
-
-
-def cache_frequencies(rope):
-    forward = rope.forward
-    cache = {}
-
-    def frequencies(video_fhw, device=None, max_txt_seq_len=None):
-        key = (repr(video_fhw), device, max_txt_seq_len)
-        if key not in cache:
-            if len(cache) == 8:
-                cache.pop(next(iter(cache)))
-            cache[key] = forward(
-                video_fhw, device=device, max_txt_seq_len=max_txt_seq_len
-            )
-        return cache[key]
-
-    rope.forward = frequencies
+from tianyi.platforms.MLU_590.qwen_image_rope import cache_frequencies, install
 
 
 def load(config):
