@@ -1,0 +1,65 @@
+--- a/models/heads.py
++++ b/models/heads.py
+@@ -11 +11 @@
+-from utils.model_utils import expand_t, randn_tensor
++from utils.model_utils import expand_t
+@@ -164 +164 @@
+-    def forward(self, x, t, c):
++    def forward(self, x, t, c, precomputed=False):
+@@ -172,2 +172,3 @@
+-        t = self.time_embed(t)
+-        c = self.cond_embed(c)
++        if not precomputed:
++            t = self.time_embed(t)
++            c = self.cond_embed(c)
+@@ -251 +252 @@
+-        noise = randn_tensor((c.shape[0] // cfg_mult, self.input_dim), noise_repeat, self.device)
++        noise = next(self.noise)
+@@ -261 +262,10 @@
+-        for ti, tj in zip(timesteps[:-1], timesteps[1:]):
++        if self.training or torch.is_grad_enabled():
++            raise RuntimeError("Inference-only head")
++        key = (num_sampling_steps, timesteps_shift, c.shape[0], c.dtype, c.device)
++        if key != getattr(self, "_schedule_key", None):
++            self._times = tuple(self.net.time_embed(ti.expand(c.shape[0]).to(c))
++                                for ti in timesteps[:-1])
++            self._schedule_key = key
++        # The conditioning varies across tokens. Its projection is shared only within this token.
++        cond = self.net.cond_embed(c)
++        for ti, tj, te in zip(timesteps[:-1], timesteps[1:], self._times):
+@@ -265 +275 @@
+-            velocity = self.net(combined.to(c.dtype), ti.expand(c.shape[0]).to(c), c)
++            velocity = self.net(combined.to(c.dtype), te, cond, precomputed=True)
+@@ -272 +282 @@
+-            w_cur = randn_tensor((c.shape[0] // cfg_mult, self.input_dim), noise_repeat, self.device)
++            w_cur = next(self.noise)
+--- a/models/llama_model.py
++++ b/models/llama_model.py
+@@ -141 +141 @@
+-        if query_states.device.type == "cuda" and causal_mask is not None:
++        if query_states.device.type in ("cuda", "mlu") and causal_mask is not None:
+@@ -482 +482 @@
+-        if query_states.device.type == "cuda" and causal_mask is not None:
++        if query_states.device.type in ("cuda", "mlu") and causal_mask is not None:
+--- a/models/nextstep_model.py
++++ b/models/nextstep_model.py
+@@ -271 +271 @@
+-            and attention_mask.device.type == "cuda"
++            and attention_mask.device.type in ("cuda", "mlu")
+--- a/vae/nextstep_ae.py
++++ b/vae/nextstep_ae.py
+@@ -486,8 +486 @@
+-        try:
+-            msg = model.load_state_dict(state_dict, strict=False)
+-            logger.info(f"Loaded state_dict from {ckpt_path}")
+-            logger.info(f"Missing keys:\n{msg.missing_keys}")
+-            logger.info(f"Unexpected keys:\n{msg.unexpected_keys}")
+-        except Exception as e:
+-            logger.error(e)
+-            logger.warning(f"Failed to load state_dict from {ckpt_path}, using random initialization")
++        model.load_state_dict(state_dict, strict=True)
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -12 +12 @@
+-    torch.cuda.manual_seed_all(seed + rank)
++    torch.mlu.manual_seed_all(seed + rank)
