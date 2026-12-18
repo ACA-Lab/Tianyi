@@ -2,7 +2,7 @@
 
 HiDream O1 edits one reference image from a text instruction. The first run
 downloads the full BF16 [ModelScope checkpoint](https://modelscope.cn/models/HiDream-ai/HiDream-O1-Image)
-using the [A100 file list and settings](../../../models/hidream_o1_image/config.json).
+using the [pinned file list](../../../models/hidream_o1_image/config.json).
 
 ## Inference
 
@@ -18,8 +18,8 @@ bash tianyi/platforms/MUXI_C500/hidream_o1_image/run.sh \
 
 The [native sampler](https://github.com/HiDream-ai/HiDream-O1-Image/blob/3237a638a5c2c7be106b0175958f4c0db8c2dfbf/models/pipeline.py)
 uses 50 FlowUniPC steps with shift 3 and guidance 5. It selects 2048 × 2048
-for the requested square canvas. The runner uses Lanczos to resize the
-result to the 512 × 512 image used for scoring.
+for the requested square canvas. The [shared inference entry point](../../../models/hidream_o1_image/infer.py)
+resizes the result to 512 × 512 with Lanczos on both A100 and C500 before scoring.
 
 ## Evaluation
 
