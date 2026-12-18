@@ -1846,3 +1846,13 @@ The archived scores were 0.714917 on A100 and 0.717099 on C500.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video_fp8
 ```
+
+### Arcane Jinx LTX 2.3 on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/arcane_jinx_ltx/README.md)
+generates 15 clips with seeds 42–56, eight steps and CFG 4. VBench checks
+all 33 frames per clip and reports the mean of 16 dimension scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model arcane_jinx_ltx
+```

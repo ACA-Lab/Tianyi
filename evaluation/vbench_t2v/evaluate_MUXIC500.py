@@ -26,6 +26,7 @@ FRAMES = {
     "animov_0_1_1": 8,
     "anyflow_far_wan_13b": 81,
     "anyflow_far_wan_14b": 81,
+    "arcane_jinx_ltx": 33,
     "bernini_r_1_3b": 33,
     "bernini_r_1_3b_diffusers": 81,
     "bernini_r_gguf_q4_k_m": 33,
