@@ -686,6 +686,7 @@ def main():
             "orange_mixs_aom3a1b",
             "fuzzyhazel",
             "dreamshaper_8_comfy",
+            "yulet1de_hentaidiffusion",
             "rouwei_08",
             "pony_diffusion_v6_xl",
             "fluxteus_v1",

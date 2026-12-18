@@ -4777,3 +4777,13 @@ CFG 1 and FLUX guidance 3.5. It scores the 1024 × 1024 images on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lllyasviel_flux_dev_q4_k_s
 ```
+
+### Yulet1de HentaiDiffusion on MetaX C500
+
+The [Yulet1de HentaiDiffusion runner](../../tianyi/platforms/MUXI_C500/yulet1de_hentaidiffusion/README.md)
+uses 50 PNDM steps at 512 × 512 with guidance 7.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model yulet1de_hentaidiffusion
+```
