@@ -4827,3 +4827,13 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model omnigenxl_nsfw_sfw
 ```
+
+### Explicit Freedom WAI on MetaX C500
+
+The [Explicit Freedom WAI runner](../../tianyi/platforms/MUXI_C500/explicit_freedom_wai/README.md)
+uses 50 Euler steps at 512 × 512 with guidance 7.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model explicit_freedom_wai
+```

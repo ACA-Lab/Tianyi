@@ -686,6 +686,7 @@ def main():
             "orange_mixs_aom3a1b",
             "fuzzyhazel",
             "dreamshaper_8_comfy",
+            "explicit_freedom_wai",
             "omnigenxl_nsfw_sfw",
             "unfilteredai_gen_v2",
             "unfilteredai_gen_v2_1",
