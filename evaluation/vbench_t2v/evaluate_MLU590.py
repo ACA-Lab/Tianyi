@@ -47,6 +47,7 @@ RUNTIMES = {
     "cinescale_1_3b": "--vbench-t2v",
     "cogvideox_disney_3000": "--vbench-cpu",
     "cogvideox_disney_4000": "--vbench-cpu",
+    "cogvideox_fun_v11_reward_loras": "--vbench-cpu",
     "cogvideox_fun_v15_5b_inp": "--vbench-cpu",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "contentv_8b": "--vbench-t2v-no-fallback",
@@ -308,11 +309,30 @@ def main():
         config_path = ROOT / "tianyi/models" / args.model / "config.json"
     config = json.loads(config_path.read_text())
     count = config.get("vbench_sample_count", 15)
-    fixture_file = "fixtures.json" if count == 15 else f"fixtures{count}.json"
-    fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
     output = (
         args.output_dir or Path("outputs") / args.model
     ) / f"vbench-t2v{count}-mlu590"
+    if args.model != "cogvideox_fun_v11_reward_loras":
+        evaluate_variant(model, config, output)
+        return
+
+    scores = {}
+    for variant in config["vbench_variants"]:
+        folder = output / variant
+        evaluate_variant(model, config, folder, variant=variant)
+        metrics = json.loads((folder / "vbench_metrics.json").read_text())
+        scores[variant] = metrics["vbench_macro_mean_16"]
+    result = {
+        "variant_macro_means": scores,
+        "mean_of_variant_macros": sum(scores.values()) / len(scores),
+    }
+    (output / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+def evaluate_variant(model, config, output, *, variant=None):
+    count = config.get("vbench_sample_count", 15)
+    fixture_file = "fixtures.json" if count == 15 else f"fixtures{count}.json"
+    fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     layout_file = config.get("vbench_layout_file")
@@ -332,14 +352,14 @@ def main():
             request["layout"] = layouts[row["fixture_id"]]
         requests.append(json.dumps(request))
     batches = {"requests.jsonl": requests}
-    if args.model == "wan21_lightx2v_t2v_14b":
+    if model.name == "wan21_lightx2v_t2v_14b":
         # The first archived clip used its own sampler. The remaining clips
         # shared a second sampler and its generator state.
         batches = {
             "first_request.jsonl": requests[:1],
             "requests.jsonl": requests[1:],
         }
-    elif args.model in {"moviigen_1_1_q4_k_m", "wan_13b_motion_helper"}:
+    elif model.name in {"moviigen_1_1_q4_k_m", "wan_13b_motion_helper"}:
         # Each clip started in a fresh ComfyUI process.
         batches = {
             f"clip-{i:03d}.jsonl": [request] for i, request in enumerate(requests)
@@ -347,7 +367,12 @@ def main():
     for filename, batch in batches.items():
         (output / filename).write_text("\n".join(batch) + "\n")
         subprocess.run(
-            [model / "run.sh", "--requests", f"/outputs/{filename}"],
+            [
+                model / "run.sh",
+                *(("--variant", variant) if variant else ()),
+                "--requests",
+                f"/outputs/{filename}",
+            ],
             env=env,
             check=True,
         )
@@ -355,7 +380,7 @@ def main():
         subprocess.run(
             [
                 ROOT / "scripts/run_mlu590.sh",
-                RUNTIMES[args.model],
+                RUNTIMES[model.name],
                 "-m",
                 "evaluation.vbench_t2v._custom_score",
                 "--device",
@@ -377,7 +402,7 @@ def main():
         )
     score = [
         ROOT / "scripts/run_mlu590.sh",
-        RUNTIMES[args.model],
+        RUNTIMES[model.name],
         "-m",
         "evaluation.vbench_t2v._score_MLU590",
         "--expected-frames",
@@ -391,17 +416,17 @@ def main():
     if frame_batch is None:
         frame_batch = (
             1
-            if RUNTIMES[args.model] != "--vbench-cpu" or args.model == "t2v_turbo_vc2"
+            if RUNTIMES[model.name] != "--vbench-cpu" or model.name == "t2v_turbo_vc2"
             else None
         )
-    if frame_batch == 1 and args.model not in {
+    if frame_batch == 1 and model.name not in {
         "kairos_robot_distilled_480p",
         "openvid_stdit",
         "scaled_ltxv_fp16",
         "wan13b_causvid_musubi",
     }:
         score.append("--framewise-background")
-    if args.model in CLIP_ON_MLU:
+    if model.name in CLIP_ON_MLU:
         score.append("--clip-on-mlu")
     if cpu_dimensions := config.get("vbench_cpu_dimensions"):
         score.extend(("--cpu-dimensions", *cpu_dimensions))
