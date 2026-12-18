@@ -1,0 +1,5 @@
+{
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_i2v15_proxy",
+  "vbench_decoded_frames": 33,
+  "vbench_i2v_legacy_resize": true
+}
