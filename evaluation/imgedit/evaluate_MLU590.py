@@ -31,6 +31,8 @@ def main(benchmark="imgedit", description=__doc__, settings=None, dataset_option
     score = [CONTAINER, judge, "-m", "evaluation.imgedit._judge_MLU590"]
     if options.get("imgedit_slow_processor"):
         score.append("--slow-processor")
+    if options.get("imgedit_slow_image_processor"):
+        score.append("--slow-image-processor")
     if options.get("imgedit_host_vision"):
         score.append("--host-vision")
 

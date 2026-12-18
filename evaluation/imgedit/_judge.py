@@ -48,6 +48,7 @@ def judge(
     *,
     prepare_model=None,
     processor_options=None,
+    processor_loader=None,
     attention="flash_attention_2",
     device_map="auto",
 ):
@@ -69,7 +70,8 @@ def judge(
         )
         / "ImgEdit_Judge"
     )
-    processor = AutoProcessor.from_pretrained(
+    load = processor_loader or AutoProcessor.from_pretrained
+    processor = load(
         base,
         min_pixels=MIN_PIXELS,
         max_pixels=MAX_PIXELS,

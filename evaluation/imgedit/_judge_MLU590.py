@@ -18,9 +18,22 @@ def move_rotary_buffers(model):
                 module.original_inv_freq = module.inv_freq
 
 
+def load_slow_image_processor(base, **kwargs):
+    from transformers import AutoProcessor, Qwen2VLImageProcessor
+
+    # Setting use_fast=False on AutoProcessor also switches the tokenizer.
+    processor = AutoProcessor.from_pretrained(base, **kwargs)
+    processor.image_processor = Qwen2VLImageProcessor.from_pretrained(
+        base, use_fast=False, **kwargs
+    )
+    return processor
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--slow-processor", action="store_true")
+    speed = parser.add_mutually_exclusive_group()
+    speed.add_argument("--slow-processor", action="store_true")
+    speed.add_argument("--slow-image-processor", action="store_true")
     parser.add_argument("--host-vision", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
@@ -46,7 +59,8 @@ def main():
     if os.environ.get("TIANYI_IMGEDIT_STOCK") == "1":
         if os.environ.get("TIANYI_IMGEDIT_PRECISION") == "1":
             set_precision()
-        judge(output, processor_options=processor_options)
+        loader = load_slow_image_processor if args.slow_image_processor else None
+        judge(output, processor_options=processor_options, processor_loader=loader)
         return
 
     if os.environ.get("TIANYI_IMGEDIT_SDPA") == "1":
