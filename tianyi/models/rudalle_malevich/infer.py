@@ -25,7 +25,7 @@ def filter_logits(logits, top_k, top_p):
     return logits.masked_fill(remove.scatter(1, indices, remove), -torch.inf)
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     # The published sampler uses the pre-v1 Hub cache layout and legacy logit filter.
     huggingface_hub.cached_download = cached_file
     transformers.top_k_top_p_filtering = filter_logits
@@ -34,7 +34,6 @@ def load_pipeline(config):
     checkpoint = hf_hub_download(**config["checkpoint"])
     auxiliary = Path(snapshot_download(**config["auxiliary"]))
     vae_name = "vqgan.gumbelf8-sber-dwt.model.ckpt"
-    device = "cuda:0"
     with TemporaryDirectory(prefix="rudalle-") as directory:
         cache = Path(directory)
         (cache / "Malevich").mkdir()
