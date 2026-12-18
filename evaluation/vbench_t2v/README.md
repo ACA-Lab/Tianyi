@@ -1867,3 +1867,13 @@ VBench dimension scores on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b
 ```
+
+### LightX2V Wan2.1 CausVid on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/lightx2v_wan21_causvid/README.md#inference).
+The evaluator generates 15 clips of 225 frames with seeds 42–56. It scores
+all 16 dimensions on CPU, extracting background features one frame at a time.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model lightx2v_wan21_causvid
+```

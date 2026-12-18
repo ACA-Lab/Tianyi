@@ -1074,6 +1074,7 @@ RUN \
     --mount=type=bind,source=rolling-forcing-seed.patch,target=/build-context/rolling-forcing-seed.patch \
     --mount=type=bind,source=fastvideo-MUXIC500.patch,target=/build-context/fastvideo-MUXIC500.patch \
     --mount=type=bind,source=lightx2v-muxic500-optional-triton.patch,target=/build-context/lightx2v-muxic500-optional-triton.patch \
+    --mount=type=bind,source=lightx2v-causal-optional-imports.patch,target=/build-context/lightx2v-causal-optional-imports.patch \
     --mount=type=bind,source=phantom-a100.patch,target=/build-context/phantom-a100.patch \
     --mount=type=bind,source=ati-a100.patch,target=/build-context/ati-a100.patch <<'INSTALL'
 ( apt-get update && apt-get install -y --no-install-recommends \
@@ -1212,6 +1213,18 @@ cp -a /build-context/video-sources.env /build-context/lightx2v-muxic500-optional
     && python3 -m pip install --no-cache-dir --target /opt/tianyi/lightx2v-wan22-runtime \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 pydantic==2.12.5 \
     && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env /tmp/lightx2v-muxic500-optional-triton.patch ) &&
+( . /build-context/video-sources.env \
+    && root=/opt/tianyi/lightx-causal \
+    && source="LightX2V-$LIGHTX_CAUSAL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_CAUSAL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/lightx2v" "$source/README.md" \
+    && patch --fuzz=0 -d "$root" -p1 < /build-context/lightx2v-causal-optional-imports.patch \
+    && sed -i -e '/^from lightx2v.attentions.distributed.ring.attn import ring_attn$/d' \
+        -e '/^def parallelize_/a\    from lightx2v.attentions.distributed.ring.attn import ring_attn' \
+        "$root/lightx2v/attentions/distributed/ring/wrap.py" \
+    && ln -s /opt/tianyi/lightx2v-wan22-runtime/imageio /opt/tianyi/lightx2v-wan22-runtime/imageio_ffmpeg "$root/" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" easydict==1.13 ) &&
 ( root=/opt/tianyi/lightx2v-dmd2 \
     && source="LightX2V-$LIGHTX_DMD2_REVISION" \
     && mkdir -p "$root" \
