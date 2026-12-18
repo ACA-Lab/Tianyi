@@ -4817,3 +4817,13 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_gen_v2_1
 ```
+
+### OmniGenXL NSFW/SFW on MetaX C500
+
+The [OmniGenXL NSFW/SFW runner](../../tianyi/platforms/MUXI_C500/omnigenxl_nsfw_sfw/README.md)
+uses 50 Euler steps at 512 × 512 with guidance 7.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model omnigenxl_nsfw_sfw
+```
