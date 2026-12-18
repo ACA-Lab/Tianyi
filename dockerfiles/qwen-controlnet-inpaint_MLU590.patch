@@ -1,0 +1,6 @@
+--- a/diffusers/pipelines/qwenimage/pipeline_qwenimage_controlnet_inpaint.py
++++ b/diffusers/pipelines/qwenimage/pipeline_qwenimage_controlnet_inpaint.py
+@@ -546,2 +546 @@
+-        masked_image = image.clone()
+-        masked_image[(mask > 0.5).repeat(1, 3, 1, 1, 1)] = -1  # (bsz, 3, 1, height_ori, width_ori)
++        masked_image = torch.where(mask > 0.5, torch.full_like(image, -1), image)

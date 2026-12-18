@@ -3126,6 +3126,9 @@ RUN . /tmp/model-sources.env \
         "InstructIR-$INSTRUCTIR_REV/text/models.py" \
     && rm /tmp/instructir.tar.gz
 
+COPY qwen-controlnet-inpaint_MLU590.patch /tmp/qwen-controlnet-inpaint_MLU590.patch
+RUN patch --fuzz=0 -d /opt/tianyi/krea2-raw -p1 < /tmp/qwen-controlnet-inpaint_MLU590.patch
+
 RUN root=/opt/tianyi/qwen-edit-039-456 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/flux2/transformers* /opt/tianyi/flux2/tokenizers* \
         /opt/tianyi/flux2/peft* /opt/tianyi/imgedit/qwen_vl_utils* \

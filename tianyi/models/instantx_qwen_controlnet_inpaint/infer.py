@@ -9,7 +9,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     controlnet = QwenImageControlNetModel.from_pretrained(
         config["controlnet"]["repo_id"],
         revision=config["controlnet"]["revision"],
@@ -21,11 +21,14 @@ def load_pipeline(config):
         controlnet=controlnet,
         torch_dtype=torch.bfloat16,
     )
-    pipe.enable_sequential_cpu_offload()
+    if device == "cuda:0":
+        pipe.enable_sequential_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     size = sampling["width"], sampling["height"]
     with Image.open(request["image"]) as source:
         image = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
@@ -34,7 +37,7 @@ def edit(pipe, request, sampling):
         prompt=request["prompt"],
         control_image=image,
         control_mask=mask,
-        generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+        generator=torch.Generator(device).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     output = Path(request["output"])
