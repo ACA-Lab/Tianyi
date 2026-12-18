@@ -90,7 +90,7 @@ def generate(pipe, mode, request, audio, sampling):
         shutil.copyfile(pipe.execute(args), output)
 
 
-def main():
+def main(*, seed_all=torch.cuda.manual_seed_all):
     parser = argparse.ArgumentParser(description=__doc__)
     audio_group = parser.add_mutually_exclusive_group(required=True)
     audio_group.add_argument("--audio", type=Path)
@@ -113,7 +113,7 @@ def main():
             mode = "animal" if fixture in config["animal_fixtures"] else "human"
         seed = request["seed"]
         torch.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
+        seed_all(seed)
         if mode not in pipelines:
             pipelines[mode] = load_pipeline(mode, assets, config["sampling"])
         generate(pipelines[mode], mode, request, audio, config["sampling"])

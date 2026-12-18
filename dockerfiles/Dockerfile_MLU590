@@ -6068,3 +6068,19 @@ RUN root=/opt/tianyi/geoquery && mkdir -p "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/geoquery-a100.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/geoquery_MLU590.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" -r /tmp/requirements-geoquery_MLU590.txt
+
+ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
+RUN --mount=type=bind,source=joyvasa-checkpoints.patch,target=/tmp/checkpoints.patch \
+    --mount=type=bind,source=joyvasa_MLU590.patch,target=/tmp/joyvasa.patch \
+    root=/opt/tianyi/joyvasa && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jdh-algo/JoyVASA/tar.gz/$JOYVASA_REVISION" -o /tmp/joyvasa.tgz \
+    && echo "ba41918bcbe114727d389c7913d03bfcdfe35e9d3f47e5c08a5f50aa3b3ce1b0  /tmp/joyvasa.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/joyvasa.tgz -C "$root" --strip-components=1 "JoyVASA-$JOYVASA_REVISION/src" \
+    && rm /tmp/joyvasa.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/checkpoints.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/joyvasa.patch \
+    && ln -s /opt/tianyi/comfy-ltx-video/transformers* /opt/tianyi/comfy-ltx-video/tokenizers* \
+        /opt/tianyi/liveportrait/deps/pykalman* /opt/tianyi/liveportrait/deps/tyro* \
+        /opt/tianyi/liveportrait/deps/rich* /opt/tianyi/liveportrait/deps/shtab* "$root/deps/" \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.34.2 scikit-image==0.24.0 tifffile==2024.8.30
