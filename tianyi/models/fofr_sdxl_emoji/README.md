@@ -7,4 +7,4 @@ bash tianyi/models/fofr_sdxl_emoji/run.sh --prompt 'a photo of a bench' --seed 4
 python3 evaluation/geneval/evaluate.py --model fofr_sdxl_emoji
 ```
 
-GenEval accepted 54/80 single-object images and 7/20 two-object images. The category mean was **0.5125**. The checkpoint is byte-identical to the SvenN SDXL Emoji release. Their 100 archived image hashes also match. [Evaluation](../../../evaluation/geneval)
+The original attention processor keys need conversion before Diffusers can activate the 560 UNet LoRA layers. The corrected [GenEval](../../../evaluation/geneval) run with the byte-identical SvenN weights scored **0.78750** on A100 (78/80 single-object and 12/20 two-object prompts). The evaluation uses unmodified prompts and the default LoRA scale of 1.

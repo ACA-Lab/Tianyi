@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.svenn_sdxl_emoji.infer import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 
