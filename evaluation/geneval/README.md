@@ -4885,3 +4885,13 @@ and uses 25 PNDM steps and guidance 7.5 for all 100 prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model alt_diffusion_m9
 ```
+
+### Grapefruit v3.1 on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/grapefruit_v3_1/README.md#inference).
+The runner uses 50 DDIM steps and guidance 7.5 for the first 100 prompts,
+then scores the 512 × 512 images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model grapefruit_v3_1
+```

@@ -117,6 +117,7 @@ def main():
             "flux_yarn_art",
             "trinart_stable_diffusion_v2",
             "triphaze_c",
+            "grapefruit_v3_1",
             "emoji_diffusion",
             "any_pastel",
             "sakura_mix_v4",
