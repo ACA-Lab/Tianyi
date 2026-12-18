@@ -1465,3 +1465,14 @@ scores in `outputs/aisha_wan22_doggy_style/vbench-i2v15-muxic500/vbench_metrics.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model aisha_wan22_doggy_style
 ```
+
+### Cosmos Predict2 14B Video2World on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/cosmos_predict2_14b_i2v/README.md#inference)
+to enable the gated model and guardrail downloads. The A100 guardrail
+refused fixture 014. C500 generates only fixtures 000–013 and scores
+the 14 videos across ten dimensions on CPU. Each clip must have 93 frames.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_predict2_14b_i2v
+```

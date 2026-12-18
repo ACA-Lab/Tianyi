@@ -1,4 +1,4 @@
-"""Prepare the 15 official VBench I2V condition images and their inference requests."""
+"""Prepare the official VBench I2V condition images and their inference requests."""
 
 import argparse
 import json
@@ -41,9 +41,10 @@ def prepare(crop_zip, annotations, fixtures, output, initial_noise_dir=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--initial-noise-dir", type=Path)
+    parser.add_argument("--fixtures", type=Path, default=HERE / "fixtures.json")
     args = parser.parse_args()
 
-    spec = json.loads((HERE / "fixtures.json").read_text())
+    spec = json.loads(args.fixtures.read_text())
     cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch"))
     cache = cache / "vbench-i2v" / spec["revision"]
     crop_zip = gdown.cached_download(
