@@ -4,10 +4,9 @@ Qwen Image Edit 2509 edits a reference image from a text instruction. This launc
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_image_edit_2509/run.sh \
   --image /assets/input.jpg --prompt "Turn the scene into a watercolor painting" \
   --seed 42 --output /outputs/edit.png

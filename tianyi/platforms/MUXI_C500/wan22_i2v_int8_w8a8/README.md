@@ -4,11 +4,9 @@ Wan2.2 animates a reference image with two INT8 experts. Each runs 10 of the 20 
 
 ## Inference
 
-Build the shared image from the repository root. Choose the render node for your card and place a reference photo in `outputs/reference.jpg`.
+[Build the shared image](../README.md#setup) from the repository root. Choose the render node for your card and place a reference photo in `outputs/reference.jpg`.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/wan22_i2v_int8_w8a8/run.sh \
   --image /outputs/reference.jpg --prompt 'A bear turns toward the river bank.' \
   --seed 42 --output /outputs/bear.mp4

@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root, select a card and save a photo as `outputs/vase.jpg`. Both models download automatically. The FP32 pipeline runs 20 UniPC steps with guidance 7.5 and ControlNet scale 1.
+[Build the shared image](../README.md#setup) from the repository root, select a card and save a photo as `outputs/vase.jpg`. Both models download automatically. The FP32 pipeline runs 20 UniPC steps with guidance 7.5 and ControlNet scale 1.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/yahoo_photo_background/run.sh \
   --image /outputs/vase.jpg --prompt 'A vase on a wooden table by a window.' \
   --seed 42 --output /outputs/window.png

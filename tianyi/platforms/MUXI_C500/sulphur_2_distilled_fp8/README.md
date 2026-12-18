@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select the assigned card. The first run downloads the mixed FP8 checkpoint and [Gemma 3 encoder](https://huggingface.co/Comfy-Org/ltx-2) using the [shared configuration](../../../models/sulphur_2_distilled_fp8/config.json).
+[Build the shared image](../README.md#setup) from the repository root and select the assigned card. The first run downloads the mixed FP8 checkpoint and [Gemma 3 encoder](https://huggingface.co/Comfy-Org/ltx-2) using the [shared configuration](../../../models/sulphur_2_distilled_fp8/config.json).
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/sulphur_2_distilled_fp8/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 \
   --output /outputs/sulphur_2_distilled_fp8/sample.mp4

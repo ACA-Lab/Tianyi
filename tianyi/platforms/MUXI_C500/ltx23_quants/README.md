@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select the assigned card. The launcher downloads all three files from the [pinned revisions](../../../models/ltx23_quants/config.json). C500 uses the A100-compatible random stream for the sampler.
+[Build the shared image](../README.md#setup) from the repository root and select the assigned card. The launcher downloads all three files from the [pinned revisions](../../../models/ltx23_quants/config.json). C500 uses the A100-compatible random stream for the sampler.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/ltx23_quants/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 \
   --output /outputs/ltx23_quants/sample.mp4

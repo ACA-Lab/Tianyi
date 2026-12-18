@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root. Set `MUXI_RENDER_DEVICE` to your assigned card and point `TIANYI_ASSET_DIR` at the directory containing the input image. The first run downloads the weights from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to your assigned card and point `TIANYI_ASSET_DIR` at the directory containing the input image. The first run downloads the weights from Hugging Face.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd15_diffusers_img2img/run.sh \
   --image /assets/landscape.jpg --prompt 'A watercolor painting of the landscape' \
   --seed 42 --output /outputs/watercolor.png

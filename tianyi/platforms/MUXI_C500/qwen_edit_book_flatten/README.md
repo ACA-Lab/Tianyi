@@ -4,10 +4,9 @@ This adapter flattens photographed book pages, reduces the center crease and cro
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `book.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `book.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_book_flatten/run.sh \
   --image /assets/book.jpg --prompt "Keep the printed text legible" \
   --seed 42 --output /outputs/flattened.png

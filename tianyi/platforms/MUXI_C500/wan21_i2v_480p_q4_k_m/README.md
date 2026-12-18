@@ -6,13 +6,11 @@ scheduler, guidance 5 and shift 5. The BF16 Wan VAE decodes 49 frames at
 832 × 480 and 16 fps. [GGUF weights](https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/tree/b4b6b3b3f0f64975fb33b1d5d1a46ca24e065f03)
 · [Wan encoder and VAE](https://huggingface.co/Comfy-Org/Wan-2.1/tree/123acf1cc74bccbb9bfff8ac1ee72edc08c2341d)
 
-Build the shared image from the repository root and put the reference image
+[Build the shared image](../README.md#setup) from the repository root and put the reference image
 in the host `outputs` directory. The launcher downloads the published
 weights on first use.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/wan21_i2v_480p_q4_k_m/run.sh \
   --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21-i2v.mp4

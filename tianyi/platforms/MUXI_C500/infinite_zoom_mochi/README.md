@@ -7,12 +7,10 @@ schedule, guidance 6, and tiled spatial decoding. The sampler produces
 [LoRA](https://huggingface.co/martintomov/InfiniteZoom-Mochi/tree/322e30915794f9f8069eaf1aecec53a987516750)
 · [Base weights mirror](https://huggingface.co/caralhox/mochi-1-preview/tree/f50b176ce31ca8b0fc4f2a8281a2842d8d5cb38c)
 
-Build the shared C500 image from the repository root. The launcher downloads
+[Build the shared image](../README.md#setup) from the repository root. The launcher downloads
 the pinned base weights, text encoder and adapter.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/infinite_zoom_mochi/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 --output /outputs/infinite-zoom.mp4
 ```

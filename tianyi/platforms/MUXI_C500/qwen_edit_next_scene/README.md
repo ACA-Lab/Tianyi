@@ -4,10 +4,9 @@ Next Scene is a Qwen Image Edit 2509 adapter for generating a new shot from an i
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_next_scene/run.sh \
   --image /assets/input.jpg --prompt "Show the same scene from a lower camera angle" \
   --seed 42 --output /outputs/next_scene.png

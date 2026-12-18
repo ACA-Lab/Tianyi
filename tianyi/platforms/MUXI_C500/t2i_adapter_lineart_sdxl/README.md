@@ -7,7 +7,7 @@ the scene.
 
 ## Inference
 
-[Build the shared C500 image](../whitebox_cartoonizer/README.md#inference)
+[Build the shared C500 image](../README.md#setup)
 and select the render node assigned to your card. The first run downloads
 the adapter from Hugging Face and SDXL from ModelScope.
 
@@ -16,7 +16,6 @@ uses FP16 weights, 30 Euler ancestral steps, guidance 7.5 and adapter scale
 0.8 throughout sampling. SDXL keeps its default VAE upcasting for decoding.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/t2i_adapter_lineart_sdxl/run.sh \
   --image /assets/lineart.png --prompt "Two giraffes in a room with people looking at them." \
   --seed 42 --output /outputs/lineart.png

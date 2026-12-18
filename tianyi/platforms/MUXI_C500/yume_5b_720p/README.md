@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the image from the repository root, select the assigned card and put the input image in `outputs/input.jpg`. The first run downloads the [Hugging Face checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P) pinned in the [shared configuration](../../../models/yume_5b_720p/config.json).
+[Build the shared image](../README.md#setup) from the repository root, select the assigned card and put the input image in `outputs/input.jpg`. The first run downloads the [Hugging Face checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P) pinned in the [shared configuration](../../../models/yume_5b_720p/config.json).
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/yume_5b_720p/run.sh \
   --image /outputs/input.jpg --prompt 'A train crosses a bridge' --seed 42
 ~~~

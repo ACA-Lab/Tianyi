@@ -4,11 +4,9 @@
 
 ## Inference
 
-From the repository root, build the shared image and select the render node for your card. The first command after setup downloads the 15 starting images and creates an example job list.
+From the repository root, [build the shared image](../README.md#setup) and select the render node for your card. The first command after setup downloads the 15 starting images and creates an example job list.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash scripts/run_muxic500.sh --cpu -m evaluation.matrix_game_idm.evaluate \
   --prepare --work-dir /outputs/matrix-game
 bash tianyi/platforms/MUXI_C500/matrix_game/run.sh --jobs /outputs/matrix-game/jobs.json

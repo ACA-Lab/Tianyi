@@ -4,10 +4,9 @@ Stable Diffusion 2 fills a masked region using a text instruction. This launcher
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd2_inpainting/run.sh \
   --image /assets/input.jpg --prompt "A hillside village in the snow" \
   --seed 42 --output /outputs/edit.png

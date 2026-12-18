@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image, select the render node for your card and place an RGB image in `outputs/reference.jpg`. The runner downloads the weights on first use.
+[Build the shared image](../README.md#setup), select the render node for your card and place an RGB image in `outputs/reference.jpg`. The runner downloads the weights on first use.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/run.sh \
   --image /outputs/reference.jpg --prompt "a photo of a bench" \
   --seed 42 --output /outputs/shakker-depth.png

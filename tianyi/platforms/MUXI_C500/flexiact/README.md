@@ -6,11 +6,9 @@ C500 enables antialiasing when resizing the input. It computes masked attention 
 
 ## Inference
 
-Build the image from the repository root and select the assigned card. Put a source image in `outputs/source.jpg`. The launcher downloads the weights on first use.
+[Build the shared image](../README.md#setup) from the repository root and select the assigned card. Put a source image in `outputs/source.jpg`. The launcher downloads the weights on first use.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/flexiact/run.sh \
   --image /outputs/source.jpg --prompt 'A red toy car on a table' \
   --seed 42 --output /outputs/rotate.mp4

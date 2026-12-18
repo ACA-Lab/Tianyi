@@ -4,10 +4,9 @@ AnimeBackgroundGAN-Shinkai turns a photo into a fixed cartoon style. The launche
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/anime_background_gan_shinkai/run.sh \
   --image /assets/input.jpg --output /outputs/shinkai.png
 ```

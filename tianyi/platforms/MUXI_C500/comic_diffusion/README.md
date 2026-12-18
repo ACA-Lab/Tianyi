@@ -7,11 +7,10 @@ Both platforms use the published FP16 pipeline with 50 PNDM steps, guidance
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md).
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
 The first run downloads the model from Hugging Face.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 bash tianyi/platforms/MUXI_C500/comic_diffusion/run.sh \
   --prompt "a comic illustration of a bicycle" --seed 42 --output /outputs/bicycle.png
 ```

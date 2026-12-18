@@ -16,9 +16,12 @@ docker buildx build --builder default --load \
   -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-For a single GPU, copy the full PCI address of your assigned card from
-`mx-smi` when prompted. For models that need several GPUs, follow the
-device settings in the model README.
+Use one of the following options in the shell where you run inference and
+evaluation. Check the model README for the number of cards.
+
+### Single GPU
+
+Copy the full PCI address of your assigned card from `mx-smi` when prompted.
 
 ```bash
 mx-smi
@@ -26,6 +29,20 @@ unset MUXI_RENDER_DEVICE MUXI_RENDER_DEVICES MUXI_SECOND_RENDER_DEVICE
 read -rp 'PCI address of the assigned card > ' pci &&
   MUXI_RENDER_DEVICE=$(readlink -e "/dev/dri/by-path/pci-${pci}-render") &&
   export MUXI_RENDER_DEVICE
+```
+
+### Multiple GPUs
+
+Enter the render node paths for your assigned cards in rank order, separated
+by commas without spaces. Use the PCI addresses from `mx-smi` to match each
+card to its render node.
+
+```bash
+mx-smi
+ls -l /dev/dri/by-path/*-render
+unset MUXI_RENDER_DEVICE MUXI_RENDER_DEVICES MUXI_SECOND_RENDER_DEVICE
+read -rp 'Assigned render nodes, separated by commas > ' MUXI_RENDER_DEVICES &&
+  export MUXI_RENDER_DEVICES
 ```
 
 ## Inference

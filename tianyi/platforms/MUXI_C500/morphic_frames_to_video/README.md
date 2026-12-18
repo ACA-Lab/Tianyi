@@ -11,10 +11,9 @@ generates 81 frames with 40 UniPC steps and an 832 × 480 area budget.
 Build the shared C500 image and set `MUXI_RENDER_DEVICES` to the four
 allocated render nodes in one XLink group. Place both input images in
 `outputs`. The launcher downloads the pinned base and adapter on first use.
-[C500 setup](../whitebox_cartoonizer/README.md)
+[C500 setup](../README.md#setup)
 
 ```sh
-export MUXI_RENDER_DEVICES=/dev/dri/renderD128,/dev/dri/renderD129,/dev/dri/renderD130,/dev/dri/renderD131
 bash tianyi/platforms/MUXI_C500/morphic_frames_to_video/run.sh \
   --start /outputs/first.png --end /outputs/last.png --output /outputs/transition.mp4
 ```

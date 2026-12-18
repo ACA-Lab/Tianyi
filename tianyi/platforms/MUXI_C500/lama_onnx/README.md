@@ -4,11 +4,10 @@ LaMa repairs a masked region in a 512×512 image. The launcher downloads the FP3
 
 ## Inference
 
-Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and put the crop and mask in the same input directory.
+Follow the [C500 setup](../README.md#setup) and put the crop and mask in the same input directory.
 
 ```sh
 export TIANYI_ASSET_DIR=/path/to/inputs
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 bash tianyi/platforms/MUXI_C500/lama_onnx/run.sh \
   --image /assets/crop.png --mask /assets/mask.png --output /outputs/repaired.png
 ```

@@ -4,10 +4,9 @@ This adapter applies the style of a reference image to a source image using Qwen
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `source.png` and `reference.png` in your input directory and pass the source first.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `source.png` and `reference.png` in your input directory and pass the source first.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_2511_style_transfer/run.sh \
   --image /assets/source.png /assets/reference.png \
   --prompt "style transfer, Change the style of Figure 1 to the style of Figure 2." \

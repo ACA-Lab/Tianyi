@@ -4,11 +4,9 @@ Posterior-Mean Rectified Flow (PMRF) restores detail in degraded face portraits.
 
 ## Inference
 
-Build the shared image from the repository root. Set `MUXI_RENDER_DEVICE` to the render node for your assigned card. The first run downloads the [PMRF weights](https://huggingface.co/ohayonguy/PMRF_blind_face_image_restoration) from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to the render node for your assigned card. The first run downloads the [PMRF weights](https://huggingface.co/ohayonguy/PMRF_blind_face_image_restoration) from Hugging Face.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 TIANYI_ASSET_DIR=/path/to/portraits bash tianyi/platforms/MUXI_C500/pmrf/run.sh \
   --image /assets/degraded.png --seed 42 --output /outputs/restored.png
 ```

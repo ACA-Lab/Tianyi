@@ -10,11 +10,10 @@ eight Euler steps at guidance 1.0.
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md).
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
 Put `source.jpg` in your input directory. The first run downloads the three checkpoints from Hugging Face.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_2509_workflow/run.sh \
   --image /assets/source.jpg --prompt "Render this scene as a watercolor" \
   --seed 42 --output /outputs/edited.png

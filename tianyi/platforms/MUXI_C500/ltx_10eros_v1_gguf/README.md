@@ -6,13 +6,11 @@ guidance 4. The shared workflow writes 33 frames at 576 × 320 and 24 fps.
 [10Eros checkpoint](https://huggingface.co/vantagewithai/LTX2.3-10Eros-GGUF/tree/177b526189aedc6710cc5c270bd744ae16a655bd)
 · [LTX components](https://huggingface.co/vantagewithai/LTX-2.3-Split/tree/19b5cb852323093735bfe1081a037cdf0ccea71e)
 
-Build the shared image from the repository root and set the render node for
+[Build the shared image](../README.md#setup) from the repository root and set the render node for
 your C500. Place the input image in the host output directory
 (`$PWD/outputs` by default). The launcher downloads the published weights.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/ltx_10eros_v1_gguf/run.sh \
   --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/10eros.mp4

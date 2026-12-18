@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select your card. The first run downloads the weights from Hugging Face and prepares the [LLaVA](https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers) and [CLIP](https://huggingface.co/openai/clip-vit-large-patch14) text encoders in the shared cache.
+[Build the shared image](../README.md#setup) from the repository root and select your card. The first run downloads the weights from Hugging Face and prepares the [LLaVA](https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers) and [CLIP](https://huggingface.co/openai/clip-vit-large-patch14) text encoders in the shared cache.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/hunyuan_video_anime_shots/run.sh \
   --prompt 'A person swimming in the ocean' \
   --seed 42 --output /outputs/swimmer.mp4

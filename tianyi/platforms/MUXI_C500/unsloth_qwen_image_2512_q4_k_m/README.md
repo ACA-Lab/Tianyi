@@ -7,14 +7,13 @@ uses 50 Euler steps with the simple schedule, shift 3.1 and CFG 4 at
 
 ## Inference
 
-[Build the shared C500 image](../whitebox_cartoonizer/README.md#inference)
+[Build the shared C500 image](../README.md#setup)
 and select the render node assigned to your card.
 The first run downloads the GGUF weights and the
 [Qwen-Image text encoder and VAE](https://huggingface.co/Comfy-Org/Qwen-Image/tree/1f12b17be14c89b026c51a91d67c32f84bb047bc)
 from Hugging Face. The scaled FP8 encoder runs in FP16.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/unsloth_qwen_image_2512_q4_k_m/run.sh \
   --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
 ```

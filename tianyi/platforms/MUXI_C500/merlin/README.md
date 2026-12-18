@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root, select your card's render node and place a NIfTI volume at `outputs/ct.nii.gz`. The first run downloads the [Merlin checkpoint](https://huggingface.co/stanfordmimi/Merlin) and [Clinical-Longformer tokenizer and configuration](https://huggingface.co/yikuan8/Clinical-Longformer).
+[Build the shared image](../README.md#setup) from the repository root, select your card's render node and place a NIfTI volume at `outputs/ct.nii.gz`. The first run downloads the [Merlin checkpoint](https://huggingface.co/stanfordmimi/Merlin) and [Clinical-Longformer tokenizer and configuration](https://huggingface.co/yikuan8/Clinical-Longformer).
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/merlin/run.sh --image /outputs/ct.nii.gz \
   --prompt "thoracic vertebrae" --output /outputs/merlin/similarities.json
 ~~~

@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to the assigned card's render node. The launcher downloads the weights using the [A100 revisions](../../../models/dcm_hunyuan/config.json).
+[Build the shared image](../README.md#setup) from the repository root and set `MUXI_RENDER_DEVICE` to the assigned card's render node. The launcher downloads the weights using the [A100 revisions](../../../models/dcm_hunyuan/config.json).
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/dcm_hunyuan/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 --output /outputs/dcm_hunyuan/swimming.mp4
 ~~~

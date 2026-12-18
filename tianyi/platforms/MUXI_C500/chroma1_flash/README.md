@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select your card. The first run downloads the checkpoint from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root and select your card. The first run downloads the checkpoint from Hugging Face.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/chroma1_flash/run.sh \
   --prompt 'A photo of a wooden bench beside a lake' \
   --seed 42 --output /outputs/bench.png

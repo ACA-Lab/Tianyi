@@ -4,10 +4,9 @@ Photous is a LoRA for instruction-guided photo editing with Qwen Image Edit 2509
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_2509_photous/run.sh \
   --image /assets/input.jpg --prompt "Give the photo warm autumn colors" \
   --seed 42 --output /outputs/edit.png

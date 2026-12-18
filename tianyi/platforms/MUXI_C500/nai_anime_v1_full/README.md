@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select a card. The first run downloads the model from Hugging Face and the CLIP encoder and tokenizer from ModelScope.
+[Build the shared image](../README.md#setup) from the repository root and select a card. The first run downloads the model from Hugging Face and the CLIP encoder and tokenizer from ModelScope.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/nai_anime_v1_full/run.sh \
   --prompt 'A hillside town overlooking the sea, anime illustration' \
   --seed 42 --output /outputs/town.png

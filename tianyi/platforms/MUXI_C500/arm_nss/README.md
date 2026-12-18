@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select your card's render node. Download the [official test sequence](https://huggingface.co/datasets/Arm/neural-graphics-dataset/tree/927bc07a1ad28f2a59c3d957d6b2f9e0f036fadb/nss/test) into `outputs/nss/test`. The launcher downloads the checkpoint on first use.
+[Build the shared image](../README.md#setup) from the repository root and select your card's render node. Download the [official test sequence](https://huggingface.co/datasets/Arm/neural-graphics-dataset/tree/927bc07a1ad28f2a59c3d957d6b2f9e0f036fadb/nss/test) into `outputs/nss/test`. The launcher downloads the checkpoint on first use.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/arm_nss/run.sh --test-dir /outputs/nss/test
 ~~~
 

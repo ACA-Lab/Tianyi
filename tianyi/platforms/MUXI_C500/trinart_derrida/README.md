@@ -7,10 +7,9 @@ A100, with 50 PNDM steps, guidance 7.5, and CPU-seeded noise at 512 × 512.
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md).
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 bash tianyi/platforms/MUXI_C500/trinart_derrida/run.sh \
   --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
 ```

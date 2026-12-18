@@ -8,12 +8,10 @@ steps at guidance 1.
 [Fable adapter](https://civitai.com/models/2759067?modelVersionId=3106515)
 · [LTX base and distilled LoRA](https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9)
 
-Build the shared image from the repository root and select the render node
+[Build the shared image](../README.md#setup) from the repository root and select the render node
 for your C500. The launcher downloads the published weights on first use.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/fable5_ltx/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 --output /outputs/fable.mp4
 ```

@@ -6,12 +6,10 @@ The shared ComfyUI workflow uses the high- and low-noise FP16 checkpoints for
 Wan VAE decodes in BF16. [FakeVace2.2 checkpoints](https://huggingface.co/CCP6/FakeVace2.2/tree/3e81b34645e875af8a98e4a878e53560e38c7908)
 · [Wan encoder and VAE](https://huggingface.co/Comfy-Org/Wan-2.1/tree/123acf1cc74bccbb9bfff8ac1ee72edc08c2341d)
 
-Build the shared image from the repository root and set the render node for
+[Build the shared image](../README.md#setup) from the repository root and set the render node for
 your C500. The launcher downloads the model weights on first use.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/fakevace_22/run.sh \
   --prompt 'a car driving down a road' --seed 42 --output /outputs/fakevace.mp4
 ```

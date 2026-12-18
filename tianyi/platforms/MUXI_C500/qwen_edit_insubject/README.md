@@ -4,10 +4,9 @@ InSubject applies a text instruction to a reference image using a LoRA on the or
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_insubject/run.sh \
   --image /assets/input.jpg --prompt "Change the jacket to dark green" \
   --seed 42 --output /outputs/edit.png

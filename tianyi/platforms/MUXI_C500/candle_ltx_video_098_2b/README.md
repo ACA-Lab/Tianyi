@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to your card's render node. The launcher downloads the [same checkpoint and GGUF text encoder as A100](../../../models/candle_ltx_video_098_2b/config.json). The CPU encodes the prompt with T5. C500 runs the transformer and VAE in BF16 with seven Euler steps and guidance 1.
+[Build the shared image](../README.md#setup) from the repository root and set `MUXI_RENDER_DEVICE` to your card's render node. The launcher downloads the [same checkpoint and GGUF text encoder as A100](../../../models/candle_ltx_video_098_2b/config.json). The CPU encodes the prompt with T5. C500 runs the transformer and VAE in BF16 with seven Euler steps and guidance 1.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/candle_ltx_video_098_2b/run.sh \
   --prompt 'A cat playing with a ball of yarn' --seed 42 --output /outputs/ltx-2b.mp4
 ~~~

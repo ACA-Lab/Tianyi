@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root. Set `MUXI_RENDER_DEVICE` to the render node assigned to your card. The first run downloads the LoRA from Hugging Face and caches the base model in the Torch cache.
+[Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to the render node assigned to your card. The first run downloads the LoRA from Hugging Face and caches the base model in the Torch cache.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/goofyai_3d_render_style_xl/run.sh \
   --prompt 'a small ceramic teapot on a wooden table, studio lighting' --seed 42 --output /outputs/sample.png
 ```

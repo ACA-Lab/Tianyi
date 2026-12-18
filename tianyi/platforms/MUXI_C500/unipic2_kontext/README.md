@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root, select a card and put a photograph in `outputs/garden.jpg`. The runner downloads the [Skywork checkpoint](https://huggingface.co/Skywork/UniPic2-SD3.5M-Kontext-2B) on first use.
+[Build the shared image](../README.md#setup) from the repository root, select a card and put a photograph in `outputs/garden.jpg`. The runner downloads the [Skywork checkpoint](https://huggingface.co/Skywork/UniPic2-SD3.5M-Kontext-2B) on first use.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/unipic2_kontext/run.sh \
   --image /outputs/garden.jpg --prompt 'Turn this garden into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png

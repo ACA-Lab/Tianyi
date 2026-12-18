@@ -4,10 +4,9 @@ Light Migration transfers lighting and color tone from a reference photo to a so
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `source.png` and `reference.png` in your input directory, and pass the source first.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `source.png` and `reference.png` in your input directory, and pass the source first.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_light_migration/run.sh \
   --image /assets/source.png /assets/reference.png \
   --prompt "参考色调，移除图1原有的光照并参考图2的光照和色调对图1重新照明" \

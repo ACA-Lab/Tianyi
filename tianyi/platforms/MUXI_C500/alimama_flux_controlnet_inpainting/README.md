@@ -4,11 +4,9 @@ This ControlNet edits a photograph from a text instruction. The A100 and C500 pi
 
 ## Inference
 
-Build the shared image from the repository root, set the render node for your card and place a photo in `outputs/input.jpg`.
+[Build the shared image](../README.md#setup) from the repository root, set the render node for your card and place a photo in `outputs/input.jpg`.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/alimama_flux_controlnet_inpainting/run.sh \
   --image /outputs/input.jpg --prompt 'Turn the photo into a watercolor.' \
   --seed 42 --output /outputs/watercolor.png

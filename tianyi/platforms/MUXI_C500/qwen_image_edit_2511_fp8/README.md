@@ -4,10 +4,9 @@ This model uses the 1038lab FP8 checkpoint with the text encoder and VAE from Qw
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_image_edit_2511_fp8/run.sh \
   --image /assets/input.jpg --prompt "Turn the picture into a clay sculpture" \
   --seed 42 --output /outputs/edit.png

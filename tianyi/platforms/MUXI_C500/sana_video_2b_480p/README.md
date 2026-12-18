@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to the render node for your card. The launcher downloads the checkpoint from Hugging Face and writes an 81-frame clip at 832 × 480 and 16 fps.
+[Build the shared image](../README.md#setup) from the repository root and set `MUXI_RENDER_DEVICE` to the render node for your card. The launcher downloads the checkpoint from Hugging Face and writes an 81-frame clip at 832 × 480 and 16 fps.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/sana_video_2b_480p/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 --output /outputs/sana_video_2b_480p/sample.mp4
 ~~~

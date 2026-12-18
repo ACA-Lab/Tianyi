@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root. Set `MUXI_RENDER_DEVICE` to your assigned render node. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the LoRA from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to your assigned render node. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the LoRA from Hugging Face.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/flux_film_foto/run.sh \
   --prompt 'a gray day with Mount Fuji in the distance, flmft photo style' \
   --seed 42 --output /outputs/fuji.png

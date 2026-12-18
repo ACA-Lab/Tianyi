@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select the assigned card. Place a portrait in `outputs/reference.png` and at least 3.4 seconds of speech in `outputs/speech.wav`. The launcher downloads the [Hugging Face weights](https://huggingface.co/FrancisRing/StableAvatar) on first use.
+[Build the shared image](../README.md#setup) from the repository root and select the assigned card. Place a portrait in `outputs/reference.png` and at least 3.4 seconds of speech in `outputs/speech.wav`. The launcher downloads the [Hugging Face weights](https://huggingface.co/FrancisRing/StableAvatar) on first use.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/stable_avatar/run.sh \
   --image /outputs/reference.png --audio /outputs/speech.wav \
   --prompt 'A person speaking to the camera' --seed 42 --output /outputs/avatar.mp4

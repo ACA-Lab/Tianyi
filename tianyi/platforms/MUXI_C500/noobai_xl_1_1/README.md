@@ -7,11 +7,10 @@ sampler with 30 steps, guidance 6 and an 832 × 1216 canvas.
 
 ## Generate an image
 
-Build the [C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
+[Build the C500 image](../README.md#setup) and
 select one card. Run from the repository root.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/noobai_xl_1_1/run.sh \
   --prompt 'a stone bridge over a forest stream' --seed 42 \
   --output /outputs/noobai_xl_1_1/bridge.png

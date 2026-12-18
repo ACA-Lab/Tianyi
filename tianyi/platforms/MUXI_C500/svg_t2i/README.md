@@ -4,11 +4,9 @@ SVG-T2I generates images from text using a Gemma 2 text encoder, a diffusion tra
 
 ## Inference
 
-Accept the [Gemma 2 terms](https://huggingface.co/google/gemma-2-2b), set `HF_TOKEN` and point `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root with the shared C500 image.
+Accept the [Gemma 2 terms](https://huggingface.co/google/gemma-2-2b), set `HF_TOKEN` and point `MUXI_RENDER_DEVICE` to the allocated render node. See the [C500 setup](../README.md#setup) for the shared image.
 
 ~~~sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/svg_t2i/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ~~~

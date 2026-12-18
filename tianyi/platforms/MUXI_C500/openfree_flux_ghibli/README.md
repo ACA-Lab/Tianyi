@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to your card's render node. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the LoRA from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root and set `MUXI_RENDER_DEVICE` to your card's render node. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the LoRA from Hugging Face.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/openfree_flux_ghibli/run.sh \
   --prompt 'A cat on a windowsill overlooking a seaside town' \
   --seed 42 --output /outputs/cat.png

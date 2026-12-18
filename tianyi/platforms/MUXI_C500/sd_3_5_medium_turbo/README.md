@@ -7,10 +7,9 @@ images with 28 FlowMatch Euler steps, shift 3, and guidance 4.5.
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md).
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 bash tianyi/platforms/MUXI_C500/sd_3_5_medium_turbo/run.sh \
   --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
 ```

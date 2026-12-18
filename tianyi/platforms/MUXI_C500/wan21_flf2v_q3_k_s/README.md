@@ -6,12 +6,10 @@ sampling, and BF16 VAE decoding. It exports a 720 × 1280 MP4 with 49 frames
 at 16 fps. [Checkpoint](https://huggingface.co/city96/Wan2.1-FLF2V-14B-720P-gguf/tree/0fef557a0a13cbe66000526d2161436e693de93a)
 · [Workflow](../../../models/wan21_flf2v_q3_k_s/workflow.json)
 
-Build the shared C500 image from the repository root and put the reference
+[Build the shared image](../README.md#setup) from the repository root and put the reference
 image in the output directory. The launcher downloads the pinned weights.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/wan21_flf2v_q3_k_s/run.sh \
   --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21-flf2v.mp4

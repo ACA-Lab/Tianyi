@@ -7,13 +7,11 @@ Euler ancestral CFG++ steps with guidance 1. It writes 121 frames at
 [10Eros adapter](https://huggingface.co/adrepale/LTX2.3-10Eros-LoRA/tree/848ca4a86cd8f8930b39f1a123d6d62f116c816a)
 · [LTX base weights](https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9)
 
-Build the shared image from the repository root and put the condition image
+[Build the shared image](../README.md#setup) from the repository root and put the condition image
 in the host `outputs` directory. The launcher downloads the pinned weights
 on first use.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/ltx_10eros/run.sh \
   --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/10eros.mp4

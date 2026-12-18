@@ -4,11 +4,9 @@
 
 ## Inference
 
-Build the shared image from the repository root and select your card. Save a photograph as `outputs/park.jpg`. The first run downloads the [VIBE weights](https://huggingface.co/iitolstykh/VIBE-Image-Edit).
+[Build the shared image](../README.md#setup) from the repository root and select your card. Save a photograph as `outputs/park.jpg`. The first run downloads the [VIBE weights](https://huggingface.co/iitolstykh/VIBE-Image-Edit).
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/vibe_image_edit/run.sh \
   --image /outputs/park.jpg --prompt 'Cover the grass with fresh snow.' \
   --seed 42 --output /outputs/winter.png

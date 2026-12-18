@@ -7,12 +7,10 @@ uses four Euler steps with the simple scheduler, guidance 1 and flow shift
 [Checkpoint](https://huggingface.co/hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF/tree/9873ba175b4b204a81f4a43c9644e6c385ee4459)
 · [Workflow](../../../models/wan22_ti2v_5b_turbo_q3_k_l/workflow.json)
 
-Build the shared C500 image and put the reference image in the output
+[Build the shared image](../README.md#setup) and put the reference image in the output
 directory. The launcher downloads the pinned weights.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/wan22_ti2v_5b_turbo_q3_k_l/run.sh \
   --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan22-ti2v.mp4

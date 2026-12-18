@@ -4,11 +4,10 @@ FLUX.1 Fill Dev edits the masked region of an image using a text instruction. Th
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md). Accept the model terms on Hugging Face and use a token with access to the model. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Accept the model terms on Hugging Face and use a token with access to the model. Put `input.jpg` in your input directory.
 
 ```sh
 export HF_TOKEN='your-token'
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux1_fill_dev/run.sh \
   --image /assets/input.jpg --prompt "Add a cat sitting near the door" \
   --seed 42 --output /outputs/edit.png

@@ -9,12 +9,10 @@ use 50 UniPC steps and guidance 5. Each clip has 81 frames at 832 × 480 and 16 
 
 ## Inference
 
-Set `MUXI_RENDER_DEVICE` to the assigned render node. The shared C500 image
+Follow the [C500 setup](../README.md#setup) for one GPU. The shared C500 image
 downloads the checkpoints from Hugging Face on the first run.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/wan21_t2v_1_3b_f16_gguf/run.sh \
   --prompt 'a person swimming in ocean' --seed 42 --output /outputs/wan21-f16.mp4
 ```

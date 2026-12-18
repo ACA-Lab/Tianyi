@@ -4,10 +4,9 @@ BitDance-14B-16x (M001849) generates 16 image tokens at a time with a binary dif
 
 ## Inference
 
-Follow the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICES` to your two allocated render nodes. The launcher downloads the [publisher’s weights](https://huggingface.co/shallowdream204/BitDance-14B-16x/tree/eb7ba3ca19756c55c2d4ad0054cd50ba8cfadb54) on first use.
+Follow the [C500 setup](../README.md#setup) and set `MUXI_RENDER_DEVICES` to your two allocated render nodes. The launcher downloads the [publisher’s weights](https://huggingface.co/shallowdream204/BitDance-14B-16x/tree/eb7ba3ca19756c55c2d4ad0054cd50ba8cfadb54) on first use.
 
 ```sh
-export MUXI_RENDER_DEVICES=/dev/dri/renderD134,/dev/dri/renderD135
 bash tianyi/platforms/MUXI_C500/bitdance_14b_16x/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 

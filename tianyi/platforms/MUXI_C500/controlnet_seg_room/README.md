@@ -4,11 +4,9 @@ This model redecorates a room while following its semantic layout. UperNet label
 
 ## Inference
 
-Build the shared image from the repository root. Set your card's render node and put a photo in `outputs/room.jpg`.
+[Build the shared image](../README.md#setup) from the repository root. Set your card's render node and put a photo in `outputs/room.jpg`.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 bash tianyi/platforms/MUXI_C500/controlnet_seg_room/run.sh \
   --image /outputs/room.jpg --prompt 'A sunlit room with pale oak furniture.' \
   --seed 42 --output /outputs/edited.png

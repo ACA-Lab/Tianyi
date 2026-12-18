@@ -8,10 +8,9 @@ Hugging Face and sign in before running the launcher.
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md).
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
 
 ```sh
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
 bash tianyi/platforms/MUXI_C500/japanese_stable_diffusion/run.sh \
   --prompt "公園のベンチの写真" --seed 42 --output /outputs/bench.png
 ```

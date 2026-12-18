@@ -4,13 +4,11 @@ PhotoMaker V1 uses a reference portrait to preserve a person's identity while ge
 
 ## Inference
 
-Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to the render node for your allocated card. The first run downloads [SDXL](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0) from ModelScope and the [V1 adapter](https://huggingface.co/TencentARC/PhotoMaker) from Hugging Face.
+[Build the shared image](../README.md#setup) from the repository root and set `MUXI_RENDER_DEVICE` to the render node for your allocated card. The first run downloads [SDXL](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0) from ModelScope and the [V1 adapter](https://huggingface.co/TencentARC/PhotoMaker) from Hugging Face.
 
 Place `img` immediately after the noun that describes the person in the prompt.
 
 ```sh
-docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export MUXI_RENDER_DEVICE=/dev/dri/renderD128
 TIANYI_ASSET_DIR=/path/to/portraits bash tianyi/platforms/MUXI_C500/photomaker_v1/run.sh \
   --image /assets/reference.jpg --prompt 'a portrait photo of a person img in a garden' \
   --seed 42 --output /outputs/portrait.png
