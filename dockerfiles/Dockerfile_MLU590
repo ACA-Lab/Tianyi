@@ -6172,3 +6172,17 @@ RUN --mount=type=bind,source=stable-avatar_MLU590.patch,target=/tmp/stable-avata
     && patch --fuzz=0 -d "$root" -p1 < /tmp/stable-avatar.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 scikit-image==0.25.2
+
+ARG CONFLUX_SPACE_REVISION=f5efb35ab2a212c3806c45642a0d7c5cafb23e6e
+RUN --mount=type=bind,source=conflux_MLU590.patch,target=/tmp/conflux.patch \
+    root=/opt/tianyi/conflux \
+    && source="https://huggingface.co/spaces/mxvp/conflux-chest-ct-demo/resolve/$CONFLUX_SPACE_REVISION" \
+    && mkdir -p "$root/cflx" \
+    && for file in README.md pipeline.py cflx/__init__.py cflx/vae.py cflx/dit.py cflx/flow.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/conflux.patch \
+    && ln -s /opt/tianyi/voxtell/deps/pydicom* /opt/tianyi/voxtell/deps/scipy* \
+        /opt/tianyi/qwen-edit-lightning/numpy* /opt/tianyi/qwen-edit-lightning/huggingface_hub* \
+        /opt/tianyi/qwen-edit-lightning/safetensors* "$root/" \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" SimpleITK==2.5.3
