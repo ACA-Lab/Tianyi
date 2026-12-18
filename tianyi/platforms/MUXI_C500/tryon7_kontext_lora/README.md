@@ -7,10 +7,10 @@ a centered crop and Lanczos resampling.
 
 ## Inference
 
-Build the [C500 image](../whitebox_cartoonizer/README.md#inference) and set
-`MUXI_RENDER_DEVICE` to your card. Follow the [A100 lookup table instructions](../pyramid_flow_sd3/README.md#inference)
-once to match the device generator's rounding. Place `a100-trig.npz` and
-your photo in `outputs/`. The first run downloads the base model from
+Follow the [C500 setup](../README.md#setup) to build the image and select
+your assigned GPU. [Export the A100 lookup table](../pyramid_flow_sd3/README.md#inference)
+once to match the A100 noise generator. Put `a100-trig.npz` and your photo
+in `outputs/`. The first run downloads the base model from
 ModelScope and the LoRA from Hugging Face.
 
 ```sh
@@ -22,11 +22,18 @@ bash tianyi/platforms/MUXI_C500/tryon7_kontext_lora/run.sh \
 
 ## Evaluation
 
-Keep `TIANYI_ASSET_DIR` set for [ImgEdit](../../../../evaluation/imgedit/README.md).
-The C500 generates 50 edits in 20 FlowMatch Euler steps with guidance 3.5.
-The A100 Judge scores each edit against the original instruction. For
-separate hosts, follow the [three phases](../../../../evaluation/imgedit/README.md#tryon7-kontext-on-metax-c500).
+On C500, keep `TIANYI_ASSET_DIR` set and prepare the 50 [ImgEdit](../../../../evaluation/imgedit/README.md#tryon7-kontext-on-metax-c500)
+inputs. Each edit uses 20 FlowMatch Euler steps with guidance 3.5.
 
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase generate
+```
+
+Copy `outputs/tryon7_kontext_lora/imgedit50_muxic500/` to the same path on
+the A100 host or share the directory. Run the Judge there to score each edit
+against the original instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora --phase score
 ```
