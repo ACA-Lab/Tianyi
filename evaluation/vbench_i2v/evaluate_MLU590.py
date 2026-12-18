@@ -63,6 +63,7 @@ def main():
     elif args.model == "hy_omniweaving":
         runtime = "--vbench-i2v-clip"
     elif settings.get("vbench_i2v_cpu"):
+        inference_args = settings.get("vbench_i2v_inference_args", [])
         runtime = (
             "--vbench-cpu-legacy-resize"
             if settings.get("vbench_i2v_legacy_resize")

@@ -6158,3 +6158,17 @@ RUN --mount=type=bind,source=videocof.patch,target=/tmp/videocof.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/videocof.patch \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/videocof-mlu.patch \
     && ln -s /opt/tianyi/shap-e/clip "$root/clip"
+
+ARG STABLE_AVATAR_REVISION=38625187dc10913ba4facc32341a841ce0a8f29b
+RUN --mount=type=bind,source=stable-avatar_MLU590.patch,target=/tmp/stable-avatar.patch \
+    root=/opt/tianyi/stable-avatar \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAvatar.git \
+    && git -C "$root" sparse-checkout set wan deepspeed_config \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_AVATAR_REVISION" \
+    && git -C "$root" checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && find "$root/wan" -name '*.py' -exec sed -i 's/\r$//; $a\' {} + \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/stable-avatar.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 scikit-image==0.25.2
