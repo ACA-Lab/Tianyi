@@ -4,7 +4,11 @@
 python3 evaluation/imagenet_class_fid/evaluate.py --model mar_base
 ```
 
-On MetaX C500, run DiP with the shared C500 image.
+On MetaX C500, build the [shared image](../../dockerfiles/Dockerfile_MUXIC500)
+and set `MUXI_RENDER_DEVICE` to your assigned render node. Each model writes
+`generated/`, `reference/` and `metrics.json` under
+`outputs/<model>/imagenet_class_fid_muxic500/`. Use `--output-dir` to keep
+multiple runs of the same model.
 
 ```sh
 python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model dip_imagenet

@@ -25,11 +25,12 @@ def main():
         ),
         required=True,
     )
-    parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/imagenet_class_fid")
-    )
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "imagenet_class_fid_muxic500"
+    )
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     model_dir = ROOT / "tianyi/platforms/MUXI_C500" / args.model
     config = ROOT / "tianyi/models" / args.model / "config.json"
     options = json.loads(config.read_text()) if config.is_file() else {}
