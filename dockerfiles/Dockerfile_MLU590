@@ -6144,3 +6144,17 @@ RUN --mount=type=bind,source=unianimate-dwpose.patch,target=/tmp/dwpose.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/unianimate.patch \
     && ln -s /opt/tianyi/krea2-diffsynth/deps/modelscope* \
         /opt/tianyi/lumina-mgpt/deps/transformers* /opt/tianyi/lumina-mgpt/deps/tokenizers* "$root/"
+
+ARG VIDEOCOF_REVISION=f45b8009616b3ef8e2024a7da585249b4c74fc2b
+RUN --mount=type=bind,source=videocof.patch,target=/tmp/videocof.patch \
+    --mount=type=bind,source=videocof_MLU590.patch,target=/tmp/videocof-mlu.patch \
+    root=/opt/tianyi/videocof && mkdir -p "$root" \
+    && source="VideoCoF-$VIDEOCOF_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/knightyxp/VideoCoF/tar.gz/$VIDEOCOF_REVISION" -o /tmp/videocof.tgz \
+    && echo "bdd47585de045d0b6ab8fa7c32445c77428a145555b132ef5c720f914a7841dc  /tmp/videocof.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/videocof.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fast_infer.py" \
+        "$source/config/wan2.1/wan_civitai.yaml" "$source/videox_fun" "$source/metric/compute_clip_score.py" \
+    && rm /tmp/videocof.tgz \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/videocof.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/videocof-mlu.patch \
+    && ln -s /opt/tianyi/shap-e/clip "$root/clip"

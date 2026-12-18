@@ -71,6 +71,10 @@ def main():
         ],
         check=True,
     )
+    score(root, videos, manifest, edited, "cuda:0", "/opt/tianyi/direct3d-s2/dinov2")
+
+
+def score(root, videos, manifest, edited, device, dino_repo):
     metrics = root / "metrics.json"
     subprocess.run(
         [
@@ -91,9 +95,9 @@ def main():
             "--dino_model_name",
             "dinov2_vits14",
             "--dino_repo",
-            "/opt/tianyi/direct3d-s2/dinov2",
+            dino_repo,
             "--device",
-            "cuda:0",
+            device,
             "--output_json",
             str(metrics),
         ],
