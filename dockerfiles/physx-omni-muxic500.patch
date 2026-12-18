@@ -1,0 +1,72 @@
+--- a/1vlm_demo.py
++++ b/1vlm_demo.py
+@@ -9 +8,0 @@
+-from rembg import remove
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -9 +8,0 @@
+-import rembg
+@@ -101,0 +101 @@
++            import rembg
+--- a/trellis/modules/sparse/conv/conv_metax.py
++++ b/trellis/modules/sparse/conv/conv_metax.py
+@@ -9 +9 @@
+-import itertools
++from tianyi.platforms.MUXI_C500.physx_omni.sparse import part_pairs
+@@ -17,27 +16,0 @@
+-
+-
+-def neighbour_pairs(coords, kernel, dilation):
+-    rows = [tuple(v) for v in coords.detach().cpu().tolist()]
+-    mapping = {row: idx for idx, row in enumerate(rows)}
+-    if len(mapping) != len(rows):
+-        raise ValueError("Submanifold coordinates must be unique")
+-    if any(len(row) != 4 for row in rows):
+-        raise ValueError("Expected original batch+XYZ coordinates")
+-    pairs = []
+-    for offset in itertools.product(*[range(k) for k in kernel]):
+-        delta = tuple((offset[i] - kernel[i] // 2) * dilation[i] for i in range(3))
+-        src = []
+-        dest = []
+-        for j, row in enumerate(rows):
+-            neighbour = (row[0],) + tuple(row[i + 1] + delta[i] for i in range(3))
+-            source = mapping.get(neighbour)
+-            if source is not None:
+-                src.append(source)
+-                dest.append(j)
+-        pairs.append(
+-            (
+-                torch.tensor(src, dtype=torch.long, device=coords.device),
+-                torch.tensor(dest, dtype=torch.long, device=coords.device),
+-            )
+-        )
+-    return pairs
+@@ -62,9 +35,8 @@
+-        for k, (source, dest) in enumerate(pairs):
+-            if k == centre or source.numel() == 0:
+-                continue
+-            updated = torch.addmm(
+-                out.index_select(0, dest),
+-                feats.index_select(0, source),
+-                weight[:, k, :].transpose(0, 1),
+-            )
+-            out = out.index_copy(0, dest, updated)
++        for k, levels in enumerate(pairs):
++            for source, dest in levels:
++                updated = torch.addmm(
++                    out.index_select(0, dest),
++                    feats.index_select(0, source),
++                    weight[:, k, :].transpose(0, 1),
++                )
++                out = out.index_copy(0, dest, updated)
+@@ -108 +80 @@
+-                "pairs": neighbour_pairs(x.coords, self.kernel, self.dilation),
++                "pairs": part_pairs(x.coords, self.kernel, self.dilation),
+--- a/trellis/representations/mesh/flexicubes/flexicubes.py
++++ b/trellis/representations/mesh/flexicubes/flexicubes.py
+@@ -11 +11,4 @@
+-from kaolin.utils.testing import check_tensor
++def check_tensor(tensor, shape, throw=False):
++    ok = isinstance(tensor, torch.Tensor) and tensor.ndim == len(shape) and all(n is None or n == d for n, d in zip(shape, tensor.shape))
++    if throw and not ok: raise ValueError('unexpected tensor shape')
++    return ok
