@@ -1718,6 +1718,19 @@ RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
         flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
 
+RUN --mount=type=bind,source=dalle-jax-api.patch,target=/tmp/dalle-jax-api.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/dalle-mega && mkdir -p "$root" \
+    && source="dalle-mini-$DALLE_MINI_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/borisdayma/dalle-mini/tar.gz/$DALLE_MINI_REVISION" -o /tmp/dalle-mini.tgz \
+    && tar -xOzf /tmp/dalle-mini.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/dalle-mini.tgz -C "$root" --strip-components=2 "$source/src/dalle_mini" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dalle-jax-api.patch \
+    && mv "$root/dalle_mini/model/text.py" "$root/dalle_text.py" \
+    && rm -rf "$root/dalle_mini" /tmp/dalle-mini.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        emoji==2.14.1 ftfy==6.3.1 Unidecode==1.4.0 wcwidth==0.2.13
+
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/terra-orbax \
         orbax-checkpoint==0.11.16 simplejson==3.20.2 ml-dtypes==0.5.3 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/usgs-terrain \
