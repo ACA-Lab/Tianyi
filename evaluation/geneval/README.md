@@ -4767,3 +4767,13 @@ guidance 7.5 and CPU seeds 42–141. It scores the first 100 GenEval prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model x_mix_v2
 ```
+
+### lllyasviel FLUX.1 Dev Q4_K_S on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/lllyasviel_flux_dev_q4_k_s/README.md#inference).
+The evaluator runs the first 100 prompts with seeds 42–141, 28 Euler steps,
+CFG 1 and FLUX guidance 3.5. It scores the 1024 × 1024 images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lllyasviel_flux_dev_q4_k_s
+```

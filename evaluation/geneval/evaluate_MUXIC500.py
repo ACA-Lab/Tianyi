@@ -467,6 +467,7 @@ def main():
             "leonardo_ai_style_illustration",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
+            "lllyasviel_flux_dev_q4_k_s",
             "lumina_next_t2i",
             "logo_finetune",
             "logo_redmond",
