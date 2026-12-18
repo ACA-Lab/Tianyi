@@ -17,6 +17,12 @@ def conv_then_bias(layer, x, weight, bias):
     return result + bias.view(1, -1, 1, 1, 1)
 
 
+def split_vae_bias(vae):
+    for layer in vae.modules():
+        if isinstance(layer, torch.nn.Conv3d) and layer.bias is not None:
+            layer._conv_forward = MethodType(conv_then_bias, layer)
+
+
 def load_pipeline(config):
     import peft.tuners.lora.model as lora
     from diffusers import QwenImageEditPlusPipeline
@@ -28,9 +34,7 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         use_safetensors=True,
     )
-    for layer in pipe.vae.modules():
-        if isinstance(layer, torch.nn.Conv3d) and layer.bias is not None:
-            layer._conv_forward = MethodType(conv_then_bias, layer)
+    split_vae_bias(pipe.vae)
     pipe.enable_sequential_cpu_offload(device="mlu:0")
     return pipe
 
