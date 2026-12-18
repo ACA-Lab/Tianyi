@@ -23,7 +23,7 @@ VAE = "Wan2.1_VAE.pth"
 SHARDS = [f"diffusion_pytorch_model-{i:05d}-of-00007.safetensors" for i in range(1, 8)]
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     base = Path(
         snapshot_download(
             BASE,
@@ -40,7 +40,7 @@ def load_pipeline():
     )
     manager.load_lora_v2(lora, lora_alpha=1.0)
     pipeline = WanUniAnimateVideoPipeline.from_model_manager(
-        manager, torch_dtype=torch.bfloat16, device="cuda"
+        manager, torch_dtype=torch.bfloat16, device=device
     )
     pipeline.enable_vram_management(num_persistent_param_in_dit=6_000_000_000)
     return pipeline
@@ -82,11 +82,11 @@ def generate(pipeline, request):
     save_video(video, str(output), fps=15, quality=5)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=Path, required=True)
     args = parser.parse_args()
-    pipeline = load_pipeline()
+    pipeline = load_pipeline(device)
     for line in args.requests.read_text().splitlines():
         generate(pipeline, json.loads(line))
 

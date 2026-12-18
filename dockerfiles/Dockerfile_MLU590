@@ -6130,3 +6130,17 @@ RUN root=/opt/tianyi/open-sora-plan-v13 \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/opensora" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora-plan_MLU590.patch \
     && rm /tmp/opensora-plan_MLU590.patch
+
+ARG UNIANIMATE_REVISION=61d882c25385042f0cf5bcdaf6853238d9756d68
+RUN --mount=type=bind,source=unianimate-dwpose.patch,target=/tmp/dwpose.patch \
+    --mount=type=bind,source=unianimate_MLU590.patch,target=/tmp/unianimate.patch \
+    root=/opt/tianyi/unianimate \
+    && source="UniAnimate-DiT-$UNIANIMATE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/UniAnimate-DiT/tar.gz/$UNIANIMATE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/dwpose" "$source/run_align_pose.py" "$source/setup.py" \
+    && cp /opt/tianyi/krea2-diffsynth/LICENSE "$root/LICENSE-DiffSynth" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/dwpose.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/unianimate.patch \
+    && ln -s /opt/tianyi/krea2-diffsynth/deps/modelscope* \
+        /opt/tianyi/lumina-mgpt/deps/transformers* /opt/tianyi/lumina-mgpt/deps/tokenizers* "$root/"

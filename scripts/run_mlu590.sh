@@ -1732,6 +1732,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --unianimate|--unianimate-pose)
+        runtime=(-e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+        if [ "$1" = --unianimate-pose ]; then
+            devices=()
+            runtime+=(-e PYTHONPATH=/opt/tianyi/unianimate:/opt/tianyi/ip-composition:/opt/tianyi/one-to-all/deps:/workspace)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e PYTHONPATH=/opt/tianyi/unianimate:/opt/tianyi/video-encoder:/opt/tianyi/ip-composition:/workspace)
+        fi
+        shift
+        ;;
     --one-to-all-pose|--one-to-all)
         runtime=(-e PYTHONPATH=/opt/tianyi/one-to-all/video-generation:/opt/tianyi/one-to-all/deps:/workspace
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)

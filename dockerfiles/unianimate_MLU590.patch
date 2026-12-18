@@ -1,0 +1,44 @@
+--- a/diffsynth/models/lora.py
++++ b/diffsynth/models/lora.py
+@@ -239,2 +239,2 @@
+-            if torch.cuda.is_available():
+-                computation_device = torch.device("cuda")
++            if torch.mlu.is_available():
++                computation_device = torch.device("mlu:0")
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -89,0 +90,11 @@
++    # Keep the complex128 rotation on the host and bound its temporary storage.
++    result = torch.empty_like(x)
++    for start in range(0, x.shape[1], 4096):
++        stop = start + 4096
++        result[:, start:stop].copy_(
++            rotate(x[:, start:stop].cpu(), freqs[start:stop], num_heads)
++        )
++    return result
++
++
++def rotate(x, freqs, num_heads):
+@@ -316 +327 @@
+-            sinusoidal_embedding_1d(self.freq_dim, timestep))
++            sinusoidal_embedding_1d(self.freq_dim, timestep.cpu()).to(timestep.device))
+@@ -335 +346 @@
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+--- a/diffsynth/pipelines/base.py
++++ b/diffsynth/pipelines/base.py
+@@ -120,2 +120 @@
+-        # fresh the cuda cache
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/diffsynth/pipelines/wan_video.py
++++ b/diffsynth/pipelines/wan_video.py
+@@ -361 +361 @@
+-    t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep))
++    t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep.cpu()).to(timestep.device))
+@@ -379 +379 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+@@ -607 +607 @@
+-        prompt_emb = self.prompter.encode_prompt(prompt, positive=positive)
++        prompt_emb = self.prompter.encode_prompt(prompt, positive=positive, device=self.device)
