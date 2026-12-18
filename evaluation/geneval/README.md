@@ -4787,3 +4787,13 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model yulet1de_hentaidiffusion
 ```
+
+### Zack3D Kinky v1 on MetaX C500
+
+The [Zack3D Kinky v1 runner](../../tianyi/platforms/MUXI_C500/zack3d_kinky_v1/README.md)
+uses 50 PNDM steps at 512 × 512 with guidance 7.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model zack3d_kinky_v1
+```

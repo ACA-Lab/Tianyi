@@ -687,6 +687,7 @@ def main():
             "fuzzyhazel",
             "dreamshaper_8_comfy",
             "yulet1de_hentaidiffusion",
+            "zack3d_kinky_v1",
             "rouwei_08",
             "pony_diffusion_v6_xl",
             "fluxteus_v1",
