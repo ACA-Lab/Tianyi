@@ -6095,3 +6095,16 @@ RUN --mount=type=bind,source=vbvr-ltx23_MLU590.patch,target=/tmp/vbvr-ltx23.patc
     && patch --fuzz=0 -d "$root" -p1 < /tmp/vbvr-ltx23.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         modelscope==1.30.0 imageio==2.37.0 numpy==1.26.4 sentencepiece==0.2.0
+
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=i1-seed.patch,target=/tmp/i1-seed.patch \
+    --mount=type=bind,source=i1_MLU590.patch,target=/tmp/i1.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/i1 \
+    && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/zlab-princeton/i1/$I1_SOURCE_REVISION" \
+    && curl -fsSL --retry 3 "$source/torch_inference/generate.py" -o "$root/i1_generate.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/i1-seed.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/i1.patch \
+    && ln -s /opt/tianyi/longcat-video/deps/diffusers* /opt/tianyi/longcat-video/deps/peft* "$root/"

@@ -10,6 +10,15 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --i1)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/i1:/workspace)
+        shift
+        ;;
     --joyvasa)
         root_dir=/opt/tianyi/joyvasa
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
