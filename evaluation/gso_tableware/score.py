@@ -53,7 +53,7 @@ def main():
     image, reference, transform = prepare(
         args.output_dir / "inputs",
         with_alpha=args.model.startswith("openlrm_")
-        or args.model == "hunyuan3d_2_shape",
+        or args.model in ("hunyuan3d_2_shape", "hunyuan3d_21_shape"),
     )
     reference_inference = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(

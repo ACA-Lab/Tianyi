@@ -7,7 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OPENLRM_PATH = "/opt/tianyi/openlrm:/opt/tianyi/openlrm/deps:/opt/tianyi/transformers-4.51:/opt/tianyi/lucidfusion/deps"
-HUNYUAN_PATH = "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/lucidfusion/deps"
+SHAPE_DEPS = "/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/lucidfusion/deps"
+SHAPE_PATHS = {
+    "hunyuan3d_2_shape": f"/opt/tianyi/hunyuan3d2:{SHAPE_DEPS}",
+    "hunyuan3d_21_shape": f"/opt/tianyi/hunyuan3d21/deps:/opt/tianyi/hunyuan3d21/hy3dshape:{SHAPE_DEPS}",
+}
 
 
 def main():
@@ -17,6 +21,7 @@ def main():
         required=True,
         choices=(
             "hunyuan3d_2_shape",
+            "hunyuan3d_21_shape",
             "openlrm_obj_small",
             "openlrm_obj_base",
             "openlrm_obj_large",
@@ -27,13 +32,12 @@ def main():
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "gso_tableware"
-    hunyuan = args.model == "hunyuan3d_2_shape"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_MUXI_PYTHONPATH": HUNYUAN_PATH if hunyuan else OPENLRM_PATH,
+        "TIANYI_MUXI_PYTHONPATH": SHAPE_PATHS.get(args.model, OPENLRM_PATH),
     }
-    if hunyuan:
+    if args.model in SHAPE_PATHS:
         env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
     subprocess.run(
         [

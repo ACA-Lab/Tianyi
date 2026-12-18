@@ -5600,3 +5600,11 @@ RUN --mount=type=bind,source=physx-anything-inference.patch,target=/tmp/physx-an
     && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-inference.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-metax-sparse.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-muxic500.patch
+
+ARG HUNYUAN3D_21_REVISION=82920d643c0dc2f7bfd7255f45f62d386edfe60c
+RUN root=/opt/tianyi/hunyuan3d21 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tar.gz/$HUNYUAN3D_21_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/hy3dshape/hy3dshape' '*/LICENSE' '*/Notice.txt' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 timm==1.0.20
