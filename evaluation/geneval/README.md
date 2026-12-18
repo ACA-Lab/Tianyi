@@ -4797,3 +4797,13 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zack3d_kinky_v1
 ```
+
+### UnfilteredAI NSFW-gen v2 on MetaX C500
+
+The [UnfilteredAI NSFW-gen v2 runner](../../tianyi/platforms/MUXI_C500/unfilteredai_gen_v2/README.md)
+uses 50 Euler ancestral steps at 512 × 512 with guidance 7.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_gen_v2
+```
