@@ -592,6 +592,7 @@ def main():
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
             "rainier_mix",
+            "x_mix_v2",
             "portrait_plus",
             "realistic_skin_style",
             "realistic_vision_v1_3",

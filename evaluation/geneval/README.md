@@ -4757,3 +4757,13 @@ guidance 7.5 and CPU seeds 42–141. It scores the first 100 GenEval prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model iris_mix_v5
 ```
+
+### X-mix V2.0 on MetaX C500
+
+Follow the [X-mix V2.0 setup](../../tianyi/platforms/MUXI_C500/x_mix_v2/README.md#inference).
+The evaluator generates one 512 × 512 image per prompt with 50 PNDM steps,
+guidance 7.5 and CPU seeds 42–141. It scores the first 100 GenEval prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model x_mix_v2
+```
