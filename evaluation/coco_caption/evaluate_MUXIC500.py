@@ -20,7 +20,9 @@ def prompts():
 
 
 def caption_benchmark(args):
-    output = args.output_dir or ROOT / "outputs" / args.model / "coco_caption25"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "coco_caption25_muxic500"
+    )
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
