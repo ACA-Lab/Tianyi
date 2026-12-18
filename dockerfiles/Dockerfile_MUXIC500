@@ -5587,3 +5587,16 @@ RUN --mount=type=bind,source=physx-omni-inference.patch,target=/tmp/physx-omni-i
     && mv "$root/1vlm_demo.py" "$root/physx_omni_voxels.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         qwen-vl-utils==0.0.10 trimesh==4.5.3 gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.7 PySocks==1.7.1
+
+ARG PHYSX_ANYTHING_REVISION=e221826e6176d940905126d1894f9c1c933b70a8
+RUN --mount=type=bind,source=physx-anything-inference.patch,target=/tmp/physx-anything-inference.patch \
+    --mount=type=bind,source=trellis-metax-sparse.patch,target=/tmp/trellis-metax-sparse.patch \
+    --mount=type=bind,source=physx-anything-muxic500.patch,target=/tmp/physx-anything-muxic500.patch \
+    root=/opt/tianyi/physx-anything \
+    && source="PhysX-Anything-$PHYSX_ANYTHING_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ziangcao0312/PhysX-Anything/tar.gz/$PHYSX_ANYTHING_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --exclude=__pycache__ "$source/trellis" "$source/dataset/overall_prompt.txt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-metax-sparse.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-muxic500.patch

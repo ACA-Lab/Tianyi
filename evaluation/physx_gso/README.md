@@ -18,3 +18,15 @@ saved in `outputs/physx_omni_gso_muxic500/metrics.json`. Lower values indicate a
 ```sh
 python3 -m evaluation.physx_gso.evaluate_MUXIC500 --model physx_omni
 ```
+
+## PhysX-Anything on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/physx_anything/README.md#inference).
+The evaluator downloads the same IBRNet renderings as PhysX-Omni and reconstructs
+FIRE_ENGINE from view 0 with seed 42. It aligns the mesh to the reference with
+rigid ICP and saves the symmetric Chamfer-L1 distance in
+`outputs/physx_anything_gso_muxic500/metrics.json`. Lower values indicate a closer fit.
+
+```sh
+python3 -m evaluation.physx_gso.evaluate_MUXIC500 --model physx_anything
+```
