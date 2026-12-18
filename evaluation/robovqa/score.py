@@ -32,7 +32,7 @@ def questions(rows):
             yield position, task, video.name
 
 
-def answer(model, processor, inputs, config, max_retries):
+def answer(model, processor, inputs, config, max_retries, generate_fn):
     sampling = config["sampling"]
     for retry in range(max_retries + 1):
         current = {
@@ -40,14 +40,14 @@ def answer(model, processor, inputs, config, max_retries):
             "max_new_tokens": sampling["max_new_tokens"] + 256 * retry,
             "temperature": min(sampling["temperature"] + 0.05 * retry, 0.9),
         }
-        response = generate(model, processor, inputs, seed=config["seed"], **current)
+        response = generate_fn(model, processor, inputs, seed=config["seed"], **current)
         letter, reasoning = parse_reasoning_response(response)
         if letter:
             break
     return response, letter, reasoning
 
 
-def main():
+def main(*, device="cuda:0", generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["cosmos_reason1_7b"])
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -61,7 +61,7 @@ def main():
         raise ValueError(
             f"Expected {config['question_count']} RoboVQA questions, found {len(tasks)}"
         )
-    model, processor = load_model(model_config)
+    model, processor = load_model(model_config, device)
     results = []
     with (args.output_dir / "predictions.jsonl").open("w") as predictions:
         for position, task, video in tasks:
@@ -72,9 +72,14 @@ def main():
                 videos / video,
                 model_config["fps"],
             )
-            inputs = prepare_inputs(processor, messages)
+            inputs = prepare_inputs(processor, messages, device)
             response, letter, reasoning = answer(
-                model, processor, inputs, model_config, config["max_retries"]
+                model,
+                processor,
+                inputs,
+                model_config,
+                config["max_retries"],
+                generate_fn,
             )
             row = {
                 "position": position,

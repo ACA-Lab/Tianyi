@@ -12,17 +12,18 @@ from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(config):
+def load_model(config, device="cuda:0"):
     torch.set_num_threads(8)
-    torch.cuda.set_per_process_memory_fraction(
-        config["memory_fraction"], device="cuda:0"
-    )
+    device = torch.device(device)
+    backend = torch.get_device_module(device)
+    backend.set_device(device)
+    backend.set_per_process_memory_fraction(config["memory_fraction"], device=device)
     checkpoint = snapshot_download(**config["checkpoint"])
     model, loading_info = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         checkpoint,
         local_files_only=True,
         torch_dtype=torch.bfloat16,
-        device_map={"": "cuda:0"},
+        device_map={"": str(device)},
         attn_implementation="sdpa",
         output_loading_info=True,
     )
@@ -46,20 +47,20 @@ def video_messages(system_prompt, prompt, video, fps):
     ]
 
 
-def prepare_inputs(processor, messages):
+def prepare_inputs(processor, messages, device="cuda:0"):
     prompt = processor.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True
     )
     images, videos, options = process_vision_info(messages, return_video_kwargs=True)
     return processor(
         text=[prompt], images=images, videos=videos, return_tensors="pt", **options
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
 def generate(model, processor, inputs, *, seed, **sampling):
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    torch.get_device_module(inputs.input_ids.device).manual_seed_all(seed)
     tokens = model.generate(**inputs, do_sample=True, **sampling)
     return processor.batch_decode(
         tokens[:, inputs.input_ids.shape[1] :],
@@ -68,7 +69,7 @@ def generate(model, processor, inputs, *, seed, **sampling):
     )[0]
 
 
-def main():
+def main(*, device="cuda:0", generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
@@ -76,12 +77,12 @@ def main():
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text())
-    model, processor = load_model(config)
+    model, processor = load_model(config, device)
     messages = video_messages(
         "Answer the questions.", args.prompt, args.video.resolve(), config["fps"]
     )
-    inputs = prepare_inputs(processor, messages)
-    response = generate(
+    inputs = prepare_inputs(processor, messages, device)
+    response = generate_fn(
         model, processor, inputs, seed=config["seed"], **config["sampling"]
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)

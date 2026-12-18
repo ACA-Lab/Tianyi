@@ -6020,3 +6020,13 @@ RUN --mount=type=bind,source=scail2-sat_MLU590.patch,target=/tmp/scail2-sat.patc
         hydra-core==1.3.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         diffusers==0.35.2 transformers==4.57.3 tokenizers==0.22.1 huggingface-hub==0.36.2 \
         decord==0.6.0 imageio==2.38.0 imageio-ffmpeg==0.8.1
+
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/cosmos-reason1 && mkdir -p "$root/tools/eval/utils" \
+    && source="https://raw.githubusercontent.com/nvidia-cosmos/cosmos-reason1/$COSMOS_REASON1_REVISION" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && for file in tools/__init__.py tools/eval/__init__.py tools/eval/utils/__init__.py \
+        tools/eval/utils/input.py tools/eval/utils/output.py tools/eval/calculate_accuracy.py; do \
+        curl -fsSL "$source/examples/benchmark/$file" -o "$root/$file" || exit 1; \
+    done \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" qwen-vl-utils==0.0.11 decord==0.6.0 attrs==25.1.0
