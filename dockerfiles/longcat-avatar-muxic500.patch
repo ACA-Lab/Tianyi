@@ -1,0 +1,28 @@
+--- a/longcat_video/modules/attention.py
++++ b/longcat_video/modules/attention.py
+@@ -8,5 +8,4 @@
+ from .rope_3d import RotaryPositionalEmbedding
+ from .blocks import RMSNorm_FP32
+-from ..block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+ from ..context_parallel.ulysses_wrapper import ulysses_wrapper
+
+@@ -65,4 +64,5 @@
+             latent_shape_q = (Tq, H, W)
+             latent_shape_k = (Tk, H, W)
++            from ..block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+             x = flash_attn_bsa_3d(q, k, v, latent_shape_q, latent_shape_k, **self.bsa_params)
+         elif self.enable_flashattn3:
+--- a/longcat_video/modules/avatar/attention.py
++++ b/longcat_video/modules/avatar/attention.py
+@@ -8,5 +8,4 @@
+ from .rope_3d import RotaryPositionalEmbedding
+ from ..blocks import RMSNorm_FP32
+-from ...block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+ from ...context_parallel.ulysses_wrapper import ulysses_wrapper
+ from ...audio_process.torch_utils import get_attn_map_with_target
+@@ -76,4 +75,5 @@
+             latent_shape_q = (Tq, H, W)
+             latent_shape_k = (Tk, H, W)
++            from ...block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+             x = flash_attn_bsa_3d(q, k, v, latent_shape_q, latent_shape_k, **self.bsa_params)
+         elif self.enable_flashattn3:
