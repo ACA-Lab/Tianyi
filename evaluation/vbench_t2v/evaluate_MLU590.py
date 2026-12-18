@@ -203,6 +203,7 @@ RUNTIMES = {
     "wan21_fun_reward_loras": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_fun_v11_1_3b_inp": "--vbench-cpu",
+    "wan21_native_t2v_1_3b": "--vbench-t2v",
     "wan21_t2v_1_3b": "--vbench-cpu",
     "wan21_t2v_1_3b_f16_gguf": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
@@ -272,6 +273,7 @@ CLIP_ON_MLU = {
     "skyreels_v2_df_1_3b_540p_native",
     "wan_13b_motion_helper",
     "wan21_lightx2v_t2v_14b",
+    "wan21_native_t2v_1_3b",
     "wan21_t2v_1_3b_q4_0",
     "wan21_t2v_14b_q3_k_m",
     "wan22_kinestasis_lora",
@@ -361,6 +363,7 @@ def main():
         frames = (
             sampling.get("num_frames")
             or sampling.get("frames")
+            or sampling.get("frame_num")
             or sampling["video_length"]
         )
     score = [
