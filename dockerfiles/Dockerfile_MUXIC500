@@ -254,9 +254,12 @@ COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 ARG HUMO_REVISION=845f44736e21be93aa5d8cf406b6eb01af9bff67
 ARG GPT_IMAGE_EDIT_REVISION=60eb6c8d37c1b069bb210bfa08085a58496594d2
 ARG IC_CUSTOM_REVISION=660fd76463651420633c822ac117df0c9d55a31a
+ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd
 ARG HUNYUANPORTRAIT_REVISION=48bae74f79b1ab84e84e95a0ca99d0b176781a80
 ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
 RUN \
+    --mount=type=bind,source=kdtalker-inference.patch,target=/build-context/kdtalker-inference.patch \
+    --mount=type=bind,source=kdtalker-muxic500.patch,target=/build-context/kdtalker-muxic500.patch \
     --mount=type=bind,source=humo-audio-import.patch,target=/build-context/humo-audio-import.patch \
     --mount=type=bind,source=humo-muxic500.patch,target=/build-context/humo-muxic500.patch \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
@@ -338,6 +341,18 @@ cp -a /build-context/ic-custom-cpu-decode.patch /tmp/ &&
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/ic-custom-cpu-decode.patch ) &&
+( root=/opt/tianyi/kdtalker \
+    && source="KDTalker-$KDTALKER_REVISION" \
+    && mkdir -p "$root/upstream" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/chaolongy/KDTalker/tar.gz/$KDTALKER_REVISION" \
+        | tar -xz -C "$root/upstream" --strip-components=1 --exclude='*/data/images/*' \
+            "$source/README.md" "$source/inference.py" "$source/model" "$source/src" \
+            "$source/dataset_process/audio.py" "$source/dataset_process/croper.py" "$source/dataset_process/norm.npz" \
+    && patch --fuzz=0 -p1 -d "$root/upstream" < /build-context/kdtalker-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root/upstream" < /build-context/kdtalker-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        dlib-bin==19.24.6 einops-exts==0.0.4 rotary-embedding-torch==0.3.0 pydub==0.25.1 \
+        librosa==0.10.0.post2 omegaconf==2.3.0 onnx==1.16.1 ) &&
 ( root=/opt/tianyi/hunyuanportrait \
     && source="HunyuanPortrait-$HUNYUANPORTRAIT_REVISION" \
     && mkdir -p "$root" \

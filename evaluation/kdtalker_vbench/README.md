@@ -7,3 +7,22 @@ GPU_ID=0 python3 evaluation/kdtalker_vbench/evaluate.py
 ```
 
 The CPU evaluator averages the nine VBench 0.1.5 custom-input dimensions available for this clip. The source provides no Kinetics label for the human-action judge. The archived score was **0.6046442793917737**. Pass `--score-only --output-dir <directory>` to score an existing `generated.mp4`.
+
+## MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/kdtalker/README.md)
+uses the revised A100 example with seed 42 and 50 DDIM steps per chunk.
+It pairs the base image of `id0888` from [willalexm’s Synthetic Identity Faces](https://huggingface.co/datasets/willalexm/synthetic-identity-faces)
+with the first eight seconds of [LibriSpeech test-clean](https://www.openslr.org/12/)
+utterance `2094-142345-0001` (© 2014 Vassil Panayotov). Both datasets
+use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+```sh
+python3 -m evaluation.kdtalker_vbench.evaluate_MUXIC500
+```
+
+The CPU evaluator scores one 200-frame clip at 25 fps. The nine visual
+dimensions include a zero for dynamic degree and exclude human action
+because the clip has no action label. The mean was 0.590204 on A100 and
+0.591435 on C500. This score measures visual quality only. Pass
+`--score-only` to reuse `generated.mp4` in the output directory.
