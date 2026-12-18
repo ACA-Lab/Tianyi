@@ -12,7 +12,7 @@ and M3LT adapter from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sdxl_m3lt/run.sh \
-  --prompt "a photo of a refrigerator" --seed 50 --output /outputs/fridge.png
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/sdxl_m3lt/bench.png
 ```
 
 The [A100 configuration](../../../models/sdxl_m3lt/config.json) uses
