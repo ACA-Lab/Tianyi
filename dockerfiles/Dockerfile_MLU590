@@ -5013,6 +5013,24 @@ RUN . /tmp/drawatoon.env \
 RUN mkdir -p /opt/tianyi/aura-flow036 \
     && ln -s /opt/tianyi/stereopilot/deps/tokenizers /opt/tianyi/stereopilot/deps/tokenizers-0.21.1.dist-info /opt/tianyi/aura-flow036/
 
+COPY causal-forcing_MLU590.patch /tmp/causal-forcing_MLU590.patch
+RUN root=/opt/tianyi/causal-forcing && mkdir -p "$root/deps" \
+    && revision=8202903297918bcd12810fc4230a4db7fe065e64 \
+    && source="Causal-Forcing-$revision" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/thu-ml/Causal-Forcing/tar.gz/$revision" -o /tmp/causal-forcing.tgz \
+    && printf '%s  %s\n' d8735da5be6924be83c8e245b15234e8883ab2a25665518e7086c3f7546639b0 /tmp/causal-forcing.tgz | sha256sum -c - \
+    && tar -xzf /tmp/causal-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs/default_config.yaml" \
+        "$source/configs/causal_forcing_dmd_chunkwise.yaml" "$source/demo_utils" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && rm /tmp/causal-forcing.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/causal-forcing_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        lmdb==1.7.3 av==17.1.0 einops==0.8.2 easydict==1.13 ftfy==6.3.1 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 huggingface-hub==0.36.2 \
+    && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/diffusers* /opt/tianyi/imgedit/peft* \
+        /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/deps/"
+
 COPY causvid_MLU590.patch /tmp/causvid_MLU590.patch
 RUN root=/opt/tianyi/causvid && mkdir -p "$root/deps" \
     && revision=adb6a5ecd07666b4d0290042915c8406e6d5ce22 && source="CausVid-$revision" \

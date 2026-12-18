@@ -1,0 +1,120 @@
+--- a/inference.py
++++ b/inference.py
+@@ -4,0 +5,2 @@
++import torch_mlu
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -36,0 +39,5 @@
++set_precision()
++torch.backends.mlu.matmul.allow_fp16_reduced_precision_reduction = False
++torch.backends.mlu.matmul.allow_bf16_reduced_precision_reduction = False
++torch.backends.cnnl.deterministic = False
++
+@@ -41,2 +48,2 @@
+-    torch.cuda.set_device(local_rank)
+-    device = torch.device(f"cuda:{local_rank}")
++    torch.mlu.set_device(local_rank)
++    device = torch.device(f"mlu:{local_rank}")
+@@ -46 +53 @@
+-    device = torch.device("cuda")
++    device = torch.device("mlu:0")
+--- a/demo_utils/memory.py
++++ b/demo_utils/memory.py
+@@ -9 +9 @@
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device('mlu:0')
+@@ -76 +76 @@
+-    memory_stats = torch.cuda.memory_stats(device)
++    memory_stats = torch.mlu.memory_stats(device)
+@@ -79 +79 @@
+-    bytes_free_cuda, _ = torch.cuda.mem_get_info(device)
++    bytes_free_cuda, _ = torch.mlu.mem_get_info(device)
+@@ -90 +90 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -97 +97 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -106 +106 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -113 +113 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -123 +123 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -19 +19 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -35 +35 @@
+-        return torch.cuda.current_device()
++        return torch.device("mlu:0")
+@@ -181,0 +182 @@
++        original_device = flow_pred.device
+@@ -182,0 +184 @@
++        timestep = timestep.cpu()
+@@ -184 +186 @@
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.cpu().double(), [flow_pred, xt,
+@@ -193 +195 @@
+-        return x0_pred.to(original_dtype)
++        return x0_pred.float().to(original_dtype).to(original_device)
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device("mlu:0"),
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -5 +4,0 @@
+-import torch.cuda.amp as amp
+@@ -671 +670 @@
+-        with amp.autocast(dtype=self.dtype):
++        with torch.autocast(device_type="mlu", dtype=self.dtype):
+@@ -678 +677 @@
+-        with amp.autocast(dtype=self.dtype):
++        with torch.autocast(device_type="mlu", dtype=self.dtype):
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -62 +62,3 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == "mlu" and q.size(-1) <= 256
++    if not FLASH_ATTN_2_AVAILABLE:
++        raise RuntimeError("Causal Forcing requires Cambricon FlashAttention 2")
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -20,9 +20,3 @@
+-# wan 1.3B model has a weird channel / head configurations and require max-autotune to work with flexattention
+-# see https://github.com/pytorch/pytorch/issues/133254
+-# change to default for other models
+-flex_attention = torch.compile(
+-    flex_attention,
+-    dynamic=False,
+-    mode="default"
+-)
+-
++from tianyi.platforms.MLU_590.wan_rotary import cached_rotation
++
++rotate = cached_rotation()
+@@ -31,0 +26,2 @@
++    if x.device.type == "mlu":
++        return rotate(x, grid_sizes, freqs, start_frame)
+@@ -759 +755 @@
+-        if self.freqs.device != device:
++        if self.freqs.device != device and device.type != "mlu":
+@@ -884 +880 @@
+-        if self.freqs.device != device:
++        if self.freqs.device != device and device.type != "mlu":
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -19 +19,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+@@ -25 +26 @@
+-    return x
++    return x.float().bfloat16().to(device)

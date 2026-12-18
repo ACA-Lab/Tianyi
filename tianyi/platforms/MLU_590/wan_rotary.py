@@ -37,13 +37,15 @@ def compile_rotation():
 
 
 @lru_cache(maxsize=1)
-def phases(table, frames, height, width):
+def phases(table, frames, height, width, start_frame=0):
     channels = table.shape[1]
     spatial = channels // 3
     time, rows, columns = table.split((channels - 2 * spatial, spatial, spatial), dim=1)
     return torch.cat(
         [
-            time[:frames, None, None].expand(frames, height, width, -1),
+            time[start_frame : start_frame + frames, None, None].expand(
+                frames, height, width, -1
+            ),
             rows[None, :height, None].expand(frames, height, width, -1),
             columns[None, None, :width].expand(frames, height, width, -1),
         ],
@@ -96,13 +98,15 @@ def phase_rotation():
 def cached_rotation():
     rotate = phase_rotation()
 
-    def apply(x, grid_sizes, freqs):
+    def apply(x, grid_sizes, freqs, start_frame=0):
         grids = grid_sizes.tolist()
         if not all(grid == grids[0] for grid in grids):
-            raise ValueError("Wan InP requires a single grid size per batch")
+            raise ValueError(
+                "Wan rotary embeddings require a single grid size per batch"
+            )
         if freqs.dtype != torch.complex128 or freqs.device.type != "cpu":
             raise ValueError("Expected complex128 CPU frequencies")
-        phase = phases(freqs, *grids[0])
+        phase = phases(freqs, *grids[0], start_frame)
         return rotate(x, phase)
 
     return apply
