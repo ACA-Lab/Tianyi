@@ -6197,3 +6197,7 @@ RUN . /tmp/model-sources.env \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
     && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/deepgen-image-edit_MLU590.patch
+
+RUN --mount=type=bind,source=flux_clip_norm_MLU590.cpp,target=/tmp/flux_clip_norm.cpp \
+    g++ -O3 -mavx2 -mfma -ffp-contract=off -shared -fPIC \
+        /tmp/flux_clip_norm.cpp -o /opt/tianyi/flux_clip_norm.so
