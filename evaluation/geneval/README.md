@@ -742,6 +742,16 @@ Genshin Landscape Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model genshin_landscape_diffusion
 ~~~
 
+[Replicant v1.0](../../tianyi/platforms/MUXI_C500/replicant_v1_0/README.md)
+uses the first 100 prompts and CPU seeds 42–141. The CPU detector scores the
+1024 × 1536 images after the second pass. The matching A100 run scored
+**0.69375** with DPM++ 2M Karras. The older A100 score of 0.06875 used
+a single PNDM pass at 512 × 512.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_v1_0
+~~~
+
 Replicant v3.0 uses the same 100 prompts and CPU seeds as A100.
 [Replicant v3.0 inference](../../tianyi/platforms/MUXI_C500/replicant_v3_0/README.md)
 

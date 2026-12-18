@@ -615,6 +615,7 @@ def main():
             "realvis_xl_v5_0_lightning",
             "redshift_diffusion",
             "redshift_diffusion_768",
+            "replicant_v1_0",
             "replicant_v2_0",
             "replicant_test01",
             "resadapter_v1_sdxl",
