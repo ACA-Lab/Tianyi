@@ -1431,3 +1431,15 @@ dimensions contributes equally to the mean. The archived scores were
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fun_14b_inp
 ```
+
+### Cosmos Predict2 2B Video2World on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/cosmos_predict2_2b_i2v/README.md)
+to enable downloads. Both platforms submit all 15 fixtures and require
+a native refusal for fixture 014 at seed 56. The C500 CPU scorer checks
+93 frames per video and averages the ten dimension scores over the
+14 accepted clips. Camera motion has four samples.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_predict2_2b_i2v
+```

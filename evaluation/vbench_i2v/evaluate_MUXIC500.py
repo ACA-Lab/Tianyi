@@ -28,6 +28,7 @@ def main():
             "cogvideox_camera_motion",
             "cogvideox_fun_2b_inp",
             "cosmos_7b_video2world_fp8",
+            "cosmos_predict2_2b_i2v",
             "diffusion_as_shader",
             "fancyvideo_i2v",
             "flexiact",
@@ -245,6 +246,7 @@ def main():
         "ati",
         "i2vgen_xl",
         "calcuis_ltxv_097_distilled_bf16",
+        "cosmos_predict2_2b_i2v",
         "diffusion_as_shader",
         "flexiact",
         "hunyuan_video_i2v",
@@ -374,6 +376,7 @@ def main():
         config.get("vbench_i2v_disable_tf32")
         or args.model == "remade_robot_face_reveal"
     )
+    refusal = config.get("vbench_i2v_guardrail_refusal")
     subprocess.run(
         [
             runner,
@@ -383,6 +386,7 @@ def main():
             "--expected-frames",
             str(frames),
             *(["--metric-name", metric] if metric else []),
+            *(["--guardrail-refusal", refusal] if refusal else []),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--gpu-background"] if gpu_background else []),
             *(["--disable-tf32"] if disable_tf32 else []),
