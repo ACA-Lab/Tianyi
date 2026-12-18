@@ -1,12 +1,32 @@
-# TripoSR-iOS ONNX on MetaX C500
+# TripoSR-iOS on MetaX C500
 
-TripoSR-iOS reconstructs a mesh from an RGB image using the published ONNX encoder and decoder. C500 runs the same graphs and weights with PyTorch FP32 operators. It shares A100's 512 × 512 input, 64³ density grid and 75th-percentile surface threshold. [Model graphs and weights](https://huggingface.co/jc-builds/triposr-ios/tree/f0c7507db372e147d97f7d3e502d67b022a0c751)
+TripoSR-iOS reconstructs a 3D mesh from a single RGB image. The C500 adapter
+runs the published ONNX graphs with FP32 PyTorch operators. It shares the
+[A100 preprocessing and mesh extraction](../../../models/triposr_ios/infer.py),
+including the 512 × 512 input and 64³ density grid.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place an RGB image in the host's `outputs` directory. The first run downloads the graphs and weights from Hugging Face.
+## Inference
+
+Follow the [C500 setup](../README.md#setup) and save a photo as
+`outputs/input.png`. On the first run, the launcher downloads the
+[encoder, decoder and weights](https://huggingface.co/jc-builds/triposr-ios)
+from Hugging Face.
 
 ```sh
-bash tianyi/platforms/MUXI_C500/triposr_ios/run.sh --image /outputs/input.png --output /outputs/mesh.ply
+bash tianyi/platforms/MUXI_C500/triposr_ios/run.sh \
+  --image /outputs/input.png --output /outputs/triposr_ios/mesh.ply
+```
+
+The mesh is saved to `outputs/triposr_ios/mesh.ply`.
+
+## Evaluation
+
+Run the [Google Scanned Objects evaluation](../../../../evaluation/gso_triposr_ios/README.md)
+to reconstruct the tableware fixture and compare it with the reference mesh.
+
+```sh
 python3 evaluation/gso_triposr_ios/evaluate_MUXIC500.py --model triposr_ios
 ```
 
-The evaluator reconstructs the GSO tableware view and compares the PLY surface with the registered reference mesh. The archived scale-normalized Chamfer-L1 was **0.235990** on C500 and **0.235756** on A100. [Evaluation](../../../../evaluation/gso_triposr_ios)
+The archived Chamfer-L1 was **0.235990** on C500 and **0.235756** on A100.
+Lower scores indicate closer surface agreement.
