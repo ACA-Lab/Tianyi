@@ -3948,6 +3948,8 @@ COPY --from=hymotion_renderer /opt/hy-render /opt/tianyi/hy-render
 ARG BERNINI_S2V_REVISION=94a67b44b54ed512a8b0eb44ac8ec1f088ea2336
 ARG MOCHA_DEMO_REVISION=7cb2420a055f9380d03f63ef366c5c5f03171bdb
 ARG MOCHABENCH_REVISION=a4508a139a12dc6149964538c9e545563983c698
+ARG PIXAL3D_REVISION=f7cf38429b0bd264f1995f0f8743a88b1c728b94
+ARG PIXAL3D_NAF_REVISION=37f2dfc180f2de53d98bd601109c0da0dd6b0f43
 ARG TRELLIS2_REVISION=75fbf0183001ed9876c8dbb35de6b68552ee08bd
 ARG SCAIL2_SAT_REVISION=ac63f8eb369e2f4fac2ce273ead0ae7e602c3919
 ARG SCAIL2_SAM_REVISION=2b90b9f5ceec907a1c18123530e92e794ad901a4
@@ -3967,6 +3969,8 @@ ARG NUNCHAKU_QWEN_WHEEL_SHA256=8bcb8384698696e46e8acfcb45fb05c9b6b268f523ff14935
 ARG MEIGEN_MULTITALK_REVISION=c1ad84009b99ed36c97ab18e4517ca5f98692438
 RUN \
     --mount=type=bind,source=mocha-audio.patch,target=/build-context/mocha-audio.patch \
+    --mount=type=bind,source=pixal3d-inference.patch,target=/build-context/pixal3d-inference.patch \
+    --mount=type=bind,source=pixal3d-muxic500,target=/build-context/pixal3d-muxic500 \
     --mount=type=bind,source=trellis2-inference.patch,target=/build-context/trellis2-inference.patch \
     --mount=type=bind,source=trellis2-muxic500.patch,target=/build-context/trellis2-muxic500.patch \
     --mount=type=bind,source=trellis2-muxic500,target=/build-context/trellis2-muxic500 \
@@ -4042,6 +4046,7 @@ mkdir -p /tmp/trellis2-muxic500/ && cp -a /build-context/trellis2-muxic500/. /tm
         beautifulsoup4==4.12.3 easydict==1.13 gdown==5.2.0 pysocks==1.7.1 \
         scipy==1.15.3 soupsieve==2.8.3 trimesh==4.4.9 \
     && rm -r /tmp/trellis2-muxic500 /tmp/trellis2-inference.patch /tmp/trellis2-muxic500.patch ) &&
+bash /build-context/pixal3d-muxic500/build.sh &&
 cp -a /build-context/scail2-sat-inference.patch /build-context/scail2-sat-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/scail2-sat \
     && source="SCAIL-2-$SCAIL2_SAT_REVISION" \
