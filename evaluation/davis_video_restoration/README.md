@@ -10,8 +10,14 @@ Uncompress degrades each reference at H.264 CRF 44. It also scores LPIPS-AlexNet
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. DeArchive uses the same five DAVIS windows, synthetic degradation, seeds and PSNR and SSIM settings as A100.
+Build the [shared C500 image](../../dockerfiles/Dockerfile_MUXIC500) and set
+`MUXI_RENDER_DEVICE` to the assigned render node. DeArchive and
+[Ungrade](../../tianyi/platforms/MUXI_C500/ltx23_ungrade/README.md) use the
+same five DAVIS windows, seeds, degradation settings and metrics as their
+A100 counterparts. The shared DAVIS preprocessing step encodes the degraded
+clips with x264 in AVX2 mode to reproduce the original guide frames.
 
 ~~~sh
 python3 -m evaluation.davis_video_restoration.evaluate_MUXIC500 --model ltx23_dearchive
+python3 -m evaluation.davis_video_restoration.evaluate_MUXIC500 --model ltx23_ungrade
 ~~~

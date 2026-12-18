@@ -1,4 +1,4 @@
-"""Evaluate LTX-2.3 DeArchive on the frozen DAVIS clips on MetaX C500."""
+"""Evaluate LTX-2.3 video restoration on the frozen DAVIS clips on MetaX C500."""
 
 import argparse
 import os
@@ -11,11 +11,13 @@ from evaluation.text_benchmark import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", default="ltx23_dearchive", choices=("ltx23_dearchive",)
+        "--model",
+        default="ltx23_dearchive",
+        choices=("ltx23_dearchive", "ltx23_ungrade"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs/ltx23_dearchive/davis_muxic500"
+    output = args.output_dir or ROOT / "outputs" / args.model / "davis_muxic500"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),

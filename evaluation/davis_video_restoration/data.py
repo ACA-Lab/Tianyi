@@ -81,12 +81,7 @@ def prepare_target(archive, frames, sequence, start, target):
 def prepare_cases(config, output):
     cases = []
     spec = config["degradation"]
-    decode_flags = []
-    encoder_flags = []
-    if spec.get("scalar_ffmpeg"):
-        # FFmpeg's -cpuflags does not control libx264's SIMD selection.
-        decode_flags = ["-cpuflags", "0"]
-        encoder_flags = ["-x264-params", "asm=avx2"]
+    decode_flags = ["-cpuflags", "0"] if spec.get("scalar_ffmpeg") else []
     with ZipFile(validation_archive()) as archive, TemporaryDirectory() as temp:
         frames = Path(temp)
         for position, sequence, start in WINDOWS:
@@ -114,7 +109,9 @@ def prepare_cases(config, output):
                 "yuv420p",
                 "-threads",
                 10,
-                *encoder_flags,
+                # Match the AVX2 encoder used to create the DAVIS guide frames.
+                "-x264-params",
+                "asm=avx2",
                 degraded,
             )
             ffmpeg(
