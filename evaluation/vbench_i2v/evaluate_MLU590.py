@@ -50,6 +50,8 @@ def main():
         frames = 49
     elif args.model == "fancyvideo_i2v":
         frames = 1 + 4 * (settings["sampling"]["video_length"] - 1)
+    elif args.model == "ltx23_runexx_workflows":
+        frames = 25
     elif args.model == "cinemo":
         frames = settings["sampling"]["video_length"] + 1
     elif args.model == "vbvr_wan22":

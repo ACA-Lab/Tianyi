@@ -996,6 +996,13 @@ nodes=/opt/tianyi/ltx096-calcuis/custom_nodes \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
 )
 (
+    nodes=/opt/tianyi/ltx-runexx \
+    && mkdir "$nodes" \
+    && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/" \
+    && cp -a /opt/tianyi/ltx097-controls/KJNodes "$nodes/" \
+    && printf 'from .nodes.image_nodes import ImageResizeKJv2\nfrom .nodes.nodes import INTConstant, SimpleCalculatorKJ\n\nNODE_CLASS_MAPPINGS = {node.__name__: node for node in (INTConstant, ImageResizeKJv2, SimpleCalculatorKJ)}\n' > "$nodes/KJNodes/__init__.py"
+)
+(
 nodes=/opt/tianyi/ltx097-depth/custom_nodes \
     && mkdir -p "$nodes/LTXVideo" \
     && cp /tmp/ltx097-depth-nodes.py "$nodes/LTXVideo/__init__.py" \
