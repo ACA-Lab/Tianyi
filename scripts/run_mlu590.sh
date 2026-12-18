@@ -4861,6 +4861,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/void:/opt/tianyi/void/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --davis-relight-score)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/pyav12:/opt/tianyi/sculpt4d/deps:/workspace
+            -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        shift
+        ;;
     --ltx-restoration|--ltx-video-edit)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0
