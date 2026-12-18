@@ -1419,3 +1419,15 @@ directory.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_base_cam \
   --score-only --output-dir outputs/lingbot_world_base_cam/a100-clips
 ```
+
+### Wan2.1-Fun-14B-InP on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/wan21_fun_14b_inp/README.md)
+generates one 49-frame clip per input at 640 × 384 and 16 fps. This
+image-to-video proxy uses 15 pairs and seeds 42–56. Each of the ten
+dimensions contributes equally to the mean. The archived scores were
+0.767792 on C500 and 0.807915 on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fun_14b_inp
+```

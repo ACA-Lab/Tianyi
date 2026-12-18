@@ -139,6 +139,7 @@ def main():
             "wan21_vace_14b",
             "wan22_i2v_arcshot",
             "wan21_fusionx_vace_fp8",
+            "wan21_fun_14b_inp",
             "wan21_fun_inp_14b_q4_k_m",
             "wan21_fusionx_vace_q6_k",
             "wan21_i2v_480p_q4_k_m",
