@@ -15,6 +15,28 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS trellis_cpp_build
+ARG TRELLIS_CPP_REVISION=c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f
+ARG TRELLIS_CPP_GGML_REVISION=f8697b33795db2ee6a2569b40853ca6aaa69f9b9
+COPY trellis-cpp-muxic500.patch trellis-cpp-muxic500.cmake trellis-matte-muxic500.cu /tmp/
+RUN src=/tmp/trellis-cpp && dst=/opt/tianyi/trellis-cpp \
+    && mkdir -p "$src/thirdparty/ggml" "$dst" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pwilkin/trellis.cpp/tar.gz/$TRELLIS_CPP_REVISION" \
+        | tar xz -C "$src" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pwilkin/ggml/tar.gz/$TRELLIS_CPP_GGML_REVISION" \
+        | tar xz -C "$src/thirdparty/ggml" --strip-components=1 \
+    && patch -p1 --fuzz=0 -d "$src" < /tmp/trellis-cpp-muxic500.patch \
+    && cp /tmp/trellis-cpp-muxic500.cmake "$src/thirdparty/ggml/src/ggml-cuda/CMakeLists.txt" \
+    && cp /tmp/trellis-matte-muxic500.cu "$src/src/trellis_matte.cu" \
+    && export MACA_PATH=/opt/maca-3.5.3 LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/tools/cu-bridge/lib \
+    && cmake -S "$src" -B /tmp/trellis-build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON \
+        -DTRELLIS_WEBP=OFF -DGGML_CCACHE=OFF -DGGML_BUILD_TESTS=OFF -DGGML_BUILD_EXAMPLES=OFF \
+    && cmake --build /tmp/trellis-build --target trellis-cli -j 4 \
+    && cp -a /tmp/trellis-build/trellis-cli /tmp/trellis-build/libggml*.so* "$src/LICENSE" "$dst/" \
+    && cp "$src/thirdparty/ggml/LICENSE" "$dst/LICENSE.ggml" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$dst/deps" \
+        trimesh==4.8.3 gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.7 PySocks==1.7.1
+
 FROM llama_metax_build AS mofa_build
 
 ARG MOFA_HYBRID_REVISION=3ad3b546da4ce0a2cc8aa72f2f8028fbf788c8cd
@@ -5378,6 +5400,8 @@ cp -a /build-context/flashportrait-muxic500.patch /tmp/flashportrait-muxic500.pa
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/flashportrait-muxic500.patch \
     && rm /tmp/flashportrait-muxic500.patch )
 INSTALL
+
+COPY --from=trellis_cpp_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
 
 COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
 
