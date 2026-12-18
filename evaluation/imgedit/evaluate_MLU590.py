@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -70,6 +71,13 @@ def main(benchmark="imgedit", description=__doc__, settings=None, dataset_option
     subprocess.run(
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
+    if judge == "a100":
+        print("On the A100 host, run from the repository root")
+        print(
+            f'TIANYI_OUTPUT_DIR="$(realpath {shlex.quote(str(output))})" '
+            "scripts/run_a100.sh a100-cu124-imgedit-eval python -m evaluation.imgedit._judge"
+        )
+        return
     subprocess.run(score, env=env, check=True)
 
 
