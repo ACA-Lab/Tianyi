@@ -285,6 +285,7 @@ COPY modelscope142-damo_MLU590.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
+COPY sd35-canny-tokenizers.patch sd35-canny_MLU590.patch /tmp/
 COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch allegro-ti2v_MLU590.patch /tmp/
 COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
 COPY hunyuan-i2v-training-import.patch hunyuan-i2v_MLU590.patch /tmp/
@@ -6041,3 +6042,13 @@ RUN . /tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /tmp/rudalle-build Cython==0.29.37 setuptools==79.0.1 wheel==0.45.1 \
     && PYTHONPATH=/tmp/rudalle-build "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" youtokentome==1.0.6 \
     && rm -rf /tmp/rudalle.tgz /tmp/rudalle-build
+
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/sd35-native && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Stability-AI/sd3.5/tar.gz/$SD35_NATIVE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE-CODE' '*/sd3_infer.py' '*/sd3_impls.py' '*/other_impls.py' '*/mmditx.py' '*/dit_embedder.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sd35-canny-tokenizers.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sd35-canny_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        fire==0.7.1 termcolor==2.5.0 transformers==4.57.1 tokenizers==0.22.2 \
+        opencv-python-headless==4.11.0.86 numpy==1.26.4 Pillow==11.0.0 sentencepiece==0.2.0

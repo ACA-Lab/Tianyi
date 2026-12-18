@@ -65,6 +65,24 @@ def write_requests(
             requests.write(json.dumps(request) + "\n")
 
 
+def run_inference(script, directory, env, group_size=None):
+    requests = directory / "requests.jsonl"
+    if group_size is None:
+        subprocess.run(
+            [script, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+        )
+        return
+
+    # Some samplers carry RNG state from one prompt to the next within a process.
+    lines = requests.read_text().splitlines(keepends=True)
+    for start in range(0, len(lines), group_size):
+        group = directory / f"requests-{start:05d}.jsonl"
+        group.write_text("".join(lines[start : start + group_size]))
+        subprocess.run(
+            [script, "--requests", f"/outputs/{group.name}"], env=env, check=True
+        )
+
+
 def record_refusals(directory, results, prompts):
     with results.open("a") as file:
         for index, metadata in enumerate(prompts):
@@ -138,14 +156,11 @@ def evaluate(
             check=True,
             env=env,
         )
-    subprocess.run(
-        [
-            ROOT / "tianyi/models" / model / "run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        env=env,
-        check=True,
+    run_inference(
+        ROOT / "tianyi/models" / model / "run.sh",
+        directory,
+        env,
+        config.get("geneval_group_size"),
     )
     subprocess.run(
         [

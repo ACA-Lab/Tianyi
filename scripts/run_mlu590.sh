@@ -19,6 +19,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/bonsai-gemlite/deps:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
+    --sd35-canny)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e PYTHONPATH=/opt/tianyi/sd35-native:/workspace)
+        shift
+        ;;
     --rudalle)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1

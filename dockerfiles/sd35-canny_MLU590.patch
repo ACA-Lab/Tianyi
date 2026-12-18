@@ -1,0 +1,98 @@
+--- a/sd3_impls.py
++++ b/sd3_impls.py
+@@ -335,3 +335,3 @@
+ @torch.no_grad()
+-@torch.autocast("cuda", dtype=torch.float16)
++@torch.autocast("mlu", dtype=torch.float16)
+ def sample_euler(model, x, sigmas, extra_args=None):
+@@ -351,3 +351,3 @@
+ @torch.no_grad()
+-@torch.autocast("cuda", dtype=torch.float16)
++@torch.autocast("mlu", dtype=torch.float16)
+ def sample_dpmpp_2m(model, x, sigmas, extra_args=None):
+@@ -731,3 +731,3 @@
+
+-    @torch.autocast("cuda", dtype=torch.float16)
++    @torch.autocast("mlu", dtype=torch.float16)
+     def decode(self, latent):
+@@ -735,3 +735,3 @@
+
+-    @torch.autocast("cuda", dtype=torch.float16)
++    @torch.autocast("mlu", dtype=torch.float16)
+     def encode(self, image):
+@@ -741,3 +741,3 @@
+         std = torch.exp(0.5 * logvar)
+-        return mean + std * torch.randn_like(mean)
++        return mean + std * self.posterior_noise(mean)
+
+--- a/sd3_infer.py
++++ b/sd3_infer.py
+@@ -161,3 +161,3 @@
+                 control_model_ckpt = safe_open(
+-                    control_model_file, framework="pt", device=device
++                    control_model_file, framework="pt", device="cpu"
+                 )
+@@ -167,3 +167,3 @@
+                 prefix="model.diffusion_model.",
+-                device="cuda",
++                device="mlu",
+                 dtype=torch.float16,
+@@ -172,6 +172,6 @@
+             ).eval()
+-            load_into(f, self.model, "model.", "cuda", torch.float16)
++            load_into(f, self.model, "model.", "mlu", torch.float16)
+         if control_model_file is not None:
+             control_model_ckpt = safe_open(
+-                control_model_file, framework="pt", device=device
++                control_model_file, framework="pt", device="cpu"
+             )
+@@ -281,3 +281,3 @@
+         print(f"Loading SD3 model {os.path.basename(model)}...")
+-        self.sd3 = SD3(model, shift, controlnet_ckpt, verbose, "cuda")
++        self.sd3 = SD3(model, shift, controlnet_ckpt, verbose, "mlu")
+         print("Loading VAE model...")
+@@ -286,3 +286,3 @@
+
+-    def get_empty_latent(self, batch_size, width, height, seed, device="cuda"):
++    def get_empty_latent(self, batch_size, width, height, seed, device="mlu"):
+         self.print("Prep an empty latent...")
+@@ -337,3 +337,3 @@
+     def fix_cond(self, cond):
+-        cond, pooled = (cond[0].half().cuda(), cond[1].half().cuda())
++        cond, pooled = (cond[0].half().mlu(), cond[1].half().mlu())
+         return {"c_crossattn": cond, "y": pooled}
+@@ -354,6 +354,6 @@
+         self.print("Sampling...")
+-        latent = latent.half().cuda()
+-        self.sd3.model = self.sd3.model.cuda()
+-        noise = self.get_noise(seed, latent).cuda()
+-        sigmas = self.get_sigmas(self.sd3.model.model_sampling, steps).cuda()
++        latent = latent.half().mlu()
++        self.sd3.model = self.sd3.model.mlu()
++        noise = self.get_noise(seed, latent).mlu()
++        sigmas = self.get_sigmas(self.sd3.model.model_sampling, steps).mlu()
+         sigmas = sigmas[int(steps * (1 - denoise)) :]
+@@ -395,3 +395,3 @@
+         batch_images = np.expand_dims(image_np, axis=0).repeat(1, axis=0)
+-        image_torch = torch.from_numpy(batch_images).cuda()
++        image_torch = torch.from_numpy(batch_images).mlu()
+         if using_2b_controlnet:
+@@ -402,4 +402,4 @@
+             image_torch = 2.0 * image_torch - 1.0
+-        image_torch = image_torch.cuda()
+-        self.vae.model = self.vae.model.cuda()
++        image_torch = image_torch.mlu()
++        self.vae.model = self.vae.model.mlu()
+         latent = self.vae.model.encode(image_torch).cpu()
+@@ -416,4 +416,4 @@
+         self.print("Decoding latent to image...")
+-        latent = latent.cuda()
+-        self.vae.model = self.vae.model.cuda()
++        latent = latent.mlu()
++        self.vae.model = self.vae.model.mlu()
+         image = self.vae.model.decode(latent)
+@@ -463,3 +463,3 @@
+             latent = self.get_empty_latent(1, width, height, seed, "cpu")
+-            latent = latent.cuda()
++            latent = latent.mlu()
+         if controlnet_cond_image:

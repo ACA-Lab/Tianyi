@@ -14,6 +14,7 @@ from evaluation.geneval.evaluate import (
     PROMPTS,
     ROOT,
     record_refusals,
+    run_inference,
     summarize,
     write_requests,
 )
@@ -69,7 +70,9 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
                 requests,
             ]
         )
-    run([MODELS / model / "run.sh", "--requests", requests])
+    run_inference(
+        MODELS / model / "run.sh", directory, env, config.get("geneval_group_size")
+    )
     run(
         [
             *scorer,
