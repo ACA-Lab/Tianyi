@@ -4455,11 +4455,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-skyreels-i2v)
+    --comfy-skyreels-i2v|--comfy-skyreels-t2v)
+        deps=/opt/tianyi/comfy-ltx-control
+        if [ "$1" = --comfy-skyreels-t2v ]; then
+            deps=/opt/tianyi/video-encoder:$deps
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1 -e TIANYI_MLU_WAN_GGUF=1
-            -e PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+            -e PYTHONPATH=$deps:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
     --comfy-moviigen-gguf)

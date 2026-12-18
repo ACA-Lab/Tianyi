@@ -13,6 +13,7 @@ RUNTIMES = {
     "amd_hummingbird_t2v": "--vbench-t2v",
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
     "animegen_t2v": "--vbench-cpu",
+    "animegen_t2v_q6_k": "--vbench-t2v",
     "animov_0_1_1": "--vbench-cpu",
     "animov_512x": "--vbench-cpu",
     "anyflow_far_wan_13b": "--vbench-cpu",
