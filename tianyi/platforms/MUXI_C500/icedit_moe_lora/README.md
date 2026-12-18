@@ -18,6 +18,8 @@ bash tianyi/platforms/MUXI_C500/icedit_moe_lora/run.sh \
   --seed 42 --output /outputs/edited.png
 ```
 
+Both platforms use the same [editing function](../../../models/icedit_normal_lora/infer.py).
+It fits the source to a width of 512 pixels and builds a 1024-pixel-wide pair.
 The BF16 pipeline uses model CPU offload, a CPU generator, 28 steps and
 guidance 50. C500 computes the VAE encoder's first projection in FP32 and
 its last projection in BF16.
