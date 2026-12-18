@@ -4187,6 +4187,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/flux2:/workspace)
         shift
         ;;
+    --deepgen-edit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/deepgen:/opt/tianyi/diffusers-036:/opt/tianyi/qwen-pruning:/opt/tianyi/diffusers040:/workspace)
+        shift
+        ;;
     --qwen-imgedit-039-457)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

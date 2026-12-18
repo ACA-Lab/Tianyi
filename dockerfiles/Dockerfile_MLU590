@@ -6186,3 +6186,14 @@ RUN --mount=type=bind,source=conflux_MLU590.patch,target=/tmp/conflux.patch \
         /opt/tianyi/qwen-edit-lightning/numpy* /opt/tianyi/qwen-edit-lightning/huggingface_hub* \
         /opt/tianyi/qwen-edit-lightning/safetensors* "$root/" \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" SimpleITK==2.5.3
+
+COPY deepgen-image-edit.patch deepgen-image-edit_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/deepgen && mkdir -p "$root" \
+    && url="https://huggingface.co/deepgenteam/DeepGen-1.0-diffusers/resolve/$DEEPGEN_PIPELINE_REVISION" \
+    && curl -fsSL --retry 3 "$url/deepgen_pipeline.py" -o "$root/deepgen_pipeline.py" \
+    && echo "41e0f263d9ad55940426a4b2092688a74711395499c12a71ee69dc378ec9d3a9  $root/deepgen_pipeline.py" | sha256sum -c - \
+    && curl -fsSL --retry 3 "$url/README.md" -o "$root/UPSTREAM.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/deepgen-image-edit_MLU590.patch
