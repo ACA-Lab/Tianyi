@@ -24,9 +24,22 @@ Both platforms use the [same Diffusers settings](../../../models/klein_360_erp_o
 for the 50 ImgEdit inputs. They generate 2048 × 1024 panoramas in BF16
 with LoRA strength 0.9, 20 steps, guidance 5 and CPU seeds 42–91.
 
+To reproduce the [published comparison](../../../../evaluation/imgedit/README.md#klein-4b-erp-outpaint-on-c500),
+prepare the inputs and generate the panoramas on C500.
+
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint \
+  --phase prepare --output-dir outputs/erp-c500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint \
+  --phase generate --output-dir outputs/erp-c500
 ```
 
-The [ImgEdit guide](../../../../evaluation/imgedit/README.md#klein-4b-erp-outpaint-on-c500)
-shows how to score both sets of outputs with the same A100 Judge.
+Make the full `outputs/erp-c500` directory available at the same path on
+the A100 host. Run both commands there to score the C500 panoramas and
+evaluate the A100 reference with the same ImgEdit Judge.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/erp-c500" bash scripts/run_a100.sh \
+  a100-cu124-imgedit-eval python -m evaluation.imgedit._judge
+python3 -m evaluation.imgedit.evaluate --model klein_360_erp_outpaint
+```
