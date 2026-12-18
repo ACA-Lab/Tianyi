@@ -89,7 +89,7 @@ def score_video(source, generated, indices):
     }
 
 
-def main():
+def main(model=MODEL):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("outputs/ltx23_mergegreen"))
     parser.add_argument("--score-only", action="store_true")
@@ -115,7 +115,7 @@ def main():
             "".join(json.dumps(request) + "\n" for request in requests)
         )
         subprocess.run(
-            [sys.executable, "-m", MODEL, "--requests", request_file], check=True
+            [sys.executable, "-m", model, "--requests", request_file], check=True
         )
 
     scores = []
