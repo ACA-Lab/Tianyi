@@ -1877,3 +1877,14 @@ all 16 dimensions on CPU, extracting background features one frame at a time.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model lightx2v_wan21_causvid
 ```
+
+### Mochi 1 Transformer 42 on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/mochi_1_transformer_42/README.md#inference).
+The evaluator checks that each of the 15 clips decodes to 85 frames. It
+computes background features frame by frame and averages all 16 VBench
+dimension scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mochi_1_transformer_42
+```

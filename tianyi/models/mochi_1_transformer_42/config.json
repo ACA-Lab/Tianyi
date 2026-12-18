@@ -11,6 +11,9 @@
       "diffusion_pytorch_model.safetensors.index.json"
     ]
   },
+  "vbench_decoded_frames": 85,
+  "vbench_background_frame_batch": 1,
+  "vbench_metric": "vbench_macro_mean_16",
   "generator_device": "cpu",
   "fps": 30,
   "sampling": {
