@@ -5,3 +5,18 @@ The evaluation uses view zero and the registered scan of the GSO TABLEWARE_SET, 
 ```sh
 bash scripts/run_a100.sh a100-cu124-spar3d python -m evaluation.gso_spar3d.evaluate
 ```
+
+## MetaX C500
+
+Follow the [model access instructions](../../tianyi/platforms/MUXI_C500/stable_point_aware_3d/).
+The evaluator downloads the same view and scan, reconstructs object 115 and
+writes the mesh, point cloud and `metrics.json` under `outputs/gso_spar3d/`.
+
+```sh
+python3 -m evaluation.gso_spar3d.evaluate_MUXIC500
+```
+
+The paired A100 run scored **0.04118481** and C500 scored **0.04113600**.
+Both set seed 1929 at the start of point sampling, after image encoding,
+and use 32 DDIM steps with guidance 3. Surface sampling uses seed 42.
+The earlier A100 result above used an unseeded point sampler.

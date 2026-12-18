@@ -1,0 +1,7 @@
+--- a/spar3d/models/diffusion/sampler.py
++++ b/spar3d/models/diffusion/sampler.py
+@@ -83,2 +83,4 @@
++        # The paired GSO run seeds point sampling after the image encoder.
++        torch.manual_seed(1929)
+         if guidance_scale is None:
+             guidance_scale = self.guidance_scale

@@ -1849,6 +1849,7 @@ ARG STREAM_DIFFVSR_REVISION=9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2
 ARG FACEXLIB_REVISION=260620ae93990a300f4b16448df9bb459f1caba9
 ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
 RUN \
+    --mount=type=bind,source=stable-point-aware-3d,target=/build-context/spar3d \
     --mount=type=bind,source=stable-fast-3d/Notice,target=/build-context/stable-fast-3d/Notice \
     --mount=type=bind,source=stable-fast-3d/inference.patch,target=/build-context/stable-fast-3d/inference.patch \
     --mount=type=bind,source=stable-fast-3d/texture-muxic500.patch,target=/build-context/stable-fast-3d/texture-muxic500.patch \
@@ -1865,6 +1866,20 @@ mkdir -p /tmp/sf3d-wheels/ && cp -a /build-context/stable-fast-3d/inference.patc
         trimesh==4.4.9 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && patch -p1 --fuzz=0 -d "$root/deps" < /tmp/sf3d-wheels/texture-muxic500.patch \
     && rm -rf /tmp/sf3d-wheels ) &&
+( . /build-context/model-sources.env \
+    && root=/opt/tianyi/stable-point-aware-3d && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stability-AI/stable-point-aware-3d/tar.gz/$SPAR3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/spar3d' '*/load/tets/160_tets.npz' '*/LICENSE.md' \
+            '*/uv_unwrapper/uv_unwrapper/__init__.py' '*/uv_unwrapper/uv_unwrapper/unwrap.py' \
+    && mv "$root/uv_unwrapper" "$root/deps" \
+    && cp /opt/tianyi/stable-fast-3d/deps/uv_unwrapper/_C*.so "$root/deps/uv_unwrapper/" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SunzeY/AlphaCLIP/tar.gz/$SPAR3D_ALPHACLIP_REVISION" \
+        | tar xz -C "$root/deps" --strip-components=1 "AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION/alpha_clip" "AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION/LICENSE" \
+    && cp /build-context/spar3d/Notice "$root/" \
+    && patch -p1 --fuzz=0 -d "$root" < /build-context/spar3d/inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /build-context/spar3d/sampler-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        loralib==0.1.2 trimesh==4.4.1 gdown==5.2.0 PySocks==1.7.1 beautifulsoup4==4.12.3 soupsieve==2.6 ) &&
 cp -a /build-context/triposr-inference.patch /tmp/ &&
 ( root=/opt/tianyi/triposr && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/$TRIPOSR_REVISION" \
