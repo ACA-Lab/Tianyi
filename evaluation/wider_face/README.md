@@ -6,8 +6,18 @@ The evaluator uses 100 WIDER FACE validation images sampled across event categor
 python3 -m evaluation.wider_face.evaluate
 ```
 
-For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
+## MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/README.md#setup)
+and run from the repository root. The evaluator downloads the validation
+images and annotations from Hugging Face. It cycles through the sorted
+event categories until it has 100 images with valid face boxes.
 
 ```sh
 python3 evaluation/wider_face/evaluate_MUXIC500.py --model facexlib_retinaface
 ```
+
+The [RetinaFace runner](../../tianyi/platforms/MUXI_C500/facexlib_retinaface/README.md)
+writes detections to `outputs/facexlib_retinaface/wider_face/predictions.json`.
+The same directory contains `metrics.json` with average precision, precision,
+recall and F1. Use `--output-dir` to keep results from different runs separate.
