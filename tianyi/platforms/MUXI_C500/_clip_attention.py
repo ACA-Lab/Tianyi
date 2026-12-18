@@ -72,3 +72,14 @@ def use_rounded_clip_weights(encoder):
             return forward(*args, **kwargs)
 
     encoder.forward = encode
+
+
+def use_eager_clip(text_encoder):
+    # C500 SDPA drops CLIP's causal mask for these FP16 text encoders.
+    from types import MethodType
+
+    from transformers.models.clip.modeling_clip import CLIPAttention
+
+    for layer in text_encoder.text_model.encoder.layers:
+        attention = layer.self_attn
+        attention.forward = MethodType(CLIPAttention.forward, attention)
