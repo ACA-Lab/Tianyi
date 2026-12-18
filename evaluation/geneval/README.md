@@ -4837,3 +4837,13 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model explicit_freedom_wai
 ```
+
+### lexa862 FLUX LoRA on MetaX C500
+
+The [lexa862 FLUX LoRA runner](../../tianyi/platforms/MUXI_C500/lexa862_flux_lora/README.md)
+uses 28 FlowMatch Euler steps at 1024 × 1024 with guidance 3.5.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lexa862_flux_lora
+```
