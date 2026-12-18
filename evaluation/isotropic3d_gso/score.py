@@ -40,9 +40,10 @@ def read_turntable(path):
 
 @torch.inference_mode()
 def features(model, images):
+    device = next(model.parameters()).device
     return np.stack(
         [
-            model(TRANSFORM(image).unsqueeze(0).cuda())
+            model(TRANSFORM(image).unsqueeze(0).to(device))
             .flatten(1)
             .float()
             .cpu()
@@ -61,7 +62,7 @@ def off_diagonal_mean(matrix):
     return (matrix.sum() - np.trace(matrix)) / (count * (count - 1))
 
 
-def main():
+def main(device="cuda"):
     output = Path("/outputs")
     generated = read_turntable(output / "generated/turntable.mp4")
     with (
@@ -69,8 +70,8 @@ def main():
         Image.open(output / "fixture/target_03.png") as second,
     ):
         reference = [first.convert("RGB"), second.convert("RGB")]
-    weights = Inception_V3_Weights.IMAGENET1K_V1.get_state_dict(
-        progress=True, check_hash=True
+    weights = torch.hub.load_state_dict_from_url(
+        Inception_V3_Weights.IMAGENET1K_V1.url, progress=True, check_hash=True
     )
     model = inception_v3(
         weights=None, aux_logits=False, transform_input=False, init_weights=False
@@ -83,7 +84,7 @@ def main():
         }
     )
     model.fc = torch.nn.Identity()
-    model.eval().cuda()
+    model.eval().to(device)
     real = features(model, reference)
     fake = features(model, generated)
     kid = (
