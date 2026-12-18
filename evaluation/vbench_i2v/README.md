@@ -1443,3 +1443,14 @@ a native refusal for fixture 014 at seed 56. The C500 CPU scorer checks
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_predict2_2b_i2v
 ```
+
+### Aisha Wan 2.2 Nursing on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/aisha_wan22_nursing/README.md#inference).
+The runner uses both noise adapters and seeds 42–56 for the 15 reference
+images. The CPU judges score the 17-frame clips and save the ten dimension
+scores in `outputs/aisha_wan22_nursing/vbench-i2v15-muxic500/vbench_metrics.json`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model aisha_wan22_nursing
+```
