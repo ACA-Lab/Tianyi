@@ -1,0 +1,25 @@
+--- a/skyreels_v2_infer/modules/attention.py
++++ b/skyreels_v2_infer/modules/attention.py
+@@ -4,2 +4 @@
+-try:
+-    import flash_attn_interface
++import flash_attn
+@@ -7,12 +6,2 @@
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-import warnings
++FLASH_ATTN_2_AVAILABLE = True
++FLASH_ATTN_3_AVAILABLE = False
+@@ -98 +86,0 @@
+-    torch.cuda.nvtx.range_push(f"{list(q.shape)}-{list(k.shape)}-{list(v.shape)}-{q.dtype}-{k.dtype}-{v.dtype}")
+@@ -140 +127,0 @@
+-    torch.cuda.nvtx.range_pop()

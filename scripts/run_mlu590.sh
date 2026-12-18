@@ -2891,6 +2891,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/skyreels-v2-df:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
         shift
         ;;
+    --skyreels-v2-i2v-14b)
+        source_dir=/opt/tianyi/skyreels-v2-offload
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e OMP_NUM_THREADS=16 -e MKL_NUM_THREADS=16
+            -e TIANYI_SKYREELS_ROOT="$source_dir" -e TRITON_CACHE_DIR=/tmp/triton
+            -e PYTHONPATH="$source_dir:/opt/tianyi/video-encoder:/opt/tianyi/vace-preview/deps:/workspace")
+        shift
+        ;;
     --skyreels-v2-i2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1

@@ -4048,6 +4048,15 @@ RUN --mount=type=bind,source=skyreels/sdpa.patch,target=/tmp/skyreels-sdpa.patch
     && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-sdpa.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-i2v.patch
 
+RUN --mount=type=bind,source=skyreels/load-shards.patch,target=/tmp/shards.patch \
+    --mount=type=bind,source=skyreels/i2v-offload.patch,target=/tmp/offload.patch \
+    --mount=type=bind,source=skyreels-v2-fa2_MLU590.patch,target=/tmp/fa2.patch \
+    root=/opt/tianyi/skyreels-v2-offload \
+    && cp -a /opt/tianyi/skyreels-v2 "$root" \
+    && sed 's/torch.cuda.empty_cache()/torch.mlu.empty_cache()/g' /tmp/shards.patch | patch --fuzz=0 -d "$root" -p1 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/offload.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fa2.patch
+
 RUN --mount=type=bind,source=skyreels-v2-diffusers_MLU590.patch,target=/tmp/skyreels-diffusers.patch \
     root=/opt/tianyi/skyreels-v2-diffusers && mkdir -p "$root" \
     && cp -al /opt/tianyi/krea2-raw/diffusers* "$root/" \
