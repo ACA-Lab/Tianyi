@@ -10,6 +10,15 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --open-sora-plan)
+        deps=/opt/tianyi/open-sora-plan-v13:/opt/tianyi/video-encoder:/opt/tianyi/flux-layout
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e RAYON_NUM_THREADS=8
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=$deps:/opt/tianyi/sana-video-native/720p:/opt/tianyi/diffusers039-text:/workspace)
+        shift
+        ;;
     --shine-shuttle)
         deps=/opt/tianyi/video-encoder:/opt/tianyi/flux-layout:/opt/tianyi/sana-video-native/720p
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

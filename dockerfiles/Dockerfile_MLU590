@@ -6113,3 +6113,13 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/i1-seed.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/i1.patch \
     && ln -s /opt/tianyi/longcat-video/deps/diffusers* /opt/tianyi/longcat-video/deps/peft* "$root/"
+
+ARG OPEN_SORA_PLAN_V13_REVISION=c41050ae06ef35dd9da531d29431dbea6e53a9d9
+COPY opensora-plan_MLU590.patch /tmp/
+RUN root=/opt/tianyi/open-sora-plan-v13 \
+    && source="Open-Sora-Plan-$OPEN_SORA_PLAN_V13_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/Open-Sora-Plan/tar.gz/$OPEN_SORA_PLAN_V13_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/opensora" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora-plan_MLU590.patch \
+    && rm /tmp/opensora-plan_MLU590.patch
