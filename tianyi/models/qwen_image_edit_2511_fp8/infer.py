@@ -12,7 +12,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_edit_encoder import load_encoder
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     weights = Path(hf_hub_download(**config["checkpoint"]))
     components = ("processor", "scheduler", "text_encoder", "tokenizer", "vae")
     base = Path(
@@ -41,7 +41,10 @@ def load_pipeline(config):
             torch_dtype=torch.bfloat16,
             local_files_only=True,
         )
-    pipe.enable_sequential_cpu_offload()
+    if device is None:
+        pipe.enable_sequential_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 
