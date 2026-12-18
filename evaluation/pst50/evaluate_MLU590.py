@@ -7,7 +7,11 @@ from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODELS = ("qwen_2511_color_grade_transfer", "qwen_light_migration")
+MODELS = (
+    "qwen_2511_color_grade_transfer",
+    "qwen_2511_style_transfer",
+    "qwen_light_migration",
+)
 
 
 def main():
@@ -26,6 +30,17 @@ def main():
     launcher = ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh"
     run([container, "-m", "evaluation.pst50._benchmark", "50", settings])
     run([launcher, "--requests", "/outputs/requests.jsonl"])
+    if args.model == "qwen_2511_style_transfer":
+        run(
+            [
+                container,
+                "--imgedit-stock-457",
+                "-m",
+                "evaluation.imgedit._judge_MLU590",
+                "--slow-image-processor",
+            ]
+        )
+        return
     if args.model == "qwen_light_migration":
         run(
             [
