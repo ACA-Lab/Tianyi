@@ -29,6 +29,7 @@
       "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
     }
   ],
+  "custom_nodes": "sulphur_2_base/custom_nodes",
   "server_args": [
     "--disable-cuda-malloc",
     "--async-offload",

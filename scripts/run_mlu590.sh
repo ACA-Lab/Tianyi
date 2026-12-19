@@ -4593,7 +4593,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-ltx-10eros|--comfy-ltx-quants|--comfy-hunyuan-rapid|--comfy-sulphur|--comfy-ltx-storyboard)
+    --comfy-ltx-10eros|--comfy-ltx-quants|--comfy-hunyuan-rapid|--comfy-sulphur|--comfy-sulphur-base|--comfy-ltx-storyboard)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
@@ -4604,6 +4604,8 @@ case "${1:-}" in
             runtime+=(-e TIANYI_MLU_LTX_QUANTS=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
         elif [ "$1" = --comfy-ltx-storyboard ]; then
             runtime+=(-e TIANYI_MLU_LTX_ROPE=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        elif [ "$1" = --comfy-sulphur-base ]; then
+            runtime+=(-e TIANYI_MLU_LTX_CNNL_TF32=0)
         elif [ "$1" = --comfy-sulphur ]; then
             runtime+=(-e TIANYI_MLU_SULPHUR=1 -e TIANYI_MLU_LTX_CNNL_TF32=0)
         elif [ "$1" = --comfy-hunyuan-rapid ]; then

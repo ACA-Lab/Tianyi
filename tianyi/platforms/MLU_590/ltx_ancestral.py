@@ -34,10 +34,8 @@ def install_sampler(draw_noise=normal_noise, *, name="sample_euler_ancestral_cfg
     setattr(sampling, name, sample_with_noise)
 
 
-def install_gguf_sampler(draw_noise=normal_noise):
+def install_flow_schedule():
     from comfy.model_sampling import CONST
-
-    from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
 
     half_log_snr = sampling.sigma_to_half_log_snr
 
@@ -47,5 +45,11 @@ def install_gguf_sampler(draw_noise=normal_noise):
         return half_log_snr(sigma, model_sampling)
 
     sampling.sigma_to_half_log_snr = sigma_to_half_log_snr
+
+
+def install_gguf_sampler(draw_noise=normal_noise):
+    from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
+
+    install_flow_schedule()
     enable_reflection_pad()
     install_sampler(draw_noise)
