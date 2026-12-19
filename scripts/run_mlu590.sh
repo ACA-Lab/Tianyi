@@ -5193,7 +5193,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-klein-base-9b-nvfp4:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
-    --comfy-sd15|--comfy-klein-9b-fp8|--comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)
+    --comfy-sd15|--comfy-klein-9b-fp8|--comfy-klein-kv-fp8|--comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)
         deps=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx
         if [ "$1" = --comfy-blitz-head-swap ]; then
             deps=/opt/tianyi/puffin/deps
@@ -5204,11 +5204,13 @@ case "${1:-}" in
             -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e PYTHONPATH="$deps:/opt/ComfyUI-LTX:/workspace")
-        if [[ "$1" == --comfy-flux2-edit || "$1" == --comfy-klein-9b-fp8 ]]; then
+        if [[ "$1" == --comfy-flux2-edit || "$1" == --comfy-klein-9b-fp8 || "$1" == --comfy-klein-kv-fp8 ]]; then
             runtime+=(-e TIANYI_MLU_FLUX2_EDIT=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         fi
         if [ "$1" = --comfy-klein-9b-fp8 ]; then
             runtime+=(-e TIANYI_MLU_KLEIN_FP8=1 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        elif [ "$1" = --comfy-klein-kv-fp8 ]; then
+            runtime+=(-e TIANYI_MLU_KLEIN_KV_FP8=1 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
         fi
         shift
         ;;

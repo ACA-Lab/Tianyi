@@ -13,10 +13,12 @@
 +    if (flux_gguf or neta_lumina) and is_mlu() and (device is None or is_device_type(device, "mlu")):
 --- a/comfy/text_encoders/llama.py
 +++ b/comfy/text_encoders/llama.py
-@@ -516,0 +517,10 @@
+@@ -516,0 +517,12 @@
 +    target = torch.device(device) if device is not None else position_ids.device
-+    if target.type == "mlu" and os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1":
-+        # Keep the Gemma rotary tables in FP32 while avoiding MLU scalar power.
++    if target.type == "mlu" and (
++        os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1" or os.environ.get("TIANYI_MLU_KLEIN_KV_FP8") == "1"
++    ):
++        # Compute Gemma and Qwen rotary tables in FP32 on the host.
 +        tables = precompute_freqs_cis(
 +            head_dim, position_ids.cpu(), theta, rope_scale, rope_dims, "cpu", interleaved_mrope
 +        )

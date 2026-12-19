@@ -9,10 +9,10 @@
          comfy.model_management.flux2_edit and pos.device.type == "mlu"
 --- a/comfy/text_encoders/llama.py
 +++ b/comfy/text_encoders/llama.py
-@@ -546,4 +546,6 @@
-         ):
-             base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
-+        if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1":
-+            base = torch.as_tensor(t, dtype=exponent.dtype, device=exponent.device)
-         inv_freq = 1.0 / (base ** exponent)
+@@ -553,4 +553,6 @@
+             if flux2_qwen:
+                 base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
++            if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1":
++                base = torch.as_tensor(t, dtype=exponent.dtype, device=exponent.device)
+             inv_freq = 1.0 / (base ** exponent)
          if table_device != device:

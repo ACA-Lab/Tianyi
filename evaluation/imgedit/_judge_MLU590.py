@@ -56,10 +56,10 @@ def main():
         judge(output, prepare_model=prepare, processor_options=processor_options)
         return
 
+    loader = load_slow_image_processor if args.slow_image_processor else None
     if os.environ.get("TIANYI_IMGEDIT_STOCK") == "1":
         if os.environ.get("TIANYI_IMGEDIT_PRECISION") == "1":
             set_precision()
-        loader = load_slow_image_processor if args.slow_image_processor else None
         judge(output, processor_options=processor_options, processor_loader=loader)
         return
 
@@ -89,7 +89,10 @@ def main():
     if os.environ.get("TIANYI_IMGEDIT_FAST") != "1":
         set_precision()
     judge(
-        output, prepare_model=move_rotary_buffers, processor_options=processor_options
+        output,
+        prepare_model=move_rotary_buffers,
+        processor_options=processor_options,
+        processor_loader=loader,
     )
 
 

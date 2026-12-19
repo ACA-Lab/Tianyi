@@ -50,10 +50,10 @@
          exponent = theta_numerator / head_dim
          base = t
          if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
-@@ -540,6 +546,8 @@
-         ):
-             base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
-         inv_freq = 1.0 / (base ** exponent)
+@@ -547,6 +553,8 @@
+             if flux2_qwen:
+                 base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
+             inv_freq = 1.0 / (base ** exponent)
 +        if table_device != device:
 +            inv_freq = inv_freq.to(device)
  
