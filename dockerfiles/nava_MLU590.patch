@@ -1,0 +1,515 @@
+--- a/NAVA_FP8/fp8_linear.py
++++ b/NAVA_FP8/fp8_linear.py
+@@ -70,0 +71,4 @@
++    def _apply(self, *args, **kwargs):
++        self._frozen = None
++        return super()._apply(*args, **kwargs)
++
+@@ -72,4 +76,2 @@
+-        # Dequantize weight into the activation dtype, then standard matmul.
+-        # weight: [out, in] fp8 ; weight_scale: [out] bf16
+-        # Result: [out, in] in x.dtype
+-        w = self.weight.to(x.dtype) * self.weight_scale.to(x.dtype).unsqueeze(1)
++        from .mlu_fp8_decode import decode_e4m3fn
++
+@@ -77 +79,15 @@
+-        return F.linear(x, w, bias)
++        eligible = not torch.is_grad_enabled() and x.device == self.weight.device
++        key = (self.weight.data_ptr(), self.weight_scale.data_ptr(), x.device, x.dtype)
++        cached = getattr(self, "_frozen", None)
++        if eligible and cached is not None and cached[0] == key:
++            return F.linear(x, cached[1], bias)
++
++        if self.weight.device.type == "mlu":
++            weight = decode_e4m3fn(self.weight, x.dtype)
++        else:
++            weight = self.weight.to(x.dtype)
++        weight = weight * self.weight_scale.to(x.dtype).unsqueeze(1)
++        # Reserve 16 GiB for activations and VAE decoding.
++        if eligible and (x.device.type != "mlu" or torch.mlu.mem_get_info()[0] > 16 << 30):
++            self._frozen = (key, weight)
++        return F.linear(x, weight, bias)
+@@ -83,0 +100 @@
++
+--- /dev/null
++++ b/NAVA_FP8/mlu_fp8_decode.py
+@@ -0,0 +1,25 @@
++"""Transport E4M3FN values on MLU while retaining the original activation dtype."""
++
++import torch
++
++
++_CODEBOOKS: dict[torch.device, torch.Tensor] = {}
++
++
++def decode_e4m3fn(weight: torch.Tensor, dtype: torch.dtype) -> torch.Tensor:
++    if weight.device.type != "mlu" or weight.dtype != torch.float8_e4m3fn:
++        raise ValueError("native FP8 decode expects an MLU E4M3FN weight")
++    if dtype not in (torch.bfloat16, torch.float16, torch.float32):
++        raise ValueError(f"unsupported NAVA activation dtype: {dtype}")
++
++    codebook = _CODEBOOKS.get(weight.device)
++    if codebook is None:
++        # Build the 256-entry E4M3FN table once per device.
++        # The MLU looks up weights before applying row scales.
++        codes = torch.arange(256, device="cpu", dtype=torch.uint8)
++        codebook = codes.view(torch.float8_e4m3fn).to(torch.float32).to(weight.device)
++        _CODEBOOKS[weight.device] = codebook
++
++    indices = weight.contiguous().view(torch.uint8).reshape(-1).long()
++    decoded = codebook[indices].reshape(weight.shape)
++    return decoded.to(dtype=dtype)
+--- a/inference_nava.py
++++ b/inference_nava.py
+@@ -10,0 +11 @@
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -55 +56 @@
+-        length = torch.tensor([len(data)], dtype=torch.long, device="cuda")
++        length = torch.tensor([len(data)], dtype=torch.long, device="mlu")
+@@ -58 +59 @@
+-        length = torch.tensor([0], dtype=torch.long, device="cuda")
++        length = torch.tensor([0], dtype=torch.long, device="mlu")
+@@ -62 +63 @@
+-        tensor = torch.tensor(list(data), dtype=torch.uint8, device="cuda")
++        tensor = torch.tensor(list(data), dtype=torch.uint8, device="mlu")
+@@ -64 +65 @@
+-        tensor = torch.empty(n, dtype=torch.uint8, device="cuda")
++        tensor = torch.empty(n, dtype=torch.uint8, device="mlu")
+@@ -82 +83 @@
+-    def __init__(self, model_path: str, device: str = "cuda:0"):
++    def __init__(self, model_path: str, device: str = "mlu:0"):
+@@ -106 +107 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -184 +185 @@
+-    def __init__(self, model_path: str, device: str = "cuda:0"):
++    def __init__(self, model_path: str, device: str = "mlu:0"):
+@@ -210 +211 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -300 +301 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -308 +309 @@
+-    xfer_stream = torch.cuda.Stream(device=device)
++    xfer_stream = torch.mlu.Stream(device=device)
+@@ -315 +316 @@
+-                if not p.data.is_cuda:
++                if p.data.device.type != "mlu":
+@@ -324 +325 @@
+-        with torch.cuda.stream(xfer_stream):
++        with torch.mlu.stream(xfer_stream):
+@@ -339 +340 @@
+-                if p.data.is_cuda:
++                if p.data.device.type == "mlu":
+@@ -344 +345 @@
+-    torch.cuda.current_stream().wait_stream(xfer_stream)
++    torch.mlu.current_stream().wait_stream(xfer_stream)
+@@ -354 +355 @@
+-                if first_param is not None and not first_param.data.is_cuda:
++                if first_param is not None and not (first_param.data.device.type == "mlu"):
+@@ -360 +361 @@
+-                    torch.cuda.current_stream().wait_stream(xfer_stream)
++                    torch.mlu.current_stream().wait_stream(xfer_stream)
+@@ -364 +365 @@
+-                    torch.cuda.current_stream().wait_stream(xfer_stream)
++                    torch.mlu.current_stream().wait_stream(xfer_stream)
+@@ -380 +381 @@
+-        torch.cuda.set_device(local_rank)
++        torch.mlu.set_device(local_rank)
+@@ -389,2 +390,2 @@
+-            torch.cuda.synchronize()
+-            torch.cuda.empty_cache()
++            torch.mlu.synchronize()
++            torch.mlu.empty_cache()
+@@ -536 +537 @@
+-    device = torch.device(f"cuda:{local_rank}" if torch.cuda.is_available() else "cpu")
++    device = torch.device(f"mlu:{local_rank}" if torch.mlu.is_available() else "cpu")
+@@ -542 +543 @@
+-        rewriter = PromptRewriter(model_path=args.rewrite_model, device=f"cuda:{local_rank}")
++        rewriter = PromptRewriter(model_path=args.rewrite_model, device=f"mlu:{local_rank}")
+@@ -545 +546 @@
+-            captioner = ImageCaptioner(model_path=args.vl_model, device=f"cuda:{local_rank}")
++            captioner = ImageCaptioner(model_path=args.vl_model, device=f"mlu:{local_rank}")
+@@ -663 +664 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -771 +772 @@
+-    amp_ctx = torch.autocast(device_type="cuda", dtype=dtype)
++    amp_ctx = torch.autocast(device_type="mlu", dtype=dtype)
+@@ -846 +847 @@
+-                                _cuda_rng = torch.cuda.get_rng_state(device)
++                                _cuda_rng = torch.mlu.get_rng_state(device)
+@@ -862 +863 @@
+-                                torch.cuda.set_rng_state(_cuda_rng, device)
++                                torch.mlu.set_rng_state(_cuda_rng, device)
+@@ -1011,2 +1012,2 @@
+-            torch.cuda.synchronize()
+-            torch.cuda.empty_cache()
++            torch.mlu.synchronize()
++            torch.mlu.empty_cache()
+@@ -1020,0 +1022 @@
++    set_precision()
+--- a/nava_src/model_nava.py
++++ b/nava_src/model_nava.py
+@@ -209 +209 @@
+-    @torch.autocast(device_type="cuda", dtype=torch.bfloat16)
++    @torch.autocast(device_type="mlu", dtype=torch.bfloat16)
+@@ -357 +357 @@
+-    @torch.autocast(device_type="cuda", dtype=torch.bfloat16)
++    @torch.autocast(device_type="mlu", dtype=torch.bfloat16)
+--- a/nava_src/models/nava/distributed_comms/communications.py
++++ b/nava_src/models/nava/distributed_comms/communications.py
+@@ -56 +56 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -87 +87 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/nava_src/models/nava/distributed_comms/distributed/xdit_context_parallel.py
++++ b/nava_src/models/nava/distributed_comms/distributed/xdit_context_parallel.py
+@@ -3 +3 @@
+-import torch.cuda.amp as amp
++import torch.amp as amp
+--- a/nava_src/models/nava/distributed_comms/util.py
++++ b/nava_src/models/nava/distributed_comms/util.py
+@@ -32 +32 @@
+-    return torch.device("cuda", get_local_rank())
++    return torch.device("mlu", get_local_rank())
+--- a/nava_src/models/nava/modules/attention.py
++++ b/nava_src/models/nava/modules/attention.py
+@@ -25,0 +26,10 @@
++def _require_mlu_flash_attention():
++    import flash_attn_2_bang
++    from flash_attn import flash_attn_interface as backend
++
++    if (not FLASH_ATTN_2_AVAILABLE
++            or backend.flash_attn_bang is not flash_attn_2_bang
++            or not callable(flash_attn_2_bang.varlen_fwd)):
++        raise RuntimeError("NAVA requires the native Cambricon FlashAttention 2 varlen operator")
++
++
+@@ -56 +66,5 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type in ('cuda', 'mlu') and q.size(-1) <= 256
++    if q.device.type == 'mlu':
++        if k.device != q.device or v.device != q.device:
++            raise ValueError("NAVA FlashAttention requires one device for Q, K and V")
++        _require_mlu_flash_attention()
+--- a/nava_src/models/nava/modules/clip.py
++++ b/nava_src/models/nava/modules/clip.py
+@@ -543 +543 @@
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.amp.autocast(dtype=self.dtype):
+--- a/nava_src/models/nava/modules/fusion.py
++++ b/nava_src/models/nava/modules/fusion.py
+@@ -129 +129 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -156 +156 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -170 +170 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -175 +175 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -189 +189 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -408 +408 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast('mlu', dtype=torch.bfloat16):
+--- a/nava_src/models/nava/modules/model.py
++++ b/nava_src/models/nava/modules/model.py
+@@ -25 +25,2 @@
+-    # preprocess
++    # Compute the sinusoidal embedding in FP64 on CPU.
++    # The caller casts it before the MLU projection.
+@@ -28 +29 @@
+-    position = position.type(torch.float64)
++    position = position.detach().cpu().type(torch.float64)
+@@ -30 +30,0 @@
+-    # calculation
+@@ -37 +37 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -47 +47 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -48,0 +49,4 @@
++    output_device = x.device
++    if x.device.type == "mlu":
++        x = x.detach().cpu()
++        freqs = freqs.detach().cpu()
+@@ -70 +74,2 @@
+-    return torch.stack(output).bfloat16()
++    result = torch.stack(output).bfloat16()
++    return result.to(output_device) if output_device.type == "mlu" else result
+@@ -72 +77 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -73,0 +79,4 @@
++    output_device = x.device
++    if x.device.type == "mlu":
++        x = x.detach().cpu()
++        freqs = freqs.detach().cpu()
+@@ -100 +109,2 @@
+-    return torch.stack(output).bfloat16()
++    result = torch.stack(output).bfloat16()
++    return result.to(output_device) if output_device.type == "mlu" else result
+@@ -102 +112 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -103,0 +114,4 @@
++    output_device = x.device
++    if x.device.type == "mlu":
++        x = x.detach().cpu()
++        freqs = freqs.detach().cpu()
+@@ -127 +141,2 @@
+-    return torch.stack(output).bfloat16()
++    result = torch.stack(output).bfloat16()
++    return result.to(output_device) if output_device.type == "mlu" else result
+@@ -129 +144 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -481 +496 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -489 +504 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -497 +512 @@
+-            with amp.autocast('cuda', dtype=torch.bfloat16):
++            with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -529 +544 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -816 +831 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -821 +836 @@
+-                                        t).unflatten(0, (bt, seq_len)).bfloat16())
++                                        t).unflatten(0, (bt, seq_len)).bfloat16().to(device=t.device))
+--- a/nava_src/models/nava/modules/model_mm.py
++++ b/nava_src/models/nava/modules/model_mm.py
+@@ -3,0 +4,2 @@
++from tianyi.platforms.MLU_590.wan_rotary import cached_rotation
++
+@@ -25 +27,2 @@
+-    # preprocess
++    # Compute the sinusoidal embedding in FP64 on CPU.
++    # The caller casts it before the MLU projection.
+@@ -28 +31 @@
+-    position = position.type(torch.float64)
++    position = position.detach().cpu().type(torch.float64)
+@@ -30 +32,0 @@
+-    # calculation
+@@ -37 +39 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -47 +49 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -57 +59 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -58,0 +61,4 @@
++    output_device = x.device
++    if x.device.type == "mlu":
++        x = x.detach().cpu()
++        freqs = freqs.detach().cpu()
+@@ -80 +86,2 @@
+-    return torch.stack(output).bfloat16()
++    result = torch.stack(output).bfloat16()
++    return result.to(output_device) if output_device.type == "mlu" else result
+@@ -82,3 +89 @@
+-@amp.autocast('cuda', enabled=False)
+-def rope_apply_3d(x, grid_sizes, freqs):
+-    n, c = x.size(2), x.size(3) // 2
++rope_apply_3d = cached_rotation()
+@@ -86,2 +90,0 @@
+-    # split freqs
+-    freqs = freqs.split([c - 2 * (c // 3), c // 3, c // 3], dim=1)
+@@ -89,22 +91,0 @@
+-    # loop over samples
+-    output = []
+-    for i, (f, h, w) in enumerate(grid_sizes.tolist()):
+-        seq_len = f * h * w
+-
+-        # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
+-        freqs_i = torch.cat([
+-            freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-            freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-            freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ],
+-                            dim=-1).reshape(seq_len, 1, -1)
+-
+-        # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
+-
+-        # append to collection
+-        output.append(x_i)
+-    return torch.stack(output).bfloat16()
+@@ -112 +92 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -113,0 +94,4 @@
++    output_device = x.device
++    if x.device.type == "mlu":
++        x = x.detach().cpu()
++        freqs = freqs.detach().cpu()
+@@ -137 +121,2 @@
+-    return torch.stack(output).bfloat16()
++    result = torch.stack(output).bfloat16()
++    return result.to(output_device) if output_device.type == "mlu" else result
+@@ -139 +124 @@
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('mlu', enabled=False)
+@@ -894 +879 @@
+-            with amp.autocast('cuda', dtype=torch.bfloat16):
++            with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -901 +886 @@
+-            with amp.autocast('cuda', dtype=torch.bfloat16):
++            with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -915 +900 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -933 +918 @@
+-                with amp.autocast('cuda', dtype=torch.bfloat16):
++                with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -941 +926 @@
+-                with amp.autocast('cuda', dtype=torch.bfloat16):
++                with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1053 +1038 @@
+-            with amp.autocast('cuda', dtype=torch.bfloat16):
++            with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1061 +1046 @@
+-                with amp.autocast('cuda', dtype=torch.bfloat16):
++                with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1068 +1053 @@
+-                with amp.autocast('cuda', dtype=torch.bfloat16):
++                with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1085 +1070 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1093 +1078 @@
+-            with amp.autocast('cuda', dtype=torch.bfloat16):
++            with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1125 +1110 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1427,3 +1412,2 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+-            self.freqs_audio = self.freqs_audio.to(device)
++        # Keep complex128 RoPE tables on CPU. The rotation returns
++        # BF16 activations to the MLU.
+@@ -1467 +1451 @@
+-        with amp.autocast('cuda', dtype=torch.bfloat16):
++        with amp.autocast('mlu', dtype=torch.bfloat16):
+@@ -1472 +1456 @@
+-                                        t).unflatten(0, (bt, seq_len)).bfloat16())
++                                        t).unflatten(0, (bt, seq_len)).bfloat16().to(device=t.device))
+--- a/nava_src/models/nava/modules/t5.py
++++ b/nava_src/models/nava/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device="mlu:0",
+--- a/nava_src/models/nava/modules/vae.py
++++ b/nava_src/models/nava/modules/vae.py
+@@ -649 +649 @@
+-                 device="cuda"):
++                 device="mlu"):
+@@ -675 +675 @@
+-        with amp.autocast('cuda', dtype=self.dtype):
++        with amp.autocast('mlu', dtype=self.dtype):
+@@ -682 +682 @@
+-        with amp.autocast('cuda', dtype=self.dtype):
++        with amp.autocast('mlu', dtype=self.dtype):
+@@ -691 +691 @@
+-        with amp.autocast('cuda', dtype=self.dtype):
++        with amp.autocast('mlu', dtype=self.dtype):
+@@ -696 +696 @@
+-        with amp.autocast('cuda', dtype=self.dtype):
++        with amp.autocast('mlu', dtype=self.dtype):
+@@ -701 +701 @@
+-        with amp.autocast('cuda', dtype=self.dtype):
++        with amp.autocast('mlu', dtype=self.dtype):
+--- a/nava_src/models/nava/modules/vae2_2.py
++++ b/nava_src/models/nava/modules/vae2_2.py
+@@ -900 +900 @@
+-        device="cuda",
++        device="mlu",
+@@ -1034 +1034 @@
+-            with amp.autocast('cuda', dtype=self.dtype):
++            with amp.autocast('mlu', dtype=self.dtype):
+@@ -1048 +1048 @@
+-            with amp.autocast('cuda', dtype=self.dtype):
++            with amp.autocast('mlu', dtype=self.dtype):
+@@ -1104 +1104 @@
+-            with amp.autocast("cuda", dtype=self.dtype):
++            with amp.autocast("mlu", dtype=self.dtype):
+@@ -1130 +1130 @@
+-            with amp.autocast('cuda', dtype=self.dtype):
++            with amp.autocast('mlu', dtype=self.dtype):
+@@ -1141 +1141 @@
+-            with amp.autocast('cuda', dtype=self.dtype):
++            with amp.autocast('mlu', dtype=self.dtype):
+--- a/nava_src/models/nava/utils/fm_solvers_unipc.py
++++ b/nava_src/models/nava/utils/fm_solvers_unipc.py
+@@ -19,0 +20,5 @@
++def solve_small(matrix, rhs):
++    # UniPC only needs a linear solve for its 2x2 and 3x3 coefficient matrices.
++    return torch.linalg.solve(matrix.cpu(), rhs.cpu()).to(matrix.device)
++
++
+@@ -461 +466 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1],
++                rhos_p = solve_small(R[:-1, :-1],
+@@ -607 +612 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = solve_small(R, b).to(device).to(x.dtype)
+@@ -800,0 +806 @@
++
+--- a/nava_src/models/nava/utils/utils.py
++++ b/nava_src/models/nava/utils/utils.py
+@@ -32 +32 @@
+-    if torch.cuda.is_available() and getattr(args, "local_rank", -1) >= 0:
++    if torch.mlu.is_available() and getattr(args, "local_rank", -1) >= 0:
+@@ -34 +34 @@
+-            torch.cuda.set_device(args.local_rank % torch.cuda.device_count())
++            torch.mlu.set_device(args.local_rank % torch.mlu.device_count())
+--- a/nava_src/pipeline_nava.py
++++ b/nava_src/pipeline_nava.py
+@@ -398 +398 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -560 +560 @@
+-                        if p.data.is_cuda:
++                        if p.data.device.type == "mlu":
+@@ -564 +564 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/nava_src/utils/common.py
++++ b/nava_src/utils/common.py
+@@ -6 +6 @@
+-    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
++    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.mlu.manual_seed_all(seed)
+@@ -12 +12 @@
+-    return torch.bfloat16 if use_bf16 and torch.cuda.is_available() else torch.float16
++    return torch.bfloat16 if use_bf16 and torch.mlu.is_available() else torch.float16
+--- a/nava_src/vae/local_audio_vae.py
++++ b/nava_src/vae/local_audio_vae.py
+@@ -124 +124 @@
+-def init_ltx_vae(ckpt_dir, device="cuda"):
++def init_ltx_vae(ckpt_dir, device="mlu"):
+--- a/nava_src/vendor/ltx_core/loader/single_gpu_model_builder.py
++++ b/nava_src/vendor/ltx_core/loader/single_gpu_model_builder.py
+@@ -87 +87 @@
+-        device = torch.device("cuda") if device is None else device
++        device = torch.device("mlu") if device is None else device

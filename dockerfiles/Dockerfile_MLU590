@@ -6374,3 +6374,15 @@ RUN --mount=type=bind,source=video-sources.env,target=/tmp/krea.env \
     && "$MLU_PYTHON" -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download("krea/krea-realtime-video", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=["*.py", "modular_config.json", "modular_model_index.json", "README.md"])' "$KREA_MODULAR_REVISION" "$root" \
     && rm -rf "$root/.cache" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/krea-modular.patch
+
+ARG NAVA_REVISION=168117080cd5a5142b94c2cea9dc4719bc5c27ca
+RUN --mount=type=bind,source=nava-a100.patch,target=/tmp/nava-a100.patch \
+    --mount=type=bind,source=nava_MLU590.patch,target=/tmp/nava-mlu.patch \
+    root=/opt/tianyi/nava && source="NAVA-$NAVA_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ernie-research/NAVA/tar.gz/$NAVA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/inference_nava.py" "$source/nava_src" "$source/NAVA_FP8" "$source/pe_src" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nava-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nava-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==17.1.0 ftfy==6.3.1 timm==1.0.12 scipy==1.14.1 sentencepiece==0.2.0
