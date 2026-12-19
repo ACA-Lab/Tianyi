@@ -1,5 +1,6 @@
 """Score identity cosine with FacexLib IR-SE50 and the frozen SCRFD settings."""
 
+import argparse
 import json
 from pathlib import Path
 from statistics import mean
@@ -16,9 +17,9 @@ from tianyi.models.arc2face.face_analysis import largest_face, load_detector
 from tianyi.models.facexlib_weights import arcface_weights
 
 
-def load_scorer():
+def load_scorer(device):
     path = arcface_weights()
-    model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se").cuda().eval()
+    model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se").to(device).eval()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model
 
@@ -26,7 +27,9 @@ def load_scorer():
 def feature(model, image, faces):
     aligned = norm_crop(image, landmark=largest_face(faces).kps, image_size=112)
     tensor = torch.from_numpy(aligned.astype(np.float32)).permute(2, 0, 1)[None]
-    return F.normalize(model(((tensor - 127.5) / 127.5).cuda()), dim=1)
+    return F.normalize(
+        model(((tensor - 127.5) / 127.5).to(next(model.parameters()).device)), dim=1
+    )
 
 
 @torch.inference_mode()
@@ -50,13 +53,16 @@ def score_pair(model, detector, request):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
+    args = parser.parse_args()
     root = Path("/outputs")
     requests = [
         json.loads(line) for line in (root / "requests.jsonl").read_text().splitlines()
     ]
-    model = load_scorer()
+    model = load_scorer(args.device)
     with TemporaryDirectory(prefix="arc2face-score-") as directory:
-        detector = load_detector(Path(directory))
+        detector = load_detector(Path(directory), device=args.device)
         rows = [
             {**request, **score_pair(model, detector, request)} for request in requests
         ]

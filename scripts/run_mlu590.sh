@@ -5659,6 +5659,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/instantid:/opt/tianyi/diffusers039-text:/opt/tianyi/liveportrait/deps:/workspace)
         shift
         ;;
+    --arc2face|--arc2face-score)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python -e NO_ALBUMENTATIONS_UPDATE=1)
+        if [ "$1" = --arc2face-score ]; then
+            devices=()
+            runtime+=(-e OMP_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2
+                -e PYTHONPATH=/opt/tianyi/facexlib:/opt/tianyi/liveportrait/deps:/workspace)
+        else
+            devices+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr)
+            runtime+=(-e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e PYTHONPATH=/opt/tianyi/instantx-flux-ip-adapter:/opt/tianyi/svd-xt-onnx:/opt/tianyi/sculpt4d/deps:/workspace)
+        fi
+        shift
+        ;;
     --photomaker-v1)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e OMP_NUM_THREADS=4
