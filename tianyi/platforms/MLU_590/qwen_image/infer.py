@@ -41,7 +41,7 @@ def install_rotary(embedder):
     transformer_qwenimage.ROPE_PER_DEVICE["mlu"] = apply_rotary
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, num_threads=8):
     sys.modules.setdefault("transformer_engine", None)
 
     import accelerate.hooks
@@ -49,7 +49,7 @@ def load_pipeline(config):
     from huggingface_hub import snapshot_download
 
     torch.mlu.set_device(0)
-    torch.set_num_threads(8)
+    torch.set_num_threads(num_threads)
     set_precision()
     source = snapshot_download(**config["checkpoint"])
     pipe = DiffusionPipeline.from_pretrained(
