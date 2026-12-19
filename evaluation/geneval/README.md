@@ -2560,6 +2560,28 @@ python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
 python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
 ```
 
+#### XLabs FLUX IP-Adapter
+
+For `xlabs_flux_ip_adapter`, the A100 preset also has only 100 references.
+After the [full C500 run](#xlabs-flux-ip-adapter-on-metax-c500), copy
+`requests.jsonl`, `references/` and `images/*/metadata.jsonl` from
+`outputs/xlabs_flux_ip_adapter/geneval553_muxic500/` into a fresh
+`outputs/xlabs_flux_ip_adapter/a100/` on A100. Preserve the directory
+structure so each seed uses the same reference image.
+
+```bash
+TIANYI_OUTPUT_DIR="$PWD/outputs/xlabs_flux_ip_adapter/a100" \
+  bash tianyi/models/xlabs_flux_ip_adapter/run.sh --requests /outputs/requests.jsonl
+```
+
+Copy the completed `a100/` directory back under `outputs/xlabs_flux_ip_adapter/`
+on C500. Use the same GenEval scorer for both sets of 553 images.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter \
+  --full --score-only --output-dir outputs/xlabs_flux_ip_adapter/a100
+```
+
 ### Comparing the same inference entry on A100
 
 For models that link to this section, set `model` to the directory name
