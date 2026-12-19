@@ -5123,3 +5123,13 @@ Follow the [Pixel Art XL setup](../../tianyi/platforms/MUXI_C500/pixel_art_xl/RE
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_art_xl
 ```
+
+### PVC v2 on MetaX C500
+
+Follow the [PVC v2 setup](../../tianyi/platforms/MUXI_C500/pvc/README.md#inference) and run all 553 prompts. GenEval averages the six category accuracies and uses OpenCLIP ViT-L/14 with GELU for the color tasks.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pvc --full
+```
+
+With 20 DPM++ 2M Karras steps and guidance 7, A100 scored **0.192839** and C500 scored **0.188729**. The [original A100 preset](../../tianyi/models/pvc/README.md) uses 50 DDIM steps and guidance 7.5 on 100 prompts.
