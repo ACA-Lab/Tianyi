@@ -207,6 +207,7 @@ def main():
             "e621_rising_v3",
             "wai_illustrious_v80",
             "pixel_art_z_image_turbo",
+            "z_image_turbo_childrens_drawings",
             "double_exposure_diffusion",
             "z_image_de_turbo",
             "z_image_turbo_art",

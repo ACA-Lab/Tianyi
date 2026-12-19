@@ -4957,3 +4957,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_flux_dev
 ```
 
 The CPU scorer reported **0.24375** on C500 and **0.25** on A100.
+
+### Z-Image-Turbo Children’s Drawings on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/z_image_turbo_childrens_drawings/README.md#inference).
+The evaluator uses the first 100 prompts, CPU seeds 42–141 and LoRA scale 1.
+It generates 512 × 512 images in eight steps with guidance 0, then runs the
+GenEval detector on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_childrens_drawings
+```
