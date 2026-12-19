@@ -6320,3 +6320,12 @@ RUN --mount=type=bind,source=pmrf_MLU590.patch,target=/tmp/pmrf.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 torch-fidelity==0.4.0 \
         torch-ema==0.3 timm==0.9.16 huggingface-hub==0.36.2
+
+RUN --mount=type=bind,source=ltx097_MLU590,target=/tmp/ltx097 \
+    root=/opt/tianyi/ltx097 \
+    && mkdir -p "$root" \
+    && cd /tmp/ltx097 \
+    && for kernel in dot affine; do \
+        /usr/local/neuware/bin/cncc -std=c++17 -O3 --bang-arch=compute_50 --bang-mlu-arch=mtp_592 \
+            -fPIC -shared "$kernel.mlu" -o "$root/$kernel.so" -lcnrt || exit 1; \
+    done

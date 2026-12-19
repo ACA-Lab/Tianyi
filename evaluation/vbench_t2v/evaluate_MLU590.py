@@ -105,6 +105,7 @@ RUNTIMES = {
     "ltx_video_091": "--vbench-cpu",
     "ltx_video_095": "--vbench-cpu",
     "ltx_video_097_dev": "--vbench-cpu",
+    "ltx_video_097_distilled": "--vbench-cpu",
     "ltx23_90s_animation": "--vbench-cpu",
     "ltx23_dev_fp8": "--vbench-cpu",
     "ltx23_dev_gguf": "--vbench-t2v",
