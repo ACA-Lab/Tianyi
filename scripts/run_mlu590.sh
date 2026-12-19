@@ -5080,6 +5080,12 @@ case "${1:-}" in
             -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
         shift
         ;;
+    --restyle-prep)
+        devices=()
+        runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --ltx-restoration|--ltx-video-edit)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0
