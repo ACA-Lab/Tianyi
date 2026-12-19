@@ -4511,6 +4511,15 @@ case "${1:-}" in
             -e PYTHONPATH="$comfy:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:/workspace")
         shift
         ;;
+    --comfy-ltx-res4lyf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=16 -e MKL_NUM_THREADS=16 -e OPENBLAS_NUM_THREADS=16
+            -e PYTHONPATH=/opt/tianyi/res4lyf/deps:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift

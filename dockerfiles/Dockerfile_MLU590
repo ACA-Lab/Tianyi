@@ -6292,3 +6292,15 @@ RUN --mount=type=bind,source=sama_MLU590.patch,target=/tmp/sama.patch \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/score" \
         transformers==4.50.0 tokenizers==0.21.4
+
+ARG RES4LYF_REVISION=56e44755d866c87ff9cb4b6608c8e42155db6ecc
+RUN --mount=type=bind,source=res4lyf_MLU590.patch,target=/tmp/res4lyf.patch \
+    root=/opt/tianyi/res4lyf && mkdir -p "$root/RES4LYF" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ClownsharkBatwing/RES4LYF/tar.gz/$RES4LYF_REVISION" -o /tmp/res4lyf.tgz \
+    && echo "18ebddf8f6f6438ecf1164a9ca21a2670663613940e60cfe2956dbdddb799122  /tmp/res4lyf.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/res4lyf.tgz -C "$root/RES4LYF" --strip-components=1 --exclude='*/workflows' --exclude='*/example_workflows' --exclude='*/.github' \
+    && rm /tmp/res4lyf.tgz \
+    && sed -i 's/\r$//' "$root"/RES4LYF/beta/rk_*beta.py \
+    && patch -l --fuzz=0 -p1 -d "$root/RES4LYF" < /tmp/res4lyf.patch \
+    && cp "$root/RES4LYF/web/js/res4lyf.default.json" "$root/RES4LYF/res4lyf.config.json" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" PyWavelets==1.6.0
