@@ -6304,3 +6304,19 @@ RUN --mount=type=bind,source=res4lyf_MLU590.patch,target=/tmp/res4lyf.patch \
     && patch -l --fuzz=0 -p1 -d "$root/RES4LYF" < /tmp/res4lyf.patch \
     && cp "$root/RES4LYF/web/js/res4lyf.default.json" "$root/RES4LYF/res4lyf.config.json" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" PyWavelets==1.6.0
+
+ARG PMRF_REVISION=b6f16a41af45646a6a726f4fd55459b382594633
+RUN --mount=type=bind,source=pmrf_MLU590.patch,target=/tmp/pmrf.patch \
+    root=/opt/tianyi/pmrf && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ohayonguy/PMRF/tar.gz/$PMRF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "PMRF-$PMRF_REVISION/arch" "PMRF-$PMRF_REVISION/lightning_models" \
+            "PMRF-$PMRF_REVISION/utils" "PMRF-$PMRF_REVISION/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pmrf.patch \
+    && curl -fsSL --retry 3 https://files.pythonhosted.org/packages/8b/06/f41e0d7b6404be190545cc81afb27f84497f8feb33ff6f3175e693817709/basicsr-fixed-1.4.2.tar.gz -o /tmp/pmrf-basicsr.tgz \
+    && echo 'a9dd0989bc4af9e0dda656c83e61f9b01ff89da1f432018e575e56ad25e0d684  /tmp/pmrf-basicsr.tgz' | sha256sum -c - \
+    && tar xzf /tmp/pmrf-basicsr.tgz -C "$root" --strip-components=1 basicsr-fixed-1.4.2/basicsr/data/degradations.py \
+        basicsr-fixed-1.4.2/basicsr/data/transforms.py basicsr-fixed-1.4.2/basicsr/utils/img_util.py \
+    && rm /tmp/pmrf-basicsr.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 torch-fidelity==0.4.0 \
+        torch-ema==0.3 timm==0.9.16 huggingface-hub==0.36.2
