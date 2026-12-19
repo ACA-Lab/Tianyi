@@ -1,0 +1,166 @@
+--- a/generate.py
++++ b/generate.py
+@@ -5 +4,0 @@
+-import torch.cuda.amp as amp
+@@ -8 +6,0 @@
+-from utils.prompt_extend import call_with_messages
+@@ -45 +43 @@
+-        device=torch.cuda.current_device(),
++        device='mlu:0',
+@@ -136 +134 @@
+-    device = 'cuda'
++    device = 'mlu:0'
+@@ -176 +174 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -180 +178 @@
+-        args.prompt = call_with_messages(args.prompt)
++        raise ValueError("EchoShot expects numbered shots without prompt extension")
+@@ -203 +201 @@
+-        amp.autocast(dtype=torch.bfloat16),
++        torch.autocast("mlu", dtype=torch.bfloat16),
+@@ -247 +245 @@
+-if __name__ == "__main__":
++def generate(argv):
+@@ -280 +278 @@
+-    args = parser.parse_args()
++    args = parser.parse_args(argv)
+--- a/models/model.py
++++ b/models/model.py
+@@ -3 +2,0 @@
+-import torch.cuda.amp as amp
+@@ -20 +19,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+@@ -28 +28 @@
+-    return x
++    return x.float().to(device)
+@@ -31 +31 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -42 +42 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -73 +73 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -103 +103 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -296 +296 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -304 +304 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -311 +311 @@
+-            with amp.autocast(dtype=torch.float32):
++            with torch.autocast("mlu", enabled=False):
+@@ -338 +338 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -440,4 +439,0 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+-        if self.cross_freqs.device != device:
+-            self.cross_freqs = self.cross_freqs.to(device)
+@@ -458 +454 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+--- a/models/attention.py
++++ b/models/attention.py
+@@ -2,14 +2 @@
+-
+-try:
+-    from flash_attn_interface import flash_attn_varlen_func
+-    FLASH_VER = 3
+-
+-except ModuleNotFoundError:
+-    try:
+-        from flash_attn import flash_attn_varlen_func
+-        FLASH_VER = 2
+-    except ModuleNotFoundError:
+-        flash_attn_varlen_func = None  # in compatible with CPU machines
+-        FLASH_VER = None
+-
+-print(f'[PreInfo] Use flash attention={FLASH_VER}')
++from flash_attn import flash_attn_varlen_func
+@@ -51 +38 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'mlu' and q.size(-1) <= 256
+@@ -83,38 +70,18 @@
+-    if FLASH_VER == 3:
+-        # Note: dropout_p, window_size are not supported in FA3 now.
+-        x = flash_attn_varlen_func(
+-            q=q,
+-            k=k,
+-            v=v,
+-            cu_seqlens_q=torch.cat([
+-                q_lens.new_zeros([1]), q_lens
+-            ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
+-            cu_seqlens_k=torch.cat([
+-                k_lens.new_zeros([1]), k_lens
+-            ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
+-            max_seqlen_q=lq,
+-            max_seqlen_k=lk,
+-            softmax_scale=softmax_scale,
+-            causal=causal,
+-            deterministic=deterministic
+-        )[0].unflatten(0, (b, lq))
+-    else:
+-        assert(FLASH_VER==2)
+-        x = flash_attn_varlen_func(
+-            q=q,
+-            k=k,
+-            v=v,
+-            cu_seqlens_q=torch.cat([
+-                q_lens.new_zeros([1]), q_lens
+-            ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
+-            cu_seqlens_k=torch.cat([
+-                k_lens.new_zeros([1]), k_lens
+-            ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
+-            max_seqlen_q=lq,
+-            max_seqlen_k=lk,
+-            dropout_p=dropout_p,
+-            softmax_scale=softmax_scale,
+-            causal=causal,
+-            window_size=window_size,
+-            deterministic=deterministic
+-        ).unflatten(0, (b, lq))
++    x = flash_attn_varlen_func(
++        q=q,
++        k=k,
++        v=v,
++        cu_seqlens_q=torch.cat([
++            q_lens.new_zeros([1]), q_lens
++        ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
++        cu_seqlens_k=torch.cat([
++            k_lens.new_zeros([1]), k_lens
++        ]).cumsum(0, dtype=torch.int32).to(q.device, non_blocking=True),
++        max_seqlen_q=lq,
++        max_seqlen_k=lk,
++        dropout_p=dropout_p,
++        softmax_scale=softmax_scale,
++        causal=causal,
++        window_size=window_size,
++        deterministic=deterministic
++    ).unflatten(0, (b, lq))
+--- a/models/vae.py
++++ b/models/vae.py
+@@ -5 +4,0 @@
+-import torch.cuda.amp as amp
+@@ -617 +616 @@
+-        device="cuda"
++        device="mlu:0"
+@@ -640 +639 @@
+-        with amp.autocast(dtype=self.dtype):
++        with torch.autocast("mlu", dtype=self.dtype, enabled=self.dtype != torch.float32):
+@@ -663 +662 @@
+-        with amp.autocast(dtype=self.dtype):
++        with torch.autocast("mlu", dtype=self.dtype, enabled=self.dtype != torch.float32):
+--- a/utils/fm_solvers.py
++++ b/utils/fm_solvers.py
+@@ -212 +212 @@
+-        self.timesteps = torch.from_numpy(timesteps).to(device=device, dtype=torch.int64)
++        self.timesteps = torch.from_numpy(timesteps).long().to(device)

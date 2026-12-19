@@ -6386,3 +6386,13 @@ RUN --mount=type=bind,source=nava-a100.patch,target=/tmp/nava-a100.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/nava-mlu.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         av==17.1.0 ftfy==6.3.1 timm==1.0.12 scipy==1.14.1 sentencepiece==0.2.0
+
+ARG ECHOSHOT_REVISION=792061cf16ec189920d6290f9158534860a0d454
+RUN --mount=type=bind,source=echoshot_MLU590.patch,target=/tmp/echoshot.patch \
+    root=/opt/tianyi/echoshot && source="EchoShot-$ECHOSHOT_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/JoHnneyWang/EchoShot/tar.gz/$ECHOSHOT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/generate.py" "$source/models" "$source/utils" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/echoshot.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.51.3 tokenizers==0.21.1 ftfy==6.3.1 regex==2025.7.33 \
+        scipy==1.14.1 einops==0.8.2 imageio==2.37.4 imageio-ffmpeg==0.6.0 sentencepiece==0.2.0

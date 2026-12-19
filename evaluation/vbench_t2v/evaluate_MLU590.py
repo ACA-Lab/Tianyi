@@ -58,6 +58,7 @@ RUNTIMES = {
     "davinci_magihuman_fp8": "--vbench-t2v",
     "dcm_hunyuan": "--vbench-cpu",
     "drex_potat1": "--vbench-cpu",
+    "echoshot": "--vbench-t2v",
     "fable5_ltx": "--vbench-t2v",
     "fakevace_22_fp32_conv": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",
@@ -267,6 +268,7 @@ CLIP_ON_MLU = {
     "cinescale_1_3b",
     "cogvideox_fun_v15_hps21",
     "davinci_magihuman_fp8",
+    "echoshot",
     "fable5_ltx",
     "fakevace_22_fp32_conv",
     "fast_hunyuan_q4_0",
@@ -442,6 +444,8 @@ def evaluate_variant(model, config, output, *, variant=None):
         "wan13b_causvid_musubi",
     }:
         score.append("--framewise-background")
+    if config.get("vbench_omit_undefined_color"):
+        score.append("--omit-undefined-color")
     if model.name in CLIP_ON_MLU:
         score.append("--clip-on-mlu")
     if cpu_dimensions := config.get("vbench_cpu_dimensions"):
