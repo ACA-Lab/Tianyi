@@ -1,0 +1,432 @@
+--- a/common/diffusion/sampler/__init__.py
++++ b/common/diffusion/sampler/__init__.py
+@@ -32,5 +32,5 @@
+         """Autocast context for sampler math, honoring the ``autocast`` config node."""
+         return torch.autocast(
+-            device_type="cuda",
++            device_type="mlu",
+             dtype=getattr(torch, self._autocast.get("dtype", "bfloat16")),
+             enabled=self._autocast.get("enabled", False),
+--- a/common/distributed/init.py
++++ b/common/distributed/init.py
+@@ -8,4 +8,5 @@
+
+ import torch
++import torch_mlu
+ import torch.distributed as dist
+
+@@ -25,5 +26,5 @@
+     - bind the local CUDA device *before* creating the process group so NCCL
+       communicators attach to the right GPU;
+-    - dual-backend default pg (``cpu:gloo,cuda:nccl``, the form recommended by
++    - dual-backend default pg (``cpu:gloo,mlu:cncl``, the form recommended by
+       ``dcp.async_save``) so CPU collectives never ride the NCCL stream;
+     - ``device_id`` enables eager NCCL init and device-aware ``barrier()``;
+@@ -49,7 +50,7 @@
+     # lazily inside stage functions for exactly this reason; this assert fails
+     # loud if a future import regresses that discipline.
+-    assert not torch.cuda.is_initialized(), "CUDA was initialized before configure_distributed; env knobs would be ignored"
++    assert not torch.mlu.is_initialized(), "MLU was initialized before configure_distributed; env knobs would be ignored"
+     os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
+-    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", dist_config.get("cuda_alloc_conf", "expandable_segments:True"))
++    os.environ.setdefault("PYTORCH_MLU_ALLOC_CONF", dist_config.get("cuda_alloc_conf", "expandable_segments:True"))
+     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+     torch.backends.cudnn.benchmark = dist_config.get("cudnn_benchmark", False)
+@@ -68,11 +69,13 @@
+
+     device = None
+-    if torch.cuda.is_available():
++    if torch.mlu.device_count() != 1:
++        raise RuntimeError("RAVEN expects one visible MLU")
++    if torch.mlu.is_available():
+         local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+-        torch.cuda.set_device(local_rank)
+-        device = torch.device("cuda", local_rank)
++        torch.mlu.set_device(local_rank)
++        device = torch.device("mlu", local_rank)
+
+     timeout_minutes = dist_config.get("timeout_minutes", 30)
+-    backend = "cpu:gloo,cuda:nccl" if device is not None else "gloo"
++    backend = "cpu:gloo,mlu:cncl" if device is not None else "gloo"
+     dist.init_process_group(
+         backend=backend,
+--- a/common/distributed/ops.py
++++ b/common/distributed/ops.py
+@@ -100,6 +100,6 @@
+ def get_device() -> torch.device:
+     """The current CUDA device when available, else CPU (single-process/tests)."""
+-    if torch.cuda.is_available():
+-        return torch.device("cuda", torch.cuda.current_device())
++    if torch.mlu.is_available():
++        return torch.device("mlu", torch.mlu.current_device())
+     return torch.device("cpu")
+
+--- a/common/distributed/unified_parallel.py
++++ b/common/distributed/unified_parallel.py
+@@ -339,5 +339,5 @@
+         split_size = dim_size[0]
+         dim_size[0] = dim_size[0] * ctx.seq_world_size
+-        output = torch.empty(dim_size, dtype=grad_output.dtype, device=torch.cuda.current_device())
++        output = torch.empty(dim_size, dtype=grad_output.dtype, device=torch.mlu.current_device())
+         dist.all_gather_into_tensor(output, grad_output.contiguous(), group=ctx.group)
+         if ctx.scale_grad:
+@@ -365,5 +365,5 @@
+         ctx.part_size = dim_size[dim]
+         dim_size[0] = dim_size[0] * seq_world_size
+-        output = torch.empty(dim_size, dtype=local_input.dtype, device=torch.cuda.current_device())
++        output = torch.empty(dim_size, dtype=local_input.dtype, device=torch.mlu.current_device())
+         dist.all_gather_into_tensor(output, local_input.contiguous(), group=ctx.group)
+         return torch.cat(output.split(split_size), dim=dim)
+@@ -936,5 +936,5 @@
+             self.device = device
+         else:
+-            self.device = torch.cuda.current_device()
++            self.device = torch.mlu.current_device()
+
+     def _has_tensor(self, data):
+--- a/common/engine.py
++++ b/common/engine.py
+@@ -304,8 +304,8 @@
+         means["timer/iter"] = (time.perf_counter() - step_timer) / iters_since_log
+         self._last_log_iter = self.iter + 1
+-        if torch.cuda.is_available():
+-            memory_free, memory_total = torch.cuda.mem_get_info()
++        if torch.mlu.is_available():
++            memory_free, memory_total = torch.mlu.mem_get_info()
+             means["memory/used_gb"] = (memory_total - memory_free) / (1024**3)
+-            means["memory/alloc_retries"] = torch.cuda.memory_stats()["num_alloc_retries"]
++            means["memory/alloc_retries"] = torch.mlu.memory_stats()["num_alloc_retries"]
+         get_logger().log_metrics(means, step=optimizer_step)
+
+--- a/common/model/placement.py
++++ b/common/model/placement.py
+@@ -115,10 +115,10 @@
+     for row in rank_mesh:
+         ranks = row.tolist()
+-        group = dist.new_group(ranks=ranks, backend="cpu:gloo,cuda:nccl")
++        group = dist.new_group(ranks=ranks, backend="cpu:gloo,mlu:cncl")
+         if rank in ranks:
+             shard_group = group
+     for column in rank_mesh.T:
+         ranks = column.tolist()
+-        group = dist.new_group(ranks=ranks, backend="cpu:gloo,cuda:nccl")
++        group = dist.new_group(ranks=ranks, backend="cpu:gloo,mlu:cncl")
+         if rank in ranks:
+             replicate_group = group
+@@ -126,5 +126,5 @@
+     mesh = DeviceMesh.from_group(
+         [replicate_group, shard_group],
+-        device_type="cuda",
++        device_type="mlu",
+         mesh=rank_mesh,
+         mesh_dim_names=("replicate", "shard"),
+@@ -271,5 +271,5 @@
+             state["model"] = self._shard(state["model"], self.config.fsdp, state["name"], trainable, weight_dtype)
+         else:
+-            device = torch.device(self.config.get("device", "cuda"))
++            device = torch.device(self.config.get("device", "mlu"))
+             model = state["model"].to(device)
+             cast_count = 0
+@@ -284,8 +284,8 @@
+
+         # Informational GPU memory report; skipped when CUDA is absent.
+-        if torch.cuda.is_available():
++        if torch.mlu.is_available():
+             logger.info(
+                 "[%s] GPU memory after placement: allocated %.1f GiB, reserved %.1f GiB",
+-                state["name"], torch.cuda.memory_allocated() / 2**30, torch.cuda.memory_reserved() / 2**30,
++                state["name"], torch.mlu.memory_allocated() / 2**30, torch.mlu.memory_reserved() / 2**30,
+             )
+         return state
+--- a/common/persistence.py
++++ b/common/persistence.py
+@@ -92,9 +92,4 @@
+         "original": configs_dir / "original.yaml",
+         "overrides": configs_dir / "overrides.txt",
+-        "git_commit": configs_dir / "git_commit.txt",
+-        "git_status": configs_dir / "git_status.txt",
+-        "git_tracked_patch": configs_dir / "git_tracked_changes.patch",
+-        "git_untracked_list": configs_dir / "git_untracked_files.txt",
+-        "git_untracked_archive": configs_dir / "git_untracked_files.tar",
+         "resolved": configs_dir / "resolved.yaml",
+     }
+@@ -102,15 +97,4 @@
+     files["original"].write_text(config_path.read_text())
+     files["overrides"].write_text("\n".join(overrides) + ("\n" if overrides else ""))
+-    files["git_commit"].write_text(subprocess.check_output(["git", "rev-parse", "HEAD"], text=True))
+-    files["git_status"].write_text(subprocess.check_output(["git", "status", "--porcelain"], text=True))
+-    files["git_tracked_patch"].write_text(subprocess.check_output(["git", "diff", "HEAD", "--binary"], text=True))
+-
+-    untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "-z"])
+-    untracked_files = [path.decode() for path in untracked.split(b"\0") if path]
+-    files["git_untracked_list"].write_text("\n".join(untracked_files) + ("\n" if untracked_files else ""))
+-    with tarfile.open(files["git_untracked_archive"], "w") as tar:
+-        for path in untracked_files:
+-            tar.add(path, arcname=path)
+-
+     with files["resolved"].open("w") as f:
+         yaml.safe_dump(to_plain_dict(config), f, sort_keys=False)
+@@ -320,6 +304,6 @@
+             "torch_cpu": torch.get_rng_state(),
+         }
+-        if torch.cuda.is_available():
+-            payload["torch_cuda"] = torch.cuda.get_rng_state_all()
++        if torch.mlu.is_available():
++            payload["torch_cuda"] = torch.mlu.get_rng_state_all()
+         return {f"rank_{rank}": pickle.dumps(payload)}
+
+@@ -331,6 +315,6 @@
+         np.random.set_state(payload["numpy"])
+         torch.set_rng_state(payload["torch_cpu"])
+-        if "torch_cuda" in payload and torch.cuda.is_available():
+-            torch.cuda.set_rng_state_all(payload["torch_cuda"])
++        if "torch_cuda" in payload and torch.mlu.is_available():
++            torch.mlu.set_rng_state_all(payload["torch_cuda"])
+
+
+@@ -436,5 +420,5 @@
+                 # before another pg is used, and all ranks must create groups in
+                 # the same order).
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 dist.barrier()
+                 self._async_pg = self._create_async_pg()
+--- a/common/plugin/autocast.py
++++ b/common/plugin/autocast.py
+@@ -41,5 +41,5 @@
+                     stack.enter_context(
+                         torch.autocast(
+-                            "cuda",
++                            "mlu",
+                             dtype=getattr(torch, autocast.get("dtype", "bfloat16")),
+                             cache_enabled=autocast.get("cache_enabled", True),
+--- a/common/seed.py
++++ b/common/seed.py
+@@ -36,11 +36,11 @@
+
+     ``manual_seed_all`` covers every device generator of this process, so the
+-    call order relative to ``torch.cuda.set_device`` does not matter.
++    call order relative to ``torch.mlu.set_device`` does not matter.
+     """
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    if torch.cuda.is_available():
+-        torch.cuda.manual_seed_all(seed)
++    if torch.mlu.is_available():
++        torch.mlu.manual_seed_all(seed)
+     logger.info("Global RNGs seeded: %d", seed)
+
+@@ -83,6 +83,6 @@
+         self.torch_generator = torch.Generator().manual_seed(seed)
+         self.torch_cuda_generator = (
+-            torch.Generator(device=torch.device("cuda", torch.cuda.current_device())).manual_seed(seed)
+-            if torch.cuda.is_available()
++            torch.Generator(device=torch.device("mlu", torch.mlu.current_device())).manual_seed(seed)
++            if torch.mlu.is_available()
+             else None
+         )
+@@ -111,10 +111,10 @@
+     numpy_state = np.random.get_state()
+     torch_state = torch.get_rng_state()
+-    cuda_state = torch.cuda.get_rng_state() if torch.cuda.is_available() else None
++    cuda_state = torch.mlu.get_rng_state() if torch.mlu.is_available() else None
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    if torch.cuda.is_available():
+-        torch.cuda.manual_seed(seed)
++    if torch.mlu.is_available():
++        torch.mlu.manual_seed(seed)
+     try:
+         yield
+@@ -124,3 +124,3 @@
+         torch.set_rng_state(torch_state)
+         if cuda_state is not None:
+-            torch.cuda.set_rng_state(cuda_state)
++            torch.mlu.set_rng_state(cuda_state)
+--- a/projects/wan_t2v/meta_models/causal_wan_t2v.py
++++ b/projects/wan_t2v/meta_models/causal_wan_t2v.py
+@@ -510,5 +510,5 @@
+                         generator=(
+                             rng.torch_cuda_generator
+-                            if device.type == "cuda"
++                            if device.type == "mlu"
+                             else rng.torch_generator
+                         )
+--- a/projects/wan_t2v/modeling/causal_model.py
++++ b/projects/wan_t2v/modeling/causal_model.py
+@@ -6,5 +6,4 @@
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import register_to_config
+@@ -21,5 +20,5 @@
+
+
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+ def apply_latent_pos_embed(xs, grid_sizes, freqs, frame_shifts=None, packed=False):
+     # n, c = x.size(2), x.size(3) // 2
+@@ -43,5 +42,5 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x.contiguous().to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x.cpu().contiguous().to(torch.float64).reshape(
+             seq_len, -1, c, 2))  # [seqlen, n_head, head_dim // 2]
+         freqs_i = torch.cat([
+@@ -63,7 +62,7 @@
+     if packed:
+         assert curr == xs.size(0), f"Expected curr ({curr}) to equal xs.size(0) ({xs.size(0)})"
+-        return torch.cat(output).float()
++        return torch.cat(output).float().to(xs.device)
+     else:
+-        return [u.float() for u in output]
++        return [u.float().to(x.device) for u, x in zip(output, xs)]
+
+
+@@ -368,5 +367,5 @@
+         # boundaries stay bf16 while in-block fp32 numerics are unchanged.
+         residual_dtype = x.dtype
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             e = (self.modulation + e).unbind(dim=1)
+
+@@ -381,5 +380,5 @@
+             packed_query_indexes_self_attn, packed_past_key_value_indexes_self_attn)
+
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             x = x + y * e[2]
+
+@@ -395,5 +394,5 @@
+         y = self.ffn(modulated_norm2_x)
+
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             x = x + y * e[5]
+
+@@ -410,5 +409,5 @@
+             modulation: Shape [1, 2, C]
+         """
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             e = (self.modulation + e.unsqueeze(1)).unbind(dim=1)
+             x = self.head(self.norm(x) * (1 + e[1]) + e[0])
+@@ -665,6 +664,5 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++        assert self.freqs.device.type == "cpu" and self.freqs.dtype == torch.complex128
+
+         if y is not None:
+@@ -738,5 +736,5 @@
+                 packed_timesteps[packed_noisy_latent_relative_indexes] = pnp_repeat(
+                     t, repeats=packed_noisy_latent_seqlens)
+-            with amp.autocast(dtype=torch.float32):
++            with torch.autocast("mlu", dtype=torch.float32):
+                 e = self.time_embedding(
+                     wan.sinusoidal_embedding_1d(self.freq_dim, packed_timesteps).float())
+@@ -765,5 +763,5 @@
+                     packed_guidance[packed_noisy_latent_relative_indexes] = pnp_repeat(
+                         guidance, repeats=packed_noisy_latent_seqlens)
+-                with amp.autocast(dtype=torch.float32):
++                with torch.autocast("mlu", dtype=torch.float32):
+                     g = self.guidance_embedding(
+                         wan.sinusoidal_embedding_1d(self.freq_dim, packed_guidance).float())
+--- a/projects/wan_t2v/modeling/model.py
++++ b/projects/wan_t2v/modeling/model.py
+@@ -9,5 +9,4 @@
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+@@ -28,5 +27,6 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    target = position.device
++    position = position.cpu().type(torch.float64)
+
+     # calculation
+@@ -34,8 +34,8 @@
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(target)
++
++
++@torch.autocast("mlu", enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+     assert dim % 2 == 0
+@@ -48,5 +48,5 @@
+
+
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
+     n, c = x.size(2), x.size(3) // 2
+@@ -307,5 +307,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+@@ -315,5 +315,5 @@
+             self.norm1(x).float() * (1 + e[1]) + e[0], seq_lens, grid_sizes,
+             freqs)
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             x = x + y * e[2]
+
+@@ -321,5 +321,5 @@
+         x = x + self.cross_attn(self.norm3(x), context, context_lens)
+         y = self.ffn(self.norm2(x).float() * (1 + e[4]) + e[3])
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             x = x + y * e[5]
+
+@@ -351,5 +351,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)  # 2 x [B, 1, C]
+             x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+@@ -599,5 +599,5 @@
+
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+             e = self.time_embedding(
+                 sinusoidal_embedding_1d(self.freq_dim, t).float())
+@@ -609,5 +609,5 @@
+             assert guidance is not None, f"guidance embeddings required for guidance_embeds=True"
+             guidance = guidance * 1000
+-            with amp.autocast(dtype=torch.float32):
++            with torch.autocast("mlu", dtype=torch.float32):
+                 g = self.guidance_embedding(
+                     sinusoidal_embedding_1d(self.freq_dim, guidance).float())
+--- a/utils/flash_attn.py
++++ b/utils/flash_attn.py
+@@ -165,5 +165,5 @@
+         half_dtypes = (torch.float16, torch.bfloat16)
+         assert dtype in half_dtypes
+-        assert q.device.type == 'cuda' and q.size(-1) <= 256
++        assert q.device.type == 'mlu' and q.size(-1) <= 256
+
+         # params
+@@ -305,5 +305,5 @@
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'mlu' and q.size(-1) <= 256
+
+     # params

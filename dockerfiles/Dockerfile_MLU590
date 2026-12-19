@@ -6447,3 +6447,13 @@ RUN --mount=type=bind,source=humo-audio-import.patch,target=/tmp/humo-audio.patc
         numpy==1.26.4 scipy==1.14.1 scikit-learn==1.8.0 joblib==1.5.3 lazy-loader==0.4 \
         threadpoolctl==3.6.0 msgpack==1.1.2 decorator==5.2.1 einops==0.8.2 wcwidth==0.2.13 \
         huggingface-hub==0.36.2 safetensors==0.8.0
+
+ARG RAVEN_REVISION=927255c3c7f52ff4513a456f1cfe68726f68d919
+RUN --mount=type=bind,source=raven_MLU590.patch,target=/tmp/raven.patch \
+    root=/opt/tianyi/raven && source="RAVEN-$RAVEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/YanzuoLu/RAVEN/tar.gz/$RAVEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/common" "$source/engines" "$source/utils" "$source/projects/wan_t2v" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/raven.patch \
+    && echo 'from tianyi.platforms.MLU_590.raven.pnp_repeat import pnp_repeat' > "$root/projects/wan_t2v/modeling/pnp_repeat.py" \
+    && ln -s /opt/tianyi/memflow/deps/ftfy* "$root/"
