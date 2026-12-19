@@ -176,6 +176,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/craftsman:/opt/tianyi/craftsman/deps:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/mvsplat/deps:/workspace)
         shift
         ;;
+    --mofa-hybrid)
+        mofa=/opt/tianyi/mofa-hybrid
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e "PYTHONPATH=$mofa/deps:$mofa:$mofa/sadtalker_video2pose:/workspace")
+        shift
+        ;;
     --openvid)
         runtime=(--entrypoint bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e CNNL_ALLOW_TF32=1

@@ -6255,3 +6255,15 @@ RUN root=/opt/tianyi/ipadapter-instruct \
     && sed -i '/print("img prompt stuff"/d' "$root/ip_adapter/pipeline_stable_diffusion_sdxl_extra_cfg.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.29.2 transformers==4.42.3 tokenizers==0.19.1 huggingface-hub==0.25.2 accelerate==1.13.0 Pillow==11.0.0
+ARG MOFA_HYBRID_REVISION=3ad3b546da4ce0a2cc8aa72f2f8028fbf788c8cd
+RUN --mount=type=bind,source=mofa-hybrid_MLU590.sh,target=/tmp/mofa-hybrid.sh \
+    root=/opt/tianyi/mofa-hybrid \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MyNiuuu/MOFA-Video/tar.gz/$MOFA_HYBRID_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 --wildcards '*/MOFA-Video-Hybrid/*' \
+    && bash /tmp/mofa-hybrid.sh "$root" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==0.30.1 av==12.1.0 colorlog==6.8.2 diffusers==0.24.0 facexlib==0.3.0 filterpy==1.4.5 \
+        huggingface-hub==0.25.2 imageio==2.37.4 kornia==0.7.2 kornia-rs==0.2.0 pydub==0.25.1 \
+        scikit-image==0.25.2 tifffile==2025.2.18 tokenizers==0.19.1 transformers==4.41.1 \
+    && find "$root/deps/facexlib" -name '*.py' -exec sed -i -E 's/np\.float([^[:alnum:]_]|$)/float\1/g' {} +

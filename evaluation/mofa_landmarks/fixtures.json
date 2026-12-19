@@ -1,0 +1,158 @@
+{
+  "sources": [
+    {
+      "source_title": "File:Interview with linguist Birute Klaas-Lang.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Interview_with_linguist_Birute_Klaas-Lang.webm",
+      "source_sha1": "fa490eb823a921ba442dcb6b7d88e656609a15fd",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_html": "<a href=\"//commons.wikimedia.org/wiki/User:Sillerkiil\" title=\"User:Sillerkiil\">Sillerkiil</a>"
+    },
+    {
+      "source_title": "File:Interview with pharmaceutical scientist Karin Kogermann.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Interview_with_pharmaceutical_scientist_Karin_Kogermann.webm",
+      "source_sha1": "6bca1f78a3dd4ce0f76f5dcfe4cdeadd26039e94",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_html": "<a href=\"//commons.wikimedia.org/wiki/User:Sillerkiil\" title=\"User:Sillerkiil\">Sillerkiil</a>"
+    },
+    {
+      "source_title": "File:Interview with political scientist Rein Taagepera.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Interview_with_political_scientist_Rein_Taagepera.webm",
+      "source_sha1": "5d3daeb8e09797000d98a604a78542f880abf359",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_html": "<a href=\"//commons.wikimedia.org/wiki/User:Sillerkiil\" title=\"User:Sillerkiil\">Sillerkiil</a>"
+    },
+    {
+      "source_title": "File:Interview on extreme weather with physical geographer Hannah Cloke – The Royal Society.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm",
+      "source_sha1": "b4631147b711a0e6e7ac38e15cf25a093ca0311e",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "attribution_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/@royalsociety\">The Royal Society</a>"
+    }
+  ],
+  "clips": [
+    {
+      "position": 0,
+      "source": 0,
+      "start_seconds": 34.1,
+      "driver_sha256": "6c1ab4947875c8461c5f5ec4e04416c62809d1c8207017ef5a5f8e87d83e5f97",
+      "image_sha256": "125e8c366b805c29c5f488d37fcea3f4e81779c3e89e3fee39741374b25d3c7e",
+      "landmarks_sha256": "98e0738e49f556d2988ed81d9cf4d1669d131d213a0b2ff9d406f4ee60433760"
+    },
+    {
+      "position": 1,
+      "source": 0,
+      "start_seconds": 68.2,
+      "driver_sha256": "7a97ae1044e9b2cd100e4e93a61c5c7a7ee08f009d0d6fcb346d24a58c8d93f4",
+      "image_sha256": "2347f2b242169ad4fe6f068bb050a9b808053c691b6be413470e9bd132847b61",
+      "landmarks_sha256": "7915da39920182cb89fc7d54acc4161d2ce4130144ab8209fbcd16d30d9f991a"
+    },
+    {
+      "position": 2,
+      "source": 0,
+      "start_seconds": 102.299,
+      "driver_sha256": "4ca3c2e1e535511fa0009ba7f434349c285b70db34b539c74980b7475879f092",
+      "image_sha256": "a1bd726457b6dd0c391568267e86df59cef210b944757041a12b16e8a85ef916",
+      "landmarks_sha256": "5de2b220b6111532e8b4c6cb2f55a536564cc6f6cf2c7ea262c05b7361bbbffc"
+    },
+    {
+      "position": 3,
+      "source": 0,
+      "start_seconds": 136.399,
+      "driver_sha256": "b588af9d4e3b105b9fe104c68dc5aa36e5118a2992a446d96289ecfa273f20dc",
+      "image_sha256": "c9b898e2fc0e0beed89f8e1bdb24aa0e6163af81c97c1e59170549a24298055b",
+      "landmarks_sha256": "d85266bb066d8f6e3d61cd1ed2a8cff62374515804d5a7a9e6f1488786753df4"
+    },
+    {
+      "position": 4,
+      "source": 1,
+      "start_seconds": 31.796,
+      "driver_sha256": "7555b7ff5d1932c4fec659bd424c19780d9b9a1b93c7638ad4941c05176e2f93",
+      "image_sha256": "e62b7c9f5948bc9ca13beac4319890fb5da0bfa9ecee42815e3eab4a5cb215c0",
+      "landmarks_sha256": "6f90b1ec389383d796262706e507d04695b8ef97e32736c8885705553cc749ab"
+    },
+    {
+      "position": 5,
+      "source": 1,
+      "start_seconds": 63.592,
+      "driver_sha256": "de802b6eee07d6959c6596f94aa1076ae5bf8a2cd85672be03ac507ed3ba03d4",
+      "image_sha256": "ad55bca4a1bf4cb175f408a860d52fdba0f1e66bb8808bef277cf64638ee80a6",
+      "landmarks_sha256": "223a49e6713184221baa76ce0a3da46d7e070a627c808549307d2666d0ba1d52"
+    },
+    {
+      "position": 6,
+      "source": 1,
+      "start_seconds": 95.387,
+      "driver_sha256": "04b16bd5f9bb256928dfd262d8ae0ab7c1f487f0454f9f4720bf2e393e94f68b",
+      "image_sha256": "c801c9ab8466b1253b01e1be3cab22ea7600cc2357a944d45cb3f7ea91a7e1aa",
+      "landmarks_sha256": "391f5dc4991620b7c5f60a04e27d43cf8c7b068fb36a99e85869dce2aaeba3cb"
+    },
+    {
+      "position": 7,
+      "source": 1,
+      "start_seconds": 127.183,
+      "driver_sha256": "ef021f82f570233aafd960216e1a00e320c159cef943d29fd82f8f5ab9ab088e",
+      "image_sha256": "c4201035ec127b4082db3c9f1f70e33afef5c92e2a390ac7f2558b1566bf3fa7",
+      "landmarks_sha256": "a0d8dba4f4b06597bbe9d9ded2749114d00c721449420288c4a43f15d00a4387"
+    },
+    {
+      "position": 8,
+      "source": 2,
+      "start_seconds": 20.084,
+      "driver_sha256": "8cb8463e867593eb199e176b076c5ea30c4c2999e4133d763f211ba05f22000b",
+      "image_sha256": "2f5cdd3ff9771ff1454050f054cadfe962f0909acf2a592a6f87c17540b38b79",
+      "landmarks_sha256": "9d1d0831029f704791ffe757973df4c6153b45ce6b7a795c1a1d16f9cba4641c"
+    },
+    {
+      "position": 9,
+      "source": 2,
+      "start_seconds": 40.168,
+      "driver_sha256": "f8dbd52258f4987a8731c1509e77c7a8dd2ea3aa948848e38dbf142d9770c3c8",
+      "image_sha256": "de04858ddde251225becdb40278c5f8aa5cb0a749a130c3b7539a114654ae7b8",
+      "landmarks_sha256": "9ec9a0d3ecf1222bd95f4bff9ee9b2694af63866cb426b09e79d8a690ee1cd3f"
+    },
+    {
+      "position": 10,
+      "source": 2,
+      "start_seconds": 60.251,
+      "driver_sha256": "18f374c1cf87f1b3164183b33d12d45e900b20cac4d906c849f8e8e9d04770f5",
+      "image_sha256": "65d00b581f17b79753003af0c4790d4f59eacc4dfbd3e3dc185ad015f5b8f33b",
+      "landmarks_sha256": "e2da36af1128d3736d6a246b59116e1cea31ea8817a576738e231dc540603556"
+    },
+    {
+      "position": 11,
+      "source": 2,
+      "start_seconds": 80.335,
+      "driver_sha256": "7d2563dba26cf6b946c2863159363abcf8f8550e218f78d244abadfe92f4236a",
+      "image_sha256": "9db14874a13e962a586e1cdb7aacd4f89cd9f95136d8db81acae9e456d2f3f3e",
+      "landmarks_sha256": "3782a73e6460b0f885059afa18c1ff4dcd22e4b74edc723a0ff38d11800b78a2"
+    },
+    {
+      "position": 12,
+      "source": 3,
+      "start_seconds": 60.0,
+      "driver_sha256": "cdbe0b7cdb7b6405602ab7ac1d3cebfa5115ef7b086ae1a618a603672f9a24fa",
+      "image_sha256": "7e6281897aa39a113e95228b9d744ea8ed68f0c2b40bf6564d8558c48201e077",
+      "landmarks_sha256": "369192001f451497340c0dd548d43c0b5277256bc9802dbb453a1ecbbb205d65"
+    },
+    {
+      "position": 13,
+      "source": 3,
+      "start_seconds": 313.009,
+      "driver_sha256": "f1b07942b2036ed6da04de8275683ec898300032b95c955b0a3fc1b41e4c4474",
+      "image_sha256": "efe956952498048d715260aec09a67b6b29d23b7b6156a121a092d3191730a79",
+      "landmarks_sha256": "5a0e5838fdaef12b9d74fb50299779a5441e2ef1b90d9b6b23bf4372aeaf3695"
+    },
+    {
+      "position": 14,
+      "source": 3,
+      "start_seconds": 469.513,
+      "driver_sha256": "e73f189f0010284cdd007ee04764251a8f45c15f5d790d9c91e0f03e7309f3ec",
+      "image_sha256": "532d856d1b3c892b78b4428afb87583dc4438554c3c8ef7bab2e7aca3f1f9476",
+      "landmarks_sha256": "0f731a85814e1a1d3660f758a42a155fd0b00e2a5c23b8371b634e947f43a135"
+    }
+  ]
+}
