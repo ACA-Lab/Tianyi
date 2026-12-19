@@ -5030,3 +5030,13 @@ GenEval scores all 553 prompts with seeds 42–594 and GELU for color checks.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model videoaditor_flux_realism --full
 ```
+
+### XLabs FLUX IP-Adapter on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/README.md#inference).
+GenEval downloads 553 COCO validation references and uses seeds 42–594.
+Each 512 × 512 image uses 20 steps, guidance 4, true guidance 3 and IP scale 1.5.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter --full
+```
