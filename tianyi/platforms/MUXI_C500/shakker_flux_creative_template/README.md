@@ -8,7 +8,7 @@ guidance 3.5 at 960 × 1280.
 
 ## Inference
 
-Run from the repository root with the [shared C500 image](../whitebox_cartoonizer/README.md).
+Run from the repository root with the [shared C500 image](../README.md#setup).
 The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope and the adapter from Hugging Face.
 
@@ -26,3 +26,6 @@ prompts and averages the single-object and two-object accuracies.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_creative_template
 ```
+
+Use this module in the Python 3.10 A100 image to apply the same trigger
+sentence and 960 × 1280 sampling settings. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#paired-shakker-flux-runs-on-a100).
