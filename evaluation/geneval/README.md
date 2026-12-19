@@ -5062,3 +5062,38 @@ Each 512 × 512 image uses 20 steps, guidance 4, true guidance 3 and IP scale 1.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter --full
 ```
+
+### Paired Shakker FLUX runs on A100
+
+For the 100-prompt models below, generate the C500 images first. Copy
+`outputs/<model>/geneval100_muxic500/` to the same path on the A100 host.
+The paired run uses the C500 module on both hosts so that the LoRA fusion,
+BF16 weights and 24 sampling steps match. The standalone A100 launchers
+on this branch use FP16 and 28 steps.
+
+| Model | A100 environment | GenEval detector |
+| --- | --- | --- |
+| `shakker_flux_add_details` | BF16 FLUX | C500 |
+
+For BF16 FLUX, use the [A100 image with the FLUX LoRA dependencies](https://github.com/ACA-Lab/Tianyi/blob/216217c636e8cb544e11cb3aa358ffa61dd7b976f8b6626a1f3c855f0d580cc7/dockerfiles/Dockerfile_a100_cu124#L419-L423).
+Run from the repository root on A100 with a fresh output directory.
+
+```bash
+model=shakker_flux_add_details
+base="$PWD/outputs/$model"
+mkdir "$base/geneval100_a100"
+(cd "$base/geneval100_muxic500" && cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval100_a100/")
+TIANYI_OUTPUT_DIR="$base/geneval100_a100" bash scripts/run_a100.sh a100-cu124-py310 \
+  env PYTHONPATH=/opt/tianyi/flux-lora-bf16:/opt/tianyi/diffusers039 \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+```
+
+Copy `geneval100_a100/` back beside `geneval100_muxic500/` on C500.
+Set `model` to the same directory name and score the A100 images with
+the same detector as the C500 images.
+
+```bash
+model=shakker_flux_add_details
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
+  --score-only --output-dir "outputs/$model/geneval100_a100"
+```

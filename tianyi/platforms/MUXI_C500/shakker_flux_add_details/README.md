@@ -8,7 +8,7 @@ generate 768 × 1024 images in BF16 with 24 FlowMatch Euler steps and guidance 3
 
 ## Inference
 
-Run from the repository root with the [shared C500 image](../whitebox_cartoonizer/README.md).
+Run from the repository root with the [shared C500 image](../README.md#setup).
 The first run downloads the base model from ModelScope and the adapter from
 Hugging Face.
 
@@ -26,3 +26,6 @@ images on the same C500 and averages the two category accuracies.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_add_details
 ```
+
+Use the BF16 FLUX image on A100 to reproduce the 24-step run with
+LoRA strength 1.0. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#paired-shakker-flux-runs-on-a100).
