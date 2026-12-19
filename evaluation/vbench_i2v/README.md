@@ -1517,3 +1517,13 @@ frames per clip and scores all ten dimensions on CPU. The mean was
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stepvideo_ti2v
 ```
+
+### Wan2.1 I2V Step Distill on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan21_i2v_lightx2v_distill/README.md#inference).
+The runner uses seeds 42–56 for 15 image and prompt pairs. Each clip
+contains 81 frames at 16 fps. VBench averages all ten dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_lightx2v_distill
+```
