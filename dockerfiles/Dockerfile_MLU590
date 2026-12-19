@@ -6035,11 +6035,20 @@ RUN root=/opt/tianyi/instantx-flux-ip-adapter \
     done
 
 ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
-RUN --mount=type=bind,source=dreamx-world_MLU590.patch,target=/tmp/dreamx-world.patch \
+RUN --mount=type=bind,source=dreamx-causal_MLU590.patch,target=/tmp/dreamx-causal.patch \
+    --mount=type=bind,source=dreamx-world_MLU590.patch,target=/tmp/dreamx-world.patch \
     root=/opt/tianyi/dreamx-world \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs/wan2.2' '*/models' '*/pipeline' '*/utils' \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs/wan2.2' '*/configs/dreamx-ar' \
+            '*/models' '*/pipeline' '*/utils' '*/wan' '*/inference_ar_forcing.py' \
+    && mkdir "$root/causal" \
+    && mv "$root/wan" "$root/inference_ar_forcing.py" "$root/causal/" \
+    && cp -r "$root/pipeline" "$root/utils" "$root/causal/" \
+    && patch --fuzz=0 -d "$root/causal" -p1 < /tmp/dreamx-causal.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/causal/deps" \
+        transformers==4.51.3 tokenizers==0.21.4 accelerate==1.15.0 peft==0.21.0 \
+        ftfy==6.3.1 wcwidth==0.8.3 sentencepiece==0.2.2 av==17.1.0 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/dreamx-world.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.36.0 peft==0.17.1 huggingface-hub==0.36.2 \

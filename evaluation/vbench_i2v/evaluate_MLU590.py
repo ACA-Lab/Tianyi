@@ -46,6 +46,9 @@ def main():
     elif args.model == "stable_animator":
         frames = 16
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "dreamx_world_5b":
+        frames = settings["sampling"]["frames"]
+        runtime = "--vbench-cpu"
     elif args.model == "cosmos_7b_video2world_fp8":
         frames = 49
     elif args.model == "fancyvideo_i2v":

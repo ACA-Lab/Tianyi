@@ -1,0 +1,124 @@
+--- a/utils/memory.py
++++ b/utils/memory.py
+@@ -9 +9 @@
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device('mlu:0')
+@@ -76 +76 @@
+-    memory_stats = torch.cuda.memory_stats(device)
++    memory_stats = torch.mlu.memory_stats(device)
+@@ -79 +79 @@
+-    bytes_free_cuda, _ = torch.cuda.mem_get_info(device)
++    bytes_free_cuda, _ = torch.mlu.mem_get_info(device)
+@@ -90 +90 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -97 +97 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -106 +106 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -113 +113 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -123 +123 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -19 +19 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device('mlu:0'),
+--- a/wan/modules/vae_2_2.py
++++ b/wan/modules/vae_2_2.py
+@@ -5 +5,2 @@
+-import torch.cuda.amp as amp
++import torch_mlu
++amp = torch.mlu.amp
+@@ -935 +936 @@
+-        device="cuda",
++        device="mlu",
+--- a/wan/modules/model_2_2.py
++++ b/wan/modules/model_2_2.py
+@@ -9 +9 @@
+-from .attention import flash_attention
++from tianyi.platforms.MLU_590.dreamx_world_5b.ops import attention as flash_attention
+--- a/pipeline/pipeline_causal_camera.py
++++ b/pipeline/pipeline_causal_camera.py
+@@ -80,6 +80,6 @@
+-            init_start = torch.cuda.Event(enable_timing=True)
+-            init_end = torch.cuda.Event(enable_timing=True)
+-            diffusion_start = torch.cuda.Event(enable_timing=True)
+-            diffusion_end = torch.cuda.Event(enable_timing=True)
+-            vae_start = torch.cuda.Event(enable_timing=True)
+-            vae_end = torch.cuda.Event(enable_timing=True)
++            init_start = torch.mlu.Event(enable_timing=True)
++            init_end = torch.mlu.Event(enable_timing=True)
++            diffusion_start = torch.mlu.Event(enable_timing=True)
++            diffusion_end = torch.mlu.Event(enable_timing=True)
++            vae_start = torch.mlu.Event(enable_timing=True)
++            vae_end = torch.mlu.Event(enable_timing=True)
+@@ -87,2 +87,2 @@
+-            block_start = torch.cuda.Event(enable_timing=True)
+-            block_end = torch.cuda.Event(enable_timing=True)
++            block_start = torch.mlu.Event(enable_timing=True)
++            block_end = torch.mlu.Event(enable_timing=True)
+@@ -143 +143 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -199 +199 @@
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.noise_sequence(torch.randn_like(denoised_pred.flatten(0, 1))),
+@@ -230 +230 @@
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+@@ -237 +237 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -247 +247 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/wan/modules/causal_camera_model_2_2_prope_infinity.py
++++ b/wan/modules/causal_camera_model_2_2_prope_infinity.py
+@@ -1 +1 @@
+-from wan.modules.attention import attention
++from tianyi.platforms.MLU_590.dreamx_world_5b.ops import attention
+@@ -30,0 +31,4 @@
++    # Keep the author's complex128 rotation on the host.
++    device = x.device
++    x = x.cpu()
++    grid_sizes = grid_sizes.cpu()
+@@ -41 +45 @@
+-            frame_indices = relative_frame_indices.long()
++            frame_indices = relative_frame_indices.cpu().long()
+@@ -56 +60 @@
+-    return torch.stack(output).type_as(x)
++    return torch.stack(output).type_as(x).to(device)
+@@ -598,2 +601,0 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+@@ -615 +617 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).type_as(x))
++            sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu()).to(x.dtype).to(device))
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -33 +33 @@
+-        return torch.cuda.current_device()
++        return torch.device('mlu', torch.mlu.current_device())
+@@ -137 +137 @@
+-        original_dtype = flow_pred.dtype
++        device, original_dtype = flow_pred.device, flow_pred.dtype
+@@ -139 +139 @@
+-            lambda x: x.double().to(flow_pred.device),
++            lambda x: x.cpu().double(),
+@@ -142 +142 @@
+-            (timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
++            (timesteps.unsqueeze(0) - timestep.cpu().unsqueeze(1)).abs(), dim=1)
+@@ -144 +144 @@
+-        return (xt - sigma_t * flow_pred).to(original_dtype)
++        return (xt - sigma_t * flow_pred).to(original_dtype).to(device)
