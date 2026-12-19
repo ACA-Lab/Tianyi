@@ -1,4 +1,4 @@
-"""Match BF16 rounding in the 24-layer T5 encoder used by Allegro."""
+"""Match BF16 rounding in the 24-layer T5 encoder used by Allegro and FLUX."""
 
 import ctypes
 import math
@@ -68,23 +68,24 @@ def norm(x, layer):
     return (x.float() * scale).bfloat16() * layer.weight.detach().cpu()
 
 
-def attention(x, layer, mask, bias):
-    states = norm(x, layer.layer_norm)
+def attention(x, layer, mask, bias, normalize, chunk):
+    states = normalize(x, layer.layer_norm)
     attn = layer.SelfAttention
-    # A100 rounds the partial sums after 1408, 2816 and 4096 channels.
+    # For 512 tokens, A100 rounds the partial sums after 1408, 2816 and 4096 channels.
     q, k, v = (
-        project(states, linear.weight, 1408).view(-1, 64, 64).transpose(0, 1)
+        project(states, linear.weight, chunk).view(-1, 64, 64).transpose(0, 1)
         for linear in (attn.q, attn.k, attn.v)
     )
     scores = batch_matmul(q, k.transpose(1, 2)).bfloat16() + bias
-    scores[:, :, mask == 0] = torch.finfo(torch.bfloat16).min
+    if mask is not None:
+        scores[:, :, mask == 0] = torch.finfo(torch.bfloat16).min
     probs = softmax(scores.float()).bfloat16()
     values = batch_matmul(probs, v).bfloat16().transpose(0, 1).reshape(-1, 4096)
-    return x + project(values, attn.o.weight, 1408)
+    return x + project(values, attn.o.weight, chunk)
 
 
-def feed_forward(x, layer):
-    states = norm(x, layer.layer_norm)
+def feed_forward(x, layer, normalize):
+    states = normalize(x, layer.layer_norm)
     dense = layer.DenseReluDense
     a = project(states, dense.wi_0.weight)
     b = project(states, dense.wi_1.weight)
@@ -94,24 +95,26 @@ def feed_forward(x, layer):
     return x + project(gelu * b, dense.wo.weight, 3456)
 
 
-def install(model):
-    positions = torch.arange(512, device="cpu")
+def install(model, *, length=512, normalize=norm, attention_chunk=1408):
+    positions = torch.arange(length, device="cpu")
     buckets = T5Attention._relative_position_bucket(
         positions[None, :] - positions[:, None], True, 32, 128
     )
 
-    def forward(input_ids, attention_mask):
-        if input_ids.shape != (1, 512) or attention_mask.shape != input_ids.shape:
-            raise ValueError("Expected one caption padded to 512 tokens")
+    def forward(input_ids, attention_mask=None, output_hidden_states=False):
+        if input_ids.shape != (1, length) or output_hidden_states:
+            raise ValueError(
+                f"Expected one caption padded to {length} tokens and final states only"
+            )
         x = model.shared(input_ids)[0].cpu()
-        mask = attention_mask[0].cpu()
+        mask = None if attention_mask is None else attention_mask[0].cpu()
         blocks = model.encoder.block
         relative = blocks[0].layer[0].SelfAttention.relative_attention_bias
         bias = relative.weight.detach().cpu()[buckets].permute(2, 0, 1)
         for block in blocks:
-            x = attention(x, block.layer[0], mask, bias)
-            x = feed_forward(x, block.layer[1])
-        x = norm(x, model.encoder.final_layer_norm)
+            x = attention(x, block.layer[0], mask, bias, normalize, attention_chunk)
+            x = feed_forward(x, block.layer[1], normalize)
+        x = normalize(x, model.encoder.final_layer_norm)
         return BaseModelOutput(last_hidden_state=x.unsqueeze(0).to(input_ids.device))
 
     model.forward = forward
