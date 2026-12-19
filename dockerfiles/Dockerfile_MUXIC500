@@ -4682,6 +4682,8 @@ RUN \
     --mount=type=bind,source=magictime/text-encoder.patch,target=/build-context/magictime/text-encoder.patch \
     --mount=type=bind,source=wan-fp8-muxic500.cpp,target=/build-context/wan-fp8-muxic500.cpp \
     --mount=type=bind,source=harmonizer-muxic500.cpp,target=/build-context/harmonizer-muxic500.cpp \
+    --mount=type=bind,source=c500-matmul.cpp,target=/build-context/c500-matmul.cpp \
+    --mount=type=bind,source=f-lite.env,target=/build-context/f-lite.env \
     --mount=type=bind,source=morgenstern-t5.cpp,target=/build-context/morgenstern-t5.cpp \
     --mount=type=bind,source=hunyuan-video-muxic500.cpp,target=/build-context/hunyuan-video-muxic500.cpp \
     --mount=type=bind,source=phantom-wan-muxic500.cpp,target=/build-context/phantom-wan-muxic500.cpp <<'INSTALL'
@@ -4824,6 +4826,14 @@ cp -a /build-context/harmonizer-muxic500.cpp /tmp/ &&
 ( g++ -std=c++17 -O3 -fPIC -shared -fopenmp -frounding-math -ffp-contract=off \
     /tmp/harmonizer-muxic500.cpp -o /opt/tianyi/harmonizer.so \
     && rm /tmp/harmonizer-muxic500.cpp ) &&
+g++ -std=c++17 -O3 -fopenmp -fPIC -shared -mavx512f -mavx512dq -ffp-contract=off \
+    /build-context/c500-matmul.cpp -o /opt/tianyi/c500-matmul.so &&
+( . /build-context/f-lite.env \
+    && release="https://raw.githubusercontent.com/fal-ai/f-lite/$F_LITE_REVISION" \
+    && package=/opt/tianyi/f-lite/f_lite \
+    && mkdir -p "$package" \
+    && for file in __init__.py model.py pipeline.py; do curl -fsSL --retry 3 "$release/f_lite/$file" -o "$package/$file" || exit 1; done \
+    && curl -fsSL --retry 3 "$release/LICENSE" -o "$package/LICENSE" ) &&
 cp -a /build-context/morgenstern-t5.cpp /tmp/ &&
 ( g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract=off \
     /tmp/morgenstern-t5.cpp -o /opt/tianyi/morgenstern-t5.so \

@@ -330,6 +330,7 @@ def main():
             "ernie_image_turbo_q4_k_m",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
+            "f_lite",
             "falai_flux2_dev_turbo_q8_0",
             "fal_flux2_dev_turbo",
             "everyjourney_sdxl_0_9",

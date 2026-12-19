@@ -4932,3 +4932,15 @@ then scores the 512 × 512 images on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model grapefruit_v3_1
 ```
+
+### F-Lite on C500
+
+Complete the [F-Lite setup](../../tianyi/platforms/MUXI_C500/f_lite/README.md#inference)
+and run the first 100 GenEval prompts with seeds 42–141. The CPU scorer
+averages the single-object and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model f_lite
+```
+
+F-Lite scored **0.7375** on C500 and **0.73125** on A100.
