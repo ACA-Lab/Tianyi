@@ -62,6 +62,8 @@ def evaluate_variant(model, dest, options, *, variant=None):
         cmd.extend(["--metric-name", metric])
     if frames := options.get("vbench_decoded_frames"):
         cmd.extend(["--expected-frames", str(frames)])
+    if device := options.get("vbench_score_device"):
+        cmd.extend(["--device", device])
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")
     subprocess.run(

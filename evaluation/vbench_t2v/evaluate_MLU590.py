@@ -248,6 +248,7 @@ RUNTIMES = {
     "wan21_longcat_step1000": "--vbench-cpu",
     "wan21_longcat_step1500": "--vbench-cpu",
     "wan21_longcat_step500": "--vbench-cpu",
+    "wan22_fun_a14b_reward_loras": "--vbench-cpu",
     "wan22_kinestasis_lora": "--vbench-t2v",
     "wan22_scat_t2v": "--vbench-t2v",
     "wan22_t2v_a14b": "--vbench-t2v",

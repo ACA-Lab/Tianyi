@@ -94,6 +94,7 @@ def main(device="cuda"):
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric-name", default="vbench_macro_mean_16")
+    parser.add_argument("--device", default=device)
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
@@ -148,7 +149,7 @@ def main(device="cuda"):
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
         use_cpu = dim in args.cpu_dimensions or (args.clip_on_mlu and dim not in CLIP)
-        judge_device = "cpu" if use_cpu else device
+        judge_device = "cpu" if use_cpu else args.device
         if dim in GRIT:
             judge_device = torch.device(judge_device)
         judge = VBench(judge_device, str(info), str(dest))
