@@ -5,7 +5,7 @@ from contextlib import contextmanager
 
 import torch
 
-from tianyi.models.comfy_video import image_requests
+from tianyi.models.comfy_video import text_requests
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
@@ -71,7 +71,7 @@ def round_fp8(value, rng, dtype):
 
 
 def main():
-    requests = image_requests(__doc__)
+    requests = text_requests(__doc__)
 
     sys.modules["triton"] = None
     sys.argv[1:] = ["--disable-api-nodes", "--disable-dynamic-vram"]
