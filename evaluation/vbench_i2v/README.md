@@ -140,6 +140,14 @@ XLM-R tokenizer into the model snapshot. The ten-dimension mean was
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_i2v_1_3b_540p_native
 ```
 
+[SkyReels V2 I2V 14B 720P](../../tianyi/platforms/MUXI_C500/skyreels_v2_i2v_14b_720p_native/README.md)
+uses one C500 to animate the same 15 reference images as A100. Each clip
+has 121 frames at 24 fps. The CPU scorer averages ten VBench-I2V dimensions.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_i2v_14b_720p_native
+```
+
 CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with bicubic conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
 
 ```sh

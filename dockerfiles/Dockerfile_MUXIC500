@@ -5652,6 +5652,7 @@ RUN \
     --mount=type=bind,source=infiniteyou-a100.patch,target=/build-context/infiniteyou-a100.patch \
     --mount=type=bind,source=skyreels/load-shards.patch,target=/build-context/skyreels/load-shards.patch \
     --mount=type=bind,source=skyreels/t2v-offload.patch,target=/build-context/skyreels/t2v-offload.patch \
+    --mount=type=bind,source=skyreels/i2v-offload.patch,target=/build-context/skyreels/i2v-offload.patch \
     --mount=type=bind,source=sama-inference.patch,target=/build-context/sama-inference.patch <<'INSTALL'
 ( target=/opt/tianyi/mofa-hybrid/deps \
     && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
@@ -5685,7 +5686,10 @@ cp -a /build-context/skyreels/load-shards.patch /build-context/skyreels/t2v-offl
 ( root=/opt/tianyi/skyreels-t2v-offload \
     && cp -a /opt/tianyi/skyreels "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/load-shards.patch \
+    && i2v=/opt/tianyi/skyreels-i2v-offload \
+    && cp -a "$root" "$i2v" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/t2v-offload.patch \
+    && patch --fuzz=0 -d "$i2v" -p1 < /build-context/skyreels/i2v-offload.patch \
     && rm /tmp/load-shards.patch /tmp/t2v-offload.patch ) &&
 cp -a /build-context/sama-inference.patch /tmp/sama-inference.patch &&
 ( root=/opt/tianyi/sama \
