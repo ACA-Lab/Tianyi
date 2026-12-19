@@ -4396,6 +4396,14 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-wan-arcshot)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx
+            --device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e TIANYI_MLU_LTX_CNNL_TF32=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        shift
+        ;;
     --comfy-wan-short-i2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_LTX_CNNL_TF32=1 -e TIANYI_MLU_WAN_SDPA_ADAPTIVE=1
