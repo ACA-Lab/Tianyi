@@ -712,6 +712,7 @@ def main():
             "pony_diffusion_v6_xl",
             "pony_v7_base",
             "fluxteus_v1",
+            "pixel_art_xl",
             "pixel_party_xl",
             "manojb_sd21_base",
             "ooo_anima",
