@@ -40,6 +40,7 @@ RUNTIMES = {
     "bernini_r_gguf_q4_k_m": "--vbench-t2v",
     "bernini_r_lightx2v_4step": "--vbench-t2v-eight-threads",
     "bernini_r_mlx_bf16": "--vbench-cpu",
+    "bernini_r_mlx_int4": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_hyvid_fast_q4_0": "--vbench-t2v",
     "calcuis_hunyuan_video_gguf": "--vbench-t2v",
