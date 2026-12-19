@@ -10,6 +10,13 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --bernini-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/ComfyUI:/workspace)
+        shift
+        ;;
     --comfy-sulphur-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

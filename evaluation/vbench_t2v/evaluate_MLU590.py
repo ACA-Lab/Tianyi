@@ -35,6 +35,7 @@ RUNTIMES = {
     "arcane_jinx_ltx": "--vbench-cpu",
     "bernini_r_1_3b": "--vbench-t2v",
     "bernini_r_1_3b_diffusers": "--vbench-cpu",
+    "bernini_r_gguf_q4_k_m": "--vbench-t2v",
     "bernini_r_mlx_bf16": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_hyvid_fast_q4_0": "--vbench-t2v",
