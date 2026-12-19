@@ -13,7 +13,17 @@ from tianyi.platforms.MUXI_C500.nunchaku_qwen_image.ops import (
 
 
 @triton.jit
-def _dot(x, w, xs, ws, out, rows, width: tl.constexpr, depth: tl.constexpr):
+def _dot(
+    x,
+    w,
+    xs,
+    ws,
+    out,
+    rows,
+    width: tl.constexpr,
+    depth: tl.constexpr,
+    round_dot: tl.constexpr,
+):
     i = tl.program_id(0) * 64 + tl.arange(0, 64)
     j = tl.program_id(1) * 64 + tl.arange(0, 64)
     acc = tl.zeros((64, 64), dtype=tl.float32)
@@ -22,6 +32,9 @@ def _dot(x, w, xs, ws, out, rows, width: tl.constexpr, depth: tl.constexpr):
         a = tl.load(x + i[:, None] * depth + k[None, :], i[:, None] < rows, other=0)
         b = tl.load(w + j[:, None] * depth + k[None, :])
         dot = tl.dot(a, tl.trans(b), out_dtype=tl.int32)
+        if round_dot:
+            # Qwen Edit 2509 rounds the integer dot before applying the scales.
+            dot = dot.to(tl.bfloat16)
         sx = tl.load(xs + i * (depth // 64) + group, i < rows, other=0).to(tl.float32)
         sw = tl.load(ws + j * (depth // 64) + group).to(tl.float32)
         # FLUX rounds the scale product and the accumulator after each group.
@@ -30,7 +43,7 @@ def _dot(x, w, xs, ws, out, rows, width: tl.constexpr, depth: tl.constexpr):
     tl.store(out + i[:, None] * width + j[None, :], acc, i[:, None] < rows)
 
 
-def product(x, weight, scales, weight_scales):
+def product(x, weight, scales, weight_scales, *, round_dot=False):
     rows, depth = x.shape
     width = weight.shape[0]
     out = x.new_empty((rows, width), dtype=torch.bfloat16)
@@ -43,6 +56,7 @@ def product(x, weight, scales, weight_scales):
         rows,
         width,
         depth,
+        round_dot,
         num_stages=1,
         num_warps=4,
     )
