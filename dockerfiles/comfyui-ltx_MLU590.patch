@@ -179,3 +179,27 @@
  def scaled_dot_product_attention(q, k, v, *args, **kwargs):
      attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
      if kwargs.get("enable_gqa", False) and attn_mask is not None:
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -91,3 +91,6 @@
+     orig_shape = x.shape
+-    sign = torch.signbit(x).to(torch.uint8)
++    if x.device.type == "mlu" and x.dtype == torch.float16:
++        sign = (x.view(torch.int16) < 0).to(torch.uint8)
++    else:
++        sign = torch.signbit(x).to(torch.uint8)
+
+@@ -167,5 +170,11 @@
+     x = x.reshape(orig_shape[0], -1, block_size)
+-    scaled_block_scales_fp8 = torch.clamp(((torch.amax(torch.abs(x), dim=-1)) / F4_E2M1_MAX) / per_tensor_scale.to(x.dtype), max=F8_E4M3_MAX).to(torch.float8_e4m3fn)
+-    x = x / (per_tensor_scale.to(x.dtype) * scaled_block_scales_fp8.to(x.dtype)).unsqueeze(-1)
++    block_scale = torch.clamp(((torch.amax(torch.abs(x), dim=-1)) / F4_E2M1_MAX) / per_tensor_scale.to(x.dtype), max=F8_E4M3_MAX)
++    if x.device.type == "mlu" and x.dtype == torch.float16:
++        scaled_block_scales_fp8 = block_scale.to(torch.float32).to(torch.float8_e4m3fn)
++        decoded_block_scale = scaled_block_scales_fp8.to(torch.float32).to(x.dtype)
++    else:
++        scaled_block_scales_fp8 = block_scale.to(torch.float8_e4m3fn)
++        decoded_block_scale = scaled_block_scales_fp8.to(x.dtype)
++    x = x / (per_tensor_scale.to(x.dtype) * decoded_block_scale).unsqueeze(-1)
+
+     x = x.view(orig_shape).nan_to_num()
