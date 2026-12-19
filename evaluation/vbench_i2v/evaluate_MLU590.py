@@ -46,6 +46,9 @@ def main():
     elif args.model == "stable_animator":
         frames = 16
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "storymem":
+        frames = settings["sampling"]["frame_num"]
+        runtime = "--vbench-cpu"
     elif args.model == "dreamx_world_5b":
         frames = settings["sampling"]["frames"]
         runtime = "--vbench-cpu"

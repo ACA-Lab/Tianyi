@@ -1,0 +1,156 @@
+--- a/wan/distributed/fsdp.py
++++ b/wan/distributed/fsdp.py
+@@ -45 +45 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/wan/memory2video.py
++++ b/wan/memory2video.py
+@@ -9 +8,0 @@
+-import av
+@@ -16 +14,0 @@
+-import torch.cuda.amp as amp
+@@ -20,0 +19,2 @@
++
++from tianyi.platforms.MLU_590.a100_noise import initial_noise
+@@ -34 +33,0 @@
+-from decord import VideoReader, cpu
+@@ -83 +82 @@
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device("mlu", device_id)
+@@ -99 +98 @@
+-        shard_fn = partial(shard_model, device_id=device_id, param_init_fn=materialize_meta)
++        shard_fn = partial(shard_model, device_id=self.device, param_init_fn=materialize_meta)
+@@ -145 +144 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -255 +254,2 @@
+-            # logger.info(f"Missing keys: {msg.missing_keys}")
++            if msg.unexpected_keys or any("lora_" in k for k in msg.missing_keys):
++                raise ValueError(f"Invalid StoryMem adapter: {lora_weight}")
+@@ -284 +284 @@
+-                    offload_model_name).parameters()).device.type == 'cuda':
++                    offload_model_name).parameters()).device.type == self.device.type:
+@@ -365,0 +366,2 @@
++                import av
++
+@@ -399,0 +402,2 @@
++            from decord import VideoReader, cpu
++
+@@ -425,5 +429,2 @@
+-        noise = torch.randn(
+-            16,
+-            lat_t,
+-            lat_h,
+-            lat_w,
++        noise = initial_noise(
++            (16, lat_t, lat_h, lat_w),
+@@ -494 +495 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -508 +509 @@
+-                torch.amp.autocast('cuda', dtype=self.param_dtype),
++                torch.amp.autocast('mlu', dtype=self.param_dtype),
+@@ -554 +555 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -570 +571 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -574 +575 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -592 +593 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -606 +607 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -53,0 +54,17 @@
++    if q.device.type == 'mlu':
++        assert dropout_p == 0 and window_size == (-1, -1)
++        out_dtype = q.dtype
++        if q_scale is not None:
++            q = q * q_scale
++        q = q.transpose(1, 2).to(dtype)
++        k = k.transpose(1, 2).to(dtype)
++        v = v.transpose(1, 2).to(dtype)
++        mask = None
++        if k_lens is not None:
++            lengths = torch.as_tensor(k_lens, device=q.device)
++            positions = torch.arange(k.shape[-2], device=q.device)
++            mask = positions[None, None, None, :] < lengths[:, None, None, None]
++        x = torch.nn.functional.scaled_dot_product_attention(
++            q, k, v, attn_mask=mask, dropout_p=0.0,
++            is_causal=causal, scale=softmax_scale)
++        return x.transpose(1, 2).contiguous().to(out_dtype)
+--- a/wan/modules/model_memory.py
++++ b/wan/modules/model_memory.py
+@@ -20 +20,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().type(torch.float64)
+@@ -26,4 +27,4 @@
+-    return x
+-
+-
+-@torch.amp.autocast('cuda', enabled=False)
++    return x.float().to(device)
++
++
++@torch.amp.autocast('mlu', enabled=False)
+@@ -40 +41 @@
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+@@ -41,0 +43,3 @@
++    # MLU lacks complex128. Keep the rotary product at the original precision.
++    device = x.device
++    x = x.cpu()
+@@ -75 +79 @@
+-    return torch.stack(output).float()
++    return torch.stack(output).float().to(device)
+@@ -245 +249 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -253 +257 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -260 +264 @@
+-            with torch.amp.autocast('cuda', dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -292 +296 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -448,2 +451,0 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+@@ -469 +471 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+--- a/wan/modules/vae2_1.py
++++ b/wan/modules/vae2_1.py
+@@ -5 +5 @@
+-import torch.cuda.amp as amp
++import torch.mlu.amp as amp
+@@ -625 +625 @@
+-                 device="cuda"):
++                 device="mlu"):
+--- a/wan/utils/fm_solvers_unipc.py
++++ b/wan/utils/fm_solvers_unipc.py
+@@ -463,2 +463 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1],
+-                                            b[:-1]).to(device).to(x.dtype)
++                rhos_p = _small_solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
+@@ -609 +608 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = _small_solve(R, b).to(device).to(x.dtype)
+@@ -802,0 +802,4 @@
++
++def _small_solve(matrix, rhs):
++    # UniPC only solves systems up to 3 x 3.
++    return torch.linalg.solve(matrix.cpu(), rhs.cpu())
+--- a/wan/utils/utils.py
++++ b/wan/utils/utils.py
+@@ -54,0 +55 @@
++        raise
