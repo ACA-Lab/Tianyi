@@ -10,6 +10,26 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --sonic|--sonic-score|--sonic-prepare)
+        sonic=/opt/tianyi/sonic
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e NUMBA_CACHE_DIR=/tmp/numba
+            -e IMAGEIO_FFMPEG_EXE="$sonic/bin/ffmpeg"
+            -e PATH="$sonic/bin:/usr/local/ffmpeg/bin:/usr/local/bin:/usr/bin:/bin"
+            -e PYTHONPATH="$sonic/deps:$sonic/download:/opt/tianyi/multitalk/deps:/workspace")
+        if [ "$1" = --sonic-prepare ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+            if [ "$1" = --sonic-score ]; then
+                runtime+=(-e OPENBLAS_NUM_THREADS=4)
+            fi
+        fi
+        shift
+        ;;
     --sama|--sama-score)
         sama=/opt/tianyi/sama
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python -e OMP_NUM_THREADS=4)

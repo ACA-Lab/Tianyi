@@ -1,0 +1,70 @@
+--- a/sonic.py
++++ b/sonic.py
+@@ -136,5 +136,5 @@
+         config.use_interframe = enable_interpolate_frame
+
+-        device = 'cuda:{}'.format(device_id) if device_id > -1 else 'cpu'
++        device = 'mlu:{}'.format(device_id) if device_id > -1 else 'cpu'
+
+         config.pretrained_model_name_or_path = os.path.join(BASE_DIR, config.pretrained_model_name_or_path)
+--- a/src/dataset/face_align/yoloface.py
++++ b/src/dataset/face_align/yoloface.py
+@@ -218,5 +218,5 @@
+         self.conf_thres = confThreshold
+         self.iou_thres = nmsThreshold
+-        self.test_device = torch.device(device if torch.cuda.is_available() else "cpu")
++        self.test_device = torch.device(device)
+         self.model = torch.jit.load(pt_path).to(self.test_device)
+         self.last_w = 416
+--- a/src/utils/util.py
++++ b/src/utils/util.py
+@@ -18,5 +18,5 @@
+
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+     np.random.seed(seed % (2**32))
+     random.seed(seed)
+--- a/src/utils/RIFE/warplayer.py
++++ b/src/utils/RIFE/warplayer.py
+@@ -20,3 +20,6 @@
+
+     g = (backwarp_tenGrid[k] + tenFlow).permute(0, 2, 3, 1)
+-    return torch.nn.functional.grid_sample(input=tenInput, grid=g, mode='bilinear', padding_mode='border', align_corners=True)
++    # MLU590 does not support border padding for bilinear grid sampling.
++    return torch.nn.functional.grid_sample(
++        tenInput.cpu(), g.cpu(), mode="bilinear", padding_mode="border", align_corners=True
++    ).to(device)
+--- a/SyncNetInstance_calc_scores.py
++++ b/SyncNetInstance_calc_scores.py
+@@ -4,4 +4,5 @@
+
+ import torch
++import torch_mlu
+ import numpy
+ import time, pdb, argparse, subprocess, os, math, glob
+@@ -38,5 +39,5 @@
+         super(SyncNetInstance, self).__init__();
+
+-        self.__S__ = S(num_layers_in_fc_layers = num_layers_in_fc_layers).cuda();
++        self.__S__ = S(num_layers_in_fc_layers = num_layers_in_fc_layers).to("mlu:0");
+
+     def evaluate(self, opt, videofile):
+@@ -112,10 +113,10 @@
+             im_batch = [ imtv[:,:,vframe:vframe+5,:,:] for vframe in range(i,min(lastframe,i+opt.batch_size)) ]
+             im_in = torch.cat(im_batch,0)
+-            im_out  = self.__S__.forward_lip(im_in.cuda());
++            im_out  = self.__S__.forward_lip(im_in.to("mlu:0"));
+             im_feat.append(im_out.data.cpu())
+
+             cc_batch = [ cct[:,:,:,vframe*4:vframe*4+20] for vframe in range(i,min(lastframe,i+opt.batch_size)) ]
+             cc_in = torch.cat(cc_batch,0)
+-            cc_out  = self.__S__.forward_aud(cc_in.cuda())
++            cc_out  = self.__S__.forward_aud(cc_in.to("mlu:0"))
+             cc_feat.append(cc_out.data.cpu())
+
+@@ -188,3 +189,3 @@
+             im_in = torch.cat(im_batch,0)
+-            im_out  = self.__S__.forward_lipfeat(im_in.cuda());
++            im_out  = self.__S__.forward_lipfeat(im_in.to("mlu:0"));
+             im_feat.append(im_out.data.cpu())

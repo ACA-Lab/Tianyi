@@ -6344,3 +6344,25 @@ RUN --mount=type=bind,source=self-forcing-a100.patch,target=/tmp/self-forcing-a1
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing-a100.patch \
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing_MLU590.patch \
     && rm /tmp/self-forcing.tgz
+
+ARG SONIC_REVISION=c1bd2d133ecc72f1a5abd990f1de101efcc3cfdb
+ARG WAV2LIP_SCORES_REVISION=3048445e074dfbf163a50be2333fa4147842b657
+RUN --mount=type=bind,source=sonic-ffmpeg.patch,target=/tmp/sonic-ffmpeg.patch \
+    --mount=type=bind,source=sonic_MLU590.patch,target=/tmp/sonic-mlu.patch \
+    root=/opt/tianyi/sonic && source="Sonic-$SONIC_REVISION" \
+    && mkdir -p "$root/runtime" "$root/deps" "$root/bin" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jixiaozhong/Sonic/tar.gz/$SONIC_REVISION" \
+        | tar xz -C "$root/runtime" --strip-components=1 "$source/LICENSE" "$source/sonic.py" "$source/config" "$source/src" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Rudrabha/Wav2Lip/$WAV2LIP_SCORES_REVISION/evaluation/scores_LSE/SyncNetInstance_calc_scores.py" \
+        -o "$root/runtime/SyncNetInstance_calc_scores.py" \
+    && patch --fuzz=0 -p1 -d "$root/runtime" < /tmp/sonic-ffmpeg.patch \
+    && patch -l --fuzz=0 -p1 -d "$root/runtime" < /tmp/sonic-mlu.patch \
+    && mv "$root/runtime/SyncNetInstance_calc_scores.py" "$root/deps/" \
+    && ln -s /opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 "$root/bin/ffmpeg" \
+    && ln -s /opt/tianyi/kdtalker/deps/diffusers* /opt/tianyi/kdtalker/deps/huggingface_hub* \
+        /opt/tianyi/qwen-edit-lightning/numpy* /opt/tianyi/cointeract/deps/librosa* /opt/tianyi/qwen-edit-lightning/accelerate* \
+        /opt/tianyi/hdtf-syncnet/SyncNetModel.py "$root/deps/" \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.43.2 tokenizers==0.19.1 einops==0.7.0 imageio==2.31.1 imageio-ffmpeg==0.5.1 \
+        antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/download" yt-dlp==2026.10.26

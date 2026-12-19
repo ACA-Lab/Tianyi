@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "pos_0177",
+    "seed": 219,
+    "clip_id": "KatherineClark_0",
+    "url": "https://www.youtube.com/watch?v=vl-DDmNOQt0",
+    "seconds": [
+      37.0,
+      41.0
+    ],
+    "height": 1080,
+    "crop": [
+      498,
+      850,
+      0,
+      850
+    ],
+    "image_sha256": "9dc0a3a9b4180b5f4bac6986f33746e9a0db670f4d114c9bbe4ae492b3f41b13",
+    "audio_sha256": "0391c589e1735de7c6b29f873752d3b401c785074f96aa0b50be1c39dcda9858"
+  },
+  {
+    "id": "pos_0154",
+    "seed": 196,
+    "clip_id": "JimHimes_0",
+    "url": "https://www.youtube.com/watch?v=IoHxz7hJvvo",
+    "seconds": [
+      143.0,
+      147.0
+    ],
+    "height": 1080,
+    "crop": [
+      651,
+      621,
+      0,
+      621
+    ],
+    "image_sha256": "01475c2121f4c1a5b4b6f7d3a657727a528ee85308799a5b662b08662067d33f",
+    "audio_sha256": "598626baf1c37991b5413b6b3a68bc8b48fde4fcf660ad291f30652008e9cb41"
+  },
+  {
+    "id": "pos_0237",
+    "seed": 279,
+    "clip_id": "TedLieu_0",
+    "url": "https://www.youtube.com/watch?v=eFAbqAtH9Gw",
+    "seconds": [
+      140.5,
+      144.5
+    ],
+    "height": 1080,
+    "crop": [
+      515,
+      773,
+      0,
+      773
+    ],
+    "image_sha256": "8a7af21c336b7a37ca0b07080f6a99b3bc328fe2d222321fcb4b8c370307925f",
+    "audio_sha256": "ff74c4e39f6a0cfa474540459779b5bfb34be719a8801a4ea0f1f3028c5175e1"
+  },
+  {
+    "id": "pos_0046",
+    "seed": 88,
+    "clip_id": "Radio44_0",
+    "url": "https://www.youtube.com/watch?v=6CmFSnjXdwA",
+    "seconds": [
+      25.5,
+      29.5
+    ],
+    "height": 720,
+    "crop": [
+      488,
+      385,
+      0,
+      385
+    ],
+    "image_sha256": "b703c508fee2fc015a1ee26982108b0e04de7905a5530840ad39f2a660cf62f7",
+    "audio_sha256": "492bbac1ab6dab904af6f01e2b01266139b03cd6d7a1515c47a79cbe0d51b240"
+  },
+  {
+    "id": "pos_0060",
+    "seed": 102,
+    "clip_id": "Radio59_0",
+    "url": "https://www.youtube.com/watch?v=-93rQjLe3Sw",
+    "seconds": [
+      39.0,
+      43.0
+    ],
+    "height": 1080,
+    "crop": [
+      684,
+      549,
+      0,
+      549
+    ],
+    "image_sha256": "61b03f18b417befc1dde4b702a3def6d35dc68d411b38f3dbfb1a900ad093f06",
+    "audio_sha256": "3c459e56636537146feb8301bc0bdeb311ded4dc1a0c409c9c3305f8d2983586"
+  },
+  {
+    "id": "pos_0274",
+    "seed": 316,
+    "clip_id": "CarlyFiorina0_0",
+    "url": "https://www.youtube.com/watch?v=-R9KiSdzn38",
+    "seconds": [
+      240.5,
+      244.5
+    ],
+    "height": 1080,
+    "crop": [
+      589,
+      716,
+      42,
+      716
+    ],
+    "image_sha256": "162ff0c9290a05f1fbaf940a8f28704dc946bea050d20e0e280aee38faa1204e",
+    "audio_sha256": "5409c3d8590cd2c5eac0d7f1bdaf0335171151e8c65f9caf6018aab57877d949"
+  },
+  {
+    "id": "pos_0067",
+    "seed": 109,
+    "clip_id": "AmyKlobuchar0_0",
+    "url": "https://www.youtube.com/watch?v=nIi3ytc5IY0",
+    "seconds": [
+      138.0,
+      142.0
+    ],
+    "height": 720,
+    "crop": [
+      399,
+      497,
+      0,
+      497
+    ],
+    "image_sha256": "a41d93c63fa58a9bb410fe669647ed3cd802ba444302e6a6f9f5961ccde6db17",
+    "audio_sha256": "5c2e7447c3481510ada2130a9f70edefdca20671396639f245d849aff140d711"
+  },
+  {
+    "id": "pos_0118",
+    "seed": 160,
+    "clip_id": "DebbieStabenow1_0",
+    "url": "https://www.youtube.com/watch?v=vTPh88XlxNU",
+    "seconds": [
+      114.0,
+      118.0
+    ],
+    "height": 720,
+    "crop": [
+      355,
+      566,
+      0,
+      566
+    ],
+    "image_sha256": "122f0f5f9c94098428f415869c9d1beb2bd268d8b0f26068a5187919235725fc",
+    "audio_sha256": "d2545bf58bf52d7a43d9b2dc6922b2ff29ee6c29f253a1dba3eb4ffcce5d540b"
+  },
+  {
+    "id": "pos_0260",
+    "seed": 302,
+    "clip_id": "AnnWagner_0",
+    "url": "https://www.youtube.com/watch?v=GIdx0OP5j5c",
+    "seconds": [
+      65.5,
+      69.5
+    ],
+    "height": 1080,
+    "crop": [
+      629,
+      727,
+      156,
+      727
+    ],
+    "image_sha256": "a7451c92419dbf072ccf15c000d48e3c4766eb5d044519783fc09f1f59399751",
+    "audio_sha256": "fa85f47c6a13ff906babe63f610c961246bcc21162bbf1a8f8557c0d6f310a35"
+  },
+  {
+    "id": "pos_0357",
+    "seed": 399,
+    "clip_id": "KristiNoem1_0",
+    "url": "https://www.youtube.com/watch?v=7k6rgMAwi1E",
+    "seconds": [
+      9.0,
+      13.0
+    ],
+    "height": 1080,
+    "crop": [
+      643,
+      579,
+      40,
+      579
+    ],
+    "image_sha256": "e41939b72feaa95a6ba52f3ef6bf6bda8121b2dbdfe8a3f8b47910ead63cff8d",
+    "audio_sha256": "040d4bff88b87a842d80c7bba6a257e3a0e333ce90886d924be5bca5844fb49d"
+  },
+  {
+    "id": "pos_0140",
+    "seed": 182,
+    "clip_id": "HillaryClinton_0",
+    "url": "https://www.youtube.com/watch?v=Z8AE7CzqCFc",
+    "seconds": [
+      53.0,
+      57.0
+    ],
+    "height": 1080,
+    "crop": [
+      631,
+      790,
+      33,
+      790
+    ],
+    "image_sha256": "9241973417bebe3a47e364b0caa95dbba8686fe354f28761132625ac809f1f28",
+    "audio_sha256": "d0a9007f9b9d350befee32ac880b6b3d3ed9260819994a0e46db953774b87ce2"
+  },
+  {
+    "id": "pos_0413",
+    "seed": 455,
+    "clip_id": "SteveDaines0_0",
+    "url": "https://www.youtube.com/watch?v=a18V-MRrnlk",
+    "seconds": [
+      46.5,
+      50.5
+    ],
+    "height": 1080,
+    "crop": [
+      665,
+      594,
+      32,
+      594
+    ],
+    "image_sha256": "408448d246d2bbd853f087314ebc8cc8df80670a1a3eefd60d702cb5b6e0ad57",
+    "audio_sha256": "30d4a85dd4d708367aff2e03649a205ef3bdb9585e59e828d6da241ab64d94d5"
+  },
+  {
+    "id": "pos_0270",
+    "seed": 312,
+    "clip_id": "BobbySchilling_1",
+    "url": "https://www.youtube.com/watch?v=nSw4tC2CsR4",
+    "seconds": [
+      168.0,
+      172.0
+    ],
+    "height": 1080,
+    "crop": [
+      313,
+      909,
+      4,
+      909
+    ],
+    "image_sha256": "d61622f4d84ae60ab95e51f437c5b7d0b125a7ed820b8a49a52c82a8dd4e6d89",
+    "audio_sha256": "63b0a26affc037c646dfdb4b7546137abd3a04e2fafbede2ad261b953dffb8c0"
+  },
+  {
+    "id": "pos_0170",
+    "seed": 212,
+    "clip_id": "JohnSarbanes0_0",
+    "url": "https://www.youtube.com/watch?v=_oAEBxbbd7E",
+    "seconds": [
+      130.5,
+      134.5
+    ],
+    "height": 720,
+    "crop": [
+      430,
+      485,
+      0,
+      485
+    ],
+    "image_sha256": "d464a21fbe5846e69d3ced0b6060c512bec4955dbe8d600505aef6085e386cf2",
+    "audio_sha256": "a933f6af073edb2c4f1356f5cd529b11e7812cef962e40531c8f8d56c2f7ce1a"
+  },
+  {
+    "id": "pos_0031",
+    "seed": 73,
+    "clip_id": "Radio34_5",
+    "url": "https://www.youtube.com/watch?v=mhCYrKWOnEQ",
+    "seconds": [
+      148.0,
+      152.0
+    ],
+    "height": 1080,
+    "crop": [
+      728,
+      659,
+      0,
+      659
+    ],
+    "image_sha256": "e6088d3ca92ebaa8f51881035615ce971eae0a1bca4d3c4d1eef166295e47dfa",
+    "audio_sha256": "d2e94c33ad5a0d0a7be3f43c983508f61875a126f7d1e81a5010dd3c3b07afba"
+  },
+  {
+    "id": "pos_0093",
+    "seed": 135,
+    "clip_id": "BrendaLawrence_0",
+    "url": "https://www.youtube.com/watch?v=u1veT_6y9lo",
+    "seconds": [
+      115.5,
+      119.5
+    ],
+    "height": 1080,
+    "crop": [
+      578,
+      741,
+      0,
+      741
+    ],
+    "image_sha256": "d2ae3f81b01d434fe52a93859f1f2db0fcf79b37f1f7a2f46893322c7b11da08",
+    "audio_sha256": "3485896748812548556301f78d00ecc801feeebe56308cfec7b025b59eab0a22"
+  },
+  {
+    "id": "pos_0210",
+    "seed": 252,
+    "clip_id": "PatrickLeahy0_0",
+    "url": "https://www.youtube.com/watch?v=ICk1rx235Ec",
+    "seconds": [
+      149.0,
+      153.0
+    ],
+    "height": 720,
+    "crop": [
+      396,
+      482,
+      0,
+      482
+    ],
+    "image_sha256": "50261aa151a06a17804d0f211867f4c7c67d827fe3f42c27f5d1242c7811d3c7",
+    "audio_sha256": "5d6c501c38d00ccea456b03e1dea762d4769e0f4106740df0f71c1367019b62c"
+  },
+  {
+    "id": "pos_0323",
+    "seed": 365,
+    "clip_id": "JimInhofe_0",
+    "url": "https://www.youtube.com/watch?v=Dhcw8E21lNg",
+    "seconds": [
+      65.5,
+      69.5
+    ],
+    "height": 1080,
+    "crop": [
+      550,
+      793,
+      0,
+      793
+    ],
+    "image_sha256": "0b564b7c89fc8aac2a0f8348142297f11e85cc24aa70250c703f9e4b91b47356",
+    "audio_sha256": "9971504474e84cbe530f973a1363478f95d6cd5dae9ef6bf2b267dd3d033b548"
+  },
+  {
+    "id": "pos_0199",
+    "seed": 241,
+    "clip_id": "MichaelBennet_0",
+    "url": "https://www.youtube.com/watch?v=23KDoBoFy4o",
+    "seconds": [
+      49.0,
+      53.0
+    ],
+    "height": 720,
+    "crop": [
+      393,
+      463,
+      0,
+      463
+    ],
+    "image_sha256": "ae8139873145a0c5ad7382edf4fc29275f0e05167bf6ac06a966d6e4683cd129",
+    "audio_sha256": "59cd1422cb29fc4fd00182904eb1f861c7fe69c57409cc0940121d1c0452c90b"
+  },
+  {
+    "id": "pos_0395",
+    "seed": 437,
+    "clip_id": "RandPaul1_0",
+    "url": "https://www.youtube.com/watch?v=U34G5IEydmw",
+    "seconds": [
+      41.0,
+      45.0
+    ],
+    "height": 1080,
+    "crop": [
+      435,
+      1017,
+      0,
+      1017
+    ],
+    "image_sha256": "3f3143ea5126a329faba8f967a4887c9a99f9223e1ffbf31af93e4a37bbae79f",
+    "audio_sha256": "69f6bee7617dacfc50c57812e756a4f4fc463e9b23e31ae41320c923ff88d896"
+  },
+  {
+    "id": "pos_0208",
+    "seed": 250,
+    "clip_id": "NitaLowey_0",
+    "url": "https://www.youtube.com/watch?v=k4x7gycZURE",
+    "seconds": [
+      120.5,
+      124.5
+    ],
+    "height": 1080,
+    "crop": [
+      622,
+      726,
+      0,
+      726
+    ],
+    "image_sha256": "5c1abfc58799a540b3bd6ad2e7dabcccbbcc14bafd14ea8eae8e78eaf3ff0266",
+    "audio_sha256": "88a0425addf0b2b48d429dfc0c232f6b88db738858e617308f4d9fda7de1881b"
+  },
+  {
+    "id": "pos_0267",
+    "seed": 309,
+    "clip_id": "BobGoodlatte0_2",
+    "url": "https://www.youtube.com/watch?v=WFR6zLc5kfc",
+    "seconds": [
+      245.5,
+      249.5
+    ],
+    "height": 720,
+    "crop": [
+      405,
+      474,
+      0,
+      474
+    ],
+    "image_sha256": "0369b716484715d7395c53cf16b25b1d1d6599628015aeda814b40c6613d18f4",
+    "audio_sha256": "85061c14686a80bfa06f0e387c01792e12c0c8454d630704e7e2d67e11221f7c"
+  },
+  {
+    "id": "pos_0353",
+    "seed": 395,
+    "clip_id": "KevinMcCarthy0_1",
+    "url": "https://www.youtube.com/watch?v=yZ_oh_Vei2g",
+    "seconds": [
+      400.5,
+      404.5
+    ],
+    "height": 720,
+    "crop": [
+      415,
+      433,
+      27,
+      433
+    ],
+    "image_sha256": "43d29c25e8f92dd797e3b130865d037be8e5c38655c9f951ba17bde269b024de",
+    "audio_sha256": "bcba1b996d9b1a4cb7fd292fc017817b5bfab5cb9a5afe534b66fcde9cb072f7"
+  },
+  {
+    "id": "pos_0042",
+    "seed": 84,
+    "clip_id": "Radio40_0",
+    "url": "https://www.youtube.com/watch?v=0Xe890iP4ZM",
+    "seconds": [
+      28.0,
+      32.0
+    ],
+    "height": 1080,
+    "crop": [
+      679,
+      596,
+      0,
+      596
+    ],
+    "image_sha256": "b96784c8f372c565a23b42762827baa1c596ce98437202402de637b1596ffce5",
+    "audio_sha256": "1d5e18af7c3680834561f79187ba123851ac280a965167646ec4493770f01127"
+  },
+  {
+    "id": "pos_0417",
+    "seed": 459,
+    "clip_id": "ToddYoung_0",
+    "url": "https://www.youtube.com/watch?v=2nX0M-JFWCc",
+    "seconds": [
+      153.0,
+      157.0
+    ],
+    "height": 1080,
+    "crop": [
+      465,
+      965,
+      0,
+      965
+    ],
+    "image_sha256": "ba41a65ad93d3f05869d58759e2b1ff28f5dd22ef44ecd6817c15fe74c69aa18",
+    "audio_sha256": "d7ddf7264566298b73b5410c3e038a616b14fa20ae4837022ae716958c7e5291"
+  },
+  {
+    "id": "pos_0243",
+    "seed": 285,
+    "clip_id": "TomCarper_0",
+    "url": "https://www.youtube.com/watch?v=e3gUvfCygyQ",
+    "seconds": [
+      104.0,
+      108.0
+    ],
+    "height": 1080,
+    "crop": [
+      569,
+      712,
+      28,
+      712
+    ],
+    "image_sha256": "7115a7089cfaaa648fa5b7cb52ee9fb237c78b47b437f054ffda30853eb577cc",
+    "audio_sha256": "ecbd87c21a9b75fc7d532d6c2569666cdb0f8fa3c52e5fef019d5eefb2b1c272"
+  },
+  {
+    "id": "pos_0104",
+    "seed": 146,
+    "clip_id": "ChrisMurphy0_0",
+    "url": "https://www.youtube.com/watch?v=q89G2WouaKA",
+    "seconds": [
+      150.5,
+      154.5
+    ],
+    "height": 1080,
+    "crop": [
+      511,
+      871,
+      0,
+      871
+    ],
+    "image_sha256": "ff1a2bcf6ee2c55d3f0532f212779491f15b9967d50e2c0babcb7d44d1fac960",
+    "audio_sha256": "0c0742bd4e871d6a794bb50a2d08042cfb31f894e5ee35ea04d9b79cd98deb86"
+  },
+  {
+    "id": "pos_0084",
+    "seed": 126,
+    "clip_id": "BernieSanders_0",
+    "url": "https://www.youtube.com/watch?v=5eli_8k9wiI",
+    "seconds": [
+      179.0,
+      183.0
+    ],
+    "height": 1080,
+    "crop": [
+      493,
+      974,
+      0,
+      974
+    ],
+    "image_sha256": "81b35c04b72ad3fae9edd5f263babef8d40c02806c69fb134589ed4c8a2275d9",
+    "audio_sha256": "88755356743b9440dfe419f5fb88a60a4d04ff67f4206b818a762f67beff2d7a"
+  },
+  {
+    "id": "pos_0316",
+    "seed": 358,
+    "clip_id": "JebHensarling2_0",
+    "url": "https://www.youtube.com/watch?v=IggY_NJyVJc",
+    "seconds": [
+      62.0,
+      66.0
+    ],
+    "height": 720,
+    "crop": [
+      396,
+      466,
+      0,
+      466
+    ],
+    "image_sha256": "6001e9d83c685010d9c1d46ab17ff94d88bad5e42baba1be8caed0f8b5881419",
+    "audio_sha256": "29eae86726748da25cb5f5df3bf215c47b9793cef16f7bd3d886276ed98bb3bb"
+  },
+  {
+    "id": "pos_0050",
+    "seed": 92,
+    "clip_id": "Radio48_0",
+    "url": "https://www.youtube.com/watch?v=3tA2XhROFrc",
+    "seconds": [
+      45.5,
+      49.5
+    ],
+    "height": 720,
+    "crop": [
+      383,
+      430,
+      0,
+      430
+    ],
+    "image_sha256": "ae0c71b62b36f40ebb0fd9e41e6a07f36261ddca9af70d8a8aecdc80f33c90d6",
+    "audio_sha256": "f47fd55e7b6451ad14d8e2d50a9d61491444a0ab1bdcd091fce212031873da13"
+  },
+  {
+    "id": "pos_0391",
+    "seed": 433,
+    "clip_id": "PeterRoskam0_0",
+    "url": "https://www.youtube.com/watch?v=8cjXY8iJvu0",
+    "seconds": [
+      198.0,
+      202.0
+    ],
+    "height": 1080,
+    "crop": [
+      495,
+      686,
+      0,
+      686
+    ],
+    "image_sha256": "d7cfc3ab74ec4ee07e7de38ef1dd1286734efa70bdcb8e3e569ce535905c8cc4",
+    "audio_sha256": "4f235e34c2319801493515f50969ae3a40a771bdd9782906a2b7722abcc58f6f"
+  },
+  {
+    "id": "pos_0010",
+    "seed": 52,
+    "clip_id": "Radio19_0",
+    "url": "https://www.youtube.com/watch?v=Hd7LuU-vx4s",
+    "seconds": [
+      65.5,
+      69.5
+    ],
+    "height": 720,
+    "crop": [
+      452,
+      544,
+      0,
+      544
+    ],
+    "image_sha256": "333d370859abd938758cb0db94301ce7e5fe78fde0dca370a54da5b99fc67b01",
+    "audio_sha256": "807daaf5fdf7859a53acabff57754b1572a7891b1bc923f408bbc02d41bc6415"
+  },
+  {
+    "id": "pos_0297",
+    "seed": 339,
+    "clip_id": "DuncanHunter_0",
+    "url": "https://www.youtube.com/watch?v=uRGBn6eoMGU",
+    "seconds": [
+      58.5,
+      62.5
+    ],
+    "height": 1080,
+    "crop": [
+      565,
+      850,
+      0,
+      850
+    ],
+    "image_sha256": "a4353091ca797ffa38cf967cb6474073ce9db9c7266487c756ea26f169623c14",
+    "audio_sha256": "1aac8c98d796c670ef5594acb5f6a1e4952a9c689a60d6f43fb33ea44f9091cb"
+  },
+  {
+    "id": "pos_0241",
+    "seed": 283,
+    "clip_id": "TimWalz_0",
+    "url": "https://www.youtube.com/watch?v=I71ki7L6AAw",
+    "seconds": [
+      135.5,
+      139.5
+    ],
+    "height": 1080,
+    "crop": [
+      609,
+      626,
+      0,
+      626
+    ],
+    "image_sha256": "ae1b7851f0dc3a7ef0fd0ea172e7ec8a93922df71a8a2184e053a0b51cae7dde",
+    "audio_sha256": "e82583976cd41b393af919963b831803fdc61c352cc45a665d22594669c02e0e"
+  },
+  {
+    "id": "pos_0283",
+    "seed": 325,
+    "clip_id": "CoryGardner1_0",
+    "url": "https://www.youtube.com/watch?v=uw6_kHvzDRs",
+    "seconds": [
+      43.0,
+      47.0
+    ],
+    "height": 1080,
+    "crop": [
+      556,
+      820,
+      0,
+      820
+    ],
+    "image_sha256": "4904b8149e810f24606f6d154f107d079e1d9568267bbc42e35d7390b01a5499",
+    "audio_sha256": "4592f7de83b969b793fc4e8a2df7b7f913300683d731eac9f38f8a02fa6aa0f8"
+  },
+  {
+    "id": "pos_0398",
+    "seed": 440,
+    "clip_id": "ReincePriebus_0",
+    "url": "https://www.youtube.com/watch?v=SZruFe8odYU",
+    "seconds": [
+      195.5,
+      199.5
+    ],
+    "height": 720,
+    "crop": [
+      388,
+      461,
+      0,
+      461
+    ],
+    "image_sha256": "c2f1ccd1720fb766dd8d283cbe93dd2a952c9108a389e48c02ad4022ee787793",
+    "audio_sha256": "dc7704f6e94e39a37c5cfb08e5a772ca6ba1785a90a6751fd75825bfe72a5af4"
+  },
+  {
+    "id": "pos_0070",
+    "seed": 112,
+    "clip_id": "AmyKlobuchar1_2",
+    "url": "https://www.youtube.com/watch?v=EyHSdWDYm1M",
+    "seconds": [
+      333.0,
+      337.0
+    ],
+    "height": 1080,
+    "crop": [
+      507,
+      905,
+      0,
+      905
+    ],
+    "image_sha256": "9dce0535231e7aea19dbc235115c88b1f6939843c3ab20812844899370c6c582",
+    "audio_sha256": "45fb85997b0a25fa8b6aeebd3ce61e8294b58914c0ef4ecc38637bf4cb2cf801"
+  },
+  {
+    "id": "pos_0332",
+    "seed": 374,
+    "clip_id": "JohnHoeven_0",
+    "url": "https://www.youtube.com/watch?v=EzcXk0nXTJM",
+    "seconds": [
+      51.5,
+      55.5
+    ],
+    "height": 1080,
+    "crop": [
+      607,
+      620,
+      0,
+      620
+    ],
+    "image_sha256": "443bfb99674160570b9729209d1a774f1ee9e5c2ec0f5132229d52b9453df75b",
+    "audio_sha256": "a30da95c493d315a97710c8bb7c95e6af289858bf33916eecc93f07a6d126290"
+  },
+  {
+    "id": "pos_0074",
+    "seed": 116,
+    "clip_id": "AnnieKuster_0",
+    "url": "https://www.youtube.com/watch?v=zpw2YOo8Eso",
+    "seconds": [
+      100.5,
+      104.5
+    ],
+    "height": 720,
+    "crop": [
+      414,
+      508,
+      14,
+      508
+    ],
+    "image_sha256": "4b5c17d240512bf3dc1bc65c611bd663e058281ea302db9b138f7064ce40fc23",
+    "audio_sha256": "bd11006812f712b1bb718c7aa463f3da4580c69b662988e4017ac5388860a89a"
+  },
+  {
+    "id": "pos_0045",
+    "seed": 87,
+    "clip_id": "Radio43_0",
+    "url": "https://www.youtube.com/watch?v=HXEuewh6MDo",
+    "seconds": [
+      33.0,
+      37.0
+    ],
+    "height": 1080,
+    "crop": [
+      576,
+      758,
+      0,
+      758
+    ],
+    "image_sha256": "592ed2452bcd3b37afebc58b0a17cc3472719e0a65dc49601b275afc1838b88e",
+    "audio_sha256": "79fb3698ce3be28bcac6f8b5410c8550a25f8192a7d69ac5e8c642777060b297"
+  },
+  {
+    "id": "pos_0082",
+    "seed": 124,
+    "clip_id": "BennieThompson_0",
+    "url": "https://www.youtube.com/watch?v=RGj2dQK7bUQ",
+    "seconds": [
+      110.5,
+      114.5
+    ],
+    "height": 720,
+    "crop": [
+      397,
+      516,
+      0,
+      516
+    ],
+    "image_sha256": "193794c5cdaa9d9a4f82cb0dbdfd39af43927fa95ba8f53910cee8b6f416e52e",
+    "audio_sha256": "04732f3a7fe8737bbc91f8a4c2cb5b4d41010568f51161d72f40c12d0870624f"
+  },
+  {
+    "id": "pos_0334",
+    "seed": 376,
+    "clip_id": "JohnKasich1_0",
+    "url": "https://www.youtube.com/watch?v=Zo6sO8_GjeE",
+    "seconds": [
+      44.0,
+      48.0
+    ],
+    "height": 1080,
+    "crop": [
+      663,
+      641,
+      4,
+      641
+    ],
+    "image_sha256": "3bb377d00ad7f0a936831ed622ce858a107ad3bd0da083d3b7c7a3bc8649480a",
+    "audio_sha256": "4cdb5c791b947d765cc3f90feb65f650e72cdd94eea2839f33160b9f9ff38d5f"
+  },
+  {
+    "id": "pos_0361",
+    "seed": 403,
+    "clip_id": "LamarAlexander0_0",
+    "url": "https://www.youtube.com/watch?v=XUYBhf06B3k",
+    "seconds": [
+      29.5,
+      33.5
+    ],
+    "height": 1080,
+    "crop": [
+      443,
+      910,
+      52,
+      910
+    ],
+    "image_sha256": "2175eece32b7fec235ba3bf60852257e4725cad447de001698dcb3eed0650a17",
+    "audio_sha256": "c3fa344d222ab5b567f0e5305046c1c0589329dcf171fb0ebd2769216a3017c6"
+  },
+  {
+    "id": "pos_0387",
+    "seed": 429,
+    "clip_id": "PaulRyan1_1",
+    "url": "https://www.youtube.com/watch?v=C_QqAto3d0M",
+    "seconds": [
+      165.5,
+      169.5
+    ],
+    "height": 1080,
+    "crop": [
+      637,
+      665,
+      32,
+      665
+    ],
+    "image_sha256": "9b2e580e0d9f1f837cdbfc03f51cc50d1265d30e05cbde3a476ba496889bd747",
+    "audio_sha256": "2ce7d7c0ef818d10ea2f486ec68aa2203bfa9d45b931a03be41270447ab6fed9"
+  },
+  {
+    "id": "pos_0048",
+    "seed": 90,
+    "clip_id": "Radio46_0",
+    "url": "https://www.youtube.com/watch?v=Y9sTRCrd2Qk",
+    "seconds": [
+      40.5,
+      44.5
+    ],
+    "height": 720,
+    "crop": [
+      329,
+      503,
+      0,
+      503
+    ],
+    "image_sha256": "9d046a431a6b7f99dc4437de61e4b26d5bf121cce8c62de6c78fb031cc2d3b26",
+    "audio_sha256": "0daa635e308d3dfa0c1945777d6571b796232d3e7b452ea08ae8f0c0c1a9206f"
+  },
+  {
+    "id": "pos_0240",
+    "seed": 282,
+    "clip_id": "TerriSewell1_0",
+    "url": "https://www.youtube.com/watch?v=EYwGesDadHk",
+    "seconds": [
+      229.0,
+      233.0
+    ],
+    "height": 1080,
+    "crop": [
+      589,
+      711,
+      0,
+      711
+    ],
+    "image_sha256": "70066bad6246be8aee658ee7f31a47ee3008467ef5b3f46798225c4f86e9e90c",
+    "audio_sha256": "735a07926d963ed9e434d5be3063a38c2bb2b911b4b3a5c0574258eb2cb40447"
+  },
+  {
+    "id": "pos_0223",
+    "seed": 265,
+    "clip_id": "ScottPeters1_0",
+    "url": "https://www.youtube.com/watch?v=3XVbMLfpN-Y",
+    "seconds": [
+      89.0,
+      93.0
+    ],
+    "height": 1080,
+    "crop": [
+      539,
+      809,
+      0,
+      809
+    ],
+    "image_sha256": "e400c92612551380b89b2eda852c6f59ecb1b5b37dba7ce4037003a8941b95ca",
+    "audio_sha256": "01e1781feca8cddf8d1ce06bb51dba795fc6447326fec92a88ea222bccdb8d6d"
+  },
+  {
+    "id": "pos_0235",
+    "seed": 277,
+    "clip_id": "TammyDuckworth_0",
+    "url": "https://www.youtube.com/watch?v=HY5-JOUUIgk",
+    "seconds": [
+      124.0,
+      128.0
+    ],
+    "height": 1080,
+    "crop": [
+      588,
+      684,
+      0,
+      684
+    ],
+    "image_sha256": "178132b801e4ad991c62d0b40a593b92a61b2aadd5e9a4acc181dfcf395e0088",
+    "audio_sha256": "cd859e10f66a834ef4cebb3da313f207abd689f3eabaaa1c600506e7ca6d2518"
+  },
+  {
+    "id": "pos_0113",
+    "seed": 155,
+    "clip_id": "DavidCicilline_0",
+    "url": "https://www.youtube.com/watch?v=4VMU-LYf9MI",
+    "seconds": [
+      120.5,
+      124.5
+    ],
+    "height": 1080,
+    "crop": [
+      482,
+      726,
+      0,
+      726
+    ],
+    "image_sha256": "1a317c9bf5b916e14e7384d08acc426e7a730d5ccf30519493e6cac8deac4268",
+    "audio_sha256": "d0a6df2a5444aecb7983986a32a0cc86727b6e582b9c123a40e5fd60a3a9edbf"
+  },
+  {
+    "id": "pos_0196",
+    "seed": 238,
+    "clip_id": "MattCartwright_0",
+    "url": "https://www.youtube.com/watch?v=Q3V4UzU89cM",
+    "seconds": [
+      175.5,
+      179.5
+    ],
+    "height": 720,
+    "crop": [
+      455,
+      481,
+      0,
+      481
+    ],
+    "image_sha256": "45f315ee997542793c106bcbdf30f2cfb35e447e16e1838e0a395e26234cf30a",
+    "audio_sha256": "7cd8175e776104bc0fc3a19e4c48a77e9d452584d9500f0c13f79c6e0cc3b75b"
+  },
+  {
+    "id": "pos_0103",
+    "seed": 145,
+    "clip_id": "ChrisCoons1_0",
+    "url": "https://www.youtube.com/watch?v=AlqYSm_Lz-M",
+    "seconds": [
+      99.0,
+      103.0
+    ],
+    "height": 1080,
+    "crop": [
+      559,
+      762,
+      0,
+      762
+    ],
+    "image_sha256": "1ef3d4846a373c0a52e0fa188e8bcc55858e51300d3f86b3832cc1963b7ddeb5",
+    "audio_sha256": "d0190bf65e07754cdb626bf7ff0698798f66d40fc8f8d3719a65cd49682064da"
+  },
+  {
+    "id": "pos_0217",
+    "seed": 259,
+    "clip_id": "RichardNeal0_0",
+    "url": "https://www.youtube.com/watch?v=ZUzbJQgg4QI",
+    "seconds": [
+      128.0,
+      132.0
+    ],
+    "height": 720,
+    "crop": [
+      361,
+      518,
+      0,
+      518
+    ],
+    "image_sha256": "47f5c64ad86c83f004e82161eaedfa39b23b98c740feb54ea8e93f140363330a",
+    "audio_sha256": "aa68a8911ad9ebad25d8d1a2414d96820780ab79a4dfad8972f1d9cf37820b5a"
+  },
+  {
+    "id": "pos_0007",
+    "seed": 49,
+    "clip_id": "Radio16_0",
+    "url": "https://www.youtube.com/watch?v=cJQzsALjBtE",
+    "seconds": [
+      62.5,
+      66.5
+    ],
+    "height": 720,
+    "crop": [
+      614,
+      458,
+      0,
+      458
+    ],
+    "image_sha256": "dc7690ee1a32fcdc7f92b67ac825fe26f41c6a1293bfb33f2434eefd17f4d91c",
+    "audio_sha256": "781c29115edcced20424f9b9239bcec357171df0f0c64bdec21e3456a68ac735"
+  },
+  {
+    "id": "pos_0221",
+    "seed": 263,
+    "clip_id": "RonWyden1_0",
+    "url": "https://www.youtube.com/watch?v=vntrun-ixVY",
+    "seconds": [
+      176.5,
+      180.5
+    ],
+    "height": 1080,
+    "crop": [
+      636,
+      644,
+      0,
+      644
+    ],
+    "image_sha256": "67fb79f76ffd3bbdde8a13ddfc79affd9bba7505dbbaf72cd4e441349b4db62b",
+    "audio_sha256": "2b71b7cc3c218b6255bc3a5cc3a39256d9ca000517c3a1a4105d4595fd06a095"
+  },
+  {
+    "id": "pos_0099",
+    "seed": 141,
+    "clip_id": "CarolynMaloney2_0",
+    "url": "https://www.youtube.com/watch?v=RApGxN-O9Qc",
+    "seconds": [
+      150.5,
+      154.5
+    ],
+    "height": 720,
+    "crop": [
+      363,
+      564,
+      0,
+      564
+    ],
+    "image_sha256": "a7f6827d33abf26ee41ce3b4fe37f0f8912e20c342b878cf1f3b00b77e52b5e3",
+    "audio_sha256": "0b121b9aea3f2ed741b156b505e0b224175d446fc8f758ff591880728f54df4e"
+  },
+  {
+    "id": "pos_0023",
+    "seed": 65,
+    "clip_id": "Radio31_0",
+    "url": "https://www.youtube.com/watch?v=85kKvpf7MUM",
+    "seconds": [
+      30.5,
+      34.5
+    ],
+    "height": 1080,
+    "crop": [
+      189,
+      662,
+      0,
+      662
+    ],
+    "image_sha256": "0079b406c5ecd5db6380c61545482a45a323b70e575dd9e29ee1c207e83e617b",
+    "audio_sha256": "58a8fe3332615307370a2728425f2995e5214cdfd01de322e337df6b41f89456"
+  },
+  {
+    "id": "pos_0383",
+    "seed": 425,
+    "clip_id": "PatRoberts_0",
+    "url": "https://www.youtube.com/watch?v=np1bU_Qvxk0",
+    "seconds": [
+      11.0,
+      15.0
+    ],
+    "height": 720,
+    "crop": [
+      332,
+      600,
+      0,
+      600
+    ],
+    "image_sha256": "20066eb0a5f708017a6c69379ab60b6f05e8ee678aedf87359ee3088bb75b6f9",
+    "audio_sha256": "26c1cc1bb08bd366c44196b3516ddbc2c9d271d72995a661d4e5f3268ce3f4dc"
+  },
+  {
+    "id": "pos_0020",
+    "seed": 62,
+    "clip_id": "Radio29_0",
+    "url": "https://www.youtube.com/watch?v=HStfbC4L-0I",
+    "seconds": [
+      48.0,
+      52.0
+    ],
+    "height": 1080,
+    "crop": [
+      775,
+      507,
+      54,
+      507
+    ],
+    "image_sha256": "a4555556097f0a7fa210e765f473454740d71595ab1f8a08bbbe886569f06e59",
+    "audio_sha256": "a58272acbc854e3e48e6cd27b84978ceeb2a9e01233f02fd6bfe37f6cc731409"
+  },
+  {
+    "id": "pos_0359",
+    "seed": 401,
+    "clip_id": "KristiNoem2_1",
+    "url": "https://www.youtube.com/watch?v=fuoZ0nzZV8E",
+    "seconds": [
+      383.5,
+      387.5
+    ],
+    "height": 1080,
+    "crop": [
+      532,
+      756,
+      52,
+      756
+    ],
+    "image_sha256": "fd62c7f768bbcb85c09300ffae42c29288d562cfb21559da92fc7db1fdf121b4",
+    "audio_sha256": "4f4c00f30f3bea7370d1917eb4980dcca91d65dcb506cb70839adbaa46b2050a"
+  },
+  {
+    "id": "pos_0051",
+    "seed": 93,
+    "clip_id": "Radio49_0",
+    "url": "https://www.youtube.com/watch?v=V2r8gZtVS6Y",
+    "seconds": [
+      33.0,
+      37.0
+    ],
+    "height": 720,
+    "crop": [
+      368,
+      447,
+      0,
+      447
+    ],
+    "image_sha256": "1b41cc846053f2ddcf666896bba89123498cfb9cba9e586a2a34812421cb3df6",
+    "audio_sha256": "e2dd5c11d9991396fd6584128c30dbd4462b28c8048f93f4cc9729e6836aad60"
+  },
+  {
+    "id": "pos_0301",
+    "seed": 343,
+    "clip_id": "ErikPaulsen_2",
+    "url": "https://www.youtube.com/watch?v=hyNyuIQXYOY",
+    "seconds": [
+      155.5,
+      159.5
+    ],
+    "height": 1080,
+    "crop": [
+      633,
+      685,
+      0,
+      685
+    ],
+    "image_sha256": "589e6069fed5b506840f710eabcbf1c1f225f3194d9851e7ef2b71842a941cac",
+    "audio_sha256": "5f143d5408ff6252603000369bbc6924b6cb0e4ff3c8ea7c67903af8726d07ff"
+  },
+  {
+    "id": "pos_0285",
+    "seed": 327,
+    "clip_id": "DanSullivan_0",
+    "url": "https://www.youtube.com/watch?v=VYa8jgTaGzI",
+    "seconds": [
+      140.5,
+      144.5
+    ],
+    "height": 720,
+    "crop": [
+      434,
+      420,
+      1,
+      420
+    ],
+    "image_sha256": "68d3a8a1d6d6f7b35c7f04cb6421a4d65f2c2bd89f8690f3c3939d75e57bdbcf",
+    "audio_sha256": "4b27b001591171a32881e805feed256c9f43286dec9660819b4e77ac067cec02"
+  },
+  {
+    "id": "pos_0005",
+    "seed": 47,
+    "clip_id": "Radio13_0",
+    "url": "https://www.youtube.com/watch?v=Vn4pG8JoYws",
+    "seconds": [
+      15.5,
+      19.5
+    ],
+    "height": 720,
+    "crop": [
+      500,
+      368,
+      0,
+      368
+    ],
+    "image_sha256": "8d54b9b7997fbab9c89256649025fa846b15f39f7bdf2a82f00ff64ab8d0e07d",
+    "audio_sha256": "ecddb6b7c0fa403682b6cd43cc21599e5298a5a2feb947fda924c2f0a33e112f"
+  },
+  {
+    "id": "pos_0362",
+    "seed": 404,
+    "clip_id": "LisaMurkowski0_0",
+    "url": "https://www.youtube.com/watch?v=J7_fsLayrnY",
+    "seconds": [
+      35.0,
+      39.0
+    ],
+    "height": 1080,
+    "crop": [
+      688,
+      524,
+      33,
+      524
+    ],
+    "image_sha256": "81108971ae8d84a1e491adec17190ff620cf03df84fdf2fc89cea127a07015f8",
+    "audio_sha256": "9f8eb2536568ad7cfb4da5f91e13560a2bd843eaf2132ebfa66f1b697d2434ad"
+  },
+  {
+    "id": "pos_0272",
+    "seed": 314,
+    "clip_id": "CandiceMiller0_0",
+    "url": "https://www.youtube.com/watch?v=7Y-cQWJbqI0",
+    "seconds": [
+      63.0,
+      67.0
+    ],
+    "height": 720,
+    "crop": [
+      443,
+      431,
+      13,
+      431
+    ],
+    "image_sha256": "f6481a5144991ee957ee7e02d02251ead2ff96e6d194b1054fa04d63c99ea15f",
+    "audio_sha256": "7b5bfc496e59c7a6fd157a35b5ea84a64a676b561e136b0d2eb64392d4f5fc80"
+  },
+  {
+    "id": "pos_0109",
+    "seed": 151,
+    "clip_id": "ChuckSchumer1_0",
+    "url": "https://www.youtube.com/watch?v=_lg5_2_Ra6Y",
+    "seconds": [
+      106.5,
+      110.5
+    ],
+    "height": 1080,
+    "crop": [
+      604,
+      829,
+      0,
+      829
+    ],
+    "image_sha256": "41c06c79aa0ad412f7c91523248990c74e9e339cc9ba5c13f19fef8fc08f4c80",
+    "audio_sha256": "7050a53079cd975bc173378a5a3a467fc033517adf0b94d13002c8d6ad10c4b1"
+  },
+  {
+    "id": "pos_0364",
+    "seed": 406,
+    "clip_id": "LynnJenkins_1",
+    "url": "https://www.youtube.com/watch?v=KqD6i7RrxkQ",
+    "seconds": [
+      183.0,
+      187.0
+    ],
+    "height": 720,
+    "crop": [
+      425,
+      451,
+      16,
+      451
+    ],
+    "image_sha256": "8a797abf0c6480b717928d50837e411fbfe5ab5078a9a7efc02042c25c89b174",
+    "audio_sha256": "4953baafbc7bf896d8319ba2f80ad3b2d8cf23b0970362751d2b89aca2fcd6bb"
+  },
+  {
+    "id": "pos_0228",
+    "seed": 270,
+    "clip_id": "SherrodBrown0_0",
+    "url": "https://www.youtube.com/watch?v=163vjUl3-yI",
+    "seconds": [
+      159.0,
+      163.0
+    ],
+    "height": 1080,
+    "crop": [
+      463,
+      849,
+      98,
+      849
+    ],
+    "image_sha256": "0b09bfc632d675860051593ae9b8479068ac165798ffd84a8f2f4f377b672038",
+    "audio_sha256": "ae54eee97d4df4b4b821325afb69f1424804c7783a7bf45952cd05645606d9cb"
+  },
+  {
+    "id": "pos_0401",
+    "seed": 443,
+    "clip_id": "RobPortman_0",
+    "url": "https://www.youtube.com/watch?v=JHfE_z8I8x8",
+    "seconds": [
+      111.5,
+      115.5
+    ],
+    "height": 720,
+    "crop": [
+      416,
+      455,
+      0,
+      455
+    ],
+    "image_sha256": "48fdb0d0c11fe3f2fa626937c605dff4182781e9a7cea1bbe52a964704ff80f1",
+    "audio_sha256": "b75da37dc8e1f9bb17697702ddcf460466b12d247e493b2a7ac09f7b2c31b5da"
+  },
+  {
+    "id": "pos_0072",
+    "seed": 114,
+    "clip_id": "AndyKim_0",
+    "url": "https://www.youtube.com/watch?v=R15EcGxd-4s",
+    "seconds": [
+      139.0,
+      143.0
+    ],
+    "height": 1080,
+    "crop": [
+      596,
+      823,
+      0,
+      823
+    ],
+    "image_sha256": "de04dd57d013b1918d65f94fe4d9d36e70b752a473a65ea700d23d87039978a1",
+    "audio_sha256": "6ca892c945b42746321f452fad254077a6845d2afc3e267d27bd5a5b7d65d334"
+  },
+  {
+    "id": "pos_0065",
+    "seed": 107,
+    "clip_id": "AdamSmith_0",
+    "url": "https://www.youtube.com/watch?v=GHJJxq0Qojc",
+    "seconds": [
+      146.5,
+      150.5
+    ],
+    "height": 1080,
+    "crop": [
+      532,
+      958,
+      0,
+      958
+    ],
+    "image_sha256": "c29e6e1a2453cefbd11d198a2519a2c4e155470d4868073b22fd6f9c18bacc16",
+    "audio_sha256": "bb57fbe6fc326253c12f3557c1c53acbffd7a3609d422808f905ca78343688c4"
+  },
+  {
+    "id": "pos_0135",
+    "seed": 177,
+    "clip_id": "FrankPallone1_0",
+    "url": "https://www.youtube.com/watch?v=4PqP437VZPg",
+    "seconds": [
+      133.0,
+      137.0
+    ],
+    "height": 1080,
+    "crop": [
+      727,
+      591,
+      0,
+      591
+    ],
+    "image_sha256": "49b6d0a74eb65ef9715159981a51e09810d93a90c30456af90cfbfd848978be6",
+    "audio_sha256": "518a59901bd687e9931dc443dac3a293edffca9cc72fb29a793af49daf06e714"
+  },
+  {
+    "id": "pos_0214",
+    "seed": 256,
+    "clip_id": "PeterDeFazio_0",
+    "url": "https://www.youtube.com/watch?v=rW_3zPIX2zA",
+    "seconds": [
+      135.5,
+      139.5
+    ],
+    "height": 1080,
+    "crop": [
+      619,
+      783,
+      0,
+      783
+    ],
+    "image_sha256": "d5239b6149ae23ddba04b46030e46870f5896626e259cee1d321fd07d1b851b1",
+    "audio_sha256": "d30791d224f8298054d7ec6ade12a4f071ceb9c0279bb9db44aac5dd5208702d"
+  },
+  {
+    "id": "pos_0001",
+    "seed": 43,
+    "clip_id": "Radio10_0",
+    "url": "https://www.youtube.com/watch?v=ZoRK17RCZHY&t=6s",
+    "seconds": [
+      98.0,
+      102.0
+    ],
+    "height": 720,
+    "crop": [
+      483,
+      390,
+      0,
+      390
+    ],
+    "image_sha256": "7d427aceadd8ab2a3a544b8fde73c1a9a92a0011d6a72afc1cf6705f597bac8e",
+    "audio_sha256": "93ffcdf536c1b4fb3b11f77076d226c1eded331035f52f4271b1ed1108cc5889"
+  },
+  {
+    "id": "pos_0280",
+    "seed": 322,
+    "clip_id": "ChuckGrassley_0",
+    "url": "https://www.youtube.com/watch?v=NqTJJLSxijA",
+    "seconds": [
+      158.0,
+      162.0
+    ],
+    "height": 720,
+    "crop": [
+      305,
+      689,
+      0,
+      689
+    ],
+    "image_sha256": "f2bb841285aeaa3aeae319acba87be785624133f2b4ca0215104ae7e7df4945e",
+    "audio_sha256": "06acdcda24b0cd85c398145863f5f0c5fedc29baa6d7d895bb77ababbcea1cf9"
+  },
+  {
+    "id": "pos_0298",
+    "seed": 340,
+    "clip_id": "EricCantor_0",
+    "url": "https://www.youtube.com/watch?v=Y1HstTMS0bQ",
+    "seconds": [
+      59.0,
+      63.0
+    ],
+    "height": 1080,
+    "crop": [
+      363,
+      897,
+      0,
+      897
+    ],
+    "image_sha256": "ee4212823dbe706db2dcc3270dae034be7b7d450bb779e44261b5d8a3717697c",
+    "audio_sha256": "913e7376b6efbf0250c656134e9756a5355cd54fa3597f9dd5c3f1acc7e6c4fc"
+  },
+  {
+    "id": "pos_0273",
+    "seed": 315,
+    "clip_id": "CarlyFiorina_0",
+    "url": "https://www.youtube.com/watch?v=dI01eISug-w",
+    "seconds": [
+      58.0,
+      62.0
+    ],
+    "height": 720,
+    "crop": [
+      195,
+      472,
+      0,
+      472
+    ],
+    "image_sha256": "450233ba16016eb456e7cc18532531a59a16849b821523752f565b8d9e9687d2",
+    "audio_sha256": "8a9f22949c7c96ad585e5e26e1dd2115af4f225aecbffa6db2f8e9d25cd8ba7b"
+  },
+  {
+    "id": "pos_0184",
+    "seed": 226,
+    "clip_id": "LisaBluntRochester_0",
+    "url": "https://www.youtube.com/watch?v=gAIVQk1LdHc",
+    "seconds": [
+      93.0,
+      97.0
+    ],
+    "height": 1080,
+    "crop": [
+      614,
+      772,
+      0,
+      772
+    ],
+    "image_sha256": "6878ef5541e3bad6bd1e1151c4952b67707b46571238a248b37d25dc38a7b444",
+    "audio_sha256": "a33613ad17b33bb00e506f0727f561746559e133c3210cc1c5fcb24116af9b32"
+  },
+  {
+    "id": "pos_0404",
+    "seed": 446,
+    "clip_id": "RogerWicker1_1",
+    "url": "https://www.youtube.com/watch?v=cWDKLILFxK0",
+    "seconds": [
+      340.5,
+      344.5
+    ],
+    "height": 720,
+    "crop": [
+      394,
+      456,
+      0,
+      456
+    ],
+    "image_sha256": "0201216d7f04b6be4ba7348a7abf2ba8a11bde86a517da8ff4bd3081445fbf5c",
+    "audio_sha256": "92b2c24337f6212ff2407a1a2f16fca2498e23c433329566a86c0e63e386c53e"
+  },
+  {
+    "id": "pos_0101",
+    "seed": 143,
+    "clip_id": "CedricRichmond_0",
+    "url": "https://www.youtube.com/watch?v=h8QIkmSazkQ",
+    "seconds": [
+      148.0,
+      152.0
+    ],
+    "height": 1080,
+    "crop": [
+      584,
+      780,
+      0,
+      780
+    ],
+    "image_sha256": "62695271789f629648923b5dc100797eaacd5e8ca6d705d23c11957ef2588cb1",
+    "audio_sha256": "68c2d707968b7f693a1da2ab5ca230f7f14ef2089a6c23e377866b6a5b68e6a8"
+  },
+  {
+    "id": "pos_0407",
+    "seed": 449,
+    "clip_id": "SamBrownback_0",
+    "url": "https://www.youtube.com/watch?v=jXkU9PYwQSE",
+    "seconds": [
+      89.0,
+      93.0
+    ],
+    "height": 720,
+    "crop": [
+      324,
+      573,
+      0,
+      573
+    ],
+    "image_sha256": "82b94b9e0bce14f8fb45cbfad2d23e720d3b09df1e95ff055ad68a8fa88bacbc",
+    "audio_sha256": "77a6acb610bd035ae5a3c90a063309ffbbe4f04932f9510adb6bb1cf80652cdd"
+  },
+  {
+    "id": "pos_0123",
+    "seed": 165,
+    "clip_id": "DickDurbin_0",
+    "url": "https://www.youtube.com/watch?v=iAflkVdacDk",
+    "seconds": [
+      136.5,
+      140.5
+    ],
+    "height": 1080,
+    "crop": [
+      556,
+      817,
+      0,
+      817
+    ],
+    "image_sha256": "2cf1b8974b1ded9ec3d4595b5c5ee868b23a254c60ef02f23132cf5031a53a53",
+    "audio_sha256": "8f75e07a9520dd754f7a9f537173dc2236932c770ddce0c8a006813783be2104"
+  },
+  {
+    "id": "pos_0117",
+    "seed": 159,
+    "clip_id": "DebbieStabenow0_0",
+    "url": "https://www.youtube.com/watch?v=ceZw5ZhIqwE",
+    "seconds": [
+      101.5,
+      105.5
+    ],
+    "height": 720,
+    "crop": [
+      362,
+      525,
+      20,
+      525
+    ],
+    "image_sha256": "41386cff1a1058bdc9eb7448087dd1f1b9a498ddb48ef4b2133cefa6ad1fb84c",
+    "audio_sha256": "1132612b0d6de3ecc8b36a24de33a98f425da4963719acaf641635f5c61f61fa"
+  },
+  {
+    "id": "pos_0037",
+    "seed": 79,
+    "clip_id": "Radio36_0",
+    "url": "https://www.youtube.com/watch?v=R92UJehIBOw",
+    "seconds": [
+      50.5,
+      54.5
+    ],
+    "height": 720,
+    "crop": [
+      537,
+      366,
+      7,
+      366
+    ],
+    "image_sha256": "dcadf136c52fcf305b99dbe724473b5d5db47112f3305ec9849a609d379a1871",
+    "audio_sha256": "e740cd12f1be2d95ad9e4d5cb31d6f241ee99ff483d643d8377eb5f4cb8977a1"
+  },
+  {
+    "id": "pos_0245",
+    "seed": 287,
+    "clip_id": "TomUdall_0",
+    "url": "https://www.youtube.com/watch?v=Y509rTCjRvk",
+    "seconds": [
+      91.5,
+      95.5
+    ],
+    "height": 1080,
+    "crop": [
+      503,
+      888,
+      0,
+      888
+    ],
+    "image_sha256": "84b59efd7112bb95482a0d3db6133f66bccf64691951f24c1809fab595d5a090",
+    "audio_sha256": "bb0540376b1f08827f1a3d2bed694b6d28d64be19e7dd4b5d15aa6bf54952051"
+  },
+  {
+    "id": "pos_0286",
+    "seed": 328,
+    "clip_id": "DaveCamp_0",
+    "url": "https://www.youtube.com/watch?v=jzgxQ11iKww",
+    "seconds": [
+      73.0,
+      77.0
+    ],
+    "height": 1080,
+    "crop": [
+      615,
+      690,
+      0,
+      690
+    ],
+    "image_sha256": "8593714e67d13aa362e2389530f240cef0594e47fc583f868605cd4d6e9ea31f",
+    "audio_sha256": "074170ee8f557fe1c345f7a6538cad3d44b0fdf3b3a9356a2d215027694377d1"
+  },
+  {
+    "id": "pos_0131",
+    "seed": 173,
+    "clip_id": "EliotEngel_0",
+    "url": "https://www.youtube.com/watch?v=O15C1YoMW9g",
+    "seconds": [
+      140.5,
+      144.5
+    ],
+    "height": 720,
+    "crop": [
+      382,
+      585,
+      1,
+      585
+    ],
+    "image_sha256": "b719a3724b972e34ffc82a8e96659bcac9aa84b7a77d1acb4cbd81dadb1bb0d5",
+    "audio_sha256": "918192a5a5b171b833c775dfd3183f43515338fa1d30a39bf413e94815670cf4"
+  },
+  {
+    "id": "pos_0322",
+    "seed": 364,
+    "clip_id": "JeffFlake_2",
+    "url": "https://www.youtube.com/watch?v=S_9Gk6SMHnA",
+    "seconds": [
+      745.5,
+      749.5
+    ],
+    "height": 1080,
+    "crop": [
+      608,
+      841,
+      0,
+      841
+    ],
+    "image_sha256": "67b7596715f20a278c76652c3011fbefcf2a1ea31d63e0960a0f475a30c7afd1",
+    "audio_sha256": "add52fa6fb0b9bd35e1ac0c446d79d16a6a14b26fa03640b223dc4defbf68cbc"
+  },
+  {
+    "id": "pos_0052",
+    "seed": 94,
+    "clip_id": "Radio5_0",
+    "url": "https://www.youtube.com/watch?v=uajL_RCNtK0",
+    "seconds": [
+      40.5,
+      44.5
+    ],
+    "height": 720,
+    "crop": [
+      355,
+      549,
+      0,
+      549
+    ],
+    "image_sha256": "0bed6ca0df7bc31a7e079f89c2d13b2d0823e27cb8645a667d41f9a7fd9d5ab8",
+    "audio_sha256": "e582ffea394e10bae97ba881a665bf25f43a9d1e84b358edda866c7b76b4c424"
+  },
+  {
+    "id": "pos_0014",
+    "seed": 56,
+    "clip_id": "Radio22_0",
+    "url": "https://www.youtube.com/watch?v=jFA3tK5c0iU",
+    "seconds": [
+      38.0,
+      42.0
+    ],
+    "height": 720,
+    "crop": [
+      343,
+      504,
+      0,
+      504
+    ],
+    "image_sha256": "e914727c48e4270b3a3de155e46bf8e40846f3ed006d7b414001d4bf5a3558b0",
+    "audio_sha256": "f5796f04711cff600454b33f296b169aadcab4d96bbbaa7d2e45535819d1a807"
+  },
+  {
+    "id": "pos_0148",
+    "seed": 190,
+    "clip_id": "JanSchakowsky0_0",
+    "url": "https://www.youtube.com/watch?v=kPFzQbfasCs",
+    "seconds": [
+      95.5,
+      99.5
+    ],
+    "height": 720,
+    "crop": [
+      346,
+      585,
+      0,
+      585
+    ],
+    "image_sha256": "d7d03c099eef9f2d915ac5ca5c281f1b302f9eadc25724d53fe46b1dd706b423",
+    "audio_sha256": "3ec8b5e463bce4c92b999cd912a8aa48e7e6595f2bfdc4592d45035b2e8aec05"
+  },
+  {
+    "id": "pos_0108",
+    "seed": 150,
+    "clip_id": "ChuckSchumer0_0",
+    "url": "https://www.youtube.com/watch?v=Sz9zDiDe9gE",
+    "seconds": [
+      111.5,
+      115.5
+    ],
+    "height": 720,
+    "crop": [
+      384,
+      505,
+      23,
+      505
+    ],
+    "image_sha256": "78b2327907b0d5d67de7a51d036b2a1f468304a7cebac15701b4e705074c8023",
+    "audio_sha256": "8a52cd9b0fb81737773efabd76e959d91c5c0b11783376fb02432f8eef52917f"
+  },
+  {
+    "id": "pos_0114",
+    "seed": 156,
+    "clip_id": "DebHaaland_0",
+    "url": "https://www.youtube.com/watch?v=IIqCIwtFXSc",
+    "seconds": [
+      120.5,
+      124.5
+    ],
+    "height": 1080,
+    "crop": [
+      577,
+      771,
+      0,
+      771
+    ],
+    "image_sha256": "fee0d05a6dc210074a6481ca37bb6d17df9fdc3d62532cfbff28500a5957e546",
+    "audio_sha256": "15e974da854a142b1d70db2f81bbb51bef6b1e2ca9b2553c16cde8f979bd0c2f"
+  },
+  {
+    "id": "pos_0167",
+    "seed": 209,
+    "clip_id": "JoeNeguse_2",
+    "url": "https://www.youtube.com/watch?v=NL1apD9NSYQ",
+    "seconds": [
+      243.0,
+      247.0
+    ],
+    "height": 1080,
+    "crop": [
+      556,
+      836,
+      0,
+      836
+    ],
+    "image_sha256": "3b5425c3b2e40ed4be1da6193f798db1f56fd49c130be2108079eae0d78b4ac7",
+    "audio_sha256": "5ccf35080a7894eb51da8fe1a8f5f98a0aa82d0288071f4db4c9eaebe46f5615"
+  },
+  {
+    "id": "pos_0376",
+    "seed": 418,
+    "clip_id": "MikeJohanns1_0",
+    "url": "https://www.youtube.com/watch?v=xwU1YMLrTzw",
+    "seconds": [
+      91.5,
+      95.5
+    ],
+    "height": 1080,
+    "crop": [
+      614,
+      784,
+      16,
+      784
+    ],
+    "image_sha256": "93bbacc4b8d2f6dffe0963696e32782aebc437084e776417c65cb2640945716e",
+    "audio_sha256": "1a18840fb32a252ffe4dacc041bc66e138de991b34b8e82d2cef8524db86314c"
+  },
+  {
+    "id": "pos_0025",
+    "seed": 67,
+    "clip_id": "Radio33_0",
+    "url": "https://www.youtube.com/watch?v=OkEkbSvPzQ8",
+    "seconds": [
+      48.0,
+      52.0
+    ],
+    "height": 720,
+    "crop": [
+      474,
+      377,
+      3,
+      377
+    ],
+    "image_sha256": "d694d1f6c50ee5829fe4fd94ca05105b913a1920147302fb8a56c4c62b59f56f",
+    "audio_sha256": "6a4652c5980d86e92f561d6b66982beede73eb92d2254a0131a6705fb13c7c6b"
+  },
+  {
+    "id": "pos_0277",
+    "seed": 319,
+    "clip_id": "CathyMcMorrisRodgers1_1",
+    "url": "https://www.youtube.com/watch?v=yDi_pmbanwc",
+    "seconds": [
+      448.0,
+      452.0
+    ],
+    "height": 720,
+    "crop": [
+      247,
+      701,
+      0,
+      701
+    ],
+    "image_sha256": "5587566a226deb2d37e1e7c411f6b027b4b3e13b8f1cd21041e17593c2316220",
+    "audio_sha256": "a283f8498e0130da9d36c0941a185f2a920b93b3888e06ec2e160f4668635767"
+  },
+  {
+    "id": "pos_0200",
+    "seed": 242,
+    "clip_id": "MichelleLujanGrisham_0",
+    "url": "https://www.youtube.com/watch?v=NHC4qLKTyos",
+    "seconds": [
+      140.5,
+      144.5
+    ],
+    "height": 1080,
+    "crop": [
+      667,
+      676,
+      37,
+      676
+    ],
+    "image_sha256": "4098ab5d9bc52e459bd578be9f8f6558ea99836d7a570606882657af2248bae2",
+    "audio_sha256": "d3e5d2a5a09a0734c55af75286a415aff00ae8b5ec737adc4aadec7cfeffbd46"
+  },
+  {
+    "id": "pos_0308",
+    "seed": 350,
+    "clip_id": "GregWalden1_0",
+    "url": "https://www.youtube.com/watch?v=V-J43pMGWfk",
+    "seconds": [
+      48.0,
+      52.0
+    ],
+    "height": 720,
+    "crop": [
+      388,
+      499,
+      0,
+      499
+    ],
+    "image_sha256": "c61bad54a19a69d3fccabd71fde79d39da53c9e898e424c1660fb75dd76e016e",
+    "audio_sha256": "00fb545426e225673627f779f674f5df91b4f4bf389e320b2cffe22e43a11898"
+  },
+  {
+    "id": "pos_0164",
+    "seed": 206,
+    "clip_id": "JoeManchin_0",
+    "url": "https://www.youtube.com/watch?v=tphM095h_XI",
+    "seconds": [
+      70.5,
+      74.5
+    ],
+    "height": 1080,
+    "crop": [
+      587,
+      831,
+      0,
+      831
+    ],
+    "image_sha256": "216fc9c066494d6006d338a361fbeeac2d28d2523f91623cef114facc7196685",
+    "audio_sha256": "9a11fd1528a3ff5d1cfd4fec1682c6a84c15d2aaad88be1144e0ada31e11d55c"
+  }
+]

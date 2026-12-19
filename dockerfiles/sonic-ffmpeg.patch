@@ -1,0 +1,15 @@
+--- a/sonic.py
++++ b/sonic.py
+@@ -1,0 +2 @@
++import subprocess
+@@ -277 +278 @@
+-        if seed:
++        if seed is not None:
+@@ -328,2 +329,5 @@
+-        ffmpeg_command = f'ffmpeg -i "{video_path}" -i "{audio_path}" -s {resolution} -vcodec libx264 -acodec aac -crf 18 -shortest -y "{audio_video_path}"'
+-        os.system(ffmpeg_command)
++        subprocess.run(
++            ["ffmpeg", "-i", video_path, "-i", audio_path, "-s", resolution,
++             "-vcodec", "libx264", "-acodec", "aac", "-crf", "18", "-shortest", "-y", audio_video_path],
++            check=True,
++        )
