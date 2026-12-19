@@ -26,6 +26,9 @@ python3 evaluation/geneval/evaluate_MLU590.py --model noobai_xl_1_1
 ```
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-with seeds 42–141 and an empty negative prompt. The MLU590 detector scores
-80 single-object and 20 two-object prompts. The score is the mean of the
-two category accuracies.
+with seeds 42–141 and an empty negative prompt.
+
+The A100 comparison used the [Euler a configuration](config.json) above.
+The default A100 launcher uses an older 512 × 512 preset. With both sets of
+images scored on the same MLU590, GenEval averaged 0.65625 on A100 images
+and 0.6625 on MLU590 images (0.95% relative difference).
