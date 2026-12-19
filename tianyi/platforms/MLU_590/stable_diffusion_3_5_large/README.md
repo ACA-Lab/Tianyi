@@ -18,7 +18,7 @@ bash tianyi/platforms/MLU_590/stable_diffusion_3_5_large/run.sh \
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+[GenEval](../../../../evaluation/geneval/README.md) defaults to the first 100 prompts
 and seeds 42–141. The MLU detector scores 80 single-object and 20 two-object
 images. The final score is the mean of the two accuracies.
 
@@ -26,4 +26,12 @@ images. The final score is the mean of the two accuracies.
 python3 evaluation/geneval/evaluate_MLU590.py --model stable_diffusion_3_5_large
 ```
 
-Results are saved in `outputs/stable_diffusion_3_5_large/geneval100-mlu590/geneval_metrics.json`.
+To score all 553 prompts, run the full benchmark. The overall score averages
+the accuracies of all six categories.
+
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model stable_diffusion_3_5_large --full
+```
+
+Each run writes `geneval_metrics.json` under `outputs/stable_diffusion_3_5_large/`
+in either `geneval100-mlu590/` or `geneval553-mlu590/`.
