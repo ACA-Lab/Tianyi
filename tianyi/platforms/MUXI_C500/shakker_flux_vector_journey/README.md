@@ -8,7 +8,7 @@ in BF16 and uses 24 FlowMatch Euler steps with guidance 3.5 at 768 × 1024.
 
 ## Inference
 
-Run from the repository root with the [shared C500 image](../whitebox_cartoonizer/README.md).
+Run from the repository root with the [shared C500 image](../README.md#setup).
 The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope and the adapter from Hugging Face.
 
@@ -27,3 +27,6 @@ the single-object and two-object accuracies.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_vector_journey
 ```
+
+For the paired run, use this module in the Python 3.10 A100 image so
+both platforms apply the same trigger phrase and LoRA strength. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#paired-shakker-flux-runs-on-a100).

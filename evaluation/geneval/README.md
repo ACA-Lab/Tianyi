@@ -5079,6 +5079,7 @@ on this branch use FP16 and 28 steps.
 | `shakker_flux_antiblur` | BF16 FLUX | C500 |
 | `shakker_flux_live_3d` | Python 3.10 | CPU |
 | `shakker_flux_creative_template` | Python 3.10 | CPU |
+| `shakker_flux_vector_journey` | Python 3.10 | CPU |
 
 For BF16 FLUX, use the [A100 image with the FLUX LoRA dependencies](https://github.com/ACA-Lab/Tianyi/blob/216217c636e8cb544e11cb3aa358ffa61dd7b976f8b6626a1f3c855f0d580cc7/dockerfiles/Dockerfile_a100_cu124#L419-L423).
 For the standard Python 3.10 image, omit the `env PYTHONPATH=...` line.
