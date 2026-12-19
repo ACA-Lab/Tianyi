@@ -6276,3 +6276,19 @@ RUN --mount=type=bind,source=sana-image_MLU590.patch,target=/tmp/sana-image.patc
     && touch "$root/scripts/__init__.py" \
     && ln -s "$src/configs" "$src/tools" "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-image.patch
+
+ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
+RUN --mount=type=bind,source=sama_MLU590.patch,target=/tmp/sama.patch \
+    root=/opt/tianyi/sama \
+    && mkdir -p "$root" \
+    && source="SAMA-$SAMA_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Cynthiazxy123/SAMA/tar.gz/$SAMA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+            "$source/infer_sh/inference.py" "$source/examples/wanvideo/model_training/custom_utils.py" \
+    && touch "$root/examples/__init__.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sama.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 ftfy==6.3.1 sentencepiece==0.2.2 modelscope==1.30.0 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/score" \
+        transformers==4.50.0 tokenizers==0.21.4

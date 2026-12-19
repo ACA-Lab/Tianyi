@@ -10,6 +10,22 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --sama|--sama-score)
+        sama=/opt/tianyi/sama
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python -e OMP_NUM_THREADS=4)
+        if [ "$1" = --sama-score ]; then
+            devices=()
+            runtime+=(-e PYTHONPATH="$sama/score:/workspace"
+                -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH="$sama:$sama/deps:/workspace"
+                -e IMAGEIO_FFMPEG_EXE="$sama/deps/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2")
+        fi
+        shift
+        ;;
     --bernini-lightx2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
