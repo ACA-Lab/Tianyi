@@ -18,12 +18,16 @@ def load_controlnet(source):
     )
 
 
-def load_pipeline(controlnet, *, offload="model", offload_device=None, prepare=None):
+def load_flux(controlnet):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     base = download_files(**bases["flux_1_dev"]["checkpoint"])
-    pipe = FluxControlNetPipeline.from_pretrained(
+    return FluxControlNetPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
     )
+
+
+def load_pipeline(controlnet, *, offload="model", offload_device=None, prepare=None):
+    pipe = load_flux(controlnet)
     if prepare is not None:
         prepare(pipe)
     offload_args = {"device": offload_device} if offload_device is not None else {}
