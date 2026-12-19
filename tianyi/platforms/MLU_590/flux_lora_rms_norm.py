@@ -27,8 +27,8 @@ def load_flux(config, *, prepare_pipeline=None):
     return pipe
 
 
-def load_with_cpu_rope(config, *, prepare_pipeline=None):
-    pipe = load_flux(config, prepare_pipeline=prepare_pipeline)
+def load_with_cpu_rope(config, *, prepare_pipeline=None, loader=load_flux):
+    pipe = loader(config, prepare_pipeline=prepare_pipeline)
     positions = pipe.transformer.pos_embed.forward
 
     def cpu_positions(ids):
