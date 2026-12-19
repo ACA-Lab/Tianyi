@@ -29,6 +29,10 @@ def load_flux(config, *, prepare_pipeline=None):
 
 def load_with_cpu_rope(config, *, prepare_pipeline=None, loader=load_flux):
     pipe = loader(config, prepare_pipeline=prepare_pipeline)
+    return use_cpu_rope(pipe)
+
+
+def use_cpu_rope(pipe):
     positions = pipe.transformer.pos_embed.forward
 
     def cpu_positions(ids):
@@ -39,26 +43,26 @@ def load_with_cpu_rope(config, *, prepare_pipeline=None, loader=load_flux):
     return pipe
 
 
-def generate(pipe, prompt, *, seed, **sampling):
+def generate(pipe, prompt, *, seed, positive_radius=False, **sampling):
     from diffusers.pipelines.flux import pipeline_flux
 
     randn = pipeline_flux.randn_tensor
 
     def draw(shape, **kwargs):
         native = randn(shape, **kwargs)
-        noise, _ = normal_noise(seed, native.numel())
+        noise, _ = normal_noise(seed, native.numel(), positive_radius=positive_radius)
         return torch.from_numpy(noise).reshape(shape).bfloat16().to(native.device)
 
     with patch.object(pipeline_flux, "randn_tensor", draw):
         return generate_image(pipe, prompt, seed=seed, **sampling)
 
 
-def run(model, description, loader=load_flux):
+def run(model, description, loader=load_flux, *, positive_radius=False):
     config = Path(__file__).resolve().parents[2] / "models" / model / "config.json"
     run_cli(
         loader,
         config,
         description,
-        generate=generate,
+        generate=partial(generate, positive_radius=positive_radius),
         sampling_overrides={"generator_device": "mlu:0"},
     )

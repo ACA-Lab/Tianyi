@@ -52,7 +52,7 @@ def load_named_adapter(config, *, device="cuda:0"):
     )
     pipe.set_adapters([name], adapter_weights=[1.0])
     if cpu_offload:
-        pipe.enable_model_cpu_offload()
+        pipe.enable_model_cpu_offload(device=device)
     else:
         pipe.to(device)
     return pipe
