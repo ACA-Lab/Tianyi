@@ -8,8 +8,12 @@ poses, point maps, and confidence scores to an NPZ.
 
 ## Inference
 
-```sh
-bash tianyi/platforms/MLU_590/pi3x/run.sh --images /outputs/scene/*.jpg --output /outputs/pi3x.npz
+For this example, put three views of the same scene in `outputs/scene/` as `0.jpg`, `1.jpg` and `2.jpg`.
+
+```bash
+bash tianyi/platforms/MLU_590/pi3x/run.sh \
+  --images /outputs/scene/0.jpg /outputs/scene/1.jpg /outputs/scene/2.jpg \
+  --output /outputs/pi3x.npz
 ```
 
 ## Evaluation
