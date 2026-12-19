@@ -2567,6 +2567,17 @@ RUN root=/opt/tianyi/ltx-audio && mkdir -p "$root/nodes" "$root/deps" \
         av==19.0.2 comfy-kitchen==0.2.35 simpleeval==1.0.8 \
         kornia==0.8.2 kornia-rs==0.1.9 blake3==1.0.11
 
+ARG WAN22_NATIVE_REVISION=1ea34ff48f87168174e12956e200b1d908b1c5ff
+RUN --mount=type=bind,source=wan22-ti2v-native_MLU590.patch,target=/tmp/wan22-native.patch \
+    root=/opt/tianyi/wan22-native && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.2/tar.gz/$WAN22_NATIVE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/wan' \
+    && : > "$root/wan/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan22-native.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.39.0 transformers==4.51.3 tokenizers==0.21.4 accelerate==1.15.0 \
+        peft==0.21.0 ftfy==6.3.1 wcwidth==0.8.3 sentencepiece==0.2.2
+
 RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan22-ti2v-diffusers && mkdir -p "$root" \
     && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \
