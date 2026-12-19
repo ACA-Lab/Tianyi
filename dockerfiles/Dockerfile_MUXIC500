@@ -5757,7 +5757,10 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/uno && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/UNO/tar.gz/$UNO_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "UNO-$UNO_REVISION/uno" "UNO-$UNO_REVISION/LICENSE"
+        | tar -xz -C "$root" --strip-components=1 "UNO-$UNO_REVISION/uno" "UNO-$UNO_REVISION/LICENSE" \
+    && root=/opt/tianyi/uso && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/USO/tar.gz/$USO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "USO-$USO_REVISION/uso/flux" "USO-$USO_REVISION/LICENSE"
 
 ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
 COPY gamecraft-requests.patch /tmp/gamecraft-requests.patch

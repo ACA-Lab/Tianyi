@@ -4881,6 +4881,20 @@ Use `--score-only` to rescore existing images. For all 553 prompts, add
 `--full` to both commands and change the capture directory to
 `outputs/cenkrechro_svdq/geneval553_muxic500`.
 
+### USO on C500
+
+Use the [USO setup](../../tianyi/platforms/MUXI_C500/uso/README.md#inference).
+The first 100 prompts use seeds 42–141 and one fixed portrait. The VAE starts
+from seed 8543708726331915 and advances the Philox offset by four per image.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model uso
+```
+
+The paired A100 and C500 runs both scored **0.91875** with identical
+per-image decisions. The earlier A100 score of 0.0625 predates this
+paired run.
+
 ### UNO on C500
 
 The [UNO runner](../../tianyi/platforms/MUXI_C500/uno/README.md) uses the

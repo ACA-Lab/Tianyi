@@ -768,6 +768,7 @@ def main():
             "unfilteredai_gen",
             "unidiffuser_v1",
             "uno",
+            "uso",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
             "vintedois_diffusion_v0_2",
