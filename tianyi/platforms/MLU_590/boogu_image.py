@@ -23,7 +23,7 @@ class RMSNorm(torch.nn.Module):
         return ((values * scale) * self.weight.float()).to(states.dtype)
 
 
-def prepare_runtime(*, fp8=False):
+def prepare_runtime(*, fp8=False, native_rms_norm=False):
     from boogu.utils import import_utils
 
     if fp8:
@@ -42,7 +42,7 @@ def prepare_runtime(*, fp8=False):
     def validate_device(additional_types=None):
         return get_device_validator([*(additional_types or ()), "mlu", "mlu:0"])
 
-    if not fp8:
+    if not fp8 and not native_rms_norm:
         transformer_boogu.RMSNorm = block_lumina2.RMSNorm = RMSNorm
     pipeline_boogu.get_device_validator = validate_device
 
@@ -92,4 +92,31 @@ def install_complex_rotary():
         )
         return rotated.to(states.device)
 
+    embeddings.apply_rotary_emb = attention_processor.apply_rotary_emb = rotate
+
+
+def install_rotary(*, freqs_dtype=None):
+    from boogu.models import attention_processor, embeddings
+    from boogu.models.transformers import rope
+
+    build_table = rope.get_1d_rotary_pos_embed
+    apply_rotary = embeddings.apply_rotary_emb
+
+    def pack_table(*args, **kwargs):
+        if freqs_dtype is not None:
+            kwargs["freqs_dtype"] = freqs_dtype
+        return torch.view_as_real(build_table(*args, **kwargs)).float().flatten(-2)
+
+    def rotate(states, frequencies, use_real=True, use_real_unbind_dim=-1):
+        if use_real:
+            return apply_rotary(states, frequencies, use_real, use_real_unbind_dim)
+        real, imag = states.float().unflatten(-1, (-1, 2)).unbind(-1)
+        cos, sin = frequencies.unflatten(-1, (-1, 2)).unsqueeze(2).unbind(-1)
+        return (
+            torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
+            .flatten(-2)
+            .to(states.dtype)
+        )
+
+    rope.get_1d_rotary_pos_embed = pack_table
     embeddings.apply_rotary_emb = attention_processor.apply_rotary_emb = rotate

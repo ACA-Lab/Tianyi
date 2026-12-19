@@ -2801,6 +2801,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/boogu-fp8:/opt/tianyi/boogu:/opt/tianyi/qwen-edit-lightning:/workspace)
         shift
         ;;
+    --boogu-edit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/qwen-controlnet-union:/opt/tianyi/flux2-kv:/opt/tianyi/pid/deps:/opt/tianyi/flux2:/opt/tianyi/div2k-dat:/opt/tianyi/boogu:/workspace)
+        shift
+        ;;
     --boogu)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

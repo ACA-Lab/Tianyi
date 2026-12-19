@@ -46,10 +46,10 @@ def load_pipeline(config, *, pipeline_class, prompt_list, device="cuda:0"):
     return generate
 
 
-def edit_image(generate, request, sampling):
+def edit_image(generate, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         condition = source.convert("RGB")
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(generator_device).manual_seed(request["seed"])
     image = generate(
         request["prompt"],
         input_images=[[condition]],
