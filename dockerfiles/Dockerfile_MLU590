@@ -6245,3 +6245,13 @@ RUN root=/opt/tianyi/ati \
         diffusers==0.36.0 transformers==4.57.1 tokenizers==0.22.1 peft==0.21.0 \
         huggingface-hub==0.36.0 accelerate==1.15.0 safetensors==0.8.0 ftfy==6.3.1 \
         numpy==1.26.4 einops==0.8.2 imageio==2.37.4 imageio-ffmpeg==0.6.0
+
+ARG IPADAPTER_INSTRUCT_REVISION=57efbe40a4a05d5688a869804244f9312a660efb
+RUN root=/opt/tianyi/ipadapter-instruct \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/unity-research/IP-Adapter-Instruct/tar.gz/$IPADAPTER_INSTRUCT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "IP-Adapter-Instruct-$IPADAPTER_INSTRUCT_REVISION/ip_adapter" "IP-Adapter-Instruct-$IPADAPTER_INSTRUCT_REVISION/LICENSE" \
+    && touch "$root/ip_adapter/__init__.py" \
+    && sed -i '/print("img prompt stuff"/d' "$root/ip_adapter/pipeline_stable_diffusion_sdxl_extra_cfg.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.29.2 transformers==4.42.3 tokenizers==0.19.1 huggingface-hub==0.25.2 accelerate==1.13.0 Pillow==11.0.0

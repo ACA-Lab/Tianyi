@@ -56,6 +56,13 @@ case "${1:-}" in
             -e PYTHONPATH=$deps:/opt/tianyi/sana-video-native/720p:/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
+    --ip-adapter-instruct)
+        deps=/opt/tianyi/ipadapter-instruct
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=$deps:$deps/deps:/workspace)
+        shift
+        ;;
     --open-sora-plan)
         deps=/opt/tianyi/open-sora-plan-v13:/opt/tianyi/video-encoder:/opt/tianyi/flux-layout
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
