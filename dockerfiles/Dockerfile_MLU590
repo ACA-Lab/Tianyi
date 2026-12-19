@@ -273,6 +273,7 @@ RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160
     && mkdir -p /opt/hy-render/bin && cp /usr/local/bin/node /opt/hy-render/bin/node
 
 FROM scratch AS mlu_build_inputs
+COPY longvie2_MLU590.patch /tmp/
 COPY hy-motion_MLU590.patch /tmp/
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
@@ -698,8 +699,22 @@ set -e
     && rm /tmp/hunyuan-video15.tgz
 )
 INSTALL
+ARG LONGVIE2_REVISION=8740d2ee07245556750735193e0149dcd4d989f0
 RUN <<'INSTALL'
 set -e
+(
+root=/opt/tianyi/longvie2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Vchitect/LongVie/tar.gz/$LONGVIE2_REVISION" -o /tmp/longvie2.tgz \
+    && echo '5984fb090b16d843c817d1c99fc300207cc23537d26905b675258e67ba4ccde1  /tmp/longvie2.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/longvie2.tgz -C "$root" --strip-components=1 "LongVie-$LONGVIE2_REVISION/diffsynth" "LongVie-$LONGVIE2_REVISION/utils/models/vda" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2_MLU590.patch \
+    && sed -i 's/reshape(f \* h \* w, 1, -1).to(x.device)/reshape(f * h * w, 1, -1)/' \
+        "$root/diffsynth/models/wan_video_dit.py" "$root/diffsynth/models/wan_video_dit_dual_control.py" "$root/diffsynth/pipelines/wan_video_new_longvie.py" \
+    && sed -i 's/torch.cuda.mem_get_info/torch.mlu.mem_get_info/g;s/torch.cuda.empty_cache/torch.mlu.empty_cache/g' \
+        "$root/diffsynth/utils/__init__.py" "$root/diffsynth/vram_management/layers.py" \
+    && printf '%s\n' 'import sys' 'sys.modules.update(deepspeed=None, transformer_engine=None, xformers=None)' > "$root/sitecustomize.py" \
+    && rm /tmp/longvie2.tgz /tmp/longvie2_MLU590.patch
+)
 (
 . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \

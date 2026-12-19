@@ -10,6 +10,23 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --longvie2|--longvie2-score)
+        longvie=/opt/tianyi/longvie2
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+        if [ "$1" = --longvie2-score ]; then
+            devices=()
+            runtime+=(-e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace)
+        else
+            devices+=(--device /dev/cambricon_gdr --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0")
+            runtime+=(-e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH="$longvie:$longvie/utils:/opt/tianyi/imgedit:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/video-encoder:/opt/tianyi/swiftvr:/workspace")
+        fi
+        shift
+        ;;
     --sonic|--sonic-score|--sonic-prepare)
         sonic=/opt/tianyi/sonic
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python

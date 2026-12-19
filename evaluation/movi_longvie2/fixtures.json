@@ -1,0 +1,128 @@
+{
+  "repo_id": "frankzydou/RigidFormer-MOVi",
+  "revision": "e78514b479b11acfa5d23d28f1211d7830646ff9",
+  "split": "data/movi_a/test-00000-of-00001.parquet",
+  "meshes": "data/meshes/meshes.parquet",
+  "cases": [
+    {
+      "test_row_index": 3,
+      "scene": "movi_54",
+      "video_path": "videos/movi_a/movi_54.mp4",
+      "sha256": "fdc5a080eae66e80bbe26bad2f78883c5ef5d10bca23e69a8454183acab8b13d",
+      "prompt": "A clean 3D physics simulation of 5 brightly colored geometric objects, including cube, cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 42
+    },
+    {
+      "test_row_index": 11,
+      "scene": "movi_131",
+      "video_path": "videos/movi_a/movi_131.mp4",
+      "sha256": "50a08c8f9ef16a8fa380dac55e5c0a3616c6e5f129c34db9529ee409d2349e99",
+      "prompt": "A clean 3D physics simulation of 10 brightly colored geometric objects, including cylinder, cube and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 43
+    },
+    {
+      "test_row_index": 13,
+      "scene": "movi_143",
+      "video_path": "videos/movi_a/movi_143.mp4",
+      "sha256": "110110de69f9eeaca1f3c889f7761813111ed9bea6bbbbd499093720955385e7",
+      "prompt": "A clean 3D physics simulation of 7 brightly colored geometric objects, including sphere, cylinder and cube, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 44
+    },
+    {
+      "test_row_index": 14,
+      "scene": "movi_152",
+      "video_path": "videos/movi_a/movi_152.mp4",
+      "sha256": "113d0f05d2088f22da58148d756af38744bbc27b2947a6e31a045ea49a8200f0",
+      "prompt": "A clean 3D physics simulation of 7 brightly colored geometric objects, including cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 45
+    },
+    {
+      "test_row_index": 17,
+      "scene": "movi_203",
+      "video_path": "videos/movi_a/movi_203.mp4",
+      "sha256": "987cc6090bbb79fe61eda53b4d1148eb897781f2ed45750e76200ea34c03f9c5",
+      "prompt": "A clean 3D physics simulation of 9 brightly colored geometric objects, including cube, cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 46
+    },
+    {
+      "test_row_index": 28,
+      "scene": "movi_316",
+      "video_path": "videos/movi_a/movi_316.mp4",
+      "sha256": "1cfd99850fd9050ef72e1e528765aefe4ab059c71af8202088257b5f0624227e",
+      "prompt": "A clean 3D physics simulation of 7 brightly colored geometric objects, including sphere, cube and cylinder, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 47
+    },
+    {
+      "test_row_index": 31,
+      "scene": "movi_342",
+      "video_path": "videos/movi_a/movi_342.mp4",
+      "sha256": "ef29510d292812813a2689e64bcff3fc96509c374b9db3992b67b491b2e67e34",
+      "prompt": "A clean 3D physics simulation of 5 brightly colored geometric objects, including cube, sphere and cylinder, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 48
+    },
+    {
+      "test_row_index": 35,
+      "scene": "movi_391",
+      "video_path": "videos/movi_a/movi_391.mp4",
+      "sha256": "6888f3ca5fa95ac5902dc56bfd028137a060061c8280548b18bfab16b445c8cb",
+      "prompt": "A clean 3D physics simulation of 5 brightly colored geometric objects, including cylinder, cube and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 49
+    },
+    {
+      "test_row_index": 54,
+      "scene": "movi_616",
+      "video_path": "videos/movi_a/movi_616.mp4",
+      "sha256": "f96db07ba1883af620617ecfaee93c5da3e592b28b8666149a1aa586a8340236",
+      "prompt": "A clean 3D physics simulation of 4 brightly colored geometric objects, including cube and cylinder, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 50
+    },
+    {
+      "test_row_index": 69,
+      "scene": "movi_794",
+      "video_path": "videos/movi_a/movi_794.mp4",
+      "sha256": "8b02c8ec97856281de6659c2a0dfb2ebec15329a08b516acc72b0529c588246f",
+      "prompt": "A clean 3D physics simulation of 3 brightly colored geometric objects, including sphere and cylinder, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 51
+    },
+    {
+      "test_row_index": 75,
+      "scene": "movi_830",
+      "video_path": "videos/movi_a/movi_830.mp4",
+      "sha256": "30b58968fa83d903c4c44e9da09a8fec5b2e0559d24836e1cf75dadc5bd25112",
+      "prompt": "A clean 3D physics simulation of 7 brightly colored geometric objects, including cube, cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 52
+    },
+    {
+      "test_row_index": 81,
+      "scene": "movi_908",
+      "video_path": "videos/movi_a/movi_908.mp4",
+      "sha256": "08db1e885b71e8d5befafc6c7c2f91c14a405ef1be5d24936f3ca6af3e46b229",
+      "prompt": "A clean 3D physics simulation of 8 brightly colored geometric objects, including cube, cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 53
+    },
+    {
+      "test_row_index": 86,
+      "scene": "movi_969",
+      "video_path": "videos/movi_a/movi_969.mp4",
+      "sha256": "f1f287ed28feb91f874f435cdd040d9afb8a0effeb0361dd3ea9ca504a06167d",
+      "prompt": "A clean 3D physics simulation of 9 brightly colored geometric objects, including sphere and cylinder, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 54
+    },
+    {
+      "test_row_index": 94,
+      "scene": "movi_1033",
+      "video_path": "videos/movi_a/movi_1033.mp4",
+      "sha256": "98e3e0bb10d8c746635dfbbad82015716cab359ed03fa7b5847d5394fb6638e5",
+      "prompt": "A clean 3D physics simulation of 6 brightly colored geometric objects, including cube, cylinder and sphere, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 55
+    },
+    {
+      "test_row_index": 114,
+      "scene": "movi_1167",
+      "video_path": "videos/movi_a/movi_1167.mp4",
+      "sha256": "292c28755dbcd15ca726548e171d9aef01cb8804b8602fcd4843024805485d9e",
+      "prompt": "A clean 3D physics simulation of 9 brightly colored geometric objects, including cylinder, sphere and cube, bouncing and rolling after collisions on a smooth gray floor in a simple studio scene. The camera remains fixed as the objects move naturally and settle. No people, no text, no camera cuts.",
+      "seed": 56
+    }
+  ]
+}
