@@ -165,6 +165,7 @@ def main(
         "nunchaku_flux_kontext",
         "nunchaku_flux_fill",
         "nunchaku_qwen_image_edit",
+        "quantfunc_nunchaku_qwen_image_edit_2511",
         "dreamomni2",
         "dreamomni2_gguf",
         "omniconsistency",
@@ -461,6 +462,7 @@ def main(
             "nunchaku_flux_kontext",
             "nunchaku_flux_fill",
             "nunchaku_qwen_image_edit",
+            "quantfunc_nunchaku_qwen_image_edit_2511",
             "dreamomni2",
             "dreamomni2_gguf",
             "omniconsistency",
@@ -660,7 +662,10 @@ def main(
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-        elif args.model == "icedit_moe_lora":
+        elif args.model in (
+            "icedit_moe_lora",
+            "quantfunc_nunchaku_qwen_image_edit_2511",
+        ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
         elif args.model in (
             "boogu_image_01_edit",
@@ -835,6 +840,7 @@ if __name__ == "__main__":
             "nunchaku_flux_kontext": "/opt/tianyi/imgedit-judge",
             "nunchaku_flux_fill": "/opt/tianyi/imgedit-judge",
             "nunchaku_qwen_image_edit": "/opt/tianyi/imgedit-judge",
+            "quantfunc_nunchaku_qwen_image_edit_2511": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "dreamomni2": "/opt/tianyi/imgedit-judge",
             "dreamomni2_gguf": "/opt/tianyi/imgedit-judge",
             "omniconsistency": "/opt/tianyi/imgedit-judge",

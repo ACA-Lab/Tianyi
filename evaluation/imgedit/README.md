@@ -1769,6 +1769,17 @@ The normalized mean was 0.488 on C500 and 0.506 on A100.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nunchaku_qwen_image_edit
 ```
 
+### QuantFunc Nunchaku Qwen-Image-Edit-2511 on MetaX C500
+
+Use the [single-card setup](../../tianyi/platforms/MUXI_C500/quantfunc_nunchaku_qwen_image_edit_2511/README.md)
+for 50 edits with CPU seeds 42–91. The Judge scores each pair on three
+dimensions. All 50 responses contribute to the mean, including the 16
+with a rating-order warning. C500 scored 3.73/5 and A100 scored 3.81/5.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantfunc_nunchaku_qwen_image_edit_2511
+```
+
 ### Boogu Image 0.1 Edit on MetaX C500
 
 Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/boogu_image_01_edit/README.md).

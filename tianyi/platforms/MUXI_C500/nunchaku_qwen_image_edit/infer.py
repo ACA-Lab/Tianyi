@@ -41,8 +41,11 @@ def modulate(self, x, mod_params, index=None):
     return x * scale[:, None] + shift[:, None], gate[:, None]
 
 
-def load_transformer(path):
+def load_transformer(path, *, shared_timestep=False):
     config, state = read_checkpoint(path)
+    if shared_timestep:
+        # Nunchaku 1.0.1 uses one timestep for both streams in the 2511 blocks.
+        config["zero_cond_t"] = False
     with init_empty_weights(include_buffers=False):
         model = QwenImageTransformer2DModel.from_config(config)
     for i, block in enumerate(model.transformer_blocks):
@@ -71,9 +74,13 @@ def load_transformer(path):
     return model.eval()
 
 
-def load_pipeline(config):
+def load_pipeline(
+    config, *, pipeline_class=QwenImageEditPipeline, shared_timestep=False
+):
     torch.backends.cuda.matmul.allow_tf32 = False
-    transformer = load_transformer(Path(hf_hub_download(**config["transformer"])))
+    transformer = load_transformer(
+        Path(hf_hub_download(**config["transformer"])), shared_timestep=shared_timestep
+    )
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -85,7 +92,7 @@ def load_pipeline(config):
             "vae/*",
         ],
     )
-    pipe = QwenImageEditPipeline.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
     pipe.enable_model_cpu_offload()
