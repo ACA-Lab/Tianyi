@@ -1495,3 +1495,14 @@ the 14 videos across ten dimensions on CPU. Each clip must have 93 frames.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_predict2_14b_i2v
 ```
+
+### Wan-Dancer 14B on MetaX C500
+
+Use the [two-card setup](../../tianyi/platforms/MUXI_C500/wan_dancer/README.md)
+to animate the 15 reference images with seeds 42–56 and the same music.
+The CPU evaluator checks 144 frames per clip and averages ten dimensions.
+The mean was **0.679606** on C500 and **0.659116** on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan_dancer
+```

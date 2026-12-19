@@ -1,0 +1,61 @@
+--- a/diffsynth/distributed/xdit_context_parallel.py
++++ b/diffsynth/distributed/xdit_context_parallel.py
+@@ -4 +4 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
++from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -8 +8 @@
+-from yunchang import LongContextAttention
++from tianyi.platforms.MUXI_C500.wan_dancer.parallel import LongContextAttention
+@@ -53 +53 @@
+-    from xfuser.core.distributed import (get_sequence_parallel_rank,
++    from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -29 +29 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
++from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -32 +32 @@
+-from yunchang import LongContextAttention
++from tianyi.platforms.MUXI_C500.wan_dancer.parallel import LongContextAttention
+--- a/diffsynth/pipelines/wan_video.py
++++ b/diffsynth/pipelines/wan_video.py
+@@ -187 +187 @@
+-            from xfuser.core.distributed import get_sequence_parallel_world_size
++            from tianyi.platforms.MUXI_C500.wan_dancer.parallel import get_sequence_parallel_world_size
+@@ -556 +556 @@
+-        from xfuser.core.distributed import (get_sequence_parallel_rank,
++        from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -14,2 +14 @@
+-import xfuser
+-from xfuser.core.distributed import get_sp_group
++from tianyi.platforms.MUXI_C500.wan_dancer.parallel import get_sp_group
+@@ -453 +452 @@
+-        from xfuser.core.distributed import initialize_model_parallel, init_distributed_environment
++        torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
+@@ -455,15 +453,0 @@
+-        init_distributed_environment(rank=dist.get_rank(), world_size=dist.get_world_size())
+-        if usp_config is not None:
+-            data_parallel_degree = usp_config.get("data_parallel_degree", 1)
+-            sequence_parallel_degree = usp_config.get("sequence_parallel_degree", dist.get_world_size())
+-            ring_degree = usp_config.get("ring_degree", 1)
+-            ulysses_degree = usp_config.get("ulysses_degree", dist.get_world_size())
+-        initialize_model_parallel(
+-            data_parallel_degree=data_parallel_degree,
+-            sequence_parallel_degree=sequence_parallel_degree,
+-            ring_degree=ring_degree,
+-            ulysses_degree=ulysses_degree,
+-        )
+-        local_rank = dist.get_rank() % torch.cuda.device_count()
+-        local_rank = int(os.environ.get("LOCAL_RANK", 0))
+-        torch.cuda.set_device(local_rank)
+@@ -473 +457 @@
+-        from xfuser.core.distributed import get_sequence_parallel_world_size
++        from tianyi.platforms.MUXI_C500.wan_dancer.parallel import get_sequence_parallel_world_size
+@@ -1353 +1337 @@
+-    from xfuser.core.distributed import (get_sequence_parallel_rank,
++    from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -1428 +1412 @@
+-        from xfuser.core.distributed import (get_sequence_parallel_rank,
++        from tianyi.platforms.MUXI_C500.wan_dancer.parallel import (get_sequence_parallel_rank,
