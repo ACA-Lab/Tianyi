@@ -1941,6 +1941,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_pri
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distance
 ```
 
+[Leejet Z-Image-Turbo Q3_K on C500](../../tianyi/platforms/MUXI_C500/leejet_z_image_turbo_q3_k/README.md)
+uses one card to generate 100 images and runs the detector on CPU.
+The single-object score was 75/80 on both platforms. The two-object
+score was 12/20 on C500 and 11/20 on A100. The category means were
+**0.76875** and **0.74375**, respectively.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model leejet_z_image_turbo_q3_k
+```
+
 [Z-Image-Turbo Q4_K_S on C500](../../tianyi/platforms/MUXI_C500/jayn7_z_image_turbo_q4_k_s/README.md)
 uses one card for generation and detection. On the first 100 prompts
 with seeds 42–141, C500 scored 79/80 for single objects and 17/20 for
