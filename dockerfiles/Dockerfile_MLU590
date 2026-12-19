@@ -6457,3 +6457,12 @@ RUN --mount=type=bind,source=raven_MLU590.patch,target=/tmp/raven.patch \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/raven.patch \
     && echo 'from tianyi.platforms.MLU_590.raven.pnp_repeat import pnp_repeat' > "$root/projects/wan_t2v/modeling/pnp_repeat.py" \
     && ln -s /opt/tianyi/memflow/deps/ftfy* "$root/"
+
+RUN --mount=type=bind,source=nunchaku-sdxl_MLU590.patch,target=/tmp/nunchaku-sdxl.patch \
+    root=/opt/tianyi/nunchaku-sdxl && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/refs/tags/v1.0.1 -o /tmp/nunchaku-sdxl.tar.gz \
+    && echo '0a00d14e7efc60bd220904979ef5929c43c3949896da07334d0b3e79779b7cbd  /tmp/nunchaku-sdxl.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/nunchaku-sdxl.tar.gz -C "$root" --strip-components=1 --exclude=__init__.py --wildcards '*/nunchaku/*.py' '*/LICENCE.txt' \
+    && touch "$root/nunchaku/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nunchaku-sdxl.patch \
+    && rm /tmp/nunchaku-sdxl.tar.gz

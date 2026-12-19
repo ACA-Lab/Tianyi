@@ -3120,6 +3120,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pyramid-flow:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/comfy-gguf:/opt/tianyi/wan22-scat-t2v:/opt/tianyi/stable-velocity/StableVM:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
+    --nunchaku-sdxl)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
+            -e FAST=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/nunchaku-sdxl:/opt/tianyi/instantx-flux-ip-adapter:/workspace)
+        shift
+        ;;
     --nunchaku-qwen-edit-036)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
