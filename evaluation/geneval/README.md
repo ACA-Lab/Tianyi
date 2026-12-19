@@ -5009,3 +5009,14 @@ strength 1. GenEval scores the six categories with the GELU color classifier.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_aesthetic_controlnet --full
 ```
+
+### 90s Anime Art on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/glif_90s_anime/README.md).
+GenEval uses the first 100 prompts and CPU seeds 42–141. Each 1024 × 1024
+image uses 28 steps, guidance 3.5 and a 256-token T5 limit. The CPU detector
+scores the original single-object and two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model glif_90s_anime
+```

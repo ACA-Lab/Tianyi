@@ -68,6 +68,7 @@ def main():
             "animagine_xl_4_0",
             "anylora",
             "aniflatmix_v2",
+            "glif_90s_anime",
             "anything_f222_elysium",
             "anything_preservation",
             "anything_v3",
