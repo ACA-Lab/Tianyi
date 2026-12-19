@@ -4968,3 +4968,13 @@ GenEval detector on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_childrens_drawings
 ```
+
+### Pony V7 Base on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/pony_v7_base/README.md#inference).
+The evaluator runs the first 100 prompts with seeds 42–141, 50 Euler steps,
+the simple schedule and CFG 3.5. It scores the 1024 × 1024 images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_v7_base
+```

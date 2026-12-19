@@ -704,6 +704,7 @@ def main():
             "zack3d_kinky_v1",
             "rouwei_08",
             "pony_diffusion_v6_xl",
+            "pony_v7_base",
             "fluxteus_v1",
             "pixel_party_xl",
             "manojb_sd21_base",
