@@ -96,6 +96,7 @@ RUNTIMES = {
     "kool_cogvideox_2b": "--vbench-t2v",
     "krea_realtime_video": "--vbench-t2v",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
+    "lightx2v_wan21_causvid": "--vbench-cpu",
     "lightx2v_wan21_cfg_distill": "--vbench-t2v",
     "lingbot_30b_a3b_gguf": "--vbench-cpu",
     "llm_grounded_video_diffusion": "--vbench-cpu",

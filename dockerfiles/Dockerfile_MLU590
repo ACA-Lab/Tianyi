@@ -6411,3 +6411,16 @@ RUN --mount=type=bind,source=echoshot_MLU590.patch,target=/tmp/echoshot.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.51.3 tokenizers==0.21.1 ftfy==6.3.1 regex==2025.7.33 \
         scipy==1.14.1 einops==0.8.2 imageio==2.37.4 imageio-ffmpeg==0.6.0 sentencepiece==0.2.0
+
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/lightx.env \
+    --mount=type=bind,source=lightx2v-causal-optional-imports.patch,target=/tmp/optional.patch \
+    --mount=type=bind,source=lightx2v-causal_MLU590.patch,target=/tmp/causal.patch \
+    . /tmp/lightx.env \
+    && root=/opt/tianyi/lightx-causal \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_CAUSAL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "LightX2V-$LIGHTX_CAUSAL_REVISION/lightx2v" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/optional.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/causal.patch \
+    && ln -s /opt/tianyi/lightx-distill/ftfy* /opt/tianyi/lightx-distill/wcwidth* \
+        /opt/tianyi/lightx-distill/tokenizers* /opt/tianyi/lightx2v-wan/sentencepiece* "$root/"
