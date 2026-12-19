@@ -1506,3 +1506,14 @@ The mean was **0.679606** on C500 and **0.659116** on A100.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan_dancer
 ```
+
+### StepVideo TI2V on MetaX C500
+
+Follow the [four-card setup](../../tianyi/platforms/MUXI_C500/stepvideo_ti2v/README.md)
+to generate 15 videos with the native VAE image encoder. VBench checks 102
+frames per clip and scores all ten dimensions on CPU. The mean was
+**0.803238** on C500 and **0.818330** on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stepvideo_ti2v
+```
