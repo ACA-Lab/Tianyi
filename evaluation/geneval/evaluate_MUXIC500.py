@@ -883,12 +883,15 @@ def evaluate(
     score_only=False,
     fixed_reference=None,
     prompt_suffix="",
+    positions=None,
 ):
     runner = ROOT / "scripts/run_muxic500.sh"
     fixture = COCO_REFERENCES.get(model)
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
-    indices = config.get("geneval_rows") if count == 100 else None
+    indices = positions
+    if indices is None and count == 100:
+        indices = config.get("geneval_rows")
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prompts = subprocess.run(
         [
@@ -912,6 +915,11 @@ def evaluate(
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         overrides = config.get("geneval_request_overrides")
+        if positions is not None:
+            # Keep source seeds when a paired subset skips a prompt.
+            overrides = {
+                str(i): {"seed": 42 + position} for i, position in enumerate(positions)
+            }
         if model in ("cenkrechro_svdq", "nunchaku_z_image_turbo"):
             noise = output / "a100-noise"
             if not all((noise / f"{42 + i}.pt").is_file() for i in range(count)):
