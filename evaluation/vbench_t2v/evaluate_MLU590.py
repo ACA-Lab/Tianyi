@@ -17,6 +17,7 @@ RUNTIMES = {
     "animov_0_1_1": "--vbench-cpu",
     "animov_512x": "--vbench-cpu",
     "anyflow_far_wan_13b": "--vbench-cpu",
+    "anyflow_far_wan_14b": "--vbench-t2v",
     "anyflow_wan_13b": "--vbench-cpu",
     "anyflow_wan_14b": "--vbench-t2v",
     "animate_lcm": "--vbench-cpu",
@@ -258,6 +259,7 @@ RUNTIMES = {
     "zeroscope_v2_576w": "--vbench-cpu",
 }
 CLIP_ON_MLU = {
+    "anyflow_far_wan_14b",
     "amd_hummingbird_t2v",
     "animatediff_lora_pan_left",
     "animatediff_lora_zoom_in",

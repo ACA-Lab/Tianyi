@@ -28,6 +28,7 @@
   "placement": "sequential",
   "generator_device": "cuda",
   "fps": 16,
+  "vbench_background_frame_batch": 1,
   "sampling": {
     "width": 832,
     "height": 480,

@@ -35,12 +35,12 @@ def causal_mask(model, far_cfg, clean_hidden_states, device, dtype):
     return native_mask(model, far_cfg, clean_hidden_states, "cpu", dtype)
 
 
-def attention_blocks(query, key, value, *, mask_fn=None, scale=None):
+def attention_blocks(query, key, value, *, mask_fn=None, scale=None, block_size=4096):
     # Keep every key visible to each query block and apply FAR's frame mask.
     key, value = key.contiguous(), value.contiguous()
     blocks = []
-    for start in range(0, query.size(-2), 4096):
-        block = query[..., start : start + 4096, :].contiguous()
+    for start in range(0, query.size(-2), block_size):
+        block = query[..., start : start + block_size, :].contiguous()
         mask = None
         if mask_fn is not None:
             rows = torch.arange(start, start + block.size(-2))[:, None]
@@ -62,14 +62,15 @@ def attention(
     *,
     scale=None,
     enable_gqa=False,
+    block_size=4096,
 ):
     if (
         query.device.type == "mlu"
-        and query.size(-2) > 4096
+        and query.size(-2) > block_size
         and attn_mask is None
         and not (dropout_p or is_causal or enable_gqa)
     ):
-        return attention_blocks(query, key, value, scale=scale)
+        return attention_blocks(query, key, value, scale=scale, block_size=block_size)
     return native_attention(
         query,
         key,
