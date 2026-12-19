@@ -62,7 +62,12 @@ def main():
     elif args.model == "matrix_game_3":
         runtime = "--vbench-i2v-disable-custom-tf32"
         frames = 57
-    elif args.model in ("ati", "hy_omniweaving", "wan22_fun_a14b_inp"):
+    elif args.model in (
+        "ati",
+        "hy_omniweaving",
+        "turbowan22_a14b_i2v",
+        "wan22_fun_a14b_inp",
+    ):
         runtime = "--vbench-i2v-clip"
     elif settings.get("vbench_i2v_cpu"):
         inference_args = settings.get("vbench_i2v_inference_args", [])

@@ -293,6 +293,7 @@ COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
 COPY hunyuan-i2v-training-import.patch hunyuan-i2v_MLU590.patch /tmp/
 COPY hunyuan-video15_MLU590.patch /tmp/
 COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper_MLU590.patch wan21-wrapper-LICENSE /tmp/
+COPY turbowan22_MLU590 /tmp/turbowan22
 COPY turbodiffusion_MLU590.patch turbowan-int8.mlu turbowan13-torch26.patch turbowan13_MLU590.patch turbowan720_MLU590.patch /tmp/
 COPY lightx2v_MLU590.patch /tmp/
 COPY ltx2-vae_MLU590.patch /tmp/
@@ -806,6 +807,14 @@ RUN . /tmp/video-sources.env \
     && curl -fsSL --retry 3 --max-time 1200 "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" -o /tmp/turbodiffusion.tar.gz \
     && tar -xzf /tmp/turbodiffusion.tar.gz --strip-components=1 -C "$root/src" --wildcards '*/turbodiffusion' '*/LICENSE' \
     && rm /tmp/turbodiffusion.tar.gz \
+    && cp -a "$root/src" "$root/wan22" \
+    && patch --fuzz=0 -p1 -d "$root/wan22" < /tmp/turbowan22/wan22.patch \
+    && cp /tmp/turbowan22/*attention*.py "$root/wan22/turbodiffusion/SLA/" \
+    && cp /tmp/turbowan22/*int8*.py /tmp/turbowan22/project.py "$root/wan22/turbodiffusion/ops/" \
+    && gcc -Wall -Wextra -Werror -shared -fPIC /tmp/turbowan22/plan.c \
+        -I/usr/local/neuware/include -L/usr/local/neuware/lib64 -Wl,-rpath,/usr/local/neuware/lib64 \
+        -lcnnl -lcnrt -o "$root/wan22/plan.so" \
+    && rm -r /tmp/turbowan22 \
     && patch --fuzz=0 -p1 -d "$root/src" < /tmp/turbodiffusion_MLU590.patch \
     && cp -a "$root/src" "$root/wan13" \
     && patch --no-backup-if-mismatch --fuzz=0 -p1 -d "$root/wan13" < /tmp/turbowan13-torch26.patch \
