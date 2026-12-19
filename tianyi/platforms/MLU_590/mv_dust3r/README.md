@@ -7,8 +7,14 @@ to an NPZ file, using the author's view order and FP32 with TF32 matmul.
 
 ## Inference
 
-```sh
-bash tianyi/platforms/MLU_590/mv_dust3r/run.sh --images /outputs/views/*.png --output /outputs/points.npz
+Save the eight views as `outputs/views/0.png` through `outputs/views/7.png`. The first view sets the reference frame.
+
+```bash
+bash tianyi/platforms/MLU_590/mv_dust3r/run.sh \
+  --images /outputs/views/0.png /outputs/views/1.png /outputs/views/2.png \
+    /outputs/views/3.png /outputs/views/4.png /outputs/views/5.png \
+    /outputs/views/6.png /outputs/views/7.png \
+  --output /outputs/points.npz
 ```
 
 ## Evaluation
