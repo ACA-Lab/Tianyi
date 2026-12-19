@@ -1870,3 +1870,15 @@ On a host with both devices, run all three phases together.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model tryon7_kontext_lora
 ```
+
+### EimisAnimeDiffusion 1.0v on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/eimis_anime_diffusion_img2img/README.md)
+to prepare the rounding tables and select a card. The BF16 Judge uses the
+slow image processor and greedy decoding for all 50 edits. The mean was
+**2.48/5 (0.496)** on C500 and **2.44/5 (0.488)** on A100. The evaluator
+keeps all scores, including 12 ordering warnings on C500 and 11 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model eimis_anime_diffusion_img2img
+```
