@@ -9,10 +9,12 @@ from tianyi.platforms.MLU_590.precision import set_precision
 from tianyi.platforms.MLU_590.z_image_rope import install as install_rotary
 
 
-def load_pipeline(config, *, adapter_name, low_cpu_mem_usage=False):
-    torch.set_num_threads(8)
+def load_pipeline(
+    config, *, adapter_name, low_cpu_mem_usage=False, rotary=install_rotary, threads=8
+):
+    torch.set_num_threads(threads)
     set_precision()
-    install_rotary()
+    rotary()
     source = snapshot_download(**config["base"])
     pipe = ZImagePipeline.from_pretrained(
         source,
