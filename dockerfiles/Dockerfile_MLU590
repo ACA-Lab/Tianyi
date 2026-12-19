@@ -6267,3 +6267,12 @@ RUN --mount=type=bind,source=mofa-hybrid_MLU590.sh,target=/tmp/mofa-hybrid.sh \
         huggingface-hub==0.25.2 imageio==2.37.4 kornia==0.7.2 kornia-rs==0.2.0 pydub==0.25.1 \
         scikit-image==0.25.2 tifffile==2025.2.18 tokenizers==0.19.1 transformers==4.41.1 \
     && find "$root/deps/facexlib" -name '*.py' -exec sed -i -E 's/np\.float([^[:alnum:]_]|$)/float\1/g' {} +
+
+RUN --mount=type=bind,source=sana-image_MLU590.patch,target=/tmp/sana-image.patch \
+    src=/opt/tianyi/sana-video-native && root=/opt/tianyi/sana-image \
+    && mkdir -p "$root/scripts" \
+    && cp -a "$src/diffusion" "$root/" \
+    && cp "$src/scripts/inference.py" "$root/scripts/" \
+    && touch "$root/scripts/__init__.py" \
+    && ln -s "$src/configs" "$src/tools" "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-image.patch
