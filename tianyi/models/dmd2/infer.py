@@ -9,7 +9,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = download_files(**config["base"])
     pipe = StableDiffusionXLPipeline.from_pretrained(
         base, torch_dtype=torch.float16, local_files_only=True
@@ -20,7 +20,7 @@ def load_pipeline(config):
     )
     pipe.fuse_lora(lora_scale=1.0)
     pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
