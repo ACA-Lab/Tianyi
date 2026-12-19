@@ -4978,3 +4978,13 @@ the simple schedule and CFG 3.5. It scores the 1024 × 1024 images on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_v7_base
 ```
+
+### Ideogram 4 FP8 on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/ideogram_4_fp8/README.md#inference).
+The runner uses CPU seeds 42–141, 50 FlowMatch Euler steps and guidance 7.5.
+GenEval scores the first 100 images on CPU at 512 × 512.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_fp8
+```

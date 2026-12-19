@@ -54,6 +54,7 @@ def main():
             "nunchaku_qwen_image",
             "nunchaku_sdxl",
             "ideogram_4_arcane_lora",
+            "ideogram_4_fp8",
             "a_certainty",
             "ab4_5",
             "absolute_reality_v1_8_1",

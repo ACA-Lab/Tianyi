@@ -64,3 +64,11 @@
    consumed: set[str] = set()
    for full_name, tensor in state_dict.items():
      if ".quant_state." in full_name or full_name.endswith(_BNB_SIBLING_SUFFIXES):
+--- a/src/ideogram4/modeling_ideogram4.py
++++ b/src/ideogram4/modeling_ideogram4.py
+@@ -155,3 +155,4 @@
+
+-    out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
++    attend = getattr(self, "attention", F.scaled_dot_product_attention)
++    out = attend(q, k, v, attn_mask=attn_mask)
+     out = out.transpose(1, 2).reshape(batch_size, seq_len, self.hidden_size)
