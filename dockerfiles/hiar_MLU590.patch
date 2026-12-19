@@ -1,0 +1,285 @@
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -6 +6 @@
+-from utils.memory import get_cuda_free_memory_gb, DynamicSwapInstaller, move_model_to_device_with_memory_preservation
++from utils.memory import get_mlu_free_memory_gb, DynamicSwapInstaller, move_model_to_device_with_memory_preservation
+@@ -103 +103 @@
+-            gpu_memory_preservation = get_cuda_free_memory_gb(noise.device) + 5
++            gpu_memory_preservation = get_mlu_free_memory_gb(noise.device) + 5
+@@ -375,0 +376 @@
++        randn_like=torch.randn_like,
+@@ -435 +436 @@
+-            gpu_memory_preservation = get_cuda_free_memory_gb(noise.device) + 5
++            gpu_memory_preservation = get_mlu_free_memory_gb(noise.device) + 5
+@@ -629 +630 @@
+-                                torch.randn_like(denoised_pred.flatten(0, 1)),
++                                randn_like(denoised_pred.flatten(0, 1)),
+@@ -651 +652 @@
+-                                    torch.randn_like(denoised_pred.flatten(0, 1)),
++                                    randn_like(denoised_pred.flatten(0, 1)),
+@@ -670 +671 @@
+-                                torch.randn_like(denoised_pred.flatten(0, 1)),
++                                randn_like(denoised_pred.flatten(0, 1)),
+@@ -767 +768 @@
+-                                    torch.randn_like(denoised_pred.flatten(0, 1)),
++                                    randn_like(denoised_pred.flatten(0, 1)),
+@@ -841 +842 @@
+-                                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                                        randn_like(denoised_pred.flatten(0, 1)),
+--- a/utils/memory.py
++++ b/utils/memory.py
+@@ -9 +9 @@
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device('mlu:0')
+@@ -72 +72 @@
+-def get_cuda_free_memory_gb(device=None):
++def get_mlu_free_memory_gb(device=None):
+@@ -76 +76 @@
+-    memory_stats = torch.cuda.memory_stats(device)
++    memory_stats = torch.mlu.memory_stats(device)
+@@ -79 +79 @@
+-    bytes_free_cuda, _ = torch.cuda.mem_get_info(device)
++    bytes_free_cuda, _ = torch.mlu.mem_get_info(device)
+@@ -89,2 +89,2 @@
+-        if get_cuda_free_memory_gb(target_device) <= preserved_memory_gb:
+-            torch.cuda.empty_cache()
++        if get_mlu_free_memory_gb(target_device) <= preserved_memory_gb:
++            torch.mlu.empty_cache()
+@@ -97 +97 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -105,2 +105,2 @@
+-        if get_cuda_free_memory_gb(target_device) >= preserved_memory_gb:
+-            torch.cuda.empty_cache()
++        if get_mlu_free_memory_gb(target_device) >= preserved_memory_gb:
++            torch.mlu.empty_cache()
+@@ -113 +113 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -123 +123 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -19 +19 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -8 +8,6 @@
+-from wan.modules.model import WanModel, RegisterTokens, GanAttentionBlock
++from wan.modules.model import (
++    WanModel,
++    RegisterTokens,
++    GanAttentionBlock,
++    _fp64_to_activation_dtype_cpu,
++)
+@@ -26 +31 @@
+-                       map_location='cpu', weights_only=False)
++                       map_location='cpu', weights_only=True)
+@@ -35 +40 @@
+-        return torch.cuda.current_device()
++        return torch.device("mlu", torch.mlu.current_device())
+@@ -236,0 +242,9 @@
++        original_dtype = flow_pred.dtype
++        original_device = flow_pred.device
++        if original_device.type == "mlu":
++            return self._convert_flow_pred_to_x0_cpu(
++                flow_pred, xt, timestep,
++                self.scheduler.sigmas, self.scheduler.timesteps,
++                original_dtype,
++            ).to(device=original_device)
++
+@@ -238 +251,0 @@
+-        original_dtype = flow_pred.dtype
+@@ -249,0 +263,16 @@
++
++    @staticmethod
++    def _convert_flow_pred_to_x0_cpu(
++        flow_pred: torch.Tensor, xt: torch.Tensor, timestep: torch.Tensor,
++        sigmas: torch.Tensor, timesteps: torch.Tensor, original_dtype: torch.dtype,
++    ) -> torch.Tensor:
++        flow_pred_cpu = flow_pred.cpu().double()
++        xt_cpu = xt.cpu().double()
++        sigmas_cpu = sigmas.cpu().double()
++        timesteps_cpu = timesteps.cpu().double()
++        timestep_cpu = timestep.cpu()
++        timestep_id = torch.argmin(
++            (timesteps_cpu.unsqueeze(0) - timestep_cpu.unsqueeze(1)).abs(), dim=1)
++        sigma_t = sigmas_cpu[timestep_id].reshape(-1, 1, 1, 1)
++        x0_pred = xt_cpu - sigma_t * flow_pred_cpu
++        return _fp64_to_activation_dtype_cpu(x0_pred, original_dtype)
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -22,2 +21,0 @@
+-# FLASH_ATTN_3_AVAILABLE = False
+-
+@@ -29,0 +28,10 @@
++
++
++def _require_mlu_flash_attention():
++    import flash_attn_2_bang
++    from flash_attn import flash_attn_interface
++
++    if (not FLASH_ATTN_2_AVAILABLE
++            or flash_attn_interface.flash_attn_bang is not flash_attn_2_bang
++            or not callable(flash_attn_2_bang.varlen_fwd)):
++        raise RuntimeError("HiAR requires native Cambricon FlashAttention 2 varlen")
+@@ -60,4 +68,2 @@
+-    # Several upstream Wan call sites invoke this low-level helper directly.
+-    # Fall back here (not only in ``attention``) when a FlashAttention wheel is
+-    # absent or ABI-incompatible with the host glibc.
+-    if not (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):
++    is_mlu = q.device.type == 'mlu'
++    if not is_mlu and not (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):
+@@ -82 +88,5 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type in ('cuda', 'mlu') and q.size(-1) <= 256
++    if is_mlu:
++        if k.device != q.device or v.device != q.device:
++            raise ValueError("FlashAttention Q/K/V must share the same MLU device")
++        _require_mlu_flash_attention()
+@@ -132 +142 @@
+-    if version is not None and version == 3 and not FLASH_ATTN_3_AVAILABLE:
++    if version is not None and version == 3 and (is_mlu or not FLASH_ATTN_3_AVAILABLE):
+@@ -138 +148 @@
+-    if (version is None or version == 3) and FLASH_ATTN_3_AVAILABLE:
++    if not is_mlu and (version is None or version == 3) and FLASH_ATTN_3_AVAILABLE:
+@@ -154 +164 @@
+-        assert FLASH_ATTN_2_AVAILABLE
++        assert FLASH_ATTN_2_AVAILABLE or is_mlu
+@@ -202 +212 @@
+-    if FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE:
++    if q.device.type == 'mlu' or FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE:
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -9 +9,2 @@
+-    sinusoidal_embedding_1d
++    sinusoidal_embedding_1d,
++    _fp64_to_activation_dtype_cpu,
+@@ -23,5 +24,3 @@
+-flex_attention = torch.compile(
+-    flex_attention, dynamic=False, mode="max-autotune-no-cudagraphs")
+-
+-
+-def causal_rope_apply(x, grid_sizes, freqs, start_frame=0):
++
++
++def _causal_rope_apply_cpu(x, grid_sizes, freqs, start_frame=0):
+@@ -69 +68,15 @@
+-    return torch.stack(output).type_as(x)
++    return torch.stack(output)
++
++
++def causal_rope_apply(x, grid_sizes, freqs, start_frame=0):
++    origin_device = x.device
++    origin_dtype = x.dtype
++    if origin_device.type == "mlu":
++        # Keep complex128 rotations on CPU to avoid rounding to complex64.
++        assert freqs.device.type == "cpu" and freqs.dtype == torch.complex128
++        x = x.cpu()
++        grid_sizes = grid_sizes.cpu()
++    result = _fp64_to_activation_dtype_cpu(
++        _causal_rope_apply_cpu(x, grid_sizes, freqs, start_frame), origin_dtype
++    )
++    return result.to(device=origin_device)
+@@ -1075 +1088,4 @@
+-            self.freqs = self.freqs.to(device)
++            if device.type == "mlu" and self.freqs.is_complex():
++                assert self.freqs.device.type == "cpu" and self.freqs.dtype == torch.complex128
++            else:
++                self.freqs = self.freqs.to(device)
+@@ -1091 +1107,3 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).type_as(x))
++            _fp64_to_activation_dtype_cpu(
++                sinusoidal_embedding_1d(self.freq_dim, t.flatten()), x.dtype
++            ).to(device=x.device))
+@@ -1234 +1252,4 @@
+-            self.freqs = self.freqs.to(device)
++            if device.type == "mlu" and self.freqs.is_complex():
++                assert self.freqs.device.type == "cpu" and self.freqs.dtype == torch.complex128
++            else:
++                self.freqs = self.freqs.to(device)
+@@ -1268 +1289,3 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).type_as(x))
++            _fp64_to_activation_dtype_cpu(
++                sinusoidal_embedding_1d(self.freq_dim, t.flatten()), x.dtype
++            ).to(device=x.device))
+@@ -1300 +1323,3 @@
+-                sinusoidal_embedding_1d(self.freq_dim, aug_t.flatten()).type_as(x))
++                _fp64_to_activation_dtype_cpu(
++                    sinusoidal_embedding_1d(self.freq_dim, aug_t.flatten()), x.dtype
++                ).to(device=x.device))
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -15 +15,9 @@
+-def sinusoidal_embedding_1d(dim, position):
++def _fp64_to_activation_dtype_cpu(value: torch.Tensor, dtype: torch.dtype) -> torch.Tensor:
++    assert value.device.type == "cpu" and value.dtype == torch.float64
++    if dtype == torch.bfloat16:
++        # CUDA casts double to BF16 through float.
++        return value.to(dtype=torch.float32).to(dtype=torch.bfloat16)
++    return value.to(dtype=dtype)
++
++
++def _sinusoidal_embedding_1d_cpu(dim, position):
+@@ -25,0 +34,8 @@
++
++
++def sinusoidal_embedding_1d(dim, position):
++    if position.device.type == "mlu":
++        position = position.cpu()
++    result = _sinusoidal_embedding_1d_cpu(dim, position)
++    assert result.device.type == "cpu" and result.dtype == torch.float64
++    return result
+@@ -40 +56 @@
+-def rope_apply(x, grid_sizes, freqs):
++def _rope_apply_cpu(x, grid_sizes, freqs):
+@@ -67 +83,14 @@
+-    return torch.stack(output).type_as(x)
++    return torch.stack(output)
++
++
++def rope_apply(x, grid_sizes, freqs):
++    origin_device = x.device
++    origin_dtype = x.dtype
++    if origin_device.type == "mlu":
++        assert freqs.device.type == "cpu" and freqs.dtype == torch.complex128
++        x = x.cpu()
++        grid_sizes = grid_sizes.cpu()
++    result = _fp64_to_activation_dtype_cpu(
++        _rope_apply_cpu(x, grid_sizes, freqs), origin_dtype
++    )
++    return result.to(device=origin_device)
+@@ -697 +726,4 @@
+-            self.freqs = self.freqs.to(device)
++            if device.type == "mlu" and self.freqs.is_complex():
++                assert self.freqs.device.type == "cpu" and self.freqs.dtype == torch.complex128
++            else:
++                self.freqs = self.freqs.to(device)
+@@ -717 +749,3 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t).type_as(x))
++            _fp64_to_activation_dtype_cpu(
++                sinusoidal_embedding_1d(self.freq_dim, t), x.dtype
++            ).to(device=x.device))
+@@ -830 +864,4 @@
+-            self.freqs = self.freqs.to(device)
++            if device.type == "mlu" and self.freqs.is_complex():
++                assert self.freqs.device.type == "cpu" and self.freqs.dtype == torch.complex128
++            else:
++                self.freqs = self.freqs.to(device)
+@@ -850 +887,3 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t).type_as(x))
++            _fp64_to_activation_dtype_cpu(
++                sinusoidal_embedding_1d(self.freq_dim, t), x.dtype
++            ).to(device=x.device))
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device('mlu:0'),
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -634 +634 @@
+-        torch.load(pretrained_path, map_location=device), assign=True)
++        torch.load(pretrained_path, map_location=device, weights_only=True), assign=True)

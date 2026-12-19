@@ -6518,3 +6518,15 @@ RUN --mount=type=bind,source=storymem.env,target=/tmp/storymem.env \
     && /torch/venv3/pytorch/bin/python -m pip install --no-deps --no-cache-dir --target "$root/deps" \
         diffusers==0.32.2 transformers==4.45.2 tokenizers==0.20.3 peft==0.14.0 \
         accelerate==1.1.1 ftfy==6.3.1 easydict==1.13 wcwidth==0.2.14
+
+ARG HIAR_REVISION=a3d8b5ada470aacca5139384798e666f37f8cab2
+RUN --mount=type=bind,source=hiar_MLU590.patch,target=/tmp/hiar.patch \
+    root=/opt/tianyi/hiar && mkdir -p "$root" \
+    && source="HiAR-$HIAR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Jacky-hate/HiAR/tar.gz/$HIAR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/configs" "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hiar.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 huggingface-hub==0.36.2 peft==0.17.1 ftfy==6.3.1 easydict==1.13 wcwidth==0.9.2 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 lmdb==1.7.5 imageio==2.38.0 imageio-ffmpeg==0.6.0

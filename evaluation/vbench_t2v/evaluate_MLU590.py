@@ -76,6 +76,7 @@ RUNTIMES = {
     "helios_base": "--vbench-cpu",
     "helios_distilled": "--vbench-cpu",
     "helios_mid": "--vbench-cpu",
+    "hiar": "--vbench-cpu",
     "hotshot_xl": "--vbench-cpu",
     "hunyuan_cartoon_lora": "--vbench-cpu",
     "hunyuan_musubi_heygen_6": "--vbench-cpu",

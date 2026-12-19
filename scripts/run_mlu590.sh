@@ -10,6 +10,14 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --hiar)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/hiar:/opt/tianyi/hiar/deps:/workspace)
+        shift
+        ;;
     --longvie2|--longvie2-score)
         longvie=/opt/tianyi/longvie2
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
