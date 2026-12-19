@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
     "aidealab_videojp": "--vbench-t2v-videojp",
     "allegro": "--vbench-t2v-eight-threads",
+    "allegro_t2v_40x720p": "--vbench-cpu",
     "amd_hummingbird_t2v": "--vbench-t2v",
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
     "animegen_t2v": "--vbench-cpu",
