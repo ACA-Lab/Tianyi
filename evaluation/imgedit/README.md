@@ -1905,3 +1905,13 @@ the LoRA trigger. The final score is the mean rating divided by five.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_jpeg_compression_fix
 ```
+
+### DeepGen 1.0 on MetaX C500
+
+[DeepGen](../../tianyi/platforms/MUXI_C500/deepgen_image_edit/README.md) edits
+the fixed 50 RGB images with seeds 42–91, 50 steps and guidance 4. The Judge
+scores each output against its source and instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model deepgen_image_edit
+```

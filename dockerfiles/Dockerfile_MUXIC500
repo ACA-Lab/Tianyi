@@ -5887,3 +5887,13 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         ipython==8.32.0 asttokens==3.0.0 decorator==5.1.1 executing==2.2.0 jedi==0.19.2 matplotlib-inline==0.1.7 \
         parso==0.8.4 pexpect==4.9.0 prompt-toolkit==3.0.50 ptyprocess==0.7.0 pure-eval==0.2.3 pygments==2.19.1 \
         stack-data==0.6.3 traitlets==5.14.3 wcwidth==0.2.13 tabulate==0.10.0 einops==0.8.1
+
+COPY model-sources.env deepgen-image-edit.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/deepgen && mkdir -p "$root" \
+    && url="https://huggingface.co/deepgenteam/DeepGen-1.0-diffusers/resolve/$DEEPGEN_PIPELINE_REVISION" \
+    && curl -fsSL --retry 3 "$url/deepgen_pipeline.py" -o "$root/deepgen_pipeline.py" \
+    && curl -fsSL --retry 3 "$url/README.md" -o "$root/UPSTREAM.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
+    && rm /tmp/model-sources.env /tmp/deepgen-image-edit.patch

@@ -13,6 +13,7 @@ def main(
     models=(
         "whitebox_cartoonizer",
         "nvidia_harmonizer",
+        "deepgen_image_edit",
         "sd15_diffusers_img2img",
         "eimis_anime_diffusion_img2img",
         "anime_background_gan_hosoda",
@@ -343,6 +344,7 @@ def main(
         if args.model in (
             "blitz_head_swap",
             "nvidia_harmonizer",
+            "deepgen_image_edit",
             "sd15_diffusers_img2img",
             "eimis_anime_diffusion_img2img",
             "refcontrol_pose_kontext_lora",
@@ -513,6 +515,7 @@ def main(
         judge_module = {
             "icedit_moe_lora": "evaluation.imgedit._icedit_MUXIC500",
             "nvidia_harmonizer": "evaluation.imgedit._harmonizer_MUXIC500",
+            "deepgen_image_edit": "evaluation.imgedit._harmonizer_MUXIC500",
             "sd15_diffusers_img2img": "evaluation.imgedit._harmonizer_MUXIC500",
             "eimis_anime_diffusion_img2img": "evaluation.imgedit._eimis_MUXIC500",
             "pmrf": "evaluation.imgedit._harmonizer_MUXIC500",
@@ -799,6 +802,7 @@ if __name__ == "__main__":
             "icedit_moe_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "vincie_3b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "nvidia_harmonizer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "deepgen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "chronoedit_14b_upscaler": "/opt/tianyi/imgedit-judge:/opt/tianyi/pyramid-sd3:/opt/tianyi/transformers-4.51",
             "qwen_edit_inscene_2509": "/opt/tianyi/imgedit-judge:/opt/tianyi/pyramid-sd3:/opt/tianyi/transformers-4.51",
             "sd15_diffusers_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/pyramid-sd3:/opt/tianyi/transformers-4.51",
