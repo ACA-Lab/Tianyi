@@ -1,0 +1,40 @@
+--- a/modules/misto_controlnet.py
++++ b/modules/misto_controlnet.py
+@@ -1,0 +2 @@
++from tianyi.platforms.MUXI_C500.mistoline_flux_dev import projections
+@@ -206,6 +207,2 @@
+-        img = self.img_in(img)
+-        controlnet_cond = self.input_cond_block(controlnet_cond)
+-        controlnet_cond = rearrange(controlnet_cond, "b c (h ph) (w pw) -> b (h w) (c ph pw)", ph=2, pw=2)
+-        controlnet_cond = self.pos_embed_input(controlnet_cond)
+-
+-        img = img + controlnet_cond
++        img = projections.project(self.img_in, img)
++        img = img + projections.condition(self, controlnet_cond)
+@@ -219 +216 @@
+-        txt = self.txt_in(txt)
++        txt = projections.project(self.txt_in, txt)
+@@ -243,0 +241,2 @@
++            elif block is self.double_blocks[0]:
++                img, txt = projections.first_block(block, img=img, txt=txt, vec=vec, pe=pe)
+--- a/modules/utils.py
++++ b/modules/utils.py
+@@ -4,0 +5 @@
++from tianyi.platforms.MUXI_C500.mistoline_flux_dev import projections
+@@ -13 +14 @@
+-    x = torch.nn.functional.scaled_dot_product_attention(q, k, v)
++    x = projections.control_attention(q, k, v)
+@@ -356 +357 @@
+-    img = model.img_in(img)
++    img = projections.project(model.img_in, img)
+@@ -360 +361 @@
+-    txt = model.txt_in(txt)
++    txt = projections.project(model.txt_in, txt)
+@@ -366 +367,4 @@
+-        img, txt = block(img=img, txt=txt, vec=vec, pe=pe)
++        if index_block == 0:
++            img, txt = projections.first_block(block, img=img, txt=txt, vec=vec, pe=pe)
++        else:
++            img, txt = block(img=img, txt=txt, vec=vec, pe=pe)
+@@ -416,0 +421 @@
++    projections.reset()

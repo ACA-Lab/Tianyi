@@ -4944,3 +4944,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model f_lite
 ```
 
 F-Lite scored **0.7375** on C500 and **0.73125** on A100.
+
+### MistoLine FLUX.dev on C500
+
+Follow the [MistoLine setup](../../tianyi/platforms/MUXI_C500/mistoline_flux_dev/README.md#inference).
+The [COCO mapping](coco_val2014.jsonl) provides 93 individual photos and
+seven pairs of crops. The runner builds each composite before extracting
+the PiDiNet outline and uses seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_flux_dev
+```
+
+The CPU scorer reported **0.24375** on C500 and **0.25** on A100.
