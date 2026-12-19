@@ -305,6 +305,7 @@ def main():
             "dalle_3_xl_v2",
             "dalle_mega",
             "dalle_mini",
+            "flax_dalle_mini",
             "dgspitzer_art_diffusion",
             "diroverflo_flux_klein_9b",
             "disney_pixar_cartoon",

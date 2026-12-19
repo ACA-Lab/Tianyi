@@ -1687,6 +1687,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model fal_flux2_dev_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model heartsync_flux_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_mega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_mini
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flax_dalle_mini
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model eimis_semi_realistic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ffusion_xl_dreamshaper_lora
