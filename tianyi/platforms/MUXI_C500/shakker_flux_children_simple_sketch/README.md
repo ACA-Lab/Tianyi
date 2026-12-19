@@ -6,7 +6,7 @@ adds a hand-drawn illustration style to FLUX.1-dev. The launcher adds
 
 ## Inference
 
-Use the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
+Use the [shared C500 image](../README.md#setup)
 and set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the
 repository root. The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope and the adapter from Hugging Face.
@@ -33,3 +33,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_children_si
 
 Images and scores go to `outputs/shakker_flux_children_simple_sketch/geneval553_muxic500/`.
 Add `--score-only` to score an existing run.
+
+For the 553-image comparison, use the same BF16 configuration on A100
+and score both sets with the A100 detector. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#shakker-flux-children-simple-sketch-on-metax-c500).

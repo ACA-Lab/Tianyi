@@ -3699,6 +3699,8 @@ accuracies was **0.8125**.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_logo_design
 ```
 
+### Shakker FLUX Children Simple Sketch on MetaX C500
+
 [Children Simple Sketch](../../tianyi/platforms/MUXI_C500/shakker_flux_children_simple_sketch/README.md)
 uses all 553 GenEval prompts with CPU seeds 42–594. Generation adds
 `sketched style,` while scoring uses the original labels. The two color
