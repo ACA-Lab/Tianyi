@@ -399,12 +399,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/rolling-forcing:/opt/tianyi/rolling-forcing/deps:/workspace)
         shift
         ;;
-    --causal-forcing)
+    --causal-forcing|--self-forcing)
+        source_dir=/opt/tianyi/${1#--}
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             --entrypoint /torch/venv3/pytorch/bin/python
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/causal-forcing/deps:/opt/tianyi/causal-forcing:/workspace)
+            -e PYTHONPATH=/opt/tianyi/causal-forcing/deps:$source_dir:/workspace)
         shift
         ;;
     --causvid)

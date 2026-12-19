@@ -6329,3 +6329,18 @@ RUN --mount=type=bind,source=ltx097_MLU590,target=/tmp/ltx097 \
         /usr/local/neuware/bin/cncc -std=c++17 -O3 --bang-arch=compute_50 --bang-mlu-arch=mtp_592 \
             -fPIC -shared "$kernel.mlu" -o "$root/$kernel.so" -lcnrt || exit 1; \
     done
+
+ARG SELF_FORCING_REVISION=33593df3e81fa3ec10239271dd2c100facac6de1
+RUN --mount=type=bind,source=self-forcing-a100.patch,target=/tmp/self-forcing-a100.patch \
+    --mount=type=bind,source=self-forcing_MLU590.patch,target=/tmp/self-forcing_MLU590.patch \
+    root=/opt/tianyi/self-forcing \
+    && mkdir -p "$root" \
+    && source="Self-Forcing-$SELF_FORCING_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/guandeh17/Self-Forcing/tar.gz/$SELF_FORCING_REVISION" -o /tmp/self-forcing.tgz \
+    && printf '%s  %s\n' 9c8ea88fccca61b6421035add7605cb3a96a939b384dad7d9a9e5ff32beeae26 /tmp/self-forcing.tgz | sha256sum -c - \
+    && tar -xzf /tmp/self-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing_MLU590.patch \
+    && rm /tmp/self-forcing.tgz
