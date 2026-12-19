@@ -327,10 +327,11 @@ def main():
     args = parser.parse_args()
 
     model = ROOT / "tianyi/platforms/MLU_590" / args.model
-    config_path = model / "config.json"
-    if not config_path.is_file():
-        config_path = ROOT / "tianyi/models" / args.model / "config.json"
-    config = json.loads(config_path.read_text())
+    shared = ROOT / "tianyi/models" / model.name
+    config = {}
+    for path in (shared / "config.json", model / "config.json"):
+        if path.is_file():
+            config.update(json.loads(path.read_text()))
     count = config.get("vbench_sample_count", 15)
     output = (
         args.output_dir or Path("outputs") / args.model
@@ -350,6 +351,23 @@ def main():
         "mean_of_variant_macros": sum(scores.values()) / len(scores),
     }
     (output / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+def expected_frames(model, config):
+    if frames := config.get("vbench_decoded_frames"):
+        return frames
+    sampling = config.get("sampling", config)
+    for key in ("num_frames", "frames", "frame_num", "video_length"):
+        if sampling.get(key):
+            return sampling[key]
+
+    # ComfyUI stores the clip length in the empty video latent node.
+    path = ROOT / "tianyi/models" / model.name / "workflow.json"
+    workflow = json.loads(path.read_text())
+    for node in workflow.values():
+        if node["class_type"] in ("EmptyLTXVLatentVideo", "EmptyHunyuanLatentVideo"):
+            return node["inputs"]["length"]
+    raise ValueError(f"No video length in {path}")
 
 
 def evaluate_variant(model, config, output, *, variant=None):
@@ -414,22 +432,13 @@ def evaluate_variant(model, config, output, *, variant=None):
             check=True,
         )
         return
-    frames = config.get("vbench_decoded_frames")
-    if frames is None:
-        sampling = config["sampling"]
-        frames = (
-            sampling.get("num_frames")
-            or sampling.get("frames")
-            or sampling.get("frame_num")
-            or sampling["video_length"]
-        )
     score = [
         ROOT / "scripts/run_mlu590.sh",
         RUNTIMES[model.name],
         "-m",
         "evaluation.vbench_t2v._score_MLU590",
         "--expected-frames",
-        str(frames),
+        str(expected_frames(model, config)),
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
