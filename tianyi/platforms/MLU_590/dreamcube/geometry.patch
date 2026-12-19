@@ -1,0 +1,17 @@
+--- a/app.py
++++ b/app.py
+@@ -206 +206 @@
+-    depth = depth_to_z_distance(depth, fov_x=90.0,fov_y=90.0)
++    depth = depth_to_z_distance(depth, fov_x=90.0,fov_y=90.0).astype(np.float32)
+--- a/models/dreamcube.py
++++ b/models/dreamcube.py
+@@ -140,2 +140,2 @@
+-        cameras['theta'] = repeat(cube_rgbs.new_tensor(theta), 'm -> b m', b=bs, m=m)
+-        cameras['phi'] = repeat(cube_rgbs.new_tensor(phi), 'm -> b m', b=bs, m=m)
++        cameras['theta'] = repeat(cube_rgbs.new_tensor(theta.astype(np.float32)), 'm -> b m', b=bs, m=m)
++        cameras['phi'] = repeat(cube_rgbs.new_tensor(phi.astype(np.float32)), 'm -> b m', b=bs, m=m)
+--- a/utils/pers.py
++++ b/utils/pers.py
+@@ -218 +218 @@
+-        coords.append(torch.tensor(coord, dtype=dtype, device=device))
++        coords.append(torch.from_numpy(np.asarray(coord, dtype=np.float32)).to(dtype=dtype, device=device))

@@ -4257,6 +4257,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/allegro-caption:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --dreamcube)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --entrypoint /bin/bash -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OPENCV_IO_ENABLE_OPENEXR=1 -e FAST=0 -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/instantx-flux-ip-adapter:/opt/tianyi/wan-s2v-deps:/opt/tianyi/ltx-iced-insight/deps:/workspace)
+        shift
+        set -- /workspace/tianyi/models/dreamcube/author_source.sh \
+            --patch /workspace/tianyi/platforms/MLU_590/dreamcube/geometry.patch /torch/venv3/pytorch/bin/python "$@"
+        ;;
     --instantx-flux-ip)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
