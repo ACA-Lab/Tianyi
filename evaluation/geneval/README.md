@@ -1698,7 +1698,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hypernetwork_collection_1l52ve
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xverse
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_anime
@@ -5101,4 +5100,17 @@ the same detector as the C500 images.
 model=shakker_flux_add_details
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
   --score-only --output-dir "outputs/$model/geneval100_a100"
+```
+
+### XLabs FLUX Anime LoRA on C500
+
+Use the [converted adapter](../../tianyi/platforms/MUXI_C500/xlabs_flux_lora_anime/README.md)
+with the first 100 GenEval prompts and device seeds 42–141.
+The CPU detector scored 78/80 single-object and 17/20 two-object prompts
+on C500, for a mean category accuracy of **0.91250**.
+The [A100 run](https://github.com/ACA-Lab/Tianyi/blob/0179772d10269231f9331b5acd878ae3279a2e4b8e94a89cb509a5e6b167e6cd/tianyi/models/xlabs_flux_lora_anime/README.md)
+scored 79/80 and 17/20, or **0.91875**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
 ```
