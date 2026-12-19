@@ -1882,3 +1882,14 @@ keeps all scores, including 12 ordering warnings on C500 and 11 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model eimis_anime_diffusion_img2img
 ```
+
+### VINCIE-3B on MetaX C500
+
+Follow the [VINCIE setup](../../tianyi/platforms/MUXI_C500/vincie_3b/README.md)
+and run all 50 edits with seeds 42–91. ImgEdit Judge uses the slow image
+processor and BF16 FlashAttention 2. Its mean was **3.43/5 (0.686)** on
+C500 and **3.34/5 (0.668)** on A100, including all ordering warnings.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vincie_3b
+```

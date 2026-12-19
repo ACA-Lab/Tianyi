@@ -99,6 +99,7 @@ def main(
         "kontext_chinese_ink",
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
+        "vincie_3b",
         "icedit_normal_lora",
         "spatialedit_16b",
         "tryon7_kontext_lora",
@@ -404,6 +405,7 @@ def main(
             "kontext_chinese_ink",
             "qwen_image_edit_pruning",
             "icedit_moe_lora",
+            "vincie_3b",
             "hidream_o1_image",
             "qwen_lighting_remap",
             "chronoedit_14b",
@@ -671,6 +673,7 @@ def main(
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         elif args.model in (
             "icedit_moe_lora",
+            "vincie_3b",
             "quantfunc_nunchaku_qwen_image_edit_2511",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
@@ -790,6 +793,7 @@ if __name__ == "__main__":
             "kontext_chinese_ink": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "glittering_portrait_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "icedit_moe_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "vincie_3b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "nvidia_harmonizer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "chronoedit_14b_upscaler": "/opt/tianyi/imgedit-judge:/opt/tianyi/pyramid-sd3:/opt/tianyi/transformers-4.51",
             "qwen_edit_inscene_2509": "/opt/tianyi/imgedit-judge:/opt/tianyi/pyramid-sd3:/opt/tianyi/transformers-4.51",
