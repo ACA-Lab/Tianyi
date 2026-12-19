@@ -169,6 +169,7 @@ RUNTIMES = {
     "remade_cyberpunk": "--vbench-t2v",
     "remade_animal_documentary": "--vbench-t2v",
     "remade_doom_fps": "--vbench-t2v",
+    "remade_lego": "--vbench-cpu",
     "remade_pixar": "--vbench-cpu",
     "remade_tsunami": "--vbench-t2v",
     "rolling_forcing": "--vbench-t2v-no-fallback",
