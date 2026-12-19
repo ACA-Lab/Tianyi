@@ -10,21 +10,46 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def align_source_grid(pipe):
+    # The vision processor rounds source dimensions while the VAE rounds down.
+    prior = pipe.generate_prior_tokens
+    preprocess = pipe.image_processor.preprocess
+    stride = pipe.vae_scale_factor * pipe.transformer.config.patch_size
+    source_size = None
+
+    def generate(**kwargs):
+        nonlocal source_size
+        result = prior(**kwargs)
+        _, _, (grid,) = result
+        ((_, rows, cols),) = grid.tolist()
+        source_size = (rows * stride, cols * stride)
+        return result
+
+    def encode_source(image, *, height, width):
+        height, width = source_size
+        return preprocess(image, height=height, width=width)
+
+    pipe.generate_prior_tokens = generate
+    pipe.image_processor.preprocess = encode_source
+
+
+def load_pipeline(config, *, device="cuda"):
     checkpoint = snapshot_download(**config["checkpoint"])
-    return GlmImagePipeline.from_pretrained(
+    pipe = GlmImagePipeline.from_pretrained(
         checkpoint,
         torch_dtype=torch.bfloat16,
-        device_map="cuda",
+        device_map=device,
         local_files_only=True,
     )
+    align_source_grid(pipe)
+    return pipe
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         reference = source.convert("RGB")
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(device).manual_seed(request["seed"])
     image = pipe(
         prompt=request["prompt"],
         image=[reference],

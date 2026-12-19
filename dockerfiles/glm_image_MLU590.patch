@@ -1,0 +1,13 @@
+--- a/transformers/models/glm_image/modeling_glm_image.py
++++ b/transformers/models/glm_image/modeling_glm_image.py
+@@ -256 +256,6 @@
+-        # Perform bicubic interpolation
++        # Clamp to pixel centers to reproduce border padding with the MLU bilinear kernel.
++        height, width = pos_embed_2d.shape[-2:]
++        grid = torch.stack((
++            grid[..., 0].clamp(-1 + 1 / width, 1 - 1 / width),
++            grid[..., 1].clamp(-1 + 1 / height, 1 - 1 / height),
++        ), dim=-1)
+@@ -258 +263 @@
+-            pos_embed_2d, grid, mode=self.interpolated_method, align_corners=False, padding_mode="border"
++            pos_embed_2d, grid, mode=self.interpolated_method, align_corners=False, padding_mode="zeros"

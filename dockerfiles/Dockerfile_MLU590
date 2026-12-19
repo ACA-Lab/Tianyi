@@ -3667,6 +3667,12 @@ RUN root=/opt/tianyi/diffusers037 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.37.0 \
     && ln -s /opt/tianyi/digit/deps/regex /opt/tianyi/digit/deps/regex-*.dist-info "$root/"
 
+RUN --mount=type=bind,source=glm_image_MLU590.patch,target=/tmp/glm_image_MLU590.patch \
+    root=/opt/tianyi/glm-image \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==5.0.0 tokenizers==0.22.1 accelerate==1.15.0 huggingface-hub==1.32.0 safetensors==0.8.0 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/glm_image_MLU590.patch
+
 ARG NUNCHAKU_QWEN_MLU_REVISION=00ba7eaf404a5995d865f8ee1cff1ef0f3562062
 RUN --mount=type=bind,source=nunchaku-qwen-edit_MLU590.patch,target=/tmp/nunchaku-qwen-edit_MLU590.patch \
     root=/opt/tianyi/nunchaku-qwen-edit && mkdir -p "$root" \
