@@ -1893,3 +1893,15 @@ C500 and **3.34/5 (0.668)** on A100, including all ordering warnings.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vincie_3b
 ```
+
+### Kontext JPEG Compression Fix on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/kontext_jpeg_compression_fix/README.md#inference).
+ImgEdit downloads 50 source images and their instructions from
+[Hugging Face](https://huggingface.co/datasets/sysuyy/ImgEdit).
+The Judge scores each edit against the original instruction without
+the LoRA trigger. The final score is the mean rating divided by five.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_jpeg_compression_fix
+```
