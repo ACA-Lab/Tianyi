@@ -9,13 +9,15 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     pipe = KolorsPipeline.from_pretrained(
         snapshot, torch_dtype=torch.float16, local_files_only=True
     )
+    if device is not None:
+        return pipe.to(device)
     pipe.enable_model_cpu_offload()
     return pipe
 
