@@ -2815,6 +2815,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/glm-image:/opt/tianyi/diffusers037:/workspace)
         shift
         ;;
+    --humo)
+        root_dir=/opt/tianyi/humo
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e RANK=0 -e LOCAL_RANK=0 -e WORLD_SIZE=1 -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29771
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH="$root_dir:$root_dir/humo:$root_dir/deps:/opt/tianyi/flux2-kv:/opt/tianyi/pid/deps:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/wuli-qwen:/opt/tianyi/div2k-dat:/workspace")
+        shift
+        ;;
     --boogu-edit)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
