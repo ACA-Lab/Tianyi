@@ -39,6 +39,10 @@ BENCHMARKS = {
         "--sd-controlnet-canny",
         "evaluation.coco_control._benchmark_MLU590",
     ),
+    "sd_controlnet_seg_coco25": (
+        "--controlnet-seg",
+        "evaluation.coco_control._benchmark_MLU590",
+    ),
     "controlnet_sd15_seg_coco25": (
         "--controlnet-seg",
         "evaluation.coco_control._benchmark_MLU590",

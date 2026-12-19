@@ -9,6 +9,7 @@ from .learned_lines import load_cropped_lineart, load_method
 
 CHECK_OUTPUT_CONTRAST = {
     "controlnet_sd15_seg_coco25",
+    "sd_controlnet_seg_coco25",
     "sd_controlnet_canny_coco25",
     "sd_controlnet_depth_coco25",
     "sd_controlnet_hed_coco25",
