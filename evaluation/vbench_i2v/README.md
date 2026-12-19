@@ -1333,6 +1333,17 @@ Generate 15 clips with first-stage seeds 42 through 56 and refinement seed 42. E
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model sulphur_2_base_gguf_i2v
 ```
 
+### Wan2.1 I2V 14B 480P on C500
+
+Use the [single-card setup](../../tianyi/platforms/MUXI_C500/wan21_i2v_14b_480p/README.md)
+to generate 15 clips with CPU seeds 42–56. Each clip contains 81 frames
+at 624 × 624 and 16 fps. The CPU scorer combines 65 judgments into ten
+dimension scores and reports their mean.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_14b_480p
+```
+
 ### Wan2.1 I2V 14B 720P on C500
 
 Generate 15 clips with CPU seeds 42 through 56. The aspect-ratio rule maps each square reference to 960 × 960. Score all 81 frames per video at 16 fps across the ten assigned dimensions on CPU.
