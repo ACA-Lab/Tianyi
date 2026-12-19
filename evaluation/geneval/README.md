@@ -5074,6 +5074,7 @@ on this branch use FP16 and 28 steps.
 | Model | A100 environment | GenEval detector |
 | --- | --- | --- |
 | `shakker_flux_add_details` | BF16 FLUX | C500 |
+| `shakker_flux_antiblur` | BF16 FLUX | C500 |
 
 For BF16 FLUX, use the [A100 image with the FLUX LoRA dependencies](https://github.com/ACA-Lab/Tianyi/blob/216217c636e8cb544e11cb3aa358ffa61dd7b976f8b6626a1f3c855f0d580cc7/dockerfiles/Dockerfile_a100_cu124#L419-L423).
 Run from the repository root on A100 with a fresh output directory.

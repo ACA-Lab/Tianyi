@@ -8,7 +8,7 @@ The model generates 768 × 1024 images in 24 FlowMatch Euler steps with guidance
 
 ## Inference
 
-Run from the repository root with the [shared C500 image](../whitebox_cartoonizer/README.md).
+Run from the repository root with the [shared C500 image](../README.md#setup).
 The first run downloads the base model from ModelScope and the LoRA from
 Hugging Face.
 
@@ -25,3 +25,6 @@ using CPU seeds 42 to 141. The evaluator scores the images on the same C500.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_antiblur
 ```
+
+For the 24-step comparison, use the BF16 FLUX image on A100 and
+fuse AntiBlur at strength 1.5. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#paired-shakker-flux-runs-on-a100).
