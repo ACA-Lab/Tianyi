@@ -268,6 +268,7 @@ def main():
             "canopus_flux_face_realism",
             "canopus_flux_ultrarealism_2",
             "cats_musical_diffusion",
+            "cenkrechro_svdq",
             "chroma_unlocked_v50_q8_0",
             "city96_flux_dev_q4_k_s",
             "city96_flux_schnell_q4_k_s",
@@ -907,7 +908,7 @@ def evaluate(
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         overrides = config.get("geneval_request_overrides")
-        if model == "nunchaku_z_image_turbo":
+        if model in ("cenkrechro_svdq", "nunchaku_z_image_turbo"):
             noise = output / "a100-noise"
             if not all((noise / f"{42 + i}.pt").is_file() for i in range(count)):
                 raise FileNotFoundError(f"Capture the A100 initial noise under {noise}")

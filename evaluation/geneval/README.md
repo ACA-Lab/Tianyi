@@ -4858,6 +4858,29 @@ Run the first 100 GenEval prompts with CPU seeds 42–141.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lexa862_flux_lora
 ```
 
+### CenKreChro SVDQ on C500
+
+The [CenKreChro runner](../../tianyi/platforms/MUXI_C500/cenkrechro_svdq/README.md)
+uses the A100 prompts, scheduler and seeds. The two devices can draw different
+initial noise for the same seed. Capture the 100 BF16 latent tensors on A100
+in a directory accessible to both hosts.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/cenkrechro_svdq/geneval100_muxic500" \
+  bash scripts/run_a100.sh a100-cu124-py310 python3 -m tianyi.platforms.MUXI_C500.cenkrechro_svdq.capture_noise
+```
+
+On C500, keep `a100-noise/` under `outputs/cenkrechro_svdq/geneval100_muxic500/`.
+Generate the images and score them with the CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cenkrechro_svdq
+```
+
+Use `--score-only` to rescore existing images. For all 553 prompts, add
+`--full` to both commands and change the capture directory to
+`outputs/cenkrechro_svdq/geneval553_muxic500`.
+
 ### UNO on C500
 
 The [UNO runner](../../tianyi/platforms/MUXI_C500/uno/README.md) uses the
