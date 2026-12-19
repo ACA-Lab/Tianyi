@@ -17,4 +17,4 @@ bash tianyi/platforms/MLU_590/wala_sv_1b/run.sh \
 python3 evaluation/gso_wala/evaluate_MLU590.py --model wala_sv_1b
 ```
 
-The [GSO evaluation](../../../evaluation/gso_wala/) downloads five object views and their reference meshes. Both platforms use 5 steps and guidance 1.8, resetting the seed to 42 for each object. The scorer samples 20,000 points per mesh and aligns the surfaces with rigid ICP. Mean Chamfer-L1 was 0.041485 on MLU590 and 0.041608 on A100.
+The [GSO evaluation](../../../../evaluation/gso_wala/README.md) downloads five object views and their reference meshes. Both platforms use 5 steps and guidance 1.8, resetting the seed to 42 for each object. The scorer samples 20,000 points per mesh and aligns the surfaces with rigid ICP. Mean Chamfer-L1 was 0.041485 on MLU590 and 0.041608 on A100.
