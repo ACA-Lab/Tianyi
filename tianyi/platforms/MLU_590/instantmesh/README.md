@@ -17,4 +17,4 @@ bash tianyi/platforms/MLU_590/instantmesh/run.sh \
 python3 evaluation/gso_instantmesh/evaluate_MLU590.py --model instantmesh
 ```
 
-The [GSO evaluation](../../../evaluation/gso_instantmesh/) uses the same ten input views, per-object seeds and reference meshes as A100. It samples 10,000 points per mesh and aligns each pair with similarity ICP. Mean squared Chamfer distance was 0.00561440 on MLU590 and 0.00574114 on A100.
+The [GSO evaluation](../../../../evaluation/gso_instantmesh/README.md) uses the same ten input views, per-object seeds and reference meshes as A100. It samples 10,000 points per mesh and aligns each pair with similarity ICP. Mean squared Chamfer distance was 0.00561440 on MLU590 and 0.00574114 on A100.
