@@ -1,0 +1,82 @@
+--- a/transformer/model.py
++++ b/transformer/model.py
+@@ -33 +33 @@
+-                half, device=torch.cuda.current_device(), dtype=torch.float64
++                half, device=position.device, dtype=torch.float64
+@@ -45,2 +45,2 @@
+-        torch.arange(max_seq_len),
+-        1.0 / torch.pow(theta, torch.arange(0, dim, 2).to(torch.float64).div(dim)),
++        torch.arange(max_seq_len, device="cpu"),
++        1.0 / torch.pow(theta, torch.arange(0, dim, 2, device="cpu").to(torch.float64).div(dim)),
+--- a/transformer/causal_model.py
++++ b/transformer/causal_model.py
+@@ -7 +6,0 @@
+-    rope_apply,
+@@ -16 +15 @@
+-from torch.nn.attention.flex_attention import create_block_mask, flex_attention
++from torch.nn.attention.flex_attention import create_block_mask
+@@ -23,2 +22,4 @@
+-flex_attention = torch.compile(
+-    flex_attention, dynamic=False, mode="max-autotune-no-cudagraphs"
++from tianyi.platforms.MLU_590.krea_realtime_video.attention import (
++    HostFrequencies,
++    apply_rotary as rope_apply,
++    refresh as flex_attention,
+@@ -122 +123 @@
+-    print("Generating block mask")
++    target, device = device, "cpu"
+@@ -152,10 +153,2 @@
+-    block_mask = create_block_mask(
+-        attention_mask,
+-        B=None,
+-        H=None,
+-        Q_LEN=total_length + padded_length,
+-        KV_LEN=total_length + padded_length,
+-        _compile=False,
+-        device=device,
+-    )
+-    return block_mask
++    indices = torch.arange(total_length + padded_length, device=device)
++    return attention_mask(None, None, indices[:, None], indices[None, :]).to(target)
+@@ -413 +406 @@
+-            roped_query = causal_rope_apply(
++            roped_query = rope_apply(
+@@ -416 +409 @@
+-            roped_key = causal_rope_apply(
++            roped_key = rope_apply(
+@@ -1056,2 +1048,0 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+@@ -1081 +1072 @@
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).type_as(x)
++            sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu()).to(x.dtype).to(device)
+@@ -1110 +1101 @@
+-            freqs=self.freqs,
++            freqs=HostFrequencies(self.freqs),
+--- a/denoise.py
++++ b/denoise.py
+@@ -169,2 +169,3 @@
+-        timesteps = block_state.all_timesteps
+-        sigmas = block_state.sigmas
++        timesteps = block_state.all_timesteps.cpu()
++        sigmas = block_state.sigmas.cpu()
++        t = t.cpu()
+@@ -177,2 +178,2 @@
+-            block_state.latents.double()
+-            - sigma_t.double() * block_state.noise_pred.double()
++            block_state.latents.cpu().double()
++            - sigma_t.double() * block_state.noise_pred.cpu().double()
+@@ -180 +181 @@
+-        block_state.latents = latents
++        block_state.latents = latents.to(block_state.latents.device)
+@@ -196,2 +197,3 @@
+-        timesteps = block_state.all_timesteps
+-        sigmas = block_state.sigmas.to(timesteps.device)
++        timesteps = block_state.all_timesteps.cpu()
++        sigmas = block_state.sigmas.cpu()
++        timestep = timestep.cpu()
+@@ -208,2 +210,2 @@
+-        ) * sample.double() + sigma.double() * noise.double()
+-        sample = sample.type_as(noise)
++        ) * sample.cpu().double() + sigma.double() * noise.cpu().double()
++        sample = sample.to(noise.dtype).to(noise.device)

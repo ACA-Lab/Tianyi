@@ -6366,3 +6366,11 @@ RUN --mount=type=bind,source=sonic-ffmpeg.patch,target=/tmp/sonic-ffmpeg.patch \
         transformers==4.43.2 tokenizers==0.19.1 einops==0.7.0 imageio==2.31.1 imageio-ffmpeg==0.5.1 \
         antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/download" yt-dlp==2026.10.26
+
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/krea.env \
+    --mount=type=bind,source=krea-modular_MLU590.patch,target=/tmp/krea-modular.patch \
+    . /tmp/krea.env \
+    && root=/opt/tianyi/krea_modular \
+    && "$MLU_PYTHON" -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download("krea/krea-realtime-video", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=["*.py", "modular_config.json", "modular_model_index.json", "README.md"])' "$KREA_MODULAR_REVISION" "$root" \
+    && rm -rf "$root/.cache" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/krea-modular.patch

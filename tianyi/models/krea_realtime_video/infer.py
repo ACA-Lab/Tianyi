@@ -16,7 +16,7 @@ from tianyi.models.video_diffusion import read_requests
 BLOCKS = Path("/opt/tianyi/krea_modular")
 
 
-def load_model(config):
+def load_model(config, device="cuda"):
     transformer_dir = Path(snapshot_download(**config["transformer"])) / "transformer"
     base = snapshot_download(**config["conditioning"])
     pipe = ModularPipeline.from_pretrained(
@@ -31,19 +31,20 @@ def load_model(config):
         local_files_only=True,
         torch_dtype={"default": torch.bfloat16, "vae": torch.float16},
     )
-    causal_model.flex_attention = torch.compile(
-        flex_attention, dynamic=False, mode="default"
-    )
+    if torch.device(device).type == "cuda":
+        causal_model.flex_attention = torch.compile(
+            flex_attention, dynamic=False, mode="default"
+        )
     transformer = causal_model.CausalWanModel.from_pretrained(
         transformer_dir, torch_dtype=torch.bfloat16
     )
     pipe.register_components(transformer=transformer)
     for block in transformer.blocks:
         block.self_attn.fuse_projections()
-    pipe.text_encoder.to("cuda")
-    pipe.vae.to("cuda")
+    pipe.text_encoder.to(device)
+    pipe.vae.to(device)
     transformer.enable_group_offload(
-        onload_device=torch.device("cuda"),
+        onload_device=torch.device(device),
         offload_device=torch.device("cpu"),
         offload_type="block_level",
         num_blocks_per_group=4,
@@ -52,6 +53,7 @@ def load_model(config):
     return pipe
 
 
+@torch.no_grad()
 def generate(pipe, prompt, seed, config):
     state = PipelineState()
     generator = torch.Generator(device="cpu").manual_seed(seed)
@@ -69,10 +71,10 @@ def generate(pipe, prompt, seed, config):
     return frames
 
 
-def main():
+def main(load=load_model):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_model(config)
+    pipe = load(config)
     for row in requests:
         frames = generate(pipe, row["prompt"], row["seed"], config)
         output = Path(row["output"])

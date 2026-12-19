@@ -5814,6 +5814,14 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --krea-modular)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/krea_modular:/opt/tianyi/imontage/deps:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --spatialedit|--krea-realtime|--chroma-flash)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
