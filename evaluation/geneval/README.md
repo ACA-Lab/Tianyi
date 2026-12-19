@@ -5020,3 +5020,13 @@ scores the original single-object and two-object prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model glif_90s_anime
 ```
+
+### FLUX Realism LoRA on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/videoaditor_flux_realism/README.md#inference).
+The runner generates 512 × 512 images in two steps with guidance 3.5.
+GenEval scores all 553 prompts with seeds 42–594 and GELU for color checks.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model videoaditor_flux_realism --full
+```
