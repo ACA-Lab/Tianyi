@@ -4998,3 +4998,14 @@ GenEval scores the first 100 images on CPU at 512 × 512.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_fp8
 ```
+
+### KREA Aesthetic ControlNet on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/krea_aesthetic_controlnet/README.md#inference).
+Use the edges of the original `krea.jpg` for all 553 prompts. The runner
+uses seeds 42–594, 20 Euler ancestral steps, guidance 4 and ControlNet
+strength 1. GenEval scores the six categories with the GELU color classifier.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_aesthetic_controlnet --full
+```
