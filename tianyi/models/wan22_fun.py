@@ -72,6 +72,8 @@ def load_pipeline(config, source, *, device="cuda"):
             replace_parameters_by_name(transformer, ["modulation"], device=device)
             transformer.freqs = transformer.freqs.to(device=device)
         pipe.enable_sequential_cpu_offload(device=device)
+    elif config["placement"] == "resident":
+        pipe.to(device)
     else:
         pipe.enable_model_cpu_offload(device=device)
     steps = config["sampling"]["num_inference_steps"]
@@ -105,10 +107,18 @@ def load_pipeline(config, source, *, device="cuda"):
     return pipe
 
 
-def generate(config_path, *, device="cuda:0", inference_context=torch.inference_mode):
+def generate(
+    config_path,
+    *,
+    device="cuda:0",
+    placement=None,
+    inference_context=torch.inference_mode,
+):
     config = json.loads(config_path.read_text())
     requests = read_requests(__doc__, image_conditioned=config["image_conditioned"])
     source = Path(videox_fun.__file__).resolve().parents[1]
+    if placement is not None:
+        config["placement"] = placement
     pipe = load_pipeline(config, source, device=device)
     params = config["sampling"]
     size = [params["height"], params["width"]]

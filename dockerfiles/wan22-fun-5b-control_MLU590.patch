@@ -262,6 +262,14 @@
 @@ -852 +852 @@
 -                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
 +                with torch.autocast(device_type='mlu', dtype=weight_dtype):
+--- a/videox_fun/pipeline/pipeline_wan2_2_fun_inpaint.py
++++ b/videox_fun/pipeline/pipeline_wan2_2_fun_inpaint.py
+@@ -22 +22 @@
+-from ..models import (AutoencoderKLWan, AutoTokenizer, CLIPModel,
++from ..models import (AutoencoderKLWan, AutoTokenizer,
+@@ -703 +703 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast(device_type="mlu", dtype=weight_dtype):
 --- a/videox_fun/models/wan_transformer3d.py
 +++ b/videox_fun/models/wan_transformer3d.py
 @@ -46 +46,2 @@
@@ -271,12 +279,17 @@
 @@ -53 +54 @@
 -    return x
 +    return x.to(dtype=torch.float32).to(device=original_device)
-@@ -77 +78 @@
+@@ -57 +58 @@
+-def rope_params(max_seq_len, dim, theta=10000):
++def rope_params(max_seq_len, dim, theta=10000, *, complex_output=False):
+@@ -77 +78,3 @@
 -    return freqs
++    if complex_output:
++        return freqs
 +    return torch.view_as_real(freqs).to(torch.float32)
-@@ -143 +143,0 @@
+@@ -143 +145,0 @@
 -@amp.autocast(enabled=False)
-@@ -146,11 +145,0 @@
+@@ -146,11 +147,0 @@
 -    """
 -    Apply rotary positional embedding to input tensor.
 -
@@ -288,7 +301,7 @@
 -    Returns:
 -        Tensor with RoPE applied
 -    """
-@@ -158,6 +147,4 @@
+@@ -158,6 +149,4 @@
 -    n, c = x.size(2), x.size(3) // 2
 -
 -    # Split frequencies into temporal, height, and width components
@@ -299,7 +312,7 @@
 +    frequencies = freqs.split(
 +        [channels - 2 * (channels // 3), channels // 3, channels // 3], dim=1
 +    )
-@@ -165,21 +152,16 @@
+@@ -165,21 +154,16 @@
 -    for i, (f, h, w) in enumerate(grid_sizes.tolist()):
 -        seq_len = f * h * w
 -
@@ -337,3 +350,6 @@
 +            cos, sin = angles.unbind(dim=-1)
 +            rotated = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
 +            output.append(torch.cat((rotated.flatten(2), x[sample, length:]), dim=0))
+@@ -901 +885 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
++        if not self.freqs.is_complex() and self.freqs.device != device and device.type != "meta":

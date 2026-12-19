@@ -4932,7 +4932,7 @@ RUN --mount=type=bind,from=wan22_fun_control_source,source=/videox-fun.tgz,targe
     --mount=type=bind,source=wan22-fun-5b-control_MLU590.patch,target=/tmp/wan22-fun-control.patch \
     root=/opt/tianyi/wan22-fun-5b-control && mkdir -p "$root" \
     && tar -xzf /tmp/videox-fun.tgz -C "$root" --strip-components=1 --wildcards \
-        '*/LICENSE' '*/videox_fun' '*/config/wan2.2/wan_civitai_5b.yaml' '*/asset/pose.mp4' \
+        '*/LICENSE' '*/videox_fun' '*/config/wan2.2/wan_civitai_5b.yaml' '*/config/wan2.2/wan_civitai_i2v.yaml' '*/asset/pose.mp4' \
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/wan22-fun-control.patch
 
 RUN --mount=type=bind,from=tuneavideo_source,source=/tuneavideo.tgz,target=/tmp/tuneavideo.tgz \
