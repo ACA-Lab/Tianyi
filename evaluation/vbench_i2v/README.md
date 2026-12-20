@@ -1597,3 +1597,18 @@ averages ten dimension scores. C500 scored 0.827464 and A100 scored 0.827548.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model drbaph_ltx23_fp8
 ```
+
+### LingBot World V2 Causal Fast on MetaX C500
+
+Follow the [single-card setup](../../tianyi/platforms/MUXI_C500/lingbot_world_v2_causal_fast/README.md#inference).
+The runner uses seeds 42–56 and enables the model's offload flag only for
+the first clip. Each square input produces 61 frames at 624 × 624 and 16 fps.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_v2_causal_fast
+```
+
+Example 03 turns opposite to the five left-pan labels. Both platforms exclude
+camera motion and average the other nine dimension scores over 60 judgments.
+The CPU evaluation reported `vbench_i2v_macro_mean_9_proxy` of 0.870638
+on C500 and 0.870809 on A100.

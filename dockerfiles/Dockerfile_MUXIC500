@@ -4338,6 +4338,7 @@ RUN \
     --mount=type=bind,source=vista4d-offload.patch,target=/build-context/vista4d-offload.patch \
     --mount=type=bind,source=drawatoon.env,target=/build-context/drawatoon.env \
     --mount=type=bind,source=lingbot-world-v2-a100.patch,target=/build-context/lingbot-world-v2-a100.patch \
+    --mount=type=bind,source=lingbot-world-v2-muxic500.patch,target=/build-context/lingbot-world-v2-muxic500.patch \
     --mount=type=bind,source=lumina-mgpt-inputs.patch,target=/build-context/lumina-mgpt-inputs.patch \
     --mount=type=bind,source=install-musev.sh,target=/build-context/install-musev.sh \
     --mount=type=bind,source=nucleus-torch26.patch,target=/build-context/nucleus-torch26.patch \
@@ -4385,6 +4386,10 @@ cp -a /build-context/lingbot-world-v2-a100.patch /tmp/lingbot-world-v2-a100.patc
     && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_V2_REVISION" \
     && git -C "$root" checkout -q --detach FETCH_HEAD \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
+    && mkdir "$root/c500" \
+    && cp -R "$root/wan" "$root/c500/" \
+    && patch --fuzz=0 -p1 -d "$root/c500" < /build-context/lingbot-world-v2-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/c500" imageio-ffmpeg==0.5.1 \
     && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         imageio==2.37.4 imageio-ffmpeg==0.8.2 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13 ) &&

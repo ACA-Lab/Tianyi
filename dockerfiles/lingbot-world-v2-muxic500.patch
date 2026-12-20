@@ -1,0 +1,105 @@
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -303,5 +303,5 @@
+             dit_fsdp=dit_fsdp,
+             shard_fn=shard_fn,
+-            convert_model_dtype=convert_model_dtype).to(self.device)
++            convert_model_dtype=convert_model_dtype).cpu()
+
+         self.scheduler = FlowUniPCMultistepScheduler(
+@@ -664,4 +664,5 @@
+         # Reset per-generate state: cross-attn K/V cache will be freshly
+         # initialized below; the first DiT forward must compute and store.
++        self.model.cpu()
+         self._cross_attn_initialized = False
+
+@@ -702,6 +703,5 @@
+                 self.text_encoder.model.to(self.device)
+                 context = self.text_encoder([input_prompt], self.device)
+-                if offload_model:
+-                    self.text_encoder.model.cpu()
++                self.text_encoder.model.cpu()
+             else:
+                 context = self.text_encoder([input_prompt], torch.device('cpu'))
+@@ -800,5 +800,5 @@
+         no_sync_model = getattr(self.model, 'no_sync', noop_no_sync)
+
+-        # Initialize KV cache to all zeros
++        self.model.to(self.device)
+         model_args = self.model.config
+         transformer_dtype = self.pipe_dtype
+@@ -814,5 +814,5 @@
+                                                        shape=self_kv_shape,
+                                                        dtype=transformer_dtype,
+-                                                       device=self.device)
++                                                       device="cpu")
+         cross_kv_shape = [batch_size, max_sequence_length, model_args.num_heads, head_dim]
+         cross_kv_cache = self._initialize_crossattn_cache(num_layers=model_args.num_layers,
+@@ -897,10 +897,9 @@
+             pred_latent_chunks = torch.cat(pred_latent_chunks, dim=1)
+
+-            if offload_model:
+-                self.model.cpu()
+-                torch.cuda.empty_cache()
++            self.model.cpu()
++            del kwargs, self_kv_cache, cross_kv_cache
++            torch.cuda.empty_cache()
+
+             if self.rank == 0:
+-                # Restore the same publisher VAE to A100 after DiT offload.
+                 self.vae.model.to(self.device)
+                 self.vae.mean = self.vae.mean.to(self.device)
+--- a/wan/modules/model_fast.py
++++ b/wan/modules/model_fast.py
+@@ -8,5 +8,5 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+-from wan.modules.attention import attention
++from tianyi.platforms.MUXI_C500.lingbot_world_v2_causal_fast.attention import grouped_attention, sdpa
+ from wan.modules.model import (
+     WanRMSNorm,
+@@ -16,6 +16,4 @@
+     sinusoidal_embedding_1d
+ )
+-
+-from .attention import flash_attention
+
+
+@@ -157,5 +155,5 @@
+         k_cache = kv_cache["k"][:, max(0, local_end_index - max_attention_size):local_end_index]
+         v_cache = kv_cache["v"][:, max(0, local_end_index - max_attention_size):local_end_index]
+-        x = attention(roped_query, k_cache, v_cache)
++        x = grouped_attention(roped_query, k_cache, v_cache)
+
+         kv_cache["global_end_index"].fill_(current_end)
+@@ -206,5 +204,5 @@
+
+         # compute attention
+-        x = flash_attention(q, k, v, k_lens=context_lens)
++        x = sdpa(q, k, v)
+
+         # output
+@@ -612,13 +610,14 @@
+             cross_attn_first_call=cross_attn_first_call)
+
+-        for block_index, block in enumerate(self.blocks):
+-            kwargs.update(
+-                {
+-                    "kv_cache": kv_cache[block_index],
+-                    "crossattn_cache": crossattn_cache[block_index],
+-                    "current_start": current_start,
+-                }
+-            )
+-            x = block(x, **kwargs)
++        # All 16 latent frames fit in the 18-frame window, so no cache entries roll over.
++        current = slice(current_start, current_start + x.shape[1])
++        for block, host, cross in zip(self.blocks, kv_cache, crossattn_cache):
++            active = {name: tensor.to(x.device, copy=True) for name, tensor in host.items()}
++            x = block(x, kv_cache=active, crossattn_cache=cross, current_start=current_start, **kwargs)
++            for name in ("k", "v"):
++                host[name][:, current].copy_(active[name][:, current])
++            for name in ("global_end_index", "local_end_index"):
++                host[name].copy_(active[name])
++            del active
+
+         # head
