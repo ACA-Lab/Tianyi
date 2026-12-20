@@ -1,15 +1,18 @@
 # MetaX C500
 
 Each model directory contains a Python inference entry point and a `run.sh`
-launcher. The launchers share one [Docker image](../../../dockerfiles/Dockerfile_MUXIC500).
-Run the commands below in Bash from the repository root.
+launcher. Run the commands below in Bash from the repository root.
 
 ## Setup
 
-Use a MetaX host with Docker Buildx and a local `mx-model-adapter:3.5.3` image.
-The Dockerfile uses BuildKit mounts to apply the model patches.
+For [Isotropic3D](isotropic3d/README.md#inference), follow its build instructions
+and then [select one GPU](#single-gpu). Its inference and GSO evaluation use
+a separate image with MACA builds of tiny-cuda-nn and nerfacc.
+
+For all other models, build the [shared image](../../../dockerfiles/Dockerfile_MUXIC500)
+once on a MetaX host with Docker Buildx and a local `mx-model-adapter:3.5.3` image.
 The [launcher](../../../scripts/run_muxic500.sh) mounts the host's MACA 3.5.3
-runtime, driver and CUDA bridge.
+runtime, driver and CUDA bridge for both images.
 
 ```bash
 docker buildx build --builder default --load \
