@@ -14,6 +14,14 @@ tianyi/platforms/MUXI_C500/thinksound/run.sh --video /outputs/input.mp4 \
   --caption 'playing tennis' --seed 42 --output /outputs/thinksound.wav
 ```
 
+## Evaluation
+
 The [VGGSound evaluation](../../../../evaluation/vggsound_thinksound/README.md)
 uses the same 100 clips, caption labels, 24 Euler steps and guidance scale 5
 as A100. LAION CLAP scores the generated audio against the category labels.
+
+```sh
+TIANYI_MUXI_PYTHONPATH=/workspace:/opt/tianyi/thinksound:/opt/tianyi/thinksound/deps \
+  bash scripts/run_muxic500.sh -m evaluation.vggsound_thinksound.evaluate_MUXIC500 \
+    --work-dir /outputs/thinksound-vggsound
+```
