@@ -189,6 +189,7 @@ FRAMES = {
     "vdo_animov_512x": 8,
     "t2v_turbo_vc2": 16,
     "videocrafter2": 16,
+    "wan21_fun_1_3b_control": 17,
     "wan21_fun_1_3b_inp": 81,
     "wan21_fun_reward_loras": 17,
     "wan21_fun_v11_1_3b_inp": 81,

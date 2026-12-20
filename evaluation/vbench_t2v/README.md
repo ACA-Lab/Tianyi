@@ -1917,3 +1917,16 @@ dimension scores on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mochi_1_transformer_42
 ```
+
+### Wan2.1-Fun-1.3B-Control on MetaX C500
+
+The [Control runner](../../tianyi/platforms/MUXI_C500/wan21_fun_1_3b_control/README.md)
+uses the 15 text prompts without control videos, camera paths or reference
+images. Follow the runner's setup instructions to prepare `outputs/a100-trig.npz`.
+The C500 scorer evaluates 17-frame clips across 16 VBench dimensions.
+For a paired comparison, export the A100 clips with `writer` set to
+`videox` in the [A100 configuration](../../tianyi/models/wan21_fun_1_3b_control/config.json).
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_1_3b_control
+```
