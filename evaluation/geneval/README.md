@@ -2207,7 +2207,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_icon_k
 
 [AWPortrait-FL on C500](../../tianyi/platforms/MUXI_C500/shakker_awportrait_fl/README.md)
 uses the full BF16 model at 768 × 1024 with 24 steps and guidance 3.5.
-Both platforms used these settings in the paired run, with the first 100
+The [paired A100 run](#matching-c500-sampling-on-a100) uses the first 100
 GenEval prompts and CPU seeds 42 through 141. GenEval scores the images
 on CPU. The original A100 example uses FP16, a float32 VAE, and 28 steps
 at 1024 × 1024.
@@ -5072,6 +5072,7 @@ standalone A100 launchers use different defaults.
 | --- | --- |
 | `nai_anime_v1_full` | `clip_skip=2`, 20 DDIM steps, guidance 7.5, FP16 |
 | `sd35_large_photorealistic_lora` | 960 × 1280, 24 steps, guidance 4, BF16, fused LoRA at scale 1 |
+| `shakker_awportrait_fl` | 768 × 1024, 24 steps, guidance 3.5, BF16 |
 
 After the C500 evaluation, copy `requests.jsonl` and `images/*/metadata.jsonl`
 from `outputs/<model>/geneval100_muxic500/` to a new

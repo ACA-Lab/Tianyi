@@ -25,3 +25,6 @@ CPU scores the images.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_fl
 ```
+
+The [paired A100 command](../../../../evaluation/geneval/README.md#matching-c500-sampling-on-a100)
+uses the same BF16 checkpoint, resolution and step count.
