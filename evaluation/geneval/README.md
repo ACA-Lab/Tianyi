@@ -4304,6 +4304,8 @@ Follow the [model setup](../../tianyi/platforms/MUXI_C500/nai_anime_v1_full/READ
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v1_full
 ```
 
+For the [paired A100 run](#matching-c500-sampling-on-a100), use the same module to set `clip_skip=2`.
+
 The C500 run matched 75 of 80 single-object prompts and 10 of 20 two-object prompts. The mean of the two category scores was **0.71875** on C500 and **0.68750** on A100.
 
 ### Chroma1 Flash on MetaX C500
@@ -5059,6 +5061,36 @@ Each 512 × 512 image uses 20 steps, guidance 4, true guidance 3 and IP scale 1.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter --full
+```
+
+### Matching C500 sampling on A100
+
+For the models below, use the same Python module on both hosts. The
+standalone A100 launchers use different defaults.
+
+| Model directory | Settings for the paired run |
+| --- | --- |
+| `nai_anime_v1_full` | `clip_skip=2`, 20 DDIM steps, guidance 7.5, FP16 |
+
+After the C500 evaluation, copy `requests.jsonl` and `images/*/metadata.jsonl`
+from `outputs/<model>/geneval100_muxic500/` to a new
+`outputs/<model>/geneval100_a100/` on A100. Preserve the subdirectories.
+Set `model` to the directory name from the table and run from the repository root.
+
+```bash
+model=nai_anime_v1_full
+TIANYI_OUTPUT_DIR="$PWD/outputs/$model/geneval100_a100" \
+  bash scripts/run_a100.sh a100-cu124-py310 python3 \
+  -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+```
+
+Copy `geneval100_a100/` back alongside `geneval100_muxic500/` on C500.
+Use the same model name to score the A100 images with the CPU detector.
+
+```bash
+model=nai_anime_v1_full
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
+  --score-only --output-dir "outputs/$model/geneval100_a100"
 ```
 
 ### Paired Shakker FLUX runs on A100

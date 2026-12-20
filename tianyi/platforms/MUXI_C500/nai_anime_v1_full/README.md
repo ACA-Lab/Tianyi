@@ -1,6 +1,6 @@
 # NAI Anime v1 Full on MetaX C500
 
-[NAI Anime v1 Full](https://huggingface.co/NovelAI/nai-anime-v1-full) generates anime illustrations using the released UNet and VAE with [Stable Diffusion v1.4](https://modelscope.cn/models/CompVis/stable-diffusion-v1-4) text components. The C500 runner sets `clip_skip=2` explicitly, as in the author's recipe and the archived A100 run. It generates a 512 × 512 image in FP16 using 20 DDIM steps and guidance 7.5.
+[NAI Anime v1 Full](https://huggingface.co/NovelAI/nai-anime-v1-full) generates anime illustrations using the released UNet and VAE with [Stable Diffusion v1.4](https://modelscope.cn/models/CompVis/stable-diffusion-v1-4) text components. The C500 runner sets `clip_skip=2` explicitly, as in the author's recipe and the [archived A100 run](../../../../evaluation/geneval/README.md#matching-c500-sampling-on-a100). It generates a 512 × 512 image in FP16 using 20 DDIM steps and guidance 7.5.
 
 ## Inference
 
