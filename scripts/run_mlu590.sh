@@ -677,6 +677,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/genforce:/workspace)
         shift
         ;;
+    --pony-v7)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/ComfyUI-0.18.5:/opt/tianyi/imgedit:/opt/tianyi/comfy-0185:/opt/tianyi/comfy-ltx-video:/workspace)
+        shift
+        ;;
     --comfy-0185|--flux-schnell-dev-fp8)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
