@@ -55,6 +55,7 @@ FRAMES = {
     "fakevace_22": 81,
     "fancyvideo": 61,
     "fast_hunyuan": 33,
+    "fast_hunyuan_q4_0": 97,
     "fastmochi_nf4": 163,
     "hunyuan_cartoon_lora": 33,
     "hunyuan_musubi_heygen_6": 33,
@@ -249,6 +250,7 @@ METRICS = {
     "davinci_magihuman_fp8": "vbench_macro_mean_16_proxy_101f_448x256_15fixtures",
     "fancyvideo": "supplementary_vbench_16d_macro_mean_n=15_video_native61frames",
     "fast_hunyuan": "vbench_macro_mean_16_proxy_33f_1of5",
+    "fast_hunyuan_q4_0": "vbench_macro_mean_16_proxy_97f_1of5",
     "fastmochi_nf4": "vbench_macro_mean_16",
     "hunyuan_cartoon_lora": "vbench_macro_mean_16_proxy_33f_1of5",
     "hunyuan_musubi_heygen_6": "vbench_macro_mean_16_proxy_33f_1of5",
@@ -417,6 +419,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "echoshot",
         "fakevace_22",
         "fancyvideo",
+        "fast_hunyuan_q4_0",
         "fastmochi_nf4",
         "moviigen_1_1_q4_k_m",
         "followcam_redmond_wan",
@@ -648,6 +651,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "candle_ltx_video_098_2b",
+        "fast_hunyuan_q4_0",
         "fastmochi_nf4",
         "hunyuan_video_fp8",
         "hunyuanvideo_tuxemons",

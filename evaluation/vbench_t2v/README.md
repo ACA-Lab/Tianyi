@@ -1462,6 +1462,16 @@ was **0.685691** on C500 and **0.687646** on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_eye_close_up
 ```
 
+[FastHunyuan Q4_0 on C500](../../tianyi/platforms/MUXI_C500/fast_hunyuan_q4_0/README.md)
+uses 15 prompts with seeds 42–56. Each clip has 97 frames at 960 × 544
+and 24 fps. The CPU evaluator scores one clip per prompt and reports
+the unweighted mean across the 16 VBench dimensions. With FP32 LLaMA
+attention, C500 scored 0.588468 and A100 scored 0.606210.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fast_hunyuan_q4_0
+```
+
 [HunyuanVideo T2V Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/hunyuan_video_t2v_q4_k_m/README.md)
 starts a fresh ComfyUI process for each of the 15 prompts. Use a host
 with AVX-512F and AVX-512DQ for the patch projection. Each clip contains

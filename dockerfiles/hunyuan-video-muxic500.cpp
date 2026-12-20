@@ -44,6 +44,14 @@ extern "C" void project(const float* patches, const float* weights, float* outpu
     multiply<64, 512>(patches, weights, output, rows);
 }
 
+extern "C" void project_time(const float* x, const float* weights, float* output, int rows, int width) {
+    if (width == 64) {
+        multiply<64, 3072>(x, weights, output, rows);
+    } else {
+        multiply<1536, 3072>(x, weights, output, rows);
+    }
+}
+
 extern "C" void project_dancer(const float* x, const float* weights, float* output, int rows, int width) {
     // 16, 36 and 68 input channels per pixel, packed into four-pixel patches.
     if (width == 64) {
