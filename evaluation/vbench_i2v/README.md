@@ -1575,3 +1575,14 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_character_story
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model joyvasa
 ```
+
+### Model Hub SVD-XT on MetaX C500
+
+Follow the [SVD-XT setup](../../tianyi/platforms/MUXI_C500/model_hub_svd_xt/README.md#inference).
+The C500 runner generates 15 image-conditioned clips. The CPU judges check
+all 25 frames per clip and score the dimensions assigned to each image.
+The ten-dimension mean was 0.843525 on C500 and 0.823852 on A100.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model model_hub_svd_xt
+```
