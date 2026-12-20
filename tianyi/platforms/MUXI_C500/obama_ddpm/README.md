@@ -1,8 +1,15 @@
 # Obama portrait DDPM on MetaX C500
 
-This unconditional diffusion model generates 128 × 128 portraits. The launcher downloads the [author’s weights](https://huggingface.co/nroggendorff/obama) from Hugging Face and uses the same FP32 sampling settings as A100, including 150 denoising steps.
+This unconditional diffusion model generates 128 × 128 portraits. C500 uses
+the [A100 sampler](../../../models/unconditional_ddpm.py) with FP32 weights,
+150 denoising steps and one image per batch.
 
-Follow the [C500 setup](../README.md#setup) and run from the repository root.
+## Inference
+
+Follow the [C500 setup](../README.md#setup) and set `HF_TOKEN` if you have
+access to the [author's checkpoint](https://huggingface.co/nroggendorff/obama/tree/b7e02904f46ad327f4eb2448abfcc41ac34641c5).
+For a local copy, set `TIANYI_ASSET_DIR` to the parent of `obama_ddpm/`.
+Keep `model_index.json`, `scheduler/` and `unet/` together in that folder.
 
 ```sh
 TIANYI_OUTPUT_DIR=outputs/obama_ddpm \
@@ -11,8 +18,10 @@ TIANYI_OUTPUT_DIR=outputs/obama_ddpm \
 
 ## Evaluation
 
+Keep the same checkpoint settings. The [evaluation](../../../../evaluation/obama_portraits/README.md)
+compares 53 portraits generated with seeds 42–94 against 53 crops from public
+government photographs. It reports KID and FID on the CPU.
+
 ```sh
 python3 -m evaluation.obama_portraits.evaluate_MUXIC500
 ```
-
-The [evaluation](../../../../evaluation/obama_portraits/README.md) compares 53 generated portraits with 53 crops from public government photographs.

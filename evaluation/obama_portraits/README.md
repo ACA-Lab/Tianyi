@@ -1,6 +1,8 @@
 # Obama portraits
 
-For C500, [select your assigned GPU](../../tianyi/platforms/MUXI_C500/README.md#setup) before running the evaluation.
+For C500, follow the [inference setup](../../tianyi/platforms/MUXI_C500/obama_ddpm/README.md#inference)
+to select the GPU and checkpoint. For a local copy, keep `TIANYI_ASSET_DIR`
+set to the parent directory of `obama_ddpm/` during evaluation.
 
 ```sh
 GPU_ID=0 python3 -m evaluation.obama_portraits.evaluate
