@@ -1,15 +1,15 @@
 # Vista on MetaX C500
 
-Vista predicts future driving frames from a starting image. It uses the same
-published Vista checkpoint and OpenCLIP image encoder on C500 and A100,
-with FP16 denoising, model offload and 50 Euler EDM steps.
-[Author code and weights](https://github.com/OpenDriveLab/Vista)
+[Vista](https://github.com/OpenDriveLab/Vista) predicts future driving
+frames from a single image. C500 and A100 use FP16 denoising, model
+offload and 50 Euler EDM steps at 768 × 384 with guidance 2.5.
 
 ## Inference
 
-Build the shared C500 image, select the allocated render node and put the
-starting image in `outputs`. The launcher downloads the pinned weights.
-[C500 setup](../whitebox_cartoonizer/README.md)
+Follow the [C500 setup](../README.md#setup) and save the starting image
+as `outputs/road.jpg`. The first run downloads the
+[Vista checkpoint](https://huggingface.co/OpenDriveLab/Vista/blob/a92d28c7b3da931ec959d587153dc45fffe570ef/vista.safetensors) and
+[OpenCLIP image encoder](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/blob/1c2b8495b28150b8a4922ee1c8edee224c284c0c/open_clip_pytorch_model.bin) from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vista/run.sh \
