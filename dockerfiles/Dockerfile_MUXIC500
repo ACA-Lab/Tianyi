@@ -3332,7 +3332,7 @@ RUN <<'INSTALL'
     && tar -xzf /tmp/dwpose.tar.gz -C "$root" --strip-components=2 \
         "$source/src/custom_controlnet_aux/__init__.py" "$source/src/custom_controlnet_aux/util.py" \
         "$source/src/custom_controlnet_aux/dwpose" \
-    && tar -xOf /tmp/dwpose.tar.gz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xOf /tmp/dwpose.tar.gz "$source/LICENSE.txt" > "$root/LICENSE" \
     && rm /tmp/dwpose.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10 )
