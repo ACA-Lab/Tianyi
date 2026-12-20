@@ -16,6 +16,12 @@ tianyi/platforms/MUXI_C500/wan22_fun_a14b_control_q6_k/run.sh \
   --prompt 'A dancer raises both arms' --seed 42 --output /outputs/dancer.mp4
 ```
 
+## Evaluation
+
 The [X-Dance evaluation](../../../../evaluation/xdance_video_control/)
 generates 33 frames at 480 × 832 and 16 fps, using 12 UniPC steps split
 evenly between the two experts, CFG 3.5 and shift 3.
+
+```sh
+python3 -m evaluation.xdance_video_control.evaluate_MUXIC500
+```
