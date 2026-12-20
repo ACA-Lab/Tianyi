@@ -1122,6 +1122,8 @@ RUN \
     --mount=type=bind,source=wan21-c500-prompt-import.patch,target=/build-context/wan21-c500-prompt-import.patch \
     --mount=type=bind,source=wan22-a14b-memory.patch,target=/build-context/wan22-a14b-memory.patch \
     --mount=type=bind,source=morphic-frames-to-video-bf16.patch,target=/build-context/morphic-frames-to-video-bf16.patch \
+    --mount=type=bind,source=live-avatar-a100.patch,target=/build-context/live-avatar-a100.patch \
+    --mount=type=bind,source=live-avatar-muxic500.patch,target=/build-context/live-avatar-muxic500.patch \
     --mount=type=bind,source=wan22-lazy-device.patch,target=/build-context/wan22-lazy-device.patch \
     --mount=type=bind,source=open-sora-plan-v13.patch,target=/build-context/open-sora-plan-v13.patch \
     --mount=type=bind,source=open-sora-plan-v13-muxic500.patch,target=/build-context/open-sora-plan-v13-muxic500.patch \
@@ -1217,6 +1219,14 @@ cp -a /build-context/video-sources.env /build-context/wan22-a14b-memory.patch /t
     && patch --fuzz=0 -p1 -d "$root" < /tmp/wan22-a14b-memory.patch \
     && sed -i '/^from \.image2video import/d; /^from \.speech2video import/d; /^from \.animate import/d; /^from \.textimage2video import/d' "$root/wan/__init__.py" \
     && rm /tmp/video-sources.env /tmp/wan22-a14b-memory.patch ) &&
+( root=/opt/tianyi/live-avatar \
+    && revision=c3c47d031d8bf3247428333c1fe610579c71a551 \
+    && source="LiveAvatar-$revision" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alibaba-Quark/LiveAvatar/tar.gz/$revision" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/liveavatar" "$source/minimal_inference" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/live-avatar-a100.patch \
+    && patch --fuzz=0 -l -p1 -d "$root" < /build-context/live-avatar-muxic500.patch ) &&
 cp -a /build-context/morphic-frames-to-video-bf16.patch /build-context/wan22-lazy-device.patch /tmp/ &&
 ( root=/opt/tianyi/morphic-frames-to-video \
     && mkdir -p "$root" \
