@@ -25,6 +25,7 @@ FRAMES = {
     "animatediff_motion_v15_2": 16,
     "animatediff_motion_v15_3": 16,
     "animov_0_1_1": 8,
+    "animov_512x": 8,
     "anyflow_far_wan_13b": 81,
     "anyflow_far_wan_14b": 81,
     "arcane_jinx_ltx": 33,

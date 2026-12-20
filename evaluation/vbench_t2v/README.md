@@ -110,6 +110,15 @@ FP16, 15 DDIM steps, guidance 7.5 and seeds 42 through 56. The mean over
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animov_0_1_1
 ```
 
+[Animov 512x](../../tianyi/platforms/MUXI_C500/animov_512x/README.md)
+uses the [15 prompts](fixtures.json) with seeds 42–56. Each H.264 clip
+contains eight 256 × 256 frames at 8 fps. VBench reports the mean across
+16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animov_512x
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features
