@@ -7,17 +7,9 @@ The publisher's example loads [a different VAE](https://huggingface.co/madebyoll
 
 ## Inference
 
-Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. The sampler uses
-the [A100 noise table](../pyramid_flow_sd3/README.md#inference) and a CPU
-square-root table for KDPM2. Export the latter once in the A100 environment.
-
-```sh
-bash scripts/run_a100.sh a100-cu124-py310 python3 \
-  -m tianyi.platforms.MUXI_C500.proteus_v0_1.capture_sqrt
-```
-
-Place `a100-trig.npz` and `a100-sqrt.bin` in `outputs/` on the C500 host.
+[Build the shared C500 image and select a card](../README.md#setup).
+For KDPM2 Ancestral sampling, place the [A100 noise table](../pyramid_flow_sd3/README.md#inference)
+`a100-trig.npz` in `outputs/` on the C500 host.
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"

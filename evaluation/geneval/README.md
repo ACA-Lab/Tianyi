@@ -3940,7 +3940,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model instantx_flux_ip_adapter
 
 [Proteus v0.1 on C500](../../tianyi/platforms/MUXI_C500/proteus_v0_1/README.md)
 uses the FP16 20-step KDPM2 Ancestral configuration. Set the render node
-and place both lookup tables in `outputs/` as described in the model guide.
+and place `a100-trig.npz` in `outputs/` as described in the model guide.
 The CPU detector marked 79 of 80 single-object images and 15 of 20
 two-object images correct. Mean category accuracy was **0.86875**.
 
