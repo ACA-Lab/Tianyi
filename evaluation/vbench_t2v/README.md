@@ -918,6 +918,16 @@ scores on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_dev_fp8/
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_dev_fp8
 ```
 
+#### AnimateDiff Motion Adapter v1.5 on C500
+
+[AnimateDiff v1.5](../../tianyi/platforms/MUXI_C500/animatediff_motion_v15/README.md)
+generates 16 frames per prompt at 384 × 384 and 10 fps. The CPU judges
+score the 15 clips across all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v15
+```
+
 #### AnimateDiff Motion Adapter v1.5-2 on C500
 
 AnimateDiff uses 25 DDIM steps to generate 16 frames at 512 × 512 and
