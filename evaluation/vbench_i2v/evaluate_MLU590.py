@@ -72,6 +72,7 @@ def main():
         "ati",
         "hy_omniweaving",
         "turbowan22_a14b_i2v",
+        "video_as_prompt_wan21_14b",
         "wan22_fun_a14b_inp",
     ):
         runtime = "--vbench-i2v-clip"

@@ -1,0 +1,72 @@
+--- a/diffusers/hooks/group_offloading.py
++++ b/diffusers/hooks/group_offloading.py
+@@ -236,3 +236,7 @@
+         args = send_to_device(args, self.group.onload_device, non_blocking=self.group.non_blocking)
+-        kwargs = send_to_device(kwargs, self.group.onload_device, non_blocking=self.group.non_blocking)
++        # The two complex128 phase tensors stay on CPU for rotary embedding.
++        kwargs = send_to_device(
++            kwargs, self.group.onload_device, non_blocking=self.group.non_blocking,
++            skip_keys=["rotary_emb", "rotary_emb_mot_ref"],
++        )
+         return args, kwargs
+@@ -442,3 +446,5 @@
+     if use_stream:
+-        if torch.cuda.is_available():
++        if torch.device(onload_device).type == "mlu":
++            stream = torch.mlu.Stream(device=onload_device)
++        elif torch.cuda.is_available():
+             stream = torch.cuda.Stream()
+--- a/diffusers/models/transformers/transformer_wan_mot.py
++++ b/diffusers/models/transformers/transformer_wan_mot.py
+@@ -29,2 +29,4 @@
+ import einops
++
++from tianyi.platforms.MLU_590.video_as_prompt_wan21_14b.rotary import apply_rotary_emb
+
+@@ -70,8 +72,2 @@
+
+-            def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                return x_out.type_as(hidden_states)
+-
+             query = apply_rotary_emb(query, rotary_emb)
+@@ -144,8 +140,2 @@
+         if rotary_emb is not None:
+-
+-            def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                return x_out.type_as(hidden_states)
+
+@@ -228,8 +218,2 @@
+
+-                def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                    dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                    x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                    x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                    return x_out.type_as(hidden_states)
+-
+                 query = apply_rotary_emb(query, rotary_emb)
+@@ -394,3 +378,3 @@
+
+-        freqs = self.freqs.to(hidden_states.device)
++        freqs = self.freqs
+         freqs = freqs.split_with_sizes(
+@@ -449,3 +433,2 @@
+
+-        self.freqs = self.freqs.to(hidden_states.device)
+         freqs = self.freqs.split_with_sizes(
+--- a/diffusers/schedulers/scheduling_unipc_multistep.py
++++ b/diffusers/schedulers/scheduling_unipc_multistep.py
+@@ -751,3 +751,3 @@
+             else:
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu()).to(device).to(x.dtype)
+         else:
+@@ -889,3 +889,3 @@
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)

@@ -2654,6 +2654,11 @@ RUN . /tmp/video-sources.env \
         '*/diffusers/src' '*/diffusers/LICENSE' '*/LICENSE' \
     && rm /tmp/video-as-prompt.tgz
 
+RUN --mount=type=bind,source=video-as-prompt-wan_MLU590.patch,target=/tmp/vap-wan.patch \
+    root=/opt/tianyi/video-as-prompt \
+    && cp -a "$root/diffusers/src" "$root/wan" \
+    && patch --fuzz=0 -p1 -d "$root/wan" < /tmp/vap-wan.patch
+
 RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan21-longcat && mkdir -p "$root" \
     && cp -a /opt/tianyi/diffusers-036/diffusers /opt/tianyi/diffusers-036/diffusers-0.36.0.dist-info "$root/" \

@@ -6265,6 +6265,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/contentv:/opt/tianyi/comfy-ltx098/deps:/workspace)
         shift
         ;;
+    --video-as-prompt-wan)
+        runtime=(--shm-size 16g --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/video-as-prompt/wan:/opt/tianyi/comfy-ltx098/deps:/workspace)
+        shift
+        ;;
     --video-as-prompt)
         runtime=(--shm-size 16g --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
