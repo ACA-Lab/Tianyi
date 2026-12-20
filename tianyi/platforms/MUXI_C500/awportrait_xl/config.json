@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "awplanet/AWPortraitXL",
+    "revision": "48bef88a7bfa7d318747f5194b8296128e864aef",
+    "filename": "AWPortrait_XL_ver1.1.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 1152,
+    "width": 768,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.0
+  },
+  "scheduler": {
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "solver_type": "midpoint",
+    "use_karras_sigmas": true
+  }
+}

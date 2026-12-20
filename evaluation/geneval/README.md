@@ -5202,3 +5202,17 @@ equal weight in the overall score of **0.625**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_sdxl_emoji
 ```
+
+### AWPortrait XL on MetaX C500
+
+[AWPortrait XL](../../tianyi/platforms/MUXI_C500/awportrait_xl/README.md)
+uses the author's 30-step DPM++ 2M Karras settings on both platforms.
+For the paired A100 run, use the [A100 entry at b9b325ac9](https://github.com/ACA-Lab/Tianyi/tree/b9b325ac9b4a0fbb74486882f8b6e344aacf77bd484ff3f62eb0ce161fd4633b/tianyi/models/awportrait_xl).
+The standalone A100 entry on this branch uses a different 512 × 512 preset.
+The paired A100 score was 0.84375. With the same 100 prompts and CPU seeds, C500 passed
+79 of 80 single-object prompts and 13 of 20 two-object prompts for a
+category mean of 0.81875.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model awportrait_xl
+```
