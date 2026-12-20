@@ -1,4 +1,4 @@
-"""Prompt normalization and Flax sampling for DALL·E Mega."""
+"""Prompt normalization and Flax sampling for DALL·E Mini and Mega."""
 
 import os
 
@@ -30,16 +30,17 @@ def initial_key(seed):
     return jax.random.split(jax.random.PRNGKey(seed), 1)[0]
 
 
-def make_sampler(config, scale):
-    top_k = FlaxTopKLogitsWarper(config.top_k)
+def make_sampler(config, scale, *, use_checkpoint_defaults=True):
+    top_k = FlaxTopKLogitsWarper(config.top_k) if use_checkpoint_defaults else None
 
     @jax.jit
     def sample(key, conditional, unconditional):
         draw, next_key = jax.random.split(key)
         logits = unconditional + scale * (conditional - unconditional)
-        # min_length and max_length are both 257, so EOS stays masked throughout.
-        logits = logits.at[:, config.eos_token_id].set(-float("inf"))
-        scores = top_k(None, logits, None)
-        return next_key, jax.random.categorical(draw, scores, axis=-1)
+        # Mini samples all logits and its EOS id is outside the vocabulary.
+        if top_k is not None:
+            logits = logits.at[:, config.eos_token_id].set(-float("inf"))
+            logits = top_k(None, logits, None)
+        return next_key, jax.random.categorical(draw, logits, axis=-1)
 
     return sample

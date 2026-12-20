@@ -343,7 +343,6 @@ COPY renderformer_MLU590.patch /tmp/
 COPY mast3r_MLU590.patch /tmp/
 COPY void_MLU590.patch /tmp/
 COPY comfy-edit-plugins.env comfyui-hidream_MLU590.patch calcuis-hidream_MLU590.patch /tmp/
-COPY min-dalle_MLU590.patch /tmp/
 COPY r3gan-reference-ops.patch /tmp/
 COPY huggingnft-dataset-import.patch /tmp/
 COPY seedvr2-a100.patch seedvr2-native_MLU590.patch seedvr2_attention.py /tmp/
@@ -1739,16 +1738,7 @@ RUN mkdir -p /opt/tianyi/segmoe \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lightning19 \
         pytorch-lightning==1.9.5 torchmetrics==0.11.4 lightning-utilities==0.10.1
 
-ARG MIN_DALLE_REVISION=73621fb280b42f1b3aa05786447ddfbf09dada33
-ARG MIN_DALLE_FLAX_REVISION=296723747d872cecb2828a8e2ce7cd720101533a
-RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
-    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kuprel/min-dalle/tar.gz/$MIN_DALLE_REVISION" \
-        | tar -xz --strip-components=1 -C "$root" --wildcards '*/min_dalle' '*/LICENSE' \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/min-dalle_MLU590.patch \
-    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kuprel/min-dalle-flax/tar.gz/$MIN_DALLE_FLAX_REVISION" \
-        | tar -xz --strip-components=1 -C "$root/flax-source" --wildcards '*/min_dalle_flax/load_params.py' '*/LICENSE' \
-    && ln -s flax-source/min_dalle_flax "$root/" \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/min-dalle/deps \
         flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
 
 RUN --mount=type=bind,source=dalle-jax-api.patch,target=/tmp/dalle-jax-api.patch \

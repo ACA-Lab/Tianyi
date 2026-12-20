@@ -1,4 +1,4 @@
-"""DALL·E Mega's scanned Flax BART weights and NormFormer layers."""
+"""DALL·E Mini and Mega use scanned Flax BART weights and NormFormer layers."""
 
 import numpy as np
 import torch
@@ -11,7 +11,7 @@ def load_weights(directory):
     state = msgpack_restore((directory / "flax_model.msgpack").read_bytes())
     weights = {}
     for name, array in flatten_dict(state, sep=".").items():
-        # Flax stacks 24 layers on axis zero. Only transpose the dense axes.
+        # Flax stacks layers on axis zero. Only transpose the dense axes.
         if name.endswith(".kernel"):
             array = array.swapaxes(-1, -2).astype(np.float16)
         weights[name] = torch.from_numpy(np.array(array, order="C", copy=True)).to(
@@ -26,7 +26,8 @@ def layers(weights, prefix):
         for key, w in weights.items()
         if key.startswith(prefix)
     }
-    return [{key: w[i] for key, w in stacked.items()} for i in range(24)]
+    count = next(iter(stacked.values())).shape[0]
+    return [{key: w[i] for key, w in stacked.items()} for i in range(count)]
 
 
 def norm(x, weights, name):
@@ -57,7 +58,7 @@ def attention(x, weights, *, mask=None, context=None, cache=None, position=None)
 
     def project(tensor, projection):
         y = F.linear(tensor, weights[f"{name}.{projection}_proj.kernel"])
-        return y.reshape(1, -1, 32, 64).transpose(1, 2)
+        return y.reshape(1, -1, y.shape[-1] // 64, 64).transpose(1, 2)
 
     q = project(hidden, "q")
     k = project(source, "k")

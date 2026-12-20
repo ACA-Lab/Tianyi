@@ -21,14 +21,18 @@ from tianyi.platforms.MLU_590.flax_dalle_mini.model import VQGAN
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, use_checkpoint_defaults=True):
     set_precision(convolution_tf32=False)
     root = Path(snapshot_download(**config["checkpoint"]))
     platform = json.loads(Path(__file__).with_name("config.json").read_text())
     decoder = Path(snapshot_download(**platform["decoder"]))
     model = BartConfig.from_pretrained(root)
     tokenize = load_tokenizer(root)
-    sample = make_sampler(model, config["condition_scale"])
+    sample = make_sampler(
+        model,
+        config["condition_scale"],
+        use_checkpoint_defaults=use_checkpoint_defaults,
+    )
     bart = Bart(root)
     vqgan = VQGAN(decoder)
 
