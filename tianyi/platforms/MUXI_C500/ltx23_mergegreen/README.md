@@ -17,6 +17,15 @@ tianyi/platforms/MUXI_C500/ltx23_mergegreen/run.sh --video /outputs/input.mp4 \
   --output /outputs/mergegreen.mp4
 ```
 
+## Evaluation
+
 The [VC-Bench evaluation](../../../../evaluation/vcbench_transition/README.md)
 downloads the five source videos and measures RGB changes across the
 generated frames and the two joins.
+
+```sh
+export TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/av-17.1:/opt/tianyi/transformers-4.57:/opt/tianyi/comfyui-0.37:/opt/tianyi/comfyui
+bash scripts/run_muxic500.sh -m evaluation.vcbench_transition.evaluate_MUXIC500 \
+  --output /outputs/ltx23_mergegreen
+```
