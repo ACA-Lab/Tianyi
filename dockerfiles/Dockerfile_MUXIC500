@@ -1128,6 +1128,7 @@ RUN \
     --mount=type=bind,source=rolling-forcing-seed.patch,target=/build-context/rolling-forcing-seed.patch \
     --mount=type=bind,source=fastvideo-MUXIC500.patch,target=/build-context/fastvideo-MUXIC500.patch \
     --mount=type=bind,source=lightx2v-muxic500-optional-triton.patch,target=/build-context/lightx2v-muxic500-optional-triton.patch \
+    --mount=type=bind,source=lightx2v-distill-runner.patch,target=/build-context/lightx2v-distill-runner.patch \
     --mount=type=bind,source=lightx2v-causal-optional-imports.patch,target=/build-context/lightx2v-causal-optional-imports.patch \
     --mount=type=bind,source=phantom-a100.patch,target=/build-context/phantom-a100.patch \
     --mount=type=bind,source=ati-a100.patch,target=/build-context/ati-a100.patch <<'INSTALL'
@@ -1279,6 +1280,14 @@ cp -a /build-context/video-sources.env /build-context/lightx2v-muxic500-optional
         "$root/lightx2v/attentions/distributed/ring/wrap.py" \
     && ln -s /opt/tianyi/lightx2v-wan22-runtime/imageio /opt/tianyi/lightx2v-wan22-runtime/imageio_ffmpeg "$root/" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" easydict==1.13 ) &&
+( . /build-context/video-sources.env \
+    && root=/opt/tianyi/lightx-distill \
+    && source="LightX2V-$LIGHTX_DISTILL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_DISTILL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/lightx2v" "$source/README.md" \
+    && patch --fuzz=0 -d "$root" -p1 < /build-context/lightx2v-distill-runner.patch \
+    && sed -i '/^from [.]svg_attn import SvgAttnWeight$/d' "$root/lightx2v/common/ops/attn/__init__.py" ) &&
 ( root=/opt/tianyi/lightx2v-dmd2 \
     && source="LightX2V-$LIGHTX_DMD2_REVISION" \
     && mkdir -p "$root" \

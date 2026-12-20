@@ -594,6 +594,15 @@ run scored 0.663072 on this 16-dimension proxy. [FastHunyuan inference](../../ti
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fast_hunyuan
 ```
 
+[LightX2V Wan2.1 14B StepDistill-CfgDistill](../../tianyi/platforms/MUXI_C500/lightx2v_wan21_cfg_distill/README.md)
+uses the 15 fixed prompts and seeds 42–56. The CPU evaluator checks for 81 frames
+per clip and averages all 16 VBench dimensions. The archived scores were
+**0.692545** on C500 and **0.707477** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model lightx2v_wan21_cfg_distill
+```
+
 Wan2.1 T2V LightX2V Step Distill uses the same 15 prompts and seeds,
 81 frames at 16 fps, and four DMD2 steps on C500. The archived C500 score was
 0.683502. [LightX2V inference](../../tianyi/platforms/MUXI_C500/wan21_t2v_lightx2v_distill/README.md)
