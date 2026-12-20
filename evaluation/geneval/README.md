@@ -15,13 +15,21 @@ The DDIM run scored `(77/80 + 9/20) / 2 = 0.70625` with the same 100 prompts and
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model highrise_mix
 ```
 
-To score images from a previous run, keep its `images/` directory and select the same model and coverage.
+To rescore a run in its default directory, keep the same model and prompt
+count. For paired comparisons, follow the model’s scoring instructions.
 
-```bash
+```sh
+# A100
 python3 evaluation/geneval/evaluate.py --model highrise_mix --score-only
+
+# MetaX C500
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model highrise_mix --score-only
 ```
 
-The default output directory is `outputs/<model>/geneval100/`.
+| Prompts | A100 output directory | C500 output directory |
+| --- | --- | --- |
+| 100 | `outputs/<model>/geneval100/` | `outputs/<model>/geneval100_muxic500/` |
+| 553 (`--full`) | `outputs/<model>/geneval553/` | `outputs/<model>/geneval553_muxic500/` |
 
 | File | Contents |
 | --- | --- |
@@ -1367,7 +1375,11 @@ for the first 100 prompts and scores them on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl
 ~~~
 
-Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
+Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+and choose the command for your model. GenEval downloads the Mask2Former
+and OpenCLIP weights on first use.
+
+These models generate images on C500 and run the detector on the host CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_detailer_xl_lora
@@ -1406,7 +1418,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_anime_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gta5_artwork_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_2021_art
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flash_sd3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model japanese_stable_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lykon_anylora
@@ -1414,7 +1425,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelcascade128
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_test01
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_3_5_medium_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_perturbed_attention_guidance
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_derrida
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_skin_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model portrait_plus
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_360_diffusion
@@ -1570,10 +1580,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_union_pro_2_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_1
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelart_redmond
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model stickers_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bad_artist
@@ -1648,14 +1654,11 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model super_cereal_sdxl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_xl_3_5b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos_predict2_2b_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_2604
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_fp8
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hyper_sdxl_8step_cfg
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pcm_sdxl_normalcfg_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_little_tinies
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_refiner_0_9
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0
@@ -1711,7 +1714,20 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_full_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_fast_q4_k_m
 ```
 
-Generation uses C500. Scoring uses the same Mask2Former and OpenCLIP checkpoints on the host CPU, with MMCV's PyTorch implementation of deformable attention. The scorer downloads the two weights on first use, and `--score-only` reuses existing generated images. Outputs are written to `outputs/<model>/geneval100_muxic500/`.
+These models use C500 for both generation and scoring. Keep the card
+available when running `--score-only`.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flash_sd3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_derrida
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_1
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelart_redmond
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stickers_redmond
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_2604
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_fp8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
+```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
 uses three cards for generation and the first card for Mask2Former scoring.
@@ -1906,6 +1922,7 @@ Add `--score-only` to reuse images in
 `outputs/stable_diffusion_3_5_large/geneval553_muxic500/`.
 
 ```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large --full
 ```
 
