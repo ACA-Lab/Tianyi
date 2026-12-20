@@ -161,6 +161,7 @@ FRAMES = {
     "raven": 81,
     "pyramid_flow_miniflux": 121,
     "pyramid_flow_sd3": 121,
+    "ziyaad_pyramid_flow_sd3": 121,
     "rolling_forcing": 81,
     "sana_video_2b_480p": 81,
     "sana_video_2b_480p_native": 81,
@@ -324,6 +325,7 @@ METRICS = {
     "raven": "vbench_macro_mean_16",
     "pyramid_flow_miniflux": "vbench_macro_mean_16",
     "pyramid_flow_sd3": "vbench_macro_mean_16",
+    "ziyaad_pyramid_flow_sd3": "vbench_macro_mean_16",
     "remade_eye_close_up": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "remade_pixar": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "sana_video_2b_480p": "vbench_macro_mean_16",
@@ -518,6 +520,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "raven",
         "pyramid_flow_miniflux",
         "pyramid_flow_sd3",
+        "ziyaad_pyramid_flow_sd3",
         "rolling_forcing",
         "sana_video_2b_480p",
         "longlive2_5b",
@@ -689,6 +692,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_t2v_a14b_native",
         "wan22_ti2v_5b_native",
         "wan22_unifiedreward_flex",
+        "ziyaad_pyramid_flow_sd3",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     if dimensions := options.get("vbench_assigned_dimensions"):

@@ -1996,3 +1996,14 @@ The evaluator generates 15 clips, checks for 81 frames per clip and averages
 ```bash
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_480p_native
 ```
+
+### Ziyaad30 Pyramid-Flow SD3 on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ziyaad_pyramid_flow_sd3/README.md#inference)
+to prepare `outputs/a100-trig.npz`. VBench uses seeds 42–56 for the 15 prompts
+and checks 121 frames per clip. The CPU judges scored 16 dimensions, with a
+mean of 0.720660 on C500 and 0.732256 on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ziyaad_pyramid_flow_sd3
+```
