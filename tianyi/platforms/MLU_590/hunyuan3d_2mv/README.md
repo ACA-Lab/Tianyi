@@ -6,8 +6,10 @@ uses FP16, 30 flow-matching steps, seed 42 and octree resolution 380.
 
 ## Inference
 
+Save the three views of the same object as `outputs/front.png`, `outputs/left.png` and `outputs/back.png`.
+
 ```sh
-bash tianyi/platforms/MLU_590/hunyuan3d_2mv/run.sh --front /inputs/front.png --left /inputs/left.png --back /inputs/back.png --output /outputs/mesh.glb
+bash tianyi/platforms/MLU_590/hunyuan3d_2mv/run.sh --front /outputs/front.png --left /outputs/left.png --back /outputs/back.png --output /outputs/mesh.glb
 ```
 
 ## Evaluation

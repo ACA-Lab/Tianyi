@@ -6,8 +6,10 @@ uses FP16, 5 flow-matching steps, seed 42 and octree resolution 380.
 
 ## Inference
 
+Save the object image as `outputs/object.png` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/hunyuan3d_2mini_turbo/run.sh --image /inputs/object.png --output /outputs/mesh.glb
+bash tianyi/platforms/MLU_590/hunyuan3d_2mini_turbo/run.sh --image /outputs/object.png --output /outputs/mesh.glb
 ```
 
 ## Evaluation

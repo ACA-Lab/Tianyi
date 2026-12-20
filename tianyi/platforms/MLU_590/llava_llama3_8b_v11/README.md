@@ -7,8 +7,10 @@ and a 512-token limit.
 
 ## Inference
 
+Save the photo to caption as `outputs/photo.jpg` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/llava_llama3_8b_v11/run.sh --image /inputs/photo.jpg --output /outputs/caption.txt
+bash tianyi/platforms/MLU_590/llava_llama3_8b_v11/run.sh --image /outputs/photo.jpg --output /outputs/caption.txt
 ```
 
 ## Evaluation

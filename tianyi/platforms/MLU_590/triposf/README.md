@@ -8,8 +8,10 @@ its surface from 819,200 sampled points with normals.
 
 ## Inference
 
+Save the source mesh as `outputs/mesh.obj` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/triposf/run.sh --mesh /inputs/mesh.obj --seed 42 --output /outputs/reconstruction.obj
+bash tianyi/platforms/MLU_590/triposf/run.sh --mesh /outputs/mesh.obj --seed 42 --output /outputs/reconstruction.obj
 ```
 
 ## Evaluation

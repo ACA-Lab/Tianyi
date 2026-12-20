@@ -7,8 +7,10 @@ RADIO and Qwen files from Hugging Face.
 
 ## Inference
 
+Save the source photo as `outputs/source.jpg` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/puffin/run.sh --image /inputs/source.jpg --output /outputs/camera.json
+bash tianyi/platforms/MLU_590/puffin/run.sh --image /outputs/source.jpg --output /outputs/camera.json
 ```
 
 ## Evaluation

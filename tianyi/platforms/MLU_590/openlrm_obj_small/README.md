@@ -7,8 +7,10 @@ OpenLRM predicts a colored mesh from one image. This entry uses the Objaverse
 
 ## Inference
 
+Save the object image as `outputs/photo.png` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/openlrm_obj_small/run.sh --image /inputs/photo.png --output /outputs/mesh.ply
+bash tianyi/platforms/MLU_590/openlrm_obj_small/run.sh --image /outputs/photo.png --output /outputs/mesh.ply
 ```
 
 ## Evaluation

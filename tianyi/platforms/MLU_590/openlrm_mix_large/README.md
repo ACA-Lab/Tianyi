@@ -6,8 +6,10 @@ OpenLRM predicts a colored mesh from one image. This entry uses the 1.1 Mix-Larg
 
 ## Inference
 
+Save the object image as `outputs/photo.png` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/openlrm_mix_large/run.sh --image /inputs/photo.png --output /outputs/mesh.ply
+bash tianyi/platforms/MLU_590/openlrm_mix_large/run.sh --image /outputs/photo.png --output /outputs/mesh.ply
 ```
 
 ## Evaluation

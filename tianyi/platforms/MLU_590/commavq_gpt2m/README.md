@@ -7,8 +7,10 @@ for that last frame. [Checkpoint](https://huggingface.co/commaai/commavq-gpt2m/t
 
 ## Inference
 
+Save the 20 JPEG frames in `outputs/front/`, numbered `00.jpg` through `19.jpg` in time order.
+
 ```sh
-bash tianyi/platforms/MLU_590/commavq_gpt2m/run.sh --frames /inputs/front/{00..19}.jpg --output /outputs/next-frame.npz
+bash tianyi/platforms/MLU_590/commavq_gpt2m/run.sh --frames /outputs/front/{00..19}.jpg --output /outputs/next-frame.npz
 ```
 
 ## Evaluation

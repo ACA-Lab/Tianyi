@@ -6,8 +6,10 @@ guidance 4. [Checkpoint](https://huggingface.co/sudo-ai/zero123plus-v1.1/tree/36
 
 ## Inference
 
+Save the reference image as `outputs/reference.png` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/zero123plus_v11/run.sh --image /inputs/reference.png --seed 42 --output /outputs/views.png
+bash tianyi/platforms/MLU_590/zero123plus_v11/run.sh --image /outputs/reference.png --seed 42 --output /outputs/views.png
 ```
 
 ## Evaluation

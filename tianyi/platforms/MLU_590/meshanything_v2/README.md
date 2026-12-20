@@ -7,8 +7,10 @@ autocast. [Checkpoint](https://huggingface.co/Yiwen-ntu/MeshAnythingV2/tree/eaa7
 
 ## Inference
 
+Save the source mesh as `outputs/input.obj` in the repository root.
+
 ```sh
-bash tianyi/platforms/MLU_590/meshanything_v2/run.sh --input /inputs/input.obj --output /outputs/simplified.obj
+bash tianyi/platforms/MLU_590/meshanything_v2/run.sh --input /outputs/input.obj --output /outputs/simplified.obj
 ```
 
 ## Evaluation
