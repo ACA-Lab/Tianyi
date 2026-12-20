@@ -6636,3 +6636,15 @@ RUN --mount=type=bind,source=linum-v2-decode-offload.patch,target=/tmp/linum-off
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         av==15.0.0 diffusers==0.36.0 peft==0.17.1 transformers==4.51.3 tokenizers==0.21.4 \
         numpy==1.26.4 sentencepiece==0.2.0 einops==0.8.2 safetensors==0.8.0 huggingface-hub==0.36.2
+
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/dfloat11.env \
+    --mount=type=bind,source=dfloat11_MLU590.patch,target=/tmp/dfloat11.patch \
+    --mount=type=bind,source=dfloat11_MLU590.mlu,target=/tmp/dfloat11.mlu \
+    . /tmp/dfloat11.env \
+    && root=/opt/tianyi/dfloat11 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/LeanModels/DFloat11/tar.gz/$DFLOAT11_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/dfloat11' '*/LICENSE' \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/dfloat11.patch \
+    && /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 /tmp/dfloat11.mlu -o "$root/decoder.so" -lcnrt \
+    && ln -s /opt/tianyi/memflow/deps/peft* "$root/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" dahuffman==0.4.2

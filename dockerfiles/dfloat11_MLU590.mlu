@@ -1,0 +1,112 @@
+// Restore BF16 weights from the DFloat11 sign, mantissa and exponent streams.
+#include <stdint.h>
+#include <cnrt.h>
+#include <bang.h>
+__mlu_global__ void dfloat_decode_nram(const uint8_t *luts, int n_luts,
+                                       const uint8_t *codes, uint64_t nbytes,
+                                       const uint8_t *sm, uint64_t n_elements,
+                                       const uint32_t *positions,
+                                       uint32_t n_positions,
+                                       const uint8_t *gaps, uint64_t n_gaps,
+                                       uint16_t *output, int32_t *status) {
+  __nram__ uint8_t table[4096];
+  __nram__ uint8_t input[4160];
+  __nram__ uint8_t signbuf[32768];
+  __nram__ uint16_t outbuf[32768];
+  if (n_luts < 2 || n_luts > 16) {
+    for (uint32_t s = taskId; s + 1 < n_positions; s += taskDim) status[s] = 6;
+    return;
+  }
+  if (n_positions < 2 || positions[0] != 0 ||
+      positions[n_positions - 1] != n_elements) {
+    for (uint32_t s = taskId; s + 1 < n_positions; s += taskDim) status[s] = 7;
+    return;
+  }
+  __memcpy(table, luts, n_luts * 256, GDRAM2NRAM);
+  for (uint32_t section = taskId; section + 1 < n_positions;
+       section += taskDim) {
+    uint32_t start = positions[section], end = positions[section + 1],
+             count = end - start;
+    if (start > end || end > n_elements || count > 32768) {
+      status[section] = 2;
+      continue;
+    }
+    uint64_t chunk = ((uint64_t)section) * 512, gb = chunk * 5, gbyte = gb >> 3;
+    unsigned goffset = gb & 7;
+    unsigned ga = gbyte < n_gaps ? gaps[gbyte] : 0,
+             gz = gbyte + 1 < n_gaps ? gaps[gbyte + 1] : 0;
+    unsigned gap = (((ga << 8) | gz) >> (11 - goffset)) & 31;
+    uint64_t origin = ((uint64_t)section) * 4096;
+    unsigned available =
+        origin < nbytes
+            ? (nbytes - origin > 4160 ? 4160 : (unsigned)(nbytes - origin))
+            : 0;
+    if (available) __memcpy(input, codes + origin, available, GDRAM2NRAM);
+    if (count) __memcpy(signbuf, sm + start, count, GDRAM2NRAM);
+    uint64_t bitpos = gap;
+    int err = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+      uint64_t byte = bitpos >> 3;
+      unsigned shift = bitpos & 7;
+      if ((byte >= available && origin + byte < nbytes) ||
+          (byte + 1 >= available && origin + byte + 1 < nbytes)) {
+        err = 5;
+        break;
+      }
+      unsigned hi = byte < available ? input[byte] : 0,
+               lo = byte + 1 < available ? input[byte + 1] : 0;
+      uint8_t ix = (uint8_t)(((hi << 8) | lo) >> (8 - shift));
+      unsigned symbol = table[ix];
+      for (unsigned depth = 1; symbol >= 240 && depth < (unsigned)(n_luts - 1);
+           ++depth) {
+        unsigned row = 256 - symbol;
+        if (row >= (unsigned)(n_luts - 1)) {
+          err = 3;
+          break;
+        }
+        uint64_t nextbit = bitpos + depth * 8;
+        byte = nextbit >> 3;
+        shift = nextbit & 7;
+        if ((byte >= available && origin + byte < nbytes) ||
+            (byte + 1 >= available && origin + byte + 1 < nbytes)) {
+          err = 5;
+          break;
+        }
+        hi = byte < available ? input[byte] : 0;
+        lo = byte + 1 < available ? input[byte + 1] : 0;
+        ix = (uint8_t)(((hi << 8) | lo) >> (8 - shift));
+        symbol = table[row * 256 + ix];
+      }
+      if (err) break;
+      unsigned length = table[(n_luts - 1) * 256 + symbol];
+      if (length == 0 || length > 32) {
+        err = 4;
+        break;
+      }
+      unsigned sv = signbuf[i];
+      outbuf[i] = ((sv & 128) << 8) | (symbol << 7) | (sv & 127);
+      bitpos += length;
+    }
+    status[section] = err;
+    if (!err && count) __memcpy(output + start, outbuf, count * 2, NRAM2GDRAM);
+  }
+}
+extern "C" int launch_dfloat_current_queue(
+    void *queue, const void *luts, int n_luts, const void *codes,
+    uint64_t nbytes, const void *sm, uint64_t n_elements, const void *positions,
+    uint32_t n_positions, const void *gaps, uint64_t n_gaps, void *output,
+    void *status) {
+  if (!queue || n_positions < 2) return -1;
+  cnrtQueue_t q = (cnrtQueue_t)queue;
+  cnrtRet_t rc;
+  cnrtDim3_t dim;
+  dim.x = n_positions > 1025 ? 1024 : n_positions - 1;
+  dim.y = 1;
+  dim.z = 1;
+  dfloat_decode_nram<<<dim, cnrtFuncTypeBlock, q>>>(
+      (const uint8_t *)luts, n_luts, (const uint8_t *)codes, nbytes,
+      (const uint8_t *)sm, n_elements, (const uint32_t *)positions, n_positions,
+      (const uint8_t *)gaps, n_gaps, (uint16_t *)output, (int32_t *)status);
+  rc = cnrtQueueSync(q);
+  return (int)rc;
+}

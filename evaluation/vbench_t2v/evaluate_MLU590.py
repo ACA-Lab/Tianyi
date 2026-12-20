@@ -258,6 +258,7 @@ RUNTIMES = {
     "wan22_kinestasis_lora": "--vbench-t2v",
     "wan22_scat_t2v": "--vbench-t2v",
     "wan22_t2v_a14b": "--vbench-t2v",
+    "wan22_t2v_a14b_dfloat11": "--vbench-t2v-eight-threads",
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
     "wan22_t2v_a14b_q4_k_m": "--vbench-t2v",
     "wan22_ti2v_5b": "--vbench-cpu",

@@ -4149,6 +4149,15 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/multitalk/bin:/usr/local/ffmpeg/bin:/usr/local/bin:/usr/bin:/bin)
         shift
         ;;
+    --wan22-dfloat11)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/diffusers037:/opt/tianyi/sana-video-native/720p:/opt/tianyi/video-encoder:/opt/tianyi/qwen-edit-lightning:/workspace)
+        shift
+        ;;
     --ltx-video-095|--wan22-unifiedreward)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
