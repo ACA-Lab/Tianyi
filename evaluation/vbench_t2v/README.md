@@ -2083,3 +2083,13 @@ and 0.703152 on A100.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model allegro_t2v_40x720p
 ```
+
+### NOVA D48W1024 OSP480 on MetaX C500
+
+Follow the [NOVA setup](../../tianyi/platforms/MUXI_C500/nova_d48w1024_osp480/README.md#inference)
+to prepare the shared sine table. The evaluator generates 15 clips of 33 frames
+at 768 × 480 and 12 fps, then scores all 16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nova_d48w1024_osp480
+```
