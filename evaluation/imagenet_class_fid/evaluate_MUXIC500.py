@@ -18,6 +18,7 @@ def main():
             "facm_stage2",
             "mar_base",
             "pixeldit_xl_imagenet256",
+            "rit_xl",
             "sit_redi_xl2",
             "sit_xl_internal_guidance",
             "spectral_forcing_700m",

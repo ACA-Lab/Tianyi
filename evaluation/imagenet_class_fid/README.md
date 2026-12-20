@@ -61,3 +61,14 @@ Both platforms generate one image per class for labels 0, 10, …, 990 with seed
 ```sh
 python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model spectral_forcing_700m
 ```
+
+### RiT-XL/16
+
+[RiT on C500](../../tianyi/platforms/MUXI_C500/rit_xl/README.md) uses the
+same 100 labels, seeds and validation images as A100. With 32 images per
+CPU batch, Clean-FID measured **165.031811** on C500 and **163.877203**
+on A100. The corresponding KID values were 0.00339438 and 0.00502564.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model rit_xl
+```

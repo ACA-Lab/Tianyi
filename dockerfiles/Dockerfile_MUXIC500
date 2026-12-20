@@ -5908,3 +5908,13 @@ RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-BindWeave \
     && rm /tmp/bindweave-reference-latents.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/bindweave/deps \
         pyloudnorm==0.1.1 future==1.0.0
+
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/rit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lezhang7/RiT/tar.gz/$RIT_REVISION" -o /tmp/rit.tgz \
+    && tar -xzf /tmp/rit.tgz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+        '*/denoiser.py' '*/model.py' '*/rae.py' '*/rae_decoder.py' '*/util' \
+        '*/decoder_config/dinov2_small' '*/stats/RAE_DINOv2_small' '*/LICENSE' \
+    && rm /tmp/rit.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" timm==0.9.12
