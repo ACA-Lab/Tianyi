@@ -1902,6 +1902,18 @@ bash scripts/run_a100.sh a100-cu117-vbench-cpu \
 The 16-dimension mean at 832 × 480 was **0.622011** on A100 and **0.625329**
 on C500.
 
+### T2V-Turbo MS on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/t2v_turbo_ms/README.md#inference)
+to prepare `outputs/a100-trig.npz`. The runner generates 15 clips with seeds
+42–56. VBench scores all 16 frames per clip on CPU, processes background
+consistency one frame at a time and averages the 16 dimension scores.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model t2v_turbo_ms
+```
+
 ### T2V-Turbo VC2 on MetaX C500
 
 The [T2V-Turbo VC2 runner](../../tianyi/platforms/MUXI_C500/t2v_turbo_vc2/README.md)
