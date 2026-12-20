@@ -16,6 +16,13 @@ tianyi/platforms/MUXI_C500/remade_kissing/run.sh \
   --seed 42 --output /outputs/kissing.mp4
 ```
 
-The [VBench-I2V evaluation](../../../../evaluation/vbench_i2v/)
-uses fifteen fixed source images and their original captions. These captions
-measure general image-to-video quality with the adapter loaded.
+## Evaluation
+
+The [VBench-I2V evaluation](../../../../evaluation/vbench_i2v/) generates 15 clips
+with the adapter enabled and seeds 42–56.
+
+The benchmark keeps the original captions without the LoRA trigger.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_kissing
+```
