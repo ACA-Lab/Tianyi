@@ -4,7 +4,7 @@
 
 ## Inference
 
-[Build the shared C500 image and select a card](../README.md#setup). Prepare the [CPU square-root table](../pixel_art_xl/README.md#inference) once and place `a100-sqrt.bin` in `outputs/` to match A100 noise levels.
+[Build the shared C500 image and select a card](../README.md#setup). Run from the repository root.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/pvc/run.sh \

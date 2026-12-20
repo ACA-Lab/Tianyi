@@ -8,7 +8,7 @@ from transformers import CLIPTextModel
 
 from tianyi.models.pvc import infer
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500.proteus_v0_1.infer import ScheduleAlphas
+from tianyi.platforms.MUXI_C500.scaled_linear import ScheduleAlphas
 
 
 def load_pipeline(config):
