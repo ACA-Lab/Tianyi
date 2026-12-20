@@ -57,7 +57,7 @@ def exponent(x):
 
 
 def denominator(weights):
-    lanes = weights.reshape(12, 77, -1, 4, 2)
+    lanes = weights.reshape(weights.size(0), 77, -1, 4, 2)
     total = 0
     for group in lanes.split(4, dim=2):
         a, b, c, d = sum(group.transpose(2, 3).flatten(3).unbind(3)).unbind(2)
@@ -78,6 +78,11 @@ def attention(
         proj(hidden_states)[0].view(77, 12, 64).transpose(0, 1).cpu()
         for proj in (layer.q_proj, layer.k_proj, layer.v_proj)
     ]
+    context = causal_attention(query, key, value)
+    return layer.out_proj(context.to(hidden_states.device)), None
+
+
+def causal_attention(query, key, value):
     scores = products(query, F.pad(key, (0, 0, 0, 3)).transpose(1, 2))[:, :, :77]
     scores.masked_fill_(torch.ones(77, 77, dtype=torch.bool).triu(1), -torch.inf)
     # The final 13 keys can change the maximum. Rescale the first block before adding them.
@@ -92,8 +97,7 @@ def attention(
     for weights, values, out in zip(second.half(), value[:, 64:], result, strict=True):
         project(weights, F.pad(values, (0, 0, 0, 3)), out)
     total = denominator(first) * scale + denominator(second)
-    context = (result * total.reciprocal()).half().transpose(0, 1).reshape(1, 77, 768)
-    return layer.out_proj(context.to(hidden_states.device)), None
+    return (result * total.reciprocal()).half().transpose(0, 1).reshape(1, 77, -1)
 
 
 def install(encoder):
