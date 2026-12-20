@@ -11,6 +11,11 @@ from .projections import install_projections
 
 
 def load_pipeline(config):
+    # The public mirror has the same BF16 shards as the original Genmo release.
+    config["checkpoint"].update(
+        repo_id="Xhdyecwig/mochi-1-preview",
+        revision="969ac465e6fc593b3f0dd8f4b66ef58a0d49a32a",
+    )
     pipe = infer.load_pipeline(config)
     install_projections(pipe)
     return pipe
