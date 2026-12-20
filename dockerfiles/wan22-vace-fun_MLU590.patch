@@ -1,0 +1,14 @@
+--- a/videox_fun/models/__init__.py
++++ b/videox_fun/models/__init__.py
+@@ -3,0 +4 @@
++from .wan_transformer3d_vace import VaceWanTransformer3DModel
+--- a/videox_fun/pipeline/pipeline_wan2_2_vace_fun.py
++++ b/videox_fun/pipeline/pipeline_wan2_2_vace_fun.py
+@@ -750 +750 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.mlu.amp.autocast(dtype=weight_dtype), torch.mlu.device(device=device):
+--- a/videox_fun/models/wan_transformer3d_vace.py
++++ b/videox_fun/models/wan_transformer3d_vace.py
+@@ -343,2 +342,0 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
