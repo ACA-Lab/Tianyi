@@ -3,12 +3,13 @@
 from evaluation.imgedit.evaluate_MUXIC500 import main
 
 if __name__ == "__main__":
+    models = ("qwen_tryon_alpha", "klein_virtual_tryon")
     main(
-        models=("qwen_tryon_alpha",),
+        models=models,
         benchmark="fashion_tb",
         settings="fashion_tb.json",
         judge_pythonpaths={
-            "qwen_tryon_alpha": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            model: "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57"
+            for model in models
         },
-        judge_sdpa=True,
     )

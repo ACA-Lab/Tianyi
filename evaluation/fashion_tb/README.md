@@ -14,3 +14,13 @@ the original boards and edited images with the ImgEdit Judge.
 ```sh
 python3 -m evaluation.fashion_tb.evaluate_MUXIC500 --model qwen_tryon_alpha
 ```
+
+[FLUX.2 Klein virtual try-on](../../tianyi/platforms/MUXI_C500/klein_virtual_tryon/README.md)
+uses the three-reference protocol. The command downloads the same 91 photos,
+generates 50 outfits with the recorded instructions and sends each result
+to the Judge with the person, top and bottom photos. The normalized mean
+includes all 50 responses, including those with score-order warnings.
+
+```sh
+python3 -m evaluation.fashion_tb.evaluate_MUXIC500 --model klein_virtual_tryon
+```

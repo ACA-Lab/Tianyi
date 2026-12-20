@@ -260,7 +260,6 @@ def main(
     judge_pythonpaths=None,
     judge_device_map="cuda:0",
     judge_fast_processor=False,
-    judge_sdpa=False,
 ):
     output_name = benchmark if benchmark.endswith("50") else f"{benchmark}50"
     parser = argparse.ArgumentParser(
@@ -401,6 +400,7 @@ def main(
             "flux2_klein_kv_9b_fp8_edit",
             "bullerwins_kontext_gguf",
             "unsloth_qwen_image_edit_2509_gguf",
+            "klein_virtual_tryon",
             "klein_9b_consistency_lora",
             "klein_9b_migration_lora",
             "klein_refcontrol_depth",
@@ -543,7 +543,8 @@ def main(
             judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
-        if judge_sdpa or args.model in (
+        if args.model in (
+            "qwen_tryon_alpha",
             "gpt_image_edit",
             "ic_custom",
             "leon_klein_9b_matching_pose",
