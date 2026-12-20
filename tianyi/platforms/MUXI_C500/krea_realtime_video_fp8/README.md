@@ -22,9 +22,9 @@ The runner checks all 102 frames before saving the 832 × 480 clip at 24 fps.
 
 ## Evaluation
 
-[VBench T2V](../../../../evaluation/vbench_t2v/README.md) runs 15 prompts
-with seeds 42–56 and averages 16 dimension scores. Both platforms use the
-Seine sailing prompt for seed 52.
+VBench T2V averages 16 scores across 15 clips with seeds 42–56.
+For the [paired A100 comparison](../../../../evaluation/vbench_t2v/README.md#krea-realtime-video-fp8-on-metax-c500),
+both runs use the revised sailing prompt at seed 52.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video_fp8

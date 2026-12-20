@@ -1934,10 +1934,24 @@ The [two-card runner](../../tianyi/platforms/MUXI_C500/krea_realtime_video_fp8/R
 uses the revised 15-prompt set. At position 10, seed 52 uses VBench
 source index 643, a boat sailing along the Seine. Each clip contains 102
 frames at 24 fps. The CPU judges average 16 dimensions with equal weight.
-The archived scores were 0.714917 on A100 and 0.717099 on C500.
+On this set, A100 scored 0.714917 and C500 scored 0.717099.
+The [A100 default command](../../tianyi/models/krea_realtime_video_fp8/README.md)
+uses the original prompt set, which scored 0.709671.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video_fp8
+```
+
+To compare A100 on the revised set, copy `requests.jsonl` and `fixtures.json`
+from `outputs/krea_realtime_video_fp8/vbench-t2v15-muxic500/` to a separate
+directory on the A100 host. Use that directory for both commands so generation
+and scoring share the same clip IDs.
+
+```sh
+export TIANYI_OUTPUT_DIR=/path/to/krea-a100
+GPU_ID=0,1 bash tianyi/models/krea_realtime_video_fp8/run.sh --requests /outputs/requests.jsonl
+GPU_ID=0 bash scripts/run_a100.sh a100-cu117-vbench python -m evaluation.vbench_t2v._score \
+  --fixtures /outputs/fixtures.json --expected-frames 102 --framewise-background
 ```
 
 ### Arcane Jinx LTX 2.3 on MetaX C500
