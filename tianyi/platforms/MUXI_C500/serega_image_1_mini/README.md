@@ -15,5 +15,14 @@ with access, or put an authorized copy of the exact checkpoint in
 tianyi/platforms/MUXI_C500/serega_image_1_mini/run.sh --seed 42
 ```
 
+## Evaluation
+
 The [distribution evaluation](../../../../evaluation/serega_distribution/)
 generates 100 images and scores them against 13 archived Commons crops.
+
+For a local checkpoint, place the file in `outputs/serega_distribution/muxic500/`
+and add `--checkpoint /outputs/serega-image-1-mini.pt`.
+
+```sh
+python3 -m evaluation.serega_distribution.evaluate_MUXIC500
+```
