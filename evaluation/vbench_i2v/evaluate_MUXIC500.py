@@ -176,6 +176,7 @@ def main():
             "wan22_scat_i2v",
             "wan22_sprite_animation",
             "wan22_ti2v_5b_turbo_q3_k_l",
+            "drbaph_ltx23_fp8",
             "dreamx_world_5b",
             "dreamx_world_5b_cam",
             "yume_5b_720p",
@@ -197,6 +198,7 @@ def main():
             "animatelcm_i2v": 16,
             "bindweave": 81,
             "calcuis_ltxv_097_distilled_bf16": 49,
+            "drbaph_ltx23_fp8": 121,
             "dreamx_world_5b": 33,
             "dreamx_world_5b_cam": 33,
             "hunyuan_video_i2v": 33,
@@ -352,6 +354,7 @@ def main():
         "cogvideox_fun_2b_inp",
         "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
+        "drbaph_ltx23_fp8",
         "dreamx_world_5b",
         "dreamx_world_5b_cam",
         "yume_5b_720p",
@@ -404,6 +407,7 @@ def main():
             check=True,
         )
     if args.model in (
+        "drbaph_ltx23_fp8",
         "flexiact",
         "hy_omniweaving",
         "hunyuan_video_i2v",

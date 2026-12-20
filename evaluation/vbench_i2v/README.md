@@ -1586,3 +1586,14 @@ The ten-dimension mean was 0.843525 on C500 and 0.823852 on A100.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model model_hub_svd_xt
 ```
+
+### Drbaph LTX-2.3 FP8 on MetaX C500
+
+Use the [Drbaph inference setup](../../tianyi/platforms/MUXI_C500/drbaph_ltx23_fp8/README.md#inference).
+The first stage uses seeds 42–56 for the 15 reference images. The refinement
+stage always uses seed 42. CPU scoring checks 121 frames per clip and
+averages ten dimension scores. C500 scored 0.827464 and A100 scored 0.827548.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model drbaph_ltx23_fp8
+```
