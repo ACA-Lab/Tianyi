@@ -17,5 +17,13 @@ tianyi/platforms/MUXI_C500/wan22_i2v_arcshot/run.sh \
   --seed 42 --output /outputs/arcshot.mp4
 ```
 
+## Evaluation
+
 The [VBench-I2V evaluation](../../../../evaluation/vbench_i2v/) uses the
 frozen 15 image and prompt pairs and scores one clip per prompt.
+
+The evaluator encodes each clip with x264 at CRF 18 before CPU scoring.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_arcshot
+```
