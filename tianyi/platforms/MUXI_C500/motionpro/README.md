@@ -18,6 +18,13 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/motionpro/run.s
 
 ## Evaluation
 
-The [MC-Bench evaluation guide](../../../../evaluation/mcbench_mdvid/README.md)
-exports the A100 image augmentation and runs the same 15 scenes on C500.
-The MD-Vid score is the mean CoTracker trajectory error in pixels.
+MC-Bench measures trajectory error in pixels with CoTracker.
+
+On A100, [export the augmentation tensors](../../../../evaluation/mcbench_mdvid/README.md)
+for all 15 scenes. On the C500 host, point `TIANYI_OUTPUT_DIR` at that same
+directory before running the evaluator.
+
+```sh
+bash tianyi/platforms/MUXI_C500/motionpro/run.sh \
+  -m evaluation.mcbench_mdvid.evaluate_MUXIC500 --output-dir /outputs
+```
