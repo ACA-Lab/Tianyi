@@ -24,6 +24,7 @@ def main():
             "animatediff_sparsectrl_rgb",
             "animatelcm_i2v",
             "ati",
+            "bindweave",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "calcuis_ltxv_097_distilled_bf16",
             "chronoedit_14b_q3_k_s",
@@ -191,6 +192,7 @@ def main():
         config.get("vbench_i2v_expected_frames")
         or {
             "animatelcm_i2v": 16,
+            "bindweave": 81,
             "calcuis_ltxv_097_distilled_bf16": 49,
             "dreamx_world_5b": 33,
             "dreamx_world_5b_cam": 33,

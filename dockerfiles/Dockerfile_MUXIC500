@@ -5897,3 +5897,14 @@ RUN . /tmp/model-sources.env \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
     && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
     && rm /tmp/model-sources.env /tmp/deepgen-image-edit.patch
+
+ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
+COPY bindweave-reference-latents.patch /tmp/bindweave-reference-latents.patch
+RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-BindWeave \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$BINDWEAVE_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bindweave-reference-latents.patch \
+    && rm /tmp/bindweave-reference-latents.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/bindweave/deps \
+        pyloudnorm==0.1.1 future==1.0.0

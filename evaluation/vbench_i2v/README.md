@@ -422,6 +422,19 @@ conditions and computes the ten VBench-I2V dimensions on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_flf2v_q3_k_s
 ```
 
+### BindWeave 14B on C500
+
+Follow the [BindWeave setup](../../tianyi/platforms/MUXI_C500/bindweave/README.md).
+The evaluator uses 15 reference images and seeds 42–56, checks for 81 frames
+per clip and averages all ten VBench I2V dimensions on the GPU.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model bindweave
+```
+
+Scoring on each platform gave 0.739270 on A100 and 0.759739 on C500.
+Scoring both sets of clips on the same C500 gave 0.759249 and 0.759739.
+
 ### Cosmos 7B Video2World FP8 on C500
 
 The scorer checks all 49 frames for each of the 15 A100 reference conditions
