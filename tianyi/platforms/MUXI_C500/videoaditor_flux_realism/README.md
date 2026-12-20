@@ -15,7 +15,7 @@ Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 FLUX.1-dev from ModelScope and the LoRA from Hugging Face.
 
 ```sh
-bash tianyi/platforms/MUXI_C500/videoaditor_flux_realism/run.sh \
+tianyi/platforms/MUXI_C500/videoaditor_flux_realism/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
