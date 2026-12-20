@@ -102,6 +102,7 @@ def main(
         "kontext_chinese_ink",
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
+        "varedit",
         "vincie_3b",
         "icedit_normal_lora",
         "spatialedit_16b",
@@ -507,6 +508,7 @@ def main(
             "versatile_diffusion_dual_guided",
             "watermark_remover_kontext_lora",
             "sd15_inpainting",
+            "varedit",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -690,6 +692,7 @@ def main(
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
         elif args.model in (
+            "varedit",
             "qwen_2509_material_transfer",
             "boogu_image_01_edit",
             "boogu_image_01_edit_turbo",
@@ -710,6 +713,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "varedit": "/opt/tianyi/imgedit-judge",
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_instyle": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

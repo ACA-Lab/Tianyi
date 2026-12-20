@@ -1944,3 +1944,18 @@ python3 -m evaluation.imgedit.evaluate --model versatile_diffusion_dual_guided
 The A100 Judge reproduced the reference score of 0.518 and scored the
 C500 edits at 0.524. On the same images, the C500 Judge gave 0.542 and
 0.498 respectively.
+
+### VAREdit 2B on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/varedit/README.md#inference)
+to build the shared image and select a card. The evaluator downloads the
+benchmark and Judge, then runs the same 50 instructions as on A100
+with seeds 42–91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model varedit
+```
+
+The Judge uses BF16 and FlashAttention 2 on both platforms. The normalized
+mean was 0.678 on A100 and 0.656 on C500. The evaluator writes the edits,
+raw scores and metrics to `outputs/varedit/imgedit50_muxic500/`.

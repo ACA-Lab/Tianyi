@@ -5994,3 +5994,10 @@ RUN --mount=type=bind,source=qwen-material-muxic500.cpp,target=/tmp/project.cpp 
     && ln -s /opt/tianyi/diffusers-0.39-stock/diffusers /opt/tianyi/diffusers-0.39-stock/diffusers-*.dist-info \
         /opt/tianyi/qwen-edit/transformers /opt/tianyi/qwen-edit/transformers-*.dist-info "$root/" \
     && g++ -O3 -shared -fPIC -fopenmp -frounding-math -ffp-contract=off /tmp/project.cpp -o "$root/project.so"
+
+ARG VAREDIT_REVISION=31c9868853577c8640a8a348ae3f9d5e1b27d9b7
+RUN root=/opt/tianyi/varedit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/VAREdit/tar.gz/$VAREDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/infer.py' '*/infinity' '*/tools' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        timm==1.0.12 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
