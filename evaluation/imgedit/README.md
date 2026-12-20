@@ -1243,6 +1243,13 @@ uses the True V1 checkpoint and the same 25-step Euler sampler for all 50 images
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_true_v1
 ```
 
+[FLUX.2 Klein Base 9B Enhanced Details on C500](../../tianyi/platforms/MUXI_C500/klein_base_9b_enhanced_details_lora/README.md)
+uses all 50 original RGB images and instructions. The Judge mean includes all responses, including the nine C500 and ten A100 responses that violated the rubric’s score ordering.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_base_9b_enhanced_details_lora
+```
+
 [FLUX.2 Klein Base 9B Distill LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_base_9b_distill_lora/README.md)
 uses one source image per instruction and the same LoRA strength of 0.3 for all 50 edits.
 
