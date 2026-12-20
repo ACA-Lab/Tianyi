@@ -6670,3 +6670,18 @@ RUN --mount=type=bind,source=video-sources.env,target=/tmp/dfloat11.env \
     && /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 /tmp/dfloat11.mlu -o "$root/decoder.so" -lcnrt \
     && ln -s /opt/tianyi/memflow/deps/peft* "$root/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" dahuffman==0.4.2
+ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
+RUN --mount=type=bind,source=lingbot-world-comfy_MLU590.patch,target=/tmp/lingbot-world-comfy.patch \
+    root=/opt/tianyi/lingbot-world-comfy \
+    && nodes="$root/ComfyUI_Rebels_LingBotWorld" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/Rebels_LingBot-World-V2_GGUF_ComfyUI/tar.gz/$LINGBOT_WORLD_V2_COMFY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBotWorld' '*/README.md' \
+    && mv "$root/README.md" "$nodes/README.md" \
+    && cp /opt/tianyi/lingbot-world-v2/LICENSE.txt "$nodes/LICENSE-WAN.txt" \
+    && patch --fuzz=0 -d "$nodes" -p1 < /tmp/lingbot-world-comfy.patch \
+    && find "$nodes" -name '*.py' -exec sed -i 's/cuda/mlu/g' {} + \
+    && cp -a /opt/tianyi/quantstack/comfy "$root/comfy" \
+    && sed -i 's/torch.abs(relative_position)/torch.abs(relative_position.cpu()).to(relative_position.device)/' "$root/comfy/comfy/text_encoders/t5.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 ftfy==6.3.1 peft==0.17.0

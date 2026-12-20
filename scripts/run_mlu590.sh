@@ -5140,6 +5140,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/memflow/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
+    --comfy-lingbot-world)
+        root_dir=/opt/tianyi/lingbot-world-comfy
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e "TIANYI_COMFY_ROOT=$root_dir/comfy"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e "PYTHONPATH=$root_dir/comfy:$root_dir/deps:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/diffusers-036:/opt/tianyi/video-encoder:/workspace")
+        shift
+        ;;
     --comfy-lingbot)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
