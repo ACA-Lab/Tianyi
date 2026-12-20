@@ -1530,7 +1530,9 @@ cp -a /build-context/model-sources.env /tmp/ &&
     && rm -r /tmp/ecomid \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ecomid \
         facexlib==0.3.0 filterpy==1.4.5 timm==1.0.15 ftfy==6.3.1 wcwidth==0.2.13 \
-        scikit-image==0.25.2 tifffile==2025.5.10 opencv-python-headless==4.11.0.86 ) &&
+        scikit-image==0.25.2 tifffile==2025.5.10 opencv-python-headless==4.11.0.86 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/consisid-preview \
+        consisid-eva-clip==1.0.2 onnxruntime==1.19.2 onnx==1.16.2 timm==1.0.12 ) &&
 ( root=/opt/tianyi/storymaker \
     && source="StoryMaker-$STORYMAKER_REVISION" \
     && mkdir -p "$root" \
