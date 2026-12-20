@@ -7,8 +7,8 @@ static inline __m512 power_of_two(__m512 value) {
 
 // A 2 x 2 patch contains 64 BF16 values. Accumulate eight products at a time
 // with the same shared exponent and truncation as the C500 projection.
-extern "C" void project(const float* patches, const float* weights, float* output, int rows) {
-    constexpr int width = 64, channels = 512;
+template<int width, int channels>
+static void multiply(const float* patches, const float* weights, float* output, int rows) {
     const auto one = _mm512_set1_ps(1.0f);
     #pragma omp parallel for num_threads(4) schedule(static)
     for (int row = 0; row < rows; ++row) {
@@ -37,5 +37,20 @@ extern "C" void project(const float* patches, const float* weights, float* outpu
             }
             _mm512_storeu_ps(output + row * channels + col, acc);
         }
+    }
+}
+
+extern "C" void project(const float* patches, const float* weights, float* output, int rows) {
+    multiply<64, 512>(patches, weights, output, rows);
+}
+
+extern "C" void project_dancer(const float* x, const float* weights, float* output, int rows, int width) {
+    // 16, 36 and 68 input channels per pixel, packed into four-pixel patches.
+    if (width == 64) {
+        multiply<64, 5120>(x, weights, output, rows);
+    } else if (width == 256) {
+        multiply<256, 5120>(x, weights, output, rows);
+    } else {
+        multiply<384, 5120>(x, weights, output, rows);
     }
 }

@@ -5928,3 +5928,23 @@ RUN root=/opt/tianyi/joyvasa \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-muxic500.patch \
     && rm /tmp/joyvasa.tgz /tmp/joyvasa-checkpoints.patch /tmp/joyvasa-muxic500.patch
+
+ARG STEADYDANCER_REVISION=866a7219e74923d9486ab611cd981b15e5d959e5
+ARG STEADYDANCER_DWPOSE_REVISION=3dca5db79d9f9ffdd378753ddf6ec66535aace88
+COPY steadydancer-a100.patch steadydancer-dwpose.patch steadydancer-muxic500.patch /tmp/
+RUN root=/opt/tianyi/steadydancer \
+    && source="SteadyDancer-$STEADYDANCER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MCG-NJU/SteadyDancer/tar.gz/$STEADYDANCER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            "$source/LICENSE" "$source/wan/*.py" "$source/preprocess/*.py" \
+    && dwpose="https://raw.githubusercontent.com/IDEA-Research/DWPose/$STEADYDANCER_DWPOSE_REVISION" \
+    && mkdir "$root/dwpose" \
+    && curl -fsSL --retry 3 "$dwpose/LICENSE" -o "$root/dwpose/LICENSE" \
+    && for file in onnxdet.py onnxpose.py wholebody.py; do \
+        curl -fsSL --retry 3 "$dwpose/ControlNet-v1-1-nightly/annotator/dwpose/$file" -o "$root/dwpose/$file" || exit 1; \
+    done \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-a100.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-dwpose.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-muxic500.patch \
+    && rm /tmp/steadydancer-a100.patch /tmp/steadydancer-dwpose.patch /tmp/steadydancer-muxic500.patch
