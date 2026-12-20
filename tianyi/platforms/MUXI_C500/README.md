@@ -19,8 +19,9 @@ docker buildx build --builder default --load \
   -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-Use one of the following options in the shell where you run inference and
-evaluation. Check the model README for the number of cards.
+Check the model README for the number of cards. Select them in the shell
+where you run inference and evaluation. [En3D animation](en3d_animation/)
+runs on CPU and skips device selection.
 
 ### Single GPU
 
@@ -46,6 +47,16 @@ ls -l /dev/dri/by-path/*-render
 unset MUXI_RENDER_DEVICE MUXI_RENDER_DEVICES MUXI_SECOND_RENDER_DEVICE
 read -rp 'Assigned render nodes, separated by commas > ' MUXI_RENDER_DEVICES &&
   export MUXI_RENDER_DEVICES
+```
+
+If the model README calls for `MUXI_SECOND_RENDER_DEVICE`, as in
+[AnyPose](anypose/), split the two paths you entered above before running
+inference or evaluation.
+
+```bash
+IFS=, read -r MUXI_RENDER_DEVICE MUXI_SECOND_RENDER_DEVICE <<< "$MUXI_RENDER_DEVICES"
+export MUXI_RENDER_DEVICE MUXI_SECOND_RENDER_DEVICE
+unset MUXI_RENDER_DEVICES
 ```
 
 ## Inference
