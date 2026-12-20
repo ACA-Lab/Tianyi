@@ -15,6 +15,14 @@ tianyi/platforms/MUXI_C500/geoquery/run.sh --scene /outputs/kitchen_train_only \
   --depth-root /outputs/depth --output /outputs/geoquery
 ```
 
+## Evaluation
+
 The [Kitchen evaluation](../../../../evaluation/geoquery/README.md)
 downloads Mip-NeRF 360 and reconstructs depth from the same nine training
 images. It scores 35 held-out views.
+
+The evaluator writes per-view and aggregate scores to `outputs/geoquery-muxic500/`.
+
+```sh
+python3 -m evaluation.geoquery.evaluate_MUXIC500
+```
