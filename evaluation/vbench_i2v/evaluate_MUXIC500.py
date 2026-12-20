@@ -181,6 +181,7 @@ def main():
             "dreamx_world_5b",
             "dreamx_world_5b_cam",
             "yume_5b_720p",
+            "yume_i2v_540p",
             "zai_cogvideox_15_5b_i2v",
             "zai_cogvideox_5b_i2v",
         ),
@@ -255,6 +256,7 @@ def main():
             "wan22_sprite_animation": 25,
             "wan22_i2v_int8_w8a8": 17,
             "yume_5b_720p": 29,
+            "yume_i2v_540p": 32,
             "remade_matrix_shot": 33,
             "remade_muscle": 33,
             "remade_robot_face_reveal": 33,
@@ -361,6 +363,7 @@ def main():
         "dreamx_world_5b",
         "dreamx_world_5b_cam",
         "yume_5b_720p",
+        "yume_i2v_540p",
         "zai_cogvideox_15_5b_i2v",
         "zai_cogvideox_5b_i2v",
     }
@@ -432,6 +435,7 @@ def main():
         "wan21_vace_14b",
         "wan22_i2v_int8_w8a8",
         "wan21_i2v_lightx2v_distill",
+        "yume_i2v_540p",
         "zai_cogvideox_5b_i2v",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"

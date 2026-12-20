@@ -5978,3 +5978,13 @@ RUN --mount=type=bind,source=steadydancer-a100.patch,target=/tmp/steadydancer-a1
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-a100.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-dwpose.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-muxic500.patch
+
+RUN --mount=type=bind,source=yume-i2v-540p.patch,target=/tmp/yume-i2v-540p.patch \
+    root=/opt/tianyi/yume-i2v-540p && mkdir -p "$root" \
+    && source="YUME-$YUME_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" "$source/wan" "$source/hyvideo" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-i2v-540p.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 decord==0.6.0 ftfy==6.3.0 wcwidth==0.2.13 imageio==2.36.0 imageio-ffmpeg==0.5.1 \
+        tensorboard==2.18.0 tensorboard-data-server==0.7.2 absl-py==2.3.0 grpcio==1.73.0 protobuf==5.28.3

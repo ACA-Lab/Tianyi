@@ -1409,6 +1409,17 @@ Follow the [inference setup](../../tianyi/platforms/MUXI_C500/yume_5b_720p/READM
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model yume_5b_720p
 ~~~
 
+### Yume-I2V-540P on MetaX C500
+
+Follow the [three-card setup](../../tianyi/platforms/MUXI_C500/yume_i2v_540p/README.md#inference).
+The evaluator downloads the same 15 image and prompt pairs as on A100,
+uses seeds 42–56 and checks for 32 frames per clip. C500 scores all ten
+dimensions on CPU. The mean was 0.806982 on A100 and 0.807186 on C500.
+
+~~~sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model yume_i2v_540p
+~~~
+
 ### FlexiAct on MetaX C500
 
 Build the shared image and select a card using the [FlexiAct instructions](../../tianyi/platforms/MUXI_C500/flexiact/README.md). The evaluator downloads the 15 image and prompt pairs and applies the rotate action with seeds 42 through 56. It scores the 49-frame videos on CPU across all ten dimensions, including camera motion.
