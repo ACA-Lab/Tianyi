@@ -6041,6 +6041,20 @@ RUN --mount=type=bind,source=one-to-all_MLU590.patch,target=/tmp/one-to-all.patc
         numpy==1.26.4 sentencepiece==0.2.0 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
         ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1
 
+RUN --mount=type=bind,source=one-to-all-14b_MLU590.patch,target=/tmp/one-to-all-14b.patch \
+    root=/opt/tianyi/one-to-all \
+    && mkdir -p "$root/bin" \
+    && ln -s /opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 "$root/bin/ffmpeg" \
+    && cp -a "$root/video-generation" "$root/14b" \
+    && patch --fuzz=0 -d "$root/14b" -p1 < /tmp/one-to-all-14b.patch \
+    && mv "$root/14b/inference_14b.py" "$root/14b/one_to_all_author_14b.py" \
+    && cd "$root/14b/opensora" \
+    && truncate -s 0 model_variants/__init__.py encoder_variants/__init__.py vae_variants/__init__.py \
+    && sed -i -E '/^from \.(transformer_wan|transformer_wan_refextractor_2d_controlnet_last_prefix) import /!d' \
+        model_variants/wanx_diffusers_src/__init__.py \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/14b" \
+        imageio-ffmpeg==0.6.0 peft==0.17.1
+
 ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
 RUN --mount=type=bind,source=one2345_MLU590,target=/tmp/one2345 \
     root=/opt/tianyi/one2345 && mkdir -p "$root/deps" \

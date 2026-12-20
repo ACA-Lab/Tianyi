@@ -1962,6 +1962,29 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --one-to-all-14b)
+        root_ota=/opt/tianyi/one-to-all
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e PYTHONPATH="$root_ota/14b:/opt/tianyi/bernini-mlx:$root_ota/deps:/workspace"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        shift
+        ;;
+    --one-to-all-cartoon-pose|--one-to-all-cartoon-score)
+        runtime=(-e PATH=/opt/tianyi/one-to-all/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        if [ "$1" = --one-to-all-cartoon-pose ]; then
+            devices=()
+            runtime+=(-e PYTHONPATH=/opt/tianyi/one-to-all/video-generation:/opt/tianyi/one-to-all/deps:/workspace
+                -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
+        else
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-vbench
+                --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+                -e MLU_VISIBLE_DEVICES=0 -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        fi
+        shift
+        ;;
     --one-to-all-pose|--one-to-all)
         runtime=(-e PYTHONPATH=/opt/tianyi/one-to-all/video-generation:/opt/tianyi/one-to-all/deps:/workspace
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
