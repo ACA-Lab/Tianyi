@@ -1915,3 +1915,32 @@ scores each output against its source and instruction.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model deepgen_image_edit
 ```
+
+### Versatile Diffusion Dual Guided on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/versatile_diffusion_dual_guided/README.md#inference).
+ImgEdit downloads 50 images and instructions from
+[Hugging Face](https://huggingface.co/datasets/sysuyy/ImgEdit).
+Each edit uses the original RGB input and its assigned seed from 42–91.
+The Judge reports the mean rating divided by five.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model versatile_diffusion_dual_guided
+```
+
+For comparison with the A100 reference, use the same A100 Judge for both
+sets of edits. To skip local scoring, run the command above twice, first
+with `--phase prepare` and then with `--phase generate`. Copy the entire
+`outputs/versatile_diffusion_dual_guided/imgedit50_muxic500` directory to
+the same location on the A100 host. Score the C500 edits there, then run
+the A100 benchmark.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/versatile_diffusion_dual_guided/imgedit50_muxic500" \
+  bash scripts/run_a100.sh a100-cu124-imgedit-eval python -m evaluation.imgedit._judge
+python3 -m evaluation.imgedit.evaluate --model versatile_diffusion_dual_guided
+```
+
+The A100 Judge reproduced the reference score of 0.518 and scored the
+C500 edits at 0.524. On the same images, the C500 Judge gave 0.542 and
+0.498 respectively.
