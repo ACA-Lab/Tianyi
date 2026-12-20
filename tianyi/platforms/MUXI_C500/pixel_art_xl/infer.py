@@ -9,7 +9,7 @@ from tianyi.models.diffusion_lora import load_pipeline as load_lora
 from tianyi.models.pixel_art_xl import infer
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import clip_layer_norm
-from tianyi.platforms.MUXI_C500.proteus_v0_1.infer import ScheduleAlphas
+from tianyi.platforms.MUXI_C500.scaled_linear import ScheduleAlphas
 from tianyi.platforms.MUXI_C500.xinsir_scribble_sdxl.infer import group_norm
 
 

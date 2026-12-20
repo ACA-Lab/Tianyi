@@ -5116,7 +5116,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
 
 ### Pixel Art XL on MetaX C500
 
-Follow the [Pixel Art XL setup](../../tianyi/platforms/MUXI_C500/pixel_art_xl/README.md#inference) to prepare the Euler noise levels. Both platforms use 50 steps and guidance 7.5 for the first 100 prompts. The CPU evaluator counted 16 correct single-object images and one correct two-object image on each platform. Both scores were **0.125**.
+Follow the [Pixel Art XL setup](../../tianyi/platforms/MUXI_C500/pixel_art_xl/README.md#inference) to select a card. Both platforms use 50 Euler steps and guidance 7.5 for the first 100 prompts. The CPU evaluator counted 16 correct single-object images and one correct two-object image on each platform. Both scores were **0.125**.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_art_xl

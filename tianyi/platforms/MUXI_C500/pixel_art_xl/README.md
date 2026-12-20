@@ -4,14 +4,7 @@
 
 ## Inference
 
-[Build the shared C500 image and select a card](../README.md#setup). To match the A100 Euler noise levels, export the CPU square-root table once in the A100 environment.
-
-```sh
-bash scripts/run_a100.sh a100-cu124-py310 python3 \
-  -m tianyi.platforms.MUXI_C500.proteus_v0_1.capture_sqrt
-```
-
-Place `a100-sqrt.bin` in the C500 checkout's `outputs/` directory and run from the repository root.
+[Build the shared C500 image and select a card](../README.md#setup). Run from the repository root.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/pixel_art_xl/run.sh \
