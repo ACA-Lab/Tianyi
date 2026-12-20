@@ -557,6 +557,7 @@ def main():
             "photorealistic_fuen_v1",
             "plat_diffusion",
             "pixart_sigma_sdxlvae_t5",
+            "pixart_sigma_xl_2_1024_ms",
             "pixelcascade128",
             "pixart_lcm_xl_2_1024_ms",
             "pixart_xl_2_1024_ms",

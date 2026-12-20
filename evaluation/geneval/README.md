@@ -5216,3 +5216,14 @@ category mean of 0.81875.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model awportrait_xl
 ```
+
+### PixArt-Sigma XL/2 1024 MS on MetaX C500
+
+[PixArt-Sigma](../../tianyi/platforms/MUXI_C500/pixart_sigma_xl_2_1024_ms/README.md)
+generates one image per prompt. The CPU detector accepted 79 of 80
+single-object images and 13 of 20 two-object images. All 100 decisions
+matched the A100 results.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_xl_2_1024_ms
+```
