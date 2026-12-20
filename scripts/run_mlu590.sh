@@ -1312,6 +1312,16 @@ case "${1:-}" in
             -e PYTHONPATH="$root_dreamx:$root_dreamx/deps:/workspace")
         shift
         ;;
+    --omniavatar)
+        source_dir=/opt/tianyi/omniavatar
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e NUMBA_CACHE_DIR=/tmp/numba -e OMNIAVATAR_SOURCE="$source_dir"
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH="$source_dir:/opt/tianyi/longcat-avatar/deps:/opt/tianyi/multitalk/deps:/workspace")
+        shift
+        ;;
     --livetalk)
         livetalk=/opt/tianyi/livetalk
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
@@ -4841,9 +4851,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/wan-s2v-deps:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --wan-s2v-score)
+    --wan-s2v-score|--omniavatar-score)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
+        if [ "$1" = --omniavatar-score ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        fi
         shift
         ;;
     --comfy-wan-gguf-native)

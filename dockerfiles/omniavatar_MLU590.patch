@@ -1,0 +1,86 @@
+--- a/scripts/inference.py
++++ b/scripts/inference.py
+@@ -34,2 +34,2 @@
+-    torch.cuda.manual_seed(seed)  # 设置当前GPU
+-    torch.cuda.manual_seed_all(seed)  # 设置所有GPU
++    torch.mlu.manual_seed(seed)  # 设置当前GPU
++    torch.mlu.manual_seed_all(seed)  # 设置所有GPU
+@@ -80 +80 @@
+-        self.device = torch.device(f"cuda:{args.rank}")
++        self.device = torch.device(f"mlu:{args.rank}")
+@@ -97 +97 @@
+-            self.audio_encoder = Wav2VecModel.from_pretrained(args.wav2vec_path, local_files_only=True).to(device=self.device)
++            self.audio_encoder = Wav2VecModel.from_pretrained(args.wav2vec_path, local_files_only=True, attn_implementation="eager").to(device=self.device)
+@@ -102 +102 @@
+-            backend="nccl",
++            backend="gloo",
+@@ -105,11 +105,3 @@
+-        from xfuser.core.distributed import (initialize_model_parallel,
+-                                            init_distributed_environment)
+-        init_distributed_environment(
+-            rank=dist.get_rank(), world_size=dist.get_world_size())
+-
+-        initialize_model_parallel(
+-            sequence_parallel_degree=args.sp_size,
+-            ring_degree=1,
+-            ulysses_degree=args.sp_size,
+-        )
+-        torch.cuda.set_device(dist.get_rank())
++        if args.sp_size != 1:
++            raise ValueError("OmniAvatar on MLU590 requires sp_size=1")
++        torch.mlu.set_device(dist.get_rank())
+@@ -139 +131 @@
+-                                                device=f"cuda:{dist.get_rank()}",
++                                                device=self.device,
+@@ -209 +201 @@
+-            image = self.transform(image).unsqueeze(0).to(self.device)
++            image = self.transform(image).unsqueeze(0)
+@@ -212 +204 @@
+-            image = resize_pad(image, (h, w), select_size)
++            image = resize_pad(image, (h, w), select_size).to(self.device)
+--- a/OmniAvatar/base.py
++++ b/OmniAvatar/base.py
+@@ -121 +121 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/OmniAvatar/utils/io_utils.py
++++ b/OmniAvatar/utils/io_utils.py
+@@ -164 +164 @@
+-                cmd = f'/usr/bin/ffmpeg -i {tmp_save_path} -i {audio_path} -v quiet -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac {tmp_save_path[:-4]}_wav.mp4 -y'
++                cmd = f'ffmpeg -i {tmp_save_path} -i {audio_path} -v quiet -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac {tmp_save_path[:-4]}_wav.mp4 -y'
+--- a/OmniAvatar/utils/args_config.py
++++ b/OmniAvatar/utils/args_config.py
+@@ -68 +68 @@
+-    args.device = f'cuda:{args.local_rank}'
++    args.device = f'mlu:{args.local_rank}'
+--- a/OmniAvatar/models/wan_video_dit.py
++++ b/OmniAvatar/models/wan_video_dit.py
+@@ -10,3 +10,4 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++if args.sp_size > 1:
++    from xfuser.core.distributed import (get_sequence_parallel_rank,
++                                         get_sequence_parallel_world_size,
++                                         get_sp_group)
+@@ -94,6 +95,8 @@
+-def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++from tianyi.platforms.MLU_590.wan_rotary import phase_rotation
++
++rotate = phase_rotation()
++
++
++def rope_apply(x, freqs, num_heads):
++    heads = x.unflatten(-1, (num_heads, -1))
++    return rotate(heads, freqs).flatten(2)
+@@ -345 +341 @@
+-            sinusoidal_embedding_1d(self.freq_dim, timestep))
++            sinusoidal_embedding_1d(self.freq_dim, timestep.cpu()).to(timestep.device))
+@@ -365 +361 @@
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
