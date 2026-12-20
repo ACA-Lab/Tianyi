@@ -1555,3 +1555,15 @@ contains 81 frames at 16 fps. VBench averages all ten dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_lightx2v_distill
 ```
+
+### LTX-2.3 Character Storyboard on MetaX C500
+
+Prepare the noise table as described in the [inference guide](../../tianyi/platforms/MUXI_C500/ltx23_character_storyboard/README.md#inference).
+This evaluation uses one reference image for each of the 15 prompts.
+It scores ten VBench dimensions on the C500 and checks for 97 frames per
+video. The single-image protocol does not measure consistency across
+multiple references.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_character_storyboard
+```
