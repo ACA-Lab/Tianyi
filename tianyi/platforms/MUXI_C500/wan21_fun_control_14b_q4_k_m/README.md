@@ -26,3 +26,10 @@ bash tianyi/platforms/MUXI_C500/wan21_fun_control_14b_q4_k_m/run.sh \
 
 Run the [VBench evaluation](../../../../evaluation/wan21_fun_control_vbench/README.md)
 with the prompt used for inference.
+
+```sh
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/vbench-runtime/lib/python3.10/site-packages \
+  bash scripts/run_muxic500.sh --cpu -m evaluation.wan21_fun_control_vbench.evaluate_MUXIC500 \
+  --video /outputs/generated.webp --output /outputs/vbench_metrics.json \
+  --prompt 'A person dances on a stage, full-body view.'
+```
