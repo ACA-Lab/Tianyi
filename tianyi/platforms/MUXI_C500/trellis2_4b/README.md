@@ -14,5 +14,13 @@ tianyi/platforms/MUXI_C500/trellis2_4b/run.sh \
   --image /outputs/object.png --output /outputs/trellis2.npz
 ```
 
+## Evaluation
+
 The [GSO tableware evaluation](../../../../evaluation/gso_ovoxel/README.md)
 compares the generated surface with the reference mesh.
+
+```sh
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/trellis2:/opt/tianyi/trellis2/o-voxel:/opt/tianyi/trellis2/deps \
+  bash scripts/run_muxic500.sh -m evaluation.gso_ovoxel.evaluate_MUXIC500 \
+  --model trellis2_4b --output-dir /outputs/trellis2_4b/gso_ovoxel
+```
