@@ -1264,6 +1264,19 @@ and A100 scored 0.76678. Both scored 0.4 on camera motion.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_matrix_shot
 ```
 
+### Wan2.2 I2V A14B Lightning on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_lightning_a14b/README.md#inference)
+to build the shared image and select one card. The evaluator downloads the
+same 15 VBench images and prompts used on A100 and uses seeds 42–56.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_lightning_a14b
+```
+
+The CPU evaluator checks for 81 frames per clip and averages ten dimension
+scores. The recorded mean was 0.833124 on A100 and 0.813870 on C500.
+
 ### Wan2.2 I2V INT8 W8A8 on MetaX C500
 
 Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_int8_w8a8/README.md) for the shared image and checkpoint access.
