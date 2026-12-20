@@ -14,7 +14,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def build_pipeline(config):
     torch.set_num_threads(4)
     options = {"torch_dtype": torch.float16, "use_safetensors": True}
     controlnet = ControlNetModel.from_pretrained(**config["controlnet"], **options)
@@ -26,6 +26,11 @@ def load_pipeline(config):
         **options,
     )
     pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = build_pipeline(config)
     pipe.enable_model_cpu_offload()
     return pipe
 
