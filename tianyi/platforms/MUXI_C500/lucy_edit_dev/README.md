@@ -10,4 +10,10 @@ tianyi/platforms/MUXI_C500/lucy_edit_dev/run.sh \
   --seed 42 --output /outputs/lucy-edit.mp4
 ~~~
 
+## Evaluation
+
 The [FiVE-Bench evaluator](../../../../evaluation/fivebench/README.md) downloads the same 100 input clips and annotations used on A100. It generates edited videos on C500 and scores the preserved and edited regions on CPU.
+
+```sh
+python3 -m evaluation.fivebench.evaluate_MUXIC500
+```
