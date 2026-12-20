@@ -561,8 +561,8 @@ PhyMotion Causal Forcing generates 45 frames at 832 × 480 and 16 fps for each p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model phymotion_causal_forcing
 ~~~
 
-RollingForcing generates 81 frames at 832 × 480 and 16 fps.
-The C500 scorer uses the same 15 prompts and seeds as the A100 reference.
+RollingForcing generates 81 frames at 832 × 480 and 16 fps on C500.
+The runner uses the same 15 prompts and seeds as A100 and scores all 16 VBench dimensions on CPU.
 [RollingForcing inference](../../tianyi/platforms/MUXI_C500/rolling_forcing/README.md)
 
 ~~~sh
