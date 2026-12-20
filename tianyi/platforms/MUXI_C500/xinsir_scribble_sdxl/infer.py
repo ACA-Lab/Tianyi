@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from tianyi.models.xinsir_scribble_sdxl import infer
 from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import clip_layer_norm
-from tianyi.platforms.MUXI_C500.proteus_v0_1.infer import ScheduleAlphas
+from tianyi.platforms.MUXI_C500.scaled_linear import ScheduleAlphas
 
 
 def control_input(layer, x):
