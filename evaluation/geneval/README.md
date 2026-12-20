@@ -1982,8 +1982,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model vantage_z_image_turbo_q4
 ```
 
 [SD3.5 Large Photorealistic LoRA on C500](../../tianyi/platforms/MUXI_C500/sd35_large_photorealistic_lora/README.md)
-uses 80 single-object and 20 two-object prompts. For a matched A100 run,
-use the same LoRA mapping and BF16 settings from the C500 entry point.
+uses 80 single-object and 20 two-object prompts. The [paired A100 run](#matching-c500-sampling-on-a100)
+uses the same LoRA mapping and BF16 settings as C500.
 Both runs use CPU seeds 42–141, 960 × 1280 pixels, 24 steps, guidance 4
 and the negative prompt `(lowres, low quality, worst quality)`.
 
@@ -5071,6 +5071,7 @@ standalone A100 launchers use different defaults.
 | Model directory | Settings for the paired run |
 | --- | --- |
 | `nai_anime_v1_full` | `clip_skip=2`, 20 DDIM steps, guidance 7.5, FP16 |
+| `sd35_large_photorealistic_lora` | 960 × 1280, 24 steps, guidance 4, BF16, fused LoRA at scale 1 |
 
 After the C500 evaluation, copy `requests.jsonl` and `images/*/metadata.jsonl`
 from `outputs/<model>/geneval100_muxic500/` to a new

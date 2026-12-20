@@ -28,3 +28,6 @@ and seeds 42–141. The CPU evaluator scores one image per prompt.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_photorealistic_lora
 ```
+
+For an [A100 comparison](../../../../evaluation/geneval/README.md#matching-c500-sampling-on-a100), use the same
+entry point to fuse the LoRA and keep the 24-step settings.
