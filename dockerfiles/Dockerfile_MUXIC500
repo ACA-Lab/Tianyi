@@ -4579,6 +4579,7 @@ ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb9
 ARG LONGCAT_AVATAR_REVISION=fc778719a1785732754899116a4e1439dbfd0c56
 RUN \
     --mount=type=bind,source=chroma2-muxic500.patch,target=/build-context/chroma2-muxic500.patch \
+    --mount=type=bind,source=ltx23-crt-muxic500.patch,target=/build-context/ltx23-crt-muxic500.patch \
     --mount=type=bind,source=ltx23-fantasy-muxic500.patch,target=/build-context/ltx23-fantasy-muxic500.patch \
     --mount=type=bind,source=text2video-zero-avatar-muxic500.patch,target=/build-context/text2video-zero-avatar-muxic500.patch \
     --mount=type=bind,source=sulphur-q4-upsampler.patch,target=/build-context/sulphur-q4-upsampler.patch \
@@ -4604,6 +4605,9 @@ cp -a /build-context/chroma2-muxic500.patch /tmp/ &&
     && cp -a /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/chroma2-muxic500.patch \
     && rm /tmp/chroma2-muxic500.patch ) &&
+( root=/opt/tianyi/ltx23-crt \
+    && cp -a /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/ltx23-crt-muxic500.patch ) &&
 cp -a /build-context/ltx23-fantasy-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/ltx23-fantasy \
     && cp -a /opt/ComfyUI-0.37 "$root" \

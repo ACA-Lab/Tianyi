@@ -1148,6 +1148,17 @@ the 16 visual scores. To score A100 clips with the same settings, add
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vantage_ltx23_dev_q4
 ```
 
+### LTX-2.3 CRT Animation on C500
+
+[Prepare the rounding tables](../../tianyi/platforms/MUXI_C500/ltx23_crt_animation/README.md)
+before running the 15 frozen prompts with seeds 42–56. Each video has
+33 frames at 576 × 320 and 24 fps. The CPU scorer checks the frame count
+and averages all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_crt_animation
+```
+
 ### LTX-2.3 90s Animation on C500
 
 The workflow generates 17 frames at 576 × 320 and 24 fps for each of
