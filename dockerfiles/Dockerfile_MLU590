@@ -6623,3 +6623,16 @@ RUN --mount=type=bind,source=zoedepth-midas.patch,target=/tmp/zoedepth-midas.pat
         | tar xz -C "$root/midas" --strip-components=1 --wildcards '*/midas/*' '*/hubconf.py' '*/LICENSE' \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/zoedepth-midas.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/zoe" timm==1.0.12
+
+ARG LINUM_V2_REVISION=298b1bb9186b5b9ff60331ee44de746734a79075
+RUN --mount=type=bind,source=linum-v2-decode-offload.patch,target=/tmp/linum-offload.patch \
+    --mount=type=bind,source=linum-v2_MLU590.patch,target=/tmp/linum-mlu.patch \
+    root=/opt/tianyi/linum-v2 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Linum-AI/linum-v2/tar.gz/$LINUM_V2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/linum_v2' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/linum-offload.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/linum-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==15.0.0 diffusers==0.36.0 peft==0.17.1 transformers==4.51.3 tokenizers==0.21.4 \
+        numpy==1.26.4 sentencepiece==0.2.0 einops==0.8.2 safetensors==0.8.0 huggingface-hub==0.36.2
