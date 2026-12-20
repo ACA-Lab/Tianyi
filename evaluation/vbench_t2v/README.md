@@ -231,6 +231,12 @@ text prompt. The CPU scorer averages all 16 VBench dimensions. [Jib Down inferen
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_camera_jib_down
 ```
 
+[LTX-2 Camera Control Static](../../tianyi/platforms/MUXI_C500/ltx2_camera_static/README.md) uses the same 15 prompts and seeds 42–56 as A100. Each clip has 65 frames at 576 × 320 and 24 fps. The CPU evaluator averages all 16 dimension scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_camera_static
+```
+
 LTX 2.3 Distilled Q6_K generates 121 frames with audio at 768 × 512 and 24 fps. The GPU evaluator scores all 15 clips and extracts background embeddings one frame at a time on both platforms. [LTX 2.3 Distilled inference](../../tianyi/platforms/MUXI_C500/ltx_distilled_gguf/README.md)
 
 ```sh
