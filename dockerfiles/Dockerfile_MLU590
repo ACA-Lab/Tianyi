@@ -6385,6 +6385,12 @@ RUN --mount=type=bind,source=sana-image_MLU590.patch,target=/tmp/sana-image.patc
     && ln -s "$src/configs" "$src/tools" "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-image.patch
 
+RUN --mount=type=bind,source=sana-solver_MLU590.patch,target=/tmp/sana-solver.patch \
+    src=/opt/tianyi/sana-video-native/diffusion && root=/opt/tianyi/sana-solver \
+    && mkdir -p "$root" \
+    && cp "$src/model/dpm_solver.py" "$src/guiders/adaptive_projected_guidance.py" "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-solver.patch
+
 ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
 RUN --mount=type=bind,source=sama_MLU590.patch,target=/tmp/sama.patch \
     root=/opt/tianyi/sama \

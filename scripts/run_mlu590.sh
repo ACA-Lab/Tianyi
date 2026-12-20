@@ -5963,6 +5963,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sana-wm/compat:/opt/tianyi/sana-wm/deps:/opt/tianyi/sana-wm:/opt/tianyi/sana-video-native/deps:/workspace)
         shift
         ;;
+    --sana-1024)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e FAST=0 -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e TRITON_CACHE_DIR=/tmp/triton
+            -e PYTHONPATH=/opt/tianyi/sana-solver:/opt/tianyi/diffusers039-transformers581:/workspace)
+        shift
+        ;;
     --sana-image)
         sana_path=/opt/tianyi/sana-video-native
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"

@@ -1,0 +1,25 @@
+--- a/dpm_solver.py
++++ b/dpm_solver.py
+@@ -22,9 +22,3 @@
+
+-from ..guiders.adaptive_projected_guidance import AdaptiveProjectedGuidance
+-from .nets.sana_blocks import (
+-    PAGCFGIdentitySelfAttnProcessorLiteLA,
+-    PAGIdentitySelfAttnProcessorLiteLA,
+-    SelfAttnProcessorLiteLA,
+-    SelfAttnProcessorLiteLAReLURope,
+-)
++from adaptive_projected_guidance import AdaptiveProjectedGuidance
+
+@@ -374,3 +368,11 @@
+     """
++
++    if "PAG" in guidance_type:
++        from diffusion.model.nets.sana_blocks import (
++            PAGCFGIdentitySelfAttnProcessorLiteLA,
++            PAGIdentitySelfAttnProcessorLiteLA,
++            SelfAttnProcessorLiteLA,
++            SelfAttnProcessorLiteLAReLURope,
++        )
+
+     def get_model_input_time(t_continuous):
