@@ -1471,7 +1471,6 @@ guide to export the A100 trigonometric table to `outputs/a100-trig.npz`.
 The 16-dimension CPU mean was **0.673022** on C500 and **0.705534** on A100.
 
 ```sh
-export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_sd3
 ```
 

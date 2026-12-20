@@ -14,12 +14,14 @@ the lookup table once for all prompts and seeds.
 bash scripts/run_a100.sh a100-cu124 python3 -m tianyi.platforms.MUXI_C500.pyramid_flow_sd3.capture_trig
 ```
 
-Copy `outputs/a100-trig.npz` to the C500 host's `outputs/` directory.
+Copy `a100-trig.npz` to `outputs/` in the C500 checkout. Inference and
+evaluation share this file across models. To use a table elsewhere, set
+`TIANYI_ASSET_DIR` to its directory. The mounted table takes precedence.
+
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICE` to the assigned render node.
 
 ```sh
-export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/pyramid_flow_sd3/run.sh \
   --prompt "A person swimming in the ocean" --seed 42 --output /outputs/swimmer.mp4
 ```
@@ -29,7 +31,7 @@ uses 10 steps per stage, guidance 5 and FP32 masked attention.
 
 ## Evaluation
 
-Keep `TIANYI_ASSET_DIR` set. [VBench](../../../../evaluation/vbench_t2v/README.md)
+[VBench](../../../../evaluation/vbench_t2v/README.md)
 scores 15 clips on the CPU. The mean over 16 dimensions was **0.673022**
 on C500 and **0.705534** on A100.
 

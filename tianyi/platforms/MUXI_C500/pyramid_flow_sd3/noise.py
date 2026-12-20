@@ -1,6 +1,7 @@
 """Reproduce the A100 Box-Muller transform for C500 sampling."""
 
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -9,7 +10,10 @@ from tianyi.platforms.MUXI_C500._philox import philox_counters
 
 @lru_cache
 def trig_table(name):
-    with np.load("/assets/a100-trig.npz") as tables:
+    table = Path("/assets/a100-trig.npz")
+    if not table.is_file():
+        table = Path("/workspace/outputs/a100-trig.npz")
+    with np.load(table) as tables:
         angles, values = np.cumsum(tables[name], axis=1, dtype=np.int32)
     return angles, values.view(np.float32)
 
