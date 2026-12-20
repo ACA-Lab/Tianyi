@@ -2658,6 +2658,7 @@ RUN \
     --mount=type=bind,source=craftsman-inference.patch,target=/build-context/craftsman-inference.patch \
     --mount=type=bind,source=meshanything-inference.patch,target=/build-context/meshanything-inference.patch \
     --mount=type=bind,source=meshanything-muxic500.patch,target=/build-context/meshanything-muxic500.patch <<'INSTALL'
+python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/onnxruntime-1.20.2 onnxruntime-gpu==1.20.2 &&
 cp -a /build-context/hunyuan3d1-inference.patch /build-context/hunyuan3d1-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/hunyuan3d1 \
     && source="Hunyuan3D-1-$HUNYUAN3D1_REVISION" \
@@ -2669,7 +2670,8 @@ cp -a /build-context/hunyuan3d1-inference.patch /build-context/hunyuan3d1-muxic5
     && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1-inference.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        onnxruntime==1.20.2 jaxtyping==0.2.31 typeguard==2.13.3 \
+        jaxtyping==0.2.31 typeguard==2.13.3 \
+    && ln -s /opt/tianyi/onnxruntime-1.20.2/onnxruntime* "$root/deps/" \
     && cp -as /opt/tianyi/triposf/deps/open3d "$root/deps/" \
     && sed -i '/^import open3d.ml$/d' "$root/deps/open3d/__init__.py" \
     && rm /tmp/hunyuan3d1-inference.patch /tmp/hunyuan3d1-muxic500.patch ) &&
@@ -3855,9 +3857,10 @@ cp -a /build-context/model-sources.env /tmp/ &&
         | tar -xz -C "$root/layerstyle" --strip-components=1 --wildcards '*/py' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         blend-modes==2.2.0 facexlib==0.3.0 timm==1.0.15 ftfy==6.3.1 wcwidth==0.8.3 \
-        onnxruntime-gpu==1.20.2 prettytable==3.12.0 pillow==11.3.0 \
+        prettytable==3.12.0 pillow==11.3.0 \
         scikit-image==0.25.2 tifffile==2025.5.10 \
-        opencv-python-headless==4.9.0.80 ) &&
+        opencv-python-headless==4.9.0.80 \
+    && ln -s /opt/tianyi/onnxruntime-1.20.2/onnxruntime* "$root/deps/" ) &&
 ( mkdir -p /opt/ComfyUI-0.3.59 \
     && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V0359_REVISION" \
         | tar -xz -C /opt/ComfyUI-0.3.59 --strip-components=1 ) &&
@@ -3907,8 +3910,9 @@ cp -a /build-context/one-to-all-a100.patch /tmp/ &&
         "$code/opensora/utils/utils.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.33.0 decord==0.6.0 ftfy==6.1.1 timm==0.9.2 \
-        imageio==2.37.0 imageio-ffmpeg==0.6.0 onnxruntime==1.20.2 \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0 \
         coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+    && ln -s /opt/tianyi/onnxruntime-1.20.2/onnxruntime* "$root/deps/" \
     && rm /tmp/one-to-all-a100.patch ) &&
 ( root=/opt/tianyi/one-to-all \
     && mv "$root/video-generation/inference_14b.py" "$root/video-generation/one_to_all_author_14b.py" \
