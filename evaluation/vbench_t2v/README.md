@@ -556,6 +556,16 @@ Tune-A-Video Bear Guitar generates eight frames at 512 × 512 and 8 fps for each
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model tuneavideo_bear_guitar
 ~~~
 
+[Tune-A-VideKO Disney](../../tianyi/platforms/MUXI_C500/tuneavideko_disney/README.md)
+uses the same 15 prompts and seeds 42–56 as A100. Prepare the
+[noise table](../../tianyi/platforms/MUXI_C500/pyramid_flow_sd3/README.md#inference)
+in `outputs/` before generating the 14-frame clips. CPU scoring covers
+all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model tuneavideko_disney
+```
+
 [Tune-A-Video Redshift Man Skiing](../../tianyi/platforms/MUXI_C500/tuneavideo_redshift_man_skiing/README.md)
 generates eight frames per prompt at 512 × 512 and 8 fps. The CPU evaluator
 averages 16 VBench dimensions across the 15 clips. C500 scored 0.710101 and
