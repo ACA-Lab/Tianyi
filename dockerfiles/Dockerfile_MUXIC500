@@ -3063,6 +3063,7 @@ RUN \
     --mount=type=bind,source=followyourpose-checkpoint-path.patch,target=/build-context/followyourpose-checkpoint-path.patch \
     --mount=type=bind,source=anyflow-diffusers038.patch,target=/build-context/anyflow-diffusers038.patch \
     --mount=type=bind,source=anyflow-muxic500.patch,target=/build-context/anyflow-muxic500.patch \
+    --mount=type=bind,source=anyflow-wan-muxic500.patch,target=/build-context/anyflow-wan-muxic500.patch \
     --mount=type=bind,source=seine-output-path.patch,target=/build-context/seine-output-path.patch \
     --mount=type=bind,source=twinflow-diffusers-attention.patch,target=/build-context/twinflow-diffusers-attention.patch \
     --mount=type=bind,source=ltx097-tricks.py,target=/build-context/ltx097-tricks.py <<'INSTALL'
@@ -3187,6 +3188,9 @@ cp -a /build-context/model-sources.env /build-context/anyflow-diffusers038.patch
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "AnyFlow-$ANYFLOW_REVISION/far" "AnyFlow-$ANYFLOW_REVISION/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-diffusers038.patch \
+    && mkdir "$root/wan" \
+    && cp -a "$root/far" "$root/wan/" \
+    && patch --fuzz=0 -d "$root/wan" -p1 < /build-context/anyflow-wan-muxic500.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-muxic500.patch \
     && rm /tmp/model-sources.env /tmp/anyflow-diffusers038.patch /tmp/anyflow-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \

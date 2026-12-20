@@ -679,6 +679,16 @@ The CPU scorer checks all 15 clips.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b_q4_0
 ```
 
+[AnyFlow Wan 1.3B](../../tianyi/platforms/MUXI_C500/anyflow_wan_13b/README.md#inference)
+uses four FlowMap steps for each of the 15 prompts. Prepare the shared
+noise table before running the command. The A100 and C500 runners both
+write 81 frames at 16 fps. C500 scores the clips on CPU across all 16 dimensions.
+The 16-dimension mean was 0.686506 on A100 and 0.688532 on C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_wan_13b
+```
+
 AnyFlow FAR Wan 1.3B generates 81 frames at 832 × 480 with four FlowMap steps
 on the same 15 prompts. The scorer reports all 16 VBench dimensions.
 
