@@ -2007,3 +2007,15 @@ mean of 0.720660 on C500 and 0.732256 on A100.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ziyaad_pyramid_flow_sd3
 ```
+
+### Allegro T2V 40 × 720p on MetaX C500
+
+[Allegro](../../tianyi/platforms/MUXI_C500/allegro_t2v_40x720p/README.md)
+generates 15 clips of 40 frames each with CPU seeds 42–56. The text
+encoder receives cleaned prompts on both platforms. VBench scores the
+clips on CPU across 16 dimensions. The mean was 0.695910 on C500
+and 0.703152 on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model allegro_t2v_40x720p
+```

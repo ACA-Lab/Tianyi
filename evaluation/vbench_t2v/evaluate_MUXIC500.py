@@ -13,6 +13,7 @@ FRAMES = {
     "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
+    "allegro_t2v_40x720p": 40,
     "animatediff_lightning_8step": 16,
     "animatediff_lora_v1_5_3": 16,
     "animatediff_lora_pan_left": 16,
@@ -393,6 +394,7 @@ def write_krea_fp8_requests(output, score_only):
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
+        "allegro_t2v_40x720p",
         "animegen_t2v",
         "damo_text_to_video",
         "skyreels_v2_df_14b_540p_native",
@@ -692,6 +694,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_t2v_a14b_native",
         "wan22_ti2v_5b_native",
         "wan22_unifiedreward_flex",
+        "allegro_t2v_40x720p",
         "ziyaad_pyramid_flow_sd3",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
