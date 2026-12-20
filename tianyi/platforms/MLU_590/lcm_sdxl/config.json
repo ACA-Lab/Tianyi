@@ -1,3 +1,4 @@
 {
-  "imgedit_judge": "--imgedit-fast"
+  "imgedit_judge": "--imgedit-stock-457",
+  "imgedit_slow_image_processor": true
 }
