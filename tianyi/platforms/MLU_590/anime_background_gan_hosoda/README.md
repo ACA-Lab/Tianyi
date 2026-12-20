@@ -1,10 +1,24 @@
-# CartoonGAN Hosoda (M000064)
+# CartoonGAN Hosoda on MLU590
 
-The fixed-style generator runs in FP32. It takes the source image only and scales its longest side down to 1280 pixels when needed.
+[Hosoda](https://huggingface.co/akiyamasho/AnimeBackgroundGAN-Hosoda/tree/088b541fd09b113b286fbd032b3ed3a77f5953ca) is a CartoonGAN checkpoint that turns photos into illustrated backgrounds.
+
+## Inference
+
+Save a photo as `outputs/photo.jpg` and run from the repository root. The first run downloads `hosoda_mamoru.pth` from Hugging Face.
 
 ```bash
-bash tianyi/platforms/MLU_590/anime_background_gan_hosoda/run.sh --image /outputs/photo.jpg --output /outputs/hosoda.png
+bash tianyi/platforms/MLU_590/anime_background_gan_hosoda/run.sh \
+    --image /outputs/photo.jpg --output /outputs/hosoda.png
+```
+
+The MLU590 runs the same FP32 generator as [A100](../../../models/anime_background_gan_hosoda/README.md). Images wider or taller than 1,280 pixels are resized with Lanczos, preserving the aspect ratio.
+
+## ImgEdit
+
+```bash
 python3 evaluation/imgedit/evaluate_MLU590.py --model anime_background_gan_hosoda
 ```
 
-The archived MLU590 ImgEdit50 score was **0.354**. The Judge scores the generated image against the dataset instruction and source image.
+The [ImgEdit evaluator](../../../../evaluation/imgedit/README.md) selects 50 images from the downloaded benchmark and runs CartoonGAN on each one. Only the Judge reads the editing instructions. The normalized scores were **0.354** on MLU590 and **0.346** on A100.
+
+Results are saved to `outputs/anime_background_gan_hosoda/imgedit50-mlu590/metrics.json`.
