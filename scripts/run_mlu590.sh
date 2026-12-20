@@ -2516,6 +2516,28 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-image-native:/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --alayaworld)
+        IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
+        if [ "${#cards[@]}" -ne 4 ]; then
+            echo "AlayaWorld requires four cards" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        for rank in 0 1 2 3; do
+            ordinal=${cards[rank]}
+            if [[ ! $ordinal =~ ^(0|[1-9][0-9]*)$ || " ${cards[*]:0:rank} " == *" $ordinal "* ]]; then
+                echo "MLU_CARDS must contain four distinct card indices" >&2
+                exit 2
+            fi
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$rank"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$rank")
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TOKENIZERS_PARALLELISM=false -e ALAYA_USE_FA3=0
+            -e PYTHONPATH=/opt/tianyi/alayaworld/deps:/opt/tianyi/da3:/opt/tianyi/da3/src:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --live-avatar|--live-avatar-score)
         runtime=(--device /dev/cambricon_gdr -e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)

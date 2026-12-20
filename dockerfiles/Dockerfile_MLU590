@@ -6572,6 +6572,20 @@ RUN --mount=type=bind,source=humo-audio-import.patch,target=/tmp/humo-audio.patc
         threadpoolctl==3.6.0 msgpack==1.1.2 decorator==5.2.1 einops==0.8.2 wcwidth==0.2.13 \
         huggingface-hub==0.36.2 safetensors==0.8.0
 
+ARG ALAYAWORLD_REVISION=7e7dcfe5b82419d665ffdd458815553e459a8a39
+RUN --mount=type=bind,source=alayaworld-a100.patch,target=/tmp/alayaworld.patch \
+    --mount=type=bind,source=alayaworld_MLU590.patch,target=/tmp/alayaworld-mlu.patch \
+    root=/opt/tianyi/alayaworld \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt' \
+            '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==17.1.0 easydict==1.13 sentencepiece==0.2.2
+
 ARG RAVEN_REVISION=927255c3c7f52ff4513a456f1cfe68726f68d919
 RUN --mount=type=bind,source=raven_MLU590.patch,target=/tmp/raven.patch \
     root=/opt/tianyi/raven && source="RAVEN-$RAVEN_REVISION" \
