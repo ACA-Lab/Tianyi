@@ -5179,3 +5179,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model nucleus_image
 The CPU evaluator counted 79/80 single-object and 18/20 two-object prompts
 correct on C500. The mean of the two accuracies was **0.94375** on C500
 and **0.975** on A100.
+
+### SDXL EcomID on MetaX C500
+
+Follow the [EcomID setup](../../tianyi/platforms/MUXI_C500/ecomid_sdxl/README.md#inference).
+Each of the first 100 prompts uses the author's `21.png` and one seed from
+42 to 141. The CPU detector scores the generated images. The mean of the
+single-object and two-object scores was 0.28125 on C500 and 0.2875 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ecomid_sdxl
+```

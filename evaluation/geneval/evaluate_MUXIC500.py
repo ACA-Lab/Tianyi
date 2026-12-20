@@ -322,6 +322,7 @@ def main():
             "dreamlike_photoreal_2_0",
             "dreamshaper_xl_1_0",
             "easyfluff_v11_1",
+            "ecomid_sdxl",
             "eimis_semi_realistic",
             "hll_5b",
             "rudalle_malevich",

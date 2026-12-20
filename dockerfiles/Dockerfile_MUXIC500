@@ -1444,6 +1444,7 @@ RUN \
     --mount=type=bind,source=model-sources.env,target=/build-context/model-sources.env \
     --mount=type=bind,source=requirements-mmlu-muxic500.txt,target=/build-context/requirements-mmlu-muxic500.txt \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
+    --mount=type=bind,source=ecomid,target=/build-context/ecomid \
     --mount=type=bind,source=photomaker-v1-fuse.patch,target=/build-context/photomaker-v1-fuse.patch \
     --mount=type=bind,source=stable-animator-model-paths.patch,target=/build-context/stable-animator-model-paths.patch \
     --mount=type=bind,source=stable-animator-muxic500.patch,target=/build-context/stable-animator-muxic500.patch \
@@ -1500,6 +1501,13 @@ cp -a /build-context/model-sources.env /tmp/ &&
     && curl -fsSL --retry 3 "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" \
         | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/kolors" \
     && rm /tmp/model-sources.env ) &&
+( . /build-context/video-sources.env \
+    && cp -a /build-context/ecomid /tmp/ecomid \
+    && ECOMID_REVISION="$ECOMID_REVISION" bash /tmp/ecomid/install.sh --nodes-only \
+    && rm -r /tmp/ecomid \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ecomid \
+        facexlib==0.3.0 filterpy==1.4.5 timm==1.0.15 ftfy==6.3.1 wcwidth==0.2.13 \
+        scikit-image==0.25.2 tifffile==2025.5.10 opencv-python-headless==4.11.0.86 ) &&
 ( root=/opt/tianyi/storymaker \
     && source="StoryMaker-$STORYMAKER_REVISION" \
     && mkdir -p "$root" \
