@@ -6,7 +6,7 @@ from Hugging Face.
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
+Build the [shared C500 image](../README.md#setup)
 and set `MUXI_RENDER_DEVICE` to the assigned render node. Run from the
 repository root.
 
@@ -30,4 +30,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model complex_lineart --full
 ```
 
 Results are saved in `outputs/complex_lineart/geneval553_muxic500/`.
-Add `--score-only` to reuse the 553 images.
+Add `--score-only` to reuse the 553 images. For a
+[matched A100 comparison](../../../../evaluation/geneval/README.md#complex-lineart-on-a100-and-c500),
+use the 768 × 768 configuration on both platforms.
