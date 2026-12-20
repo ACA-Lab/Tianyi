@@ -2,14 +2,15 @@
 
 [Krea 2 ReID](https://huggingface.co/yijunwang2/krea2-reid) keeps a person's
 identity while changing the scene or clothing. It combines
-[Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) with a rank-32 LoRA
-and the [Qwen3-VL processor](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct).
+[Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo/tree/98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7) with a rank-32 LoRA
+and the [Qwen3-VL processor](https://modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct/files?Revision=0196dc7bb23f3c742616147c3254d0e4f1207787).
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
-Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+Follow the [C500 setup](../README.md#setup) and place the source photo in
+`outputs/input.jpg`. Accept the Krea 2 Turbo terms on Hugging Face and set
+`HF_TOKEN` to a read token for that account. The launcher downloads the
+base model and LoRA from Hugging Face and the processor from ModelScope.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/krea2_reid/run.sh \
