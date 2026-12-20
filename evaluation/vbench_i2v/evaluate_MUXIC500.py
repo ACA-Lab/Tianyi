@@ -144,6 +144,7 @@ def main():
             "wan21_i2v_14b_720p",
             "wan21_motion_camera_push_in",
             "wan21_flf2v_q3_k_s",
+            "wan21_vace_1_3b",
             "wan21_vace_14b",
             "wan22_i2v_arcshot",
             "wan21_fusionx_vace_fp8",
