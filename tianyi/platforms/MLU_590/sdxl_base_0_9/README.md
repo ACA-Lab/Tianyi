@@ -1,10 +1,20 @@
-# SDXL Base 0.9 (M001924)
+# SDXL Base 0.9 on MLU590
 
-The [pinned pipeline](../../../models/sdxl_base_0_9/config.json) uses FP16 with an FP32 VAE, 512 × 512, 50 Euler steps and guidance 7.5. Accept the checkpoint terms on Hugging Face and export `HF_TOKEN`.
+[SDXL Base 0.9](https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9/tree/ccb3e0a2bfc06b2c27b38c54684074972c365258) is the base text-to-image model from Stability AI’s SDXL 0.9 release. The launcher downloads the weights from Hugging Face on first use.
+
+## Inference
+
+Run from the repository root. Accept the model license on Hugging Face and sign in before downloading the weights. The pipeline uses FP16 on MLU590 and decodes images in FP32.
 
 ```bash
-bash tianyi/platforms/MLU_590/sdxl_base_0_9/run.sh --prompt 'a photo of a bench' --output /outputs/sdxl_base_0_9.png
-python3 evaluation/geneval/evaluate_MLU590.py --model sdxl_base_0_9
+bash tianyi/platforms/MLU_590/sdxl_base_0_9/run.sh \
+    --prompt 'a photo of a stone bridge' --seed 42 --output /outputs/sdxl_base_0_9/sample.png
 ```
 
-Archived MLU590 GenEval100 score **0.32500**.
+## GenEval
+
+The [settings](../../../models/sdxl_base_0_9/config.json) match the A100 benchmark at 512 × 512 with 50 Euler steps, guidance 7.5 and seeds 42–141. GenEval generates one image per prompt on MLU590 and scores all 100 images on CPU in the same Docker image. The archived [GenEval](../../../../evaluation/geneval/README.md) scores were **0.32500** on MLU590 and **0.31250** on A100.
+
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model sdxl_base_0_9
+```
