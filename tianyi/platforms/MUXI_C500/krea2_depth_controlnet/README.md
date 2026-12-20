@@ -3,15 +3,16 @@
 Krea 2 Turbo edits an image while preserving its depth structure.
 [Depth Anything V2](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf)
 estimates depth from the source. The [depth adapter](https://huggingface.co/Patil/Krea-2-depth-controlnet)
-guides [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) for eight
+guides [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo/tree/98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7) for eight
 steps with CFG 0 and mu 1.15. The C500 launcher runs the
 [A100 pipeline](../../../models/krea2_depth_controlnet/infer.py) in eager mode.
 
 ## Inference
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the assigned
-render node. Put the source photo in `outputs/source.jpg`. The launcher
-downloads the [upstream code](https://github.com/Tanmaypatil123/Krea-2-controlnet)
+Follow the [C500 setup](../README.md#setup) and put the source photo in
+`outputs/source.jpg`. Accept the Krea 2 Turbo terms on Hugging Face and set
+`HF_TOKEN` to a read token for that account. The launcher downloads the
+[upstream code](https://github.com/Tanmaypatil123/Krea-2-controlnet)
 and weights on first use.
 
 ```sh
