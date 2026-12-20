@@ -14,7 +14,7 @@ as `outputs/reference.jpg`. Copy the
 ModelScope and the image encoder and adapter from Hugging Face.
 
 ```sh
-bash tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/run.sh \
+tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/run.sh \
   --image /outputs/reference.jpg --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
