@@ -514,6 +514,15 @@ computed frame by frame. The archived scores were **0.549674** on C500 and
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_097_dev
 ```
 
+[LTX-Video 0.9.7 Distilled](../../tianyi/platforms/MUXI_C500/ltx_video_097_distilled/README.md)
+uses the same 15 prompts and seeds 42–56. Each video contains 121 frames
+at 704 × 512 and 24 fps. VBench scores the clips on the accelerator.
+The 16-dimension mean was **0.674091** on C500 and **0.699829** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_097_distilled
+```
+
 FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C500 scorer uses the same 15 prompts and seeds as A100 and averages the 16 VBench dimensions. [FastWan QAD inference](../../tianyi/platforms/MUXI_C500/fastwan_qad_1_3b/README.md)
 
 ```sh

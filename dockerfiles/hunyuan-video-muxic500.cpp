@@ -62,3 +62,19 @@ extern "C" void project_dancer(const float* x, const float* weights, float* outp
         multiply<384, 5120>(x, weights, output, rows);
     }
 }
+
+extern "C" bool project_ltx(const float* x, const float* weights, float* output,
+                            int rows, int width, int channels) {
+    if (width == 128 && channels == 4096) {
+        multiply<128, 4096>(x, weights, output, rows);
+    } else if (width == 4096 && channels == 4096) {
+        multiply<4096, 4096>(x, weights, output, rows);
+    } else if (width == 4096 && channels == 10240) {
+        multiply<4096, 10240>(x, weights, output, rows);
+    } else if (width == 10240 && channels == 4096) {
+        multiply<10240, 4096>(x, weights, output, rows);
+    } else {
+        return false;
+    }
+    return true;
+}

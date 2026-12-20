@@ -129,6 +129,7 @@ FRAMES = {
     "ltx_video_0_9_1": 161,
     "ltx_video_091": 161,
     "ltx_video_097_dev": 121,
+    "ltx_video_097_distilled": 121,
     "ltxv_arcane_style": 41,
     "ltxv_wallace_gromit": 41,
     "magictime": 16,
