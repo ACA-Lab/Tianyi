@@ -6551,3 +6551,13 @@ RUN --mount=type=bind,source=unipc-coefficients_MLU590.patch,target=/tmp/unipc-c
     schedulers=/opt/tianyi/controlnet-shuffle/diffusers/schedulers \
     && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_coefficients_mlu.py" \
     && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/unipc-coefficients_MLU590.patch
+
+RUN --mount=type=bind,source=zoedepth-midas.patch,target=/tmp/zoedepth-midas.patch \
+    root=/opt/tianyi/zoedepth \
+    && mkdir -p "$root/zoe" "$root/midas" \
+    && curl -fsSL https://codeload.github.com/isl-org/ZoeDepth/tar.gz/d87f17b2f5fdcb174cf4fb115491f4a6c60de152 \
+        | tar xz -C "$root/zoe" --strip-components=1 --wildcards '*/zoedepth/*' '*/LICENSE' \
+    && curl -fsSL https://codeload.github.com/isl-org/MiDaS/tar.gz/454597711a62eabcbf7d1e89f3fb9f569051ac9b \
+        | tar xz -C "$root/midas" --strip-components=1 --wildcards '*/midas/*' '*/hubconf.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zoedepth-midas.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/zoe" timm==1.0.12

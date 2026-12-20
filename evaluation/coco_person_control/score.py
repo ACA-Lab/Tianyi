@@ -99,7 +99,7 @@ def prepare_cases(directory, config, kind, *, device="cuda"):
         from evaluation.coco_person_control.zoe import ZoeDepth
 
         depth_map = ZoeDepth(
-            (config["sampling"]["width"], config["sampling"]["height"])
+            (config["sampling"]["width"], config["sampling"]["height"]), device
         )
     for index, (row, source) in enumerate(coco_sources(directory, records)):
         name = f"{index:03d}_{row['image_id']:012d}.png"
@@ -119,7 +119,7 @@ def prepare_cases(directory, config, kind, *, device="cuda"):
     return cases
 
 
-def main(model_package="tianyi.models", device="cuda"):
+def main(model_package="tianyi.models", device="cuda", *, condition_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -128,7 +128,9 @@ def main(model_package="tianyi.models", device="cuda"):
     model = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
     config = json.loads((model / "config.json").read_text())
     kind = config.get("condition", "canny")
-    cases = prepare_cases(args.output_dir, config, kind, device=device)
+    cases = prepare_cases(
+        args.output_dir, config, kind, device=condition_device or device
+    )
     pipe = infer.load_dpm_pipeline(config)
     for row in cases:
         request = {
