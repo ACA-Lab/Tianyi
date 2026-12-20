@@ -4941,6 +4941,7 @@ cp -a /build-context/phantom-wan-muxic500.cpp /tmp/ &&
 INSTALL
 
 ARG SD35_IPA_REVISION=1f5bb12aad717097f1d0ae884ec6c9394f775045
+ARG SELF_FORCING_REVISION=33593df3e81fa3ec10239271dd2c100facac6de1
 ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
 # Keep the long-video VAE within C500 memory by avoiding full-size copies.
 ARG SGF_REVISION=ba16e1b70d537b2b9f542efc9c6ef4cef1819d8c
@@ -4953,6 +4954,7 @@ RUN \
     --mount=type=bind,source=model-sources.env,target=/build-context/model-sources.env \
     --mount=type=bind,source=animatelcm-safetensors.patch,target=/build-context/animatelcm-safetensors.patch \
     --mount=type=bind,source=memflow-inference.patch,target=/build-context/memflow-inference.patch \
+    --mount=type=bind,source=self-forcing-a100.patch,target=/build-context/self-forcing-a100.patch \
     --mount=type=bind,source=self-gradient-forcing-muxic500.patch,target=/build-context/self-gradient-forcing-muxic500.patch \
     --mount=type=bind,source=icedit/NOTICE,target=/build-context/icedit/NOTICE \
     --mount=type=bind,source=clip-resize-muxic500.cpp,target=/build-context/clip-resize-muxic500.cpp \
@@ -5026,6 +5028,16 @@ cp -a /build-context/memflow-inference.patch /tmp/ &&
     && cp -as /opt/tianyi/transformers-4.51/transformers /usr/local/lib/python3.10/dist-packages/torchvision "$deps/" \
     && sed -i 's/from flash_attn.layers.rotary import apply_rotary_emb/apply_rotary_emb = None/' "$deps/transformers/modeling_flash_attention_utils.py" \
     && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' "$deps/torchvision/io/video.py" ) &&
+( root=/opt/tianyi/self-forcing \
+    && mkdir -p "$root" \
+    && source="Self-Forcing-$SELF_FORCING_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/guandeh17/Self-Forcing/tar.gz/$SELF_FORCING_REVISION" -o /tmp/self-forcing.tgz \
+    && tar -xzf /tmp/self-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/self-forcing-a100.patch \
+    && sed -i '/^import torch$/a import sys\ntorch.disable_flash_attn = True\nsys.modules.update(flash_attn=None, flash_attn_interface=None)' "$root/inference.py" \
+    && rm /tmp/self-forcing.tgz ) &&
 cp -a /build-context/self-gradient-forcing-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/self-gradient-forcing \
     && mkdir -p "$root" \
