@@ -515,6 +515,7 @@ def main(
         if args.model == "eimis_anime_diffusion_img2img":
             env.setdefault("TIANYI_ASSET_DIR", str(ROOT / "outputs"))
         judge_module = {
+            "qwen_2509_material_transfer": "evaluation.anyedit_material._judge_MUXIC500",
             "icedit_moe_lora": "evaluation.imgedit._icedit_MUXIC500",
             "nvidia_harmonizer": "evaluation.imgedit._harmonizer_MUXIC500",
             "deepgen_image_edit": "evaluation.imgedit._harmonizer_MUXIC500",
@@ -544,6 +545,7 @@ def main(
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
         if args.model in (
+            "qwen_2509_material_transfer",
             "qwen_tryon_alpha",
             "gpt_image_edit",
             "ic_custom",
@@ -688,6 +690,7 @@ def main(
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
         elif args.model in (
+            "qwen_2509_material_transfer",
             "boogu_image_01_edit",
             "boogu_image_01_edit_turbo",
             "nunchaku_qwen_image_edit_2509",

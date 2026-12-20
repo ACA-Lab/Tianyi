@@ -5988,3 +5988,9 @@ RUN --mount=type=bind,source=yume-i2v-540p.patch,target=/tmp/yume-i2v-540p.patch
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         easydict==1.13 decord==0.6.0 ftfy==6.3.0 wcwidth==0.2.13 imageio==2.36.0 imageio-ffmpeg==0.5.1 \
         tensorboard==2.18.0 tensorboard-data-server==0.7.2 absl-py==2.3.0 grpcio==1.73.0 protobuf==5.28.3
+
+RUN --mount=type=bind,source=qwen-material-muxic500.cpp,target=/tmp/project.cpp \
+    root=/opt/tianyi/qwen-material && mkdir -p "$root" \
+    && ln -s /opt/tianyi/diffusers-0.39-stock/diffusers /opt/tianyi/diffusers-0.39-stock/diffusers-*.dist-info \
+        /opt/tianyi/qwen-edit/transformers /opt/tianyi/qwen-edit/transformers-*.dist-info "$root/" \
+    && g++ -O3 -shared -fPIC -fopenmp -frounding-math -ffp-contract=off /tmp/project.cpp -o "$root/project.so"
