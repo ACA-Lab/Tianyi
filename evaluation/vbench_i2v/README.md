@@ -1567,3 +1567,11 @@ multiple references.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_character_storyboard
 ```
+
+### JoyVASA on MetaX C500
+
+[JoyVASA](../../tianyi/platforms/MUXI_C500/joyvasa/README.md) uses the authors' speech clip and the 15 VBench reference images. The evaluator downloads the images, generates 321 frames per clip at 512 × 512 and 25 fps, then scores the ten VBench dimensions on CPU. The archived mean was 0.718859 on C500 and 0.739025 on A100.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model joyvasa
+```

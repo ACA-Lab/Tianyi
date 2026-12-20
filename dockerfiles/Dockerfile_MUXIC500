@@ -5918,3 +5918,13 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         '*/decoder_config/dinov2_small' '*/stats/RAE_DINOv2_small' '*/LICENSE' \
     && rm /tmp/rit.tgz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" timm==0.9.12
+
+ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
+COPY joyvasa-checkpoints.patch joyvasa-muxic500.patch /tmp/
+RUN root=/opt/tianyi/joyvasa \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jdh-algo/JoyVASA/tar.gz/$JOYVASA_REVISION" -o /tmp/joyvasa.tgz \
+    && tar -xzf /tmp/joyvasa.tgz -C "$root" --strip-components=1 "JoyVASA-$JOYVASA_REVISION/src" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-muxic500.patch \
+    && rm /tmp/joyvasa.tgz /tmp/joyvasa-checkpoints.patch /tmp/joyvasa-muxic500.patch
