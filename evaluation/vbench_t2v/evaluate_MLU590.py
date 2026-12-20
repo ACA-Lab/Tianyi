@@ -205,6 +205,7 @@ RUNTIMES = {
     "sulphur_2_distilled_fp8": "--vbench-cpu",
     "trackdiffusion_ytvis": "--vbench-cpu",
     "temporal_diff": "--vbench-cpu",
+    "text2video_zero_anime": "--vbench-cpu",
     "text2video_zero_arcane": "--vbench-cpu",
     "text2video_zero_avatar": "--vbench-cpu",
     "text2video_zero_gta5": "--vbench-cpu",
