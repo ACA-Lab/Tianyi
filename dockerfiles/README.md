@@ -25,6 +25,18 @@ docker build -f dockerfiles/Dockerfile_MLU590 \
 
 The build copies the pinned Qwen Edit dependencies from `da85-main-m1532-reviewed-base:6f7636b`. Set `MLU_QWEN_EDIT_RUNTIME_IMAGE` if that Cambricon runtime has a different tag on your server.
 
+If Docker Hub is unreachable, use the same four image tags from Amazon ECR Public. Run this check from the repository root. To build the image, replace `--check` with `--load -t tianyi:mlu590-comfyui`.
+
+```bash
+docker buildx build --check -f dockerfiles/Dockerfile_MLU590 \
+  --build-arg MLU_BASE_IMAGE="$MLU_BASE_IMAGE" \
+  --build-context debian:13-slim=docker-image://public.ecr.aws/docker/library/debian:13-slim \
+  --build-context ubuntu:20.04=docker-image://public.ecr.aws/docker/library/ubuntu:20.04 \
+  --build-context ubuntu:22.04=docker-image://public.ecr.aws/docker/library/ubuntu:22.04 \
+  --build-context node:20.19.5-bullseye-slim=docker-image://public.ecr.aws/docker/library/node:20.19.5-bullseye-slim \
+  dockerfiles/
+```
+
 The MLU590 image uses the vendor's MMCV build in `/torch/venv3/pytorch_infer` for [GenEval scoring](../evaluation/geneval/README.md#mlu590). [ImgEdit scoring](../evaluation/imgedit/README.md#mlu590) uses Cambricon FlashAttention `2.7.4+mlu0.16.1.pt2.9` from the base image and its own pinned Transformers packages.
 
 [Flex.1-alpha-Redux inference](../tianyi/platforms/MLU_590/flex_1_alpha_redux/README.md) · [GenEval on MLU590](../evaluation/geneval/README.md#mlu590) · [VBench I2V on MLU590](../evaluation/vbench_i2v/README.md#mlu590)
