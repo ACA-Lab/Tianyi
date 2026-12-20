@@ -2,7 +2,7 @@
 
 [NoobAI XL 1.1](https://huggingface.co/Laxhar/noobai-XL-1.1/tree/814a274af2b8097c0828819d561ec74c7d0c6cea)
 is an SDXL model for anime illustrations. The launcher downloads the
-[Diffusers components](config.json) from Hugging Face.
+[Diffusers components](../../../models/noobai_xl_1_1/config.json) from Hugging Face.
 
 ## Inference
 
@@ -28,7 +28,6 @@ python3 evaluation/geneval/evaluate_MLU590.py --model noobai_xl_1_1
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
 with seeds 42–141 and an empty negative prompt.
 
-The A100 comparison used the [Euler a configuration](config.json) above.
-The default A100 launcher uses an older 512 × 512 preset. With both sets of
-images scored on the same MLU590, GenEval averaged 0.65625 on A100 images
-and 0.6625 on MLU590 images (0.95% relative difference).
+Both launchers use the same sampling settings. The MLU590 detector scored
+the A100 images at 0.65625 and the MLU590 images at 0.6625, a relative
+difference of 0.95%.

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from tianyi.models.text_to_image import run_cli
 
-CONFIG = Path(__file__).with_name("config.json")
+CONFIG = Path(__file__).resolve().parents[3] / "models/noobai_xl_1_1/config.json"
 
 
 def load_mlu_pipeline(config):
