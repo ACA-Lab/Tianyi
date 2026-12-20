@@ -9,4 +9,13 @@ bash tianyi/platforms/MUXI_C500/cubepart/run.sh \
   --mesh /outputs/example.glb --parts "Seat" "Steering Wheel" "Frame"
 ```
 
+## Evaluation
+
 The [PartObjaverse-Tiny evaluation](../../../../evaluation/partobjaverse_cubepart/README.md) uses an initial noise tensor captured on A100 and measures Chamfer distance across seven named parts.
+
+First [capture the initial noise on A100](../../../../evaluation/partobjaverse_cubepart/README.md#metax-c500)
+and copy `a100-initial-noise.pt` into `outputs/cubepart_eval/` on the C500 host.
+
+```sh
+python3 -m evaluation.partobjaverse_cubepart.evaluate_MUXIC500
+```
