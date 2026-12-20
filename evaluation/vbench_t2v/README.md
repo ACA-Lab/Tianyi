@@ -510,6 +510,12 @@ FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C5
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b
 ```
 
+[FastWan QAD 1.3B SA2](../../tianyi/platforms/MUXI_C500/fastwan_qad_1_3b_sa2/README.md) uses the 15 fixed prompts and seeds 42–56. Each clip has 17 frames at 24 fps. The CPU scorer processes background consistency one frame at a time and averages all 16 dimensions, including the measured scene score of zero. The BF16 SDPA proxy scored **0.710760** on C500 and **0.710062** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b_sa2
+```
+
 CogVideoX-Fun HPS2.1 generates 85-frame clips at 512 × 512 and 8 fps for the 15 frozen prompts. The archived C500 score was 0.661308. [HPS2.1 inference](../../tianyi/platforms/MUXI_C500/cogvideox_fun_v15_hps21/README.md)
 
 ~~~sh

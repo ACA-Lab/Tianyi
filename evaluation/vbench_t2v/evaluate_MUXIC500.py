@@ -62,6 +62,7 @@ FRAMES = {
     "hunyuan_video_anime_shots": 129,
     "fastwan22_ti2v_5b_fullattn": 121,
     "fastwan_qad_1_3b": 81,
+    "fastwan_qad_1_3b_sa2": 17,
     "hotshot_xl": 8,
     "helios_mid": 33,
     "hunyuan_video_diffusers": 61,
@@ -257,6 +258,7 @@ METRICS = {
     "hunyuan_musubi_heygen_6": "vbench_macro_mean_16_proxy_33f_1of5",
     "fastwan22_ti2v_5b_fullattn": "vbench_macro_mean_16",
     "fastwan_qad_1_3b": "vbench_macro_mean_16",
+    "fastwan_qad_1_3b_sa2": "vbench_macro_mean_16_proxy_15prompts_17f_3step_a100_sdpa",
     "hotshot_xl": "vbench_macro_mean_16",
     "helios_mid": "vbench_macro_mean_16",
     "hunyuan_video_diffusers": "vbench_macro_mean_16",
@@ -422,6 +424,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "fancyvideo",
         "fast_hunyuan_q4_0",
         "fastmochi_nf4",
+        "fastwan_qad_1_3b_sa2",
         "moviigen_1_1_q4_k_m",
         "followcam_redmond_wan",
         "wan22_kinestasis_lora",
@@ -648,7 +651,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
-    if model == "ltx23_distilled_nvfp4":
+    if model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "candle_ltx_video_098_2b",
