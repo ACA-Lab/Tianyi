@@ -28,14 +28,18 @@ def main():
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--xformers", action="store_true", help="Use xFormers for the A100 reference."
+    )
     args = parser.parse_args()
 
     torch.backends.cuda.matmul.allow_tf32 = False
-    transforms.Resize = partial(transforms.Resize, antialias=True)
-    BasicTransformerBlock.set_use_memory_efficient_attention_xformers = (
-        enable_spatial_attention
-    )
-    CrossAttention._memory_efficient_attention_xformers = attention
+    if not args.xformers:
+        transforms.Resize = partial(transforms.Resize, antialias=True)
+        BasicTransformerBlock.set_use_memory_efficient_attention_xformers = (
+            enable_spatial_attention
+        )
+        CrossAttention._memory_efficient_attention_xformers = attention
     set_seed(args.seed)
     pipe = load_pipeline()
     result = pipe(

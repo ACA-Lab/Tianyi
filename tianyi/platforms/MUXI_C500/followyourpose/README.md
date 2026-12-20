@@ -30,3 +30,6 @@ adjacent frames.
 ```bash
 python3 -m evaluation.followyourpose_motion.evaluate_MUXIC500
 ```
+
+Use the [32-frame A100 comparison](../../../../evaluation/followyourpose_motion/README.md#a100-comparison-at-32-frames)
+to match the C500 sampler. The standalone A100 example generates eight frames.
