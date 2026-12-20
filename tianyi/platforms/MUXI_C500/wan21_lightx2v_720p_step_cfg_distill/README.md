@@ -17,5 +17,13 @@ tianyi/platforms/MUXI_C500/wan21_lightx2v_720p_step_cfg_distill/run.sh \
   --seed 42 --output /outputs/turtle.mkv
 ```
 
+## Evaluation
+
 The [VBench-I2V evaluation](../../../../evaluation/vbench_i2v/) uses the
 same fifteen reference images, captions and seeds 42–56 on both platforms.
+
+The evaluator scores the nine-frame FFV1 clips on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_lightx2v_720p_step_cfg_distill
+```
