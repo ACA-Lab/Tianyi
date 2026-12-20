@@ -15,5 +15,14 @@ audio and images in `outputs/`. The CSV follows the
 tianyi/platforms/MUXI_C500/cointeract/run.sh --csv /outputs/demo.csv
 ```
 
+## Evaluation
+
 The [VBench demo evaluation](../../../../evaluation/cointeract_vbench/README.md)
 downloads the first author example and scores the generated video.
+
+To score a saved clip, put `000.mp4` in `outputs/cointeract/vbench-muxic500/`
+and pass `--score-only`.
+
+```sh
+python3 -m evaluation.cointeract_vbench.evaluate_MUXIC500
+```
