@@ -79,3 +79,22 @@ extern "C" void basis_mv(int rows, int width, const float *x, const float *weigh
         out[i] = sums[0];
     }
 }
+
+// Wan-Alpha reuses each 16-column tile for all tokens in a text projection.
+extern "C" void packed_mm(int batch, int rows, int width, int cols,
+                          const float *x, const float *tiles, float *out) {
+    #pragma omp parallel for collapse(2) num_threads(12) schedule(static)
+    for (int b = 0; b < batch; ++b) {
+        for (int col = 0; col < cols; col += 16) {
+            const float *tile = tiles + (b * cols + col) * width;
+            for (int i = 0; i < rows; ++i) {
+                int row = b * rows + i;
+                __m512 acc = _mm512_setzero_ps();
+                for (int k = 0; k < width; k += 8) {
+                    acc = accumulate<8, -99, false>(acc, x + row * width + k, tile + k * 16, 16);
+                }
+                _mm512_storeu_ps(out + row * cols + col, acc);
+            }
+        }
+    }
+}

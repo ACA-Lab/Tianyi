@@ -1222,6 +1222,15 @@ HPS and MPS adapters separately on the same 15 prompts. Each branch generates
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hyv_reward
 ```
 
+[Native Wan-Alpha on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_native/README.md)
+uses the same 15 prompts and seeds 42–56 as A100. After preparing the two
+lookup tables, run the command below. VBench scores the 49-frame gray-background
+previews on CPU and averages all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_native
+```
+
 [Wan-Alpha ComfyUI on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_comfy/README.md)
 renders the frozen 15 prompts as 33-frame checkerboard previews at 16 fps.
 The CPU evaluator averages the 16 VBench dimensions.

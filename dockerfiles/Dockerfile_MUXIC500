@@ -1124,6 +1124,8 @@ RUN \
     --mount=type=bind,source=morphic-frames-to-video-bf16.patch,target=/build-context/morphic-frames-to-video-bf16.patch \
     --mount=type=bind,source=live-avatar-a100.patch,target=/build-context/live-avatar-a100.patch \
     --mount=type=bind,source=live-avatar-muxic500.patch,target=/build-context/live-avatar-muxic500.patch \
+    --mount=type=bind,source=wan-alpha-merged-dit.patch,target=/build-context/wan-alpha-merged-dit.patch \
+    --mount=type=bind,source=wan-alpha-muxic500.patch,target=/build-context/wan-alpha-muxic500.patch \
     --mount=type=bind,source=wan22-lazy-device.patch,target=/build-context/wan22-lazy-device.patch \
     --mount=type=bind,source=open-sora-plan-v13.patch,target=/build-context/open-sora-plan-v13.patch \
     --mount=type=bind,source=open-sora-plan-v13-muxic500.patch,target=/build-context/open-sora-plan-v13-muxic500.patch \
@@ -1227,6 +1229,17 @@ cp -a /build-context/video-sources.env /build-context/wan22-a14b-memory.patch /t
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/liveavatar" "$source/minimal_inference" \
     && patch --fuzz=0 -p1 -d "$root" < /build-context/live-avatar-a100.patch \
     && patch --fuzz=0 -l -p1 -d "$root" < /build-context/live-avatar-muxic500.patch ) &&
+( root=/opt/tianyi/wan-alpha-v1 \
+    && revision=58044108cd4b9896c41d6149f0f2e7195feec166 \
+    && source="Wan-Alpha-$revision" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$revision" -o /tmp/wan-alpha.tgz \
+    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=2 "$source/Wan-Alpha_v1.0/wan" \
+    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan22-lazy-device.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-merged-dit.patch \
+    && patch --fuzz=0 -l -p1 -d "$root" < /build-context/wan-alpha-muxic500.patch \
+    && rm /tmp/wan-alpha.tgz ) &&
 cp -a /build-context/morphic-frames-to-video-bf16.patch /build-context/wan22-lazy-device.patch /tmp/ &&
 ( root=/opt/tianyi/morphic-frames-to-video \
     && mkdir -p "$root" \
@@ -4729,6 +4742,7 @@ RUN \
     --mount=type=bind,source=magictime/text-encoder.patch,target=/build-context/magictime/text-encoder.patch \
     --mount=type=bind,source=wan-fp8-muxic500.cpp,target=/build-context/wan-fp8-muxic500.cpp \
     --mount=type=bind,source=harmonizer-muxic500.cpp,target=/build-context/harmonizer-muxic500.cpp \
+    --mount=type=bind,source=wan-alpha-muxic500.cpp,target=/build-context/wan-alpha-muxic500.cpp \
     --mount=type=bind,source=c500-matmul.cpp,target=/build-context/c500-matmul.cpp \
     --mount=type=bind,source=f-lite.env,target=/build-context/f-lite.env \
     --mount=type=bind,source=morgenstern-t5.cpp,target=/build-context/morgenstern-t5.cpp \
@@ -4873,6 +4887,8 @@ cp -a /build-context/harmonizer-muxic500.cpp /tmp/ &&
 ( g++ -std=c++17 -O3 -fPIC -shared -fopenmp -frounding-math -ffp-contract=off \
     /tmp/harmonizer-muxic500.cpp -o /opt/tianyi/harmonizer.so \
     && rm /tmp/harmonizer-muxic500.cpp ) &&
+g++ -std=c++17 -O3 -fopenmp -fPIC -shared -mavx512f -mavx512dq -ffp-contract=off \
+    /build-context/wan-alpha-muxic500.cpp -o /opt/tianyi/wan-alpha-muxic500.so &&
 g++ -std=c++17 -O3 -fopenmp -fPIC -shared -mavx512f -mavx512dq -ffp-contract=off \
     /build-context/c500-matmul.cpp -o /opt/tianyi/c500-matmul.so &&
 ( . /build-context/f-lite.env \
