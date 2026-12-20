@@ -6005,3 +6005,8 @@ RUN root=/opt/tianyi/varedit && mkdir -p "$root" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/infer.py' '*/infinity' '*/tools' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==1.0.12 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
+
+ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
+RUN root=/opt/tianyi/svi-wan22 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/vita-epfl/Stable-Video-Infinity/tar.gz/$SVI_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE'

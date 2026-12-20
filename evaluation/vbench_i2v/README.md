@@ -39,6 +39,14 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusio
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vdo_svd_xt_1_1
 ```
 
+[SVI 2.0 on Wan2.2](../../tianyi/platforms/MUXI_C500/svi_wan22/README.md)
+uses each input image as the first frame and the reference for one 81-frame
+clip. The CPU judges evaluate all 15 clips with seeds 42–56.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model svi_wan22
+```
+
 [SVD-XT 1.1 TensorRT export on C500](../../tianyi/platforms/MUXI_C500/stable_video_diffusion_xt_tensorrt/README.md)
 uses only the 15 condition images. Each video has 25 frames at 10 fps.
 The CPU mean over ten dimensions was **0.773247** on C500. A100 scored
