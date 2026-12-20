@@ -5385,6 +5385,22 @@ RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir
     && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx23-convrot_MLU590.patch \
     && rm /tmp/int8-fast.tgz
 
+ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
+RUN --mount=type=bind,source=lingbot-fast-optional-camera.patch,target=/tmp/camera.patch \
+    --mount=type=bind,source=lingbot-fast_MLU590.patch,target=/tmp/fast.patch \
+    root=/opt/tianyi/lingbot-world \
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/camera.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" easydict==1.13 \
+    && rm -rf "$root/.git"
+
 ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
 COPY lingbot-world-v2-a100.patch lingbot-world-v2_MLU590.patch lingbot-world-v2-diffusers_MLU590.patch /tmp/
 RUN root=/opt/tianyi/lingbot-world-v2 \

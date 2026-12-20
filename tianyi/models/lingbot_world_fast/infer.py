@@ -19,9 +19,8 @@ def checkpoint_layout(root, checkpoint, base, config):
         link.symlink_to(base / name)
 
 
-def main():
+def run(start_workers, empty_cache):
     requests = read_requests(__doc__, image_conditioned=True)
-    import torch
     import torch.distributed as dist
     from huggingface_hub import snapshot_download
     from PIL import Image
@@ -31,7 +30,7 @@ def main():
     recipe = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**recipe["checkpoint"])
     base = Path(snapshot_download(**recipe["base"]))
-    rank, local_rank = init_workers()
+    rank, local_rank = start_workers()
     config = WAN_CONFIGS["i2v-A14B"]
     # The publisher selects the control adapter from the checkpoint directory name.
     with TemporaryDirectory(prefix="lingbot-world-fast-cam-") as directory:
@@ -63,9 +62,15 @@ def main():
                 save_clip(video, request["output"], config.sample_fps)
             del pipeline, video
             gc.collect()
-            torch.cuda.empty_cache()
+            empty_cache()
             dist.barrier()
     dist.destroy_process_group()
+
+
+def main():
+    import torch
+
+    run(init_workers, torch.cuda.empty_cache)
 
 
 if __name__ == "__main__":

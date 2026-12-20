@@ -6159,7 +6159,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-v2|--lingbot-world-v2-diffusers)
+    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-fast|--lingbot-world-v2|--lingbot-world-v2-diffusers)
         visible=0,1,2,3
         if [ "$1" = --lingbot-world-v2 ]; then
             visible=0,1,2,3,4
@@ -6184,7 +6184,11 @@ case "${1:-}" in
         done
         runtime=(-e MLU_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES=
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8)
-        if [ "$1" = --lingbot-world-v2-diffusers ]; then
+        if [ "$1" = --lingbot-world-fast ]; then
+            runtime+=(-e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/bernini-mlx:/workspace)
+        elif [ "$1" = --lingbot-world-v2-diffusers ]; then
             runtime+=(-e MKL_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
                 -e PYTHONPATH=/opt/tianyi/lingbot-world-v2/diffusers-fp32:/opt/tianyi/lingbot-world-v2:/opt/tianyi/hunyuan3d2/deps:/workspace)
