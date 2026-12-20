@@ -3133,6 +3133,32 @@ RUN root=/opt/tianyi/meshcoder \
         networkx==3.4.2 sympy==1.13.1 typing-extensions==4.12.2 trimesh==4.5.3 setuptools==75.8.0 \
     && rm -rf /tmp/meshcoder-pytorch3d /tmp/meshcoder_MLU590.patch
 
+ARG UP2YOU_REVISION=626ed9fb63edc095ad63336c4e8887d83069c9ab
+ARG UP2YOU_KAOLIN_REVISION=06ffb7d955ca26b608c60a9e862327c56b226921
+RUN --mount=type=bind,source=up2you-dinov2.patch,target=/tmp/up2you-dinov2.patch \
+    --mount=type=bind,source=up2you_MLU590.patch,target=/tmp/up2you_MLU590.patch \
+    --mount=type=bind,source=up2you_MLU590.cpp,target=/tmp/up2you_MLU590.cpp \
+    root=/opt/tianyi/up2you && source="UP2You-$UP2YOU_REVISION" \
+    && mkdir -p "$root/deps" /tmp/kaolin \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zcai0612/UP2You/tar.gz/$UP2YOU_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference_low_gpu.py" \
+            "$source/up2you" "$source/core" "$source/thirdparties" \
+    && cp -r /opt/tianyi/meshcoder/deps/pytorch3d "$root/deps/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/up2you-dinov2.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/up2you_MLU590.patch \
+    && g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -fPIC -shared /tmp/up2you_MLU590.cpp -o "$root/raster.so" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIAGameWorks/kaolin/tar.gz/$UP2YOU_KAOLIN_REVISION" \
+        | tar xz -C /tmp/kaolin --strip-components=1 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /tmp/kaolin-build Cython==3.0.12 \
+    && PYTHONPATH=/tmp/kaolin-build:/opt/tianyi/hunyuan3d2/deps IGNORE_TORCH_VER=1 FORCE_CUDA=0 MAX_JOBS=2 \
+        "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" /tmp/kaolin \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        peft==0.17.1 kiui==0.2.3 warp-lang==1.9.1 kornia==0.7.4 kornia-rs==0.1.14 smplx==0.1.28 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 matplotlib==3.10.9 timm==1.0.12 tifffile==2025.3.30 \
+        rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 objprint==0.3.0 varname==0.14.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/score" Pillow==11.3.0 trimesh==4.5.3 \
+    && rm -rf /tmp/kaolin /tmp/kaolin-build
+
 ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
 RUN root=/opt/tianyi/instantir \
     && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \

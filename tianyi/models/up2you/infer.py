@@ -13,7 +13,7 @@ REPO_ID = "Co2y/UP2You"
 REVISION = "10c5536bb56c28de82dc718affd002d0a9a46a52"
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -74,7 +74,7 @@ def main():
                 data_dir=str(reference),
                 output_dir=str(output),
                 dtype=torch.float16,
-                device="cuda",
+                device=device,
             )
         finally:
             os.chdir(cwd)

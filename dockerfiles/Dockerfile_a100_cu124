@@ -5471,7 +5471,7 @@ RUN root=/opt/tianyi/up2you \
     && dino="dinov2-$UP2YOU_DINOV2_REVISION" \
     && mkdir -p "$root/dinov2" \
     && curl -fsSL --retry 3 "https://codeload.github.com/zcai0612/UP2You/tar.gz/$UP2YOU_REVISION" \
-        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference_low_gpu.py" "$source/up2you" "$source/core" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference_low_gpu.py" "$source/up2you" "$source/core" "$source/thirdparties" \
     && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/dinov2/tar.gz/$UP2YOU_DINOV2_REVISION" \
         | tar xz -C "$root/dinov2" --strip-components=1 "$dino/LICENSE" "$dino/hubconf.py" "$dino/dinov2" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/up2you-dinov2.patch \

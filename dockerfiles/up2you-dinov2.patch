@@ -11,3 +11,9 @@
 +            os.environ["TIANYI_DINOV2_SOURCE"], model_name, source="local", pretrained=True
 +        )
          return model
+--- a/up2you/utils/smpl_utils/smpl_util.py
++++ b/up2you/utils/smpl_utils/smpl_util.py
+@@ -34 +33,0 @@
+-from thirdparties.pymaf.utils.imutils import uncrop
+@@ -225,0 +225 @@
++    from thirdparties.pymaf.utils.imutils import uncrop
