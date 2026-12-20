@@ -5807,8 +5807,8 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         | tar -xz -C "$root" --strip-components=1 "USO-$USO_REVISION/uso/flux" "USO-$USO_REVISION/LICENSE"
 
 ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
-COPY gamecraft-requests.patch /tmp/gamecraft-requests.patch
-RUN root=/opt/tianyi/gamecraft \
+RUN --mount=type=bind,source=gamecraft-requests.patch,target=/tmp/gamecraft-requests.patch \
+    root=/opt/tianyi/gamecraft \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan-GameCraft-1.0/tar.gz/$GAMECRAFT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 \
@@ -5816,15 +5816,15 @@ RUN root=/opt/tianyi/gamecraft \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         imageio==2.37.0 imageio-ffmpeg==0.6.0 pandas==2.3.3 pytz==2026.1.post1 tzdata==2026.1 \
         matplotlib==3.9.2 contourpy==1.3.2 cycler==0.12.1 fonttools==4.59.0 kiwisolver==1.4.8 pyparsing==3.2.3 \
-        python-dateutil==2.9.0.post0 av==15.0.0 decord==0.6.0 diffusers==0.34.0 loguru==0.7.3 transformers==4.54.1 tokenizers==0.21.4 \
-    && rm /tmp/gamecraft-requests.patch
+        python-dateutil==2.9.0.post0 av==15.0.0 decord==0.6.0 diffusers==0.34.0 loguru==0.7.3 transformers==4.54.1 tokenizers==0.21.4
 
 ARG WBENCH_NAVIGATION_REVISION=22d92e689761ba8fbf41d43c60dac6fac4e6e25c
 ARG MEGASAM_REVISION=a27b4e633c5cc0828a62ed943ef9f6505705fd3f
 ARG MEGASAM_NYSTROM_REVISION=f7e46d514577d549a8c7216e3f3dd983e83cdf1f
-COPY gamecraft-wbench.patch gamecraft-megasam.patch /tmp/
 COPY --from=gamecraft_megasam_build /opt/megasam-base /opt/megasam-base
-RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/scatter-wheels \
+RUN --mount=type=bind,source=gamecraft-wbench.patch,target=/tmp/gamecraft-wbench.patch \
+    --mount=type=bind,source=gamecraft-megasam.patch,target=/tmp/gamecraft-megasam.patch \
+    --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/scatter-wheels \
     root=/opt/tianyi/wbench \
     && megasam="$root/third_party/mega-sam" \
     && mkdir -p "$root" \
@@ -5846,12 +5846,12 @@ RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/scat
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         /tmp/scatter-wheels/torch_scatter-*.whl timm==1.0.7 imageio==2.37.0 \
         kornia==0.7.4 kornia-rs==0.1.14 matplotlib==3.9.2 \
-        contourpy==1.3.2 cycler==0.12.1 fonttools==4.59.0 kiwisolver==1.4.8 pyparsing==3.2.3 \
-    && rm /tmp/gamecraft-wbench.patch /tmp/gamecraft-megasam.patch
+        contourpy==1.3.2 cycler==0.12.1 fonttools==4.59.0 kiwisolver==1.4.8 pyparsing==3.2.3
 
 ARG WAN_DANCER_REVISION=e6c87a94ec733230dac15b924c015f6e6501e618
-COPY wan-dancer-inference.patch wan-dancer-muxic500.patch /tmp/
-RUN root=/opt/tianyi/wan-dancer \
+RUN --mount=type=bind,source=wan-dancer-inference.patch,target=/tmp/wan-dancer-inference.patch \
+    --mount=type=bind,source=wan-dancer-muxic500.patch,target=/tmp/wan-dancer-muxic500.patch \
+    root=/opt/tianyi/wan-dancer \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Wan-Video/Wan-Dancer.git \
     && git -C "$root" config extensions.partialClone origin \
@@ -5861,7 +5861,6 @@ RUN root=/opt/tianyi/wan-dancer \
     && rm -rf "$root/.git" \
     && patch --fuzz=0 -l -p1 -d "$root" < /tmp/wan-dancer-inference.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/wan-dancer-muxic500.patch \
-    && rm /tmp/wan-dancer-inference.patch /tmp/wan-dancer-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         loguru==0.7.2 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 \
         librosa==0.11.0 audioread==3.0.1 soxr==0.5.0.post1 soundfile==0.13.1 pooch==1.8.2 \
@@ -5872,8 +5871,9 @@ RUN root=/opt/tianyi/wan-dancer \
         addict==2.4.0 yapf==0.43.0 tomli==2.2.1 opencv-python-headless==4.10.0.84 ftfy==6.3.1 wcwidth==0.2.13
 
 ARG STEPVIDEO_TI2V_REVISION=27f252d14eece208fcf3d13b5faf3e048047046f
-COPY stepvideo-ti2v-a100.patch stepvideo-ti2v-muxic500.patch /tmp/
-RUN root=/opt/tianyi/stepvideo-ti2v \
+RUN --mount=type=bind,source=stepvideo-ti2v-a100.patch,target=/tmp/stepvideo-ti2v-a100.patch \
+    --mount=type=bind,source=stepvideo-ti2v-muxic500.patch,target=/tmp/stepvideo-ti2v-muxic500.patch \
+    root=/opt/tianyi/stepvideo-ti2v \
     && git init -q "$root" \
     && git -C "$root" remote add origin https://github.com/stepfun-ai/Step-Video-TI2V.git \
     && git -C "$root" sparse-checkout set --no-cone /LICENSE /api/ /stepvideo/ \
@@ -5890,8 +5890,7 @@ RUN root=/opt/tianyi/stepvideo-ti2v \
     && sed -i '/^from .runtime_state import/,$d' "$xf/core/distributed/__init__.py" \
     && printf 'from .parallel_state import get_tp_group\n' >> "$xf/core/distributed/__init__.py" \
     && truncate -s 0 "$xf/model_executor/models/__init__.py" "$root/stepvideo/text_encoder/__init__.py" \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-ti2v-muxic500.patch \
-    && rm /tmp/stepvideo-ti2v-a100.patch /tmp/stepvideo-ti2v-muxic500.patch
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-ti2v-muxic500.patch
 
 RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     --mount=type=bind,source=vincie-a100.patch,target=/tmp/vincie-a100.patch \
@@ -5918,24 +5917,23 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         parso==0.8.4 pexpect==4.9.0 prompt-toolkit==3.0.50 ptyprocess==0.7.0 pure-eval==0.2.3 pygments==2.19.1 \
         stack-data==0.6.3 traitlets==5.14.3 wcwidth==0.2.13 tabulate==0.10.0 einops==0.8.1
 
-COPY model-sources.env deepgen-image-edit.patch /tmp/
-RUN . /tmp/model-sources.env \
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=deepgen-image-edit.patch,target=/tmp/deepgen-image-edit.patch \
+    . /tmp/model-sources.env \
     && root=/opt/tianyi/deepgen && mkdir -p "$root" \
     && url="https://huggingface.co/deepgenteam/DeepGen-1.0-diffusers/resolve/$DEEPGEN_PIPELINE_REVISION" \
     && curl -fsSL --retry 3 "$url/deepgen_pipeline.py" -o "$root/deepgen_pipeline.py" \
     && curl -fsSL --retry 3 "$url/README.md" -o "$root/UPSTREAM.md" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
-    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
-    && rm /tmp/model-sources.env /tmp/deepgen-image-edit.patch
+    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch
 
 ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
-COPY bindweave-reference-latents.patch /tmp/bindweave-reference-latents.patch
-RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-BindWeave \
+RUN --mount=type=bind,source=bindweave-reference-latents.patch,target=/tmp/bindweave-reference-latents.patch \
+    root=/opt/tianyi/bindweave/plugins/ComfyUI-BindWeave \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$BINDWEAVE_WRAPPER_REVISION" \
         | tar -xz --strip-components=1 -C "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/bindweave-reference-latents.patch \
-    && rm /tmp/bindweave-reference-latents.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/bindweave/deps \
         pyloudnorm==0.1.1 future==1.0.0
 
@@ -5950,19 +5948,22 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" timm==0.9.12
 
 ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
-COPY joyvasa-checkpoints.patch joyvasa-muxic500.patch /tmp/
-RUN root=/opt/tianyi/joyvasa \
+RUN --mount=type=bind,source=joyvasa-checkpoints.patch,target=/tmp/joyvasa-checkpoints.patch \
+    --mount=type=bind,source=joyvasa-muxic500.patch,target=/tmp/joyvasa-muxic500.patch \
+    root=/opt/tianyi/joyvasa \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/jdh-algo/JoyVASA/tar.gz/$JOYVASA_REVISION" -o /tmp/joyvasa.tgz \
     && tar -xzf /tmp/joyvasa.tgz -C "$root" --strip-components=1 "JoyVASA-$JOYVASA_REVISION/src" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-muxic500.patch \
-    && rm /tmp/joyvasa.tgz /tmp/joyvasa-checkpoints.patch /tmp/joyvasa-muxic500.patch
+    && rm /tmp/joyvasa.tgz
 
 ARG STEADYDANCER_REVISION=866a7219e74923d9486ab611cd981b15e5d959e5
 ARG STEADYDANCER_DWPOSE_REVISION=3dca5db79d9f9ffdd378753ddf6ec66535aace88
-COPY steadydancer-a100.patch steadydancer-dwpose.patch steadydancer-muxic500.patch /tmp/
-RUN root=/opt/tianyi/steadydancer \
+RUN --mount=type=bind,source=steadydancer-a100.patch,target=/tmp/steadydancer-a100.patch \
+    --mount=type=bind,source=steadydancer-dwpose.patch,target=/tmp/steadydancer-dwpose.patch \
+    --mount=type=bind,source=steadydancer-muxic500.patch,target=/tmp/steadydancer-muxic500.patch \
+    root=/opt/tianyi/steadydancer \
     && source="SteadyDancer-$STEADYDANCER_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/MCG-NJU/SteadyDancer/tar.gz/$STEADYDANCER_REVISION" \
@@ -5976,5 +5977,4 @@ RUN root=/opt/tianyi/steadydancer \
     done \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-a100.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-dwpose.patch \
-    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-muxic500.patch \
-    && rm /tmp/steadydancer-a100.patch /tmp/steadydancer-dwpose.patch /tmp/steadydancer-muxic500.patch
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-muxic500.patch
