@@ -523,6 +523,7 @@ def main():
             "nitro_e",
             "nitrofusion_realism",
             "nsfw_uncensored",
+            "nucleus_image",
             "open_genmoji",
             "openfree_flux_korea_palace",
             "openfree_flux_pepe",

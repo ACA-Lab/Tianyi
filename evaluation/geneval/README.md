@@ -5165,3 +5165,17 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pvc --full
 ```
 
 With 20 DPM++ 2M Karras steps and guidance 7, A100 scored **0.192839** and C500 scored **0.188729**. The [original A100 preset](../../tianyi/models/pvc/README.md) uses 50 DDIM steps and guidance 7.5 on 100 prompts.
+
+### Nucleus-Image on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/nucleus_image/README.md#inference).
+Both platforms generate 1024 × 1024 images in BF16 with 50 flow-matching
+Euler steps and guidance 4.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nucleus_image
+```
+
+The CPU evaluator counted 79/80 single-object and 18/20 two-object prompts
+correct on C500. The mean of the two accuracies was **0.94375** on C500
+and **0.975** on A100.

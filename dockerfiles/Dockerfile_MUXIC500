@@ -4323,6 +4323,7 @@ RUN \
     --mount=type=bind,source=lingbot-world-v2-a100.patch,target=/build-context/lingbot-world-v2-a100.patch \
     --mount=type=bind,source=lumina-mgpt-inputs.patch,target=/build-context/lumina-mgpt-inputs.patch \
     --mount=type=bind,source=install-musev.sh,target=/build-context/install-musev.sh \
+    --mount=type=bind,source=nucleus-torch26.patch,target=/build-context/nucleus-torch26.patch \
     --mount=type=bind,source=musev-muxic500.patch,target=/build-context/musev-muxic500.patch \
     --mount=type=bind,source=sd35-canny-tokenizers.patch,target=/build-context/sd35-canny-tokenizers.patch \
     --mount=type=bind,source=sd35-canny-muxic500.patch,target=/build-context/sd35-canny-muxic500.patch \
@@ -4333,6 +4334,7 @@ cp -a /build-context/model-sources.env /tmp/ &&
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.41 \
         "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
         safetensors==0.6.2 \
+    && patch --fuzz=0 -d /opt/tianyi/diffusers-0.41 -p1 < /build-context/nucleus-torch26.patch \
     && rm /tmp/model-sources.env ) &&
 cp -a /build-context/vista4d-offload.patch /tmp/vista4d-offload.patch &&
 ( root=/opt/tianyi/vista4d \
