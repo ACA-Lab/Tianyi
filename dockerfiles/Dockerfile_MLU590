@@ -6059,6 +6059,14 @@ RUN --mount=type=bind,source=one-to-all-14b_MLU590.patch,target=/tmp/one-to-all-
     && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/14b" \
         imageio-ffmpeg==0.6.0 peft==0.17.1
 
+ARG WAN_MOVE_REVISION=80c58a7d2ad175fa82a4d57f79f2a1415317dcfa
+RUN --mount=type=bind,source=wan-move_MLU590.patch,target=/tmp/wan-move.patch \
+    root=/opt/tianyi/wan-move && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ali-vilab/Wan-Move/tar.gz/$WAN_MOVE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/wan' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/wan-move.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" safetensors==0.7.0
+
 ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
 RUN --mount=type=bind,source=one2345_MLU590,target=/tmp/one2345 \
     root=/opt/tianyi/one2345 && mkdir -p "$root/deps" \

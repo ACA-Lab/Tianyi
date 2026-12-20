@@ -8,7 +8,7 @@ from .wan_rotary import compile_rotation, rotate_torch
 
 
 class RotationBuffers:
-    def __init__(self, x, rows):
+    def __init__(self, x, rows, output_dtype):
         self.rows = rows
         self.down = torch.mlu.Stream(device=x.device)
         self.up = torch.mlu.Stream(device=x.device)
@@ -17,7 +17,9 @@ class RotationBuffers:
         self.pending = [False, False]
         shape = (2, rows, *x.shape[2:])
         self.inputs = torch.empty(shape, dtype=x.dtype, device="cpu", pin_memory=True)
-        self.outputs = torch.empty_like(self.inputs, pin_memory=True)
+        self.outputs = torch.empty_like(
+            self.inputs, dtype=output_dtype, pin_memory=True
+        )
 
     def download(self, x, slot, start):
         block = x[0, start : start + self.rows]
@@ -28,7 +30,7 @@ class RotationBuffers:
     def apply(self, x, phase, rotate):
         _, length, heads, dim = x.shape
         bf16 = x.dtype == torch.bfloat16
-        y = torch.empty_like(x)
+        y = torch.empty_like(x, dtype=self.outputs.dtype)
         stream = torch.mlu.current_stream(x.device)
         self.down.wait_stream(stream)
         self.up.wait_stream(stream)
@@ -53,7 +55,7 @@ class RotationBuffers:
                     heads,
                     dim,
                     bf16,
-                    bf16,
+                    self.outputs.dtype == torch.bfloat16,
                 )
                 with torch.mlu.stream(self.up):
                     y[0, start:end].copy_(self.outputs[slot, :count], non_blocking=True)
@@ -68,7 +70,7 @@ class RotationBuffers:
         return y
 
 
-def streamed_rotation():
+def streamed_rotation(*, fp32_output=False):
     rotate = compile_rotation()
     lock = threading.Lock()
     buffers = {}
@@ -79,6 +81,7 @@ def streamed_rotation():
             raise ValueError("Invalid rotary embedding dimensions")
         if phase.dtype != torch.complex128 or phase.device.type != "cpu":
             raise ValueError("Expected complex128 frequencies on CPU")
+        output_dtype = torch.float32 if fp32_output else x.dtype
         phase = phase.resolve_conj().resolve_neg().contiguous()
         if (
             rotate is None
@@ -86,13 +89,15 @@ def streamed_rotation():
             or x.device.type != "mlu"
             or x.dtype not in (torch.float32, torch.bfloat16)
         ):
-            return rotate_torch(x.cpu(), phase).to(x.device)
+            return rotate_torch(x.cpu().to(output_dtype), phase).to(x.device)
         key = x.device, x.dtype, heads, dim, rows
         with lock:
             if key not in buffers:
-                block = RotationBuffers(x, rows)
+                block = RotationBuffers(x, rows, output_dtype)
                 result = block.apply(x, phase, rotate)
-                if not torch.equal(result.cpu(), rotate_torch(x.cpu(), phase)):
+                if not torch.equal(
+                    result.cpu(), rotate_torch(x.cpu().to(output_dtype), phase)
+                ):
                     raise RuntimeError(
                         "Wan rotary kernel differs from complex128 rotation"
                     )

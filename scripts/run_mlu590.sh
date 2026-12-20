@@ -3154,6 +3154,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/skyreels-v2-diffusers:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
         shift
         ;;
+    --wan-move|--wan-move-score)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            -e PYTHONPATH=/opt/tianyi/wan-move:/opt/tianyi/skyreels-v3-a2v/deps:/opt/tianyi/multitalk/deps:/workspace
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+        if [ "$1" = --wan-move-score ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+                --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0)
+        fi
+        shift
+        ;;
     --skyreels-v3-a2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
