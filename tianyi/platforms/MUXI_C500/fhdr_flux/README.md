@@ -1,13 +1,14 @@
 # FHDR FLUX on MetaX C500
 
-[FHDR](https://huggingface.co/kpsss34/FHDR_Uncensored) is a FLUX checkpoint
+[FHDR](https://huggingface.co/kpsss34/FHDR_Uncensored/tree/c18209de1387d7de8c0b34e13f6c536e5b469d3d) is a FLUX checkpoint
 for generating images from text. The runner downloads the Diffusers weights
 from Hugging Face and offloads idle components to the CPU.
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
-and set `MUXI_RENDER_DEVICE` to the assigned card.
+Follow the [C500 setup](../README.md#setup). Accept the FHDR terms on
+Hugging Face and set `HF_TOKEN` to a read token for that account before
+running inference or evaluation.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/fhdr_flux/run.sh \
