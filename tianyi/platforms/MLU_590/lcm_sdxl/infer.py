@@ -1,10 +1,11 @@
 """Run LCM SDXL image editing on MLU590."""
 
 import torch
-import torch_mlu  # noqa: F401
 
 from tianyi.models.lcm_sdxl.infer import main
+from tianyi.platforms.MLU_590.precision import set_precision
 
 if __name__ == "__main__":
     torch.mlu.set_device(0)
+    set_precision()
     main(device="mlu:0")
