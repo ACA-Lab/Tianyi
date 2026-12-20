@@ -17,13 +17,13 @@ def load_pipeline(checkpoint):
     return source.WanI2V_PreQuant(checkpoint_dir=str(root), t5_cpu=True)
 
 
-def main():
+def main(pipeline_loader=load_pipeline):
     requests = read_requests(__doc__, image_conditioned=True)
     import torch
     from PIL import Image
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipeline = load_pipeline(config["checkpoint"])
+    pipeline = pipeline_loader(config["checkpoint"])
     for request in requests:
         with Image.open(request["image"]) as source:
             image = source.convert("RGB")

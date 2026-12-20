@@ -1,0 +1,5 @@
+{
+  "vbench_i2v_expected_frames": 81,
+  "vbench_i2v_cpu": true,
+  "vbench_i2v_mixed_clip": true
+}

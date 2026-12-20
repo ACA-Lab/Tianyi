@@ -5433,6 +5433,10 @@ RUN --mount=type=bind,source=lingbot-fast-optional-camera.patch,target=/tmp/came
     && rm -rf "$root/.git"
 
 ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
+RUN "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lingbot-nf4 \
+    easydict==1.13 ftfy==6.3.1 einops==0.8.2 diffusers==0.36.0 peft==0.17.1 \
+    transformers==4.57.0 tokenizers==0.22.1 huggingface-hub==0.36.2
+
 COPY lingbot-world-v2-a100.patch lingbot-world-v2_MLU590.patch lingbot-world-v2-diffusers_MLU590.patch /tmp/
 RUN root=/opt/tianyi/lingbot-world-v2 \
     && git init -q "$root" \
