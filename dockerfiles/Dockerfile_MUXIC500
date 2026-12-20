@@ -1688,6 +1688,8 @@ cp -a /build-context/model-sources.env /build-context/sana-c500-imports.patch /b
     && wm=/opt/tianyi/sana-wm && mkdir -p "$wm" \
     && tar -xzf /tmp/sana.tgz -C "$wm" --strip-components=1 \
         "$source/LICENSE" "$source/diffusion" "$source/sana/tools" "$source/tools/download.py" \
+        "$source/inference_video_scripts/inference_sana_video.py" \
+        "$source/configs/sana_video_config/Sana_2000M_480px_AdamW_fsdp.yaml" \
         "$source/inference_video_scripts/wm" "$source/asset/sana_wm/demo_0_pose.npy" \
         "$source/asset/sana_wm/demo_0_intrinsics.npy" \
     && patch --fuzz=0 -p1 -d "$wm" < /tmp/sana-wm-a100.patch \

@@ -159,6 +159,7 @@ FRAMES = {
     "pyramid_flow_sd3": 121,
     "rolling_forcing": 81,
     "sana_video_2b_480p": 81,
+    "sana_video_2b_480p_native": 81,
     "scaled_ltxv_fp16": 97,
     "self_gradient_forcing": 3849,
     "show_1_base": 29,

@@ -1940,3 +1940,14 @@ For a paired comparison, export the A100 clips with `writer` set to
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_1_3b_control
 ```
+
+### SANA-Video 2B 480p Native on MetaX C500
+
+Follow the [native runner setup](../../tianyi/platforms/MUXI_C500/sana_video_2b_480p_native/README.md#inference).
+The evaluator generates 15 clips, checks for 81 frames per clip and averages
+16 VBench dimensions. The native checkpoint scored 0.783719 on C500 and
+0.759864 on A100.
+
+```bash
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_480p_native
+```
