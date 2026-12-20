@@ -64,8 +64,10 @@ python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_normal
 ```
 
 TRELLIS Image Large uses the front render, seed 42 and eight steps in each
-sampling stage. The shared scorer measured Chamfer-L1 of 0.025556 on C500
-and 0.024355 on A100.
+sampling stage. The Microsoft and JeffreyXiang entries share the same weights
+and input, so one C500 run covers both. On this object, C500 scored 0.024918
+Chamfer-L1. The two A100 runs scored 0.023829 (Microsoft) and 0.024355
+(JeffreyXiang).
 
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_image_large

@@ -1,6 +1,6 @@
 # TRELLIS Image Large on MetaX C500
 
-TRELLIS Image Large reconstructs a 3D mesh from a foreground image. Supply an RGBA image with the foreground mask in its alpha channel. C500 and A100 use the same published checkpoint and eight steps in each sampling stage. [TRELLIS weights](https://huggingface.co/JeffreyXiang/TRELLIS-image-large/tree/25e0d31ffbebe4b5a97464dd851910efc3002d96)
+TRELLIS Image Large reconstructs a 3D mesh from a foreground image. Supply an RGBA image with the foreground mask in its alpha channel. C500 and A100 use the same checkpoint, seed 42 and eight steps in each sampling stage. On C500, the DINOv2 patch projection runs in FP32 on the CPU to reduce numerical differences. [TRELLIS weights](https://huggingface.co/JeffreyXiang/TRELLIS-image-large/tree/25e0d31ffbebe4b5a97464dd851910efc3002d96)
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Keep the input in the directory mounted as `/outputs`. The first run downloads the model and DINOv2 weights.
 
