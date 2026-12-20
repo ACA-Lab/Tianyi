@@ -1,13 +1,21 @@
 # ChronoMagic-Bench CHScore on MetaX C500
 
-CHScore uses CoTracker 2 to measure temporal coherence in a video. The launcher downloads the author's checkpoint and uses the same grid size of 30 and cut threshold of 0.1 as A100. [Author implementation](https://github.com/PKU-YuanGroup/ChronoMagic-Bench/tree/e6b75ffc53c20dfea9c1704024d5167845534b63)
+[CHScore](https://github.com/PKU-YuanGroup/ChronoMagic-Bench/tree/e6b75ffc53c20dfea9c1704024d5167845534b63)
+tracks points across video frames to measure temporal coherence.
+C500 and A100 use a grid size of 30 and a cut threshold of 0.1.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. Put a video in the mounted output directory and run:
+## Inference
+
+Follow the [C500 setup](../README.md#setup) and save a video as
+`outputs/clip.mp4`. The first run downloads the
+[CoTracker 2 checkpoint](https://huggingface.co/BestWishYsh/ChronoMagic-Bench/blob/8ed0746ec6b8a54901e13d103a47ee3fcbcbed13/CHScore/cotracker2.pth) from Hugging Face.
 
 ```bash
 bash tianyi/platforms/MUXI_C500/chronomagic_chscore/run.sh \
   --videos /outputs/clip.mp4 --output /outputs/scores.json
 ```
+
+## Evaluation
 
 The [VBench evaluation](../../../../evaluation/chronomagic_vbench/README.md) downloads 30 videos and compares CHScore rankings with human motion-smoothness preferences for 15 pairs.
 
