@@ -2668,6 +2668,8 @@ RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/trip
 ARG HUNYUAN3D1_REVISION=454284503670312d4e06f6251c9be2f9f6d0fae7
 ARG SEEDVR2_14_REV=a47293eab2562560ac4eaba531bd570bdaf29bca
 ARG MESHCODER_REVISION=2f7b3e45ee515caf6bb152a2fad06a1298612496
+ARG STDGEN_REVISION=f1b0c822689dc2539c774bb73090a67c66e2e766
+ARG LORATORCH_REVISION=a3a6d218f06ef33067eb5330e36e771612fa0065
 ARG BLENDER_VERSION=4.0.2
 ARG EASYVOLCAP_REVISION=c8410c7d41b813a4fdc08fd38e47a4e5f4046656
 ARG EN3D_REVISION=87702c537a0d7c0483335ddc21e32eba88da999a
@@ -2677,6 +2679,9 @@ ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2
 ARG WINDOWSEAT_REVISION=e5ccbebd583ba53f385092ff5cb02898f1645709
 ARG MESHANYTHING_REVISION=7a3cd736a5caa48950af40fdb11a5f0185229e85
 RUN \
+    --mount=type=bind,source=stdgen-inference.patch,target=/build-context/stdgen-inference.patch \
+    --mount=type=bind,source=stdgen-muxic500.sh,target=/build-context/stdgen-muxic500.sh \
+    --mount=type=bind,source=stdgen-muxic500.cpp,target=/build-context/stdgen-muxic500.cpp \
     --mount=type=bind,source=hunyuan3d1-inference.patch,target=/build-context/hunyuan3d1-inference.patch \
     --mount=type=bind,source=hunyuan3d1-muxic500.patch,target=/build-context/hunyuan3d1-muxic500.patch \
     --mount=type=bind,source=model-sources.env,target=/build-context/model-sources.env \
@@ -2796,6 +2801,25 @@ cp -a /build-context/video-sources.env /tmp/ &&
     && curl -fsSL --retry 3 "https://download.blender.org/release/Blender4.0/blender-$BLENDER_VERSION-linux-x64.tar.xz" \
         | tar -xJ -C "/opt/blender-$BLENDER_VERSION" --strip-components=1 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" trimesh==4.4.9 ) &&
+( root=/opt/tianyi/stdgen \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hyz317/StdGEN/tar.gz/$STDGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/infer_*.py' '*/configs' '*/canonicalize' '*/multiview' '*/slrm' '*/refine' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Baijiong-Lin/LoRA-Torch/tar.gz/$LORATORCH_REVISION" \
+        | tar -xz -C "$root/deps" --strip-components=1 "LoRA-Torch-$LORATORCH_REVISION/loratorch" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Baijiong-Lin/LoRA-Torch/$LORATORCH_REVISION/LICENSE" -o "$root/LoRA-Torch.LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/stdgen-inference.patch \
+    && bash /build-context/stdgen-muxic500.sh "$root" \
+    && g++ -O3 -ffp-contract=off -fPIC -shared /build-context/stdgen-muxic500.cpp -o "$root/libcover.so" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.27.2 transformers==4.39.2 tokenizers==0.15.2 huggingface-hub==0.25.0 \
+        accelerate==0.28.0 peft==0.10.0 kornia==0.7.2 kornia-rs==0.1.9 \
+        trimesh==4.6.8 xatlas==0.0.10 pygltflib==1.16.5 imageio-ffmpeg==0.5.1 \
+        dataclasses-json==0.6.7 marshmallow==3.21.3 typing-inspect==0.9.0 mypy-extensions==1.0.0 \
+        Deprecated==1.2.14 wrapt==1.17.2 scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 \
+        matplotlib==3.10.9 contourpy==1.3.2 einops==0.8.1 scipy==1.15.3 numpy==1.26.4 \
+    && apt-get update && apt-get install -y --no-install-recommends xvfb xauth libopengl0 \
+    && rm -rf /var/lib/apt/lists/* ) &&
 ( root=/opt/tianyi/easyvolcap && mkdir -p "$root/deps" \
     && source="EasyVolcap-$EASYVOLCAP_REVISION" \
     && curl -fsSL --retry 3 "https://codeload.github.com/zju3dv/EasyVolcap/tar.gz/$EASYVOLCAP_REVISION" \
