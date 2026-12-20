@@ -6,7 +6,9 @@ The 96 portraits come from WikiPortraits at Wikimania and the Frankfurt Book Fai
 python3 evaluation/commons_portraits/evaluate.py --model clearreality_v1
 ```
 
-On MetaX C500, set `MUXI_RENDER_DEVICE` and run the C500 inference module on the same portraits.
+On MetaX C500, set `MUXI_RENDER_DEVICE` and choose the command for your model.
+[UltraSharpV2](../../tianyi/platforms/MUXI_C500/ultrasharp_v2/README.md)
+uses Spandrel 0.4.1 for both inference and evaluation.
 
 ```sh
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model clearreality_v1

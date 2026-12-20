@@ -35,8 +35,9 @@ def main():
             "/opt/tianyi/transformers-4.57:/opt/tianyi/peft-0.19:/opt/tianyi/clean-fid"
         )
     else:
+        spandrel = "spandrel041" if args.model == "ultrasharp_v2" else "spandrel042"
         env["TIANYI_MUXI_PYTHONPATH"] = (
-            "/opt/tianyi/spandrel042:/opt/tianyi/hairfastgan/deps"
+            f"/opt/tianyi/{spandrel}:/opt/tianyi/hairfastgan/deps"
         )
     subprocess.run(
         [
