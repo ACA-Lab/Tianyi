@@ -15,5 +15,11 @@ tianyi/platforms/MUXI_C500/scail2_sat/run.sh --prompt 'A person performs a dance
   --output /outputs/dance.mp4
 ```
 
+## Evaluation
+
 The [X-Dance evaluation](../../../../evaluation/scail2_sat_xdance/README.md)
 prepares the conditions for 15 fixed samples and scores the generated videos.
+
+```sh
+python3 -m evaluation.scail2_sat_xdance.evaluate_MUXIC500
+```
