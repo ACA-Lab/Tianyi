@@ -6291,7 +6291,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-fast|--lingbot-world-v2|--lingbot-world-v2-diffusers)
+    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-fast|--joyai-edit-native|--lingbot-world-v2|--lingbot-world-v2-diffusers)
         visible=0,1,2,3
         if [ "$1" = --lingbot-world-v2 ]; then
             visible=0,1,2,3,4
@@ -6320,6 +6320,9 @@ case "${1:-}" in
             runtime+=(-e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
                 -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/bernini-mlx:/workspace)
+        elif [ "$1" = --joyai-edit-native ]; then
+            runtime+=(-e FAST=0 -e OMP_NUM_THREADS=1
+                -e PYTHONPATH=/opt/tianyi/joyai-image:/opt/tianyi/joyai-image/src:/opt/tianyi/diffusers-036:/opt/tianyi/joyai-image-edit:/workspace)
         elif [ "$1" = --lingbot-world-v2-diffusers ]; then
             runtime+=(-e MKL_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0

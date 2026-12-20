@@ -4014,6 +4014,17 @@ RUN --mount=type=bind,source=fastwan-vsa_MLU590.patch,target=/tmp/fastwan-vsa_ML
 RUN mkdir -p /opt/tianyi/joyai-image-edit \
     && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/peft* /opt/tianyi/joyai-image-edit/
 
+RUN --mount=type=bind,source=joyai-edit-fsdp.patch,target=/tmp/joyai-fsdp.patch \
+    --mount=type=bind,source=joyai-edit-native_MLU590.patch,target=/tmp/joyai-mlu.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/joyai-image && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jd-opensource/JoyAI-Image/tar.gz/$JOYAI_NATIVE_SOURCE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference.py' '*/src' \
+    && curl -fsSL --retry 3 "https://huggingface.co/jdopensource/JoyAI-Image-Edit/resolve/$JOYAI_NATIVE_CONFIG_REVISION/infer_config.py" -o "$root/infer_config_fsdp.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyai-fsdp.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyai-mlu.patch \
+    && ln -s /opt/tianyi/hunyuan-video/sdpa-deps/loguru* "$root/"
+
 ARG HUNYUANPORTRAIT_REVISION=48bae74f79b1ab84e84e95a0ca99d0b176781a80
 RUN --mount=type=bind,source=hunyuan-portrait_MLU590.patch,target=/tmp/hunyuan-portrait_MLU590.patch \
     root=/opt/tianyi/hunyuanportrait && mkdir -p "$root/deps" \
