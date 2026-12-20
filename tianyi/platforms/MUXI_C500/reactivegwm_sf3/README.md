@@ -15,5 +15,16 @@ tianyi/platforms/MUXI_C500/reactivegwm_sf3/run.sh
 ```
 
 Each BF16 run produces 101 frames at 832 × 480 and 20 fps with 30 steps,
-CFG 5 and action CFG 1. The [evaluation](../../../../evaluation/reactivegwm_sf3/)
+CFG 5 and action CFG 1.
+
+## Evaluation
+
+The [evaluation](../../../../evaluation/reactivegwm_sf3/)
 scores the six generated clips against their shared reference image.
+
+Run all six examples first. If you changed `TIANYI_OUTPUT_DIR`, pass the
+same host directory to the evaluator with `--output-dir`.
+
+```sh
+python3 -m evaluation.reactivegwm_sf3.evaluate_MUXIC500
+```
