@@ -172,6 +172,7 @@ RUNTIMES = {
     "remade_cyberpunk": "--vbench-t2v",
     "remade_animal_documentary": "--vbench-t2v",
     "remade_doom_fps": "--vbench-t2v",
+    "remade_fire": "--vbench-cpu",
     "remade_lego": "--vbench-cpu",
     "remade_pixar": "--vbench-cpu",
     "remade_tsunami": "--vbench-t2v",
@@ -437,16 +438,23 @@ def evaluate_variant(model, config, output, *, variant=None):
             check=True,
         )
         return
+    assigned = config.get("vbench_assigned_dimensions")
     score = [
         ROOT / "scripts/run_mlu590.sh",
         RUNTIMES[model.name],
         "-m",
-        "evaluation.vbench_t2v._score_MLU590",
+        "evaluation.vbench_t2v._assigned_score"
+        if assigned
+        else "evaluation.vbench_t2v._score_MLU590",
         "--expected-frames",
         str(expected_frames(model, config)),
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
+    if assigned:
+        score.extend(["--device", "cpu", "--assigned-dimensions", *assigned])
+        subprocess.run(score, env=env, check=True)
+        return
     if count != 15:
         score.extend(["--fixtures", f"/workspace/evaluation/vbench_t2v/{fixture_file}"])
     frame_batch = config.get("vbench_background_frame_batch")
