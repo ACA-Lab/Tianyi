@@ -338,6 +338,7 @@ def main():
             "ernie_image",
             "lumina_mgpt_2",
             "ernie_image_turbo",
+            "ernie_image_q4_k_m",
             "ernie_image_turbo_q4_k_m",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",

@@ -1944,6 +1944,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_64x
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
 ```
 
+[ERNIE-Image Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ernie_image_q4_k_m/README.md)
+uses the native prompt enhancer with seed 0 and generates 100 images with
+seeds 42–141. The CPU detector scores each image against its original prompt.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_q4_k_m
+```
+
 [ERNIE-Image Turbo Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ernie_image_turbo_q4_k_m/README.md) scores the same 100 prompts as A100 with the native prompt enhancer enabled.
 
 ```sh
