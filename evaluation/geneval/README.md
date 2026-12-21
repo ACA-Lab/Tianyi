@@ -5423,3 +5423,13 @@ guidance 1 and seeds 42–141. GenEval scores the images on the CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bonsai_image_ternary_4b_mlx
 ```
+
+## Krea 2 Raw LoRAs on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/krea_2_raw_loras/README.md)
+uses the A_J_Lee adapter at strength 0.8, 28 steps and guidance 4.
+Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_raw_loras
+```

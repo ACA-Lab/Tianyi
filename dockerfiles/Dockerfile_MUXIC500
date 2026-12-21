@@ -1085,7 +1085,7 @@ cp -a /build-context/krea2-muxic500.patch /tmp/ &&
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/krea2-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1 \
+        modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1 imageio==2.37.4 \
     && rm /tmp/krea2-muxic500.patch ) &&
 ( . /tmp/model-sources.env \
     && root=/opt/tianyi/instructir && mkdir -p "$root" \
