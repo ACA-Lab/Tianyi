@@ -5882,6 +5882,10 @@ cp -a /build-context/sama-inference.patch /tmp/sama-inference.patch &&
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.22.0 \
     && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download/; /# community pipeline on GitHub/a\        from huggingface_hub import cached_download' \
         "$root/diffusers/utils/dynamic_modules_utils.py" ) &&
+( root=/opt/tianyi/deci-v2 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.21.4 \
+    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download/; /# community pipeline on GitHub/a\        from huggingface_hub import cached_download' \
+        "$root/diffusers/utils/dynamic_modules_utils.py" ) &&
 ( root=/opt/tianyi/wan22-dual-lora \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         ftfy==6.2.0 wcwidth==0.2.13 imageio==2.37.0 imageio-ffmpeg==0.6.0 \

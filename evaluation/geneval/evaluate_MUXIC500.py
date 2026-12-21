@@ -197,6 +197,7 @@ def main():
             "shiba_dog",
             "biriyani_food",
             "deci_diffusion_v1",
+            "deci_diffusion_v2",
             "tempest_v0_1",
             "shuttle_31_aesthetic",
             "shuttle_jaguar",

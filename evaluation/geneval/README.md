@@ -628,6 +628,14 @@ DeciDiffusion v1.0 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model deci_diffusion_v1
 ~~~
 
+[DeciDiffusion v2.0](../../tianyi/platforms/MUXI_C500/deci_diffusion_v2/README.md)
+runs the first 100 prompts with seeds 42–141 and scores the images on CPU.
+The A100 and C500 runs use 30 DDIM steps, guidance 7.0 and guidance rescale 0.8.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model deci_diffusion_v2
+~~~
+
 Biriyani Food uses the same 100 prompts and CPU seeds as A100.
 [Biriyani Food inference](../../tianyi/platforms/MUXI_C500/biriyani_food/README.md)
 
