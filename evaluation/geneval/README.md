@@ -1568,7 +1568,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd14_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd2_base_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model coreml_sd21_base_cuda
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model orange_mixs_aom3a1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fuzzyhazel
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_8_comfy
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)

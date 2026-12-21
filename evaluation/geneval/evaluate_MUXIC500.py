@@ -1253,6 +1253,7 @@ def evaluate(
         "hassanblend_1_4",
         "hassanblend_1_5_1_2",
         "illustrious_xl_v1_0",
+        "linaqruf_anything_v3_0",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
