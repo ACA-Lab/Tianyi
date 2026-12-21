@@ -14,7 +14,7 @@ bash tianyi/platforms/MLU_590/quantstack_flux_1_krea_q4_k_m/run.sh \
 
 ## Evaluation
 
-GenEval runs the first 100 published prompts with seeds 42 through 141. The archived MLU590 score was **0.95000**, with 80/80 single-object and 18/20 two-object prompts correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
+GenEval runs the first 100 published prompts with seeds 42 through 141. The same Docker image runs inference on MLU590 and scoring on CPU. The archived MLU590 score was **0.95000**, with 80/80 single-object and 18/20 two-object prompts correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model quantstack_flux_1_krea_q4_k_m
