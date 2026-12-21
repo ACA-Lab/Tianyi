@@ -230,6 +230,7 @@ def main():
             "mklan_xxx_nsfw_pony",
             "bria_fibo",
             "fhdr_flux",
+            "in_context_lora_couple_profile",
             "infiniteyou",
             "fluently_xl_v4",
             "fluently_xl_final",

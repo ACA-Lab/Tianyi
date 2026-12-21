@@ -2337,6 +2337,14 @@ averages accuracy for single-object and two-object prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_sketch_smudge
 ```
 
+[In-Context LoRA Couple Profile on C500](../../tianyi/platforms/MUXI_C500/in_context_lora_couple_profile/README.md)
+generates one 1024 × 512 image for each of the first 100 prompts. The CPU
+scorer averages the single-object and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model in_context_lora_couple_profile
+```
+
 Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
 and A100, with scoring on CPU for C500.
 [Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)
