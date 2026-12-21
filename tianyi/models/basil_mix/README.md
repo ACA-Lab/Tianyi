@@ -1,17 +1,22 @@
-# Basil Mix
+# Basil Mix on A100
 
-Generate a single image on an A100.
+[Basil Mix](https://huggingface.co/nuigurumi/basil_mix/tree/f2f4a8eb662416f9242e46d6df988157b04c9b7b) is a Stable Diffusion model for realistic portraits. The first run downloads the weights from Hugging Face.
+
+## Inference
+
+The first run also downloads the recommended [MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original). The model runs in FP16 and generates 512 × 512 images with 50 PNDM steps and guidance 7.5.
 
 ```sh
-bash tianyi/models/basil_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/basil_mix/bench.png
+bash tianyi/models/basil_mix/run.sh \
+    --prompt 'a portrait in soft afternoon light' --seed 42 --output /outputs/basil_mix/sample.png
 ```
 
-The archived run loaded the Diffusers components in FP16, including the bundled VAE. It used 50 steps, guidance scale 7.5, PNDMScheduler and a CPU random generator for 512 × 512 images. [Published model](https://huggingface.co/nuigurumi/basil_mix/tree/f2f4a8eb662416f9242e46d6df988157b04c9b7b) · [Inference settings](config.json)
+## GenEval
 
-Run all 100 GenEval prompts and score the outputs.
+The [GenEval evaluator](../../../evaluation/geneval/README.md) uses the [same settings](config.json) for the first 100 prompts, with one image per prompt and seeds 42–141.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model basil_mix
 ```
 
-The archived results give 77/80 correct single-object prompts and 11/20 correct two-object prompts. The mean of the two category accuracies is **0.75625**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The score is saved to `outputs/basil_mix/geneval100/geneval_metrics.json`.
