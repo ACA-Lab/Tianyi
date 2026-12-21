@@ -1260,6 +1260,7 @@ def evaluate(
         "realvis_xl_v2_0",
         "sammod",
         "sdxs_512_0_9",
+        "timeless_diffusion",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
