@@ -6152,3 +6152,10 @@ ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
 RUN root=/opt/tianyi/svi-wan22 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/vita-epfl/Stable-Video-Infinity/tar.gz/$SVI_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE'
+
+ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
+RUN --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/tryoffanyone.patch \
+    root=/opt/tianyi/tryoffanyone && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch
