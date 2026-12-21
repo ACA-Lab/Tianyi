@@ -1804,6 +1804,14 @@ cp -a /build-context/model-sources.env /tmp/ &&
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*' '*/tokenizer/*' '*/transport/*' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==1.0.12 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 ) &&
+# The author publishes the JiT model and sampler as notebook cells.
+( root=/opt/tianyi/waifu-jit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/ruwwww/waifu_diffusion/8c7f8435091b08fe87f6a7609ea3960dc50fe8f0/notebook.ipynb \
+        | python3 -c 'import json, sys
+cells = json.load(sys.stdin)["cells"]
+print("".join(cells[3]["source"]))
+print("from skimage import color")
+print("".join(cells[10]["source"]).split("\nengine = ", 1)[0])' > "$root/waifu_jit.py" ) &&
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10 ) &&
 cp -a /build-context/model-sources.env /tmp/ &&

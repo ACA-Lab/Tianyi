@@ -9,11 +9,12 @@ from evaluation.anigan_test.evaluate import ROOT, SHARD_SIZE, SHARDS
 
 DDPM = "fewshot_anime_face_ddpm"
 STYLEGAN = "huggan_stylegan_animeface512"
+WAIFU = "ruwwww_waifu_diffusion"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=(DDPM, STYLEGAN), default=DDPM)
+    parser.add_argument("--model", choices=(DDPM, STYLEGAN, WAIFU), default=DDPM)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
@@ -21,7 +22,7 @@ def main():
     output = args.output_dir or ROOT / "outputs" / args.model / "anigan_test_muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
-    if args.model == STYLEGAN:
+    if args.model in (STYLEGAN, WAIFU):
         if not args.score_only:
             subprocess.run(
                 [
@@ -43,7 +44,9 @@ def main():
                 "--cpu",
                 "-m",
                 "evaluation.anigan_test._score",
-                Path("tianyi/models") / STYLEGAN / "config.json",
+                Path("tianyi/models") / STYLEGAN / "config.json"
+                if args.model == STYLEGAN
+                else launcher.with_name("config.json").relative_to(ROOT),
             ],
             env=env,
             check=True,
