@@ -929,13 +929,6 @@ Basil Mix uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model basil_mix
 ~~~
 
-Anime Kawai Diffusion uses the same 100 prompts and CPU seeds as A100.
-[Anime Kawai Diffusion inference](../../tianyi/platforms/MUXI_C500/anime_kawai_diffusion/README.md)
-
-~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_kawai_diffusion
-~~~
-
 PaperCutCraft v1 uses the same 100 prompts and CPU seeds as A100.
 [PaperCutCraft v1 inference](../../tianyi/platforms/MUXI_C500/papercutcraft_v1/README.md)
 
@@ -5352,3 +5345,37 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model baka_diffusion
 
 GenEval averages single-object and two-object accuracy. The overall score
 was **0.7375** on C500 and **0.70625** on A100.
+
+## Anime Kawai Diffusion on MetaX C500
+
+The [28-step pipeline](../../tianyi/platforms/MUXI_C500/anime_kawai_diffusion/README.md)
+uses guidance 7.5 and the penultimate CLIP layer for both prompts.
+Run the first 100 GenEval prompts with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_kawai_diffusion
+```
+
+For the A100 comparison, use the same module because the standalone A100
+launcher defaults to 50 steps. Copy the requests and metadata from the C500
+run to a separate output directory and generate the reference images on A100.
+
+```sh
+base=outputs/anime_kawai_diffusion
+ref="$PWD/$base/geneval100_a100_28"
+mkdir -p "$ref"
+(cd "$base/geneval100_muxic500" && cp --parents requests.jsonl images/*/metadata.jsonl "$ref")
+TIANYI_OUTPUT_DIR="$ref" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m tianyi.platforms.MUXI_C500.anime_kawai_diffusion.infer \
+  --requests /outputs/requests.jsonl
+```
+
+Score the reference directory on the same C500 as the generated images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_kawai_diffusion \
+  --score-only --output-dir outputs/anime_kawai_diffusion/geneval100_a100_28
+```
+
+GenEval scored the A100 images at 0.6875 and the C500 images at 0.71875.
+The relative difference was 4.55%.
