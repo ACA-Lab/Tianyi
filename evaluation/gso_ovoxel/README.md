@@ -16,5 +16,5 @@ uses the same tableware image, reference mesh, and scoring parameters.
 ```sh
 TIANYI_MUXI_PYTHONPATH=/opt/tianyi/trellis2:/opt/tianyi/trellis2/o-voxel:/opt/tianyi/trellis2/deps \
   bash scripts/run_muxic500.sh -m evaluation.gso_ovoxel.evaluate_MUXIC500 \
-  --model trellis2_4b --output-dir /outputs/trellis2_4b/gso_ovoxel
+  --model trellis2_4b --output-dir /outputs/trellis2_4b/gso_ovoxel_muxic500
 ```
