@@ -6,6 +6,8 @@ import torch
 
 from .wan_rotary import compile_rotation, rotate_torch
 
+DTYPE_CODE = {torch.float32: 0, torch.bfloat16: 1, torch.float16: 2}
+
 
 class RotationBuffers:
     def __init__(self, x, rows, output_dtype):
@@ -29,7 +31,6 @@ class RotationBuffers:
 
     def apply(self, x, phase, rotate):
         _, length, heads, dim = x.shape
-        bf16 = x.dtype == torch.bfloat16
         y = torch.empty_like(x, dtype=self.outputs.dtype)
         stream = torch.mlu.current_stream(x.device)
         self.down.wait_stream(stream)
@@ -54,8 +55,8 @@ class RotationBuffers:
                     count,
                     heads,
                     dim,
-                    bf16,
-                    self.outputs.dtype == torch.bfloat16,
+                    DTYPE_CODE[x.dtype],
+                    DTYPE_CODE[self.outputs.dtype],
                 )
                 with torch.mlu.stream(self.up):
                     y[0, start:end].copy_(self.outputs[slot, :count], non_blocking=True)
@@ -70,8 +71,8 @@ class RotationBuffers:
         return y
 
 
-def streamed_rotation(*, fp32_output=False):
-    rotate = compile_rotation()
+def streamed_rotation(*, fp32_output=False, fp16=False):
+    rotate = compile_rotation(fp16=fp16)
     lock = threading.Lock()
     buffers = {}
 
@@ -87,7 +88,8 @@ def streamed_rotation(*, fp32_output=False):
             rotate is None
             or batch != 1
             or x.device.type != "mlu"
-            or x.dtype not in (torch.float32, torch.bfloat16)
+            or x.dtype not in DTYPE_CODE
+            or (x.dtype == torch.float16 and not fp16)
         ):
             return rotate_torch(x.cpu().to(output_dtype), phase).to(x.device)
         key = x.device, x.dtype, heads, dim, rows

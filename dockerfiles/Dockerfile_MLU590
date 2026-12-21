@@ -4687,6 +4687,18 @@ RUN --mount=type=bind,source=morphic-frames-to-video-bf16.patch,target=/tmp/morp
         peft==0.20.0 safetensors==0.8.0 huggingface-hub==0.36.2 ftfy==6.3.1 \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 einops==0.8.2 numpy==1.26.4 easydict==1.13
 
+ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
+RUN --mount=type=bind,source=bindweave-reference-latents.patch,target=/tmp/reference.patch \
+    --mount=type=bind,source=bindweave_MLU590.patch,target=/tmp/mlu.patch \
+    --mount=type=bind,source=bindweave_nodes_MLU590.py,target=/tmp/nodes.py \
+    root=/opt/tianyi/bindweave/plugins/ComfyUI-WanVideoWrapper \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$BINDWEAVE_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/reference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mlu.patch \
+    && cp /tmp/nodes.py "$root/__init__.py"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \

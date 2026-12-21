@@ -68,6 +68,7 @@ def main():
         frames = 57
     elif args.model in (
         "ati",
+        "bindweave",
         "hy_omniweaving",
         "svi_wan22",
         "turbowan22_a14b_i2v",

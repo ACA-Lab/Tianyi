@@ -6,8 +6,8 @@ from .wan_rotary import phases
 from .wan_rotary_stream import streamed_rotation
 
 
-def grid_rotation():
-    rotate = streamed_rotation()
+def grid_rotation(*, fp16=False):
+    rotate = streamed_rotation(fp16=fp16)
 
     @lru_cache(maxsize=2)
     def batch_phases(freqs, grid, batch):

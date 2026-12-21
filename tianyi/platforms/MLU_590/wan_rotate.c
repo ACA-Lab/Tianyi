@@ -1,10 +1,10 @@
 // Each pair is one complex128 product. No fast-math or contraction.
-// Input BF16 or FP32. Store FP32 (native Wan) or round FP32 to BF16 (Wan Fun).
+// Type codes: 0 for FP32, 1 for BF16, 2 for FP16.
 #include <immintrin.h>
 #include <stdint.h>
 
 void rotate(const void *in, const double *phase, void *out, int rows,
-            int seq, int heads, int dim, int bf_input, int bf_output) {
+            int seq, int heads, int dim, int input_type, int output_type) {
     #pragma omp parallel for schedule(static)
     for (int r = 0; r < rows; ++r) {
         const double *p = phase + (r % seq) * dim;
@@ -13,7 +13,13 @@ void rotate(const void *in, const double *phase, void *out, int rows,
             for (int j = 0; j < dim; j += 4) {
                 long k = base+j;
                 __m128 a;
-                if (bf_input) {
+#ifdef __F16C__
+                if (input_type == 2) {
+                    __m128i packed = _mm_loadl_epi64((const __m128i *)((const uint16_t *)in + k));
+                    a = _mm_cvtph_ps(packed);
+                } else
+#endif
+                if (input_type == 1) {
                     __m128i bits = _mm_loadl_epi64((const __m128i *)((const uint16_t *)in + k));
                     a = _mm_castsi128_ps(_mm_slli_epi32(_mm_cvtepu16_epi32(bits),16));
                 } else {
@@ -24,7 +30,13 @@ void rotate(const void *in, const double *phase, void *out, int rows,
                 __m256d u = _mm256_mul_pd(x, _mm256_movedup_pd(w));
                 __m256d v = _mm256_mul_pd(_mm256_permute_pd(x,5),_mm256_permute_pd(w,15));
                 __m128 z = _mm256_cvtpd_ps(_mm256_addsub_pd(u,v));
-                if (bf_output) {
+#ifdef __F16C__
+                if (output_type == 2) {
+                    __m128i packed = _mm_cvtps_ph(z, _MM_FROUND_TO_NEAREST_INT | _MM_FROUND_NO_EXC);
+                    _mm_storel_epi64((__m128i *)((uint16_t *)out+k), packed);
+                } else
+#endif
+                if (output_type == 1) {
                     __m128i f = _mm_castps_si128(z);
                     __m128i even = _mm_and_si128(_mm_srli_epi32(f,16),_mm_set1_epi32(1));
                     __m128i bias = _mm_add_epi32(even,_mm_set1_epi32(32767));

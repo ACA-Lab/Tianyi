@@ -10,8 +10,9 @@ from tempfile import TemporaryDirectory
 import torch
 
 
-def compile_rotation():
-    if not shutil.which("gcc") or "avx2" not in Path("/proc/cpuinfo").read_text():
+def compile_rotation(*, fp16=False):
+    flags = set(Path("/proc/cpuinfo").read_text().split())
+    if not shutil.which("gcc") or "avx2" not in flags or (fp16 and "f16c" not in flags):
         return None
     with TemporaryDirectory() as directory:
         library = Path(directory) / "rotate.so"
@@ -23,6 +24,7 @@ def compile_rotation():
             "-O3",
             "-fopenmp",
             "-mavx2",
+            *(["-mf16c"] if fp16 else []),
             "-ffp-contract=off",
             source,
             "-o",

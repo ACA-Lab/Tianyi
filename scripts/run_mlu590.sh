@@ -464,6 +464,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lynx:/opt/tianyi/lynx/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/facexlib:/workspace)
         shift
         ;;
+    --bindweave)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/gguf017:/opt/tianyi/video-encoder:/opt/ComfyUI-0.37:/workspace)
+        shift
+        ;;
     --wan22-fun|--wan22-fun-5b-control|--wan22-fun-inp)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
