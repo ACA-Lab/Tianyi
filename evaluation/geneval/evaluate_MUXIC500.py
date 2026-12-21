@@ -1261,6 +1261,7 @@ def evaluate(
         "sammod",
         "sdxs_512_0_9",
         "timeless_diffusion",
+        "toonimies_2_5d",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
