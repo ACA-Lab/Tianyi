@@ -42,6 +42,16 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 
 ## MUXI C500
 
+[Lametta](../../tianyi/platforms/MUXI_C500/lametta/README.md) uses the first
+100 prompts with CPU seeds 42–141. C500 runs 50 DDIM steps at guidance 7.5.
+The CPU decodes the FP16 latents and scores the 512 × 512 images. The reported
+score is the mean of the single-object and two-object accuracies. Lametta
+scored 0.76875 on C500 and 0.74375 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lametta
+```
+
 [Tanger Candace v5](../../tianyi/platforms/MUXI_C500/tanger_candace_lora/README.md)
 uses the same adapter file on A100 and C500. The evaluator runs the first 100
 prompts, scores the images on CPU and averages the single-object and

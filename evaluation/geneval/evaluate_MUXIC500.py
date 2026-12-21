@@ -492,6 +492,7 @@ def main():
             "pixelart_spritesheet_generator",
             "pokemon_stable_diffusion",
             "srkay_man",
+            "lametta",
             "lcm_dreamshaper_v7",
             "lego_minifig_xl",
             "leonardo_ai_style_illustration",
