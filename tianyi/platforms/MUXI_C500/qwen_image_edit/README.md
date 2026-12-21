@@ -14,8 +14,18 @@ bash tianyi/platforms/MUXI_C500/qwen_image_edit/run.sh \
 
 ## Evaluation
 
+Generate the 50 ImgEdit outputs on C500.
+
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit --phase generate
+```
+
+Share or copy `outputs/qwen_image_edit/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit --phase score --a100-judge
 ```
 
 [ImgEdit50](../../../../evaluation/imgedit/README.md) uses the same source images, instructions, seeds and Judge settings as the A100 evaluation. The accepted C500 images scored **0.762** with the original Judge on A100.
