@@ -5392,3 +5392,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ikuseiso_miorine_lora
 
 GenEval averaged the two category accuracies. The overall score was
 0.6000 on C500 and 0.6250 on A100.
+
+## Z-Image-Turbo Training Adapter v2 on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/z_image_turbo_training_adapter/README.md)
+uses the v2 adapter at strength 1, 24 steps and guidance 2.5.
+Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_training_adapter
+```
