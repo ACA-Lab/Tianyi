@@ -16,6 +16,7 @@ def main():
         "--model",
         required=True,
         choices=[
+            "diffusers_canny_sdxl",
             "diffusers_depth_sdxl",
             "diffusers_zoe_depth_sdxl",
             "xinsir_openpose_sdxl",
@@ -61,9 +62,14 @@ def main():
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51",
         "TIANYI_MUXI_OMP_NUM_THREADS": "6",
     }
+    if args.model == "diffusers_canny_sdxl":
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet"
+        )
     runner = ROOT / "scripts/run_muxic500.sh"
     if (
-        args.model in {"xinsir_canny_sdxl", "xinsir_openpose_sdxl"}
+        args.model
+        in {"diffusers_canny_sdxl", "xinsir_canny_sdxl", "xinsir_openpose_sdxl"}
         and args.conditions_dir is None
     ):
         subprocess.run(

@@ -115,3 +115,18 @@ python3 -m evaluation.coco_person_control.evaluate_MUXIC500 --model xinsir_canny
 The evaluator writes per-image CLIP cosine and one-pixel Canny F1 to
 `samples.jsonl` and their means to `metrics.json` under
 `outputs/xinsir_canny_sdxl/coco_person_control_muxic500/`.
+
+## Diffusers Canny ControlNet SDXL on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/diffusers_canny_sdxl/README.md)
+prepares Canny maps on CPU from the 100 COCO validation photographs.
+Pass `--conditions-dir` to reuse the maps prepared on A100.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 --model diffusers_canny_sdxl
+```
+
+| Mean over 100 images | A100 | C500 |
+| --- | ---: | ---: |
+| CLIP image-caption cosine | 0.251847 | 0.254909 |
+| Canny F1 with one-pixel tolerance | 0.672783 | 0.673152 |
