@@ -412,6 +412,7 @@ def main(
             "sdxl_base_1_img2img",
             "yoso_delight",
             "qwen_edit_book_flatten",
+            "qwen_edit_flat_log_color",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
