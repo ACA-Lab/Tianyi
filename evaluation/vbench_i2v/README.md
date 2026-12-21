@@ -1644,3 +1644,15 @@ Example 03 turns opposite to the five left-pan labels. Both platforms exclude
 camera motion and average the other nine dimension scores over 60 judgments.
 The CPU evaluation reported `vbench_i2v_macro_mean_9_proxy` of 0.870638
 on C500 and 0.870809 on A100.
+
+### LTX-Video 0.9 2B BF16 on MetaX C500
+
+Follow the [single-card setup](../../tianyi/platforms/MUXI_C500/ltx_video_quants_bf16/README.md#inference).
+Both platforms use seeds 42–56 for the 15 image–prompt pairs and generate
+97 frames per clip. The CPU scorer averages ten dimension scores. This
+97-frame proxy for the 16-frame benchmark scored 0.722296 on C500 and
+0.719724 on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_quants_bf16
+```
