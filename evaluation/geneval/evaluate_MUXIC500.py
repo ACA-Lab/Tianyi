@@ -1246,6 +1246,7 @@ def evaluate(
         "xynon_experimental12b",
         "a_certain_model",
         "a_certainty",
+        "animagine_xl_3_0",
         "aniflatmix_v2",
         "bizgen",
         "clandestine_xl_1_0",

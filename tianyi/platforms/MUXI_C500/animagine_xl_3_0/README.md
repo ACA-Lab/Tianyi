@@ -13,6 +13,8 @@ bash tianyi/platforms/MUXI_C500/animagine_xl_3_0/run.sh \
 
 ## Evaluation
 
+Keep the C500 available for both image generation and GenEval scoring.
+
 The 100-prompt GenEval run scored **0.83125** on C500 and **0.86875** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh

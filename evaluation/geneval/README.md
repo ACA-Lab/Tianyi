@@ -1400,7 +1400,6 @@ These models generate images on C500 and run the detector on the host CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_detailer_xl_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_pencil_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model absolute_reality_v1_8_1
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_0_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3
@@ -1718,6 +1717,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitro_e
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bizgen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
