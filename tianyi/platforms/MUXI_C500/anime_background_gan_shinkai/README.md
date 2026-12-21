@@ -15,8 +15,19 @@ The example writes `outputs/shinkai.png`.
 
 ## Evaluation
 
+To reproduce the paired ImgEdit scores, prepare the 50 inputs and generate
+the edits on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_shinkai
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_shinkai --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_shinkai --phase generate
+```
+
+Share or copy `outputs/anime_background_gan_shinkai/imgedit50_muxic500/`
+to the same path on the A100 host. Score the edits there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_shinkai --phase score --a100-judge
 ```
 
 The [ImgEdit benchmark](../../../../evaluation/imgedit/README.md) uses 50 fixed images. The generator only receives the input image. The Judge receives the original instruction with each image pair. The accepted C500 score was **0.402**.
