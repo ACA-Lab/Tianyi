@@ -1333,6 +1333,14 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b
 
 ### ModelScope Text-to-Video 1.7B Legacy on MetaX C500
 
+[ModelScope Text-to-Video 1.7B on C500](../../tianyi/platforms/MUXI_C500/modelscope_text_to_video/README.md)
+generates 15 clips with seeds 42–56. Each clip has 200 frames at 576 × 320
+and 4 fps. The CPU scorer reports the mean of all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model modelscope_text_to_video
+```
+
 [ModelScope Legacy](../../tianyi/platforms/MUXI_C500/modelscope_text_to_video_legacy/README.md) generates 16 frames per prompt at 4 fps. Both platforms truncate RGB values to eight bits before encoding. The C500 scorer uses the CPU for all 16 dimensions across the 15 videos.
 
 ```sh
