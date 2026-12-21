@@ -1263,6 +1263,7 @@ def evaluate(
         "timeless_diffusion",
         "toonimies_2_5d",
         "wd_1_5_beta2",
+        "wd_1_5_beta3",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
