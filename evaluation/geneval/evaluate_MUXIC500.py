@@ -1244,6 +1244,7 @@ def evaluate(
         "xlabs_flux_controlnet_depth_v3",
         "xynon_experimental12b",
         "a_certain_model",
+        "a_certainty",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
