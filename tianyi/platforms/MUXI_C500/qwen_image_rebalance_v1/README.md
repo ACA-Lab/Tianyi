@@ -7,15 +7,22 @@ and the [Qwen-Image text encoder and VAE](https://huggingface.co/Qwen/Qwen-Image
 Both platforms use the FP8 transformer with BF16 sampling, eight Euler steps,
 the beta schedule, and guidance 1 for 896 × 1536 images.
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
-node. The inference launcher downloads the public weights on the first run.
+## Inference
+
+[Build the shared image](../README.md#setup) and set `MUXI_RENDER_DEVICE` to
+the allocated render node. The first run downloads the weights from Hugging Face.
 
 ```bash
 bash tianyi/platforms/MUXI_C500/qwen_image_rebalance_v1/run.sh \
   --prompt 'A green bicycle leaning against a brick wall' --seed 42 \
   --output /outputs/qwen_image_rebalance_v1/sample.png
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_rebalance_v1
 ```
 
-The [GenEval evaluation](../../../../evaluation/geneval/README.md) generates
-one image per prompt and scores object presence and count.
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. It averages the single-object and two-object accuracies.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_rebalance_v1
+```
