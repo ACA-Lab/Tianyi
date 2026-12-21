@@ -1520,7 +1520,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_finetune
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_sft
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model majicmix_realistic_v6
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitro_e
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitrofusion_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model inkpunk_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anylora
@@ -1715,6 +1714,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelart_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stickers_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_2604
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_fp8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitro_e
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty

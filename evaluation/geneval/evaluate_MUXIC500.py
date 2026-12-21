@@ -1236,6 +1236,7 @@ def evaluate(
         "unidiffuser_v1",
         "uno",
         "waifu_diffusion_v1_4",
+        "nitro_e",
         "waifu_diffusion_xl",
         "wavyfusion",
         "wuli_qwen_image_2512_turbo_2step",

@@ -13,6 +13,8 @@ bash tianyi/platforms/MUXI_C500/nitro_e/run.sh \
 
 ## Evaluation
 
+Keep the C500 available for both image generation and GenEval scoring.
+
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitro_e
 ```
