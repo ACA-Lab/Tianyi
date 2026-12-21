@@ -1,10 +1,26 @@
-# Wan2.1 VACE 14B (M002204)
+# Wan2.1 VACE 14B on MLU590
 
-The [pinned Diffusers pipeline](../../../models/wan21_vace_14b/config.json) uses grouped INT8 transformer weights, BF16 sampling and an FP32 VAE. The archived evaluation used 81 frames at 832 × 480 and 16 fps.
+[Wan2.1 VACE 14B](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B-diffusers/tree/db79b90c60bbb45ceec9e41b9d5a4df934538ac4) generates a clip from a single RGB subject reference. The pipeline quantizes the transformer weights to grouped INT8, samples in BF16 for 50 steps at guidance 5 and decodes with an FP32 VAE.
+
+## Inference
+
+Save the reference image as `outputs/reference.jpg` and run from the repository root.
+The runner downloads the pinned weights and uses the [A100 configuration](../../../models/wan21_vace_14b/config.json).
 
 ```bash
-bash tianyi/platforms/MLU_590/wan21_vace_14b/run.sh --image /outputs/reference.jpg --prompt 'a bird taking flight' --output /outputs/wan.mp4
+bash tianyi/platforms/MLU_590/wan21_vace_14b/run.sh \
+  --image /outputs/reference.jpg --prompt 'A horse gallops across a meadow.' \
+  --seed 42 --output /outputs/wan21_vace_14b/sample.mp4
+```
+
+## VBench I2V
+
+The evaluator downloads the [15 reference images and prompts](../../../../evaluation/vbench_i2v/README.md) and generates a clip for each pair.
+The archived clips contain 81 frames at 832 × 480 and 16 fps.
+
+```bash
 python3 evaluation/vbench_i2v/evaluate_MLU590.py --model wan21_vace_14b
 ```
 
-Archived MLU590 VBench I2V macro mean **0.7779024403963938** over all ten dimensions.
+The mean across ten dimensions was **0.777902** on MLU590 and **0.780694** on A100.
+Per-dimension scores are in `outputs/wan21_vace_14b/vbench-i2v15-mlu590/vbench_metrics.json`.
