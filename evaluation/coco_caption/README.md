@@ -13,12 +13,7 @@ python3 evaluation/coco_caption/evaluate.py --model qwen25_vl_3b_instruct
 The C500 captioning models use the same 25 images, references and scorer. Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
-python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen25_vl_3b_instruct
-python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen25_vl_7b_instruct
-python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen3_vl_4b_instruct
-python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen3_vl_8b_instruct
 python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen3_vl_8b_thinking_max_gguf
-python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model llava_llama3_8b_v11
 ```
 
 Each run saves `requests.jsonl`, `captions/` and `metrics.json` under `outputs/<model>/coco_caption25_muxic500/`. Add `--score-only` to rescore the captions. For a previous C500 run, also pass `--output-dir` with the directory that contains `captions/`.

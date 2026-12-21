@@ -13,9 +13,3 @@ The evaluator uses the same 50 pairs, prompt and seeds. [C500 inference](../../t
 ```sh
 python3 -m evaluation.bfs_head_swap.evaluate_MUXIC500 --model bfs_head_swap
 ```
-
-[Blitz](../../tianyi/platforms/MUXI_C500/blitz_head_swap/README.md) uses the same 50 pairs with the merged DarkBeast BF16 checkpoint and five Euler steps. ImgEdit Judge uses automatic device placement on the assigned card, as on A100.
-
-```sh
-python3 -m evaluation.bfs_head_swap.evaluate_MUXIC500 --model blitz_head_swap
-```

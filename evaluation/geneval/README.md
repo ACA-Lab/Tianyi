@@ -1463,7 +1463,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model aura_flow_v0_3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model azzy
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model balloon_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_1600m_512
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_sprint_0_6b_teacher
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dungeons_and_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image
@@ -1496,7 +1495,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lumiere_alpha
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_srpo_rank128_rq
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v4_0
@@ -1597,7 +1595,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model anima_yume
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_union_pro_2_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bad_artist
@@ -1656,7 +1653,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model timeless_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v3_0_vae
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v4_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
@@ -1977,7 +1973,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unsloth_z_image_q8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jayn7_z_image_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrij_v17
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_tdd_adv
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_prior
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distance
 ```
@@ -2131,12 +2126,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mgwr_cine_aesthetic
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_product_design
-```
-
-[FLUX Anime Style Large on C500](../../tianyi/platforms/MUXI_C500/flux_anime_style_large/README.md) applies the anime LoRA to the fixed 100 GenEval prompts at 512 × 512.
-
-```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_anime_style_large
 ```
 
 [QuantStack Qwen-Image-Distill Q6_K on C500](../../tianyi/platforms/MUXI_C500/quantstack_qwen_image_distill_q6_k/README.md) uses the shared 15-step Euler workflow and the same 100 prompts as A100.
@@ -2887,16 +2876,6 @@ settings. [Inference setup](../../tianyi/platforms/MUXI_C500/prithiv_flux_logo_d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_logo_design
 ```
 
-#### Z-Image Distilled Lucis on C500
-
-Z-Image Distilled Lucis uses the same 100 GenEval prompts and seeds as A100.
-It generates 512 × 512 images in five steps and scores the outputs with the
-CPU detector. [Inference setup](../../tianyi/platforms/MUXI_C500/z_image_distilled_lucis/README.md)
-
-```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_distilled_lucis
-```
-
 ### OpenFLUX.1 FP8 on C500
 
 OpenFLUX.1 FP8 evaluates the frozen 100 prompts at 1024 × 1024 with the
@@ -2915,16 +2894,6 @@ with eight steps, guidance 0 and CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_turbo
-```
-
-### Kandinsky 2.2 Composite on C500
-
-The evaluator uses the frozen 100 prompts and CPU seeds 42–141. The prior
-runs for 25 steps, then the decoder creates the 512 × 512 outputs in 50
-DDPM steps. [Kandinsky 2.2 inference](../../tianyi/platforms/MUXI_C500/kandinsky_2_2_composite/README.md)
-
-```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_composite
 ```
 
 ### Kandinsky 2.2 Prior on C500

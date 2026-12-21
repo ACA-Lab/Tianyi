@@ -45,7 +45,6 @@ def main(
         "dra_ctrl",
         "sd2_inpainting",
         "waifu_inpaint_xl",
-        "stable_diffusion_v1_5_img2img",
         "sd_turbo_img2img",
         "realvisxl_v4_inpainting",
         "dreamshaper_8_inpainting",
@@ -345,7 +344,6 @@ def main(
     if args.phase in {"all", "score"}:
         if args.model in (
             "krea2_outpaint",
-            "klein_refcontrol_lineart",
             "klein_schematic_depth",
             "icedit_normal_lora",
             "spatialedit_16b",
@@ -378,7 +376,6 @@ def main(
             "klein_refcontrol_canny",
         )
         if args.model in (
-            "blitz_head_swap",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
@@ -797,7 +794,6 @@ if __name__ == "__main__":
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_base_1_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "kolors_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
-            "stable_diffusion_v1_5_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "diffree": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "waifu_inpaint_xl": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "inscene_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

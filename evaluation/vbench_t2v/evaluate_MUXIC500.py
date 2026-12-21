@@ -10,7 +10,6 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
     "animegen_t2v": 81,
-    "animegen_t2v_q6_k": 81,
     "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
@@ -54,11 +53,9 @@ FRAMES = {
     "cogvideox_fun_v15_5b_inp": 53,
     "cogvideox_fun_v15_hps21": 85,
     "contentv_8b": 49,
-    "damo_text_to_video": 200,
     "davinci_magihuman_fp8": 101,
     "drex_potat1": 16,
     "echoshot": 119,
-    "fable5_ltx": 33,
     "fakevace_22": 81,
     "fancyvideo": 61,
     "fast_hunyuan": 33,
@@ -129,14 +126,8 @@ FRAMES = {
     "remade_cyberpunk": 33,
     "remade_doom_fps": 33,
     "remade_fire": 9,
-    "remade_tsunami": 9,
-    "remade_zoom_call": 29,
-    "remade_pov_driving": 29,
     "remade_abandoned_places": 33,
-    "flow_oil_wan14b": 9,
-    "remade_eye_close_up": 33,
     "remade_pixar": 33,
-    "remade_vintage_vhs": 29,
     "ltx_distilled_gguf": 121,
     "ltx_video_0_9_1": 161,
     "ltx_video_091": 161,
@@ -150,7 +141,6 @@ FRAMES = {
     "mobilewan": 17,
     "modelscope_text_to_video": 200,
     "modelscope_text_to_video_legacy": 16,
-    "mochi_1_preview": 79,
     "dcm_hunyuan": 29,
     "hiar": 81,
     "mochi_1_transformer_42": 85,
@@ -163,7 +153,6 @@ FRAMES = {
     "moviigen_1_1_q4_k_m": 81,
     "nava": 145,
     "nova_d48w1024_osp480": 33,
-    "nvidia_wan22_t2v_a14b_fp8": 17,
     "nvidia_wan22_t2v_a14b_nvfp4": 81,
     "longlive_rag": 93,
     "longlive2_5b": 29,
@@ -179,21 +168,14 @@ FRAMES = {
     "ziyaad_pyramid_flow_sd3": 121,
     "rolling_forcing": 81,
     "sana_video_2b_480p": 81,
-    "sana_video_2b_720p": 81,
-    "shine_shuttle_v1": 49,
     "sana_video_2b_480p_native": 81,
     "scaled_ltxv_fp16": 97,
     "self_forcing_dmd": 81,
-    "self_gradient_forcing": 3849,
     "show_1_base": 29,
     "show_1_sr1": 29,
     "show_1_sr2": 29,
     "skyreels_v1_hunyuan_t2v": 97,
     "skyreels_v2_df_1_3b_540p_native": 129,
-    "skyreels_v2_df_14b_540p_native": 97,
-    "skyreels_v2_df_14b_720p_native": 121,
-    "skyreels_v2_t2v_14b_720p_native": 121,
-    "skyreels_v2_t2v_14b_540p_native": 97,
     "spectro_2b": 33,
     "sulphur_2_distill_mlx_q4": 49,
     "sulphur_2_distilled_fp8": 65,
@@ -203,12 +185,10 @@ FRAMES = {
     "text2video_zero_avatar": 4,
     "text2video_zero_anime": 4,
     "text2video_zero_arcane": 4,
-    "thudm_cogvideox_2b": 49,
     "tuneavideo_bear_guitar": 8,
     "tuneavideko_disney": 14,
     "tuneavideo_df_bear_guitar": 3,
     "tuneavideo_redshift_man_skiing": 8,
-    "ultrawan_1k": 81,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
     "unsloth_ltx2_dev_q4": 33,
@@ -233,7 +213,6 @@ FRAMES = {
     "wan_13b_motion_helper": 81,
     "wan_alpha_comfy": 33,
     "wan_alpha_native": 49,
-    "wan_alpha_v2": 49,
     "wan_flat_color_v2": 9,
     "wan21_t2v_1_3b": 81,
     "wan21_t2v_1_3b_f16_gguf": 81,
@@ -249,7 +228,6 @@ FRAMES = {
     "wan22_kinestasis_lora": 49,
     "wan22_scat_t2v": 81,
     "wan22_fun_a14b_reward_loras": 81,
-    "wan22_t2v_a14b_native": 17,
     "wan22_unifiedreward_flex": 9,
     "wan22_vace_fun_a14b": 81,
     "zai_cogvideox_15_5b": 81,
@@ -260,7 +238,6 @@ FRAMES = {
 
 METRICS = {
     "animegen_t2v": "vbench_macro_mean_16",
-    "animegen_t2v_q6_k": "vbench_macro_mean_16",
     "animatediff_lora_pan_left": "vbench_macro_mean_16",
     "animatediff_lora_pan_right": "vbench_macro_mean_16",
     "animatediff_lora_tilt_down": "vbench_macro_mean_16",
@@ -352,13 +329,9 @@ METRICS = {
     "pyramid_flow_miniflux": "vbench_macro_mean_16",
     "pyramid_flow_sd3": "vbench_macro_mean_16",
     "ziyaad_pyramid_flow_sd3": "vbench_macro_mean_16",
-    "remade_eye_close_up": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "remade_pixar": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "sana_video_2b_480p": "vbench_macro_mean_16",
-    "sana_video_2b_720p": "vbench_macro_mean_16",
-    "shine_shuttle_v1": "vbench_macro_mean_16",
     "scaled_ltxv_fp16": "VBench16D macro mean (97 frames, 1/5 sample per prompt proxy)",
-    "self_gradient_forcing": "vbench_macro_mean_16",
     "spectro_2b": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "sulphur_2_distill_mlx_q4": "vbench_macro_mean_16_proxy_49f_1of5",
     "text2video_zero_avatar": "vbench_macro_mean_16",
@@ -380,7 +353,6 @@ METRICS = {
     "wan21_longcat_step1500": "vbench_macro_mean_16",
     "wan21_longcat_step500": "vbench_macro_mean_16",
     "wan21_t2v_1_3b_f16_gguf": "vbench_macro_mean_16",
-    "wan_alpha_v2": "vbench_macro_mean_16",
     "wan21_t2v_fusionx_q6_k": "vbench_macro_mean_16",
     "wan21_t2v_lightx2v_distill": "vbench_macro_mean_16",
     "wan21_vace_q6_k": "vbench_macro_mean_16",
@@ -389,7 +361,6 @@ METRICS = {
     "wan22_scat_t2v": "vbench_macro_mean_16d_proxy_15x1",
     "wan22_t2v_a14b": "vbench_macro_mean_16",
     "wan22_t2v_a14b_q4_k_m": "vbench_macro_mean_16",
-    "wan22_t2v_a14b_native": "vbench_macro_mean_16",
     "wan22_unifiedreward_flex": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
     "zai_cogvideox_2b": "vbench_macro_mean_16",
@@ -426,12 +397,6 @@ def evaluate_variant(model, output, score_only, variant=None):
     cpu_score = model in {
         "allegro_t2v_40x720p",
         "animegen_t2v",
-        "animegen_t2v_q6_k",
-        "damo_text_to_video",
-        "skyreels_v2_df_14b_540p_native",
-        "skyreels_v2_df_14b_720p_native",
-        "skyreels_v2_t2v_14b_720p_native",
-        "skyreels_v2_t2v_14b_540p_native",
         "skyreels_v2_df_1_3b_540p_native",
         "aidealab_videojp",
         "amd_hummingbird_t2v",
@@ -533,17 +498,10 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_cyberpunk",
         "remade_doom_fps",
         "remade_fire",
-        "remade_tsunami",
-        "remade_zoom_call",
-        "remade_pov_driving",
         "remade_abandoned_places",
-        "flow_oil_wan14b",
-        "remade_eye_close_up",
         "remade_pixar",
-        "remade_vintage_vhs",
         "ltxv_arcane_style",
         "mobilewan",
-        "mochi_1_preview",
         "modelscope_text_to_video",
         "modelscope_text_to_video_legacy",
         "dcm_hunyuan",
@@ -555,7 +513,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         "motion_consistency_model",
         "musev",
         "nova_d48w1024_osp480",
-        "nvidia_wan22_t2v_a14b_fp8",
         "nvidia_wan22_t2v_a14b_nvfp4",
         "open_sora_plan_v13",
         "opensora_v2",
@@ -566,13 +523,10 @@ def evaluate_variant(model, output, score_only, variant=None):
         "ziyaad_pyramid_flow_sd3",
         "rolling_forcing",
         "sana_video_2b_480p",
-        "sana_video_2b_720p",
-        "shine_shuttle_v1",
         "longlive2_5b",
         "shotstream",
         "scaled_ltxv_fp16",
         "self_forcing_dmd",
-        "self_gradient_forcing",
         "show_1_base",
         "show_1_sr1",
         "show_1_sr2",
@@ -584,7 +538,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         "tuneavideko_disney",
         "tuneavideo_df_bear_guitar",
         "tuneavideo_redshift_man_skiing",
-        "ultrawan_1k",
         "ursa_06b_fsq320",
         "ursa_17b_fsq320",
         "unsloth_ltx2_dev_q4",
@@ -608,12 +561,10 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan_13b_motion_helper",
         "wan_alpha_comfy",
         "wan_alpha_native",
-        "wan_alpha_v2",
         "wan_flat_color_v2",
         "wan21_t2v_1_3b_f16_gguf",
         "wan21_t2v_1_3b_q4_0",
         "wan22_fun_a14b_reward_loras",
-        "wan22_t2v_a14b_native",
         "wan22_unifiedreward_flex",
         "wan22_vace_fun_a14b",
         "zai_cogvideox_2b",
@@ -627,8 +578,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         in {
             "remade_animal_documentary",
             "remade_cyberpunk",
-            "remade_tsunami",
-            "remade_zoom_call",
         }
     )
     options = {}
@@ -641,17 +590,10 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_cyberpunk",
         "remade_doom_fps",
         "remade_fire",
-        "remade_tsunami",
-        "remade_zoom_call",
-        "remade_pov_driving",
         "zai_cogvideox_15_5b",
     }:
         config = ROOT / "tianyi/models" / model / "config.json"
         options = json.loads(config.read_text())
-    if model == "flow_oil_wan14b":
-        options["vbench_metric"] = (
-            "vbench_macro_mean_16dims_T2V_proxy_15prompts_9f_832x480_12step"
-        )
     metric = options.get("vbench_metric", METRICS.get(model))
     cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
     if model == "krea_realtime_video_fp8":
@@ -674,17 +616,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             write_requests(
                 output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
             )
-        if model == "flow_oil_wan14b":
-            # The first two seeds use uncached T5 in a separate process group.
-            rows = (output / "requests.jsonl").read_text().splitlines(keepends=True)
-            for name, batch in (("first", rows[:2]), ("remaining", rows[2:])):
-                (output / f"{name}.jsonl").write_text("".join(batch))
-                subprocess.run(
-                    [launcher, "--requests", f"/outputs/{name}.jsonl"],
-                    env=env,
-                    check=True,
-                )
-        elif model in {
+        if model in {
             "hunyuan_video_t2v_q4_k_m",
             "hunyuanvideo_tuxemons",
             "ltx2_fluid_burst",
@@ -743,9 +675,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
-    if model == "wan_alpha_v2":
-        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-    elif model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
+    if model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "candle_ltx_video_098_2b",
@@ -760,21 +690,12 @@ def evaluate_variant(model, output, score_only, variant=None):
         "potat1",
         "raven",
         "sana_video_2b_480p",
-        "sana_video_2b_720p",
-        "shine_shuttle_v1",
-        "self_gradient_forcing",
-        "remade_tsunami",
         "animegen_t2v",
-        "animegen_t2v_q6_k",
         "tuneavideo_redshift_man_skiing",
         "vantage_ltx2_dev_q4",
         "turbowan21_14b_480p",
         "turbowan21_14b_720p",
-        "skyreels_v2_t2v_14b_720p_native",
-        "skyreels_v2_t2v_14b_540p_native",
-        "skyreels_v2_df_14b_720p_native",
         "wan21_t2v_1_3b_f16_gguf",
-        "wan22_t2v_a14b_native",
         "wan22_ti2v_5b_native",
         "wan22_unifiedreward_flex",
         "allegro_t2v_40x720p",

@@ -1147,7 +1147,6 @@ RUN \
     --mount=type=bind,source=live-avatar-muxic500.patch,target=/build-context/live-avatar-muxic500.patch \
     --mount=type=bind,source=wan-alpha-merged-dit.patch,target=/build-context/wan-alpha-merged-dit.patch \
     --mount=type=bind,source=wan-alpha-latent-mask.patch,target=/build-context/wan-alpha-latent-mask.patch \
-    --mount=type=bind,source=wan-alpha-v2-muxic500.patch,target=/build-context/wan-alpha-v2-muxic500.patch \
     --mount=type=bind,source=wan-alpha-muxic500.patch,target=/build-context/wan-alpha-muxic500.patch \
     --mount=type=bind,source=wan22-lazy-device.patch,target=/build-context/wan22-lazy-device.patch \
     --mount=type=bind,source=open-sora-plan-v13.patch,target=/build-context/open-sora-plan-v13.patch \
@@ -1262,13 +1261,6 @@ cp -a /build-context/video-sources.env /build-context/wan22-a14b-memory.patch /t
     && patch --fuzz=0 -p1 -d "$root" < /build-context/wan22-lazy-device.patch \
     && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-merged-dit.patch \
     && patch --fuzz=0 -l -p1 -d "$root" < /build-context/wan-alpha-muxic500.patch \
-    && root=/opt/tianyi/wan-alpha-v2 \
-    && mkdir -p "$root" \
-    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=1 "$source/wan" "$source/LICENSE" \
-    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-latent-mask.patch \
-    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan22-lazy-device.patch \
-    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-merged-dit.patch \
-    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-v2-muxic500.patch \
     && rm /tmp/wan-alpha.tgz ) &&
 cp -a /build-context/morphic-frames-to-video-bf16.patch /build-context/wan22-lazy-device.patch /tmp/ &&
 ( root=/opt/tianyi/morphic-frames-to-video \
@@ -1495,7 +1487,6 @@ RUN \
     --mount=type=bind,source=fast3r-inference.patch,target=/build-context/fast3r-inference.patch \
     --mount=type=bind,source=fast3r-camera.py,target=/build-context/fast3r-camera.py \
     --mount=type=bind,source=model-sources.env,target=/build-context/model-sources.env \
-    --mount=type=bind,source=requirements-mmlu-muxic500.txt,target=/build-context/requirements-mmlu-muxic500.txt \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
     --mount=type=bind,source=ecomid,target=/build-context/ecomid \
     --mount=type=bind,source=photomaker-v1-fuse.patch,target=/build-context/photomaker-v1-fuse.patch \
@@ -1512,28 +1503,9 @@ cp -a /build-context/fast3r-inference.patch /build-context/fast3r-camera.py /tmp
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pillow-heif==0.21.0 roma==1.5.4 \
     && rm /tmp/fast3r.tgz /tmp/fast3r-inference.patch /tmp/fast3r-camera.py ) &&
-cp -a /build-context/model-sources.env /tmp/ &&
-( . /tmp/model-sources.env \
-    && root=/opt/tianyi/imagereward && pkg="$root/tianyi_imagereward" \
-    && url="https://raw.githubusercontent.com/zai-org/ImageReward/$IMAGE_REWARD_REVISION" \
-    && mkdir -p "$pkg/models/BLIP" \
-    && for file in ImageReward.py models/BLIP/blip.py models/BLIP/blip_pretrain.py models/BLIP/med.py models/BLIP/vit.py; do \
-        curl -fsSL "$url/ImageReward/$file" -o "$pkg/$file" || exit 1; \
-    done \
-    && curl -fsSL "$url/LICENSE" -o "$pkg/LICENSE" \
-    && sed -i "s|'bert-base-uncased'|'google-bert/bert-base-uncased', revision='$IMAGE_REWARD_BERT_REVISION'|" "$pkg/models/BLIP/blip.py" \
-    && rm /tmp/model-sources.env ) &&
 ( root=/opt/tianyi/dsine \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
     && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' "$root/geffnet/model_factory.py" ) &&
-cp -a /build-context/model-sources.env /build-context/requirements-mmlu-muxic500.txt /tmp/ &&
-( . /tmp/model-sources.env \
-    && root=/opt/tianyi/lm-eval \
-    && python3 -m pip install --no-cache-dir --target "$root" -r /tmp/requirements-mmlu-muxic500.txt \
-        "https://codeload.github.com/EleutherAI/lm-evaluation-harness/tar.gz/$MMLU_HARNESS_REVISION" \
-    && sed -i "/^dataset_path: cais\/mmlu$/a dataset_kwargs: {revision: $MMLU_DATA_REVISION}" \
-        "$root/lm_eval/tasks/mmlu/default/_default_template_yaml" \
-    && rm /tmp/model-sources.env /tmp/requirements-mmlu-muxic500.txt ) &&
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq \
     autoawq==0.2.9 transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.34.4 ) &&
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
@@ -1828,14 +1800,6 @@ cp -a /build-context/model-sources.env /tmp/ &&
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*' '*/tokenizer/*' '*/transport/*' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==1.0.12 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 ) &&
-# The author publishes the JiT model and sampler as notebook cells.
-( root=/opt/tianyi/waifu-jit && mkdir -p "$root" \
-    && curl -fsSL --retry 3 https://raw.githubusercontent.com/ruwwww/waifu_diffusion/8c7f8435091b08fe87f6a7609ea3960dc50fe8f0/notebook.ipynb \
-        | python3 -c 'import json, sys
-cells = json.load(sys.stdin)["cells"]
-print("".join(cells[3]["source"]))
-print("from skimage import color")
-print("".join(cells[10]["source"]).split("\nengine = ", 1)[0])' > "$root/waifu_jit.py" ) &&
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10 ) &&
 cp -a /build-context/model-sources.env /tmp/ &&
@@ -2039,8 +2003,6 @@ INSTALL
 COPY --from=pixelsplat_raster_build /tmp/pixelsplat-wheels /tmp/pixelsplat-wheels
 
 ARG CINESCALE_REVISION=01d0dcb91c6acc300714878f3d02d3d3cc83485b
-ARG DIFFSYNTH_117_REVISION=53f01e72e67989fc81568da2e231f0272d18bd25
-ARG T3_VIDEO_REVISION=6bfaf713ae2179ab83af4f855fd0b70b53cf87cb
 ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
 ARG ROSE_REVISION=6be41c5420bf331c6d491277d5a6feaf9b3a779a
 ARG VOID_REVISION=e3914f8f551dd4b880661991fd6b28cd1699a97a
@@ -2093,15 +2055,6 @@ cp -a /build-context/model-sources.env /build-context/evaluator-sources.env /bui
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.26.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13 ) &&
-( root=/opt/tianyi/diffsynth-1.1.7 && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/modelscope/DiffSynth-Studio/tar.gz/$DIFFSYNTH_117_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root" more-itertools==10.8.0 ) &&
-( root=/opt/tianyi/t3-video \
-    && source="T3-Video-$T3_VIDEO_REVISION" \
-    && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/zhangzjn/T3-Video/tar.gz/$T3_VIDEO_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" ) &&
 ( root=/opt/tianyi/lumen && mkdir -p "$root" \
     && source="Lumen-$LUMEN_REVISION" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" \
@@ -2289,19 +2242,6 @@ cp -a /build-context/video-sources.env /build-context/xflux/realism-bf16.patch /
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/flux' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/realism-bf16.patch \
     && rm /tmp/video-sources.env /tmp/realism-bf16.patch ) &&
-cp -a /build-context/model-sources.env /tmp/ &&
-( . /tmp/model-sources.env \
-    && root=/opt/tianyi/cosmos-reason1 \
-    && mkdir -p "$root/tools/eval/utils" \
-    && source="https://raw.githubusercontent.com/nvidia-cosmos/cosmos-reason1/$COSMOS_REASON1_REVISION" \
-    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
-    && for file in tools/__init__.py tools/eval/__init__.py tools/eval/utils/__init__.py \
-        tools/eval/utils/input.py tools/eval/utils/output.py tools/eval/calculate_accuracy.py; do \
-        curl -fsSL "$source/examples/benchmark/$file" -o "$root/$file" || exit 1; \
-    done \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        qwen-vl-utils==0.0.11 decord==0.6.0 attrs==25.1.0 \
-    && rm /tmp/model-sources.env ) &&
 cp -a /build-context/model-sources.env /tmp/ &&
 ( . /tmp/model-sources.env \
     && root=/opt/tianyi/rudalle && mkdir -p "$root" \
@@ -2926,7 +2866,6 @@ ARG PRUNAVAED_REVISION=4baacd7ef66a6131439542c1f05872afe042e128
 ARG TERDIT_REVISION=825f1f2d96544ba2558f5b2d765368670848ddfd
 ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
 ARG FACM_REVISION=8d80d4c65101f814095984a91329ce4aa37be79b
-ARG FD_LOSS_REVISION=5c03b8112fec8b9432631e4ce053c0d918cc24bc
 ARG PIXELDIT_REVISION=41f73006ae532b0b41fee72b181dc22891a5a01a
 ARG IMM_REVISION=e124a9d40ffa4ace9680a0bbbae6894e2fabc250
 ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
@@ -2998,11 +2937,6 @@ cp -a /build-context/brickgpt-inference.patch /tmp/brickgpt-inference.patch &&
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/sampler.py' '*/ldit' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         fairscale==0.4.13 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ) &&
-( root=/opt/tianyi/fd-loss \
-    && source="FD-Loss-$FD_LOSS_REVISION" \
-    && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models" "$source/utils" ) &&
 ( root=/opt/tianyi/pixeldit \
     && source="PixelDiT-$PIXELDIT_REVISION" \
     && mkdir -p "$root" \
@@ -4450,7 +4384,6 @@ RUN \
     --mount=type=bind,source=sd35-canny-tokenizers.patch,target=/build-context/sd35-canny-tokenizers.patch \
     --mount=type=bind,source=sd35-canny-muxic500.patch,target=/build-context/sd35-canny-muxic500.patch \
     --mount=type=bind,source=meissonic.env,target=/build-context/meissonic.env \
-    --mount=type=bind,source=3dtopia-stage1-muxic500.patch,target=/build-context/3dtopia-stage1-muxic500.patch \
     --mount=type=bind,source=3dtopia-xl-muxic500,target=/build-context/3dtopia-xl-muxic500 <<'INSTALL'
 cp -a /build-context/model-sources.env /tmp/ &&
 ( . /tmp/model-sources.env \
@@ -4593,16 +4526,6 @@ cp -a /build-context/model-sources.env /tmp/ &&
     && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 --wildcards \
         '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
     && rm /tmp/spectral-forcing.tgz /tmp/model-sources.env ) &&
-( root=/opt/tianyi/3dtopia-stage1 \
-    && revision=be8562d3c8b548d09b1fdb78c526fcf9b9497ca9 \
-    && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/3DTopia/tar.gz/$revision" \
-        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/sample_stage1.py' \
-            '*/assets/sample_data/pose' '*/configs/default.yaml' '*/ldm' '*/model' '*/module' '*/taming' '*/utility' \
-    && patch --fuzz=0 -d "$root" -p1 < /build-context/3dtopia-stage1-muxic500.patch \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
-        ftfy==6.3.1 wcwidth==0.2.13 imageio==2.37.4 imageio-ffmpeg==0.6.0 ) &&
 mkdir -p /tmp/3dtopia/ && cp -a /build-context/model-sources.env /build-context/3dtopia-xl-muxic500/. /tmp/3dtopia/ &&
 ( . /tmp/3dtopia/model-sources.env \
     && mkdir /opt/3dtopia-xl \
@@ -5013,7 +4936,6 @@ ARG SD35_IPA_REVISION=1f5bb12aad717097f1d0ae884ec6c9394f775045
 ARG SELF_FORCING_REVISION=33593df3e81fa3ec10239271dd2c100facac6de1
 ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
 # Keep the long-video VAE within C500 memory by avoiding full-size copies.
-ARG SGF_REVISION=ba16e1b70d537b2b9f542efc9c6ef4cef1819d8c
 RUN \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
     --mount=type=bind,source=turbowan720-muxic500.patch,target=/build-context/turbowan720-muxic500.patch \
@@ -5024,7 +4946,6 @@ RUN \
     --mount=type=bind,source=animatelcm-safetensors.patch,target=/build-context/animatelcm-safetensors.patch \
     --mount=type=bind,source=memflow-inference.patch,target=/build-context/memflow-inference.patch \
     --mount=type=bind,source=self-forcing-a100.patch,target=/build-context/self-forcing-a100.patch \
-    --mount=type=bind,source=self-gradient-forcing-muxic500.patch,target=/build-context/self-gradient-forcing-muxic500.patch \
     --mount=type=bind,source=icedit/NOTICE,target=/build-context/icedit/NOTICE \
     --mount=type=bind,source=clip-resize-muxic500.cpp,target=/build-context/clip-resize-muxic500.cpp \
     --mount=type=bind,source=aim-muxic500.cpp,target=/build-context/aim-muxic500.cpp \
@@ -5080,18 +5001,6 @@ cp -a /build-context/video-sources.env /build-context/animatelcm-safetensors.pat
     && patch --fuzz=0 -p1 -d "$root" < /tmp/animatelcm-safetensors.patch \
     && rmdir /tmp/animatelcm-src \
     && rm /tmp/animatelcm.tgz /tmp/animatelcm-safetensors.patch /tmp/video-sources.env ) &&
-( . /build-context/video-sources.env \
-    && root=/opt/tianyi/cinemo && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/maxin-cn/Cinemo/tar.gz/$CINEMO_REVISION" \
-        | tar -xz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
-            '*/models' '*/datasets/video_transforms.py' '*/pipelines/animation.py' '*/pipelines/pipeline_videogen.py' '*/utils.py' '*/LICENSE' \
-    && touch "$root/datasets/__init__.py" \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        diffusers==0.24.0 torch-dct==0.1.6 accelerate==1.13.0 imageio-ffmpeg==0.8.1 \
-        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 tensorboard==2.19.0 absl-py==2.2.2 \
-        grpcio==1.71.0 Markdown==3.8 tensorboard-data-server==0.7.2 Werkzeug==3.1.3 MarkupSafe==3.0.2 \
-    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download as cached_download, hf_hub_download/' \
-        "$root/deps/diffusers/utils/dynamic_modules_utils.py" ) &&
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.21 peft==0.21.0 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/tokenizers-0.21.1 tokenizers==0.21.1 ) &&
 cp -a /build-context/memflow-inference.patch /tmp/ &&
@@ -5119,18 +5028,6 @@ cp -a /build-context/memflow-inference.patch /tmp/ &&
     && patch --fuzz=0 -p1 -d "$root" < /build-context/self-forcing-a100.patch \
     && sed -i '/^import torch$/a import sys\ntorch.disable_flash_attn = True\nsys.modules.update(flash_attn=None, flash_attn_interface=None)' "$root/inference.py" \
     && rm /tmp/self-forcing.tgz ) &&
-cp -a /build-context/self-gradient-forcing-muxic500.patch /tmp/ &&
-( root=/opt/tianyi/self-gradient-forcing \
-    && mkdir -p "$root" \
-    && source="Self_Gradient_Forcing-$SGF_REVISION" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/zhuang2002/Self_Gradient_Forcing/tar.gz/$SGF_REVISION" -o /tmp/sgf.tgz \
-    && tar -xzf /tmp/sgf.tgz -C "$root" --strip-components=1 \
-        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
-        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
-    && sed -i "s/f'{prompt\[:100\]}.mp4'/'sample.mp4'/g" "$root/inference.py" \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/self-gradient-forcing-muxic500.patch \
-    && rm /tmp/sgf.tgz /tmp/self-gradient-forcing-muxic500.patch \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" einops==0.8.1 ) &&
 # Cakeify merges the LoRA before moving Wan blocks to the card.
 ( root=/opt/tianyi/wan21-cpu-lora \
     && cp -a /opt/tianyi/wan21-wrapper "$root" \
@@ -5281,12 +5178,10 @@ INSTALL
 
 COPY --chmod=755 charactergen-views-muxic500 /usr/local/bin/charactergen-views
 
-ARG REAL3D_REVISION=3d84af864553a41aa162694c2f92072957bdbd3c
 ARG ACTIONMESH_REVISION=d5c01f5045df55819e337369c9617f603c667e00
 ARG ACTIONMESH_PYTORCH3D_REVISION=2b7b60bbd7b849df0e1d2639209ae3e6f8ece826
 RUN \
     --mount=type=bind,source=model-sources.env,target=/build-context/model-sources.env \
-    --mount=type=bind,source=real3d-inference.patch,target=/build-context/real3d-inference.patch \
     --mount=type=bind,source=actionmesh-muxic500,target=/build-context/actionmesh-muxic500 <<'INSTALL'
 ( root=/opt/tianyi/character-gen \
     && mkdir -p "$root" \
@@ -5316,13 +5211,6 @@ cp -a /build-context/model-sources.env /tmp/ &&
             '*/dust3r' '*/croco/models' '*/third_party/ml-depth-pro/src' '*/LICENSE' '*/third_party/ml-depth-pro/ACKNOWLEDGEMENTS.md' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==1.0.12 pillow-heif==1.1.1 \
     && rm /tmp/model-sources.env ) &&
-cp -a /build-context/real3d-inference.patch /tmp/ &&
-( root=/opt/tianyi/real3d && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/hwjiang1510/Real3D/tar.gz/$REAL3D_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "Real3D-$REAL3D_REVISION/tsr" \
-    && cp /opt/tianyi/triposr/LICENSE "$root/LICENSE.TripoSR" \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/real3d-inference.patch \
-    && rm /tmp/real3d-inference.patch ) &&
 mkdir -p /tmp/actionmesh && cp -a /build-context/actionmesh-muxic500/. /tmp/actionmesh
 INSTALL
 
@@ -5840,7 +5728,6 @@ RUN \
     --mount=type=bind,source=ctm-muxic500,target=/build-context/ctm-muxic500 \
     --mount=type=bind,source=infiniteyou-a100.patch,target=/build-context/infiniteyou-a100.patch \
     --mount=type=bind,source=skyreels/load-shards.patch,target=/build-context/skyreels/load-shards.patch \
-    --mount=type=bind,source=skyreels/t2v-offload.patch,target=/build-context/skyreels/t2v-offload.patch \
     --mount=type=bind,source=skyreels/i2v-offload.patch,target=/build-context/skyreels/i2v-offload.patch \
     --mount=type=bind,source=sama-inference.patch,target=/build-context/sama-inference.patch <<'INSTALL'
 ( root=/opt/tianyi/granite-wxc \
@@ -5885,15 +5772,12 @@ cp -a /build-context/infiniteyou-a100.patch /tmp/infiniteyou-a100.patch &&
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.51.3 scikit-learn==1.5.2 joblib==1.6.0 threadpoolctl==3.8.0 \
     && rm /tmp/infiniteyou.tgz /tmp/infiniteyou-a100.patch ) &&
-cp -a /build-context/skyreels/load-shards.patch /build-context/skyreels/t2v-offload.patch /tmp/ &&
-( root=/opt/tianyi/skyreels-t2v-offload \
+cp -a /build-context/skyreels/load-shards.patch /tmp/ &&
+( root=/opt/tianyi/skyreels-i2v-offload \
     && cp -a /opt/tianyi/skyreels "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/load-shards.patch \
-    && i2v=/opt/tianyi/skyreels-i2v-offload \
-    && cp -a "$root" "$i2v" \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/t2v-offload.patch \
-    && patch --fuzz=0 -d "$i2v" -p1 < /build-context/skyreels/i2v-offload.patch \
-    && rm /tmp/load-shards.patch /tmp/t2v-offload.patch ) &&
+    && patch --fuzz=0 -d "$root" -p1 < /build-context/skyreels/i2v-offload.patch \
+    && rm /tmp/load-shards.patch ) &&
 cp -a /build-context/sama-inference.patch /tmp/sama-inference.patch &&
 ( root=/opt/tianyi/sama \
     && source="SAMA-$SAMA_REVISION" \

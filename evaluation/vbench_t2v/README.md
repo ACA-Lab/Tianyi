@@ -599,12 +599,6 @@ AnyFlow FAR Wan 14B generates 81 frames at 832 × 480 and 16 fps. Its four-step 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_far_wan_14b
 ~~~
 
-Mochi 1 Preview decodes 79 frames at 848 × 480 and 30 fps for each prompt. The frozen 16-dimension evaluation runs on CPU. [Mochi inference](../../tianyi/platforms/MUXI_C500/mochi_1_preview/README.md)
-
-~~~sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mochi_1_preview
-~~~
-
 PhyMotion Causal Forcing generates 45 frames at 832 × 480 and 16 fps for each prompt. The C500 scorer evaluates all 16 dimensions using the same prompts and seeds as A100. [PhyMotion inference](../../tianyi/platforms/MUXI_C500/phymotion_causal_forcing/README.md)
 
 ~~~sh
@@ -892,15 +886,6 @@ requires 16 decoded frames.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fancyvideo
 ```
 
-### UltraWan 1K on C500
-
-The evaluator checks all 81 frames per clip and scores the 16 VBench
-dimensions on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ultrawan_1k/README.md)
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ultrawan_1k
-```
-
 ### LLM-grounded Video Diffusion on C500
 
 The evaluator uses the same manually authored GLIGEN layouts as A100 and
@@ -921,15 +906,6 @@ The evaluator checks for 93 frames per video and computes the mean of
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longcat_video
-```
-
-### Fable 5 LTX 2.3 on C500
-
-The evaluator generates 33 frames per prompt and averages the 16 standard
-VBench dimension scores. [Inference setup](../../tianyi/platforms/MUXI_C500/fable5_ltx/README.md)
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fable5_ltx
 ```
 
 ### TemporalDiff on C500
@@ -1163,16 +1139,6 @@ The reported score averages the 16 dimensions on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_fire
 ```
 
-### Remade Tsunami on MetaX C500
-
-Use the [two-card setup](../../tianyi/platforms/MUXI_C500/remade_tsunami/README.md) for all 15 prompts with seeds 42–56. Each output has nine frames at 8 fps. This short-video benchmark averages 16 VBench dimensions on CPU, with one or two assigned clips per dimension.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_tsunami
-```
-
-The nine-frame mean was **0.615884** on C500 and **0.613670** on A100.
-
 ### Vantage LTX-2.3 Dev Q4_K_M on C500
 
 [Vantage LTX-2.3](../../tianyi/platforms/MUXI_C500/vantage_ltx23_dev_q4/README.md)
@@ -1290,35 +1256,12 @@ previews on CPU and averages all 16 dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_native
 ```
 
-[Wan-Alpha v2 on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_v2/README.md) uses a Gaussian mask and generates 49 frames for each of the same 15 prompts. The CPU evaluator scores the previews composited over neutral gray and averages the 16 dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_v2
-```
-
 [Wan-Alpha ComfyUI on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_comfy/README.md)
 renders the frozen 15 prompts as 33-frame checkerboard previews at 16 fps.
 The CPU evaluator averages the 16 VBench dimensions.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_comfy
-```
-
-[Remade POV Driving on C500](../../tianyi/platforms/MUXI_C500/remade_pov_driving/README.md)
-uses two cards to generate one 29-frame video per prompt. The CPU evaluator
-scores all 15 clips across 16 dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_pov_driving
-```
-
-[Remade Vintage VHS on C500](../../tianyi/platforms/MUXI_C500/remade_vintage_vhs/README.md)
-generates the frozen 15 prompts as 29-frame clips at 16 fps. The same
-16-dimension CPU evaluator scored C500 **0.66304** and A100 **0.69680**,
-a **4.84%** relative difference.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_vintage_vhs
 ```
 
 [Wan 1.3B Motion Helper on C500](../../tianyi/platforms/MUXI_C500/wan_13b_motion_helper/README.md)
@@ -1336,14 +1279,6 @@ reports the mean across 16 VBench dimensions.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_1_3b_exp_e14
-```
-
-[THUDM CogVideoX-2B on C500](../../tianyi/platforms/MUXI_C500/thudm_cogvideox_2b/README.md)
-uses the same 15 prompts and seeds as A100. The evaluator checks for 49
-frames per clip and reports the mean across 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model thudm_cogvideox_2b
 ```
 
 [NVIDIA Wan2.2 T2V A14B NVFP4](../../tianyi/platforms/MUXI_C500/nvidia_wan22_t2v_a14b_nvfp4/README.md)
@@ -1492,15 +1427,6 @@ The CPU scorer gives equal weight to all 16 dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_animal_documentary
 ```
 
-[Remade Zoom Call on C500](../../tianyi/platforms/MUXI_C500/remade_zoom_call/README.md)
-uses the 15 fixed VBench prompts and seeds 42–56. Set `MUXI_RENDER_DEVICE`
-to one allocated render node. Each clip has 29 frames at 480 × 320 and 16 fps.
-The CPU scorer gives equal weight to all 16 dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_zoom_call
-```
-
 [LongLive-RAG on C500](../../tianyi/platforms/MUXI_C500/longlive_rag/README.md)
 uses the 24-latent-frame configuration. Set `MUXI_RENDER_DEVICE` to one allocated
 render node for generation and scoring. VBench scores 15 clips of 93 frames
@@ -1526,52 +1452,6 @@ CPU evaluation averages all 16 VBench dimensions.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_1_3b_540p_native
-```
-
-[SkyReels V2 DF 14B 540P on C500](../../tianyi/platforms/MUXI_C500/skyreels_v2_df_14b_540p_native/README.md)
-generates 15 clips of 97 frames each with seeds 42–56. Set
-`MUXI_RENDER_DEVICES` to four comma-separated render nodes on one host.
-CPU evaluation averages all 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_14b_540p_native
-```
-
-[SkyReels V2 DF 14B 720P](../../tianyi/platforms/MUXI_C500/skyreels_v2_df_14b_720p_native/README.md)
-uses four C500 cards on one host. Set `MUXI_RENDER_DEVICES` to their
-comma-separated render nodes. The 15 prompts use seeds 42–56 and produce
-121 frames each at 24 fps. The CPU scorer averages 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_14b_720p_native
-```
-
-[SkyReels V2 T2V 14B 540P](../../tianyi/platforms/MUXI_C500/skyreels_v2_t2v_14b_540p_native/README.md)
-uses two C500 cards and the shared `outputs/a100-trig.npz` table. Set
-`MUXI_RENDER_DEVICES` to both render nodes, separated by a comma.
-The 15 prompts use seeds 42–56. Each clip has 97 frames at 24 fps.
-The CPU scorer averages 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_t2v_14b_540p_native
-```
-
-[SkyReels V2 T2V 14B 720P on C500](../../tianyi/platforms/MUXI_C500/skyreels_v2_t2v_14b_720p_native/README.md)
-uses two cards on one host. Set `MUXI_RENDER_DEVICES` to their comma-separated
-render nodes. Seeds 42–56 produce 15 clips of 121 frames at 24 fps. The
-CPU scorer averages 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_t2v_14b_720p_native
-```
-
-[DAMO Text-to-Video 1.7B on C500](../../tianyi/platforms/MUXI_C500/damo_text_to_video/README.md)
-uses the 200-frame configuration for all 15 prompts. Set `MUXI_RENDER_DEVICE`
-to the allocated render node. Generation uses seeds 42–56 and the CPU scorer
-reports the mean across 16 dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model damo_text_to_video
 ```
 
 [MagicTime on C500](../../tianyi/platforms/MUXI_C500/magictime/README.md)
@@ -1630,15 +1510,6 @@ and **0.626552** on A100.
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_fluid_burst
-```
-
-[Remade Eye Close Up on C500](../../tianyi/platforms/MUXI_C500/remade_eye_close_up/README.md)
-uses 15 text prompts, seeds 42–56 and 33 frames per clip. This evaluation
-covers the 400 text-to-video LoRA pairs. The CPU mean over 16 dimensions
-was **0.685691** on C500 and **0.687646** on A100.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_eye_close_up
 ```
 
 [FastHunyuan Q4_0 on C500](../../tianyi/platforms/MUXI_C500/fast_hunyuan_q4_0/README.md)
@@ -1811,16 +1682,6 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_unifiedreward_f
 
 The mean across 16 dimensions was **0.68244** on C500 and **0.68351** on A100.
 
-### AnimeGen T2V Q6_K on MetaX C500
-
-[AnimeGen Q6_K](../../tianyi/platforms/MUXI_C500/animegen_t2v_q6_k/README.md) runs the same 15 prompts and seeds 42–56 as A100. Both platforms save the 81 frames as animated WebP at quality 95 and convert them to H.264 at 16 fps. The CPU evaluator averages all 16 dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegen_t2v_q6_k
-```
-
-The VBench mean was **0.69972** on C500 and **0.70387** on A100.
-
 ### AnimeGen T2V on MetaX C500
 
 [AnimeGen](../../tianyi/platforms/MUXI_C500/animegen_t2v/README.md) generates 15 clips of 81 frames each at 832 × 480 and 16 fps. The CPU scorer uses all 16 dimensions and computes background features frame by frame.
@@ -1831,21 +1692,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegen_t2v
 
 The VBench mean was **0.68510** on C500 and **0.71284** on A100.
 
-### Self Gradient Forcing on MetaX C500
+### Self-Forcing DMD on MetaX C500
 
 [Self-Forcing DMD](../../tianyi/platforms/MUXI_C500/self_forcing_dmd/README.md) generates 15 clips of 81 frames each. The CPU judges score the same 16 dimensions as on A100.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model self_forcing_dmd
 ```
-
-[Self Gradient Forcing](../../tianyi/platforms/MUXI_C500/self_gradient_forcing/README.md) generates 963 latent frames per prompt. Each of the 15 clips decodes to 3,849 frames at 832 × 480 and 16 fps. The CPU scorer uses the full clips.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model self_gradient_forcing
-```
-
-The mean across 16 VBench dimensions was **0.70064** on C500 and **0.70300** on A100.
 
 ### HunyuanVideo FP8 on MetaX C500
 
@@ -1856,16 +1709,6 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_fp8
 ```
 
 The mean over 16 dimensions was **0.58344** on C500 and **0.58463** on A100. On both platforms the detector missed the target in the color prompt, so the color score was zero.
-
-### Wan2.2 T2V-A14B Native on MetaX C500
-
-[Wan2.2 T2V-A14B](../../tianyi/platforms/MUXI_C500/wan22_t2v_a14b_native/README.md) uses two cards for denoising and one for VAE decoding. The 15-prompt evaluation uses 17 frames per clip at 832 × 480 and 16 fps. The CPU scorer extracts background features frame by frame.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_native
-```
-
-The mean over 16 dimensions was **0.64862** on C500 and **0.65957** on A100.
 
 ### Potat1 on C500
 
@@ -2006,43 +1849,6 @@ from each clip and reports the mean across 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_abandoned_places
 ```
-
-### Flow Oil Wan 14B on MetaX C500
-
-The [two-card runner](../../tianyi/platforms/MUXI_C500/flow_oil_wan14b/README.md)
-generates 15 clips at 832 × 480. Seeds 42 and 43 use uncached T5 embeddings.
-The next 13 prompts reuse the negative prompt embedding in a fresh process.
-The CPU scorer averages 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model flow_oil_wan14b
-```
-
-The [original A100 example](../../tianyi/models/flow_oil_wan14b/README.md)
-uses 480 × 320. For a paired 832 × 480 run, use the A100 Wan2.1 image with
-the same Python entry point. On the A100 host, export `GPU_ID` with the two
-assigned indices separated by a comma. Generate both batches from the frozen prompts.
-
-```sh
-export TIANYI_OUTPUT_DIR="$PWD/outputs/flow_oil_wan14b/a100-832x480"
-python3 -B -c 'from pathlib import Path; from evaluation.vbench_t2v.evaluate import write_requests; write_requests(Path("outputs/flow_oil_wan14b/a100-832x480"), {})'
-head -n 2 "$TIANYI_OUTPUT_DIR/requests.jsonl" > "$TIANYI_OUTPUT_DIR/first.jsonl"
-tail -n +3 "$TIANYI_OUTPUT_DIR/requests.jsonl" > "$TIANYI_OUTPUT_DIR/remaining.jsonl"
-for batch in first remaining; do
-    bash scripts/run_a100.sh a100-cu124-wan21 \
-        env OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
-        NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1 GLOO_SOCKET_IFNAME=lo \
-        python -m torch.distributed.run --standalone --nproc-per-node=2 \
-        --module tianyi.platforms.MUXI_C500.flow_oil_wan14b.infer \
-        --requests "/outputs/$batch.jsonl"
-done
-bash scripts/run_a100.sh a100-cu117-vbench-cpu \
-    python -m evaluation.vbench_t2v._score --expected-frames 9 --device cpu \
-    --metric-name vbench_macro_mean_16dims_T2V_proxy_15prompts_9f_832x480_12step
-```
-
-The 16-dimension mean at 832 × 480 was **0.622011** on A100 and **0.625329**
-on C500.
 
 ### T2V-Turbo MS on MetaX C500
 
@@ -2215,37 +2021,6 @@ at 768 × 480 and 12 fps, then scores all 16 VBench dimensions on CPU.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nova_d48w1024_osp480
-```
-
-### SANA-Video 2B 720p on MetaX C500
-
-[SANA-Video 2B](../../tianyi/platforms/MUXI_C500/sana_video_2b_720p/README.md)
-generates 15 clips at 1280 × 704 with 81 frames each. The CPU evaluator
-checks the frame count and reports the mean of 16 VBench dimensions.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_720p
-```
-
-### SHINE SHUTTLE V1 on MetaX C500
-
-[SHINE SHUTTLE](../../tianyi/platforms/MUXI_C500/shine_shuttle_v1/README.md)
-uses the 15 VBench prompts to generate 49-frame clips at 848 × 480.
-The evaluator scores all 16 dimensions on CPU and reports their mean.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model shine_shuttle_v1
-```
-
-### NVIDIA Wan2.2 T2V A14B FP8 on MetaX C500
-
-Follow the [inference setup](../../tianyi/platforms/MUXI_C500/nvidia_wan22_t2v_a14b_fp8/README.md#inference).
-The evaluator uses the same 15 prompts and CPU seeds as A100. It checks
-17 frames per clip and scores all 16 VBench dimensions on CPU. The C500
-mean was **0.733576** against the A100 reference of **0.732407**.
-
-```sh
-python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b_fp8
 ```
 
 ### SkyReels V1 Hunyuan T2V on MetaX C500

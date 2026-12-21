@@ -568,16 +568,6 @@ prompt pairs and averages the ten VBench I2V dimension scores.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_image_to_video
 ```
 
-#### THUDM CogVideoX-5B I2V on C500
-
-CogVideoX-5B generates 49 frames at 720 × 480 and 8 fps from each condition
-image. Both launchers score the same ten official VBench I2V dimensions
-with TF32 disabled. [Inference setup](../../tianyi/platforms/MUXI_C500/thudm_cogvideox_5b_i2v/README.md)
-
-```sh
-python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model thudm_cogvideox_5b_i2v
-```
-
 #### Wan2.1 VACE 1.3B Q4_K_M on C500
 
 The repaired GGUF generates 53-frame clips at 832 × 480 and 16 fps. The
@@ -1302,16 +1292,6 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_lightning_a
 The CPU evaluator checks for 81 frames per clip and averages ten dimension
 scores. The recorded mean was 0.833124 on A100 and 0.813870 on C500.
 
-### Wan2.2 I2V INT8 W8A8 on MetaX C500
-
-Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_int8_w8a8/README.md) for the shared image and checkpoint access.
-
-```sh
-python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_int8_w8a8
-```
-
-The evaluator downloads the VBench reference images, pairs them with the 15 fixed prompts and seeds 42–56, and checks for 17 frames per clip. It averages the ten dimension scores on CPU and saves the results in `outputs/wan22_i2v_int8_w8a8/vbench-i2v15-muxic500/`.
-
 ### Remade Robot Face Reveal on MetaX C500
 
 Follow the [inference setup](../../tianyi/platforms/MUXI_C500/remade_robot_face_reveal/README.md) to build the image and select a card.
@@ -1661,25 +1641,3 @@ Example 03 turns opposite to the five left-pan labels. Both platforms exclude
 camera motion and average the other nine dimension scores over 60 judgments.
 The CPU evaluation reported `vbench_i2v_macro_mean_9_proxy` of 0.870638
 on C500 and 0.870809 on A100.
-
-### LTX-Video 0.9 2B BF16 on MetaX C500
-
-Follow the [single-card setup](../../tianyi/platforms/MUXI_C500/ltx_video_quants_bf16/README.md#inference).
-Both platforms use seeds 42–56 for the 15 image–prompt pairs and generate
-97 frames per clip. The CPU scorer averages ten dimension scores. This
-97-frame proxy for the 16-frame benchmark scored 0.722296 on C500 and
-0.719724 on A100.
-
-```sh
-python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_quants_bf16
-```
-
-## Cinemo on MetaX C500
-
-Follow the [Cinemo setup](../../tianyi/platforms/MUXI_C500/cinemo/README.md#inference).
-The evaluator generates 15 clips on C500, checks for 16 frames per clip and
-runs the ten VBench-I2V judges on CPU.
-
-```sh
-python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cinemo
-```

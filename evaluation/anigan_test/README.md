@@ -35,18 +35,3 @@ python3 -m evaluation.anigan_test.evaluate_MUXIC500
 ```
 
 Both launchers score on the CPU using Inception batches of 32 and KID seed 42. KID uses 100 subsets of 400 images. The common CPU scorer measured FID 448.441338 on archived A100 outputs and 446.979619 on archived C500 outputs. The original A100 report recorded FID 448.529168 and KID 0.636290 ± 0.002928.
-
-## Waifu Diffusion JiT on MetaX C500
-
-Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/ruwwww_waifu_diffusion/README.md#inference).
-The evaluator compares 100 generated faces with the 100 testA references
-described above. It computes Inception features on CPU and draws 100 KID
-subsets of 80 images with seed 42.
-
-```sh
-python3 -m evaluation.anigan_test.evaluate_MUXIC500 --model ruwwww_waifu_diffusion
-```
-
-C500 scored FID **214.1055** and KID **0.19526**. The A100 reference was
-FID **213.0827** and KID **0.19598**. Both estimates have high variance
-on this small sample.
