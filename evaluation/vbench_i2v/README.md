@@ -102,6 +102,12 @@ LTX 2.3 Audio-Reactive generates 241 frames at 24 fps per reference image and pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_audio_reactive
 ```
 
+[fal Audio Reactive v2](../../tianyi/platforms/MUXI_C500/fal_ltx_audio_reactive/README.md) uses the same 15 image and caption pairs with its own five-second beat track. The evaluator checks all 121 frames per clip and averages the ten official VBench-I2V scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model fal_ltx_audio_reactive
+```
+
 Allegro TI2V uses the same first-frame inputs, prompts and seeds as A100. It generates 88 frames for each clip and scores all ten VBench I2V dimensions on CPU. [Allegro TI2V inference](../../tianyi/platforms/MUXI_C500/allegro_ti2v/README.md)
 
 ```sh
