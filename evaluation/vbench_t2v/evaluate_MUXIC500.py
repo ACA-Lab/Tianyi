@@ -15,6 +15,7 @@ FRAMES = {
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
     "allegro_t2v_40x720p": 40,
+    "animate_lcm": 16,
     "animatediff_lightning_8step": 16,
     "animatediff_lora_v1_5_3": 16,
     "animatediff_lora_pan_left": 16,

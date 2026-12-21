@@ -2257,3 +2257,15 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v1_hunyuan_t
 ```
 
 The launcher generates 97 frames for each of the 15 prompts with seeds 42–56. VBench runs on the same card after generation. The mean across the 16 dimensions was 0.634858 when scoring the archived C500 videos on GPU. The A100 score was 0.645365.
+
+### AnimateLCM on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/animate_lcm/README.md#inference)
+and run the following command to generate 15 clips and score all 16 VBench
+dimensions on the selected C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animate_lcm
+```
+
+The mean across the 16 dimensions was **0.711649** on C500 and **0.709262** on A100.
