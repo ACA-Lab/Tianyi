@@ -1256,6 +1256,7 @@ def evaluate(
         "linaqruf_anything_v3_0",
         "mitsua_diffusion_cc0",
         "realistic_vision_v5_0_novae",
+        "realistic_vision_v6_0_b1_novae",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
