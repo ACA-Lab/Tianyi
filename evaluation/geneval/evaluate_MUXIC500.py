@@ -198,6 +198,7 @@ def main():
             "deci_diffusion_v1",
             "tempest_v0_1",
             "shuttle_31_aesthetic",
+            "shuttle_jaguar",
             "pixelwave_flux_dev_03",
             "all_in_one_pixel_model",
             "japanese_stable_diffusion_xl",
