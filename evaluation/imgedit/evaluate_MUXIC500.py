@@ -9,6 +9,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def glm_requests(output):
+    # Preserve the three generation batches after two short visual priors.
+    batches = {
+        "eager": {"1011", "502", "602", "1133", "1135", "229", "412", "419"},
+        "sdpa": {"486", "485", "577", "1122", "275", "272", "450"},
+    }
+    requests = [
+        json.loads(line)
+        for line in (output / "requests.jsonl").read_text().splitlines()
+    ]
+    for row in requests:
+        for backend, ids in batches.items():
+            if row["sample_id"] in ids:
+                row["vlm_attention"] = backend
+    requests.sort(key=lambda row: row.get("vlm_attention", ""))
+    with (output / "glm_requests.jsonl").open("w") as f:
+        for row in requests:
+            print(json.dumps(row), file=f)
+    return "/outputs/glm_requests.jsonl"
+
+
 def main(
     models=(
         "whitebox_cartoonizer",
@@ -239,6 +260,7 @@ def main(
         "qwen_edit_next_scene",
         "qwen_edit_general_remover",
         "joyfox_qwen_meitu",
+        "glm_image_edit",
         "qwen_image_edit",
         "qwen2vl_flux",
         "qwen_image_edit_2509",
@@ -314,9 +336,12 @@ def main(
             check=True,
         )
     if args.phase in {"all", "generate"}:
-        subprocess.run(
-            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+        requests = (
+            glm_requests(output)
+            if args.model == "glm_image_edit"
+            else "/outputs/requests.jsonl"
         )
+        subprocess.run([launcher, "--requests", requests], env=env, check=True)
     if args.phase in {"all", "score"}:
         if args.model in (
             "krea2_outpaint",
@@ -520,6 +545,7 @@ def main(
             "watermark_remover_kontext_lora",
             "sd15_inpainting",
             "varedit",
+            "glm_image_edit",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -694,6 +720,7 @@ def main(
             "watermark_remover_kontext_lora",
             "klein_refcontrol_pose",
             "krea2_outfit_transfer",
+            "glm_image_edit",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         elif args.model in (
@@ -724,6 +751,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "glm_image_edit": "/opt/tianyi/imgedit-judge",
             "varedit": "/opt/tianyi/imgedit-judge",
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

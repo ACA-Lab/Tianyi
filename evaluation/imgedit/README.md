@@ -2007,3 +2007,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_outpaint --phase s
 ```
 
 The mean score was 2.33/5 (0.466) for C500 and 2.45/5 (0.490) for A100.
+
+### GLM-Image on C500
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glm_image_edit
+```
+
+The command downloads the [ImgEdit benchmark and Judge](https://huggingface.co/datasets/sysuyy/ImgEdit/tree/f8de753484a2b6bd37f135fd20d308b66b09a523), runs [GLM-Image](../../tianyi/platforms/MUXI_C500/glm_image_edit/README.md) on the fixed 50 inputs and scores every output in the original sample order. The C500 run used the default vision-language attention for 35 images. After two incomplete visual token sequences, the remaining batches used eager attention for 8 images and SDPA for 7. The evaluator preserves those batches, the original instructions and seeds 42–91.
+
+Both runs sized the VAE input from the source token grid, which changed six source sizes. The paired A100 reference scored 3.50/5 (0.700) and C500 scored 3.51/5 (0.702). The earlier A100 score of 0.430 used mismatched output pairs. The corrected means include all Judge responses, including 16 score-order warnings on A100 and 14 on C500.
