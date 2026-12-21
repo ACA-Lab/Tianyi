@@ -416,6 +416,7 @@ def main(
             "flux2_klein_base_9b_nvfp4_edit",
             "fibo_edit_rmbg",
             "umo_omnigen2",
+            "diffree",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
