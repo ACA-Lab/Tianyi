@@ -2247,3 +2247,13 @@ mean was **0.733576** against the A100 reference of **0.732407**.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b_fp8
 ```
+
+### SkyReels V1 Hunyuan T2V on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/skyreels_v1_hunyuan_t2v/README.md#inference) to prepare the rounding tables and select one card. Run from the repository root.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v1_hunyuan_t2v
+```
+
+The launcher generates 97 frames for each of the 15 prompts with seeds 42–56. VBench runs on the same card after generation. The mean across the 16 dimensions was 0.634858 when scoring the archived C500 videos on GPU. The A100 score was 0.645365.

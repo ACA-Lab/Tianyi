@@ -187,6 +187,7 @@ FRAMES = {
     "show_1_base": 29,
     "show_1_sr1": 29,
     "show_1_sr2": 29,
+    "skyreels_v1_hunyuan_t2v": 97,
     "skyreels_v2_df_1_3b_540p_native": 129,
     "skyreels_v2_df_14b_540p_native": 97,
     "skyreels_v2_df_14b_720p_native": 121,
