@@ -645,6 +645,7 @@ def main():
             "resadapter_v1_sdxl",
             "rev_animated_v122",
             "rpg_v4",
+            "rsq_qwen_image",
             "sammod",
             "sana_1600m_512",
             "sana_sprint_0_6b_teacher",

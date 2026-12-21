@@ -1453,6 +1453,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightning_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_realism
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model rsq_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
