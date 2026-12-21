@@ -4450,6 +4450,7 @@ RUN \
     --mount=type=bind,source=sd35-canny-tokenizers.patch,target=/build-context/sd35-canny-tokenizers.patch \
     --mount=type=bind,source=sd35-canny-muxic500.patch,target=/build-context/sd35-canny-muxic500.patch \
     --mount=type=bind,source=meissonic.env,target=/build-context/meissonic.env \
+    --mount=type=bind,source=3dtopia-stage1-muxic500.patch,target=/build-context/3dtopia-stage1-muxic500.patch \
     --mount=type=bind,source=3dtopia-xl-muxic500,target=/build-context/3dtopia-xl-muxic500 <<'INSTALL'
 cp -a /build-context/model-sources.env /tmp/ &&
 ( . /tmp/model-sources.env \
@@ -4592,6 +4593,16 @@ cp -a /build-context/model-sources.env /tmp/ &&
     && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 --wildcards \
         '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
     && rm /tmp/spectral-forcing.tgz /tmp/model-sources.env ) &&
+( root=/opt/tianyi/3dtopia-stage1 \
+    && revision=be8562d3c8b548d09b1fdb78c526fcf9b9497ca9 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/3DTopia/tar.gz/$revision" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/sample_stage1.py' \
+            '*/assets/sample_data/pose' '*/configs/default.yaml' '*/ldm' '*/model' '*/module' '*/taming' '*/utility' \
+    && patch --fuzz=0 -d "$root" -p1 < /build-context/3dtopia-stage1-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
+        ftfy==6.3.1 wcwidth==0.2.13 imageio==2.37.4 imageio-ffmpeg==0.6.0 ) &&
 mkdir -p /tmp/3dtopia/ && cp -a /build-context/model-sources.env /build-context/3dtopia-xl-muxic500/. /tmp/3dtopia/ &&
 ( . /tmp/3dtopia/model-sources.env \
     && mkdir /opt/3dtopia-xl \

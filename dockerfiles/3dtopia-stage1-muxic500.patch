@@ -1,0 +1,78 @@
+--- a/ldm/models/diffusion/ddpm.py
++++ b/ldm/models/diffusion/ddpm.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for MetaX C500 Stage 1 inference.
+@@ -10 +10,0 @@
+-import wandb
+--- a/ldm/modules/encoders/modules.py
++++ b/ldm/modules/encoders/modules.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for MetaX C500 Stage 1 inference.
+@@ -7 +7,0 @@
+-import kornia
+@@ -303 +302,0 @@
+-import open_clip
+--- a/model/triplane_vae.py
++++ b/model/triplane_vae.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for MetaX C500 Stage 1 inference.
+@@ -4 +4,0 @@
+-import wandb
+--- a/sample_stage1.py
++++ b/sample_stage1.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for MetaX C500 Stage 1 inference.
+@@ -63,0 +65,2 @@
++    parser.add_argument("--phase", choices=["diffuse", "render"], required=True)
++    parser.add_argument("--clip", required=True)
+@@ -83,0 +87 @@
++    configs.model.params.cond_stage_config.params = {"version": args.clip}
+@@ -87 +91 @@
+-    log_dir = os.path.join('results', args.config.split('/')[-1].split('.')[0], args.test_folder)
++    log_dir = args.test_folder
+@@ -103 +107,4 @@
+-    device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++    del model_ckpt
++    device = torch.device("cuda" if args.phase == "diffuse" else "cpu")
++    if args.phase == "diffuse":
++        del model.first_stage_model
+@@ -168,6 +175,6 @@
+-                # with model.ema_scope():
+-                noise = None
+-                c = model.get_learned_conditioning([text_i])
+-                unconditional_c = torch.zeros_like(c)
+-                if args.cfg_scale != 1:
+-                    assert args.sampler == 'ddim'
++                latent = os.path.join(log_dir, "stage1-latent.npy")
++                if args.phase == "diffuse":
++                    from tianyi.platforms.MUXI_C500._philox import float32_normal
++
++                    noise = float32_normal(args.seed, 0, [1, *shape], fused_rounding=True)
++                    c = model.get_learned_conditioning([text_i])
+@@ -179,2 +186,2 @@
+-                        x_T = noise,
+-                        conditioning = c.repeat(batch_size, 1, 1),
++                        x_T=torch.from_numpy(noise).to(device),
++                        conditioning=c,
+@@ -182 +189 @@
+-                        unconditional_conditioning=unconditional_c.repeat(batch_size, 1, 1)
++                        unconditional_conditioning=torch.zeros_like(c),
+@@ -184,9 +191,3 @@
+-                else:
+-                    sample, _ = sampler.sample(
+-                        S=args.steps,
+-                        batch_size=batch_size,
+-                        shape=shape,
+-                        verbose=False,
+-                        x_T = noise,
+-                        conditioning = c.repeat(batch_size, 1, 1),
+-                    )
++                    np.save(latent, sample.cpu().numpy())
++                    return
++                sample = torch.from_numpy(np.load(latent))
+@@ -285 +286 @@
+-                        trimesh.exchange.export.export_mesh(mesh, os.path.join(log_dir, f"{text_connect}_{s}_{b}.ply"), file_type='ply')
++                        trimesh.exchange.export.export_mesh(mesh, os.path.join(log_dir, "mesh.ply"), file_type='ply')
+@@ -293 +294 @@
+-                        imageio.mimwrite(os.path.join(log_dir, "{}_{}_{}.mp4".format(text_connect, s, b)), np.stack(video_list, 0))
++                        imageio.mimwrite(os.path.join(log_dir, "turntable.mp4"), np.stack(video_list, 0))
