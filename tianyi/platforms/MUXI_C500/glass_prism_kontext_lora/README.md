@@ -14,8 +14,19 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/glass_prism_kon
 
 ## Evaluation
 
+To reproduce the paired ImgEdit scores, prepare the 50 inputs and generate
+the edits on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model glass_prism_kontext_lora
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glass_prism_kontext_lora --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glass_prism_kontext_lora --phase generate
+```
+
+Share or copy `outputs/glass_prism_kontext_lora/imgedit50_muxic500/`
+to the same path on the A100 host. Score the edits there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glass_prism_kontext_lora --phase score --a100-judge
 ```
 
 The accepted C500 run scored **0.478** on the same 50 samples as A100, which scored **0.466**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
