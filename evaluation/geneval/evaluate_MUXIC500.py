@@ -1250,6 +1250,7 @@ def evaluate(
         "evt_v3",
         "gf_style",
         "guohua_diffusion",
+        "hassanblend_1_4",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
