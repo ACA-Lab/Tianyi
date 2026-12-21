@@ -402,6 +402,7 @@ def main(
         if args.model in (
             "flux2_klein_9b_nvfp4_edit",
             "flux2_klein_base_4b_nvfp4_edit",
+            "klein_blueprint_wireframe",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
