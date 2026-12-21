@@ -987,6 +987,12 @@ RUN \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && root=/opt/tianyi/krea2-edit/outpaint \
+    && mkdir -p "$root" \
+    && outpaint="https://huggingface.co/yijunwang2/krea2-outpaint/resolve/$KREA2_OUTPAINT_REVISION" \
+    && curl -fsSL --retry 3 "$outpaint/pipeline.py" -o "$root/pipeline.py" \
+    && curl -fsSL --retry 3 "$outpaint/outpaint.py" -o "$root/outpaint.py" \
+    && curl -fsSL --retry 3 "$outpaint/PIPELINE_LICENSE" -o "$root/LICENSE" \
     && root=/opt/tianyi/krea2-edit/reid \
     && mkdir -p "$root" \
     && reid="https://huggingface.co/yijunwang2/krea2-reid/resolve/$KREA2_REID_REVISION" \

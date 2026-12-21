@@ -1966,3 +1966,22 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model varedit
 The Judge uses BF16 and FlashAttention 2 on both platforms. The normalized
 mean was 0.678 on A100 and 0.656 on C500. The evaluator writes the edits,
 raw scores and metrics to `outputs/varedit/imgedit50_muxic500/`.
+
+### Krea 2 Outpaint on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/krea2_outpaint/README.md#inference).
+Generate all 50 images on C500 with seeds 42–91. Share
+`outputs/krea2_outpaint/imgedit50_muxic500` with the A100 host or copy it
+there before scoring. The A100 Judge scores the final composite against
+the source and editing instruction.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_outpaint --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_outpaint --phase generate
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_outpaint --phase score
+```
+
+The mean score was 2.33/5 (0.466) for C500 and 2.45/5 (0.490) for A100.

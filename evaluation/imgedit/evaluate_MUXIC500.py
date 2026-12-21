@@ -182,6 +182,7 @@ def main(
         "step1x_edit_v1p2_preview",
         "step1x_edit_v1p2",
         "depth_reference_fusion_kontext_lora",
+        "krea2_outpaint",
         "krea2_reid",
         "krea2_depth_controlnet",
         "qwen_edit_lora_collection",
@@ -317,6 +318,7 @@ def main(
         )
     if args.phase in {"all", "score"}:
         if args.model in (
+            "krea2_outpaint",
             "klein_refcontrol_lineart",
             "icedit_normal_lora",
             "spatialedit_16b",
