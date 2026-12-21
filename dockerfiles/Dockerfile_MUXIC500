@@ -1131,6 +1131,8 @@ RUN \
     --mount=type=bind,source=live-avatar-a100.patch,target=/build-context/live-avatar-a100.patch \
     --mount=type=bind,source=live-avatar-muxic500.patch,target=/build-context/live-avatar-muxic500.patch \
     --mount=type=bind,source=wan-alpha-merged-dit.patch,target=/build-context/wan-alpha-merged-dit.patch \
+    --mount=type=bind,source=wan-alpha-latent-mask.patch,target=/build-context/wan-alpha-latent-mask.patch \
+    --mount=type=bind,source=wan-alpha-v2-muxic500.patch,target=/build-context/wan-alpha-v2-muxic500.patch \
     --mount=type=bind,source=wan-alpha-muxic500.patch,target=/build-context/wan-alpha-muxic500.patch \
     --mount=type=bind,source=wan22-lazy-device.patch,target=/build-context/wan22-lazy-device.patch \
     --mount=type=bind,source=open-sora-plan-v13.patch,target=/build-context/open-sora-plan-v13.patch \
@@ -1245,6 +1247,13 @@ cp -a /build-context/video-sources.env /build-context/wan22-a14b-memory.patch /t
     && patch --fuzz=0 -p1 -d "$root" < /build-context/wan22-lazy-device.patch \
     && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-merged-dit.patch \
     && patch --fuzz=0 -l -p1 -d "$root" < /build-context/wan-alpha-muxic500.patch \
+    && root=/opt/tianyi/wan-alpha-v2 \
+    && mkdir -p "$root" \
+    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=1 "$source/wan" "$source/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-latent-mask.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan22-lazy-device.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-merged-dit.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/wan-alpha-v2-muxic500.patch \
     && rm /tmp/wan-alpha.tgz ) &&
 cp -a /build-context/morphic-frames-to-video-bf16.patch /build-context/wan22-lazy-device.patch /tmp/ &&
 ( root=/opt/tianyi/morphic-frames-to-video \

@@ -1252,6 +1252,12 @@ previews on CPU and averages all 16 dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_native
 ```
 
+[Wan-Alpha v2 on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_v2/README.md) uses a Gaussian mask and generates 49 frames for each of the same 15 prompts. The CPU evaluator scores the previews composited over neutral gray and averages the 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_v2
+```
+
 [Wan-Alpha ComfyUI on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_comfy/README.md)
 renders the frozen 15 prompts as 33-frame checkerboard previews at 16 fps.
 The CPU evaluator averages the 16 VBench dimensions.

@@ -1,0 +1,22 @@
+--- a/wan/text2video_dora_lightx2v.py
++++ b/wan/text2video_dora_lightx2v.py
+@@ -16,0 +17,2 @@
++
++from tianyi.platforms.MUXI_C500.wan_alpha_v2.offload import place_transformer
+@@ -129 +131 @@
+-            self.model.to(self.device)
++            place_transformer(self.model, self.device)
+@@ -197,2 +199,2 @@
+-            if offload_model:
+-                self.text_encoder.model.cpu()
++            self.text_encoder.model.cpu()
++            torch.cuda.empty_cache()
+@@ -258 +259,0 @@
+-                self.model.to(self.device)
+@@ -365,2 +366,2 @@
+-            if offload_model:
+-                self.text_encoder.model.cpu()
++            self.text_encoder.model.cpu()
++            torch.cuda.empty_cache()
+@@ -439 +439,0 @@
+-                self.model.to(self.device)

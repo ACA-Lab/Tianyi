@@ -225,6 +225,7 @@ FRAMES = {
     "wan_1_3b_exp_e14": 17,
     "wan_alpha_comfy": 33,
     "wan_alpha_native": 49,
+    "wan_alpha_v2": 49,
     "wan_flat_color_v2": 9,
     "wan21_t2v_1_3b": 81,
     "wan21_t2v_1_3b_f16_gguf": 81,
@@ -370,6 +371,7 @@ METRICS = {
     "wan21_longcat_step1500": "vbench_macro_mean_16",
     "wan21_longcat_step500": "vbench_macro_mean_16",
     "wan21_t2v_1_3b_f16_gguf": "vbench_macro_mean_16",
+    "wan_alpha_v2": "vbench_macro_mean_16",
     "wan21_t2v_fusionx_q6_k": "vbench_macro_mean_16",
     "wan21_t2v_lightx2v_distill": "vbench_macro_mean_16",
     "wan21_vace_q6_k": "vbench_macro_mean_16",
@@ -592,6 +594,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan_1_3b_exp_e14",
         "wan_alpha_comfy",
         "wan_alpha_native",
+        "wan_alpha_v2",
         "wan_flat_color_v2",
         "wan21_t2v_1_3b_f16_gguf",
         "wan21_t2v_1_3b_q4_0",
@@ -705,7 +708,9 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
-    if model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
+    if model == "wan_alpha_v2":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+    elif model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "candle_ltx_video_098_2b",
