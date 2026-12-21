@@ -26,4 +26,4 @@ python3 -m evaluation.seven_scenes_valid_depth.evaluate_MUXIC500 --model align3r
 
 The two-frame mean was 0.380588 m on C500 and 0.380550 m on A100.
 Per-frame distances and scale factors are in
-`outputs/align3r_depthpro/seven_scenes_valid_depth/metrics.json`.
+`outputs/align3r_depthpro/seven_scenes_valid_depth_muxic500/metrics.json`.

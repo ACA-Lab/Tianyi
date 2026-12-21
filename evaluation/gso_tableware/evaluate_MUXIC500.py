@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / args.model / "gso_tableware"
+    output = args.output_dir or ROOT / "outputs" / args.model / "gso_tableware_muxic500"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),

@@ -17,7 +17,9 @@ def main():
     parser.add_argument("--model", choices=MODEL_PATHS, required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "davis_video_vae"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "davis_video_vae_muxic500"
+    )
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

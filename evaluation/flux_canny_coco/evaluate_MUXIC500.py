@@ -13,7 +13,9 @@ def main():
     parser.add_argument("--model", choices=("flux_1_canny_dev",), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "flux_canny_coco"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "flux_canny_coco_muxic500"
+    )
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

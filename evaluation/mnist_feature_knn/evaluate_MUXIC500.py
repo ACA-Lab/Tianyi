@@ -13,7 +13,9 @@ def main():
     parser.add_argument("--model", choices=("dinov3_vits16plus",), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "mnist_feature_knn"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "mnist_feature_knn_muxic500"
+    )
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

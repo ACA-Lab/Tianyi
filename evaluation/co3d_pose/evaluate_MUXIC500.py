@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--model", choices=("vggt_1b",), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "co3d_pose"
+    output = args.output_dir or ROOT / "outputs" / args.model / "co3d_pose_muxic500"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

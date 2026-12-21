@@ -9,3 +9,5 @@ Chamfer-L1 was 0.024205 on C500 and 0.024026 on A100 with the same scorer.
 ```sh
 python3 -m evaluation.hy3d_omni_bbox.evaluate_MUXIC500 --model hunyuan3d_omni
 ```
+
+The C500 run saves `generated.glb` and `metrics.json` in `outputs/hunyuan3d_omni/hy3d_omni_bbox_muxic500/`.

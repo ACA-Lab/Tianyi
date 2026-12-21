@@ -12,7 +12,7 @@ PSNR uses peak 255 and a value of 99 dB for identical images. SSIM uses an 11 ×
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluation uses the same MAT file, 100 row indices, resize, and RGB metrics as A100. It saves the images, token indices and metrics under `outputs/emu35_vision_tokenizer/nyuv2_reconstruction`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluation uses the same MAT file, 100 row indices, resize, and RGB metrics as A100. It saves the images, token indices and metrics under `outputs/emu35_vision_tokenizer/nyuv2_reconstruction_muxic500`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
 python3 -m evaluation.nyuv2_reconstruction.evaluate_MUXIC500 --model emu35_vision_tokenizer

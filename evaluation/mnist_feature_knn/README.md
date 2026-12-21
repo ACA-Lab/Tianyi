@@ -13,3 +13,5 @@ On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated re
 ```sh
 python3 -m evaluation.mnist_feature_knn.evaluate_MUXIC500 --model dinov3_vits16plus
 ```
+
+The C500 evaluator writes `predictions.jsonl` and `metrics.json` to `outputs/dinov3_vits16plus/mnist_feature_knn_muxic500/`.

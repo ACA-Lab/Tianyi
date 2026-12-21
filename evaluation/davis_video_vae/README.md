@@ -16,6 +16,6 @@ python3 -m evaluation.davis_video_vae.evaluate_MUXIC500 --model wan21_vae
 python3 -m evaluation.davis_video_vae.evaluate_MUXIC500 --model prunavaed
 ```
 
-The default output directory is `outputs/<model>/davis_video_vae/`. [Wan 2.1 VAE inference](../../tianyi/platforms/MUXI_C500/wan21_vae/README.md) · [PrunaVAED inference](../../tianyi/platforms/MUXI_C500/prunavaed/README.md)
+The default output directory is `outputs/<model>/davis_video_vae_muxic500/`. [Wan 2.1 VAE inference](../../tianyi/platforms/MUXI_C500/wan21_vae/README.md) · [PrunaVAED inference](../../tianyi/platforms/MUXI_C500/prunavaed/README.md)
 
 The VAE receives the first nine frames of each decoded clip, resized with Lanczos to the model’s evaluation resolution. Each clip contributes one PSNR value using peak 255 and the RGB MSE over all nine float reconstructions before rounding or MP4 encoding. The final score is the arithmetic mean over 15 clips. The evaluator also saves 16 fps H.264 previews.

@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--model", required=True, choices=("stable_fast_3d",))
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "gso_sf3d"
+    output = args.output_dir or ROOT / "outputs" / args.model / "gso_sf3d_muxic500"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

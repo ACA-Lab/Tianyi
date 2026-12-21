@@ -14,7 +14,7 @@ def main():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "outputs/mv_dust3r/seven_scenes_reference",
+        default=ROOT / "outputs/mv_dust3r/seven_scenes_reference_muxic500",
     )
     args = parser.parse_args()
     subprocess.run(

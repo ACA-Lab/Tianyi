@@ -15,3 +15,5 @@ Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render no
 ```sh
 python3 -m evaluation.covid_ct_sr.evaluate_MUXIC500 --model medical_gensr_lidc_x4
 ```
+
+The C500 evaluator saves the restored slices and scores in `outputs/medical_gensr_lidc_x4/covid_ct_sr_muxic500/`.

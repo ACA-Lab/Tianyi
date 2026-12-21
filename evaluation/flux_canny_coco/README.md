@@ -13,3 +13,5 @@ On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated re
 ```sh
 python3 -m evaluation.flux_canny_coco.evaluate_MUXIC500 --model flux_1_canny_dev
 ```
+
+The C500 run saves `samples.csv` and `metrics.json` in `outputs/flux_1_canny_dev/flux_canny_coco_muxic500/`.

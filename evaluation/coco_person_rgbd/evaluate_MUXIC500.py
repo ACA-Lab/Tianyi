@@ -14,7 +14,9 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / args.model / "coco_person_rgbd"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "coco_person_rgbd_muxic500"
+    )
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),

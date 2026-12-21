@@ -19,5 +19,5 @@ python3 -m evaluation.gso_sf3d.evaluate_MUXIC500 --model stable_fast_3d
 ```
 
 The mean Chamfer distance was **0.053744** on C500 and **0.053722** on
-A100. Use `--output-dir` to keep the generated GLBs and `metrics.json`
-in a separate directory.
+A100. The C500 evaluator saves the GLBs and `metrics.json` in
+`outputs/stable_fast_3d/gso_sf3d_muxic500/` by default.

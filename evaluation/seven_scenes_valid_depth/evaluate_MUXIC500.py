@@ -14,7 +14,8 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (
-        args.output_dir or ROOT / "outputs" / args.model / "seven_scenes_valid_depth"
+        args.output_dir
+        or ROOT / "outputs" / args.model / "seven_scenes_valid_depth_muxic500"
     )
     subprocess.run(
         [

@@ -10,7 +10,7 @@ The scorer samples 20,000 surface points from each mesh using seed 42. It applie
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator uses the same RGBA input, mesh extraction settings and scoring as A100. It saves the reconstruction and per-run metrics under `outputs/<model>/gso_tableware`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator uses the same RGBA input, mesh extraction settings and scoring as A100. It saves the reconstruction and per-run metrics under `outputs/<model>/gso_tableware_muxic500`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_small

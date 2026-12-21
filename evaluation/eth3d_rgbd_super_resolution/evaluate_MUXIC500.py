@@ -15,7 +15,8 @@ def main():
     args = parser.parse_args()
 
     output = (
-        args.output_dir or ROOT / "outputs" / args.model / "eth3d_rgbd_super_resolution"
+        args.output_dir
+        or ROOT / "outputs" / args.model / "eth3d_rgbd_super_resolution_muxic500"
     )
     subprocess.run(
         [

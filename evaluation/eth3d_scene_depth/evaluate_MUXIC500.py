@@ -26,7 +26,9 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / args.model / "eth3d_scene_depth"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "eth3d_scene_depth_muxic500"
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     if args.model in ("map_anything_v1", "omnivggt", "vgg_ttt", "hunyuanworld_mirror"):
         env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"

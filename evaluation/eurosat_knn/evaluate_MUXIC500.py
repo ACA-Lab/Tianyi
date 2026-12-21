@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--model", choices=("dinov3_vitl16",), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "eurosat_knn"
+    output = args.output_dir or ROOT / "outputs" / args.model / "eurosat_knn_muxic500"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

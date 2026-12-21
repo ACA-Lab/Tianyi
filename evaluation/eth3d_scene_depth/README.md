@@ -10,7 +10,7 @@ The three views of each scene are inferred together. Among pixels with positive 
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 launcher uses the same 15 views, preprocessing and scoring as A100. It writes results under `outputs/<model>/eth3d_scene_depth` by default. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 launcher uses the same 15 views, preprocessing and scoring as A100. It writes results under `outputs/<model>/eth3d_scene_depth_muxic500` by default. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything

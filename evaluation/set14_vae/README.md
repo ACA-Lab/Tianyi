@@ -16,4 +16,4 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 python3 -m evaluation.set14_vae.evaluate_MUXIC500 --model furception_vae
 ```
 
-The default output directory is `outputs/furception_vae/set14_vae/`. [Furception VAE inference](../../tianyi/platforms/MUXI_C500/furception_vae/README.md)
+The default output directory is `outputs/furception_vae/set14_vae_muxic500/`. [Furception VAE inference](../../tianyi/platforms/MUXI_C500/furception_vae/README.md)

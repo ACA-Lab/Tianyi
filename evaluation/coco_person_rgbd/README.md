@@ -15,3 +15,5 @@ On MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 r
 python3 evaluation/coco_person_rgbd/evaluate_MUXIC500.py --model ldm3d
 python3 evaluation/coco_person_rgbd/evaluate_MUXIC500.py --model ldm3d_4c
 ```
+
+The C500 run writes `samples.jsonl` and `metrics.json` under `outputs/<model>/coco_person_rgbd_muxic500/`.

@@ -13,7 +13,9 @@ def main():
     parser.add_argument("--model", required=True, choices=("hunyuan3d_omni",))
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "hy3d_omni_bbox"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "hy3d_omni_bbox_muxic500"
+    )
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
