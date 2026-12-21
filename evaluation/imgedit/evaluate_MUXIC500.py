@@ -407,6 +407,7 @@ def main(
             "lbm_relighting",
             "lcm_lora_sd15",
             "instructir",
+            "flux2_klein_9b_mannequin",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
