@@ -829,6 +829,7 @@ def main():
             "longan_mix",
             "watercolor_style_xl",
             "wavyfusion",
+            "wd_1_5_beta",
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
