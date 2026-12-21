@@ -1672,7 +1672,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_ish
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_graffiti
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_papercut
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_paintart
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreambooth_avatar
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shirataki_mix
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
