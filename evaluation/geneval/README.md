@@ -5311,3 +5311,15 @@ Each 512 × 512 image takes 50 steps with guidance 7.5. GenEval scores the
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shuttle_jaguar
 ```
+
+### Ideogram 4 NF4 on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ideogram_4_nf4/README.md#inference)
+for model access and the shared noise lookup table. The first 100 prompts
+use seeds 42–141, 24 steps and guidance 7 at 512 × 512. The CPU scorer
+accepted 28 of 80 single-object images and 2 of 20 two-object images.
+The mean of the two accuracies was 0.225 on C500 and 0.21875 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_nf4
+```

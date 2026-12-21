@@ -1,0 +1,10 @@
+--- a/ideogram4/pipeline_ideogram4.py
++++ b/ideogram4/pipeline_ideogram4.py
+@@ -581 +581 @@
+-    z = torch.randn(  # type: ignore[call-overload]
++    z = self.randn(
+--- a/ideogram4/modeling_ideogram4.py
++++ b/ideogram4/modeling_ideogram4.py
+@@ -156 +156 @@
+-    out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
++    out = self.attention(q, k, v, attn_mask=attn_mask)

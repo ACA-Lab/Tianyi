@@ -3618,6 +3618,7 @@ RUN \
     --mount=type=bind,source=digit-muxic500.patch,target=/build-context/digit-muxic500.patch \
     --mount=type=bind,source=ideogram4-checkpoints.patch,target=/build-context/ideogram4-checkpoints.patch \
     --mount=type=bind,source=ideogram4-muxic500.patch,target=/build-context/ideogram4-muxic500.patch \
+    --mount=type=bind,source=ideogram4-nf4.patch,target=/build-context/ideogram4-nf4.patch \
     --mount=type=bind,source=nava-a100.patch,target=/build-context/nava-a100.patch \
     --mount=type=bind,source=vidtome-outputs.patch,target=/build-context/vidtome-outputs.patch \
     --mount=type=bind,source=wan21-offload-device.patch,target=/build-context/wan21-offload-device.patch \
@@ -3690,6 +3691,10 @@ cp -a /build-context/model-sources.env /build-context/ideogram4-checkpoints.patc
     && curl -fsSL --retry 3 "https://codeload.github.com/ideogram-oss/ideogram4/tar.gz/$IDEOGRAM4_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE.md' '*/model_licenses' \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-checkpoints.patch \
+    && nf4=/opt/tianyi/ideogram4-nf4 \
+    && cp -a "$root/src" "$nf4" \
+    && patch -p1 --fuzz=0 -d "$nf4" < /build-context/ideogram4-nf4.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$nf4" bitsandbytes==0.49.2 \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-muxic500.patch \
     && rm /tmp/model-sources.env /tmp/ideogram4-checkpoints.patch /tmp/ideogram4-muxic500.patch ) &&
 ( identity=/opt/tianyi/ltx-best-face-id/nodes/BFSIdentityOverlap \
