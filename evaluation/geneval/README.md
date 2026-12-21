@@ -5412,3 +5412,14 @@ Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_technically_color
 ```
+
+## Bonsai Image Ternary 4B MLX on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/bonsai_image_ternary_4b_mlx/README.md)
+uses the packed MLX checkpoint with MACA projections and CPU decoding.
+Run the first 100 prompts at 1024 × 1024 with four FlowMatch Euler steps,
+guidance 1 and seeds 42–141. GenEval scores the images on the CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bonsai_image_ternary_4b_mlx
+```

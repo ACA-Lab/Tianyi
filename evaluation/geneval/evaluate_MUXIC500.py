@@ -95,6 +95,7 @@ def main():
             "bonsai_image_binary_4b_gemlite",
             "bonsai_image_binary_4b_native_gemlite",
             "bonsai_image_ternary_4b_gemlite",
+            "bonsai_image_ternary_4b_mlx",
             "borderlands",
             "bracing_evo_mix_v1",
             "chilled_remix",

@@ -1,0 +1,46 @@
+#include <mc_runtime.h>
+using BF = unsigned short;
+__device__ inline float unpack(BF v) { return __uint_as_float(unsigned(v) << 16); }
+__device__ inline BF castbf(float x) {
+    unsigned v = __float_as_uint(x);
+    return (v + 0x7fff + ((v >> 16) & 1)) >> 16;
+}
+template <int bits, int group>
+__global__ void projection(const BF *x, const unsigned *w, const BF *scale, const BF *bias,
+                           BF *y, int rows, int cols, int k) {
+    int row = blockIdx.y, col = blockIdx.x * 8 + threadIdx.y, lane = threadIdx.x;
+    if (row >= rows || col >= cols)
+        return;
+    float a[16] = {};
+    for (int off = lane * 16; off < k; off += 512) {
+        int index = col * k + off;
+        float s = unpack(scale[index / group]), b = unpack(bias[index / group]);
+#pragma unroll
+        for (int j = 0; j < 16; j++) {
+            unsigned value =
+                (w[(index + j) / (32 / bits)] >> ((j * bits) % 32)) & ((1u << bits) - 1);
+            float d = unpack(castbf(unpack(castbf(float(value) * s)) + b));
+            a[j] = unpack(castbf(fmaf(unpack(x[row * k + off + j]), d, a[j])));
+        }
+    }
+    float total = 0;
+#pragma unroll
+    for (int j = 0; j < 16; j++)
+        total += a[j];
+#pragma unroll
+    for (int i = 16; i > 0; i >>= 1)
+        total += __shfl_down(total, i, 32);
+    if (!lane)
+        y[row * cols + col] = castbf(total);
+}
+extern "C" int launch(const BF *x, const unsigned *w, const BF *s, const BF *b, BF *y, int m,
+                      int n, int k, int bits, void *stream) {
+    if (k % 512 || n % 8 || m < 1 || m > 65535 || (bits != 2 && bits != 4))
+        return -1;
+    dim3 grid(n / 8, m, 1), block(32, 8, 1);
+    if (bits == 2)
+        projection<2, 128><<<grid, block, 0, (mcStream_t)stream>>>(x, w, s, b, y, m, n, k);
+    else
+        projection<4, 64><<<grid, block, 0, (mcStream_t)stream>>>(x, w, s, b, y, m, n, k);
+    return (int)mcGetLastError();
+}

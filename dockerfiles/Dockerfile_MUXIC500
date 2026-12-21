@@ -74,6 +74,19 @@ RUN export MACA_PATH=/opt/maca-3.5.3 PATH="/opt/maca-3.5.3/bin:/opt/maca-3.5.3/m
     && mxcc -x maca -offload-arch xcore1000 -O3 -shared -fPIC -I/opt/maca-3.5.3/include \
         nf4.cpp --maca-path=/opt/maca-3.5.3 -o nf4.so
 
+FROM llama_metax_build AS bonsai_mlx_build
+
+COPY bonsai-mlx-muxic500/ /tmp/bonsai-mlx/
+RUN cd /tmp/bonsai-mlx \
+    && export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
+        LD_LIBRARY_PATH="/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:$LD_LIBRARY_PATH" \
+    && mkdir -p /opt/tianyi/bonsai-mlx \
+    && g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared normal.cpp -o /opt/tianyi/bonsai-mlx/normal.so \
+    && g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared -mavx512bf16 -mavx512bw -mavx512vl -fopenmp \
+        qmv.cpp -o /opt/tianyi/bonsai-mlx/qmv.so \
+    && mxcc -x maca -offload-arch xcore1000 -O3 -std=c++17 -I/opt/maca/include/mcr -fPIC -shared \
+        -L/opt/maca/lib -lmcruntime qmv.maca -o /opt/tianyi/bonsai-mlx/maca.so
+
 FROM llama_metax_build AS torch_cluster_build
 
 ADD https://files.pythonhosted.org/packages/54/31/e7f7a28253cd907404eb652607613b35779140b326d15d0636511b7b9438/torch_cluster-1.6.3.tar.gz /tmp/torch-cluster.tar.gz
@@ -6057,38 +6070,38 @@ RUN --mount=type=bind,source=qwen-material-muxic500.cpp,target=/tmp/project.cpp 
     && g++ -O3 -shared -fPIC -fopenmp -frounding-math -ffp-contract=off /tmp/project.cpp -o "$root/project.so"
 
 ARG VAREDIT_REVISION=31c9868853577c8640a8a348ae3f9d5e1b27d9b7
-RUN root=/opt/tianyi/varedit && mkdir -p "$root" \
+ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
+ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
+ARG MTVCRAFT_REVISION=0c0279594e36d04922af11e8abd59daa016fec1e
+ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
+ARG PANORAMA_CUTOUT_REVISION=2663addf35cedcca1539d5f65190146d4d6637cb
+ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16
+RUN \
+    --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/tryoffanyone.patch \
+    --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=diffbir-validation-lpips.patch,target=/tmp/diffbir-validation-lpips.patch \
+    --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtvcraft-local-audio.patch \
+    --mount=type=bind,source=mtvcraft-muxic500.patch,target=/tmp/mtvcraft-muxic500.patch <<'INSTALL'
+( root=/opt/tianyi/varedit && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/VAREdit/tar.gz/$VAREDIT_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/infer.py' '*/infinity' '*/tools' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        timm==1.0.12 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
-
-ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
-RUN root=/opt/tianyi/svi-wan22 && mkdir -p "$root" \
+        timm==1.0.12 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 ) &&
+( root=/opt/tianyi/svi-wan22 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/vita-epfl/Stable-Video-Infinity/tar.gz/$SVI_REVISION" \
-        | tar xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE'
-
-ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
-RUN --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/tryoffanyone.patch \
-    root=/opt/tianyi/tryoffanyone && mkdir -p "$root" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' ) &&
+( root=/opt/tianyi/tryoffanyone && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
-    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch
-
-RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
-    --mount=type=bind,source=diffbir-validation-lpips.patch,target=/tmp/diffbir-validation-lpips.patch \
-    . /tmp/model-sources.env \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch ) &&
+( . /tmp/model-sources.env \
     && root=/opt/tianyi/diffbir-v1 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/XPixelGroup/DiffBIR/tar.gz/$DIFFBIR_V1_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference.py' '*/configs/model/*' '*/ldm/*' '*/model/*' '*/utils/*' \
     && patch -d "$root" -p1 < /tmp/diffbir-validation-lpips.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        lpips==0.1.4 torchmetrics==0.6.0 einops==0.8.1
-
-ARG MTVCRAFT_REVISION=0c0279594e36d04922af11e8abd59daa016fec1e
-RUN --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtvcraft-local-audio.patch \
-    --mount=type=bind,source=mtvcraft-muxic500.patch,target=/tmp/mtvcraft-muxic500.patch \
-    root=/opt/tianyi/mtvcraft && source="MTVCraft-$MTVCRAFT_REVISION" && mkdir -p "$root" \
+        lpips==0.1.4 torchmetrics==0.6.0 einops==0.8.1 ) &&
+( root=/opt/tianyi/mtvcraft && source="MTVCraft-$MTVCRAFT_REVISION" && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/baaivision/MTVCraft/tar.gz/$MTVCRAFT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/mtv" \
             "$source/configs/cogvideox_5b.yaml" "$source/configs/inference.yaml" \
@@ -6096,24 +6109,22 @@ RUN --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtvcraft-loc
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mtvcraft-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         icecream==2.1.3 executing==2.1.0 asttokens==2.4.1 colorama==0.4.6 pygments==2.19.2 \
-        webdataset==0.2.100 braceexpand==0.1.7
-
-ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
-ARG PANORAMA_CUTOUT_REVISION=2663addf35cedcca1539d5f65190146d4d6637cb
-RUN projection=/opt/tianyi/erp-projection \
+        webdataset==0.2.100 braceexpand==0.1.7 ) &&
+( projection=/opt/tianyi/erp-projection \
     && plugin=/opt/tianyi/erp-nodes/PanoramaStickers \
     && mkdir -p "$projection" "$plugin" \
     && source="ComfyUI-Panorama-Stickers-$ERP_PROJECTION_REVISION" \
     && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$ERP_PROJECTION_REVISION" \
         | tar -xz -C "$projection" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
     && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_CUTOUT_REVISION" \
-        | tar -xz -C "$plugin" --strip-components=1
-
-ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16
-RUN root=/opt/tianyi/ditto \
+        | tar -xz -C "$plugin" --strip-components=1 ) &&
+( root=/opt/tianyi/ditto \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/EzioBy/Ditto/tar.gz/$DITTO_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.29.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ffmpeg-python==0.2.0 future==1.0.0 \
-        ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1 sentencepiece==0.2.0
+        ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1 sentencepiece==0.2.0 )
+INSTALL
+
+COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-mlx /opt/tianyi/bonsai-mlx
