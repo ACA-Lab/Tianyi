@@ -411,6 +411,7 @@ def main(
             "qwen_edit_insubject",
             "sdxl_base_1_img2img",
             "yoso_delight",
+            "qwen_edit_book_flatten",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
