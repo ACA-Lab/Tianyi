@@ -74,7 +74,9 @@ def initial_noise():
     return patch.object(torch, "randn", draw)
 
 
-def run(model, description, *, format_prompt=str, use_a100_noise=False):
+def run(
+    model, description, *, format_prompt=str, use_a100_noise=False, stream_rope=False
+):
     requests = read_requests(description)
     config = json.loads((MODELS / model / "config.json").read_text())
     options = json.loads((MODELS / "remade_wan_t2v.json").read_text())
@@ -101,6 +103,17 @@ def run(model, description, *, format_prompt=str, use_a100_noise=False):
     def attach_adapter(dit):
         merge_adapter(dit, adapter, config["image_pairs"])
 
+    if stream_rope:
+        from tianyi.platforms.MLU_590.wan_rotary import phases
+        from tianyi.platforms.MLU_590.wan_rotary_stream import streamed_rotation
+
+        rotate = streamed_rotation(fp32_output=True)
+
+        def rope_apply(x, grid_sizes, freqs):
+            (grid,) = grid_sizes.tolist()
+            return rotate(x.contiguous(), phases(freqs, *grid), 1024)
+
+        wan_model.rope_apply = rope_apply
     wan_model.flash_attention = sdpa
     dist.init_process_group("cncl", timeout=timedelta(hours=2), device_id=device)
     try:
