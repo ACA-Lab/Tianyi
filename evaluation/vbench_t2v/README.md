@@ -2145,3 +2145,14 @@ The evaluator scores all 16 dimensions on CPU and reports their mean.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model shine_shuttle_v1
 ```
+
+### NVIDIA Wan2.2 T2V A14B FP8 on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/nvidia_wan22_t2v_a14b_fp8/README.md#inference).
+The evaluator uses the same 15 prompts and CPU seeds as A100. It checks
+17 frames per clip and scores all 16 VBench dimensions on CPU. The C500
+mean was **0.733576** against the A100 reference of **0.732407**.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b_fp8
+```
