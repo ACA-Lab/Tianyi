@@ -43,6 +43,7 @@ FRAMES = {
     "calcuis_hunyuan_video_gguf": 73,
     "calcuis_ltxv_096_dev_f16": 65,
     "calcuis_mochi_fp8": 25,
+    "calcuis_wan21_t2v_q4_k_m": 81,
     "candle_ltx_video_098_2b": 97,
     "causal_forcing": 81,
     "causvid": 81,
@@ -421,6 +422,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "boreal_hl_v1",
         "calcuis_hunyuan_video_gguf",
         "calcuis_mochi_fp8",
+        "calcuis_wan21_t2v_q4_k_m",
         "candle_ltx_video_098_2b",
         "causal_forcing",
         "causvid",
@@ -577,6 +579,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         or model in METRICS
         or model
         in {
+            "calcuis_wan21_t2v_q4_k_m",
             "remade_animal_documentary",
             "remade_cyberpunk",
         }
@@ -584,6 +587,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     options = {}
     if model in {
         "bernini_r_mlx_int4",
+        "calcuis_wan21_t2v_q4_k_m",
         "llm_grounded_video_diffusion",
         "mobilewan",
         "remade_abandoned_places",
@@ -679,6 +683,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
+        "calcuis_wan21_t2v_q4_k_m",
         "candle_ltx_video_098_2b",
         "fast_hunyuan_q4_0",
         "fastmochi_nf4",

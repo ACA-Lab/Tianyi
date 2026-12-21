@@ -1788,6 +1788,21 @@ Use `--score-only` to score an existing set of videos.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_14b_q3_k_m
 ~~~
 
+### Calcuis Wan2.1 T2V 14B Q4_K_M on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/calcuis_wan21_t2v_q4_k_m/README.md).
+The evaluator generates 15 clips with seeds 42–56, checks for 81 frames
+per clip and averages 16 VBench scores. This diagnostic uses the native
+81-frame workflow. The formal protocol requires 125 frames.
+
+The diagnostic mean was **0.684670** for C500 with CPU scoring and
+**0.700045** for A100 with GPU scoring. Use `--score-only` to evaluate
+existing videos.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_wan21_t2v_q4_k_m
+~~~
+
 ### Wan2.1 T2V FusionX Q6_K on MetaX C500
 
 Follow the [FusionX setup](../../tianyi/platforms/MUXI_C500/wan21_t2v_fusionx_q6_k/README.md)
