@@ -1,0 +1,815 @@
+--- a/infer_canonicalize.py
++++ b/infer_canonicalize.py
+@@ -12,4 +12,7 @@
+
+ import torch
++from tianyi.platforms.MLU_590.stdgen.runtime import configure_stage
++
++configure_stage()
+
+ from diffusers import AutoencoderKL, DDIMScheduler
+@@ -31,5 +34,5 @@
+ check_min_version("0.24.0")
+ weight_dtype = torch.bfloat16
+-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++device = torch.device('mlu:0')
+
+
+@@ -71,5 +74,5 @@
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+
+
+@@ -124,5 +127,5 @@
+     imgs_in = rearrange(imgs_in.unsqueeze(0).unsqueeze(0), "B Nv C H W -> (B Nv) C H W")
+
+-    with torch.autocast('cuda' if torch.cuda.is_available() else 'cpu', dtype=weight_dtype):
++    with torch.autocast(device.type, dtype=weight_dtype):
+         imgs_in = imgs_in.to(device=device)
+         # B*Nv images
+@@ -138,5 +141,5 @@
+     img = Image.open(img_buf)
+
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return img
+
+--- a/infer_multiview.py
++++ b/infer_multiview.py
+@@ -12,4 +12,7 @@
+ from typing import Dict
+ import torch
++from tianyi.platforms.MLU_590.stdgen.runtime import configure_stage
++
++configure_stage()
+ import torch.utils.checkpoint
+ import torchvision.transforms.functional as TF
+@@ -23,5 +26,5 @@
+
+ weight_dtype = torch.float16
+-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++device = torch.device('mlu:0')
+
+ def tensor_to_numpy(tensor):
+@@ -167,11 +170,11 @@
+         generator = None
+     else:
+-        generator = torch.Generator(device="cuda" if torch.cuda.is_available else "cpu").manual_seed(cfg.seed)
++        generator = torch.Generator(device=device).manual_seed(cfg.seed)
+
+     images_cond = []
+     for _, batch in tqdm(enumerate(dataloader)):
+-        torch.cuda.empty_cache()
+-        images_cond.append(batch['image_cond_rgb'][:, 0].cuda())
+-        imgs_in = torch.cat([batch['image_cond_rgb']]*2, dim=0).cuda()
++        torch.mlu.empty_cache()
++        images_cond.append(batch['image_cond_rgb'][:, 0].to(device))
++        imgs_in = torch.cat([batch['image_cond_rgb']]*2, dim=0).to(device)
+         num_views = imgs_in.shape[1]
+         imgs_in = rearrange(imgs_in, "B Nv C H W -> (B Nv) C H W")# (B*Nv, 3, H, W)
+@@ -179,5 +182,6 @@
+         target_h, target_w = imgs_in.shape[-2], imgs_in.shape[-1]
+
+-        normal_prompt_embeddings, clr_prompt_embeddings = batch['normal_prompt_embeddings'].cuda(), batch['color_prompt_embeddings'].cuda()
++        normal_prompt_embeddings = batch['normal_prompt_embeddings'].to(device)
++        clr_prompt_embeddings = batch['color_prompt_embeddings'].to(device)
+         prompt_embeddings = torch.cat([normal_prompt_embeddings, clr_prompt_embeddings], dim=0)
+         prompt_embeddings = rearrange(prompt_embeddings, "B Nv N C -> (B Nv) N C")
+@@ -220,5 +224,5 @@
+                     save_image(color, os.path.join(scene_dir, rgb_filename))
+
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+
+ def load_multiview_pipeline(cfg):
+@@ -226,11 +230,8 @@
+         cfg.pretrained_path,
+         torch_dtype=torch.float16,)
+-    pipeline.unet.enable_xformers_memory_efficient_attention()
+-    if torch.cuda.is_available():
+-        pipeline.to(device)
+-        if cfg.low_vram:
+-            print("Using Model CPU Offload and VAE Slicing to save VRAM Usage.")
+-            pipeline.enable_model_cpu_offload()
+-            pipeline.enable_vae_slicing()
++    pipeline.to(device)
++    if cfg.low_vram:
++        pipeline.enable_model_cpu_offload(device=device)
++        pipeline.enable_vae_slicing()
+     return pipeline
+
+@@ -239,7 +240,7 @@
+ ):
+     set_seed(cfg.seed)
++    torch.mlu.manual_seed_all(cfg.seed)
+     pipeline = load_multiview_pipeline(cfg)
+-    if torch.cuda.is_available():
+-        pipeline.to(device)
++    pipeline.to(device)
+
+     image_transforms = [transforms.Resize(int(max(cfg.height, cfg.width))),
+--- a/infer_refine.py
++++ b/infer_refine.py
+@@ -5,4 +5,7 @@
+ import argparse
+ import torch
++from tianyi.platforms.MLU_590.stdgen.runtime import configure_stage
++
++configure_stage()
+ import scipy
+ from PIL import Image
+@@ -17,5 +20,5 @@
+ from segment_anything import SamAutomaticMaskGenerator, sam_model_registry
+
+-sam = sam_model_registry["vit_h"](checkpoint="./ckpt/sam_vit_h_4b8939.pth").cuda()
++sam = sam_model_registry["vit_h"](checkpoint="./ckpt/sam_vit_h_4b8939.pth").to("mlu")
+ generator = SamAutomaticMaskGenerator(
+     model=sam,
+@@ -197,7 +200,7 @@
+                 if last_colors is None:
+                     images = renderer.render(
+-                        torch.tensor(mesh_v, device='cuda').float(),
+-                        torch.ones_like(torch.from_numpy(mesh_v), device='cuda').float(),
+-                        torch.tensor(mesh_f, device='cuda'),
++                        torch.tensor(mesh_v, device='mlu', dtype=torch.float32),
++                        torch.ones(mesh_v.shape, device='mlu', dtype=torch.float32),
++                        torch.tensor(mesh_f, device='mlu'),
+                     )
+                     mask = (images[..., 3] < 0.9).cpu().numpy()
+@@ -252,7 +255,7 @@
+                     _, idx_mesh_v = kdtree_mesh_v.query(mesh_v, k=25)
+                     idx_anchor = idx_anchor.squeeze()
+-                    neighbors = torch.tensor(mesh_v).cuda()[idx_mesh_v]  # V, 25, 3
++                    neighbors = torch.tensor(mesh_v, device="mlu", dtype=torch.float32)[idx_mesh_v]  # V, 25, 3
+                     # calculate the distances neighbors [V, 25, 3]; mesh_v [V, 3] -> [V, 25]
+-                    neighbor_dists = torch.norm(neighbors - torch.tensor(mesh_v).cuda()[:, None], dim=-1)
++                    neighbor_dists = torch.norm(neighbors - torch.tensor(mesh_v, device="mlu", dtype=torch.float32)[:, None], dim=-1)
+                     neighbor_dists[neighbor_dists > 0.06] = 114514.
+                     neighbor_weights = torch.exp(-neighbor_dists * 1.)
+@@ -260,5 +263,5 @@
+                     anchors = fixed_v[idx_anchor]  # V, 3
+                     anchor_normals = calc_vertex_normals(fixed_v, fixed_f)[idx_anchor]  # V, 3
+-                    dis_anchor = torch.clamp(((anchors - torch.tensor(mesh_v).cuda()) * anchor_normals).sum(-1), min=0) + 0.01
++                    dis_anchor = torch.clamp(((anchors - torch.tensor(mesh_v, device="mlu", dtype=torch.float32)) * anchor_normals).sum(-1), min=0) + 0.01
+                     vec_anchor = dis_anchor[:, None] * anchor_normals  # V, 3
+                     vec_anchor = vec_anchor[idx_mesh_v]  # V, 25, 3
+@@ -268,6 +271,6 @@
+                     t = trimesh.Trimesh(vertices=mesh_v, faces=mesh_f)
+
+-                mesh_v = torch.tensor(mesh_v, device='cuda', dtype=torch.float32)
+-                mesh_f = torch.tensor(mesh_f, device='cuda')
++                mesh_v = torch.tensor(mesh_v, device='mlu', dtype=torch.float32)
++                mesh_f = torch.tensor(mesh_f, device='mlu')
+
+                 new_mesh, simp_v, simp_f = geo_refine(mesh_v, mesh_f, colors, normals, fixed_v=fixed_v, fixed_f=fixed_f, distract_mask=distract_mask, distract_bbox=distract_bbox)
+@@ -284,7 +287,7 @@
+                         _, idx_mesh_v = kdtree_mesh_v.query(new_mesh_v, k=25)
+                         idx_anchor = idx_anchor.squeeze()
+-                        neighbors = torch.tensor(new_mesh_v).cuda()[idx_mesh_v]  # V, 25, 3
++                        neighbors = torch.tensor(new_mesh_v, device="mlu", dtype=torch.float32)[idx_mesh_v]  # V, 25, 3
+                         # calculate the distances neighbors [V, 25, 3]; new_mesh_v [V, 3] -> [V, 25]
+-                        neighbor_dists = torch.norm(neighbors - torch.tensor(new_mesh_v).cuda()[:, None], dim=-1)
++                        neighbor_dists = torch.norm(neighbors - torch.tensor(new_mesh_v, device="mlu", dtype=torch.float32)[:, None], dim=-1)
+                         neighbor_dists[neighbor_dists > 0.06] = 114514.
+                         neighbor_weights = torch.exp(-neighbor_dists * 1.)
+@@ -292,5 +295,5 @@
+                         anchors = fixed_v[idx_anchor]  # V, 3
+                         anchor_normals = calc_vertex_normals(fixed_v, fixed_f)[idx_anchor]  # V, 3
+-                        dis_anchor = torch.clamp(((anchors - torch.tensor(new_mesh_v).cuda()) * anchor_normals).sum(-1), min=0) + 0.01
++                        dis_anchor = torch.clamp(((anchors - torch.tensor(new_mesh_v, device="mlu", dtype=torch.float32)) * anchor_normals).sum(-1), min=0) + 0.01
+                         vec_anchor = dis_anchor[:, None] * anchor_normals  # V, 3
+                         vec_anchor = vec_anchor[idx_mesh_v]  # V, 25, 3
+@@ -299,8 +302,8 @@
+
+                         # replace new_mesh verts with new_mesh_v
+-                        new_mesh = Meshes(verts=[torch.tensor(new_mesh_v, device='cuda')], faces=new_mesh.faces_list(), textures=new_mesh.textures)
++                        new_mesh = Meshes(verts=[torch.tensor(new_mesh_v, device='mlu', dtype=torch.float32)], faces=new_mesh.faces_list(), textures=new_mesh.textures)
+
+                 except Exception as e:
+-                    pass
++                    print(f"Mesh flow failed: {e}")
+
+                 os.makedirs(f'{args.output_dir}/{test_idx}', exist_ok=True)
+@@ -319,7 +322,7 @@
+
+             images = renderer.render(
+-                torch.tensor(mesh_v, device='cuda').float(),
+-                torch.ones_like(torch.from_numpy(mesh_v), device='cuda').float(),
+-                torch.tensor(mesh_f, device='cuda'),
++                torch.tensor(mesh_v, device='mlu', dtype=torch.float32),
++                torch.ones(mesh_v.shape, device='mlu', dtype=torch.float32),
++                torch.tensor(mesh_f, device='mlu'),
+             )
+             mask = (images[..., 3] < 0.9).cpu().numpy()
+@@ -345,6 +348,6 @@
+                 normals.append(normal)
+
+-            mesh_v = torch.tensor(mesh_v, device='cuda', dtype=torch.float32)
+-            mesh_f = torch.tensor(mesh_f, device='cuda')
++            mesh_v = torch.tensor(mesh_v, device='mlu', dtype=torch.float32)
++            mesh_f = torch.tensor(mesh_f, device='mlu')
+
+             new_mesh, _, _ = geo_refine(mesh_v, mesh_f, colors, normals, no_decompose=True, expansion_weight=0.)
+--- a/infer_slrm.py
++++ b/infer_slrm.py
+@@ -3,4 +3,7 @@
+ import numpy as np
+ import torch
++from tianyi.platforms.MLU_590.stdgen.runtime import configure_stage
++
++configure_stage()
+ import cv2
+ import glob
+@@ -18,8 +21,6 @@
+ )
+ from slrm.utils.mesh_util import save_obj, save_glb
+-from slrm.utils.infer_util import images_to_video
+
+
+-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+ def get_render_cameras(batch_size=1, M=120, radius=2.5, elevation=10.0, is_flexicubes=False):
+@@ -67,5 +68,5 @@
+ IS_FLEXICUBES = True if config_name.startswith('mesh') else False
+
+-device = torch.device('cuda')
++device = torch.device('mlu:0')
+
+ # load reconstruction model
+@@ -107,5 +108,5 @@
+
+ def make3d(images, name, output_dir):
+-    input_cameras = torch.tensor(np.load('slrm/cameras.npy')).to(device)
++    input_cameras = torch.tensor(np.load(os.path.join(os.path.dirname(__file__), 'slrm', 'cameras.npy'))).to(device)
+
+     render_cameras = get_render_cameras(
+--- a/multiview/models/transformer_mv2d_self_rowwise.py
++++ b/multiview/models/transformer_mv2d_self_rowwise.py
+@@ -16,4 +16,5 @@
+
+ import torch
++from tianyi.platforms.MLU_590.stdgen.attention import chunked_attention
+ import torch.nn.functional as F
+ from torch import nn
+@@ -679,5 +680,6 @@
+         temb=None,
+         num_views=1,
+-        cd_attention_mid=False
++        cd_attention_mid=False,
++        hw_ratio=1.5,
+     ):
+         residual = hidden_states
+@@ -695,5 +697,5 @@
+             hidden_states.shape if encoder_hidden_states is None else encoder_hidden_states.shape
+         )
+-        height = int(math.sqrt(sequence_length))
++        height = int(math.sqrt(sequence_length * hw_ratio))
+         attention_mask = attn.prepare_attention_mask(attention_mask, sequence_length, batch_size)
+
+@@ -735,6 +737,5 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+
+-        attention_probs = attn.get_attention_scores(query, key, attention_mask)
+-        hidden_states = torch.bmm(attention_probs, value)
++        hidden_states = chunked_attention(attn, query, key, value, attention_mask)
+         hidden_states = attn.batch_to_head_dim(hidden_states)
+
+@@ -1021,6 +1022,5 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+
+-        attention_probs = attn.get_attention_scores(query, key, attention_mask)
+-        hidden_states = torch.bmm(attention_probs, value)
++        hidden_states = chunked_attention(attn, query, key, value, attention_mask)
+         hidden_states = attn.batch_to_head_dim(hidden_states)
+
+@@ -1031,5 +1031,6 @@
+         hidden_states = attn.to_out[1](hidden_states)
+
+-        hidden_states = torch.cat([hidden_states[:, 0], hidden_states[:, 1]], dim=0)  # 2bv hw c
++        hidden_states_normal, hidden_states_color = torch.chunk(hidden_states, dim=1, chunks=2)
++        hidden_states = torch.cat([hidden_states_normal, hidden_states_color], dim=0)  # 2bv hw c
+         if input_ndim == 4:
+             hidden_states = hidden_states.transpose(-1, -2).reshape(batch_size, channel, height, width)
+--- a/multiview/pipeline_multiclass.py
++++ b/multiview/pipeline_multiclass.py
+@@ -34,6 +34,7 @@
+     x = (x + 1.) / 2.
+     # renormalize according to clip
+-    x = kornia.enhance.normalize(x, torch.Tensor([0.48145466, 0.4578275, 0.40821073]),
+-                                 torch.Tensor([0.26862954, 0.26130258, 0.27577711]))
++    mean = torch.tensor([0.48145466, 0.4578275, 0.40821073], device=x.device, dtype=torch.float32)
++    std = torch.tensor([0.26862954, 0.26130258, 0.27577711], device=x.device, dtype=torch.float32)
++    x = kornia.enhance.normalize(x, mean, std)
+     return x
+
+@@ -553,5 +554,5 @@
+         class_targets = []
+         for level in [0, 1, 2]:
+-            class_target = torch.tensor([0, 0, 0, 0]).cuda()
++            class_target = torch.tensor([0, 0, 0, 0], device=device)
+             class_target[level] = 1
+             class_target = torch.repeat_interleave(class_target, 256).unsqueeze(0)
+--- a/refine/func.py
++++ b/refine/func.py
+@@ -13,5 +13,5 @@
+ import pymeshlab as ml
+ from pymeshlab import PercentageValue as Percentage
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.stdgen import raster as dr
+ import numpy as np
+
+@@ -60,5 +60,5 @@
+     return o #4,4
+
+-def make_star_cameras(az_count,pol_count,distance:float=10.,r=None,image_size=[512,512],device='cuda'):
++def make_star_cameras(az_count,pol_count,distance:float=10.,r=None,image_size=[512,512],device='mlu'):
+     if r is None:
+         r = 1/distance
+@@ -89,5 +89,5 @@
+
+
+-def make_star_cameras_orthographic(az_count,pol_count,distance:float=10.,r=None,image_size=[512,512],device='cuda'):
++def make_star_cameras_orthographic(az_count,pol_count,distance:float=10.,r=None,image_size=[512,512],device='mlu'):
+     mv, _ = make_star_cameras(az_count,pol_count,distance,r,image_size,device)
+     if r is None:
+@@ -134,8 +134,7 @@
+
+ class Pix2FacesRenderer:
+-    def __init__(self, device="cuda"):
+-        self._glctx = dr.RasterizeCudaContext(device=device)
++    def __init__(self, device="mlu:0"):
+         self.device = device
+-        _warmup(self._glctx, device)
++        self._glctx = None
+
+     def transform_vertices(self, meshes: Meshes, cameras: CamerasBase):
+@@ -159,7 +158,9 @@
+         vertices = self.transform_vertices(meshes, cameras)
+         faces = meshes.faces_packed().to(torch.int32)
+-        rast_out,_ = dr.rasterize(self._glctx, vertices, faces, resolution=(H, W), grad_db=False) #C,H,W,4
+-        pix_to_face = rast_out[..., -1].to(torch.int32) - 1
+-        return pix_to_face
++        if self._glctx is None:
++            self._glctx = dr.RasterizeCudaContext(device=self.device)
++        rast, _ = dr.rasterize(self._glctx, vertices.contiguous(), faces.contiguous(),
++                               resolution=(H, W), grad_db=False)
++        return rast[..., -1].to(torch.int32) - 1
+
+ pix2faces_renderer = Pix2FacesRenderer()
+@@ -174,5 +175,5 @@
+
+
+-def project_color(meshes: Meshes, cameras: CamerasBase, pil_image: Image.Image, use_alpha=True, eps=0.05, resolution=1024, device="cuda") -> dict:
++def project_color(meshes: Meshes, cameras: CamerasBase, pil_image: Image.Image, use_alpha=True, eps=0.05, resolution=1024, device="mlu") -> dict:
+     """
+     Projects color from a given image onto a 3D mesh.
+@@ -242,4 +243,23 @@
+     }
+
++def mesh_edges_mlu(meshes: Meshes) -> torch.Tensor:
++    # Lexicographic two-pass sorting avoids the V * vertex hash in PyTorch3D,
++    # which can silently overflow the MLU int32 integer implementation.
++    faces = meshes.faces_packed()
++    if meshes.verts_packed().shape[0] >= 2**31:
++        raise ValueError("mesh vertex indices exceed MLU int32 range")
++    edges = torch.cat((faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]), dim=0)
++    edges = torch.sort(edges, dim=1).values
++    if edges.shape[0] == 0:
++        return edges
++    order = torch.argsort(edges[:, 1], stable=True)
++    edges = edges[order]
++    order = torch.argsort(edges[:, 0], stable=True)
++    edges = edges[order]
++    keep = torch.ones(edges.shape[0], dtype=torch.bool, device=edges.device)
++    keep[1:] = (edges[1:] != edges[:-1]).any(dim=1)
++    return edges[keep]
++
++
+ def complete_unseen_vertex_color(meshes: Meshes, valid_index: torch.Tensor) -> dict:
+     """
+@@ -255,13 +275,11 @@
+     invalid_index = torch.arange(V).to(meshes.device)[invalid_index]
+
+-    L = meshes.laplacian_packed()
+-    E = torch.sparse_coo_tensor(torch.tensor([list(range(V))] * 2), torch.ones((V,)), size=(V, V)).to(meshes.device)
+-    L = L + E
+-    # import pdb; pdb.set_trace()
+-    # E = torch.eye(V, layout=torch.sparse_coo, device=meshes.device)
+-    # L = L + E
++    # L + I is the row-normalized adjacency. Its row degree cancels
++    # in the color/count ratio; use MLU edge reductions instead of sparse COO.
++    edges = mesh_edges_mlu(meshes)
++    rows = torch.cat((edges[:, 0], edges[:, 1]))
++    cols = torch.cat((edges[:, 1], edges[:, 0]))
+     colored_count = torch.ones_like(colors[:, 0])   # [V]
+     colored_count[invalid_index] = 0
+-    L_invalid = torch.index_select(L, 0, invalid_index)    # sparse [IV, V]
+
+     total_colored = colored_count.sum()
+@@ -271,6 +289,10 @@
+     pbar = tqdm(miniters=100)
+     while stage == "uncolored" or coloring_round > 0:
+-        new_color = torch.matmul(L_invalid, colors * colored_count[:, None])    # [IV, 3]
+-        new_count = torch.matmul(L_invalid, colored_count)[:, None]             # [IV, 1]
++        total_color = torch.zeros_like(colors)
++        total_count = torch.zeros_like(colored_count)
++        total_color.index_add_(0, rows, (colors * colored_count[:, None])[cols])
++        total_count.index_add_(0, rows, colored_count[cols])
++        new_color = total_color[invalid_index]
++        new_count = total_count[invalid_index, None]
+         colors[invalid_index] = torch.where(new_count > 0, new_color / new_count, colors[invalid_index])
+         colored_count[invalid_index] = (new_count[:, 0] > 0).float()
+@@ -292,5 +314,5 @@
+
+
+-def multiview_color_projection(meshes: Meshes, image_list: List[Image.Image], cameras_list: List[CamerasBase]=None, camera_focal: float = 2 / 1.35, weights=None, eps=0.05, resolution=1024, device="cuda", reweight_with_cosangle="square", use_alpha=True, confidence_threshold=0.1, complete_unseen=False, below_confidence_strategy="smooth", distract_mask=None) -> Meshes:
++def multiview_color_projection(meshes: Meshes, image_list: List[Image.Image], cameras_list: List[CamerasBase]=None, camera_focal: float = 2 / 1.35, weights=None, eps=0.05, resolution=1024, device="mlu", reweight_with_cosangle="square", use_alpha=True, confidence_threshold=0.1, complete_unseen=False, below_confidence_strategy="smooth", distract_mask=None) -> Meshes:
+     """
+     Projects color from a given image onto a 3D mesh.
+@@ -367,23 +389,14 @@
+
+         # invalid index's neighbors also should included
+-        L = meshes.laplacian_packed()
+-        # Convert invalid indices to a boolean mask
+-        distract_invalid_mask = torch.zeros(meshes.verts_packed().shape[0:1], dtype=torch.bool, device=device)
+-        distract_invalid_mask[distract_invalid_index] = True
+-
+-        # Find neighbors: multiply Laplacian with invalid_mask and check non-zero values
+-        # Extract COO format (L.indices() gives [2, N] shape: row, col; L.values() gives values)
+-        row_indices, col_indices = L.coalesce().indices()
+-        invalid_rows = distract_invalid_mask[row_indices]
+-        neighbor_indices = col_indices[invalid_rows]
+-
+-        # Combine original invalids with their neighbors
+-        combined_invalid_mask = distract_invalid_mask.clone()
+-        combined_invalid_mask[neighbor_indices] = True
+-
+-        # repeat
+-        invalid_rows = combined_invalid_mask[row_indices]
+-        neighbor_indices = col_indices[invalid_rows]
+-        combined_invalid_mask[neighbor_indices] = True
++        # Two graph-neighbor expansions, equivalent to the nonzero pattern of
++        # the PyTorch3D Laplacian; avoid unsupported sparse COO operations.
++        edges = mesh_edges_mlu(meshes)
++        row_indices = torch.cat((edges[:, 0], edges[:, 1]))
++        col_indices = torch.cat((edges[:, 1], edges[:, 0]))
++        combined_invalid_mask = torch.zeros(meshes.verts_packed().shape[0], dtype=torch.bool, device=device)
++        combined_invalid_mask[distract_invalid_index] = True
++        for _ in range(2):
++            neighbors = col_indices[combined_invalid_mask[row_indices]]
++            combined_invalid_mask[neighbors] = True
+
+         # Apply to texture counts and values
+--- a/refine/mesh_refine.py
++++ b/refine/mesh_refine.py
+@@ -94,5 +94,5 @@
+
+
+-def init_target(img_pils, new_bkgd=(0., 0., 0.), device="cuda"):
++def init_target(img_pils, new_bkgd=(0., 0., 0.), device="mlu"):
+     # Convert the background color to a PyTorch tensor
+     new_bkgd = torch.tensor(new_bkgd, dtype=torch.float32).view(1, 1, 3).to(device)
+@@ -116,5 +116,5 @@
+ def reconstruct_stage1(pils: List[Image.Image], steps=100, vertices=None, faces=None, fixed_v=None, fixed_f=None, lr=0.03, start_edge_len=0.15, end_edge_len=0.005,
+                        decay=0.995, loss_expansion_weight=0.1, gain=0.1, remesh_interval=1, remesh_start=0, distract_mask=None, distract_bbox=None):
+-    vertices, faces = vertices.cuda(), faces.cuda()
++    vertices, faces = vertices.to("mlu"), faces.to("mlu")
+     assert len(pils) == 6
+     mv, proj = make_star_cameras_orthographic(8, 1, r=1.2)
+@@ -185,6 +185,12 @@
+         loss = loss + loss_oob
+
++        if not torch.isfinite(loss).all().item():
++            raise RuntimeError(f"nonfinite loss at refine step {i}")
+         loss.backward()
++        if opt.vertices.grad is None or not torch.isfinite(opt.vertices.grad).all().item():
++            raise RuntimeError(f"nonfinite or missing vertex gradient at refine step {i}")
+         opt.step()
++        if not torch.isfinite(opt.vertices).all().item():
++            raise RuntimeError(f"nonfinite optimizer vertices at refine step {i}")
+
+         if i % remesh_interval == 0 and i >= remesh_start:
+@@ -291,5 +297,5 @@
+     vertices, faces = run_mesh_refine(vertices, faces, rm_normals, fixed_v=fixed_v, fixed_f=fixed_f, steps=100, start_edge_len=0.005, end_edge_len=0.0002,
+                                       decay=0.99, update_normal_interval=20, update_warmup=5, process_inputs=False, process_outputs=False, remesh_interval=1)
+-    meshes = simple_clean_mesh(to_pyml_mesh(vertices, faces), apply_smooth=True, stepsmoothnum=2, apply_sub_divide=False, sub_divide_threshold=0.25).to("cuda")
++    meshes = simple_clean_mesh(to_pyml_mesh(vertices, faces), apply_smooth=True, stepsmoothnum=2, apply_sub_divide=False, sub_divide_threshold=0.25).to("mlu")
+     # subdivide meshes
+     simp_vertices, simp_faces = meshes.verts_packed(), meshes.faces_packed()
+@@ -309,8 +315,8 @@
+     if fixed_v is not None and fixed_f is not None:
+         vertices, faces = np.concatenate([vertices, fixed_v.detach().cpu().numpy()], axis=0), np.concatenate([faces, fixed_f.detach().cpu().numpy() + len(vertices)], axis=0)
+-    vertices, faces = torch.tensor(vertices, device='cuda'), torch.tensor(faces, device='cuda')
++    vertices, faces = torch.tensor(vertices, device='mlu'), torch.tensor(faces, device='mlu')
+     # reconstruct meshes
+     meshes = Meshes(verts=[vertices], faces=[faces], textures=pytorch3d.renderer.mesh.textures.TexturesVertex([torch.zeros_like(vertices).float()]))
+-    new_meshes = multiview_color_projection(meshes, rgb_ls, resolution=1024, device="cuda", complete_unseen=True, confidence_threshold=0.2, cameras_list = get_cameras_list([180, 225, 270, 0, 90, 135], "cuda", focal=1/1.2), weights=[2.0, 0.5, 0.0, 1.0, 0.0, 0.5] if distract_mask is None else [2.0, 0.0, 0.5, 1.0, 0.5, 0.0], distract_mask=distract_mask)
++    new_meshes = multiview_color_projection(meshes, rgb_ls, resolution=1024, device="mlu", complete_unseen=True, confidence_threshold=0.2, cameras_list = get_cameras_list([180, 225, 270, 0, 90, 135], "mlu", focal=1/1.2), weights=[2.0, 0.5, 0.0, 1.0, 0.0, 0.5] if distract_mask is None else [2.0, 0.0, 0.5, 1.0, 0.5, 0.0], distract_mask=distract_mask)
+     # exclude fixed_v and fixed_f
+     if fixed_v is not None and fixed_f is not None:
+--- a/refine/opt.py
++++ b/refine/opt.py
+@@ -2,5 +2,5 @@
+ import time
+ import torch
+-import torch_scatter
++from tianyi.platforms.MLU_590.stdgen import scatter as torch_scatter
+ from typing import Tuple
+ from .remesh import calc_edge_length, calc_edges, calc_face_collapses, calc_face_normals, calc_vertex_normals, collapse_edges, flip_edges, pack, prepend_dummies, remove_dummies, split_edges
+--- a/refine/remesh.py
++++ b/refine/remesh.py
+@@ -2,5 +2,5 @@
+ import torch
+ import torch.nn.functional as tfunc
+-import torch_scatter
++from tianyi.platforms.MLU_590.stdgen import scatter as torch_scatter
+ from typing import Tuple
+
+@@ -132,7 +132,7 @@
+
+     # remove unused vertices
+-    used_vertices = torch.zeros(V,3,dtype=torch.bool,device=vertices.device)
+-    used_vertices.scatter_(dim=0,index=faces,value=True,reduce='add')
+-    used_vertices = used_vertices.any(dim=1)
++    used_counts = torch.zeros(V,3,dtype=torch.int32,device=vertices.device)
++    used_counts.scatter_add_(dim=0,index=faces,src=torch.ones_like(faces,dtype=torch.int32))
++    used_vertices = (used_counts != 0).any(dim=1)
+     used_vertices[0] = True
+     vertices = vertices[used_vertices] #sync
+@@ -222,11 +222,13 @@
+
+     # check connectivity
+-    vert_connections = torch.zeros(V,dtype=torch.long,device=vertices.device) #V
++    if V >= 2**31 or len(edges) >= 2**30:
++        raise OverflowError("mesh connectivity exceeds int32 scatter bounds")
++    vert_connections = torch.zeros(V,dtype=torch.int32,device=vertices.device) #V
+     vert_connections[candidates[:,0]] = 1 #start
+-    edge_connections = vert_connections[edges].sum(dim=-1) #E, edge connected to start
+-    vert_connections.scatter_add_(dim=0,index=edges.reshape(-1),src=edge_connections[:,None].expand(-1,2).reshape(-1))# one edge from start
++    edge_connections = vert_connections[edges].sum(dim=-1,dtype=torch.int32) #E, edge connected to start
++    vert_connections.scatter_add_(dim=0,index=edges.reshape(-1).to(torch.int32),src=edge_connections[:,None].expand(-1,2).reshape(-1))# one edge from start
+     vert_connections[candidates] = 0 #clear start and end
+-    edge_connections = vert_connections[edges].sum(dim=-1) #E, one or two edges from start
+-    vert_connections.scatter_add_(dim=0,index=edges.reshape(-1),src=edge_connections[:,None].expand(-1,2).reshape(-1)) #one or two edges from start
++    edge_connections = vert_connections[edges].sum(dim=-1,dtype=torch.int32) #E, one or two edges from start
++    vert_connections.scatter_add_(dim=0,index=edges.reshape(-1).to(torch.int32),src=edge_connections[:,None].expand(-1,2).reshape(-1)) #one or two edges from start
+     collapses = candidates[vert_connections[candidates[:,1]] <= 2] # E" not more than two connections between start and end
+
+@@ -284,6 +286,8 @@
+
+     edge_ind = face_to_edge.gather(dim=1,index=local_ind)[:,0] #F 0...E selected edge global index
+-    edge_collapses = torch.zeros(E,dtype=torch.long,device=vertices.device)
+-    edge_collapses.scatter_add_(dim=0,index=edge_ind,src=face_collapses.long())
++    if F >= 2**31 or E >= 2**31:
++        raise OverflowError("mesh face/edge count exceeds int32 scatter bounds")
++    edge_collapses = torch.zeros(E,dtype=torch.int32,device=vertices.device)
++    edge_collapses.scatter_add_(dim=0,index=edge_ind.to(torch.int32),src=face_collapses.to(torch.int32))
+
+     return edge_collapses.bool()
+@@ -301,7 +305,9 @@
+     E = edges.shape[0]
+     device=vertices.device
+-    vertex_degree = torch.zeros(V,dtype=torch.long,device=device) #V long
+-    vertex_degree.scatter_(dim=0,index=edges.reshape(E*2),value=1,reduce='add')
+-    neighbor_corner = (edge_to_face[:,:,1] + 2) % 3 #go from side to corner
++    if V >= 2**31 or E >= 2**30:
++        raise OverflowError("mesh degree exceeds int32 scatter bounds")
++    vertex_degree = torch.zeros(V,dtype=torch.int32,device=device)
++    vertex_degree.scatter_add_(dim=0,index=edges.reshape(E*2).to(torch.int32),src=torch.ones(E*2,device=device,dtype=torch.int32))
++    neighbor_corner = (edge_to_face[:,:,1].to(torch.int32) + 2) % 3 #go from side to corner
+     neighbors = faces[edge_to_face[:,:,0],neighbor_corner] #E,LR=2
+     edge_is_inside = neighbors.all(dim=-1) #E
+@@ -312,6 +318,6 @@
+         vertex_is_inside = torch.ones(V,2,dtype=torch.float32,device=vertices.device) #V,2 float
+         src = edge_is_inside.type(torch.float32)[:,None].expand(E,2) #E,2 float
+-        vertex_is_inside.scatter_(dim=0,index=edges,src=src,reduce='multiply')
+-        vertex_is_inside = vertex_is_inside.prod(dim=-1,dtype=torch.long) #V long
++        vertex_is_inside.scatter_(dim=0,index=edges.to(torch.int32),src=src,reduce='multiply')
++        vertex_is_inside = vertex_is_inside.prod(dim=-1).to(torch.int32) #V long
+         vertex_degree -= 2 * vertex_is_inside #V long
+
+--- a/refine/render.py
++++ b/refine/render.py
+@@ -1,4 +1,4 @@
+ # modified from https://github.com/Profactor/continuous-remeshing
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.stdgen import renderer as dr
+ import torch
+ from typing import Tuple
+@@ -7,5 +7,5 @@
+
+ def _warmup(glctx, device=None):
+-    device = 'cuda' if device is None else device
++    device = 'mlu:0' if device is None else device
+     #windows workaround for https://github.com/NVlabs/nvdiffrast/issues/59
+     def tensor(*args, **kwargs):
+@@ -14,6 +14,4 @@
+     tri = tensor([[0, 1, 2]], dtype=torch.int32)
+     dr.rasterize(glctx, pos, tri, resolution=[256, 256])
+-
+-glctx = dr.RasterizeCudaContext(device="cuda")
+
+ class NormalsRenderer:
+@@ -34,6 +32,6 @@
+             self._mvp = mvp
+         self._image_size = image_size
+-        self._glctx = glctx
+-        _warmup(self._glctx, device)
++        self._glctx = dr.RasterizeCudaContext(device="cpu")
++        _warmup(self._glctx, "cpu")
+
+     def render(self,
+@@ -43,10 +41,12 @@
+             ) ->torch.Tensor: #C,H,W,4
+
++        device = vertices.device
++        vertices, normals, faces = vertices.cpu(), normals.cpu(), faces.cpu()
+         V = vertices.shape[0]
+-        faces = faces.type(torch.int32)
++        faces = faces.to(torch.int32).contiguous()
+         vert_hom = torch.cat((vertices, torch.ones(V,1,device=vertices.device)),axis=-1) #V,3 -> V,4
+-        vertices_clip = vert_hom @ self._mvp.transpose(-2,-1) #C,V,4
++        vertices_clip = vert_hom @ self._mvp.cpu().transpose(-2,-1) #C,V,4
+
+-        rast_out,_ = dr.rasterize(self._glctx, vertices_clip, faces, resolution=self._image_size, grad_db=False) #C,H,W,4
++        rast_out,_ = dr.rasterize(self._glctx, vertices_clip.contiguous(), faces, resolution=self._image_size, grad_db=False) #C,H,W,4
+         vert_col = (normals+1)/2 #V,3
+         col,_ = dr.interpolate(vert_col, rast_out, faces) #C,H,W,3
+@@ -54,5 +54,5 @@
+         col = torch.concat((col,alpha),dim=-1) #C,H,W,4
+         col = dr.antialias(col, rast_out, vertices_clip, faces) #C,H,W,4
+-        return col #C,H,W,4
++        return col.to(device) #C,H,W,4
+
+
+--- a/slrm/models/decoder/transformer.py
++++ b/slrm/models/decoder/transformer.py
+@@ -16,5 +16,7 @@
+ import torch
+ import torch.nn as nn
+-import loratorch as lora
++
++
++from tianyi.platforms.MLU_590.stdgen.lora import LoRAMultiheadAttention
+
+
+@@ -40,9 +42,9 @@
+
+         self.norm1 = nn.LayerNorm(inner_dim)
+-        self.cross_attn = lora.MultiheadAttention(
++        self.cross_attn = LoRAMultiheadAttention(
+             embed_dim=inner_dim, num_heads=num_heads, kdim=cond_dim, vdim=cond_dim,
+             dropout=attn_drop, bias=attn_bias, batch_first=True, r=lora_rank)
+         self.norm2 = nn.LayerNorm(inner_dim)
+-        self.self_attn = lora.MultiheadAttention(
++        self.self_attn = LoRAMultiheadAttention(
+             embed_dim=inner_dim, num_heads=num_heads,
+             dropout=attn_drop, bias=attn_bias, batch_first=True, r=lora_rank)
+--- a/slrm/models/geometry/render/neural_render.py
++++ b/slrm/models/geometry/render/neural_render.py
+@@ -9,5 +9,5 @@
+ import torch
+ import torch.nn.functional as F
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.stdgen import renderer as dr
+ from . import Renderer
+ from ..camera.perspective_camera import PerspectiveCamera, OrthogonalCamera
+@@ -105,13 +105,15 @@
+         # Render the image,
+         # Here we only return the feature (3D location) at each pixel, which will be used as the input for neural render
+-        num_layers = 1
+         mask_pyramid = None
+         assert mesh_t_pos_idx_fx3.shape[0] > 0  # Make sure we have shapes
+         mesh_v_feat_bxnxd = torch.cat([mesh_v_feat_bxnxd.repeat(v_pos.shape[0], 1, 1), v_pos], dim=-1)  # Concatenate the pos
+
+-        with dr.DepthPeeler(self.ctx, v_pos_clip, mesh_t_pos_idx_fx3, [resolution * spp, resolution * spp]) as peeler:
+-            for _ in range(num_layers):
+-                rast, db = peeler.rasterize_next_layer()
+-                gb_feat, _ = interpolate(mesh_v_feat_bxnxd, rast, mesh_t_pos_idx_fx3)
++        # The A100 route requested only layer 0. First-pass hard rasterization
++        # selects that front layer without any additional depth exclusion.
++        v_pos_clip = v_pos_clip.contiguous()
++        mesh_t_pos_idx_fx3 = mesh_t_pos_idx_fx3.to(torch.int32).contiguous()
++        rast, _ = dr.rasterize(self.ctx, v_pos_clip, mesh_t_pos_idx_fx3,
++                               (resolution * spp, resolution * spp))
++        gb_feat, _ = interpolate(mesh_v_feat_bxnxd, rast, mesh_t_pos_idx_fx3)
+
+         hard_mask = torch.clamp(rast[..., -1:], 0, 1)
+--- a/slrm/models/geometry/rep_3d/extract_texture_map.py
++++ b/slrm/models/geometry/rep_3d/extract_texture_map.py
+@@ -10,5 +10,5 @@
+ import xatlas
+ import numpy as np
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.stdgen import renderer as dr
+
+
+--- a/slrm/models/lrm.py
++++ b/slrm/models/lrm.py
+@@ -17,5 +17,5 @@
+ import torch.nn as nn
+ import mcubes
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.stdgen import renderer as dr
+ import loratorch as lora
+ from einops import rearrange, repeat
+--- a/slrm/models/lrm_mesh.py
++++ b/slrm/models/lrm_mesh.py
+@@ -17,6 +17,5 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+-import nvdiffrast.torch as dr
+-import loratorch as lora
++from tianyi.platforms.MLU_590.stdgen import renderer as dr
+ from einops import rearrange, repeat
+
+@@ -80,5 +79,6 @@
+
+         if lora_rank > 0:
+-            lora.mark_only_lora_as_trainable(self.transformer)
++            for name, parameter in self.transformer.named_parameters():
++                parameter.requires_grad = 'lora_' in name
+             self.transformer.pos_embed.requires_grad = True
+             self.transformer.deconv.requires_grad = True
+@@ -116,5 +116,5 @@
+             camera = OrthogonalCamera(device=device)
+
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=device.type, enabled=False):
+             renderer = NeuralRender(device, camera_model=camera)
+             self.geometry = FlexiCubesGeometry(
+--- a/slrm/utils/mesh_util.py
++++ b/slrm/utils/mesh_util.py
+@@ -8,9 +8,7 @@
+
+ import torch
+-import xatlas
+ import trimesh
+ import cv2
+ import numpy as np
+-import nvdiffrast.torch as dr
+ from PIL import Image
+
+@@ -156,8 +154,11 @@
+ # ==============================================================================================
+ def interpolate(attr, rast, attr_idx, rast_db=None):
++    from tianyi.platforms.MLU_590.stdgen import renderer as dr
+     return dr.interpolate(attr.contiguous(), rast, attr_idx, rast_db=rast_db, diff_attrs=None if rast_db is None else 'all')
+
+
+ def xatlas_uvmap(ctx, mesh_v, mesh_pos_idx, resolution):
++    import xatlas
++    from tianyi.platforms.MLU_590.stdgen import renderer as dr
+     vmapping, indices, uvs = xatlas.parametrize(mesh_v.detach().cpu().numpy(), mesh_pos_idx.detach().cpu().numpy())
+
+--- a/deps/pytorch3d/ops/mesh_face_areas_normals.py
++++ b/deps/pytorch3d/ops/mesh_face_areas_normals.py
+@@ -66,3 +66,13 @@
+
+
+-mesh_face_areas_normals = _MeshFaceAreasNormals.apply
++def mesh_face_areas_normals(verts, faces):
++    if verts.device.type != "mlu":
++        return _MeshFaceAreasNormals.apply(verts, faces)
++    if verts.ndim != 2 or verts.shape[1] != 3 or faces.ndim != 2 or faces.shape[1] != 3 or faces.dtype != torch.int64:
++        raise ValueError("expected verts Vx3 and int64 faces Fx3")
++    v = verts.float()
++    tri = v[faces]
++    cross = torch.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0], dim=-1)
++    norm = torch.linalg.vector_norm(cross, dim=-1)
++    return norm * 0.5, cross / norm.clamp_min(1e-6).unsqueeze(-1)
++
+--- a/deps/pytorch3d/structures/utils.py
++++ b/deps/pytorch3d/structures/utils.py
+@@ -144,9 +144,7 @@
+     item_packed_first_idx = torch.zeros_like(num_items)
+     item_packed_first_idx[1:] = torch.cumsum(num_items[:-1], dim=0)
+-    item_packed_to_list_idx = torch.arange(
+-        sizes_total, dtype=torch.int64, device=device
+-    )
+-    item_packed_to_list_idx = (
+-        torch.bucketize(item_packed_to_list_idx, item_packed_first_idx, right=True) - 1
++    # MLU has no bucketize: repeat each list index by the corresponding size.
++    item_packed_to_list_idx = torch.repeat_interleave(
++        torch.arange(len(sizes), dtype=torch.int64, device=device), num_items
+     )
+     x_packed = torch.cat(x, dim=0)
+--- a/deps/segment_anything/automatic_mask_generator.py
++++ b/deps/segment_anything/automatic_mask_generator.py
+@@ -7,5 +7,6 @@
+ import numpy as np
+ import torch
+-from torchvision.ops.boxes import batched_nms, box_area  # type: ignore
++from torchvision.ops.boxes import box_area
++from tianyi.platforms.MLU_590.stdgen.nms import batched_nms_mlu as batched_nms
+
+ from typing import Any, Dict, List, Optional, Tuple
+@@ -275,5 +276,5 @@
+         # Run model on this batch
+         transformed_points = self.predictor.transform.apply_coords(points, im_size)
+-        in_points = torch.as_tensor(transformed_points, device=self.predictor.device)
++        in_points = torch.as_tensor(transformed_points, device=self.predictor.device, dtype=torch.float32)
+         in_labels = torch.ones(in_points.shape[0], dtype=torch.int, device=in_points.device)
+         masks, iou_preds, _ = self.predictor.predict_torch(

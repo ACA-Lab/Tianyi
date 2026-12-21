@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Torm",
+    "seed": 43,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-blue-hair-torm-223",
+    "url": "https://broadside2037.com/api/vrm/223?download=1",
+    "member": "Torm-Broadside-223.vrm",
+    "sha256": "57673731716c5f8e42755374b2b0b989940742cffc0d6980a24c53905bd03f88"
+  },
+  {
+    "name": "Olim",
+    "seed": 44,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-green-hair-olim-234",
+    "url": "https://broadside2037.com/api/vrm/234?download=1",
+    "member": "Olim-Broadside-234.vrm",
+    "sha256": "5a9defea7537143a12192c1ceb846b569b802911dc89b51d1b6ddef00e4e7000"
+  },
+  {
+    "name": "Activity",
+    "seed": 45,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-pink-hair-activity-100",
+    "url": "https://broadside2037.com/api/vrm/100?download=1",
+    "member": "Activity-Broadside-100.vrm",
+    "sha256": "214e8dfde9dd6c1978159819f0a63382d133073ebfb66bb07eac97913512d1e0"
+  },
+  {
+    "name": "Mirror",
+    "seed": 46,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-purple-hair-mirror-681",
+    "url": "https://broadside2037.com/api/vrm/681?download=1",
+    "member": "Mirror-Broadside-681.vrm",
+    "sha256": "1e1801c10b8ce573f0a1135dfdd6780d3cade2d464d7fcd9fd58013576d77e00"
+  },
+  {
+    "name": "Feiddy",
+    "seed": 47,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-pink-hair-feiddy-1444",
+    "url": "https://broadside2037.com/api/vrm/1444?download=1",
+    "member": "Feiddy-Broadside-1444.vrm",
+    "sha256": "1bec15c1454f0ee582a56f5c4e251545e164596ab2413ae3ab6dacebe88302c9"
+  },
+  {
+    "name": "Massi",
+    "seed": 48,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-blue-hair-massi-1589",
+    "url": "https://broadside2037.com/api/vrm/1589?download=1",
+    "member": "Massi-Broadside-1589.vrm",
+    "sha256": "184fa13e624b9ca21fc614a06975076b0f0a17ec7e7ebf59ee286203b409f798"
+  },
+  {
+    "name": "Xenom",
+    "seed": 49,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-green-hair-xenom-1194",
+    "url": "https://broadside2037.com/api/vrm/1194?download=1",
+    "member": "Xenom-Broadside-1194.vrm",
+    "sha256": "92ffa604db3028d4153417941273c68270f1cefa66aae46a6cc35ee0f6dc71e8"
+  },
+  {
+    "name": "Cranberry",
+    "seed": 50,
+    "page": "https://broadside2037.com/free-vrchat-avatars/anime-blonde-hair-cranberry-2271",
+    "url": "https://broadside2037.com/api/vrm/2271?download=1",
+    "member": "Cranberry-Broadside-2271.vrm",
+    "sha256": "b78fb67310ebff807e16aff13aefe6d4dfb4af232b1de33a289e8687d4debb76"
+  }
+]

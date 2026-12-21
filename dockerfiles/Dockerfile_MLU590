@@ -3119,6 +3119,36 @@ RUN root=/opt/tianyi/meshcoder \
         networkx==3.4.2 sympy==1.13.1 typing-extensions==4.12.2 trimesh==4.5.3 setuptools==75.8.0 \
     && rm -rf /tmp/meshcoder-pytorch3d /tmp/meshcoder_MLU590.patch
 
+ARG STDGEN_REVISION=f1b0c822689dc2539c774bb73090a67c66e2e766
+ARG STDGEN_SAM_REVISION=dca509fe793f601edb92606367a655c15ac00fdf
+RUN --mount=type=bind,source=stdgen-inference.patch,target=/tmp/stdgen-inference.patch \
+    --mount=type=bind,source=stdgen_MLU590.patch,target=/tmp/stdgen_MLU590.patch \
+    --mount=type=bind,source=stdgen_MLU590.cpp,target=/tmp/stdgen.cpp \
+    root=/opt/tianyi/stdgen && mkdir -p "$root/deps" \
+    && apt-get update && apt-get install -y --no-install-recommends libopengl0 xvfb xauth libgl1-mesa-dri && rm -rf /var/lib/apt/lists/* \
+    && g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -fPIC -shared /tmp/stdgen.cpp -o "$root/raster.so" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/score" \
+        numpy==1.26.4 scipy==1.15.3 trimesh==4.5.3 Pillow==11.3.0 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hyz317/StdGEN/tar.gz/$STDGEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/infer_*.py' '*/configs' '*/canonicalize' '*/multiview' '*/slrm' '*/refine' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/segment-anything/tar.gz/$STDGEN_SAM_REVISION" \
+        | tar xz -C "$root/deps" --strip-components=1 "segment-anything-$STDGEN_SAM_REVISION/segment_anything" "segment-anything-$STDGEN_SAM_REVISION/LICENSE" \
+    && mv "$root/deps/LICENSE" "$root/deps/segment_anything/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/v0.7.7" \
+        | tar xz -C "$root/deps" --strip-components=1 --exclude='*/csrc' 'pytorch3d-0.7.7/pytorch3d' 'pytorch3d-0.7.7/LICENSE' \
+    && mv "$root/deps/LICENSE" "$root/deps/pytorch3d/LICENSE" \
+    && printf 'MAX_UINT = 2**32 - 1\nEPS = 1e-6\n' > "$root/deps/pytorch3d/_C.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stdgen-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/stdgen_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --only-binary=imageio-ffmpeg --target "$root/deps" \
+        diffusers==0.27.2 huggingface-hub==0.25.0 kornia==0.7.4 kornia-rs==0.1.9 \
+        numpy==1.26.4 tokenizers==0.19.1 transformers==4.42.4 peft==0.11.1 accelerate==1.1.1 \
+        dataclasses-json==0.6.7 marshmallow==3.26.1 mypy-extensions==1.0.0 typing-inspect==0.9.0 \
+        antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 einops==0.8.0 imageio==2.36.0 imageio-ffmpeg==0.5.1 \
+        pygltflib==1.16.3 pymeshlab==2025.7 pyyaml==6.0.3 safetensors==0.4.4 scikit-image==0.24.0 \
+        scipy==1.14.1 trimesh==4.4.7 xatlas==0.0.9 tifffile==2024.9.20 networkx==3.4.2 \
+        torchdiffeq==0.2.5 lazy-loader==0.4 deprecated==1.2.18 wrapt==1.17.2
+
 ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
 RUN root=/opt/tianyi/instantir \
     && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \

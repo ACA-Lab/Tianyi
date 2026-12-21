@@ -1,0 +1,149 @@
+--- a/infer_refine.py
++++ b/infer_refine.py
+@@ -124,7 +124,7 @@
+         max_x, max_y = bbox.max(axis=0)
+         distract_bbox[min_x:max_x, min_y:max_y] = 1
+
+-    points = np.array(random_sampled_points)[:, ::-1]
++    points = np.array(random_sampled_points).reshape(-1, 2)[:, ::-1]
+     labels = np.ones(len(points), dtype=np.int32)
+
+     masks = generator.generate((color_1 * 255).astype(np.uint8))
+--- a/refine/func.py
++++ b/refine/func.py
+@@ -11,7 +11,7 @@
+ from typing import List
+ from refine.render import _warmup
+ import pymeshlab as ml
+-from pymeshlab import Percentage
++from pymeshlab import PercentageValue as Percentage
+ import nvdiffrast.torch as dr
+ import numpy as np
+
+--- a/slrm/models/encoder/dino_wrapper.py
++++ b/slrm/models/encoder/dino_wrapper.py
+@@ -14,7 +14,7 @@
+
+
+ import torch.nn as nn
+-from transformers import ViTImageProcessor
++from transformers import ViTImageProcessor, ViTConfig
+ from einops import rearrange, repeat
+ from .dino import ViTModel
+
+@@ -67,8 +67,9 @@
+     def _build_dino(model_name: str, proxy_error_retries: int = 3, proxy_error_cooldown: int = 5):
+         import requests
+         try:
+-            model = ViTModel.from_pretrained(model_name, add_pooling_layer=False)
+-            processor = ViTImageProcessor.from_pretrained(model_name)
++            config = ViTConfig.from_pretrained(model_name, local_files_only=True)
++            model = ViTModel(config, add_pooling_layer=False)
++            processor = ViTImageProcessor.from_pretrained(model_name, local_files_only=True)
+             return model, processor
+         except requests.exceptions.ProxyError as err:
+             if proxy_error_retries > 0:
+--- a/infer_canonicalize.py
++++ b/infer_canonicalize.py
+@@ -26,17 +26,17 @@
+ import json
+ import cv2
+
+-import onnxruntime as rt
+ from huggingface_hub.file_download import hf_hub_download
+-from rm_anime_bg.cli import get_mask, SCALE
+
+ check_min_version("0.24.0")
+-weight_dtype = torch.float16
++weight_dtype = torch.bfloat16
+ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+
+ class BkgRemover:
+     def __init__(self, force_cpu: Optional[bool] = True):
++        import onnxruntime as rt
++
+         session_infer_path = hf_hub_download(
+             repo_id="skytnt/anime-seg", filename="isnetis.onnx",
+         )
+@@ -54,6 +54,8 @@
+         alpha_min: float,
+         alpha_max: float,
+     ) -> list:
++        from rm_anime_bg.cli import get_mask, SCALE
++
+         img = np.array(img)
+         mask = get_mask(self.session_infer, img)
+         mask[mask < alpha_min] = 0.0
+@@ -183,7 +185,7 @@
+     )
+     validation_pipeline.set_progress_bar_config(disable=True)
+
+-    bkg_remover = BkgRemover()
++    bkg_remover = None
+
+     def canonicalize(image, width, height, seed, timestep):
+         generator = torch.Generator(device=device).manual_seed(seed)
+@@ -201,6 +203,8 @@
+         if np.array(img_input).shape[-1] == 4 and np.array(img_input)[..., 3].min() == 255:
+             # convert to RGB
+             img_input = img_input.convert("RGB")
++        if img_input.mode == "RGB" and bkg_remover is None:
++            bkg_remover = BkgRemover()
+         img_output = canonicalize(img_input, width_input, height_input, seed, timestep)
+         img_output.save(os.path.join(output_dir, f"{os.path.basename(path).split('.')[0]}.png"))
+
+--- a/canonicalize/models/transformer_mv2d.py
++++ b/canonicalize/models/transformer_mv2d.py
+@@ -643,8 +643,11 @@
+         attention_mask=None,
+         temb=None,
+         num_views=1,
+-        multiview_attention=True
++        multiview_attention=True,
++        cross_domain_attention=False,
+     ):
++        if cross_domain_attention:
++            raise ValueError("This processor does not support cross-domain attention")
+         residual = hidden_states
+
+         if attn.spatial_norm is not None:
+--- a/infer_slrm.py
++++ b/infer_slrm.py
+@@ -7,7 +7,7 @@
+ import matplotlib.pyplot as plt
+ from PIL import Image
+ from torchvision.transforms import v2
+-from pytorch_lightning import seed_everything
++from accelerate.utils import set_seed
+ from omegaconf import OmegaConf
+ from tqdm import tqdm
+
+@@ -19,7 +19,6 @@
+ from slrm.utils.mesh_util import save_obj, save_glb
+ from slrm.utils.infer_util import images_to_video
+
+-from pytorch_lightning.utilities.deepspeed import convert_zero_checkpoint_to_fp32_state_dict
+
+ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+@@ -57,7 +56,7 @@
+ # Configuration.
+ ###############################################################################
+
+-seed_everything(0)
++set_seed(int(os.environ["STDGEN_SEED"]))
+
+ config_path = 'configs/mesh-slrm-infer.yaml'
+ config = OmegaConf.load(config_path)
+@@ -72,8 +71,8 @@
+ # load reconstruction model
+ print('Loading reconstruction model ...')
+ model = instantiate_from_config(model_config)
+-state_dict = torch.load(infer_config.model_path, map_location='cpu')
+-model.load_state_dict(state_dict, strict=False)
++state_dict = torch.load(infer_config.model_path, map_location='cpu', weights_only=True)
++model.load_state_dict(state_dict, strict=True)
+
+ model = model.to(device)
+ if IS_FLEXICUBES:

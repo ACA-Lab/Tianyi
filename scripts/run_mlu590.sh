@@ -10,6 +10,21 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --stdgen|--stdgen-score|--stdgen-prepare)
+        stdgen=/opt/tianyi/stdgen
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            -e OMP_NUM_THREADS=3 -e MKL_NUM_THREADS=3 -e OPENBLAS_NUM_THREADS=1)
+        if [ "$1" != --stdgen ]; then
+            devices=()
+            runtime+=(-e LIBGL_ALWAYS_SOFTWARE=1 -e PYTHONPATH="$stdgen/score:/workspace")
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH="$stdgen:$stdgen/deps:/opt/tianyi/meshcoder/deps:/workspace")
+        fi
+        shift
+        ;;
     --hiar)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
