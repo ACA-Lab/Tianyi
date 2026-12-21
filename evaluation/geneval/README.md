@@ -1644,7 +1644,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model everyjourney_sdxl_0_9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_dpo_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model timeless_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v3_0_vae
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)

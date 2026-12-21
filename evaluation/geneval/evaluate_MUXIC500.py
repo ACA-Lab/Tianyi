@@ -1247,6 +1247,7 @@ def evaluate(
         "a_certainty",
         "aniflatmix_v2",
         "clandestine_xl_1_0",
+        "evt_v3",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
