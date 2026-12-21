@@ -12,11 +12,23 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/anime_backgroun
   --image /assets/input.jpg --output /outputs/hosoda.png
 ```
 
+## Evaluation
+
 The ImgEdit evaluation uses 50 fixed source images. The generator receives
 the image and the Judge receives the original editing instruction.
 The paired run scored **0.348** for C500 outputs and **0.346** for A100 outputs
 using the same A100 Judge. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
 
+Generate the 50 ImgEdit outputs on C500.
+
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_hosoda
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_hosoda --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_hosoda --phase generate
+```
+
+Share or copy `outputs/anime_background_gan_hosoda/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_hosoda --phase score --a100-judge
 ```
