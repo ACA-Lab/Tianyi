@@ -404,6 +404,7 @@ def main(
             "flux2_klein_base_4b_nvfp4_edit",
             "klein_blueprint_wireframe",
             "isometric_game_assets_kontext_lora",
+            "lbm_relighting",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
