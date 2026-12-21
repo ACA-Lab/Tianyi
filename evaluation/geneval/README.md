@@ -1674,7 +1674,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v4_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_1_novae
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model nsfw_uncensored
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fal_flux2_dev_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model heartsync_flux_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_mega
@@ -1729,6 +1728,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nsfw_uncensored
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae

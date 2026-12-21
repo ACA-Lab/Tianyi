@@ -13,6 +13,8 @@ bash tianyi/platforms/MUXI_C500/nsfw_uncensored/run.sh \
 
 ## Evaluation
 
+Keep the C500 available for both image generation and GenEval scoring.
+
 The evaluator scores object presence and object counts on the 100 fixed GenEval prompts. C500 scored **0.55625** and A100 scored **0.57500**. [GenEval data and evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
