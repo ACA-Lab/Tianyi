@@ -3112,6 +3112,15 @@ C500 scored 0.975.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_z_image
 ```
 
+[Beyond Reality Super Z-Image 3.0 on C500](../../tianyi/platforms/MUXI_C500/beyond_reality_z_image/README.md)
+uses the same 100 prompts and seeds 42–141 as A100. CPU GenEval accepted
+80 of 80 single-object images and 18 of 20 two-object images on C500.
+The mean of the two category scores was 0.950 on C500 and 0.925 on A100.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model beyond_reality_z_image
+```
+
 [UltraFlux-v1 on C500](../../tianyi/platforms/MUXI_C500/ultraflux_v1/README.md)
 uses the first 100 prompts with the author inference pipeline and CPU seeds.
 Both platforms scored 0.89375.

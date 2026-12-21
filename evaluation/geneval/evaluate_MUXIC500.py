@@ -399,6 +399,7 @@ def main():
             "seawolf_flux_k9",
             "renderartist_flux_coloring_book",
             "juggernaut_z_image",
+            "beyond_reality_z_image",
             "renderartist_flux_retro_comic",
             "renderartist_flux_toy_box",
             "ultraflux_v1",
