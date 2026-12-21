@@ -16,6 +16,16 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_9b_
 
 The evaluator uses the 50 fixed ImgEdit inputs and the authors' Judge. In the paired acceptance run, the same A100 Judge scored C500 outputs **0.766** and A100 outputs **0.790**. [ImgEdit data and evaluation](../../../../evaluation/imgedit/README.md)
 
+Generate the 50 ImgEdit outputs on C500.
+
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_fp8_edit
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_fp8_edit --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_fp8_edit --phase generate
+```
+
+Share or copy `outputs/flux2_klein_9b_fp8_edit/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_fp8_edit --phase score --a100-judge
 ```
