@@ -14,8 +14,18 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd2_inpainting/
 
 ## Evaluation
 
+Generate the 50 ImgEdit outputs on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd2_inpainting
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd2_inpainting --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd2_inpainting --phase generate
+```
+
+Share or copy `outputs/sd2_inpainting/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd2_inpainting --phase score --a100-judge
 ```
 
 The [ImgEdit benchmark](../../../../evaluation/imgedit/README.md) evaluates all 50 edited images against their sources and instructions. The accepted C500 outputs scored **0.452** with the original Judge.
