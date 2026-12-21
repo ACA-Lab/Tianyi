@@ -176,6 +176,7 @@ def main(
         "relighting_kontext_lora_v3",
         "photo_restore_kontext",
         "youtube_thumbnails_kontext_lora",
+        "joyfox_qwen_edit_2511_upscale_2k",
         "qwen_edit_2511_unblur_upscale",
         "qwen_edit_2511_object_remover",
         "qwen_edit_2511_hyper_realistic_portrait",
@@ -368,6 +369,7 @@ def main(
         if args.a100_judge or args.model in (
             "krea2_outpaint",
             "klein_schematic_depth",
+            "joyfox_qwen_edit_2511_upscale_2k",
             "icedit_normal_lora",
             "spatialedit_16b",
             "flux1_kontext_dev",

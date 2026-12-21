@@ -1154,6 +1154,25 @@ keeps the original framing and uses 24 steps for each edit.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_object_remover
 ```
 
+[Joyfox Upscale2K on C500](../../tianyi/platforms/MUXI_C500/joyfox_qwen_edit_2511_upscale_2k/README.md)
+edits the original RGB images at their source aspect ratios. Generate all 50
+edits on C500. Share `outputs/joyfox_qwen_edit_2511_upscale_2k/imgedit50_muxic500`
+with the A100 host or copy it there before scoring.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyfox_qwen_edit_2511_upscale_2k --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyfox_qwen_edit_2511_upscale_2k --phase generate
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyfox_qwen_edit_2511_upscale_2k --phase score
+```
+
+The A100 Judge scored both sets with FlashAttention 2. The mean was 2.38/5
+(0.476) on C500 and 2.31/5 (0.462) on A100. The earlier A100 score of 0.370
+paired 49 outputs with the wrong inputs. The corrected run reused nine
+verified outputs and regenerated 41. Both scores include all 50 responses.
+
 [Qwen Edit 2511 Unblur Upscale on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_unblur_upscale/README.md)
 blurs the input before inference and scores the restoration against the original photo.
 
