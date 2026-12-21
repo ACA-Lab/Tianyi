@@ -16,6 +16,16 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/waifu_inpaint_x
 
 The same ImgEdit Judge scored the 50 C500 edits **0.392** and the A100 edits **0.402**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
 
+Prepare the ImgEdit inputs and generate 50 images on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model waifu_inpaint_xl
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model waifu_inpaint_xl --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model waifu_inpaint_xl --phase generate
+```
+
+Share or copy `outputs/waifu_inpaint_xl/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model waifu_inpaint_xl --phase score --a100-judge
 ```
