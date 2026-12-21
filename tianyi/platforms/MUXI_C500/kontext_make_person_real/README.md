@@ -14,8 +14,19 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/kontext_make_pe
 
 ## Evaluation
 
+On C500, prepare the 50 [ImgEdit](../../../../evaluation/imgedit/README.md)
+inputs and generate one edit per instruction.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model kontext_make_person_real
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase generate
 ```
 
-The accepted C500 run scored **0.712** on the same 50 samples as A100, which scored **0.698**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
+Share or copy `outputs/kontext_make_person_real/imgedit50_muxic500/` to the
+same path on the A100 host. Run the ImgEdit Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase score
+```
+
+The Judge scored the C500 edits **0.712** and the A100 edits **0.698**.

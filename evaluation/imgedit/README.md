@@ -476,10 +476,20 @@ Run [InScene Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/inscene_kont
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model inscene_kontext_lora
 ```
 
-Run [Kontext Make Person Real on C500](../../tianyi/platforms/MUXI_C500/kontext_make_person_real/README.md) with the same portrait prompt prefix and input crop as A100.
+For [Kontext Make Person Real](../../tianyi/platforms/MUXI_C500/kontext_make_person_real/README.md),
+prepare the 50 inputs and generate the edits on C500. The model uses the
+same portrait prompt prefix and 512 × 512 center crop as A100.
 
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model kontext_make_person_real
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase generate
+```
+
+Share or copy `outputs/kontext_make_person_real/imgedit50_muxic500/` to the
+same path on the A100 host. Run the ImgEdit Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_make_person_real --phase score
 ```
 
 Run [Overlay Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/overlay_kontext_lora/README.md) with the same `place it` prefix as A100.
