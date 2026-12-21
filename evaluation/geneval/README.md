@@ -5339,3 +5339,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_900m
 ```
 
 The first 100 prompts use seeds 42–141. GenEval scores the images on CPU and averages the two category accuracies. The C500 run scored 79/80 on single objects and 15/20 on two objects, for an overall score of 0.86875. The A100 score was 0.875.
+
+### Baka Diffusion on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/baka_diffusion/README.md#inference)
+and run the command below from the repository root. It generates one
+512 × 512 image per prompt and scores all 100 images on the selected card.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model baka_diffusion
+```
+
+GenEval averages single-object and two-object accuracy. The overall score
+was **0.7375** on C500 and **0.70625** on A100.
