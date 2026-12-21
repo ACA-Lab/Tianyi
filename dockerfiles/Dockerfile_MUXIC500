@@ -6097,3 +6097,14 @@ RUN --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtvcraft-loc
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         icecream==2.1.3 executing==2.1.0 asttokens==2.4.1 colorama==0.4.6 pygments==2.19.2 \
         webdataset==0.2.100 braceexpand==0.1.7
+
+ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
+ARG PANORAMA_CUTOUT_REVISION=2663addf35cedcca1539d5f65190146d4d6637cb
+RUN projection=/opt/tianyi/erp-projection \
+    && plugin=/opt/tianyi/erp-nodes/PanoramaStickers \
+    && mkdir -p "$projection" "$plugin" \
+    && source="ComfyUI-Panorama-Stickers-$ERP_PROJECTION_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$ERP_PROJECTION_REVISION" \
+        | tar -xz -C "$projection" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_CUTOUT_REVISION" \
+        | tar -xz -C "$plugin" --strip-components=1
