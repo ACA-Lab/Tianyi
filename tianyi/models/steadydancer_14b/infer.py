@@ -58,13 +58,65 @@ def checkpoint(directory):
     (directory / "google").symlink_to(tokenizer / "google")
 
 
+def create_pipeline(weights, device, rank, *, distributed):
+    from wan import WanI2VDancer
+    from wan.configs import WAN_CONFIGS
+
+    return WanI2VDancer(
+        config=WAN_CONFIGS["i2v-14B"],
+        checkpoint_dir=str(weights),
+        device_id=device,
+        rank=rank,
+        t5_fsdp=distributed,
+        dit_fsdp=distributed,
+        use_usp=distributed,
+        t5_cpu=False,
+        st_cond_cfg=0.1,
+        end_cond_cfg=0.4,
+    )
+
+
+def generate_sample(pipeline, row, rank, *, offload):
+    from PIL import Image
+    from wan.configs import MAX_AREA_CONFIGS, WAN_CONFIGS
+    from wan.utils.utils import cache_video
+
+    with Image.open(row["image"]) as source:
+        image = source.convert("RGB")
+    positive = load_poses(row["positive"], image.size)
+    negative = load_poses(row["negative"], image.size)
+    video = pipeline.generate(
+        row["prompt"],
+        image,
+        img_x=image.copy(),
+        img_c=positive[0],
+        condition=positive,
+        condition_null=negative,
+        max_area=MAX_AREA_CONFIGS["832*480"],
+        frame_num=81,
+        shift=3.0,
+        sample_solver="unipc",
+        sampling_steps=40,
+        guide_scale=5.0,
+        condition_guide_scale=1.0,
+        seed=row["seed"],
+        offload_model=offload,
+    )
+    if rank == 0:
+        output = Path(row["output"])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        if (
+            cache_video(
+                video[None], str(output), fps=WAN_CONFIGS["i2v-14B"].sample_fps, nrow=1
+            )
+            is None
+        ):
+            raise RuntimeError(f"Could not write {output}")
+
+
 def generate_batch(rows, weights):
     import torch
     import torch.distributed as dist
-    from PIL import Image
-    from wan import WanI2VDancer
-    from wan.configs import MAX_AREA_CONFIGS, WAN_CONFIGS
-    from wan.utils.utils import cache_video
     from xfuser.core.distributed import (
         init_distributed_environment,
         initialize_model_parallel,
@@ -78,49 +130,9 @@ def generate_batch(rows, weights):
     initialize_model_parallel(
         sequence_parallel_degree=4, ring_degree=1, ulysses_degree=4
     )
-    config = WAN_CONFIGS["i2v-14B"]
-    pipeline = WanI2VDancer(
-        config=config,
-        checkpoint_dir=str(weights),
-        device_id=device,
-        rank=rank,
-        t5_fsdp=True,
-        dit_fsdp=True,
-        use_usp=True,
-        t5_cpu=False,
-        st_cond_cfg=0.1,
-        end_cond_cfg=0.4,
-    )
+    pipeline = create_pipeline(weights, device, rank, distributed=True)
     for row in rows:
-        with Image.open(row["image"]) as source:
-            image = source.convert("RGB")
-        positive = load_poses(row["positive"], image.size)
-        negative = load_poses(row["negative"], image.size)
-        video = pipeline.generate(
-            row["prompt"],
-            image,
-            img_x=image.copy(),
-            img_c=positive[0],
-            condition=positive,
-            condition_null=negative,
-            max_area=MAX_AREA_CONFIGS["832*480"],
-            frame_num=81,
-            shift=3.0,
-            sample_solver="unipc",
-            sampling_steps=40,
-            guide_scale=5.0,
-            condition_guide_scale=1.0,
-            seed=row["seed"],
-            offload_model=False,
-        )
-        if rank == 0:
-            output = Path(row["output"])
-            output.parent.mkdir(parents=True, exist_ok=True)
-            if (
-                cache_video(video[None], str(output), fps=config.sample_fps, nrow=1)
-                is None
-            ):
-                raise RuntimeError(f"Could not write {output}")
+        generate_sample(pipeline, row, rank, offload=False)
         dist.barrier()
     dist.destroy_process_group()
 

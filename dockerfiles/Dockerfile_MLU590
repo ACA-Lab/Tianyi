@@ -4699,6 +4699,39 @@ RUN --mount=type=bind,source=bindweave-reference-latents.patch,target=/tmp/refer
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mlu.patch \
     && cp /tmp/nodes.py "$root/__init__.py"
 
+ARG STEADYDANCER_REVISION=866a7219e74923d9486ab611cd981b15e5d959e5
+ARG STEADYDANCER_DWPOSE_REVISION=3dca5db79d9f9ffdd378753ddf6ec66535aace88
+RUN --mount=type=bind,source=steadydancer-a100.patch,target=/tmp/steadydancer-a100.patch \
+    --mount=type=bind,source=steadydancer-dwpose.patch,target=/tmp/steadydancer-dwpose.patch \
+    --mount=type=bind,source=steadydancer_MLU590.patch,target=/tmp/steady.patch \
+    --mount=type=bind,source=steadydancer_MLU590.cpp,target=/tmp/frame.cpp \
+    --mount=type=bind,source=steadydancer_clip_MLU590.cpp,target=/tmp/clip.cpp \
+    root=/opt/tianyi/steadydancer \
+    && source="SteadyDancer-$STEADYDANCER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MCG-NJU/SteadyDancer/tar.gz/$STEADYDANCER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            "$source/LICENSE" "$source/wan/*.py" "$source/preprocess/*.py" \
+    && dwpose="https://raw.githubusercontent.com/IDEA-Research/DWPose/$STEADYDANCER_DWPOSE_REVISION" \
+    && mkdir "$root/dwpose" \
+    && curl -fsSL --retry 3 "$dwpose/LICENSE" -o "$root/dwpose/LICENSE" \
+    && for file in onnxdet.py onnxpose.py wholebody.py; do \
+        curl -fsSL --retry 3 "$dwpose/ControlNet-v1-1-nightly/annotator/dwpose/$file" -o "$root/dwpose/$file" || exit 1; \
+    done \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-a100.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-dwpose.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/steady.patch \
+    && g++ -O3 -mavx2 -mf16c -mfma -ffp-contract=off -fPIC -c /tmp/frame.cpp -o /tmp/frame.o \
+    && g++ -O3 -mfma -ffp-contract=fast -fPIC -shared /tmp/clip.cpp /tmp/frame.o -o "$root/vision.so" \
+    && rm /tmp/frame.o \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 easydict==1.13 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+        onnxruntime==1.20.1 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.2.10 \
+        moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 \
+        av==14.2.0 decord==0.6.0 peft==0.17.1 \
+    && mkdir "$root/bin" \
+    && ln -s "$root/deps/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2" "$root/bin/ffmpeg"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \

@@ -464,6 +464,22 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lynx:/opt/tianyi/lynx/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/facexlib:/workspace)
         shift
         ;;
+    --steadydancer|--steadydancer-pose)
+        dancer=/opt/tianyi/steadydancer
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            -e PYTHONPATH="$dancer:$dancer/deps:/workspace"
+            -e IMAGEIO_FFMPEG_EXE="$dancer/bin/ffmpeg"
+            -e PATH="$dancer/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+        if [ "$1" = --steadydancer-pose ]; then
+            devices=()
+            runtime+=(-e STEADYDANCER_SOURCE="$dancer" -e OMP_NUM_THREADS=1)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e FAST=0
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        fi
+        shift
+        ;;
     --bindweave)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
