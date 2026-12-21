@@ -5402,3 +5402,13 @@ Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_training_adapter
 ```
+
+## Technically Color for Z-Image-Turbo on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/z_image_turbo_technically_color/README.md)
+uses the 2,000-step LoRA checkpoint at strength 1, eight steps and guidance 0.
+Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_technically_color
+```
