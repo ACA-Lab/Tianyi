@@ -18,10 +18,6 @@
       "vae/diffusion_pytorch_model.safetensors": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c"
     }
   },
-  "control": {
-    "pretrained_model_name_or_path": "lllyasviel/control_v11f1e_sd15_tile",
-    "revision": "3f877705c37010b7221c3d10743307d6b5b6efac"
-  },
   "scheduler": {
     "num_train_timesteps": 1000,
     "beta_start": 0.00085,
@@ -33,13 +29,6 @@
     "prediction_type": "epsilon",
     "timestep_spacing": "leading",
     "steps_offset": 1
-  },
-  "sampling": {
-    "num_inference_steps": 32,
-    "guidance_scale": 7.5,
-    "strength": 1.0,
-    "controlnet_conditioning_scale": 1.0,
-    "negative_prompt": "blur, lowres, bad anatomy, bad hands, cropped, worst quality"
   },
   "imgedit_judge": "--imgedit-stock"
 }

@@ -1,5 +1,6 @@
 """Restore detail with SD 1.5 Tile ControlNet on MLU590."""
 
+import json
 from pathlib import Path
 
 import torch
@@ -18,14 +19,15 @@ from tianyi.models.modelscope_files import download_files
 
 def load_pipeline(config):
     torch.set_float32_matmul_precision("highest")
-    base = download_files(**config["base"])
+    assets = json.loads(Path(__file__).with_name("config.json").read_text())
+    base = download_files(**assets["base"])
     control = ControlNetModel.from_pretrained(
         **config["control"], torch_dtype=torch.float16, use_safetensors=False
     )
     return StableDiffusionControlNetImg2ImgPipeline.from_pretrained(
         base,
         controlnet=control,
-        scheduler=PNDMScheduler(**config["scheduler"]),
+        scheduler=PNDMScheduler(**assets["scheduler"]),
         torch_dtype=torch.float16,
         use_safetensors=True,
         safety_checker=None,
@@ -36,9 +38,10 @@ def load_pipeline(config):
 
 
 def resize_condition(source):
-    short_side = min(source.size)
-    size = tuple(side * 1024 // short_side // 64 * 64 for side in source.size)
-    return source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+    image = source.convert("RGB")
+    scale = 1024 / min(image.size)
+    size = tuple(round(side * scale / 64) * 64 for side in image.size)
+    return image.resize(size, Image.Resampling.LANCZOS)
 
 
 def edit(pipe, request, sampling):
@@ -55,4 +58,5 @@ def edit(pipe, request, sampling):
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
+    models = Path(__file__).resolve().parents[3] / "models"
+    run_cli(load_pipeline, edit, models / "controlnet_sd15_tile/config.json", __doc__)
