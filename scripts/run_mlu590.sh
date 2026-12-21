@@ -3310,7 +3310,7 @@ case "${1:-}" in
         ;;
     --geneval-cpu)
         devices=()
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+        runtime=(--network "${TIANYI_GENEVAL_NETWORK:-bridge}" --entrypoint /usr/local/bin/tianyi-mlu-score
             -e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e TIANYI_GENEVAL_DEVICE=cpu
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
@@ -4109,6 +4109,14 @@ case "${1:-}" in
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
             -e PYTHONPATH=$deps:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
+    --bonsai-mlx)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
+            -e TRITON_CACHE_DIR=/hf-cache/triton)
         shift
         ;;
     --bonsai-gemlite)

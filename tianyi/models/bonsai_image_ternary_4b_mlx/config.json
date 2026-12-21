@@ -1,0 +1,22 @@
+{
+  "checkpoint": {
+    "repo_id": "prism-ml/bonsai-image-ternary-4B-mlx-2bit",
+    "revision": "2c24c81b934a658ba5590cf39088ba929985b4a8",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder-mlx-4bit/*",
+      "tokenizer/*",
+      "transformer-packed-mflux/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance": 1.0,
+    "scheduler": "flow_match_euler_discrete",
+    "max_sequence_length": 512
+  }
+}
