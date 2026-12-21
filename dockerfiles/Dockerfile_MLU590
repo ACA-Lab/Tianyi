@@ -6033,6 +6033,26 @@ RUN --mount=type=bind,source=wan-move_MLU590.patch,target=/tmp/wan-move.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/wan-move.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" safetensors==0.7.0
 
+ARG MOVA_REVISION=1591b2557b42030a3421442c998dd6f5602ed9bd
+RUN --mount=type=bind,source=mova-inference.patch,target=/tmp/mova-inference.patch \
+    --mount=type=bind,source=mova_MLU590.patch,target=/tmp/mova_MLU590.patch \
+    root=/opt/tianyi/mova \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/OpenMOSS/MOVA/tar.gz/$MOVA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/mova' \
+    && sed -i 's/\r$//' "$root/mova/diffusion/pipelines/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mova-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mova_MLU590.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.36.0 transformers==4.57.0 accelerate==1.10.1 peft==0.17.1 \
+        ftfy==6.3.1 mmengine==0.10.7 yunchang==0.6.4 descript-audiotools==0.7.2 \
+        ffmpy==1.0.0 flatten-dict==0.5.0 imageio==2.38.0 imageio-ffmpeg==0.7.0 \
+        importlib-resources==7.1.0 julius==0.2.8 markdown2==2.5.5 pyloudnorm==0.2.0 \
+        pystoi==0.4.1 randomname==0.2.1 tensorboard==2.21.0 torch-stoi==0.2.3 argbind==0.3.9 \
+    && hooks="$root/diffusers/hooks/group_offloading.py" \
+    && echo "30b27509ed5a44db0b10f7a37fca45048d10b2bad286bdf8eb12ef4e91283ff7  $hooks" | sha256sum -c - \
+    && sed -i 's/if torch.cuda.is_available():/if torch.mlu.is_available():/; s/stream = torch.cuda.Stream()/stream = torch.mlu.Stream()/' "$hooks"
+
 ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
 RUN --mount=type=bind,source=one2345_MLU590,target=/tmp/one2345 \
     root=/opt/tianyi/one2345 && mkdir -p "$root/deps" \

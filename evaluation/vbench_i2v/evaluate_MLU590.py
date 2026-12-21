@@ -92,6 +92,10 @@ def main():
             env["TIANYI_VBENCH_CLAMP_4D"] = "1"
     elif settings.get("vbench_i2v_gather"):
         runtime = "--vbench-i2v-gather"
+    elif settings.get("vbench_i2v_cpu_border"):
+        runtime = "--vbench-i2v-cpu-border"
+        if settings.get("vbench_i2v_legacy_resize"):
+            env["TIANYI_VBENCH_LEGACY_RESIZE"] = "1"
     elif settings.get("vbench_i2v_legacy_resize"):
         runtime = "--vbench-i2v-legacy-resize"
     elif settings.get("vbench_i2v_disable_custom_tf32"):

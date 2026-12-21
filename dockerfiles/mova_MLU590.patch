@@ -1,0 +1,105 @@
+--- a/mova/diffusion/models/interactionv2.py
++++ b/mova/diffusion/models/interactionv2.py
+@@ -47 +46,0 @@
+-@torch.compile(fullgraph=True)
+--- a/mova/diffusion/models/wan_audio_dit.py
++++ b/mova/diffusion/models/wan_audio_dit.py
+@@ -24,0 +25,2 @@
++    target = position.device
++    position = position.cpu()
+@@ -28 +30 @@
+-    return x.to(position.dtype)
++    return x.to(position.dtype).to(target)
+--- a/mova/diffusion/models/wan_video_dit.py
++++ b/mova/diffusion/models/wan_video_dit.py
+@@ -18,27 +18 @@
+-try:
+-    from flash_attn_interface import flash_attn_func as flash_attn_3_func
+-    print("flash_attn_interface loaded from flash_attn_interface")
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-    try:
+-        from kernels import get_kernel
+-        flash_attn_kernel = get_kernel("kernels-community/flash-attn3")
+-        flash_attn_3_func = flash_attn_kernel.flash_attn_func
+-        print("flash_attn_interface loaded from kernels-community/flash-attn3")
+-        FLASH_ATTN_3_AVAILABLE = True
+-    except ModuleNotFoundError:
+-        FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-try:
+-    from sageattention import sageattn
+-    SAGE_ATTN_AVAILABLE = True
+-except ModuleNotFoundError:
+-    SAGE_ATTN_AVAILABLE = False
+-
++FLASH_ATTN_3_AVAILABLE = FLASH_ATTN_2_AVAILABLE = SAGE_ATTN_AVAILABLE = False
+@@ -59 +33 @@
+-    if compatibility_mode:
++    if q.device.type == "mlu" or compatibility_mode:
+@@ -94 +67,0 @@
+-@torch.compile(fullgraph=True)
+@@ -99,0 +73,2 @@
++    target = position.device
++    position = position.cpu()
+@@ -103 +78 @@
+-    return x.to(position.dtype)
++    return x.to(position.dtype).to(target)
+@@ -125 +100 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -128 +103 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x.dtype).to(x.device)
+@@ -133 +108 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -137 +112 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x.dtype).to(x.device)
+@@ -183,0 +159,2 @@
++        if callable(freqs):
++            freqs = freqs()
+--- a/mova/diffusion/pipelines/pipeline_mova.py
++++ b/mova/diffusion/pipelines/pipeline_mova.py
+@@ -414,0 +415 @@
++                self.video_weights.clear()
+@@ -483,0 +485 @@
++        self.video_weights.clear()
+@@ -486 +488 @@
+-        with torch.autocast("cuda", dtype=torch.bfloat16):
++        with torch.autocast("mlu", dtype=torch.bfloat16):
+@@ -491 +493 @@
+-        with torch.autocast("cuda", dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -536 +538 @@
+-        with torch.autocast("cuda", dtype=torch.float32):
++        with torch.autocast("mlu", enabled=False):
+@@ -563 +565 @@
+-        visual_freqs = tuple(freq.to(visual_x.device) for freq in visual_dit.freqs)
++        visual_freqs = tuple(freq.cpu() for freq in visual_dit.freqs)
+@@ -569 +571 @@
+-        ], dim=-1).reshape(t * h * w, 1, -1).to(visual_x.device)
++        ], dim=-1).reshape(t * h * w, 1, -1)
+@@ -584 +586 @@
+-        ).reshape(f, 1, -1).to(audio_x.device)
++        ).reshape(f, 1, -1)
+@@ -676,0 +679,3 @@
++        # Keep complex128 frequencies out of accelerate.send_to_device.
++        visual_freqs = (lambda data=visual_freqs: data)
++        audio_freqs = (lambda data=audio_freqs: data)
+--- a/mova/engine/utils/base_pipeline.py
++++ b/mova/engine/utils/base_pipeline.py
+@@ -99 +99 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -125 +125 @@
+-        return torch.cuda.mem_get_info(self.device)[1] / (1024 ** 3)
++        return torch.mlu.mem_get_info(self.device)[1] / (1024 ** 3)

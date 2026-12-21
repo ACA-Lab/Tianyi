@@ -3067,6 +3067,15 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --mova-360p)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e PYTHONPATH=/opt/tianyi/mova:/workspace -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        shift
+        ;;
     --skyreels-v3-a2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -6245,7 +6254,7 @@ case "${1:-}" in
             runtime+=(-e TIANYI_VBENCH_GATHER_5D=1 -e TIANYI_VBENCH_CLAMP_4D)
         fi
         if [ "$1" = --vbench-i2v-cpu-border ]; then
-            runtime+=(-e TIANYI_VBENCH_CPU_BORDER=1)
+            runtime+=(-e TIANYI_VBENCH_CPU_BORDER=1 -e TIANYI_VBENCH_LEGACY_RESIZE)
         elif [ "$1" = --vbench-i2v-native-warp ]; then
             runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1)
         elif [ "$1" = --vbench-i2v-clip ]; then

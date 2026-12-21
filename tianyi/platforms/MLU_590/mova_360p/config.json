@@ -1,0 +1,6 @@
+{
+  "vbench_i2v_expected_frames": 193,
+  "vbench_i2v_amt_memory_mib": 40960,
+  "vbench_i2v_cpu_border": true,
+  "vbench_i2v_legacy_resize": true
+}
