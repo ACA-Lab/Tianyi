@@ -586,11 +586,27 @@ Run [Ultra-Realistic Portrait on C500](../../tianyi/platforms/MUXI_C500/qwen_edi
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_edit_2511_ultra_realistic_portrait
 ```
 
-Run [Qwen Image Edit 2511 FP8 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511_fp8/README.md) with the 1038lab checkpoint at 512 × 512.
+**Paired scoring on A100**
+
+For [Qwen Image Edit 2511 FP8](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511_fp8/README.md),
+prepare the 50 inputs and generate the edits on C500. Both sets of edits
+used the same A100 Judge for the published comparison.
 
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2511_fp8
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2511_fp8 --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2511_fp8 --phase generate
 ```
+
+Share or copy `outputs/qwen_image_edit_2511_fp8/imgedit50_muxic500/`
+to the same path on the A100 host. Score the edits there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2511_fp8 --phase score --a100-judge
+```
+
+For other models with a paired run, replace the model name in all three
+commands and share its output directory. The model README lists the
+commands for that run.
 
 Run [Qwen-Image-Edit-2511 SDNQ on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511_sdnq/README.md) with the UINT4 rank-128 checkpoint.
 

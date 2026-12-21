@@ -292,6 +292,11 @@ def main(
     )
     parser.add_argument("--model", choices=models, required=True)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--a100-judge",
+        action="store_true",
+        help="Score the C500 outputs on an A100 host with the reference Judge.",
+    )
     parser.add_argument("--judge-dir", help="Container path to the pinned Judge")
     parser.add_argument(
         "--phase", choices=["all", "prepare", "generate", "score"], default="all"
@@ -354,7 +359,13 @@ def main(
         if options.get("imgedit_primary_excluded_ids"):
             excluded = options["imgedit_primary_excluded_ids"]
             judge_args.extend(["--primary-exclude", *excluded])
-        if args.model in (
+        if (
+            judge_fast_processor
+            or options.get("imgedit_fast_processor")
+            or args.model == "keras_zero_dce"
+        ):
+            judge_args.append("--fast-processor")
+        if args.a100_judge or args.model in (
             "krea2_outpaint",
             "klein_schematic_depth",
             "icedit_normal_lora",
@@ -597,12 +608,6 @@ def main(
             "dra_ctrl",
         ):
             judge.append("--sdpa")
-        if (
-            judge_fast_processor
-            or options.get("imgedit_fast_processor")
-            or args.model == "keras_zero_dce"
-        ):
-            judge.append("--fast-processor")
         if args.model in (
             "klein_background_remove_lora",
             "kolors_inpainting",
