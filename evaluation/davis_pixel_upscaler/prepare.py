@@ -58,6 +58,9 @@ def make_guide(target, scale, video, guides, temp):
         "yuv420p",
         "-threads:v",
         height // 32,
+        # Match the AVX2 encoder used for the reference guide frames.
+        "-x264-params",
+        "asm=avx2",
         video,
     )
     guides.mkdir(parents=True, exist_ok=True)
