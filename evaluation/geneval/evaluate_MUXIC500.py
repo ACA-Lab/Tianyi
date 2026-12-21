@@ -512,6 +512,7 @@ def main():
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
             "mosaic_art",
+            "mix_pro_v4",
             "koala_700m",
             "himawari_mix_v8",
             "iris_mix_v5",

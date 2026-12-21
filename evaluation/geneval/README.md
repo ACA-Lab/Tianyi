@@ -5280,3 +5280,13 @@ matched the A100 results.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_xl_2_1024_ms
 ```
+
+### MIX-Pro V4 on MetaX C500
+
+[MIX-Pro V4](../../tianyi/platforms/MUXI_C500/mix_pro_v4/README.md)
+generates one 512 × 512 image per prompt. The first 100 GenEval prompts use seeds 42–141, 20 DPM-Solver steps and guidance 7.5.
+The CPU evaluator reports the mean of the two category accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mix_pro_v4
+```
