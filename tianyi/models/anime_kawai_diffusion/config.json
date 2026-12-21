@@ -26,7 +26,7 @@
     "generator_device": "cpu",
     "width": 512,
     "height": 512,
-    "num_inference_steps": 50,
+    "num_inference_steps": 28,
     "guidance_scale": 7.5,
     "negative_prompt": "",
     "num_images_per_prompt": 1,
