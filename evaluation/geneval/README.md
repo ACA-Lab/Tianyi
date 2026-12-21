@@ -1491,7 +1491,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lumiere_alpha
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_srpo_rank128_rq
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v4_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v5_0_lightning
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
