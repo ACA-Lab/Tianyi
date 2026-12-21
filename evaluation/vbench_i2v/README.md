@@ -1656,3 +1656,13 @@ Both platforms use seeds 42–56 for the 15 image–prompt pairs and generate
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_quants_bf16
 ```
+
+## Cinemo on MetaX C500
+
+Follow the [Cinemo setup](../../tianyi/platforms/MUXI_C500/cinemo/README.md#inference).
+The evaluator generates 15 clips on C500, checks for 16 frames per clip and
+runs the ten VBench-I2V judges on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cinemo
+```

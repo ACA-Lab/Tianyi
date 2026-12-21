@@ -28,6 +28,7 @@ def main():
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "calcuis_ltxv_097_distilled_bf16",
             "chronoedit_14b_q3_k_s",
+            "cinemo",
             "cogvideox_camera_motion",
             "cogvideox_fun_2b_inp",
             "cosmos_7b_video2world_fp8",
@@ -203,6 +204,7 @@ def main():
             "animatelcm_i2v": 16,
             "bindweave": 81,
             "calcuis_ltxv_097_distilled_bf16": 49,
+            "cinemo": 16,
             "drbaph_ltx23_fp8": 121,
             "dreamx_world_5b": 33,
             "dreamx_world_5b_cam": 33,
@@ -279,6 +281,7 @@ def main():
         "i2vgen_xl",
         "joyvasa",
         "calcuis_ltxv_097_distilled_bf16",
+        "cinemo",
         "cosmos_predict2_2b_i2v",
         "cosmos_predict2_14b_i2v",
         "diffusion_as_shader",
@@ -420,6 +423,7 @@ def main():
             check=True,
         )
     if args.model in (
+        "cinemo",
         "drbaph_ltx23_fp8",
         "flexiact",
         "hy_omniweaving",
