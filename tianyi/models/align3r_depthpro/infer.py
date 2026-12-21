@@ -17,7 +17,7 @@ from huggingface_hub import snapshot_download
 from torch.nn import functional as F
 
 
-def depth_priors(views, paths, checkpoint):
+def depth_priors(views, paths, checkpoint, device):
     path = Path(torch.hub.get_dir()) / "checkpoints" / "depth_pro.pt"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -26,7 +26,7 @@ def depth_priors(views, paths, checkpoint):
         )
     config = replace(DEFAULT_MONODEPTH_CONFIG_DICT, checkpoint_uri=str(path))
     model, transform = depth_pro.create_model_and_transforms(
-        config=config, device="cuda"
+        config=config, device=device
     )
     model.eval()
     for view, image in zip(views, paths):
@@ -35,33 +35,33 @@ def depth_priors(views, paths, checkpoint):
         depth = F.interpolate(
             depth[None, None], size=(224, 224), mode="bilinear", align_corners=False
         )
-        view["pred_depth"] = depth.repeat(1, 3, 1, 1).permute(0, 2, 3, 1)
+        view["pred_depth"] = torch.cat((depth, depth, depth), dim=1).permute(0, 2, 3, 1)
 
 
 @torch.inference_mode()
-def infer_scene(paths):
+def infer_scene(paths, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     views = load_images([str(path) for path in paths], size=224, verbose=False)
-    depth_priors(views, paths, config["depth_pro"])
+    depth_priors(views, paths, config["depth_pro"], device)
     pairs = make_pairs(views, scene_graph="complete", symmetrize=True)
     model_dir = snapshot_download(
         **config["checkpoint"], allow_patterns=["config.json", "model.safetensors"]
     )
-    model = AsymmetricCroCo3DStereo.from_pretrained(model_dir).to("cuda").eval()
-    result = inference(pairs, model, "cuda", batch_size=1, verbose=False)["pred1"]
+    model = AsymmetricCroCo3DStereo.from_pretrained(model_dir).to(device).eval()
+    result = inference(pairs, model, device, batch_size=1, verbose=False)["pred1"]
     return {
         "points": result["pts3d"].float().cpu().numpy(),
         "confidence": result["conf"].float().cpu().numpy(),
     }
 
 
-def main():
+def main(predict=infer_scene):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--first", type=Path, required=True)
     parser.add_argument("--second", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    arrays = infer_scene([args.first, args.second])
+    arrays = predict([args.first, args.second])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, **arrays)
 

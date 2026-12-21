@@ -6710,3 +6710,13 @@ RUN --mount=type=bind,source=cubecomposer-inference.patch,target=/tmp/cubecompos
         | tar -xz -C "$root/judge" --strip-components=2 "pytorch-fid-$ODVISTA_FID_REVISION/src/pytorch_fid" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/judge" \
         lpips==0.1.4 pillow==11.0.0 scipy==1.14.1
+
+RUN --mount=type=bind,source=align3r_MLU590.patch,target=/tmp/align3r.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/align3r && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jiah-cloud/Align3R/tar.gz/$ALIGN3R_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards --exclude='*/__pycache__' --exclude='*/curope' \
+            '*/dust3r' '*/croco/models' '*/third_party/ml-depth-pro/src' '*/LICENSE' '*/third_party/ml-depth-pro/ACKNOWLEDGEMENTS.md' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/align3r.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        timm==1.0.15 pillow-heif==0.22.0

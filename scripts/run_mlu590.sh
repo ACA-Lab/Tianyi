@@ -2325,6 +2325,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/monst3r:/opt/tianyi/mast3r/deps:/opt/tianyi/renderformer/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --align3r)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e OMP_NUM_THREADS=8 -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/align3r:/opt/tianyi/align3r/third_party/ml-depth-pro/src:/opt/tianyi/align3r/deps:/workspace)
+        shift
+        ;;
     --mast3r|--mast3r-data)
         runtime=(-e PYTHONPATH=/opt/tianyi/mast3r:/opt/tianyi/mast3r/deps:/workspace)
         if [ "$1" = --mast3r ]; then
