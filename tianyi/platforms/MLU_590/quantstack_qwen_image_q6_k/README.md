@@ -14,7 +14,7 @@ bash tianyi/platforms/MLU_590/quantstack_qwen_image_q6_k/run.sh \
 
 ## Evaluation
 
-GenEval scores 100 published prompts with seeds 42 through 141. The archived MLU590 run scored **0.99375**, with 79/80 single-object and 20/20 two-object prompts correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
+GenEval scores 100 published prompts with seeds 42 through 141. The same Docker image runs inference on MLU590 and scoring on CPU. The archived MLU590 run scored **0.99375**, with 79/80 single-object and 20/20 two-object prompts correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model quantstack_qwen_image_q6_k
