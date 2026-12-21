@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or (
-        ROOT / "outputs_mlu590" / args.model / "davis_subtitle_removal"
+        ROOT / "outputs" / args.model / "davis-subtitle-removal-mlu590"
     )
     subprocess.run(
         [
