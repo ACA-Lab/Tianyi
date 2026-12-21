@@ -17,7 +17,7 @@ def main():
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / args.model / "reds"
+    output = args.output_dir or ROOT / "outputs" / args.model / "reds_muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
     launcher = ROOT / "scripts/run_muxic500.sh"
