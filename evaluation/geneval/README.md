@@ -1595,7 +1595,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model holodayo_xl_2_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aurora_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kenshi_01_clipfix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_t2i
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clarity_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model silicon29
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v1_curated
@@ -1722,6 +1721,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion

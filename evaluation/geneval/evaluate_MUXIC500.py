@@ -1247,6 +1247,7 @@ def evaluate(
         "a_certainty",
         "aniflatmix_v2",
         "clandestine_xl_1_0",
+        "dpo_sd15_text2image_v1",
         "evt_v3",
         "gf_style",
         "guohua_diffusion",

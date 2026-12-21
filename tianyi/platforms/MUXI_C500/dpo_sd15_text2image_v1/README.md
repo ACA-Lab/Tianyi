@@ -9,7 +9,9 @@ bash tianyi/platforms/MUXI_C500/dpo_sd15_text2image_v1/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/dpo-sd15.png
 ```
 
-The separate GenEval evaluator uses the same 100 prompts, FP16 components, 512 × 512 resolution, 50 PNDM steps, guidance 7.5 and CPU seeds 42–141 on both platforms. The current runner scored **0.68750** on C500 and **0.66250** on A100. Both sets of archived images scored 0.66250 with the same scorer. [GenEval protocol](../../../../evaluation/geneval/README.md)
+Both platforms use the same 100 GenEval prompts, FP16 components, 512 × 512 resolution,
+50 PNDM steps, guidance 7.5 and CPU seeds 42–141. The C500 detector scored the
+C500 images at **0.68750** and the A100 images at **0.66250**. [GenEval protocol](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
