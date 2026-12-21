@@ -1,33 +1,16 @@
 {
   "base": "flux_1_dev",
-  "adapter": {
+  "lora": {
     "repo_id": "seawolf2357/flux-lora-military-artillery-k9",
     "revision": "e0697018338236296713f268ec55d7d4c737661b",
     "filename": "flux-lora-military-artillery-k9.safetensors"
   },
-  "scheduler": {
-    "num_train_timesteps": 1000,
-    "shift": 3.0,
-    "use_dynamic_shifting": true,
-    "base_shift": 0.5,
-    "max_shift": 1.15,
-    "base_image_seq_len": 256,
-    "max_image_seq_len": 4096,
-    "invert_sigmas": false,
-    "shift_terminal": null,
-    "use_karras_sigmas": false,
-    "use_exponential_sigmas": false,
-    "use_beta_sigmas": false,
-    "time_shift_type": "exponential",
-    "stochastic_sampling": false
-  },
   "sampling": {
-    "generator_device": "cpu",
-    "width": 1024,
-    "height": 1024,
-    "num_inference_steps": 28,
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
     "guidance_scale": 3.5,
-    "negative_prompt": "",
-    "num_images_per_prompt": 1
+    "max_sequence_length": 256
   }
 }
