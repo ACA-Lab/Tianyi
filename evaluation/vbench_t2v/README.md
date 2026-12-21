@@ -705,6 +705,22 @@ The 16-dimension mean was 0.686506 on A100 and 0.688532 on C500.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_wan_13b
 ```
 
+[AnyFlow Wan 14B](../../tianyi/platforms/MUXI_C500/anyflow_wan_14b/README.md)
+uses C500 for generation and A100 for scoring. Generate 15 clips on the
+C500 host. Each clip contains 81 frames at 16 fps.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_wan_14b
+```
+
+On the A100 host, mount or copy `outputs/anyflow_wan_14b/vbench-t2v15-muxic500`
+at the same relative path. Score the saved clips with `a100-cu117-vbench`
+and average the 16 dimension scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_wan_14b --score-only
+```
+
 AnyFlow FAR Wan 1.3B generates 81 frames at 832 × 480 with four FlowMap steps
 on the same 15 prompts. The scorer reports all 16 VBench dimensions.
 

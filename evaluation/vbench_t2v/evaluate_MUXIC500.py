@@ -31,6 +31,7 @@ FRAMES = {
     "anyflow_far_wan_13b": 81,
     "anyflow_far_wan_14b": 81,
     "anyflow_wan_13b": 81,
+    "anyflow_wan_14b": 81,
     "arcane_jinx_ltx": 33,
     "bernini_r_1_3b": 33,
     "bernini_r_1_3b_diffusers": 81,
@@ -715,6 +716,25 @@ def evaluate_variant(model, output, score_only, variant=None):
                 env=env,
                 check=True,
             )
+
+    if model == "anyflow_wan_14b":
+        if not score_only:
+            print(f"Generated clips in {output}. Run --score-only on the A100 host.")
+            return
+        subprocess.run(
+            [
+                ROOT / "scripts/run_a100.sh",
+                "a100-cu117-vbench",
+                "python",
+                "-m",
+                "evaluation.vbench_t2v._score",
+                "--expected-frames",
+                str(FRAMES[model]),
+            ],
+            env=env,
+            check=True,
+        )
+        return
 
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"

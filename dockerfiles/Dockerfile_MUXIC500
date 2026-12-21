@@ -3274,6 +3274,7 @@ cp -a /build-context/model-sources.env /build-context/anyflow-diffusers038.patch
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "AnyFlow-$ANYFLOW_REVISION/far" "AnyFlow-$ANYFLOW_REVISION/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-diffusers038.patch \
+    && mkdir "$root/wan14b" && cp -a "$root/far" "$root/wan14b/" \
     && mkdir "$root/wan" \
     && cp -a "$root/far" "$root/wan/" \
     && patch --fuzz=0 -d "$root/wan" -p1 < /build-context/anyflow-wan-muxic500.patch \
