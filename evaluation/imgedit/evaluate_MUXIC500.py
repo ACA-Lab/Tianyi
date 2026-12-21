@@ -342,11 +342,24 @@ def main(
         )
         subprocess.run([launcher, "--requests", requests], env=env, check=True)
     if args.phase in {"all", "score"}:
+        judge_args = []
+        if args.judge_dir:
+            judge_args.extend(["--model-dir", args.judge_dir])
+        config = ROOT / "tianyi/models" / args.model / "config.json"
+        options = (
+            json.loads(config.read_text())
+            if benchmark == "imgedit" and config.is_file()
+            else {}
+        )
+        if options.get("imgedit_primary_excluded_ids"):
+            excluded = options["imgedit_primary_excluded_ids"]
+            judge_args.extend(["--primary-exclude", *excluded])
         if args.model in (
             "krea2_outpaint",
             "klein_schematic_depth",
             "icedit_normal_lora",
             "spatialedit_16b",
+            "flux1_kontext_dev",
             "kontext_make_person_real",
             "tryon7_kontext_lora",
             "plushie_kontext_lora",
@@ -358,9 +371,8 @@ def main(
                 "python",
                 "-m",
                 "evaluation.imgedit._judge",
+                *judge_args,
             ]
-            if args.judge_dir:
-                judge.extend(["--model-dir", args.judge_dir])
             subprocess.run(judge, env=env, check=True)
             return
         if args.model in (
@@ -567,18 +579,8 @@ def main(
             judge_module,
             "--device-map",
             "cpu" if cpu_judge else judge_device_map,
+            *judge_args,
         ]
-        if args.judge_dir:
-            judge.extend(["--model-dir", args.judge_dir])
-        config = ROOT / "tianyi/models" / args.model / "config.json"
-        options = (
-            json.loads(config.read_text())
-            if benchmark == "imgedit" and config.is_file()
-            else {}
-        )
-        if options.get("imgedit_primary_excluded_ids"):
-            excluded = options["imgedit_primary_excluded_ids"]
-            judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
         if args.model in (
@@ -790,7 +792,6 @@ if __name__ == "__main__":
             "ip_adapter_instruct": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "gpt_image_edit": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "ic_custom": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
-            "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_base_1_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

@@ -14,8 +14,20 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux1_kontext_d
 
 ## Evaluation
 
+Prepare the 50 [ImgEdit](../../../../evaluation/imgedit/README.md) inputs
+on C500 and generate one edit per image.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase generate
 ```
 
-The Judge uses the 47-image scoring subset, which excludes cases 433, 1020 and 1026. C500 scored **0.688** and A100 scored **0.682** on this subset. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
+Share or copy `outputs/flux1_kontext_dev/imgedit50_muxic500/` to the same
+path on the A100 host. Run the Judge there. It skips cases 433, 1020 and
+1026 and keeps the original seeds for the 47 scored images.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase score
+```
+
+On this subset, the Judge scored the C500 edits **0.688** and the A100 edits **0.682**.

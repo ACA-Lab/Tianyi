@@ -458,10 +458,20 @@ Run [Fluffy Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/fluffy_kontex
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model fluffy_kontext_lora
 ```
 
-Run [FLUX.1 Kontext Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev/README.md) with its formal 47-image scoring subset. The Judge skips cases 433, 1020 and 1026, and every retained case keeps its original seed.
+For [FLUX.1 Kontext Dev](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev/README.md),
+generate all 50 edits on C500 from the original RGB images.
 
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase generate
+```
+
+Share or copy `outputs/flux1_kontext_dev/imgedit50_muxic500/` to the same
+path on the A100 host. Run the Judge there. It skips cases 433, 1020 and
+1026 and keeps the original seeds for the 47 scored images.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase score
 ```
 
 Run [6chan FLUX.1 Kontext FP8 on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev_fp8/README.md) with the original 50-image scoring cohort.
