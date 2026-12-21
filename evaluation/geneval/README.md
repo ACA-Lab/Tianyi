@@ -100,11 +100,16 @@ MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references 
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
 ~~~
 
-[Shakker FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/README.md) uses DPT depth maps from the [100 matched COCO references](coco_val2014.jsonl) and 24 steps.
+[Shakker Depth](../../tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/README.md)
+uses 100 [COCO references](coco_val2014.jsonl), seeds 42–141 and 24 steps.
+The C500 run saves the 512 × 512 DPT maps it feeds to ControlNet.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth
 ~~~
+
+[Reuse the same depth maps on A100](#shakker-flux-depth-controlnet-on-c500)
+to compare both runs with the same inputs.
 
 [Jasper AI FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/jasper_flux_controlnet_depth/README.md)
 computes depth from each [COCO val2014 reference](coco_val2014_553.jsonl)
@@ -2579,6 +2584,30 @@ was **0.074980** for A100 images and **0.072586** for C500 images.
 python3 -m evaluation.geneval.evaluate --model complex_lineart --full --score-only
 python3 -m evaluation.geneval.evaluate --model complex_lineart --full --score-only --output-dir outputs/complex_lineart/c500
 ```
+
+### Shakker FLUX Depth ControlNet on C500
+
+For a paired run, copy `depth/`, `requests-depth.jsonl` and
+`images/*/metadata.jsonl` from
+`outputs/shakker_flux_controlnet_depth/geneval100_muxic500/` into a fresh
+`outputs/shakker_flux_controlnet_depth/a100/` on A100, keeping the directory
+structure. Use the same Python module to run 24 steps on the saved maps.
+The standalone A100 preset uses 20 steps.
+
+~~~sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/shakker_flux_controlnet_depth/a100" \
+  bash scripts/run_a100.sh a100-cu124-py310 python3 \
+  -m tianyi.platforms.MUXI_C500.shakker_flux_controlnet_depth.infer \
+  --requests /outputs/requests-depth.jsonl
+~~~
+
+Copy the `a100/` directory back alongside `geneval100_muxic500/` on C500.
+Score the A100 images with the same CPU detector.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth \
+  --score-only --output-dir outputs/shakker_flux_controlnet_depth/a100
+~~~
 
 ### Full COCO comparison on A100
 

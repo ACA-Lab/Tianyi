@@ -878,6 +878,23 @@ def main():
 
 
 def request_files(model, output):
+    if model == "shakker_flux_controlnet_depth":
+        # Both platforms must condition on the same depth pixels.
+        (output / "depth").mkdir(exist_ok=True)
+        with (
+            (output / "requests-rgb.jsonl").open("w") as photos,
+            (output / "requests-depth.jsonl").open("w") as maps,
+        ):
+            lines = (output / "requests.jsonl").read_text().splitlines()
+            for index, line in enumerate(lines):
+                request = json.loads(line)
+                path = f"/outputs/depth/{index:05d}.png"
+                photos.write(json.dumps({**request, "depth_output": path}) + "\n")
+                del request["image"]
+                maps.write(json.dumps({**request, "depth_map": path}) + "\n")
+        yield "requests-rgb.jsonl"
+        return
+
     if model == "shakker_flux_union_canny":
         # Release the model before loading the pipeline with a different offload mode.
         batches = {"model": [], "sequential": []}

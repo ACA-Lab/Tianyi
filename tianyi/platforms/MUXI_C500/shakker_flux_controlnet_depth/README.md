@@ -16,7 +16,10 @@ The [author's example](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet
 
 ## Evaluation
 
-The [GenEval evaluation](../../../../evaluation/geneval/) prepares 100 COCO references and scores single-object and two-object prompts. The paired 24-step comparison used the same precomputed DPT maps on both cards. This command reconstructs the maps from the reference images.
+The [GenEval evaluation](../../../../evaluation/geneval/README.md#shakker-flux-depth-controlnet-on-c500)
+prepares 100 COCO references and scores single-object and two-object prompts.
+It saves the DPT maps in `outputs/shakker_flux_controlnet_depth/geneval100_muxic500/depth/`.
+Use `requests-depth.jsonl` to run the paired comparison on A100.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth
