@@ -14,8 +14,19 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_image_edit
 
 ## Evaluation
 
+To reproduce the paired ImgEdit scores, prepare the 50 inputs and generate
+the edits on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2509_fusion
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2509_fusion --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2509_fusion --phase generate
+```
+
+Share or copy `outputs/qwen_image_edit_2509_fusion/imgedit50_muxic500/`
+to the same path on the A100 host. Score the edits there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2509_fusion --phase score --a100-judge
 ```
 
 The [ImgEdit benchmark](../../../../evaluation/imgedit/README.md) scores 50 edited images against their sources and instructions. The accepted C500 score was **0.718**.
