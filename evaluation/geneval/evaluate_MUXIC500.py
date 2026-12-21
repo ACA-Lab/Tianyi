@@ -1264,6 +1264,7 @@ def evaluate(
         "toonimies_2_5d",
         "wd_1_5_beta2",
         "wd_1_5_beta3",
+        "zb_tech_text_to_image",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",

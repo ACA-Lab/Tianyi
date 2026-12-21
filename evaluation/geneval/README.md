@@ -1699,7 +1699,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model xverse
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_anime
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model zb_tech_text_to_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zipatrious_xl_v1_0b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_full_q4_k_m
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model timeless_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model zb_tech_text_to_image
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
