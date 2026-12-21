@@ -6720,3 +6720,18 @@ RUN --mount=type=bind,source=align3r_MLU590.patch,target=/tmp/align3r.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/align3r.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==1.0.15 pillow-heif==0.22.0
+ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
+RUN --mount=type=bind,source=svi-wan22_MLU590.patch,target=/tmp/svi-wan22.patch \
+    root=/opt/tianyi/svi-wan22 \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/vita-epfl/Stable-Video-Infinity.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone '/diffsynth/' '/LICENSE' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SVI_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/svi-wan22.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && ln -s /opt/tianyi/krea2-diffsynth/deps/modelscope* \
+        /opt/tianyi/allegro-caption/ftfy* /opt/tianyi/allegro-caption/wcwidth* "$root/deps/"

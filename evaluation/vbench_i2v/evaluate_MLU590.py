@@ -71,6 +71,7 @@ def main():
     elif args.model in (
         "ati",
         "hy_omniweaving",
+        "svi_wan22",
         "turbowan22_a14b_i2v",
         "video_as_prompt_wan21_14b",
         "wan22_fun_a14b_control",
