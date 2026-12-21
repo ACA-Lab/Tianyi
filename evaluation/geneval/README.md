@@ -1259,6 +1259,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model semi_real_mix
 ~~~
 
 ChenkinNoob XL v0.2 uses the same 100 prompts and GPU seeds as A100.
+GenEval scores the generated images on CPU.
 [ChenkinNoob XL v0.2 inference](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_2/README.md)
 
 ~~~sh

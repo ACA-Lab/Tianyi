@@ -1068,7 +1068,6 @@ def evaluate(
         "animix",
         "mergestove_2_5d",
         "chenkinnoob_xl_v0_1",
-        "chenkinnoob_xl_v0_2",
         "semi_real_mix",
         "ambientmix",
         "photon_v1",

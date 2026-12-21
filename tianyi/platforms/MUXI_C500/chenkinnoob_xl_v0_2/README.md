@@ -18,7 +18,8 @@ bash tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_2/run.sh \
 
 ## Evaluation
 
-Run the same 100 GenEval prompts and seeds as A100.
+Generate images on C500 with the same 100 prompts and seeds as A100.
+GenEval runs the detector on CPU.
 C500 scored **0.51875** and A100 scored **0.51250**.
 [GenEval dataset and results](../../../../evaluation/geneval/README.md)
 
