@@ -511,6 +511,30 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/svi-wan22:/opt/tianyi/svi-wan22/deps:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --lynx-full)
+        cards=${MLU_CARDS:-${MLU_CARD:-0,1}}
+        if [[ ! $cards =~ ^(0|[1-9][0-9]*)(,(0|[1-9][0-9]*))?$ ]] ||
+            [[ ${cards%,*} = "${cards#*,}" && $cards = *,* ]]; then
+            echo "MLU_CARDS must contain one or two distinct card indices" >&2
+            exit 2
+        fi
+        IFS=, read -r -a ordinals <<< "$cards"
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        for i in "${!ordinals[@]}"; do
+            ordinal=${ordinals[i]}
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$i"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$i")
+        done
+        visible=0
+        if [ "${#ordinals[@]}" -eq 2 ]; then visible=0,1; fi
+        runtime=(-e MLU_VISIBLE_DEVICES="$visible" -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e USE_TF=0 -e OPENNSFW2_HOME=/hf-cache/torch/lynx -e TOKENIZERS_PARALLELISM=false
+            -e NO_ALBUMENTATIONS_UPDATE=1 -e TF_CPP_MIN_LOG_LEVEL=3
+            -e PYTHONPATH=/opt/tianyi/lynx:/opt/tianyi/lynx/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/facexlib:/workspace)
+        shift
+        ;;
     --wan22-fun|--wan22-fun-5b-control|--wan22-fun-inp)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
