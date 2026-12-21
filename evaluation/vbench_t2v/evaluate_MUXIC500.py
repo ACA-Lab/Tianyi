@@ -217,6 +217,7 @@ FRAMES = {
     "wan21_t2v_1_3b": 81,
     "wan21_t2v_1_3b_f16_gguf": 81,
     "wan21_t2v_1_3b_q4_0": 25,
+    "wan21_t2v_14b_q3_k_m": 49,
     "wan21_t2v_fusionx_q6_k": 81,
     "wan21_t2v_lightx2v_distill": 81,
     "wan21_vace_q6_k": 81,

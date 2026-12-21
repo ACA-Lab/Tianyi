@@ -1775,6 +1775,19 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/sana_video_2b_480p/READ
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_480p
 ~~~
 
+### Wan2.1 T2V 14B Q3_K_M on MetaX C500
+
+Follow the [Q3_K_M setup](../../tianyi/platforms/MUXI_C500/wan21_t2v_14b_q3_k_m/README.md).
+The evaluator runs the [15 fixed prompts](fixtures.json) with seeds 42–56
+through the A100 ComfyUI workflow. It decodes all 49 frames in each MP4
+and reports the mean of the 16 VBench scores in
+`outputs/wan21_t2v_14b_q3_k_m/vbench-t2v15-muxic500/vbench_metrics.json`.
+Use `--score-only` to score an existing set of videos.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_14b_q3_k_m
+~~~
+
 ### Wan2.1 T2V FusionX Q6_K on MetaX C500
 
 Follow the [FusionX setup](../../tianyi/platforms/MUXI_C500/wan21_t2v_fusionx_q6_k/README.md)
