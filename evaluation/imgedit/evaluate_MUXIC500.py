@@ -77,6 +77,7 @@ def main(
         "klein_background_remove_lora",
         "klein_object_remove_lora",
         "klein_outpaint_lora",
+        "klein_schematic_depth",
         "qwen_edit_anything2real",
         "qwen_edit_2511_multiple_angles",
         "flux2_dev_bnb_4bit_edit",
@@ -320,6 +321,7 @@ def main(
         if args.model in (
             "krea2_outpaint",
             "klein_refcontrol_lineart",
+            "klein_schematic_depth",
             "icedit_normal_lora",
             "spatialedit_16b",
             "tryon7_kontext_lora",

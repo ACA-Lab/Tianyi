@@ -1629,6 +1629,28 @@ TIANYI_OUTPUT_DIR="$PWD/outputs/erp-c500" bash scripts/run_a100.sh \
 python3 -m evaluation.imgedit.evaluate --model klein_360_erp_outpaint
 ```
 
+### Klein Schematic Relative Depth on C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/klein_schematic_depth/README.md#inference).
+On C500, prepare the [ImgEdit](https://huggingface.co/datasets/sysuyy/ImgEdit)
+subset and generate all 50 edits with the original RGB inputs.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_schematic_depth --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_schematic_depth --phase generate
+```
+
+Share or copy `outputs/klein_schematic_depth/imgedit50_muxic500/` to the
+same location on the A100 host. Run the reference ImgEdit Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_schematic_depth --phase score
+```
+
+The reference Judge scored C500 edits at 3.18/5 and A100 edits at 3.05/5.
+Both means include all 50 responses, including those with score-order
+warnings. These scores measure instruction following on ImgEdit.
+
 ### ICEdit Normal LoRA on C500
 
 [ICEdit Normal LoRA](../../tianyi/platforms/MUXI_C500/icedit_normal_lora/README.md)
