@@ -4604,6 +4604,7 @@ ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
 ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
 ARG SKYREELS_V3_A2V_REVISION=28c771e8456341be6a213e3d1133ed1fd19bf75d
 ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb970951d5512d22d0288016ef737afb4ee5af159823c5886dbb3ede1d4/torchao-0.10.0-py3-none-any.whl
+ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 ARG LONGCAT_AVATAR_REVISION=fc778719a1785732754899116a4e1439dbfd0c56
 RUN \
     --mount=type=bind,source=chroma2-muxic500.patch,target=/build-context/chroma2-muxic500.patch \
@@ -4713,6 +4714,15 @@ cp -a /build-context/causal-forcing-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/mobilewan && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Qualcomm-AI-Research/mobilewan/tar.gz/$MOBILEWAN_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/mobilewan' '*/scripts/sample.py' '*/LICENSE.txt' ) &&
+( root=/opt/tianyi/longcat-video && mkdir -p "$root" \
+    && source="LongCat-Video-$LONGCAT_VIDEO_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/meituan-longcat/LongCat-Video/tar.gz/$LONGCAT_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/longcat_video" \
+    && sed -i '/^from \.\.block_sparse_attention\.bsa_interface import flash_attn_bsa_3d$/d
+        /if self.enable_bsa and shape\[0\] > 1:/a\            from ..block_sparse_attention.bsa_interface import flash_attn_bsa_3d' \
+        "$root/longcat_video/modules/attention.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        av==12.0.0 ftfy==6.2.0 loguru==0.7.2 wcwidth==0.2.13 ) &&
 ( root=/opt/tianyi/longcat-avatar \
     && source="LongCat-Video-$LONGCAT_AVATAR_REVISION" \
     && mkdir -p "$root" \

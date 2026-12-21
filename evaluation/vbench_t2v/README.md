@@ -896,6 +896,17 @@ VBench judges. [Layouts](lvd_layouts.json)
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model llm_grounded_video_diffusion
 ```
 
+### LongCat-Video on C500
+
+[LongCat-Video](../../tianyi/platforms/MUXI_C500/longcat_video/README.md)
+generates each of the 15 clips in a separate process on one C500.
+The evaluator checks for 93 frames per video and computes the mean of
+16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longcat_video
+```
+
 ### Fable 5 LTX 2.3 on C500
 
 The evaluator generates 33 frames per prompt and averages the 16 standard
