@@ -6633,6 +6633,14 @@ RUN --mount=type=bind,source=cubecomposer-inference.patch,target=/tmp/cubecompos
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/judge" \
         lpips==0.1.4 pillow==11.0.0 scipy==1.14.1
 
+RUN --mount=type=bind,source=zeroscope-xl_MLU590.patch,target=/tmp/zeroscope-xl.patch \
+    root=/opt/tianyi/zeroscope-xl \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==0.18.0 decord==0.6.0 opencv-python==4.11.0.86 \
+    && mkdir "$root/judge" \
+    && cp -a /opt/tianyi/cubecomposer/judge/vbench "$root/judge/" \
+    && patch --fuzz=0 -d "$root/judge" -p1 < /tmp/zeroscope-xl.patch
+
 RUN --mount=type=bind,source=align3r_MLU590.patch,target=/tmp/align3r.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/align3r && mkdir -p "$root" \

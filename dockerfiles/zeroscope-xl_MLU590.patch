@@ -1,0 +1,7 @@
+--- a/vbench/third_party/amt/utils/flow_utils.py
++++ b/vbench/third_party/amt/utils/flow_utils.py
+@@ -14,3 +14,3 @@
+     grid_ = (grid + flow_).permute(0, 2, 3, 1)
+-    output = F.grid_sample(input=img, grid=grid_, mode='bilinear', padding_mode='border', align_corners=True)
++    output = F.grid_sample(img, grid_.clamp(-1, 1), align_corners=True)
+     return output

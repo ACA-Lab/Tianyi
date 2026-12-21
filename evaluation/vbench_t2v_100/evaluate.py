@@ -10,13 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = Path(__file__).with_name("prompts.json")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/zeroscope_v2_xl/vbench"
-    )
-    args = parser.parse_args()
-    output = args.output_dir.resolve()
+def evaluate(output, launcher, scorer):
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     prompts = json.loads(PROMPTS.read_text())
@@ -29,15 +23,20 @@ def main():
             }
             requests.write(json.dumps(row) + "\n")
     subprocess.run(
-        [
-            ROOT / "tianyi/models/zeroscope_v2_xl/run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        env=env,
-        check=True,
+        [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
-    subprocess.run(
+    subprocess.run(scorer, env=env, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "outputs/zeroscope_v2_xl/vbench"
+    )
+    args = parser.parse_args()
+    evaluate(
+        args.output_dir.resolve(),
+        ROOT / "tianyi/models/zeroscope_v2_xl/run.sh",
         [
             ROOT / "scripts/run_a100.sh",
             "a100-cu117-vbench-custom100",
@@ -45,8 +44,6 @@ def main():
             "-m",
             "evaluation.vbench_t2v_100.score",
         ],
-        env=env,
-        check=True,
     )
 
 

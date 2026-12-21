@@ -1436,6 +1436,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fastmochi-nf4:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --zeroscope-xl|--zeroscope-xl-score)
+        root_xl=/opt/tianyi/zeroscope-xl
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+        if [ "$1" = --zeroscope-xl ]; then
+            runtime+=(--entrypoint /torch/venv3/pytorch/bin/python
+                -e PYTHONPATH="$root_xl:/opt/tianyi/diffusers019:/opt/tianyi/hotshot:/opt/tianyi/ip-composition:/workspace")
+        else
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-vbench
+                -e PYTHONPATH="$root_xl/judge:/opt/tianyi/cubecomposer/judge:/workspace")
+        fi
+        shift
+        ;;
     --hotshot|--hotshot-xl)
         deps=/opt/tianyi/hotshot
         if [ "$1" = --hotshot-xl ]; then
