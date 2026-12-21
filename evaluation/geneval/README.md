@@ -1406,7 +1406,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v4_5
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model bizgen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cafe_instagram_unofficial
@@ -1720,6 +1719,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bizgen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3

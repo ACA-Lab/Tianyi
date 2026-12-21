@@ -1246,6 +1246,7 @@ def evaluate(
         "a_certain_model",
         "a_certainty",
         "aniflatmix_v2",
+        "bizgen",
         "clandestine_xl_1_0",
         "dpo_sd15_text2image_v1",
         "evt_v3",
