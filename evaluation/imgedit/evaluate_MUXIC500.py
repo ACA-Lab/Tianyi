@@ -283,7 +283,11 @@ def main(
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
 
     if args.phase in {"all", "prepare"}:
-        prepare = [runner, "--cpu", "-m", f"evaluation.{benchmark}._benchmark", "50"]
+        if benchmark == "peppercarrot_lineart":
+            prepare = [ROOT / "scripts/run_a100.sh", "a100-cu124-anyline", "python"]
+        else:
+            prepare = [runner, "--cpu"]
+        prepare.extend(["-m", f"evaluation.{benchmark}._benchmark", "50"])
         if isinstance(settings, Path):
             prepare.append(str(settings.relative_to(ROOT)))
         elif settings:
@@ -313,6 +317,7 @@ def main(
         )
     if args.phase in {"all", "score"}:
         if args.model in (
+            "klein_refcontrol_lineart",
             "icedit_normal_lora",
             "spatialedit_16b",
             "tryon7_kontext_lora",
