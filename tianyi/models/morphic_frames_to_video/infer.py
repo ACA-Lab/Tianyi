@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
 
 
-def main():
+def main(*, backend=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--start")
@@ -28,9 +28,9 @@ def main():
             parser.error("--start requires --end and --output")
         requests = [vars(args)]
 
-    # Match the original launch by giving each FSDP worker one visible card.
-    visible = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1,2,3").split(",")
-    os.environ["CUDA_VISIBLE_DEVICES"] = visible[int(os.environ["LOCAL_RANK"])]
+    if backend is None:
+        visible = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1,2,3").split(",")
+        os.environ["CUDA_VISIBLE_DEVICES"] = visible[int(os.environ["LOCAL_RANK"])]
 
     import torch
     import torch.distributed as dist
@@ -39,7 +39,9 @@ def main():
     from wan.image2video import WanI2V
     from wan.utils.utils import save_video
 
-    torch.cuda.set_device(0)
+    if backend is None:
+        backend = torch.cuda
+    backend.set_device(0)
     init_distributed_group()
     rank = dist.get_rank()
     settings = WAN_CONFIGS["i2v-A14B"]
@@ -87,7 +89,7 @@ def main():
                 value_range=(-1, 1),
             )
         del video
-        torch.cuda.empty_cache()
+        backend.empty_cache()
         dist.barrier()
     dist.destroy_process_group()
 

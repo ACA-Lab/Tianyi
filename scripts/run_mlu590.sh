@@ -2376,10 +2376,10 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-image-native:/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
-    --alayaworld)
+    --alayaworld|--morphic-frames-to-video)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
         if [ "${#cards[@]}" -ne 4 ]; then
-            echo "AlayaWorld requires four cards" >&2
+            echo "${1#--} requires four cards" >&2
             exit 2
         fi
         devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
@@ -2393,9 +2393,15 @@ case "${1:-}" in
                 --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$rank")
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
-            -e TOKENIZERS_PARALLELISM=false -e ALAYA_USE_FA3=0
-            -e PYTHONPATH=/opt/tianyi/alayaworld/deps:/opt/tianyi/da3:/opt/tianyi/da3/src:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        if [ "$1" = --morphic-frames-to-video ]; then
+            runtime+=(-e OPENBLAS_NUM_THREADS=1 -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH=/opt/tianyi/morphic:/opt/tianyi/morphic/deps:/workspace)
+        else
+            runtime+=(-e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false -e ALAYA_USE_FA3=0
+                -e PYTHONPATH=/opt/tianyi/alayaworld/deps:/opt/tianyi/da3:/opt/tianyi/da3/src:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
+        fi
         shift
         ;;
     --live-avatar|--live-avatar-score)

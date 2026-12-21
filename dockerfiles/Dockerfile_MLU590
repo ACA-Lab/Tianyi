@@ -4673,6 +4673,20 @@ g++ -std=c++17 -O2 -fPIC -I/usr/local/neuware/include -c "$inputs/altcorr_host.c
 rm altcorr_host.o altcorr_fused.o
 INSTALL
 
+ARG MORPHIC_REVISION=d2525c97a97bd1574bffa172c514c32554c6ed23
+RUN --mount=type=bind,source=morphic-frames-to-video-bf16.patch,target=/tmp/morphic-bf16.patch \
+    --mount=type=bind,source=morphic-frames-to-video_MLU590.patch,target=/tmp/morphic-mlu.patch \
+    root=/opt/tianyi/morphic \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/morphicfilms/frames-to-video/tar.gz/$MORPHIC_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/wan' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/morphic-bf16.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/morphic-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.39.0 accelerate==1.13.0 transformers==4.51.3 tokenizers==0.21.1 \
+        peft==0.20.0 safetensors==0.8.0 huggingface-hub==0.36.2 ftfy==6.3.1 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 einops==0.8.2 numpy==1.26.4 easydict==1.13
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
