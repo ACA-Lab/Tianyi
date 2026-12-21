@@ -29,14 +29,14 @@ static inline __m512 accumulate(__m512 acc, const float *x, const float *w, int 
     return _mm512_mul_ps(_mm512_cvt_roundepi32_ps(sum, _MM_FROUND_TO_ZERO | _MM_FROUND_NO_EXC), step);
 }
 
-template <int group, int min_exp, bool product_exp = false>
+template <int group, int min_exp, bool product_exp = false, bool carry = false>
 static void multiply(int batch, int rows, int width, int cols,
                            const float *x, const float *weights, float *out) {
     #pragma omp parallel for num_threads(4) schedule(static)
     for (int row = 0; row < batch * rows; ++row) {
         const float *matrix = weights + (row / rows) * width * cols;
         for (int col = 0; col < cols; col += 16) {
-            __m512 acc = _mm512_setzero_ps();
+            __m512 acc = carry ? _mm512_loadu_ps(out + row * cols + col) : _mm512_setzero_ps();
             for (int i = 0; i < width; i += group) {
                 acc = accumulate<group, min_exp, product_exp>(
                     acc, x + row * width + i, matrix + i * cols + col, cols);
@@ -49,6 +49,12 @@ static void multiply(int batch, int rows, int width, int cols,
 extern "C" void batched_mm(int batch, int rows, int width, int cols,
                            const float *x, const float *weights, float *out) {
     multiply<8, -80>(batch, rows, width, cols, x, weights, out);
+}
+
+// Attention carries the weighted values across 64-key tiles.
+extern "C" void accumulate_mm(int batch, int rows, int width, int cols,
+                              const float *x, const float *weights, float *out) {
+    multiply<8, -80, false, true>(batch, rows, width, cols, x, weights, out);
 }
 
 // R3GAN uses different accumulator exponent floors in the initial TF32

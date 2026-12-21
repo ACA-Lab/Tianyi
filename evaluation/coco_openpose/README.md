@@ -14,7 +14,7 @@ Generation uses the CUDA 12.4 A100 image. Scoring uses Detectron2 0.6 in the CUD
 
 ## MUXI C500
 
-The C500 evaluator uses the same COCO annotations, pose maps and threshold. It runs generation on the selected card and uses Detectron2 on the CPU in the shared image. [C500 inference](../../tianyi/platforms/MUXI_C500/thibaud_openpose_sdxl/README.md)
+The C500 evaluator uses the same COCO annotations, pose maps and threshold. Both SDXL models run generation on the selected card and Detectron2 on the CPU. [C500 inference](../../tianyi/platforms/MUXI_C500/thibaud_openpose_sdxl/README.md)
 
 ~~~sh
 python3 -m evaluation.coco_openpose.evaluate_MUXIC500 --model thibaud_openpose_sdxl
@@ -27,3 +27,15 @@ was 0.1053613 on C500 and 0.1094578 on A100.
 ```sh
 python3 -m evaluation.coco_openpose.evaluate_MUXIC500 --model t2i_adapter_openpose_sdxl
 ```
+
+[Raulc FLUX OpenPose](../../tianyi/platforms/MUXI_C500/raulc_flux_openpose/README.md)
+runs both generation and Detectron2 on the selected C500. Set
+`TIANYI_ASSET_DIR` as described in the inference guide. The evaluator
+renders 100 pose maps at 512 × 512 and uses seeds 42–141.
+
+```sh
+python3 -m evaluation.coco_openpose.evaluate_MUXIC500 --model raulc_flux_openpose
+```
+
+Detectron2 found a person in 52 C500 outputs and 53 A100 outputs.
+Mean OKS across all 100 images was 0.103070 on C500 and 0.101065 on A100.

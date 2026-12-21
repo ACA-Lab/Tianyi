@@ -13,7 +13,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("thibaud_openpose_sdxl", "t2i_adapter_openpose_sdxl"),
+        choices=(
+            "raulc_flux_openpose",
+            "thibaud_openpose_sdxl",
+            "t2i_adapter_openpose_sdxl",
+        ),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
@@ -46,18 +50,13 @@ def main():
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
-    subprocess.run(
-        [
-            runner,
-            "--cpu",
-            "-m",
-            "evaluation.coco_openpose.score",
-            "--device",
-            "cpu",
-        ],
-        env=env,
-        check=True,
-    )
+    score = ["-m", "evaluation.coco_openpose.score"]
+    if args.model == "raulc_flux_openpose":
+        subprocess.run([runner, *score], env=env, check=True)
+    else:
+        subprocess.run(
+            [runner, "--cpu", *score, "--device", "cpu"], env=env, check=True
+        )
 
 
 if __name__ == "__main__":
