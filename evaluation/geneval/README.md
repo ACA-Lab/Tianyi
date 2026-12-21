@@ -1391,6 +1391,16 @@ for the first 100 prompts and scores them on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl
 ~~~
 
+[Vishu the Cat](../../tianyi/platforms/MUXI_C500/vishu_the_cat/README.md)
+uses 50 PNDM steps, guidance 7.5 and CPU seeds 42–141. The CPU detector
+scores the first 100 prompts. For an A100 comparison, use the same
+[50-step configuration](../../tianyi/platforms/MUXI_C500/vishu_the_cat/config.json).
+The 25-step A100 run used a different noise generator.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
+~~~
+
 Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
 and choose the command for your model. GenEval downloads the Mask2Former
 and OpenCLIP weights on first use.
@@ -1533,7 +1543,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model itercomp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jwst_deep_space_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kolors
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tron_legacy_diffusion
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rpg_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model semix_v1_b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cozy_book_800
