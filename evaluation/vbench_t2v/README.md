@@ -2125,3 +2125,13 @@ at 768 × 480 and 12 fps, then scores all 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nova_d48w1024_osp480
 ```
+
+### SANA-Video 2B 720p on MetaX C500
+
+[SANA-Video 2B](../../tianyi/platforms/MUXI_C500/sana_video_2b_720p/README.md)
+generates 15 clips at 1280 × 704 with 81 frames each. The CPU evaluator
+checks the frame count and reports the mean of 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_720p
+```
