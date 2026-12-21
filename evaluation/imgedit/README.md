@@ -18,6 +18,9 @@ For a model-specific protocol on these 50 images, the model directory can includ
 
 Build the C500 image and set `MUXI_RENDER_DEVICE` as shown in the [White-box Cartoonizer setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md).
 
+When the Judge uses automatic device placement, it sees only the cards
+mounted by the launcher.
+
 By default, most models run all stages on C500. For models evaluated
 with the A100 Judge, follow the separate generation and scoring commands
 in the model README to reproduce the reported comparison.
