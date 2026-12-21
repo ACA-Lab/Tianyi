@@ -5783,16 +5783,34 @@ INSTALL
 
 COPY --from=mofa_build /opt/tianyi/mofa-hybrid /opt/tianyi/mofa-hybrid
 
+ARG GRANITE_WXC_REVISION=a6c4f3165660e93d7d8cb7da2dce6f5e8e9abd80
+ARG PRITHVI_WXC_REVISION=79dabfcd17abe77e2d5c696707c0164a04f2ec01
 ARG SONY_CTM_REVISION=f034847c62532d79939adbe76af9ff33b9d6783d
 ARG INFINITEYOU_REVISION=aaa6ea5f75ba2ff58b9025fa7df45e4a139ed717
 ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
 RUN \
+    --mount=type=bind,source=granite-wxc-gdps-input.patch,target=/build-context/granite-wxc-gdps-input.patch \
+    --mount=type=bind,source=granite-wxc-muxic500.patch,target=/build-context/granite-wxc-muxic500.patch \
     --mount=type=bind,source=ctm-muxic500,target=/build-context/ctm-muxic500 \
     --mount=type=bind,source=infiniteyou-a100.patch,target=/build-context/infiniteyou-a100.patch \
     --mount=type=bind,source=skyreels/load-shards.patch,target=/build-context/skyreels/load-shards.patch \
     --mount=type=bind,source=skyreels/t2v-offload.patch,target=/build-context/skyreels/t2v-offload.patch \
     --mount=type=bind,source=skyreels/i2v-offload.patch,target=/build-context/skyreels/i2v-offload.patch \
     --mount=type=bind,source=sama-inference.patch,target=/build-context/sama-inference.patch <<'INSTALL'
+( root=/opt/tianyi/granite-wxc \
+    && granite="granite-wxc-$GRANITE_WXC_REVISION" \
+    && prithvi="Prithvi-WxC-$PRITHVI_WXC_REVISION" \
+    && mkdir -p "$root/prithvi" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/IBM/granite-wxc/tar.gz/$GRANITE_WXC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$granite/LICENSE" "$granite/granitewxc" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/NASA-IMPACT/Prithvi-WxC/tar.gz/$PRITHVI_WXC_REVISION" \
+        | tar xz -C "$root/prithvi" --strip-components=1 "$prithvi/LICENSE" "$prithvi/PrithviWxC" \
+    && ln -s prithvi/PrithviWxC "$root/PrithviWxC" \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/granite-wxc-gdps-input.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /build-context/granite-wxc-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        h5netcdf==1.3.0 h5py==3.12.1 xarray==2024.9.0 pandas==2.2.3 numpy==1.26.4 scipy==1.15.3 \
+        python-dateutil==2.9.0.post0 pytz==2026.1 tzdata==2026.1 ) &&
 ( target=/opt/tianyi/mofa-hybrid/deps \
     && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
         diffusers==0.24.0 huggingface-hub==0.25.2 transformers==4.41.1 tokenizers==0.19.1 accelerate==0.30.1 \
