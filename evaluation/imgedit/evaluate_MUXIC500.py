@@ -410,6 +410,7 @@ def main(
             "flux2_klein_9b_mannequin",
             "qwen_edit_insubject",
             "sdxl_base_1_img2img",
+            "yoso_delight",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
