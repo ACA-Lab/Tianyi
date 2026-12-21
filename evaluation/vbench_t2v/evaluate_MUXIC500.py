@@ -10,6 +10,7 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
     "animegen_t2v": 81,
+    "animegen_t2v_q6_k": 81,
     "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
@@ -249,6 +250,7 @@ FRAMES = {
 
 METRICS = {
     "animegen_t2v": "vbench_macro_mean_16",
+    "animegen_t2v_q6_k": "vbench_macro_mean_16",
     "animatediff_lora_pan_left": "vbench_macro_mean_16",
     "animatediff_lora_pan_right": "vbench_macro_mean_16",
     "animatediff_lora_tilt_down": "vbench_macro_mean_16",
@@ -412,6 +414,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     cpu_score = model in {
         "allegro_t2v_40x720p",
         "animegen_t2v",
+        "animegen_t2v_q6_k",
         "damo_text_to_video",
         "skyreels_v2_df_14b_540p_native",
         "skyreels_v2_df_14b_720p_native",
@@ -713,6 +716,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "shine_shuttle_v1",
         "self_gradient_forcing",
         "animegen_t2v",
+        "animegen_t2v_q6_k",
         "tuneavideo_redshift_man_skiing",
         "vantage_ltx2_dev_q4",
         "turbowan21_14b_480p",
