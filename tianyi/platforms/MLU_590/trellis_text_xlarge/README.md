@@ -1,8 +1,8 @@
 # TRELLIS Text XL on MLU590
 
 [TRELLIS Text XL](https://huggingface.co/microsoft/TRELLIS-text-xlarge/tree/e0b00432b8e3a8ecee0df806ab1df9f7281f2be4)
-generates a 3D mesh from a text prompt. The Microsoft and JeffreyXiang entries
-use the same checkpoint.
+generates a 3D mesh from a text prompt. A100 and MLU590 use the same
+[Microsoft checkpoint](../../../models/trellis_text_xlarge/config.json).
 
 ## Inference
 
