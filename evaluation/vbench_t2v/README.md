@@ -1136,6 +1136,16 @@ The reported score averages the 16 dimensions on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_fire
 ```
 
+### Remade Tsunami on MetaX C500
+
+Use the [two-card setup](../../tianyi/platforms/MUXI_C500/remade_tsunami/README.md) for all 15 prompts with seeds 42–56. Each output has nine frames at 8 fps. This short-video benchmark averages 16 VBench dimensions on CPU, with one or two assigned clips per dimension.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_tsunami
+```
+
+The nine-frame mean was **0.615884** on C500 and **0.613670** on A100.
+
 ### Vantage LTX-2.3 Dev Q4_K_M on C500
 
 [Vantage LTX-2.3](../../tianyi/platforms/MUXI_C500/vantage_ltx23_dev_q4/README.md)

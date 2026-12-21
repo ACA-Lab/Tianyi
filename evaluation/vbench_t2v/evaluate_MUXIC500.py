@@ -125,6 +125,7 @@ FRAMES = {
     "remade_cyberpunk": 33,
     "remade_doom_fps": 33,
     "remade_fire": 9,
+    "remade_tsunami": 9,
     "remade_zoom_call": 29,
     "remade_pov_driving": 29,
     "remade_abandoned_places": 33,
@@ -519,6 +520,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_cyberpunk",
         "remade_doom_fps",
         "remade_fire",
+        "remade_tsunami",
         "remade_zoom_call",
         "remade_pov_driving",
         "remade_abandoned_places",
@@ -605,7 +607,12 @@ def evaluate_variant(model, output, score_only, variant=None):
         wan
         or model in METRICS
         or model
-        in {"remade_animal_documentary", "remade_cyberpunk", "remade_zoom_call"}
+        in {
+            "remade_animal_documentary",
+            "remade_cyberpunk",
+            "remade_tsunami",
+            "remade_zoom_call",
+        }
     )
     options = {}
     if model in {
@@ -617,6 +624,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_cyberpunk",
         "remade_doom_fps",
         "remade_fire",
+        "remade_tsunami",
         "remade_zoom_call",
         "remade_pov_driving",
         "zai_cogvideox_15_5b",
@@ -715,6 +723,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "sana_video_2b_720p",
         "shine_shuttle_v1",
         "self_gradient_forcing",
+        "remade_tsunami",
         "animegen_t2v",
         "animegen_t2v_q6_k",
         "tuneavideo_redshift_man_skiing",
