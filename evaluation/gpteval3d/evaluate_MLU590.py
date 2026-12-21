@@ -21,17 +21,13 @@ def worldgen_requests():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--model", required=True, choices=["shap_e", "threedtopia", "worldgen"]
-    )
+    parser.add_argument("--model", required=True, choices=["shap_e", "worldgen"])
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
     output = (args.output_dir or ROOT / "outputs" / args.model / "gpteval3d").resolve()
     output.mkdir(parents=True, exist_ok=True)
-    if args.model == "threedtopia":
-        rows, profile = requests(seed=0), "--3dtopia"
-    elif args.model == "shap_e":
+    if args.model == "shap_e":
         rows, profile = requests(), "--shap-e"
     else:
         rows, profile = worldgen_requests(), "--worldgen"

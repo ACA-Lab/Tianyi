@@ -9,9 +9,9 @@ from torch import nn
 
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590 import clip_fp16
-from tianyi.platforms.MLU_590.dreammat.layers import convolution
 from tianyi.platforms.MLU_590.kohaku_xl_epsilon import tables
 from tianyi.platforms.MLU_590.kohaku_xl_epsilon.precision import layer_norm
+from tianyi.platforms.MLU_590.sd_fp16 import convolution
 from tianyi.platforms.MLU_590.sdxl_base_lora import load_pipeline
 from tianyi.platforms.MLU_590.trinart_cuda_successor import clip
 

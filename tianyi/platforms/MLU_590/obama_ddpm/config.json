@@ -1,8 +1,0 @@
-{
-  "files": {
-    "model_index.json": "359ced186b2ff7c9869866af8ce17ef0e93b1766ba745de663a42c4c45e1ad79",
-    "scheduler/scheduler_config.json": "1ac2a15bd9c4c1d922a12b54caea4d4e9e701dccaed96d0a8f0d503bcf40694b",
-    "unet/config.json": "87c8b3f6216ef24c0d956927820c073b17903254fb7453a7bb1c370a07dbe2a0",
-    "unet/diffusion_pytorch_model.safetensors": "34e3f1fe82ebd8b0c671ec00e27a960e07ae142ab19541f27c498ef81693101b"
-  }
-}

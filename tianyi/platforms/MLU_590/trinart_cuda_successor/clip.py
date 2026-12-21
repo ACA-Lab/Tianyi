@@ -6,8 +6,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from tianyi.platforms.MLU_590.dreammat.clip import products
 from tianyi.platforms.MLU_590.ernie_image_q4_k_m.arithmetic import exp2, rsqrt
+from tianyi.platforms.MLU_590.sd_fp16 import products
 from tianyi.platforms.MLU_590.wan13b_causvid_musubi.ops import combine, fuse, project
 
 

@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from tianyi.platforms.MLU_590.trellis_image_large.infer import main
-from tianyi.platforms.MLU_590.trellis_image_large.infer import (
+from tianyi.platforms.MLU_590.trellis_image import main
+from tianyi.platforms.MLU_590.trellis_image import (
     reconstruct as reconstruct_trellis,
 )
 

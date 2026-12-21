@@ -20,7 +20,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("ltx23_dearchive", "ltx23_ungrade", "ltx23_uncompress"),
+        choices=("ltx23_dearchive", "ltx23_ungrade"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()

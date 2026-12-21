@@ -13,13 +13,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("terdit_600m", "pixnerd_xl_p16", "jit_b_fd_sim"),
+        choices=("terdit_600m", "pixnerd_xl_p16"),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument(
-        "--checkpoint", help="JiT-B FD-SIM checkpoint inside the container"
-    )
     args = parser.parse_args()
 
     model = ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh"
@@ -30,10 +27,6 @@ def main():
         if args.model == "pixnerd_xl_p16"
         else ["--class-labels", *labels]
     )
-    if args.checkpoint:
-        if args.model != "jit_b_fd_sim":
-            parser.error("--checkpoint is only supported for jit_b_fd_sim")
-        inputs.extend(["--checkpoint", args.checkpoint])
     base = args.output_dir or Path("outputs") / args.model
     output = base / "imagenet100-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}

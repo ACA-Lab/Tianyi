@@ -8,8 +8,8 @@ from torch.nn import functional as F
 
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590.a100_noise import normal_noise
-from tianyi.platforms.MLU_590.dreammat.layers import convolution
 from tianyi.platforms.MLU_590.sd15_diffusers import load_pretrained
+from tianyi.platforms.MLU_590.sd_fp16 import convolution
 
 from . import clip
 

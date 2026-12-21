@@ -1,9 +1,0 @@
---- a/int8_quant.py
-+++ b/int8_quant.py
-@@ -9,0 +10 @@
-+from tianyi.platforms.MLU_590.wan22_i2v_int8_w8a8.w8a8 import linear
-@@ -678 +679,3 @@
--                    if self._is_per_row:
-+                    if x.device.type == "mlu":
-+                        y = linear(x_2d, weight, w_scale, bias, compute_dtype)
-+                    elif self._is_per_row:

@@ -10,22 +10,6 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
-    --up2you|--up2you-score)
-        up=/opt/tianyi/up2you
-        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
-            -e OMP_NUM_THREADS=3 -e MKL_NUM_THREADS=3 -e OPENBLAS_NUM_THREADS=1)
-        if [ "$1" = --up2you-score ]; then
-            devices=()
-            runtime+=(-e PYTHONPATH="$up/score:/opt/tianyi/hunyuan3d2/deps:/workspace")
-        else
-            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-                -e TIANYI_DINOV2_SOURCE=/opt/tianyi/mapanything/dinov2
-                -e PYTHONPATH="$up:$up/deps:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/meshcoder/deps:/opt/tianyi/triposf/deps:/workspace")
-        fi
-        shift
-        ;;
     --hiar)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -157,14 +141,6 @@ case "${1:-}" in
             -e PYTHONPATH=$deps:/opt/tianyi/sana-video-native/720p:/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
-    --shine-shuttle)
-        deps=/opt/tianyi/video-encoder:/opt/tianyi/flux-layout:/opt/tianyi/sana-video-native/720p
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=$deps:/opt/tianyi/diffusers039-text:/opt/tianyi/wuli-qwen:/workspace)
-        shift
-        ;;
     --i1)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -195,15 +171,6 @@ case "${1:-}" in
             -e VIDEOCOF_SOURCE=/opt/tianyi/videocof -e PYTHONPATH=/opt/tianyi/videocof:/workspace)
         shift
         ;;
-    --comfy-lingbot-gguf)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
-            -e TIANYI_MLU_COMFY_DEFAULT_PRECISION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e FAST=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/bonsai-gemlite/deps:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/pid/deps:/workspace)
-        shift
-        ;;
     --geoquery)
         geo=/opt/tianyi/geoquery
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
@@ -225,15 +192,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/rudalle:/opt/tianyi/rudalle/deps:/opt/tianyi/imgedit:/workspace)
-        shift
-        ;;
-    --cosmos-reason1)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
-            -e FORCE_QWENVL_VIDEO_READER=decord -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/cosmos-reason1:/opt/tianyi/cosmos-reason1/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
     --wan-motion-helper)
@@ -323,13 +281,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/magihuman-fp8/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --dreammat)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=4 -e USE_SAGEATTN=0 -e CA_USE_SAGEATTN=0
-            -e PYTHONPATH=/opt/tianyi/dreammat:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/imgedit:/workspace)
-        shift
-        ;;
     --ominicontrol)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -358,25 +309,10 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cinescale:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
-    --wan-alpha-v2)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TOKENIZERS_PARALLELISM=false
-            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/wan-alpha-v2:/opt/tianyi/wan-alpha-v2/deps:/opt/tianyi/video-encoder:/workspace)
-        shift
-        ;;
     --ctm)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/ctm/deps:/opt/tianyi/ctm/code:/workspace)
-        shift
-        ;;
-    --kandinsky-5)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
-            -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/kandinsky-5:/opt/tianyi/kandinsky-5/deps:/opt/tianyi/pyav12:/workspace)
         shift
         ;;
     --flexiact)
@@ -389,13 +325,6 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/tryoffanyone:/opt/tianyi/pid/deps:/workspace)
-        shift
-        ;;
-    --cobra)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
-            -e PYTHONPATH=/opt/tianyi/cobra:/opt/tianyi/cobra/diffusers/src:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
     --hypermotion)
@@ -696,24 +625,9 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/magictime:/opt/tianyi/magictime/deps:/workspace)
         shift
         ;;
-    --brushedit)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e PYTHONPATH=/opt/tianyi/brushedit/src:/opt/tianyi/brushedit:/opt/tianyi/brushedit/deps:/workspace)
-        shift
-        ;;
     --crypto-gan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
-        shift
-        ;;
-    --diffusionlight)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e TRITON_CACHE_DIR=/outputs/.triton -e TORCHINDUCTOR_CACHE_DIR=/outputs/.torchinductor
-            -e PYTHONPATH=/opt/tianyi/diffusionlight:/opt/tianyi/diffusionlight/deps:/workspace)
         shift
         ;;
     --bitdance)
@@ -937,33 +851,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/parquet19:/workspace)
         shift
         ;;
-    --inat-retrieval)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/diffusers039-text:/opt/tianyi/hunyuan-video15/deps:/workspace)
-        shift
-        ;;
-    --byt5)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e PYTHONPATH=/opt/tianyi/mast3r/deps:/workspace)
-        shift
-        ;;
-    --pig-encoder)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TOKENIZERS_PARALLELISM=false
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TRITON_CACHE_DIR=/tmp/pig-triton-cache
-            -e PYTHONPATH=/opt/tianyi/pig-encoder/deps:/opt/tianyi/pig-encoder/comfy:/opt/tianyi/pig-encoder/nodes:/opt/tianyi/mast3r/deps:/workspace)
-        shift
-        ;;
-    --waifu-jit)
-        runtime=(--entrypoint bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e TIANYI_INFER_MODULE=tianyi.platforms.MLU_590.ruwwww_waifu_diffusion.infer
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace)
-        shift
-        ;;
     --anigan-stylegan-score)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace
@@ -1035,12 +922,6 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/workspace)
-        shift
-        ;;
-    --nafnet)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e ENABLE_FALLBACK_TO_CPU=0
-            -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/opt/tianyi/imdb2/deps:/workspace)
         shift
         ;;
     --wan-umt5)
@@ -1118,22 +999,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/facexlib:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --clip4clip)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
-            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-            -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace)
-        shift
-        ;;
-    --siglip2-advanced-vision)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/parquet19:/workspace)
-        shift
-        ;;
     --xflux-581)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
@@ -1154,14 +1019,6 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --xflux-text)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=16 -e MKL_NUM_THREADS=16 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/div2k-dat:/workspace)
-        shift
-        ;;
     --prunavaed)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -1174,12 +1031,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=4 -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
             -e PYTHONPATH=/opt/tianyi/wan21-vae:/opt/tianyi/div2k-dat:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/opt/tianyi/void/deps:/workspace)
-        shift
-        ;;
-    --vgg19)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/vgg19:/workspace)
         shift
         ;;
     --keras-espcn)
@@ -1559,13 +1410,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fastmochi-nf4:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
-    --mochi-preview)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/wan-vace:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
-        shift
-        ;;
     --hotshot|--hotshot-xl)
         deps=/opt/tianyi/hotshot
         if [ "$1" = --hotshot-xl ]; then
@@ -1676,16 +1520,6 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/tmp/aim-triton -e PYTHONPATH=/opt/tianyi/aim:/workspace)
         shift
         ;;
-    --ddpm032)
-        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/skyreels-v1-t2v:/workspace)
-        shift
-        ;;
-    --clean-fid-no-tf32)
-        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace)
-        shift
-        ;;
     --ddpm-native|--ddpm-cifar10|--ddpm-bedroom)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
@@ -1713,16 +1547,6 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/pool3-fid:/opt/tianyi/comfy-ltx:/workspace)
-        shift
-        ;;
-    --clip-retrieval)
-        runtime=(--device "/dev/cambricon_ipcm$card"
-            -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
-        shift
-        ;;
-    --image-reward)
-        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/imagereward:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
     --hunyuanworld-panorama)
@@ -2449,12 +2273,6 @@ case "${1:-}" in
             -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONPATH=/opt/tianyi/digit/deps:/opt/tianyi/digit:/workspace)
         shift
         ;;
-    --jit-b-fd-sim)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/fd-loss:/workspace -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
-        shift
-        ;;
     --pixnerd)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/pixnerd/deps:/opt/tianyi/pixnerd:/workspace
@@ -2686,18 +2504,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/twinflow/deps:/opt/tianyi/twinflow:/opt/tianyi/twinflow/src:/workspace)
-        shift
-        ;;
-    --qwen-image-layered|--qwen-layered-fp8)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
-        deps=/opt/tianyi/flux-layout
-        if [ "$1" = --qwen-layered-fp8 ]; then
-            runtime+=(-e TORCH_COMPILE_DISABLE=1 -e CN_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=)
-            deps=/opt/tianyi/qwen-layered-fp8
-        fi
-        runtime+=(-e "PYTHONPATH=$deps:/opt/tianyi/qwen-pruning:/workspace")
         shift
         ;;
     --pie-layers-cpu)
@@ -3139,23 +2945,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/lightx2v-wan:/opt/tianyi/diffusers-036:/workspace)
         shift
         ;;
-    --psi-05)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/pid/deps:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/renderformer/deps:/workspace)
-        shift
-        ;;
-    --trackdiffusion)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e ADD_INS_EMBED=true -e open_time_embedding=learnable_frame -e open_box_attn=disable
-            -e dynamic_size=disable -e enc_only=false -e dec_only=false -e injector_on=dec_fuse
-            -e self_on=false -e track_query=false
-            -e PYTHONPATH=/opt/tianyi/trackdiffusion/third_party/diffusers/src:/opt/tianyi/trackdiffusion:/opt/tianyi/trackdiffusion/deps:/workspace)
-        shift
-        ;;
     --skyreels-v1-t2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -3204,13 +2993,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
             -e TIANYI_SKYREELS_ROOT=/opt/tianyi/skyreels-v2
             -e PYTHONPATH=/opt/tianyi/skyreels-v2:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
-        shift
-        ;;
-    --skyreels-v2-diffusers)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e PYTHONPATH=/opt/tianyi/skyreels-v2-diffusers:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
         shift
         ;;
     --wan-move|--wan-move-score)
@@ -3364,12 +3146,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/motionpro:/opt/tianyi/motionpro/deps:/opt/tianyi/motionpro/tools/co-tracker:/workspace)
         shift
         ;;
-    --instantx-csgo)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
-            -e PYTHONPATH=/opt/tianyi/instantx-csgo:/opt/tianyi/live2diff/deps:/workspace)
-        shift
-        ;;
     --live2diff)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
@@ -3489,12 +3265,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stylegan3-omniart:/workspace)
         shift
         ;;
-    --llava-caption)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/comfy-ltx:/workspace)
-        shift
-        ;;
     --coco-caption)
         devices=()
         runtime=(-e PYTHONPATH=/opt/tianyi/coco-caption:/workspace)
@@ -3535,42 +3305,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/nextstep/deps:/workspace)
         shift
         ;;
-    --t5-span-nll)
-        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/lightx2v-wan:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace)
-        shift
-        ;;
     --blenderllm)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TOKENIZERS_PARALLELISM=false
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/mmlu-tr451:/opt/tianyi/qwen-edit-causal:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace)
-        shift
-        ;;
-    --mmlu)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu:/workspace)
-        shift
-        ;;
-    --mmlu-tr450|--mmlu-tr451|--t5-span)
-        mmlu_deps=/opt/tianyi/mmlu-tr451
-        if [ "$1" = --mmlu-tr450 ]; then
-            mmlu_deps=/opt/tianyi/mmlu-tr450:$mmlu_deps
-        fi
-        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH="$mmlu_deps:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace")
-        shift
-        ;;
-    --mmlu-tr581)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
-            --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu-tr581:/opt/tianyi/mmlu:/workspace)
         shift
         ;;
     --vista)
@@ -3935,15 +3675,6 @@ case "${1:-}" in
         shift
         set -- -c 'cd "$HY_MOTION_ROOT" && export PATH="/opt/tianyi/hy-render/bin:/opt/tianyi/ffmpeg44/bin:$PATH" && exec /torch/venv3/pytorch_infer/bin/python "$@"' bash "$@"
         ;;
-    --qwen25-vl-awq)
-        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e OMP_NUM_THREADS=8 -e TRITON_CACHE_DIR=/tmp/triton -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/qwen25-vl-awq:/workspace)
-        shift
-        ;;
     --sdxl-onnx)
         deps=/opt/tianyi/triposr-ios:/opt/tianyi/flux-layout:/opt/tianyi/sana-video-native/720p
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -4039,14 +3770,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
             -e PYTHONPATH=/opt/tianyi/granite-wxc:/opt/tianyi/granite-wxc/deps:/opt/tianyi/comfy-ltx:/workspace)
-        shift
-        ;;
-    --cinemo)
-        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e PYTHONPATH=/opt/tianyi/cinemo:/opt/tianyi/cinemo/pipelines:/opt/tianyi/cinemo/deps:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
     --opensora-v2)
@@ -4240,15 +3963,6 @@ case "${1:-}" in
             -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
             -e PYTHONPATH=/opt/tianyi/raven:/opt/tianyi/qwen-edit-lightning:/workspace
             -e PATH=/opt/tianyi/multitalk/bin:/usr/local/ffmpeg/bin:/usr/local/bin:/usr/bin:/bin)
-        shift
-        ;;
-    --wan22-dfloat11)
-        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/diffusers037:/opt/tianyi/sana-video-native/720p:/opt/tianyi/video-encoder:/opt/tianyi/qwen-edit-lightning:/workspace)
         shift
         ;;
     --ltx-video-095|--wan22-unifiedreward)
@@ -4991,12 +4705,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --comfy-vantage-scail2)
-        runtime=(--device "/dev/cambricon_ipcm$card" -e TIANYI_COMFY_ROOT=/opt/tianyi/pig-encoder/comfy
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
-        shift
-        ;;
     --scail-pose-score)
         devices=()
         runtime=(-e PYTHONPATH=/opt/tianyi/liveportrait/deps:/workspace
@@ -5187,13 +4895,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/vista4d:/opt/tianyi/vista4d/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/opt/tianyi/opencv410:/workspace)
         shift
         ;;
-    --minisora)
-        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
-            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e PYTHONPATH=/opt/tianyi/minisora/src:/opt/tianyi/diffusers-036:/opt/tianyi/video-encoder:/workspace)
-        shift
-        ;;
     --memflow)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
             -e PYTHONPATH=/opt/tianyi/memflow/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/pid/deps:/workspace)
@@ -5268,15 +4969,6 @@ case "${1:-}" in
         if [ "$1" = --fastwan-qad-taehv ]; then
             runtime+=(-e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
         fi
-        shift
-        ;;
-    --fastwan-vsa)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
-            -e FASTVIDEO_VSA_TRITON=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e TRITON_CACHE_DIR=/hf-cache/triton -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/fastwan-deps:/opt/tianyi/fastwan-vsa:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
     --fastwan-qad)
@@ -5560,15 +5252,6 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-wan-int8)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
-            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
-            -e PYTHONPATH=/opt/ComfyUI-0.37:/workspace)
-        shift
-        ;;
     --comfy-ltx-convrot)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
@@ -5810,18 +5493,13 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
-    --omniweaving|--omniweaving-q5)
+    --omniweaving)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e RANK=0 -e LOCAL_RANK=0 -e WORLD_SIZE=1 -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29629
             -e GLOO_SOCKET_IFNAME=lo -e NCCL_SOCKET_IFNAME=lo -e OMP_NUM_THREADS=8
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false)
         omni=/opt/tianyi/omniweaving
-        if [ "$1" = --omniweaving-q5 ]; then
-            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-                -e PYTHONPATH="$omni-q5/deps:$omni/deps:$omni-q5:/workspace")
-        else
-            runtime+=(-e PYTHONPATH="$omni/deps:$omni:/workspace")
-        fi
+        runtime+=(-e PYTHONPATH="$omni/deps:$omni:/workspace")
         shift
         ;;
     --cogvideo-sat)
@@ -5843,14 +5521,6 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan-video-i2v/deps:/workspace
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
-        shift
-        ;;
-    --hunyuan-video15-i2v)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e RANK=0 -e WORLD_SIZE=1 -e LOCAL_RANK=0 -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29672
-            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/hunyuan-video15-i2v:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
     --hunyuan-video15)
@@ -6355,7 +6025,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --stepvideo-t2v|--stepvideo-ti2v|--lingbot-world-fast|--joyai-edit-native|--lingbot-world-v2|--lingbot-world-v2-diffusers)
+    --stepvideo-t2v|--stepvideo-ti2v|--joyai-edit-native|--lingbot-world-v2|--lingbot-world-v2-diffusers)
         visible=0,1,2,3
         if [ "$1" = --lingbot-world-v2 ]; then
             visible=0,1,2,3,4
@@ -6380,11 +6050,7 @@ case "${1:-}" in
         done
         runtime=(-e MLU_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES=
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8)
-        if [ "$1" = --lingbot-world-fast ]; then
-            runtime+=(-e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-                -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/bernini-mlx:/workspace)
-        elif [ "$1" = --joyai-edit-native ]; then
+        if [ "$1" = --joyai-edit-native ]; then
             runtime+=(-e FAST=0 -e OMP_NUM_THREADS=1
                 -e PYTHONPATH=/opt/tianyi/joyai-image:/opt/tianyi/joyai-image/src:/opt/tianyi/diffusers-036:/opt/tianyi/joyai-image-edit:/workspace)
         elif [ "$1" = --lingbot-world-v2-diffusers ]; then

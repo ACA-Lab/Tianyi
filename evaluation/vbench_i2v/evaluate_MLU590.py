@@ -58,8 +58,6 @@ def main():
         frames = 1 + 4 * (settings["sampling"]["video_length"] - 1)
     elif args.model == "ltx23_runexx_workflows":
         frames = 25
-    elif args.model == "cinemo":
-        frames = settings["sampling"]["video_length"] + 1
     elif args.model == "wan22_i2v_arcshot":
         runtime = "--vbench-i2v-gather-5d"
     elif args.model == "vbvr_wan22":

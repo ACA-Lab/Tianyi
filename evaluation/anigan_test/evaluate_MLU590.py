@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SUBSET_MODELS = ("huggan_stylegan_animeface512", "ruwwww_waifu_diffusion")
 
 
 def evaluate_subset(launcher, env):
@@ -43,14 +42,16 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("fewshot_anime_face_ddpm", *SUBSET_MODELS)
+        "--model",
+        required=True,
+        choices=("fewshot_anime_face_ddpm", "huggan_stylegan_animeface512"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "anigan-test-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     launcher = ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh"
-    if args.model in SUBSET_MODELS:
+    if args.model == "huggan_stylegan_animeface512":
         evaluate_subset(launcher, env)
         return
     for shard in range(SHARDS):

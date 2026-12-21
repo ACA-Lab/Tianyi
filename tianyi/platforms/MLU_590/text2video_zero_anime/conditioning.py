@@ -6,8 +6,8 @@ from functools import partial
 import torch
 from torch.nn import functional as F
 
-from tianyi.platforms.MLU_590.dreammat.clip import products
 from tianyi.platforms.MLU_590.ernie_image_q4_k_m.arithmetic import exp, exp2
+from tianyi.platforms.MLU_590.sd_fp16 import products
 from tianyi.platforms.MLU_590.timestep_embedding import use_timestep_embedding
 from tianyi.platforms.MLU_590.trinart_cuda_successor.clip import (
     denominator,

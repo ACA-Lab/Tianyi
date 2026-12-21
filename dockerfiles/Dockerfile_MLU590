@@ -1283,7 +1283,6 @@ root=/opt/tianyi/cosmos-predict2 \
 )
 INSTALL
 
-
 ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
 RUN <<'INSTALL'
 set -e
@@ -1315,7 +1314,6 @@ root=/opt/tianyi/seedvr2-comfy && mkdir -p "$root/bin" \
     && rm /tmp/diffbir-v1.tgz
 )
 INSTALL
-
 
 ARG MOTIONSTREAMER_REVISION=8aace3f6f5f564ae1518aa77d925ae1380070c80
 RUN root=/opt/tianyi/motionstreamer && mkdir -p "$root/deps" \
@@ -1369,7 +1367,6 @@ root=/opt/tianyi/div2k-dat \
     && ln -s /opt/tianyi/comfy-ltx/scipy /opt/tianyi/comfy-ltx/scipy.libs "$root/"
 )
 INSTALL
-
 
 ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
 RUN root=/opt/tianyi/pixnerd && mkdir -p "$root/deps" \
@@ -1430,7 +1427,6 @@ root=/opt/tianyi/multitalk && mkdir -p "$root/bin" /opt/tianyi/hdtf-syncnet \
         numpy==1.26.4 scipy==1.14.1 opencv-python-headless==4.11.0.86
 )
 INSTALL
-
 
 ARG MEISSONIC_MLU_REVISION=41338cee7c7539042fce53766036ed8a73ff70dd
 RUN root=/opt/tianyi/meissonic && mkdir -p "$root/src" \
@@ -1522,7 +1518,6 @@ root=/opt/tianyi/longcat-avatar && mkdir -p "$root/syncnet" \
 )
 INSTALL
 
-
 ARG KREA2_DIFFSYNTH_REVISION=d3936694ca81bc7f8bfc6038e4a3eb087447cfac
 RUN <<'INSTALL'
 set -e
@@ -1542,7 +1537,6 @@ root=/opt/tianyi/sam-segmentation \
         /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
 )
 INSTALL
-
 
 ARG HAIRFASTGAN_REVISION=49e98019c9243d1991c19d45764fc3340a498de2
 ARG HAIRFAST_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
@@ -1727,8 +1721,6 @@ mkdir -p "$plugin" \
 )
 INSTALL
 
-
-
 ARG SEGMOE_REVISION=5fce95320f932aeb0991c9c0c31a3be72dbf7ce8
 RUN mkdir -p /opt/tianyi/segmoe \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/segmind/segmoe/tar.gz/$SEGMOE_REVISION" \
@@ -1818,7 +1810,6 @@ rm /tmp/projected-gan.tgz
     torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
 )
 INSTALL
-
 
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/huggingnft \
@@ -3128,32 +3119,6 @@ RUN root=/opt/tianyi/meshcoder \
         networkx==3.4.2 sympy==1.13.1 typing-extensions==4.12.2 trimesh==4.5.3 setuptools==75.8.0 \
     && rm -rf /tmp/meshcoder-pytorch3d /tmp/meshcoder_MLU590.patch
 
-ARG UP2YOU_REVISION=626ed9fb63edc095ad63336c4e8887d83069c9ab
-ARG UP2YOU_KAOLIN_REVISION=06ffb7d955ca26b608c60a9e862327c56b226921
-RUN --mount=type=bind,source=up2you-dinov2.patch,target=/tmp/up2you-dinov2.patch \
-    --mount=type=bind,source=up2you_MLU590.patch,target=/tmp/up2you_MLU590.patch \
-    --mount=type=bind,source=up2you_MLU590.cpp,target=/tmp/up2you_MLU590.cpp \
-    root=/opt/tianyi/up2you && source="UP2You-$UP2YOU_REVISION" \
-    && mkdir -p "$root/deps" /tmp/kaolin \
-    && curl -fsSL --retry 3 "https://codeload.github.com/zcai0612/UP2You/tar.gz/$UP2YOU_REVISION" \
-        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference_low_gpu.py" \
-            "$source/up2you" "$source/core" "$source/thirdparties" \
-    && cp -r /opt/tianyi/meshcoder/deps/pytorch3d "$root/deps/" \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/up2you-dinov2.patch \
-    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/up2you_MLU590.patch \
-    && g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -fPIC -shared /tmp/up2you_MLU590.cpp -o "$root/raster.so" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIAGameWorks/kaolin/tar.gz/$UP2YOU_KAOLIN_REVISION" \
-        | tar xz -C /tmp/kaolin --strip-components=1 \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /tmp/kaolin-build Cython==3.0.12 \
-    && PYTHONPATH=/tmp/kaolin-build:/opt/tianyi/hunyuan3d2/deps IGNORE_TORCH_VER=1 FORCE_CUDA=0 MAX_JOBS=2 \
-        "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" /tmp/kaolin \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        peft==0.17.1 kiui==0.2.3 warp-lang==1.9.1 kornia==0.7.4 kornia-rs==0.1.14 smplx==0.1.28 \
-        imageio==2.37.4 imageio-ffmpeg==0.6.0 matplotlib==3.10.9 timm==1.0.12 tifffile==2025.3.30 \
-        rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 objprint==0.3.0 varname==0.14.0 \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/score" Pillow==11.3.0 trimesh==4.5.3 \
-    && rm -rf /tmp/kaolin /tmp/kaolin-build
-
 ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
 RUN root=/opt/tianyi/instantir \
     && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \
@@ -3993,20 +3958,7 @@ RUN . /tmp/video-sources.env \
     && echo "99545f093b36c16297ad182ce18a5dce2ebc98bb611f5e8dfa2dce431ba39ce2  $root/taehv.py" | sha256sum -c - \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taehv/$TAEHV_REVISION/LICENSE" -o "$root/LICENSE.taehv"
 
-RUN --mount=type=bind,source=fastwan-vsa_MLU590.patch,target=/tmp/fastwan-vsa_MLU590.patch \
-    . /tmp/video-sources.env \
-    && root=/opt/tianyi/fastwan-vsa && mkdir -p "$root/fastvideo_kernel/triton_kernels" \
-    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
-        "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_VSA_REVISION" -o /tmp/fastwan-vsa.tar.gz \
-    && source="FastVideo-$FASTWAN_VSA_REVISION" \
-    && tar -xzf /tmp/fastwan-vsa.tar.gz --strip-components=1 -C "$root" "$source/fastvideo" "$source/LICENSE" \
-    && kernel="$source/fastvideo-kernel/python/fastvideo_kernel" \
-    && tar -xzf /tmp/fastwan-vsa.tar.gz --strip-components=3 -C "$root" \
-        "$kernel/block_sparse_attn.py" "$kernel/triton_kernels/block_sparse_attn_triton.py" \
-        "$kernel/triton_kernels/fused_compress_topk.py" "$kernel/triton_kernels/index.py" \
-    && rm /tmp/fastwan-vsa.tar.gz \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/fastwan-vsa_MLU590.patch \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastwan-deps \
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastwan-deps \
         accelerate==1.15.0 antlr4-python3-runtime==4.9.3 av==14.2.0 cloudpickle==3.1.2 \
         diffusers==0.36.0 easydict==1.13 ftfy==6.3.1 omegaconf==2.3.1 peft==0.21.0 \
         remote-pdb==2.1.0 sentencepiece==0.2.2 tokenizers==0.21.4 transformers==4.51.3 wcwidth==0.8.3
@@ -4922,12 +4874,6 @@ RUN --mount=type=bind,source=lingbot-comfy_MLU590.patch,target=/tmp/lingbot-comf
     && cp /usr/share/common-licenses/Apache-2.0 "$nodes/LICENSE-LINGBOT-VIDEO.txt" \
     && patch --fuzz=0 -d "$nodes" -p1 < /tmp/lingbot-comfy_MLU590.patch
 
-RUN --mount=type=bind,source=lingbot-gguf_MLU590.patch,target=/tmp/lingbot-gguf.patch \
-    root=/opt/tianyi/lingbot-gguf \
-    && cp -a /opt/tianyi/lingbot-comfy "$root" \
-    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$root/ComfyUI-GGUF" \
-    && patch --fuzz=0 -d "$root/ComfyUI_Rebels_LingBot" -p1 < /tmp/lingbot-gguf.patch
-
 ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
 RUN --mount=type=bind,source=memflow_MLU590.patch,target=/tmp/memflow_MLU590.patch \
     root=/opt/tianyi/memflow \
@@ -5375,18 +5321,12 @@ RUN --mount=type=bind,source=moviigen_MLU590.patch,target=/tmp/moviigen.patch \
     && rm /tmp/moviigen.tgz
 
 ARG OMNIWEAVING_REVISION=8a741ab251939eff1f0ee25f3de59fbf7b8ac3fe
-RUN --mount=type=bind,source=omniweaving_q5_MLU590.patch,target=/tmp/omniweaving-q5.patch \
-    --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.patch \
+RUN --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.patch \
     root=/opt/tianyi/omniweaving && source="OmniWeaving-$OMNIWEAVING_REVISION" && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/Tencent-Hunyuan/OmniWeaving/tar.gz/$OMNIWEAVING_REVISION" -o /tmp/omniweaving.tgz \
     && echo 'a1e7b31f1de8adb63276e3e9ac624e89f21f81d50f8364237972bbb06f6bfc01  /tmp/omniweaving.tgz' | sha256sum -c - \
     && tar -xzf /tmp/omniweaving.tgz -C "$root" --strip-components=1 \
         "$source/hyvideo" "$source/generate.py" "$source/License.txt" "$source/Notice.txt" \
-    && cp -a "$root" "$root-q5" \
-    && patch --fuzz=0 -p1 -d "$root-q5" < /tmp/omniweaving-q5.patch \
-    && mkdir "$root-q5/deps" \
-    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/fastmochi-nf4/huggingface_hub* \
-        /opt/tianyi/fastmochi-nf4/peft* "$root-q5/deps/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/omniweaving.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.57.1 diffusers==0.36.0 peft==0.17.0 huggingface-hub==0.34.0 loguru==0.7.3 \
@@ -5394,18 +5334,8 @@ RUN --mount=type=bind,source=omniweaving_q5_MLU590.patch,target=/tmp/omniweaving
         pillow==12.3.0 einops==0.8.2 safetensors==0.8.0 tokenizers==0.22.1 accelerate==1.15.0 opencv-python==4.11.0.86 \
     && rm /tmp/omniweaving.tgz
 
-ARG FD_LOSS_REVISION=5c03b8112fec8b9432631e4ce053c0d918cc24bc
-RUN root=/opt/tianyi/fd-loss && source="FD-Loss-$FD_LOSS_REVISION" && mkdir -p "$root" \
-    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" -o /tmp/fd-loss.tgz \
-    && echo '61b4b2492d37278ef207c9b07d105758e1b91dc929d30492e2a1f759d2f890d0  /tmp/fd-loss.tgz' | sha256sum -c - \
-    && tar -xzf /tmp/fd-loss.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models/commons.py" \
-        "$source/models/denoiser_jit.py" "$source/models/jit.py" "$source/utils/sampling_util.py" \
-    && touch "$root/models/__init__.py" "$root/utils/__init__.py" \
-    && sed -i 's/"cuda"/"mlu"/g' "$root/utils/sampling_util.py" \
-    && rm /tmp/fd-loss.tgz
-
 ARG INT8_FAST_REVISION=48a88b2fde88e986c6444fa1f51589b6089d04f3
-COPY ltx23-convrot_MLU590.patch wan22-int8_MLU590.patch /tmp/
+COPY ltx23-convrot_MLU590.patch /tmp/
 RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir -p "$nodes" \
     && cp -a /opt/ComfyUI-0.37 "$root/ComfyUI" \
     && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/nodes/LTXVideo" \
@@ -5414,26 +5344,8 @@ RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir
     && echo 'c8cec62c9a133b6ac0d63bdbb73592b6d8f0beab85b483e9e20aef268a62ffa1  /tmp/int8-fast.tgz' | sha256sum -c - \
     && tar -xzf /tmp/int8-fast.tgz --strip-components=1 -C "$nodes" --wildcards --no-wildcards-match-slash '*/LICENSE' '*/*.py' '*/js' \
     && sed -i 's/\r$//' "$nodes/int8_quant.py" \
-    && wan=/opt/tianyi/wan-int8/nodes/ComfyUI_INT8_Fast && mkdir -p "$wan" && cp -a "$nodes/." "$wan/" \
-    && patch --fuzz=0 -d "$wan" -p1 < /tmp/wan22-int8_MLU590.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx23-convrot_MLU590.patch \
     && rm /tmp/int8-fast.tgz
-
-ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
-RUN --mount=type=bind,source=lingbot-fast-optional-camera.patch,target=/tmp/camera.patch \
-    --mount=type=bind,source=lingbot-fast_MLU590.patch,target=/tmp/fast.patch \
-    root=/opt/tianyi/lingbot-world \
-    && git init -q "$root" \
-    && git -C "$root" config http.version HTTP/1.1 \
-    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world.git \
-    && git -C "$root" config extensions.partialClone origin \
-    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt \
-    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_REVISION" \
-    && git -C "$root" checkout -q --detach FETCH_HEAD \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/camera.patch \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast.patch \
-    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" easydict==1.13 \
-    && rm -rf "$root/.git"
 
 ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
 RUN "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lingbot-nf4 \
@@ -5782,24 +5694,6 @@ RUN root=/opt/tianyi/flexiact \
     done \
     && sed -i '/^from decord import VideoReader, cpu/d; /vr = VideoReader/i\    from decord import VideoReader, cpu' "$root/scripts/utils.py"
 
-ARG KANDINSKY_5_REVISION=3a74261b957df0446c1969c5cedf8bbb07969ac2
-RUN root=/opt/tianyi/kandinsky-5 \
-    && source="Kandinsky-5-$KANDINSKY_5_REVISION" \
-    && mkdir -p "$root" \
-    && curl -fsSL "https://codeload.github.com/ai-forever/Kandinsky-5/tar.gz/$KANDINSKY_5_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/kandinsky" \
-          "$source/configs/k5_lite_i2v_5s_sft_sd.yaml" \
-    && cd "$root/kandinsky" \
-    && sed -i -e 's/\r$//' -e '/@torch.compile(/d' -e '/self.model = torch.compile(/d' \
-        -e 's/torch\.cuda\./torch.mlu./g' -e 's/device="cuda"/device="mlu"/g' \
-        -e 's/device_type="cuda"/device_type="mlu"/g' \
-        generation_utils.py i2v_pipeline.py utils.py models/attention.py models/dit.py models/nn.py models/text_embedders.py models/utils.py models/vae.py \
-    && sed -i 's/torch.backends.cuda.matmul/torch.backends.mlu.matmul/; /torch.backends.mlu.matmul.allow_tf32/a torch.backends.cnnl.allow_tf32 = True' models/vae.py \
-    && sed -i -e '/^def generate_sample_i2v(/,$ { /g = torch.Generator/,/img = torch.randn/c\    from tianyi.platforms.MLU_590.kandinsky_5_i2v_lite_5s.noise import initial\n    img = initial(seed, (bs * duration, height, width, dim), device)' -e '}' generation_utils.py \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        diffusers==0.37.1 transformers==4.57.1 tokenizers==0.22.2 peft==0.20.0 \
-        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
-
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/ctm && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 "https://codeload.github.com/sony/ctm/tar.gz/$SONY_CTM_REVISION" \
@@ -5807,18 +5701,6 @@ RUN . /tmp/model-sources.env \
     && sed -i 's/assert qkv.is_cuda$/assert qkv.device.type == "mlu"/' "$root/code/cm/unet.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3
-
-ARG WAN_ALPHA_REVISION=58044108cd4b9896c41d6149f0f2e7195feec166
-COPY wan-alpha-v2-mlu590.patch /tmp/
-RUN set -eu; root=/opt/tianyi/wan-alpha-v2; source="Wan-Alpha-$WAN_ALPHA_REVISION"; \
-    mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$WAN_ALPHA_REVISION" \
-        | tar -xz --strip-components=1 -C "$root" "$source/wan" "$source/LICENSE" \
-    && sed -i 's/[[:space:]]*$//' "$root/wan/modules/vae.py" "$root/wan/text2video_dora_lightx2v.py" \
-    && patch -p1 --fuzz=0 -d "$root" < /tmp/wan-alpha-v2-mlu590.patch \
-    && rm /tmp/wan-alpha-v2-mlu590.patch \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        diffusers==0.31.0 numpy==1.26.4 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13
 
 RUN root=/opt/tianyi/handpose \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
@@ -5969,14 +5851,6 @@ RUN --mount=type=bind,source=ernie-image_MLU590,target=/tmp/ernie-ops \
     && for kernel in mma8 gemv kv; do \
         /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 "$kernel.mlu" -o "$root/$kernel.so" -lcnrt || exit 1; \
     done
-
-RUN --mount=type=bind,source=dreammat-unipc_MLU590.patch,target=/tmp/dreammat-unipc.patch \
-    root=/opt/tianyi/dreammat \
-    && mkdir -p "$root" \
-    && curl -fsSL --retry 3 https://raw.githubusercontent.com/huggingface/diffusers/v0.30.3/src/diffusers/schedulers/scheduling_unipc_multistep.py \
-        -o "$root/dreammat_unipc.py" \
-    && echo "3d420d56b70a6b6cf1a2293cbed9d41dd9c51f1ba72cefcac5ef0ef3c0fce9a7  $root/dreammat_unipc.py" | sha256sum -c - \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/dreammat-unipc.patch
 
 ARG SCULPT4D_REVISION=af98626378c9d4a9a59bd683c474e00bf8e8f61e
 RUN --mount=type=bind,source=sculpt4d_MLU590.patch,target=/tmp/sculpt4d.patch \
@@ -6662,17 +6536,6 @@ RUN --mount=type=bind,source=linum-v2-decode-offload.patch,target=/tmp/linum-off
         av==15.0.0 diffusers==0.36.0 peft==0.17.1 transformers==4.51.3 tokenizers==0.21.4 \
         numpy==1.26.4 sentencepiece==0.2.0 einops==0.8.2 safetensors==0.8.0 huggingface-hub==0.36.2
 
-RUN --mount=type=bind,source=video-sources.env,target=/tmp/dfloat11.env \
-    --mount=type=bind,source=dfloat11_MLU590.patch,target=/tmp/dfloat11.patch \
-    --mount=type=bind,source=dfloat11_MLU590.mlu,target=/tmp/dfloat11.mlu \
-    . /tmp/dfloat11.env \
-    && root=/opt/tianyi/dfloat11 && mkdir -p "$root" \
-    && curl -fsSL "https://codeload.github.com/LeanModels/DFloat11/tar.gz/$DFLOAT11_REVISION" \
-        | tar xz -C "$root" --strip-components=1 --wildcards '*/dfloat11' '*/LICENSE' \
-    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/dfloat11.patch \
-    && /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 /tmp/dfloat11.mlu -o "$root/decoder.so" -lcnrt \
-    && ln -s /opt/tianyi/memflow/deps/peft* "$root/" \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" dahuffman==0.4.2
 ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
 RUN --mount=type=bind,source=lingbot-world-comfy_MLU590.patch,target=/tmp/lingbot-world-comfy.patch \
     root=/opt/tianyi/lingbot-world-comfy \

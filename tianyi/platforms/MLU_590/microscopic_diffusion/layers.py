@@ -5,7 +5,7 @@ from functools import partial
 import torch
 from torch.nn import functional as F
 
-from tianyi.platforms.MLU_590.dreammat.layers import convolution
+from tianyi.platforms.MLU_590.sd_fp16 import convolution
 from tianyi.platforms.MLU_590.trinart_cuda_successor.infer import group_norm
 
 

@@ -5,8 +5,7 @@ from functools import wraps
 import comfy.model_management as management
 from comfy.model_base import LTXAV
 
-from tianyi.platforms.MLU_590.ltx23_claymation.lora import install_lora
-
+from .lora import install_lora
 from .style import NODE_CLASS_MAPPINGS as NODE_CLASS_MAPPINGS
 from .style import install_bf16_rms_norm, install_sampler
 
