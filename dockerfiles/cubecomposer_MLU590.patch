@@ -1,0 +1,316 @@
+--- a/dataset/odv360.py
++++ b/dataset/odv360.py
+@@ -81,5 +81,5 @@
+                 frames.append(frame)
+             except Exception as e:
+-                print(f"Warning: could not load frame {frame_path}: {e}")
++                raise RuntimeError(f"input read failed: {frame_path}") from e
+                 break
+
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -27,5 +27,5 @@
+
+ def flash_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_heads: int, compatibility_mode=False):
+-    if compatibility_mode:
++    if compatibility_mode or q.device.type == "mlu":
+         q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+         k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+@@ -67,8 +67,10 @@
+
+ def sinusoidal_embedding_1d(dim, position):
++    target = position.device
++    position = position.cpu()
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
++    return x.to(position.dtype).to(target)
+
+
+@@ -86,14 +88,18 @@
+                    [: (dim // 2)].double() / dim))
+     freqs = torch.outer(torch.arange(end, device=freqs.device), freqs)
+-    freqs_cis = torch.polar(torch.ones_like(freqs), freqs)  # complex64
++    freqs_cis = torch.polar(torch.ones_like(freqs), freqs)  # complex128 (double phase)
+     return freqs_cis
+
+
++from tianyi.platforms.MLU_590.wan_rotary_stream import streamed_rotation
++
++rotate = streamed_rotation()
++
++
+ def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    length = x.shape[1]
++    rows = min(2048, max(512, ((length + 511) // 512) * 128))
++    heads = x.unflatten(-1, (num_heads, -1)).contiguous()
++    return rotate(heads, freqs, rows).flatten(2)
+
+
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -1,2 +1,3 @@
++from tianyi.platforms.MLU_590.cubecomposer.prompt_cache import cache_prompt
+ import torch, warnings, glob, os, types
+ import numpy as np
+@@ -536,4 +537,5 @@
+         )
+
++    @cache_prompt
+     def process(self, pipe: WanVideoPipeline, prompt, positive) -> dict:
+         pipe.load_models_to_device(self.onload_model_names)
+--- a/diffsynth/utils/__init__.py
++++ b/diffsynth/utils/__init__.py
+@@ -103,5 +103,5 @@
+                     else:
+                         model.cpu()
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             # onload models
+             for name, model in self.named_children():
+@@ -129,5 +129,5 @@
+
+     def get_vram(self):
+-        return torch.cuda.mem_get_info(self.device)[1] / (1024 ** 3)
++        return torch.mlu.mem_get_info(self.device)[1] / (1024 ** 3)
+
+
+--- a/diffsynth/vram_management/layers.py
++++ b/diffsynth/vram_management/layers.py
+@@ -14,5 +14,5 @@
+
+     def check_free_vram(self):
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
++        gpu_mem_state = torch.mlu.mem_get_info(self.computation_device)
+         used_memory = (gpu_mem_state[1] - gpu_mem_state[0]) / (1024 ** 3)
+         return used_memory < self.vram_limit
+--- a/equilib/cube2equi/torch.py
++++ b/equilib/cube2equi/torch.py
+@@ -289,5 +289,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as horizon
+-    if horizon.device.type == "cuda":
++    if horizon.device.type == "mlu":
+         dtype = torch.float32 if horizon_dtype == torch.uint8 else horizon_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -322,5 +322,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = horizon_device
+-    if horizon.device.type == "cuda" and dtype == torch.float16:
++    if horizon.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+--- a/equilib/equi2cube/torch.py
++++ b/equilib/equi2cube/torch.py
+@@ -161,5 +161,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as equi
+-    if equi.device.type == "cuda":
++    if equi.device.type == "mlu":
+         dtype = torch.float32 if equi_dtype == torch.uint8 else equi_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -194,5 +194,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = equi.device
+-    if equi.device.type == "cuda" and dtype == torch.float16:
++    if equi.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+--- a/equilib/equi2equi/torch.py
++++ b/equilib/equi2equi/torch.py
+@@ -109,5 +109,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as equi
+-    if src.device.type == "cuda":
++    if src.device.type == "mlu":
+         dtype = torch.float32 if src_dtype == torch.uint8 else src_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -153,5 +153,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = torch.device("cpu")
+-    if src.device.type == "cuda" and dtype == torch.float16:
++    if src.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+--- a/equilib/equi2pers/torch.py
++++ b/equilib/equi2pers/torch.py
+@@ -157,5 +157,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as equi
+-    if equi.device.type == "cuda":
++    if equi.device.type == "mlu":
+         dtype = torch.float32 if equi_dtype == torch.uint8 else equi_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -190,5 +190,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = equi.device
+-    if equi.device.type == "cuda" and dtype == torch.float16:
++    if equi.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+@@ -295,5 +295,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as equi
+-    if equi.device.type == "cuda":
++    if equi.device.type == "mlu":
+         dtype = torch.float32 if equi_dtype == torch.uint8 else equi_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -314,5 +314,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = equi.device
+-    if equi.device.type == "cuda" and dtype == torch.float16:
++    if equi.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+--- a/equilib/pers2equi/torch.py
++++ b/equilib/pers2equi/torch.py
+@@ -148,5 +148,5 @@
+     # and float is in range of 0.0-1.0; later we will refine it
+     # NOTE: for the sake of consistency, we will try to use the same dtype as pers
+-    if pers.device.type == "cuda":
++    if pers.device.type == "mlu":
+         dtype = torch.float32 if pers_dtype == torch.uint8 else pers_dtype
+         assert dtype in (torch.float16, torch.float32, torch.float64), (
+@@ -181,5 +181,5 @@
+     # I need to benchmark performance of it when grid is created on cuda
+     tmp_device = torch.device("cpu")
+-    if pers.device.type == "cuda" and dtype == torch.float16:
++    if pers.device.type == "mlu" and dtype == torch.float16:
+         tmp_dtype = torch.float32
+     else:
+--- a/equilib/torch_utils/func.py
++++ b/equilib/torch_utils/func.py
+@@ -12,3 +12,3 @@
+ def get_device(a: torch.Tensor) -> torch.device:
+     """Get device of a Tensor"""
+-    return torch.device(a.get_device() if a.get_device() >= 0 else "cpu")
++    return a.device
+--- a/models/panorama.py
++++ b/models/panorama.py
+@@ -355,5 +355,5 @@
+                 'yaw': math.radians(yaw_deg),
+             }
+-            with torch.autocast(device_type="cuda", dtype=torch.float32):
++            with torch.autocast(device_type="mlu", enabled=False):
+                 pers_img, mask = equi2pers(equi=video[i], rots=rots)
+                 # blur the mask and apply threshold to remove high-frequency pattern artifacts
+@@ -414,5 +414,5 @@
+
+             # Convert perspective frame to equirectangular
+-            with torch.autocast(device_type="cuda", dtype=torch.float32):
++            with torch.autocast(device_type="mlu", enabled=False):
+                 equi_frame = pers2equi(pers=pers_video[i], rots=rots, fov_x=fov_x)
+                 pers_mask_frame = torch.ones(
+--- a/models/panorama_pipeline.py
++++ b/models/panorama_pipeline.py
+@@ -392,5 +392,5 @@
+             if dit_checkpoint_path.endswith(".safetensors"):
+                 logging.info(f"Loading DIT checkpoint from {dit_checkpoint_path} to {device} as safetensors...")
+-                pipe.dit.load_state_dict(load_file(dit_checkpoint_path, device=device), strict=False)
++                pipe.dit.load_state_dict(load_file(dit_checkpoint_path, device="cpu"), strict=False)
+             else:
+                 logging.info(f"Loading DIT checkpoint from {dit_checkpoint_path} to {device} as bin...")
+@@ -1290,5 +1290,5 @@
+     assert w_ctx == context_pos_embs.shape[2], f"[model_fn_wan_video] w_ctx({w_ctx}) should be equal to context_pos_embs.shape[2]({context_pos_embs.shape[2]})"
+     context_embs = rearrange(context_embs, 'b c f h w -> b (f h w) c').contiguous()
+-    context_pos_embs = rearrange(context_pos_embs, 'f h w d -> (f h w) 1 d').contiguous().to(context_latents.device)
++    context_pos_embs = rearrange(context_pos_embs, 'f h w d -> (f h w) 1 d').contiguous().cpu()
+     return context_embs, context_pos_embs, (f_ctx, h_ctx, w_ctx)
+
+@@ -1322,5 +1322,5 @@
+     **kwargs,
+ ):
+-    dit.freqs = dit.freqs[0].to(latents.device), dit.freqs[1].to(latents.device), dit.freqs[2].to(latents.device)
++    dit.freqs = tuple(t.cpu() for t in dit.freqs)
+     if sliding_window_size is not None and sliding_window_stride is not None:
+         model_kwargs = dict(
+@@ -1399,5 +1399,5 @@
+     x, (f, h, w) = dit.patchify(x, control_camera_latents_input)
+     x_grid_size = (f, h, w)
+-    freqs = rearrange(current_face_pos_embs, 'f h w d -> (f h w) 1 d').contiguous().to(x.device)
++    freqs = rearrange(current_face_pos_embs, 'f h w d -> (f h w) 1 d').contiguous().cpu()
+     context_grid_size = None
+     last_fragment_grid_size = None
+--- a/run.py
++++ b/run.py
+@@ -174,5 +174,5 @@
+     pipeline_args = {
+         'torch_dtype': torch.bfloat16,
+-        'device': "cuda",
++        'device': "mlu:0",
+         'model_configs': model_configs,
+         # Use the exact local Wan2.2 files; avoid upstream aliasing T5/VAE to a Wan2.1 repo.
+@@ -222,12 +222,13 @@
+
+     # Create preprocessor (follow pipeline device)
+-    preprocessor_device = getattr(pipe, "device", "cuda")
++    preprocessor_device = getattr(pipe, "device", "mlu:0")
+     preprocessor = CudaPreprocessor(device=preprocessor_device)
+
+     results = []
+
+-    for idx, data in enumerate(tqdm(dataloader, desc="Running test inference")):
++    for idx, data in zip(test_dataset.indices, tqdm(dataloader, desc="Running test inference"), strict=True):
+         # If fixed trajectory definitions are provided, use per-sample seed (if any)
+         # so that random trajectory generation becomes reproducible for each sample.
++        pipe.prompt_cache = {}
+         current_traj = None
+         if trajectories is not None:
+@@ -241,6 +242,6 @@
+             np.random.seed(seed)
+             torch.manual_seed(seed)
+-            if torch.cuda.is_available():
+-                torch.cuda.manual_seed_all(seed)
++            if torch.mlu.is_available():
++                torch.mlu.manual_seed_all(seed)
+         print(f"\n--- Processing sample {idx} ---")
+
+@@ -364,17 +365,8 @@
+         except Exception as e:
+             print(f"✗ Sample {idx} failed with error: {e}")
+-            import traceback
+-            traceback.print_exc()
+-
+-            results.append({
+-                'sample_idx': idx,
+-                'video_id': video_id,
+-                'num_frames': num_frames,
+-                'success': False,
+-                'error': str(e)
+-            })
++            raise
+
+     # Save summary results
+-    with open(os.path.join(output_dir, "test_results.json"), 'w') as f:
++    with open(os.path.join(output_dir, f"test_results_{test_dataset.indices[0]}.json"), 'w') as f:
+         json.dump(results, f, indent=2)
+
+@@ -439,5 +431,5 @@
+     parser.add_argument("--save_video_format", type=str, default="mp4", choices=["mp4", "frames"],
+                        help="Video save format (mp4 or frames)")
+-    parser.add_argument("--device", type=str, default="cuda",
++    parser.add_argument("--device", type=str, default="mlu:0",
+                        help="Device to run inference on")
+     parser.add_argument(
+@@ -465,5 +457,9 @@
+     )
+
++    parser.add_argument("--shard", type=int, default=0)
++    parser.add_argument("--shards", type=int, default=1)
+     args = parser.parse_args()
++    if not 0 <= args.shard < args.shards:
++        parser.error("Invalid shard index")
+
+     # Resolve args.json and checkpoint, potentially downloading from HF.
+@@ -552,4 +548,5 @@
+
+     print(f"\nRunning test inference...")
++    test_dataset.indices = test_dataset.indices[args.shard::args.shards]
+     run_test(
+         pipe=pipe,
