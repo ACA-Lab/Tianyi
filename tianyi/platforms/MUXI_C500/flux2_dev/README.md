@@ -14,8 +14,18 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_dev/run.s
 
 ## Evaluation
 
+Generate the 50 ImgEdit outputs on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_dev
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_dev --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_dev --phase generate
+```
+
+Share or copy `outputs/flux2_dev/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_dev --phase score --a100-judge
 ```
 
 The accepted C500 run scored **0.802** on the same 50 samples as A100, which scored **0.774**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
