@@ -415,6 +415,7 @@ def main(
             "qwen_edit_flat_log_color",
             "flux2_klein_base_9b_nvfp4_edit",
             "fibo_edit_rmbg",
+            "umo_omnigen2",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
