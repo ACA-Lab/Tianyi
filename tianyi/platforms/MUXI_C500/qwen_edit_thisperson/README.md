@@ -16,6 +16,16 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_thisp
 
 ImgEdit uses 50 source images and editing instructions on both platforms. In the acceptance runs, the same judge scored the C500 images **3.64/5** and the A100 images **3.50/5**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
 
+Prepare the ImgEdit inputs and generate 50 images on C500.
+
 ```sh
-python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson --phase generate
+```
+
+Share or copy `outputs/qwen_edit_thisperson/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson --phase score --a100-judge
 ```
