@@ -2135,3 +2135,13 @@ checks the frame count and reports the mean of 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_720p
 ```
+
+### SHINE SHUTTLE V1 on MetaX C500
+
+[SHINE SHUTTLE](../../tianyi/platforms/MUXI_C500/shine_shuttle_v1/README.md)
+uses the 15 VBench prompts to generate 49-frame clips at 848 × 480.
+The evaluator scores all 16 dimensions on CPU and reports their mean.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model shine_shuttle_v1
+```
