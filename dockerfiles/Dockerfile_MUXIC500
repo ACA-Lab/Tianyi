@@ -6108,3 +6108,12 @@ RUN projection=/opt/tianyi/erp-projection \
         | tar -xz -C "$projection" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
     && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_CUTOUT_REVISION" \
         | tar -xz -C "$plugin" --strip-components=1
+
+ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16
+RUN root=/opt/tianyi/ditto \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EzioBy/Ditto/tar.gz/$DITTO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.29.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ffmpeg-python==0.2.0 future==1.0.0 \
+        ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1 sentencepiece==0.2.0
