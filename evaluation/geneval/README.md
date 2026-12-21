@@ -1682,7 +1682,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_vector_jour
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v4_0_novae
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nsfw_uncensored
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
