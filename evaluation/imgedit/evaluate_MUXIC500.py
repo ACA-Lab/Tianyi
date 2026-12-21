@@ -405,6 +405,7 @@ def main(
             "klein_blueprint_wireframe",
             "isometric_game_assets_kontext_lora",
             "lbm_relighting",
+            "lcm_lora_sd15",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
