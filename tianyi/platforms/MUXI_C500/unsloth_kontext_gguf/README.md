@@ -14,8 +14,18 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/unsloth_kontext
 
 ## Evaluation
 
+Prepare the ImgEdit inputs and generate 50 images on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_kontext_gguf
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_kontext_gguf --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_kontext_gguf --phase generate
+```
+
+Share or copy `outputs/unsloth_kontext_gguf/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_kontext_gguf --phase score --a100-judge
 ```
 
 The accepted C500 run scored **0.698** on the same 50 samples as A100, which scored **0.692**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
