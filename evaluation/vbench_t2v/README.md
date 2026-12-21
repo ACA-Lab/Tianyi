@@ -1206,6 +1206,17 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_pixar_toon \
   --score-only --output-dir "$A100_OUTPUT"
 ```
 
+[LTX-2.3 Soft Enhance on C500](../../tianyi/platforms/MUXI_C500/ltx23_soft_enhance/README.md)
+uses the 15 fixed prompts and seeds 42–56. Prepare the sampler table in
+the inference guide first. Each clip has 17 frames at 576 × 320 and 24 fps.
+The CPU scorer averages 16 dimensions. When GRiT detects no target object,
+the color score is zero. The macro mean was 0.583048 on C500 and 0.583035
+on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_soft_enhance
+```
+
 [LTX-2.3 Post-Apocalyptic on C500](../../tianyi/platforms/MUXI_C500/ltx23_post_apocalyptic/README.md)
 generates 15 clips with seeds 42–56. Each clip uses the A100 workflow's
 17 frames at 576 × 320 and 24 fps. Scoring runs on the CPU across all

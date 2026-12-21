@@ -99,6 +99,7 @@ FRAMES = {
     "ltx23_mlx_fp16_cuda": 49,
     "ltx23_mlx_q4_cuda": 121,
     "ltx23_pixar_toon": 17,
+    "ltx23_soft_enhance": 17,
     "ltx23_post_apocalyptic": 17,
     "ltx23_quants": 121,
     "ltx23_transition_lora": 25,
@@ -499,6 +500,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "ltx23_fantasy_realism",
         "ltx23_mlx_fp16_cuda",
         "ltx23_pixar_toon",
+        "ltx23_soft_enhance",
         "ltx23_post_apocalyptic",
         "ltx23_quants",
         "ltx23_transition_lora",
@@ -679,6 +681,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "ltx2_fluid_burst",
             "ltx_video_097_dev",
             "scrappy_pixar_toon",
+            "ltx23_soft_enhance",
             "sulphur_2_distilled_fp8",
         }:
             for line in (output / "requests.jsonl").read_text().splitlines():
