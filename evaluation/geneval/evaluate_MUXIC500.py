@@ -124,6 +124,7 @@ def main():
             "trinart_stable_diffusion_v2",
             "triphaze_c",
             "grapefruit_v3_1",
+            "graphic_novel_illustration",
             "emoji_diffusion",
             "any_pastel",
             "sakura_mix_v4",
