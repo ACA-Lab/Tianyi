@@ -5379,3 +5379,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_kawai_diffusion \
 
 GenEval scored the A100 images at 0.6875 and the C500 images at 0.71875.
 The relative difference was 4.55%.
+
+## Miorine Rembran LoRA on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/ikuseiso_miorine_lora/README.md)
+loads the Miorine adapter from ikuseiso’s collection. It uses the same
+100 prompts, CPU seeds 42–141, 50 PNDM steps and guidance 7.5 as A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ikuseiso_miorine_lora
+```
+
+GenEval averaged the two category accuracies. The overall score was
+0.6000 on C500 and 0.6250 on A100.
