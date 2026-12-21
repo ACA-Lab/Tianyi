@@ -5332,3 +5332,14 @@ The mean of the two accuracies was 0.225 on C500 and 0.21875 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_nf4
 ```
+
+### Ideogram 4 Unconditional LoRA on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ideogram_4_unconditional_lora/README.md#inference)
+for the base model, adapter and sampling table. The first 100 prompts use
+seeds 42–141, 50 steps and guidance 7.5 at 512 × 512. GenEval scores the
+images on CPU and averages the single-object and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_unconditional_lora
+```

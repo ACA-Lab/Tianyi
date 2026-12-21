@@ -72,3 +72,9 @@
 +    attend = getattr(self, "attention", F.scaled_dot_product_attention)
 +    out = attend(q, k, v, attn_mask=attn_mask)
      out = out.transpose(1, 2).reshape(batch_size, seq_len, self.hidden_size)
+--- a/src/ideogram4/pipeline_ideogram4.py
++++ b/src/ideogram4/pipeline_ideogram4.py
+@@ -594 +594,2 @@
+-    z = torch.randn(  # type: ignore[call-overload]
++    randn = getattr(self, "randn", torch.randn)
++    z = randn(

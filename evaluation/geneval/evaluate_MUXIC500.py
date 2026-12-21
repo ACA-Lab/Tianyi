@@ -57,6 +57,7 @@ def main():
             "ideogram_4_arcane_lora",
             "ideogram_4_fp8",
             "ideogram_4_nf4",
+            "ideogram_4_unconditional_lora",
             "a_certainty",
             "ab4_5",
             "absolute_reality_v1_8_1",
