@@ -73,7 +73,10 @@ def run(
         prepare_workspace(
             work, config["models"], custom_nodes=config.get("custom_nodes")
         )
-        if audio := config.get("reference_audio"):
+        audio = config.get("reference_audio")
+        if isinstance(audio, str):
+            (work / "input" / audio).symlink_to(model / audio)
+        elif audio:
             from torch.hub import download_url_to_file
 
             download_url_to_file(
