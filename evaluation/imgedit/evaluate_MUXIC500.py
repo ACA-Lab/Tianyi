@@ -408,6 +408,7 @@ def main(
             "lcm_lora_sd15",
             "instructir",
             "flux2_klein_9b_mannequin",
+            "qwen_edit_insubject",
             "nvidia_harmonizer",
             "deepgen_image_edit",
             "sd15_diffusers_img2img",
