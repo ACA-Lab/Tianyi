@@ -1666,7 +1666,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hyper_sdxl_8step_cfg
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pcm_sdxl_normalcfg_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_little_tinies
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_refiner_0_9
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model easyfluff_v11_1
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
