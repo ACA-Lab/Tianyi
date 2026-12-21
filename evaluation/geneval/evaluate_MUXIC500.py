@@ -565,6 +565,7 @@ def main():
             "phantasma_anime",
             "photorealistic_fuen_v1",
             "plat_diffusion",
+            "pixart_sigma_900m",
             "pixart_sigma_sdxlvae_t5",
             "pixart_sigma_xl_2_1024_ms",
             "pixelcascade128",

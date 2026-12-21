@@ -5360,3 +5360,13 @@ images on CPU and averages the single-object and two-object accuracies.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_unconditional_lora
 ```
+
+### PixArt-Sigma 900M on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/pixart_sigma_900m/README.md#inference), then run from the repository root.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_900m
+```
+
+The first 100 prompts use seeds 42–141. GenEval scores the images on CPU and averages the two category accuracies. The C500 run scored 79/80 on single objects and 15/20 on two objects, for an overall score of 0.86875. The A100 score was 0.875.
