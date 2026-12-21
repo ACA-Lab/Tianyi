@@ -16,6 +16,16 @@ TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/texture2albedo_
 
 The original ImgEdit Judge scored the 50 C500 outputs **0.766** and the A100 outputs **0.768**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
 
+Prepare the ImgEdit inputs and generate 50 images on C500.
+
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model texture2albedo_v2
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model texture2albedo_v2 --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model texture2albedo_v2 --phase generate
+```
+
+Share or copy `outputs/texture2albedo_v2/imgedit50_muxic500/`
+to the same path on the A100 host. Run the reference Judge there.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model texture2albedo_v2 --phase score --a100-judge
 ```
