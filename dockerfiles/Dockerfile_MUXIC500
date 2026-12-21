@@ -6183,3 +6183,16 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && patch -d "$root" -p1 < /tmp/diffbir-validation-lpips.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         lpips==0.1.4 torchmetrics==0.6.0 einops==0.8.1
+
+ARG MTVCRAFT_REVISION=0c0279594e36d04922af11e8abd59daa016fec1e
+RUN --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtvcraft-local-audio.patch \
+    --mount=type=bind,source=mtvcraft-muxic500.patch,target=/tmp/mtvcraft-muxic500.patch \
+    root=/opt/tianyi/mtvcraft && source="MTVCraft-$MTVCRAFT_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/baaivision/MTVCraft/tar.gz/$MTVCRAFT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/mtv" \
+            "$source/configs/cogvideox_5b.yaml" "$source/configs/inference.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mtvcraft-local-audio.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mtvcraft-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        icecream==2.1.3 executing==2.1.0 asttokens==2.4.1 colorama==0.4.6 pygments==2.19.2 \
+        webdataset==0.2.100 braceexpand==0.1.7
