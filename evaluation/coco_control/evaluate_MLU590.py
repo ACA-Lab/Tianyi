@@ -23,6 +23,10 @@ BENCHMARKS = {
         "--sd-controlnet-scribble",
         "evaluation.coco_control._benchmark_MLU590",
     ),
+    "controlnet_sd15_mlsd_coco25": (
+        "--sd-controlnet-mlsd",
+        "evaluation.coco_control._benchmark_MLU590",
+    ),
     "sd_controlnet_mlsd_coco25": (
         "--sd-controlnet-mlsd",
         "evaluation.coco_control._benchmark_MLU590",

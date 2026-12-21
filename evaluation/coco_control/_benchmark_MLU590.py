@@ -60,6 +60,7 @@ if __name__ == "__main__":
     mode, model = sys.argv[1:]
     if model in {
         "sd_controlnet_hed_coco25",
+        "controlnet_sd15_mlsd_coco25",
         "sd_controlnet_mlsd_coco25",
         "sd_controlnet_scribble_coco25",
     }:
