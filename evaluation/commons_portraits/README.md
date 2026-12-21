@@ -12,6 +12,7 @@ uses Spandrel 0.4.1 for both inference and evaluation.
 
 ```sh
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model clearreality_v1
+python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model diffbir_v1_general
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model jasper_flux_upscaler
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model qai_realesrgan_general_x4v3
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model ultrasharp
@@ -23,3 +24,8 @@ For 4× super-resolution, Pillow downsamples each reference to 128 × 128 using 
 [Jasper FLUX.1-dev ControlNet](../../tianyi/platforms/MUXI_C500/jasper_flux_upscaler/README.md)
 uses empty prompts and seeds 42–137. With the same 96 portraits, C500 averaged
 24.322478 dB PSNR and 0.733323 SSIM. A100 averaged 24.453163 dB and 0.736304.
+
+[DiffBIR v1 general](../../tianyi/platforms/MUXI_C500/diffbir_v1_general/README.md)
+uses seeds 42–137 in portrait order. In this supplementary 96-image comparison,
+the mean RGB PSNR was 23.697578 dB on A100 and 23.501653 dB on C500.
+Mean SSIM was 0.569501 and 0.551631, respectively.

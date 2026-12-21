@@ -6173,3 +6173,13 @@ RUN --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/tr
     && curl -fsSL --retry 3 "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch
+
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=diffbir-validation-lpips.patch,target=/tmp/diffbir-validation-lpips.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffbir-v1 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/XPixelGroup/DiffBIR/tar.gz/$DIFFBIR_V1_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference.py' '*/configs/model/*' '*/ldm/*' '*/model/*' '*/utils/*' \
+    && patch -d "$root" -p1 < /tmp/diffbir-validation-lpips.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        lpips==0.1.4 torchmetrics==0.6.0 einops==0.8.1

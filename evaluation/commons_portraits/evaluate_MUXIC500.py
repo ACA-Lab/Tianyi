@@ -15,6 +15,7 @@ def main():
         required=True,
         choices=(
             "clearreality_v1",
+            "diffbir_v1_general",
             "jasper_flux_upscaler",
             "qai_realesrgan_general_x4v3",
             "ultrasharp",
@@ -28,7 +29,14 @@ def main():
         args.output_dir or ROOT / "outputs" / args.model / "commons-portraits-muxic500"
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    if args.model == "jasper_flux_upscaler":
+    if args.model == "diffbir_v1_general":
+        env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/diffbir-v1:/opt/tianyi/diffbir-v1/deps:"
+            "/opt/tianyi/lightningdit/deps:/opt/tianyi/qwen-edit-sdpa:"
+            "/opt/tianyi/transformers-4.51:/opt/tianyi/modelscope142:/opt/tianyi/hairfastgan/deps"
+        )
+    elif args.model == "jasper_flux_upscaler":
         env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/diffusers-0.35:/opt/tianyi/stream-diffvsr/deps:"
