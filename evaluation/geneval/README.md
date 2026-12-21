@@ -487,6 +487,15 @@ FLUX.1 Krea Dev uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_krea_dev
 ~~~
 
+[FLUX Krea BLAZE](../../tianyi/platforms/MUXI_C500/flux_krea_blaze/README.md)
+uses the first 100 prompts and seeds 42–141. Run the eight-step workflow
+and score the final 1920 × 1088 images on C500. The overall score averages
+the single-object and two-object accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_krea_blaze
+~~~
+
 Fluently XL Final uses the same 100 prompts and GPU seeds as A100.
 [Fluently XL Final inference](../../tianyi/platforms/MUXI_C500/fluently_xl_final/README.md)
 

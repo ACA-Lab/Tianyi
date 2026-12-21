@@ -558,6 +558,15 @@ cp -a /build-context/layerstyle.env /build-context/layerstyle_geometry.py /tmp/ 
     --index-url https://download.pytorch.org/whl/cpu torchaudio==2.8.0+cpu )
 INSTALL
 
+ARG BLAZE_ESSENTIALS_REVISION=cb5c69c5715230ff6cc1402ddbb5a59473e23202
+RUN nodes=/opt/tianyi/blaze/custom_nodes/essentials \
+    && source="ComfyUI_essentials-$BLAZE_ESSENTIALS_REVISION" \
+    && mkdir -p "$nodes" \
+    && curl -fsSL "https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/$BLAZE_ESSENTIALS_REVISION" \
+        | tar -xz -C "$nodes" --strip-components=1 "$source/LICENSE" "$source/sampling.py" "$source/utils.py" \
+    && printf '%s\n' 'from .sampling import InjectLatentNoise' \
+        'NODE_CLASS_MAPPINGS = {"InjectLatentNoise+": InjectLatentNoise}' > "$nodes/__init__.py"
+
 ADD https://codeload.github.com/neuregex/ComfyUI-BerniniR/tar.gz/1bd2745ad0a5bc0f1e3e17fe12f6dfcdb1a8366a /tmp/bernini-r.tar.gz
 
 ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
