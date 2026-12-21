@@ -1,10 +1,26 @@
-# LTX-2.3 Dev (M001103)
+# LTX-2.3 Dev on MLU590
 
-The MLU590 workflow uses the 22B Dev checkpoint, Gemma FP4 text encoder and async weight offload. It saves 121 frames at 960 × 544 and 24 fps with the generated audio.
+[LTX-2.3 Dev](https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9) turns a still image into video with sound. The 22B Dev workflow uses the Gemma FP4 text encoder and 15 Euler steps at CFG 4. The image conditioning strength is 0.7.
+
+## Inference
+
+Save the reference image as `outputs/reference.jpg` and run from the repository root.
+The runner downloads the pinned weights and uses the [A100 workflow](../../../models/ltx23_image_to_video/workflow.json).
 
 ```bash
-bash tianyi/platforms/MLU_590/ltx23_image_to_video/run.sh --image /outputs/reference.jpg --prompt 'a bird taking flight' --output /outputs/ltx23.mp4
+bash tianyi/platforms/MLU_590/ltx23_image_to_video/run.sh \
+  --image /outputs/reference.jpg --prompt 'Ocean waves break on the rocks with a loud splash.' \
+  --seed 42 --output /outputs/ltx23_image_to_video/sample.mp4
+```
+
+## VBench I2V
+
+The evaluator downloads the [15 reference images and prompts](../../../../evaluation/vbench_i2v/README.md) and generates a clip for each pair.
+The archived clips contain 121 frames at 960 × 544 and 24 fps.
+
+```bash
 python3 evaluation/vbench_i2v/evaluate_MLU590.py --model ltx23_image_to_video
 ```
 
-Archived MLU590 VBench I2V macro mean **0.8652585235754812** over ten dimensions.
+The mean across ten dimensions was **0.865259** on MLU590 and **0.861837** on A100.
+Per-dimension scores are in `outputs/ltx23_image_to_video/vbench-i2v15-mlu590/vbench_metrics.json`.
