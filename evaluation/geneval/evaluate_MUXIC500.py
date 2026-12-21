@@ -1258,6 +1258,7 @@ def evaluate(
         "realistic_vision_v5_0_novae",
         "realistic_vision_v6_0_b1_novae",
         "realvis_xl_v2_0",
+        "sammod",
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",

@@ -1696,7 +1696,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model watercolor_style_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta3
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hypernetwork_collection_1l52ve
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter_v2
@@ -1740,6 +1739,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
 ```
 
 [HiDream-I1-Dev on C500](../../tianyi/platforms/MUXI_C500/hidream_i1_dev/README.md)
