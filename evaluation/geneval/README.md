@@ -1510,7 +1510,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_x5_8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model studio_ghibli_redmond_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_sdnq_uint4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase_sd2_embedding
@@ -1730,6 +1729,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0

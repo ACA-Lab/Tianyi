@@ -14,6 +14,8 @@ bash tianyi/platforms/MUXI_C500/playground_v2_1024px_aesthetic/run.sh \
 
 ## Evaluation
 
+Keep the C500 available for both image generation and GenEval scoring.
+
 Mean category accuracy was **0.38125** on both C500 and A100 over the same 100 GenEval prompts. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh

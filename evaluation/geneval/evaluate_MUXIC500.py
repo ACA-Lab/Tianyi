@@ -1259,6 +1259,7 @@ def evaluate(
         "illustrious_xl_v1_0",
         "linaqruf_anything_v3_0",
         "mitsua_diffusion_cc0",
+        "playground_v2_1024px_aesthetic",
         "realistic_vision_v5_0_novae",
         "realistic_vision_v6_0_b1_novae",
         "realvis_xl_v2_0",
