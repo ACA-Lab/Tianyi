@@ -6,15 +6,17 @@ on first use. The Autodesk Non-Commercial License (3D Generative) v1.0 applies.
 [Model card](https://huggingface.co/ADSKAILab/WaLa-SV-1B)
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
-node.
+node. Place the input image at `outputs/input.png`. The shared
+[launcher](../../../models/wala_sv_1b/infer.py) uses 100 steps, guidance
+scale 3.0 and seed 42 by default.
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/wala_sv_1b/run.sh \
-  --image /assets/input.png --output /outputs/mesh.obj --seed 42 --scale 1.8 --steps 5
+bash tianyi/platforms/MUXI_C500/wala_sv_1b/run.sh \
+  --image /outputs/input.png --output /outputs/mesh.obj
 ```
 
-Evaluation uses five Google Scanned Objects with the same seed, scale and step
-count as A100. It compares reconstructed and reference meshes using symmetric
+On both platforms, the GSO evaluator uses five steps, guidance scale 1.8 and
+seed 42 for each of five objects. It compares meshes using symmetric
 Chamfer-L1 after alignment. [Evaluation](../../../../evaluation/gso_wala/README.md)
 
 ```sh
