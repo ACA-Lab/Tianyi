@@ -5637,3 +5637,13 @@ on the first 100 GenEval prompts with seeds 42–141. The model uses
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model golf_course_generator
 ```
+
+## Blue Pencil v9b on MetaX C500
+
+Run [Blue Pencil v9b](../../tianyi/platforms/MUXI_C500/blue_pencil_v9b/README.md)
+on the first 100 GenEval prompts with seeds 42–141. The model uses
+20 DDIM steps with eta 0 at 512 × 512 and guidance 7.5. The detector runs on C500.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model blue_pencil_v9b
+```
