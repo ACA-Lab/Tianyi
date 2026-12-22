@@ -5657,3 +5657,13 @@ with 20 DDIM steps with eta 0 and guidance 7.5 at 512 × 512. GenEval uses seeds
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kukicha
 ```
+
+## Midjourney v6 LoRA on MetaX C500
+
+Run [Midjourney v6 LoRA](../../tianyi/platforms/MUXI_C500/midjourney_v6_lora/README.md)
+with 20 PNDM steps and guidance 7.5 at 512 × 512. GenEval uses seeds
+42–141 for the first 100 prompts. The CPU detector scores the images.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_v6_lora
+```
