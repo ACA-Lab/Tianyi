@@ -23,7 +23,9 @@ docker build -f dockerfiles/Dockerfile_MLU590 \
   --build-arg MLU_BASE_IMAGE="$MLU_BASE_IMAGE" -t tianyi:mlu590-comfyui dockerfiles/
 ```
 
-The build copies the pinned Qwen Edit dependencies from `da85-main-m1532-reviewed-base:6f7636b`. Set `MLU_QWEN_EDIT_RUNTIME_IMAGE` if that Cambricon runtime has a different tag on your server.
+Qwen Edit uses the same base image and its `/torch/venv3/pytorch_infer` environment. The build stage installs Diffusers 0.36.0 and PEFT 0.17.1 and checks the [runtime package versions](copy-qwen-edit-runtime.py) before copying them into the shared image. Set `MLU_QWEN_EDIT_RUNTIME_IMAGE` only if your Cambricon inference environment comes from a separate image.
+
+Use Docker with the Buildx plugin. If Docker has no default bridge, use `docker build --network=host` on a trusted host and export `TIANYI_MLU_DEFAULT_NETWORK=host` before running inference or evaluation. You can also set this variable to an existing Docker network. Explicit network settings in the launcher take precedence, including `TIANYI_GENEVAL_NETWORK` for CPU scoring.
 
 If Docker Hub is unreachable, use the same four image tags from Amazon ECR Public. Run this check from the repository root. To build the image, replace `--check` with `--load -t tianyi:mlu590-comfyui`.
 

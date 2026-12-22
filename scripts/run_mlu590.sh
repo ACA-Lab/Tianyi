@@ -8,6 +8,7 @@ outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
+network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
     --stdgen|--stdgen-score|--stdgen-prepare)
@@ -3347,7 +3348,7 @@ case "${1:-}" in
         ;;
     --geneval-cpu)
         devices=()
-        runtime=(--network "${TIANYI_GENEVAL_NETWORK:-bridge}" --entrypoint /usr/local/bin/tianyi-mlu-score
+        runtime=(--network "${TIANYI_GENEVAL_NETWORK:-${network:-bridge}}" --entrypoint /usr/local/bin/tianyi-mlu-score
             -e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e TIANYI_GENEVAL_DEVICE=cpu
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
@@ -6280,6 +6281,10 @@ case "${1:-}" in
         shift
         ;;
 esac
+
+if [[ -n "$network" && " ${runtime[*]} " != *" --network "* ]]; then
+    runtime+=(--network "$network")
+fi
 
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --ipc host \

@@ -1,5 +1,5 @@
 ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
-ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
+ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=${MLU_BASE_IMAGE}
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
 FROM scratch AS aim_source
@@ -349,7 +349,9 @@ COPY seedvr2-a100.patch seedvr2-native_MLU590.patch seedvr2_attention.py /tmp/
 
 FROM ${MLU_QWEN_EDIT_RUNTIME_IMAGE} AS qwen_edit_runtime
 RUN --mount=type=bind,source=copy-qwen-edit-runtime.py,target=/tmp/copy-qwen-edit-runtime.py \
-    /torch/venv3/pytorch_infer/bin/python /tmp/copy-qwen-edit-runtime.py /opt/tianyi/qwen-edit-lightning
+    /torch/venv3/pytorch_infer/bin/python -m pip install --no-cache-dir --no-deps \
+        diffusers==0.36.0 peft==0.17.1 \
+    && /torch/venv3/pytorch_infer/bin/python /tmp/copy-qwen-edit-runtime.py /opt/tianyi/qwen-edit-lightning
 
 FROM scratch AS qwen_edit_sdk
 COPY --from=qwen_edit_runtime /opt/tianyi/qwen-edit-lightning /opt/tianyi/qwen-edit-lightning
