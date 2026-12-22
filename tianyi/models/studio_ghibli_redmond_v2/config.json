@@ -6,11 +6,17 @@
     "filename": "StudioGhibli.Redmond-StdGBRRedmAF-StudioGhibli.safetensors"
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 5.0,
-    "num_images_per_prompt": 1
-  }
+    "num_images_per_prompt": 1,
+    "negative_prompt": "bad art, ugly, text, watermark, duplicated, deformed"
+  },
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
+  },
+  "prompt_suffix": ", StdGBRedmAF, Studio Ghibli,"
 }
