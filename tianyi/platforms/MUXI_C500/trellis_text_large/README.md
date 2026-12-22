@@ -6,10 +6,14 @@ Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and s
 
 ```bash
 bash tianyi/platforms/MUXI_C500/trellis_text_large/run.sh \
-    --prompt lamp --seed 42 --steps 8 --output /outputs/lamp.obj
+    --prompt lamp --output /outputs/lamp.obj
 ```
 
-The [GSO evaluation](../../../../evaluation/gso_trellis_text/README.md) generates a lamp and a table in eight steps per sampling stage and computes Chamfer-L1 against the selected scans.
+This example uses the [checkpoint sampling defaults](../../../models/trellis_text.py) and seed 42.
+
+The [GSO evaluation](../../../../evaluation/gso_trellis_text/README.md)
+uses eight steps per stage and seeds 42 and 43 to generate a lamp and a table.
+It measures Chamfer-L1 against the reference scans.
 
 ```bash
 python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_large
