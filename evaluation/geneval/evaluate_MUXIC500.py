@@ -241,6 +241,7 @@ def main():
             "infiniteyou",
             "fluently_xl_v4",
             "fluently_xl_final",
+            "chroma1_base",
             "chroma1_hd",
             "flux_lite_8b_alpha",
             "cyberrealistic_pony",

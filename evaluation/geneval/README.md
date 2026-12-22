@@ -5615,3 +5615,15 @@ single-object image, at different prompt indices.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hdm_xut_340m_anime
 ```
+
+### Chroma1 Base on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/chroma1_base/README.md#inference).
+The first 100 prompts use CPU seeds 42–141, 50 FlowMatch Euler steps and
+guidance 7.5. The detector accepted 42 of 80 single-object images and 9 of 20
+two-object images on C500. Mean category accuracy was 0.48750 on C500 and
+0.48125 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_base
+```
