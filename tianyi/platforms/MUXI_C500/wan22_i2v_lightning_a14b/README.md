@@ -1,8 +1,9 @@
 # Wan2.2 I2V A14B Lightning on MetaX C500
 
-Wan2.2 I2V animates a still image from a text prompt. The C500 runner uses
-the [A100 pipeline](../../../models/wan22_i2v_lightning_a14b/infer.py) with
-BF16 experts, an FP32 VAE and model CPU offload. Both platforms use
+Wan2.2 I2V animates a still image from a text prompt. The C500 runner reuses
+the [A100 pipeline](../../../models/wan22_i2v_lightning_a14b/infer.py) and
+casts both denoisers to BF16 before CPU offload. The VAE stays in FP32.
+Both platforms use
 [40 UniPC steps and guidance 4](../../../models/wan22_i2v_lightning_a14b/config.json)
 with a flow shift of 8.
 
