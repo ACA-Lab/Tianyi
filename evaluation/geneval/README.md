@@ -1985,6 +1985,8 @@ one 768 × 1024 image per prompt and runs Mask2Former on the C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model srpo_refine_fp8
 ```
 
+Use the [paired A100 run](#srpo-refine-fp8-on-a100) to match the 25-step workflow.
+
 [ERNIE-Image Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ernie_image_q4_k_m/README.md)
 uses the native prompt enhancer with seed 0 and generates 100 images with
 seeds 42–141. The CPU detector scores each image against its original prompt.
@@ -5170,6 +5172,28 @@ Each 512 × 512 image uses 20 steps, guidance 4, true guidance 3 and IP scale 1.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter --full
 ```
+
+### SRPO Refine FP8 on A100
+
+The default A100 entry uses 28 steps at 768 × 768. For the paired run, use
+the [C500 workflow](../../tianyi/platforms/MUXI_C500/srpo_refine_fp8/README.md)
+on both hosts. It uses 25 Euler steps at 768 × 1024, the beta schedule,
+CFG 1 and FLUX guidance 3.5.
+
+Copy `requests.jsonl` and `images/*/metadata.jsonl` from the C500 run in
+`outputs/srpo_refine_fp8/geneval100_muxic500/` to a fresh
+`outputs/srpo_refine_fp8/paired/geneval100/` on A100, keeping the directory
+structure. From the repository root on A100, generate the images and score them.
+
+```sh
+base="$PWD/outputs/srpo_refine_fp8/paired"
+TIANYI_OUTPUT_DIR="$base/geneval100" bash scripts/run_a100.sh a100-cu124-ltx \
+  python -m tianyi.platforms.MUXI_C500.srpo_refine_fp8.infer --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model srpo_refine_fp8 --score-only --output-dir "$base"
+```
+
+Both runs scored 0.8875, with 78 of 80 single-object prompts and 16 of 20
+two-object prompts correct.
 
 ### Matching C500 sampling on A100
 

@@ -38,3 +38,6 @@ with seeds 42–141. Run generation and scoring with the same command.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model srpo_refine_fp8
 ```
+
+For the [paired A100 evaluation](../../../../evaluation/geneval/README.md#srpo-refine-fp8-on-a100),
+reuse the C500 requests and run the same 25-step workflow on A100.
