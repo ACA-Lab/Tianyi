@@ -5066,6 +5066,21 @@ C500 scored 73/80 and 11/20, giving **0.73125**. The paired A100 reference
 for this C500 evaluation scored 77/80 and 11/20, giving **0.75625**.
 The earlier A100 score of 0.2375 belongs to a separate run.
 
+### AltDiffusion on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/alt_diffusion/README.md#inference).
+The runner uses the first 100 prompts and the same FP16 weights,
+50 PNDM steps, guidance 7.5 and CPU seeds 42–141 as the A100 runner.
+GenEval runs the detector on C500 and averages the accuracies for the
+80 single-object and 20 two-object prompts with equal weight.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model alt_diffusion
+```
+
+C500 scored 70/80 and 4/20 for an overall score of **0.5375**.
+A100 scored 68/80 and 5/20 for **0.55**.
+
 ### AltDiffusion-m9 on MetaX C500
 
 Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/alt_diffusion_m9/README.md#inference)

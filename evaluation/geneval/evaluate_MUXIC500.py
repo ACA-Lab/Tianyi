@@ -47,6 +47,7 @@ def main():
         choices=(
             "a_certain_model",
             "a_certain_thing",
+            "alt_diffusion",
             "alt_diffusion_m9",
             "mickey_1928",
             "nunchaku_031_flux1_dev",
@@ -1050,6 +1051,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "alt_diffusion",
         "srpo_refine_fp8",
         "sketchstyle_cutesexyrobutts",
         "xinsir_anime_painter",
