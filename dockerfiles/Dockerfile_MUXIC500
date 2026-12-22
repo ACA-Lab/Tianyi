@@ -1139,6 +1139,7 @@ RUN \
     --mount=type=bind,source=lumina-next-vae.patch,target=/build-context/lumina-next-vae.patch \
     --mount=type=bind,source=video-sources.env,target=/build-context/video-sources.env \
     --mount=type=bind,source=wan21-c500-prompt-import.patch,target=/build-context/wan21-c500-prompt-import.patch \
+    --mount=type=bind,source=wan22-animate-a100.patch,target=/build-context/wan22-animate-a100.patch \
     --mount=type=bind,source=wan22-a14b-memory.patch,target=/build-context/wan22-a14b-memory.patch \
     --mount=type=bind,source=morphic-frames-to-video-bf16.patch,target=/build-context/morphic-frames-to-video-bf16.patch \
     --mount=type=bind,source=live-avatar-a100.patch,target=/build-context/live-avatar-a100.patch \
@@ -1235,9 +1236,16 @@ cp -a /build-context/video-sources.env /build-context/evaluator-sources.env /bui
 cp -a /build-context/video-sources.env /build-context/wan22-a14b-memory.patch /tmp/ &&
 ( . /tmp/video-sources.env \
     && root=/opt/tianyi/wan22-a14b \
-    && mkdir -p "$root" \
+    && animate=/opt/tianyi/wan22-animate \
+    && mkdir -p "$root" "$animate" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.2/tar.gz/$WAN22_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 --wildcards '*/wan' '*/LICENSE.txt' \
+        | tar -xz -C "$animate" --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE.txt' \
+    && cp -a "$animate/wan" "$animate/LICENSE.txt" "$root/" \
+    && patch --fuzz=0 -p1 -d "$animate" < /build-context/wan22-animate-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$animate/deps" \
+        onnxruntime==1.20.0 opencv-python-headless==4.9.0.80 moviepy==2.1.1 imageio-ffmpeg==0.5.1 \
+        decorator==5.1.1 proglog==0.1.10 loguru==0.7.2 python-dotenv==1.0.1 \
+    && printf '%s\n' 'import cv2' > "$animate/deps/sitecustomize.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/wan22-a14b-memory.patch \
     && sed -i '/^from \.image2video import/d; /^from \.speech2video import/d; /^from \.animate import/d; /^from \.textimage2video import/d' "$root/wan/__init__.py" \
     && rm /tmp/video-sources.env /tmp/wan22-a14b-memory.patch ) &&
