@@ -6118,11 +6118,11 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --stepvideo-t2v|--stepvideo-ti2v|--joyai-edit-native|--lingbot-world|--lingbot-world-v2|--lingbot-world-v2-diffusers)
+    --stepvideo-t2v|--stepvideo-ti2v|--joyai-edit-native|--scail-preview|--lingbot-world|--lingbot-world-v2|--lingbot-world-v2-diffusers)
         visible=0,1,2,3
         if [ "$1" = --lingbot-world ]; then
             visible=0,1,2,3,4,5,6,7
-        elif [ "$1" = --lingbot-world-v2 ]; then
+        elif [[ "$1" = --lingbot-world-v2 || "$1" = --scail-preview ]]; then
             visible=0,1,2,3,4
         fi
         IFS=, read -r -a logical <<< "$visible"
@@ -6153,6 +6153,10 @@ case "${1:-}" in
                 -e OMP_NUM_THREADS=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
                 -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/scail2-sat/deps:/workspace)
+        elif [ "$1" = --scail-preview ]; then
+            runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e SCAIL_LOW_MEMORY_CHECKPOINT_LOAD=1
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e PYTHONPATH=/opt/tianyi/scail-preview:/opt/tianyi/scail-preview/deps:/opt/tianyi/video-encoder:/workspace)
         elif [ "$1" = --lingbot-world-v2-diffusers ]; then
             runtime+=(-e MKL_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0

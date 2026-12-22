@@ -7481,3 +7481,14 @@ RUN --mount=type=bind,source=lingbot-world_MLU590.patch,target=/tmp/lingbot-worl
         | tar xz -C "$root" --strip-components=1 --wildcards '*/wan/*' '*/LICENSE.txt' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/lingbot-world.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" easydict==1.13
+
+ARG SCAIL_PREVIEW_REVISION=518074fbe8838eeda05b7a72462eac2c089feec2
+RUN --mount=type=bind,source=scail-preview_MLU590.patch,target=/tmp/scail-preview.patch \
+    root=/opt/tianyi/scail-preview \
+    && source="SCAIL-$SCAIL_PREVIEW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/SCAIL/tar.gz/$SCAIL_PREVIEW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/generate.py" "$source/convert.py" "$source/configs" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" decord==0.6.0 easydict==1.13

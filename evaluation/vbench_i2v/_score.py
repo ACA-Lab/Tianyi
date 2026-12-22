@@ -1,4 +1,4 @@
-"""Run all ten official VBench-I2V judges on the 15 frozen image/video pairs."""
+"""Run all ten official VBench-I2V judges on the frozen image/video pairs."""
 
 import argparse
 import json
@@ -78,16 +78,24 @@ def main(device="cuda", *, clip_device=None):
     work = outputs / "vbench"
     videos = work / "official_videos"
     videos.mkdir(parents=True, exist_ok=True)
-    fixtures = json.loads(args.fixtures.read_text())["fixtures"]
+    spec = json.loads(args.fixtures.read_text())
+    fixtures = spec["fixtures"]
+    count = spec.get("sample_count", 15)
     annotations = json.loads((outputs / "annotations.json").read_text())
-    if len(fixtures) != 15 or len(annotations) != 15:
-        raise ValueError("VBench-I2V requires 15 condition images and annotations")
+    if len(fixtures) != count or len(annotations) != count:
+        raise ValueError(
+            f"VBench-I2V requires {count} condition images and annotations"
+        )
     for fixture, annotation in zip(fixtures, annotations):
         if (
             annotation["prompt_en"],
             annotation["image_name"],
             annotation["dimension"],
-        ) != (fixture["prompt"], fixture["image_name"], fixture["dimensions"]):
+        ) != (
+            fixture["prompt"],
+            fixture["image_name"],
+            fixture.get("dimensions", list(DIMENSIONS)),
+        ):
             raise ValueError(
                 f"Annotation differs from frozen row {fixture['source_manifest_row']}"
             )
@@ -97,7 +105,7 @@ def main(device="cuda", *, clip_device=None):
             raise ValueError(
                 f"{video.name} has {frames} frames, expected {args.expected_frames}"
             )
-        alias = videos / (fixture["prompt"] + "-0.mp4")
+        alias = videos / (fixture.get("video_alias", fixture["prompt"]) + "-0.mp4")
         if not alias.is_symlink():
             alias.symlink_to(video)
         annotation["video_list"] = [str(alias)]
