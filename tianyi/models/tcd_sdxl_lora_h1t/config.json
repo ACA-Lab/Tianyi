@@ -1,16 +1,49 @@
 {
-  "base": "sdxl_base_1_0",
-  "lora": {
+  "checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.fp16.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.fp16.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "load_options": {
+    "variant": "fp16",
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "TCDScheduler",
+    "settings": {}
+  },
+  "adapter": {
     "repo_id": "h1t/TCD-SDXL-LoRA",
     "revision": "81499fdd85015a3d54595bbdddb5fe29d449e103",
     "filename": "pytorch_lora_weights.safetensors"
   },
   "sampling": {
-    "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 0,
+    "eta": 0.3,
     "num_images_per_prompt": 1
   }
 }
