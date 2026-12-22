@@ -5627,3 +5627,13 @@ two-object images on C500. Mean category accuracy was 0.48750 on C500 and
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_base
 ```
+
+## Golf Course Generator on MetaX C500
+
+Run [Golf Course Generator](../../tianyi/platforms/MUXI_C500/golf_course_generator/README.md)
+on the first 100 GenEval prompts with seeds 42–141. The model uses
+25 PNDM steps at 512 × 512 and guidance 7.5. The detector runs on C500.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model golf_course_generator
+```
