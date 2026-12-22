@@ -5,8 +5,11 @@
 python3 evaluation/celeba_kid/evaluate.py --model scoresdeve_ema_celeba64
 
 # MetaX C500 with MUXI_RENDER_DEVICE set to the allocated render node
-python3 -m evaluation.celeba_kid.evaluate_MUXIC500
+python3 -m evaluation.celeba_kid.evaluate_MUXIC500 --model scoresdeve_ema_celeba64
 ```
+
+The C500 run writes images to `outputs/celeba64_muxic500/generated/` and scores to
+`outputs/celeba64_muxic500/metrics.json`. Add `--score-only` to reuse the 100 generated PNGs.
 
 Generate 100 faces with seeds 42–141. The reference covers all 19,962 test PNGs in the author's processed CelebA dataset, preserved at their native 64 × 64 resolution and ordered by Parquet row. [Dataset and split](https://huggingface.co/datasets/eurecom-ds/processed_celeba/tree/b39a7051e70ee3f55d69952967b884acc647db39)
 

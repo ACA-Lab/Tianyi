@@ -11,5 +11,5 @@ bash tianyi/platforms/MUXI_C500/scoresdeve_ema_celeba64/run.sh --seed 42 --outpu
 The [CelebA evaluation](../../../../evaluation/celeba_kid/README.md) compares 100 generations from seeds 42–141 with all 19,962 test PNGs. Both platforms extract Clean-FID features on the accelerator with batches of 32 and use KID seed 42. The archived KID was 0.021282 on C500 and 0.021342 on A100.
 
 ```sh
-python3 -m evaluation.celeba_kid.evaluate_MUXIC500
+python3 -m evaluation.celeba_kid.evaluate_MUXIC500 --model scoresdeve_ema_celeba64
 ```
