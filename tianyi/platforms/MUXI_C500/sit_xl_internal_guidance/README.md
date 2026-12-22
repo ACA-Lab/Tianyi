@@ -6,7 +6,7 @@ Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and s
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sit_xl_internal_guidance/run.sh \
-  --class-labels 207 --seed 42 --output-dir /outputs/sit_xl_internal_guidance
+  --class-labels 0 10 20 --seed 42 --output-dir /outputs/sit_xl_internal_guidance
 ```
 
 The [ImageNet evaluation](../../../../evaluation/imagenet_class_fid/README.md) compares samples from 100 classes with the corresponding validation photographs using Clean-FID and KID.
