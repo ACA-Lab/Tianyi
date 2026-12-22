@@ -1,5 +1,12 @@
 {
   "base": "sdxl_base_1_0",
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "load_options": {
+    "add_watermarker": false
+  },
   "lora": {
     "repo_id": "Pclanglais/Mickey-1928",
     "revision": "e4700b8de64b68371bf3f6b2cf408ddcd32d8d01",
