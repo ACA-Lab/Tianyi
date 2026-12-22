@@ -7,7 +7,7 @@ from tianyi.models.lingbot_world import init_workers, save_clip
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def main(start_workers=init_workers):
     requests = read_requests(__doc__, image_conditioned=True)
     import torch.distributed as dist
     from huggingface_hub import snapshot_download
@@ -17,7 +17,7 @@ def main():
 
     recipe = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**recipe["checkpoint"])
-    rank, local_rank = init_workers()
+    rank, local_rank = start_workers()
     config = WAN_CONFIGS["i2v-A14B"]
     pipeline = WanI2V(
         config=config,

@@ -7472,3 +7472,12 @@ RUN --mount=type=bind,source=lynx-a100.patch,target=/tmp/lynx-a100.patch \
         flatbuffers==25.12.19 astunparse==1.6.3 libclang==18.1.1 \
     && rm -f "$root/deps/onnxruntime/capi/libonnxruntime_providers_cuda.so" \
         "$root/deps/onnxruntime/capi/libonnxruntime_providers_tensorrt.so"
+
+ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
+RUN --mount=type=bind,source=lingbot-world_MLU590.patch,target=/tmp/lingbot-world.patch \
+    root=/opt/tianyi/lingbot-world \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Robbyant/lingbot-world/tar.gz/$LINGBOT_WORLD_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/wan/*' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lingbot-world.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" easydict==1.13
