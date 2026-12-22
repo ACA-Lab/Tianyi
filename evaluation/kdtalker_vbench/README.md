@@ -26,3 +26,22 @@ dimensions include a zero for dynamic degree and exclude human action
 because the clip has no action label. The mean was 0.590204 on A100 and
 0.591435 on C500. This score measures visual quality only. Pass
 `--score-only` to reuse `generated.mp4` in the output directory.
+
+### Compare the same clip on A100
+
+Copy `portrait.png` and `driving.wav` from the C500 run in
+`outputs/kdtalker/vbench-muxic500/` to `outputs/kdtalker/paired-a100/` on
+the A100 host. The patch sets seed 42 inside the temporary container.
+Use `--score-only` to keep the synthetic inputs and score the new clip.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/kdtalker/paired-a100" \
+  bash scripts/run_a100.sh a100-cu124-kdtalker bash -ec '
+    patch -p1 --fuzz=0 -d "$TIANYI_KDTALKER_SOURCE" < dockerfiles/kdtalker-muxic500.patch
+    python -m tianyi.models.kdtalker.infer \
+      --portrait /outputs/portrait.png --audio /outputs/driving.wav \
+      --output /outputs/generated.mp4
+  '
+python3 -m evaluation.kdtalker_vbench.evaluate --score-only \
+  --output-dir outputs/kdtalker/paired-a100
+```
