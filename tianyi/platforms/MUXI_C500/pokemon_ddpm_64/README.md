@@ -12,7 +12,7 @@ set `MUXI_RENDER_DEVICE`. The runner downloads the weights on first use.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/pokemon_ddpm_64/run.sh \
-  --seed 42 --count 4 --output-dir /outputs/pokemon_ddpm_64
+  --seed 42 --output-dir /outputs/pokemon_ddpm_64
 ```
 
 ## Evaluation
