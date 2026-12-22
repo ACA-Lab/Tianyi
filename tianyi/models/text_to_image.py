@@ -73,6 +73,7 @@ def run_cli(
     pipe = load_pipeline(config)
     for request in requests:
         prompt = config.get("prompt_prefix", "") + request["prompt"]
+        prompt += config.get("prompt_suffix", "")
         image = generate(pipe, prompt, seed=request["seed"], **sampling)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
