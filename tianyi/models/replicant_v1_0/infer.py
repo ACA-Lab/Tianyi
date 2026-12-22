@@ -10,14 +10,14 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["pipeline_config"])
     pipe = StableDiffusionPipeline.from_single_file(
-        checkpoint, config=base, local_files_only=True, torch_dtype=torch.float16
+        checkpoint, config=str(base), local_files_only=True, torch_dtype=torch.float16
     )
     pipe.scheduler = PNDMScheduler.from_config(config["scheduler"])
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

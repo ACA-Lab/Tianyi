@@ -98,13 +98,16 @@ def load_ddim_checkpoint(config):
 
 
 def load_with_fp16_bias(config):
+    return apply_fp16_bias(load_pretrained(config))
+
+
+def apply_fp16_bias(pipe):
     from types import MethodType
 
     import torch
 
     from tianyi.platforms.MLU_590.sd_fp16 import convolution
 
-    pipe = load_pretrained(config)
     # A100 rounds the FP16 convolution output before adding the channel bias.
     for component in (pipe.unet, pipe.vae):
         for layer in component.modules():
