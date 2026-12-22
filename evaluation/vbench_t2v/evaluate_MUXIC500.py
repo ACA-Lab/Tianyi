@@ -211,6 +211,7 @@ FRAMES = {
     "wan21_longcat_step1500": 81,
     "wan21_longcat_step500": 81,
     "wan21_native_t2v_1_3b": 81,
+    "wan13b_causvid_musubi": 17,
     "wan_1_3b_exp_e14": 17,
     "wan_13b_motion_helper": 81,
     "wan_alpha_comfy": 33,

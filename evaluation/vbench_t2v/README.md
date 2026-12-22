@@ -1273,6 +1273,16 @@ covers only those prompts.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_13b_motion_helper
 ```
 
+[Wan 1.3B CausVid Musubi on C500](../../tianyi/platforms/MUXI_C500/wan13b_causvid_musubi/README.md)
+uses the 15 frozen VBench prompts and seeds 42–56. It generates 17 frames
+per prompt with four UniPC steps and guidance 1. The C500 evaluator reports
+the mean of the 16 dimension scores in
+`outputs/wan13b_causvid_musubi/vbench-t2v15-muxic500/vbench_metrics.json`.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan13b_causvid_musubi
+```
+
 [Wan 1.3B Experimental E14 on C500](../../tianyi/platforms/MUXI_C500/wan_1_3b_exp_e14/README.md)
 generates 17 frames per prompt. The CPU evaluator checks all 15 clips and
 reports the mean across 16 VBench dimensions.
