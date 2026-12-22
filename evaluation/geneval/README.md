@@ -5580,3 +5580,14 @@ Run the first 100 GenEval prompts at 512 × 512 with CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_raw_loras
 ```
+
+## Haru no Sumi on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/haru_no_sumi/README.md#inference)
+to prepare the shared noise table. The C500 generates the first 100 images
+with seeds 42–141. GenEval runs on CPU and averages the single-object and
+two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model haru_no_sumi
+```
