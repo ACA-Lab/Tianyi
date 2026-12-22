@@ -12,7 +12,7 @@ repository root. The first run downloads the weights from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vintedois_diffusion_v0_2/run.sh \
-  --prompt 'estilovintedois a cabin by a mountain lake' --seed 44 \
+  --prompt 'estilovintedois a cabin by a mountain lake' --seed 42 \
   --output /outputs/vintedois_diffusion_v0_2/cabin.png
 ```
 
