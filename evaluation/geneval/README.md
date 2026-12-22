@@ -1403,9 +1403,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl
 
 [Vishu the Cat](../../tianyi/platforms/MUXI_C500/vishu_the_cat/README.md)
 uses 50 PNDM steps, guidance 7.5 and CPU seeds 42–141. The CPU detector
-scores the first 100 prompts. For an A100 comparison, use the same
-[50-step configuration](../../tianyi/platforms/MUXI_C500/vishu_the_cat/config.json).
-The 25-step A100 run used a different noise generator.
+scores the first 100 prompts. See [Vishu the Cat on A100](#vishu-the-cat-on-a100)
+to reproduce the comparison.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
@@ -5171,6 +5170,39 @@ Each 512 × 512 image uses 20 steps, guidance 4, true guidance 3 and IP scale 1.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter --full
+```
+
+### Vishu the Cat on A100
+
+The A100 entry defaults to 25 steps and draws noise on the GPU. For the
+paired run, use the A100 loader with the [50-step configuration](../../tianyi/platforms/MUXI_C500/vishu_the_cat/config.json)
+to draw noise on the CPU with seeds 42–141.
+
+Copy `requests.jsonl` and `images/*/metadata.jsonl` from the C500 run in
+`outputs/vishu_the_cat/geneval100_muxic500/` to a fresh
+`outputs/vishu_the_cat/geneval100_a100/` on A100, keeping the directory
+structure. Run this from the repository root on A100.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/vishu_the_cat/geneval100_a100" \
+  bash scripts/run_a100.sh a100-cu124-ltx python -c '
+from pathlib import Path
+
+import torch
+from tianyi.models.vishu_the_cat.infer import load_pipeline, run_cli
+
+torch.set_num_threads(4)
+config = Path("tianyi/platforms/MUXI_C500/vishu_the_cat/config.json")
+run_cli(load_pipeline, config, "Vishu the Cat on A100")
+' --requests /outputs/requests.jsonl
+```
+
+Copy `geneval100_a100/` back beside `geneval100_muxic500/` on the C500 host.
+Score the A100 images with the same CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat \
+  --score-only --output-dir outputs/vishu_the_cat/geneval100_a100
 ```
 
 ### SRPO Refine FP8 on A100

@@ -20,8 +20,8 @@ bash tianyi/platforms/MUXI_C500/vishu_the_cat/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-unchanged with seeds 42–141. With the same 50-step settings, mean category
-accuracy was **0.71250** on C500 and **0.74375** on A100.
+unchanged with seeds 42–141. Mean category accuracy was **0.71250** on C500
+and **0.74375** on [A100 with the same 50-step settings](../../../../evaluation/geneval/README.md#vishu-the-cat-on-a100).
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
