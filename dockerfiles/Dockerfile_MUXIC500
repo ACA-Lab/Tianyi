@@ -4931,6 +4931,12 @@ bash /build-context/spatialgen-muxic500/build.sh &&
     && mkdir -p "$package" \
     && for file in __init__.py model.py pipeline.py; do curl -fsSL --retry 3 "$release/f_lite/$file" -o "$package/$file" || exit 1; done \
     && curl -fsSL --retry 3 "$release/LICENSE" -o "$package/LICENSE" ) &&
+( root=/opt/tianyi/hdm-xut \
+    && mkdir -p "$root/src" \
+    && curl -fsSL --retry 3 https://codeload.github.com/KohakuBlueleaf/HDM/tar.gz/5fef7c4b71fe8386b497176021fe458810fdb7c0 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/hdm' '*/src/xut' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ) &&
 cp -a /build-context/morgenstern-t5.cpp /tmp/ &&
 ( g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract=off \
     /tmp/morgenstern-t5.cpp -o /opt/tianyi/morgenstern-t5.so \

@@ -5451,7 +5451,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_nf4
 
 Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ideogram_4_unconditional_lora/README.md#inference)
 for the base model, adapter and sampling table. The first 100 prompts use
-seeds 42–141, 50 steps and guidance 7.5 at 512 × 512. GenEval scores the
+seeds 42–141, 50 steps and guidance 7.5 at 512 × 512. With the TREAD stream initialized to 42
+on both platforms, each scored 0.00625. Each detector run accepted one
+single-object image, at different prompt indices. GenEval scores the
 images on CPU and averages the single-object and two-object accuracies.
 
 ```sh
@@ -5601,4 +5603,17 @@ guidance 7.5. The mean category accuracy was 0.14375 on A100 and
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v0_1
+```
+
+### HDM XUT 340M Anime on MetaX C500
+
+Follow the [HDM XUT setup](../../tianyi/platforms/MUXI_C500/hdm_xut_340m_anime/README.md#inference).
+Keep the 100 prompts in their original order so the TREAD token selections
+advance continuously. The runner uses CPU noise seeds 42–141, 50 FlowMatch
+steps and guidance 7.5 at 512 × 512. With the TREAD stream initialized to 42
+on both platforms, each scored 0.00625. Each detector run accepted one
+single-object image, at different prompt indices.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hdm_xut_340m_anime
 ```

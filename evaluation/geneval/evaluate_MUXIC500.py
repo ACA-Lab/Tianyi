@@ -444,6 +444,7 @@ def main():
             "hasbulla",
             "hassanblend_1_4",
             "hassanblend_1_5_1_2",
+            "hdm_xut_340m_anime",
             "heartsync_flux_lora",
             "illustrij_v17",
             "hidream_i1_dev",
