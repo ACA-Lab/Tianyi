@@ -18,6 +18,7 @@ def main():
             "ip_adapter_faceid",
             "kolors_faceid_plus",
             "photomaker_v1",
+            "photomaker_v2",
             "storymaker",
         ),
         required=True,
@@ -27,7 +28,11 @@ def main():
     output = args.output_dir or ROOT / "outputs" / args.model
     launcher = ROOT / "scripts/run_muxic500.sh"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    styles = {"ip_adapter_faceid": "faceid", "photomaker_v1": "photomaker"}
+    styles = {
+        "ip_adapter_faceid": "faceid",
+        "photomaker_v1": "photomaker",
+        "photomaker_v2": "photomaker",
+    }
     subprocess.run(
         [
             launcher,

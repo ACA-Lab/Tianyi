@@ -74,6 +74,13 @@ RUN export MACA_PATH=/opt/maca-3.5.3 PATH="/opt/maca-3.5.3/bin:/opt/maca-3.5.3/m
     && mxcc -x maca -offload-arch xcore1000 -O3 -shared -fPIC -I/opt/maca-3.5.3/include \
         nf4.cpp --maca-path=/opt/maca-3.5.3 -o nf4.so
 
+FROM llama_metax_build AS photomaker_build
+
+COPY photomaker-v2-muxic500/photomaker.cpp /tmp/photomaker.cpp
+RUN export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
+    && mxcc -x maca -offload-arch xcore1000 --maca-path=/opt/maca -O3 -fPIC -shared \
+        -Xclang -ffp-contract=off /tmp/photomaker.cpp -o /tmp/operators.so
+
 FROM llama_metax_build AS bonsai_mlx_build
 
 COPY bonsai-mlx-muxic500/ /tmp/bonsai-mlx/
@@ -6137,4 +6144,5 @@ RUN \
         ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1 sentencepiece==0.2.0 )
 INSTALL
 
+COPY --from=photomaker_build /tmp/operators.so /opt/tianyi/photomaker/operators.so
 COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-mlx /opt/tianyi/bonsai-mlx

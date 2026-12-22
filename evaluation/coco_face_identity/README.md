@@ -47,3 +47,21 @@ python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model photomaker_v1
 ```
 
 Both platforms use the same 100 captions and CPU seeds 42 through 141. InsightFace compares the largest detected face in each output with the reference. A missing face contributes zero to the mean. C500 detected 83 faces and scored 0.068275. A100 detected 84 and scored 0.070222.
+
+## PhotoMaker V2 on MetaX C500
+
+Follow the [PhotoMaker V2 setup](../../tianyi/platforms/MUXI_C500/photomaker_v2/README.md#inference)
+and run the evaluator from the repository root.
+
+```sh
+python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model photomaker_v2
+```
+
+The evaluator pairs 100 [COCO val2014 captions](https://cocodataset.org/#download)
+with the [PhotoMaker reference portrait](https://github.com/TencentARC/PhotoMaker/tree/060b4fcb10b76a4554edf565d6106b7e36c968f0/examples/lenna_woman).
+Both platforms use seeds 42 through 141. For each image,
+[antelopev2](https://huggingface.co/vladmandic/insightface-faceanalysis) runs on
+the CPU and compares the largest face with the reference. A missing face counts
+as zero. The C500 runner scored 0.091863 across all 100 images, compared with
+0.091536 on A100. The archived C500 run scored 0.091490. All three runs
+detected a face in 77 images.
