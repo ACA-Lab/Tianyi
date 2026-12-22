@@ -95,3 +95,41 @@ def load_ddim_checkpoint(config):
     return load_embedded_single_file(
         config, scheduler_class=DDIMScheduler, upcast_vae=False, device="mlu:0"
     )
+
+
+def load_with_fp16_bias(config):
+    from types import MethodType
+
+    import torch
+
+    from tianyi.platforms.MLU_590.sd_fp16 import convolution
+
+    pipe = load_pretrained(config)
+    # A100 rounds the FP16 convolution output before adding the channel bias.
+    for component in (pipe.unet, pipe.vae):
+        for layer in component.modules():
+            if isinstance(layer, torch.nn.Conv2d) and layer.bias is not None:
+                layer.forward = MethodType(convolution, layer)
+    return pipe
+
+
+def generate_with_a100_latents(pipe, prompt, *, seed, generator_device, **sampling):
+    import torch
+
+    from tianyi.platforms.MLU_590.a100_noise import draw_fp16_latents
+
+    scale = pipe.vae_scale_factor
+    shape = (
+        1,
+        pipe.unet.config.in_channels,
+        sampling["height"] // scale,
+        sampling["width"] // scale,
+    )
+    generator = torch.Generator(device=generator_device).manual_seed(seed)
+    latents = draw_fp16_latents(
+        shape, generator=generator, device=generator_device, dtype=pipe.unet.dtype
+    )
+    with torch.inference_mode():
+        return pipe(
+            prompt=prompt, generator=generator, latents=latents, **sampling
+        ).images[0]
