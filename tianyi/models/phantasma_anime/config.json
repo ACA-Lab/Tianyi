@@ -11,6 +11,14 @@
     "height": 512,
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
-    "num_images_per_prompt": 1
+    "num_images_per_prompt": 1,
+    "negative_prompt": "ugly, messy, bad"
+  },
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "load_options": {
+    "use_safetensors": true
   }
 }
