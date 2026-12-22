@@ -6,11 +6,16 @@ C500 runner uses the original StyleGAN2 PyTorch operators and downloads the
 from Hugging Face.
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
-node. Run these commands from the repository root.
+node. Run from the repository root.
 
 ```bash
 bash tianyi/platforms/MUXI_C500/stylegan2_omniart/run.sh \
-  --seed 42 --count 4 --output-dir /outputs/stylegan2_omniart
+  --output-dir /outputs/stylegan2_omniart
+```
+
+## Evaluation
+
+```sh
 python -m evaluation.nga_omniart.evaluate_MUXIC500
 ```
 
