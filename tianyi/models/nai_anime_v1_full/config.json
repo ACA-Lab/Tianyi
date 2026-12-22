@@ -38,6 +38,7 @@
     "guidance_scale": 7.5,
     "width": 512,
     "num_images_per_prompt": 1,
+    "clip_skip": 2,
     "generator_device": "cuda:0"
   }
 }
