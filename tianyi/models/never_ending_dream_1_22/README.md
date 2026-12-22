@@ -1,17 +1,17 @@
 # NeverEnding Dream 1.22
 
-Generate one image on an A100.
+[NeverEnding Dream 1.22](https://huggingface.co/Lykon/NeverEnding-Dream/tree/239d0482dc703082d1b2b1a7b6051790ecd6d28c) is a Stable Diffusion 1.5 checkpoint with a built-in VAE. The [author’s example](https://civitai.com/images/707803) uses 20 DPM++ SDE Karras steps, guidance 9.0 and 512 × 768 output. Both runners use the penultimate CLIP layer (`clip_skip=1` in Diffusers) and sample the initial and SDE noise on CPU.
 
-```sh
-bash tianyi/models/never_ending_dream_1_22/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/never_ending_dream_1_22/bench.png
+## Inference
+
+```bash
+bash tianyi/models/never_ending_dream_1_22/run.sh --prompt 'a mountain village in early spring' --seed 42 --output /outputs/never_ending_dream_1_22/sample.png
 ```
 
-The archived run loaded `NeverEndingDream_1.22_BakedVae_fp16.safetensors` with the SD 1.5 YAML and a separate CLIP text encoder and tokenizer. The bundled VAE, text encoder and UNet ran in FP16. It generated 512 × 512 images using 20 PNDM steps, guidance 7.5 and a seeded CUDA generator. [Model checkpoint](https://huggingface.co/Lykon/NeverEnding-Dream/tree/239d0482dc703082d1b2b1a7b6051790ecd6d28c) · [Inference settings](config.json)
+## GenEval
 
-Generate and score all 100 GenEval prompts.
+The [100-prompt evaluation](../../../evaluation/geneval/README.md) scored **0.82500** on A100 with the [settings above](config.json).
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model never_ending_dream_1_22
 ```
-
-The archived run scored 80/80 for single objects and 11/20 for two objects. The mean category accuracy is **0.775**. [GenEval protocol](../../../evaluation/geneval/README.md)
