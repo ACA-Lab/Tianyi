@@ -5677,3 +5677,17 @@ with 30 DPM++ steps with Karras sigmas and guidance 7 at 512 × 512. GenEval use
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mmd_v1_18_alpha
 ```
+
+## Sketchstyle Cutesexyrobutts on MetaX C500
+
+Run [Sketchstyle](../../tianyi/platforms/MUXI_C500/sketchstyle_cutesexyrobutts/README.md)
+with the first 100 GenEval prompts and seeds 42–141. The C500 scores the
+80 single-object and 20 two-object images with Mask2Former. The overall
+score averages the two group accuracies with equal weight.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sketchstyle_cutesexyrobutts
+```
+
+The A100 score was 0.42500. Three C500 runs with the same settings scored
+0.45000, 0.36875 and 0.44375. Only the third run fell within 5% of A100.

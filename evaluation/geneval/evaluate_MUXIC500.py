@@ -168,6 +168,7 @@ def main():
             "mo_di_diffusion",
             "midjourney_v6_lora",
             "mmd_v1_18_alpha",
+            "sketchstyle_cutesexyrobutts",
             "ghibli_characters_flux_lora",
             "ghibli_diffusion",
             "golf_course_generator",
@@ -1050,6 +1051,7 @@ def evaluate(
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
         "srpo_refine_fp8",
+        "sketchstyle_cutesexyrobutts",
         "xinsir_anime_painter",
         "netayume_v35",
         "candy_punk",
