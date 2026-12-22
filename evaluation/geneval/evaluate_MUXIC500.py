@@ -147,6 +147,7 @@ def main():
             "luna_diffusion",
             "fantassified_icons_v2",
             "kawaiinimal_icons",
+            "kukicha",
             "poolsuite_diffusion",
             "pvc",
             "pvc_v3",
