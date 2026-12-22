@@ -519,7 +519,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         "motion_consistency_model",
         "musev",
         "nova_d48w1024_osp480",
-        "nvidia_wan22_t2v_a14b_nvfp4",
         "open_sora_plan_v13",
         "opensora_v2",
         "potat1",
