@@ -16,6 +16,19 @@ writes the mesh, point cloud and `metrics.json` under `outputs/gso_spar3d/`.
 python3 -m evaluation.gso_spar3d.evaluate_MUXIC500
 ```
 
+### Reproduce the paired A100 result
+
+Run this command from the repository root on an A100 host. It applies the
+[C500 sampler patch](../../dockerfiles/stable-point-aware-3d/sampler-muxic500.patch)
+inside the temporary A100 container and writes a separate set of results.
+
+```sh
+bash scripts/run_a100.sh a100-cu124-spar3d bash -ec '
+  patch -p1 --fuzz=0 -d /opt/tianyi/stable-point-aware-3d < dockerfiles/stable-point-aware-3d/sampler-muxic500.patch
+  python -m evaluation.gso_spar3d.evaluate --output-dir /outputs/gso_spar3d_a100
+'
+```
+
 The paired A100 run scored **0.04118481** and C500 scored **0.04113600**.
 Both set seed 1929 at the start of point sampling, after image encoding,
 and use 32 DDIM steps with guidance 3. Surface sampling uses seed 42.
