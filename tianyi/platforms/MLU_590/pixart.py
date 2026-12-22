@@ -4,7 +4,7 @@ from functools import partial
 from pathlib import Path
 
 import torch_mlu  # noqa: F401
-from diffusers import DPMSolverMultistepScheduler, PixArtSigmaPipeline
+from diffusers import DPMSolverMultistepScheduler
 
 from tianyi.models.pixart import load_pipeline
 from tianyi.models.text_to_image import run_cli
@@ -19,7 +19,6 @@ def load_model(config, *, pipeline_class):
         pipeline_class=pipeline_class,
         scheduler_class=DPMSolverMultistepScheduler,
         device="mlu:0",
-        upcast_vae=pipeline_class is PixArtSigmaPipeline,
     )
     use_weight_dtype_for_norms(pipe.text_encoder)
     return pipe

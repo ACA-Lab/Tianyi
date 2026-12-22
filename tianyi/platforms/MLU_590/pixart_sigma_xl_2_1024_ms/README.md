@@ -4,7 +4,7 @@
 
 ## Inference
 
-The transformer runs in FP16 on one MLU590. The VAE decodes in FP32 to avoid black images. This example generates a 512 × 512 image with 50 DPM-Solver++ steps and guidance 7.5.
+The transformer and VAE run in FP16 on one MLU590. The patch projection and first self-attention layer follow the A100 rounding order. This example generates a 512 × 512 image with 50 DPM-Solver++ steps and guidance 7.5.
 
 ```bash
 bash tianyi/platforms/MLU_590/pixart_sigma_xl_2_1024_ms/run.sh \
@@ -13,7 +13,7 @@ bash tianyi/platforms/MLU_590/pixart_sigma_xl_2_1024_ms/run.sh \
 
 ## GenEval
 
-Run from the repository root. The evaluator generates 100 images on MLU590 and scores them on CPU using the same Docker image. The archived [GenEval](../../../../evaluation/geneval/README.md) scores were **0.79375** on MLU590 and **0.81875** on A100.
+Run from the repository root. The evaluator generates 100 images on MLU590 and scores them on CPU using the same Docker image. The [GenEval](../../../../evaluation/geneval/README.md) scores were **0.80000** on MLU590 and **0.81875** on A100.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model pixart_sigma_xl_2_1024_ms
