@@ -14,18 +14,18 @@ using [NVIDIA's input format](https://github.com/NVIDIA/asset-harvester/tree/fc5
 The first run downloads [Asset Harvester](https://huggingface.co/nvidia/asset-harvester)
 and [C-RADIO](https://huggingface.co/nvidia/C-RADIO) from Hugging Face and
 the [VAE](https://modelscope.cn/models/mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers)
-from ModelScope. Use 10 steps to match the AV evaluation.
+from ModelScope. The launcher defaults to 30 steps and seed 42 on both platforms.
 
 ```sh
 TIANYI_OUTPUT_DIR="$PWD/outputs" bash tianyi/platforms/MUXI_C500/asset_harvester/run.sh \
-  --data-root /outputs/av_objects --output-dir /outputs/asset_harvester \
-  --num-steps 10 --seed 42
+  --data-root /outputs/av_objects --output-dir /outputs/asset_harvester
 ```
 
 ## Evaluation
 
 The [AV example](../../../../evaluation/asset_harvester_av/README.md) downloads
-one object with two input images and three held-out views. It renders the
+one object with two input images and three held-out views. On both platforms
+the evaluator uses 10 steps and seed 42. It renders the
 reconstructed PLY at the three reference poses and reports the mean PSNR.
 
 ```sh
