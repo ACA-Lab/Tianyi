@@ -1979,6 +1979,21 @@ C500 and **3.34/5 (0.668)** on A100, including all ordering warnings.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vincie_3b
 ```
 
+### InstantIR on MetaX C500
+
+Follow the [InstantIR setup](../../tianyi/platforms/MUXI_C500/instantir/README.md#inference).
+The runner restores the 50 ImgEdit source images using their original
+instructions and seeds 42–91. The Judge compares each result with its
+source and scores all three dimensions.
+
+With the same C500 Judge scoring both sets of 50 images, A100 outputs
+scored 0.450 and C500 outputs scored 0.428. The original A100 evaluation
+scored the same A100 images at 0.486.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instantir
+```
+
 ### Kontext JPEG Compression Fix on MetaX C500
 
 Follow the [model setup](../../tianyi/platforms/MUXI_C500/kontext_jpeg_compression_fix/README.md#inference).
