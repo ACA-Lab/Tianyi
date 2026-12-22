@@ -10,12 +10,12 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.uno_uso import set_checkpoint_paths
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     set_checkpoint_paths(hf_hub_download(**config["adapter"]))
     from uno.flux.pipeline import UNOPipeline
 
     return UNOPipeline(
-        "flux-dev", torch.device("cuda:0"), offload=True, only_lora=True, lora_rank=512
+        "flux-dev", torch.device(device), offload=True, only_lora=True, lora_rank=512
     )
 
 

@@ -6914,6 +6914,7 @@ RUN --mount=type=bind,source=joyvasa-checkpoints.patch,target=/tmp/checkpoints.p
 ARG VBVR_REVISION=14883ca418249c2d36e48c9f7935b93a87df047a
 RUN --mount=type=bind,source=vbvr-ltx23_MLU590.patch,target=/tmp/vbvr-ltx23.patch \
     --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=uno_MLU590.patch,target=/tmp/uno.patch \
     --mount=type=bind,source=i1-seed.patch,target=/tmp/i1-seed.patch \
     --mount=type=bind,source=i1_MLU590.patch,target=/tmp/i1.patch \
     <<'INSTALL'
@@ -7405,6 +7406,15 @@ root=/opt/tianyi/zeroscope-xl \
     && mkdir "$root/judge" \
     && cp -a /opt/tianyi/cubecomposer/judge/vbench "$root/judge/" \
     && patch --fuzz=0 -d "$root/judge" -p1 < /tmp/zeroscope-xl.patch
+)
+(
+. /tmp/model-sources.env \
+    && root=/opt/tianyi/uno-uso && mkdir -p "$root" \
+    && source="UNO-$UNO_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/UNO/tar.gz/$UNO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/uno/flux" "$source/LICENSE" \
+    && mv "$root/LICENSE" "$root/uno/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/uno.patch
 )
 (
 . /tmp/model-sources.env \
