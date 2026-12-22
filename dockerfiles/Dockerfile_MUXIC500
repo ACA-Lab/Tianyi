@@ -530,9 +530,8 @@ mkdir -p /opt/tianyi/ovedrive && cp -a /build-context/qwen_edit_sitecustomize.py
     anyio==4.15.1 h11==0.16.0 )
 INSTALL
 
-ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
-
-RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
+RUN curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc" -o /tmp/comfyui.tar.gz \
+    && printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI \
     && tar -xzf /tmp/comfyui.tar.gz --strip-components=1 -C /opt/ComfyUI \
     && rm /tmp/comfyui.tar.gz \
@@ -544,19 +543,13 @@ RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b
     && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/comfyui torchsde==0.2.6
 
-ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/93810483a4739a1588236919a3128d3070244146 /tmp/comfyui-0.37.tar.gz
-
-ADD https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/6ea2651e7df66d7585f6ffee804b20e92fb38b8a /tmp/comfyui-gguf.tar.gz
-
-ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/61ee82b23b18b6d7665c665bef47dbc270215f7d /tmp/comfyui-ltxvideo.tar.gz
-
-ADD https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/4d907bee61e92c2e65af3bd6383a4e4d356126d1 /tmp/comfyui-video-helper.tar.gz
-
 RUN \
     --mount=type=bind,source=layerstyle.env,target=/build-context/layerstyle.env \
     --mount=type=bind,source=layerstyle_geometry.py,target=/build-context/layerstyle_geometry.py <<'INSTALL'
 cp -a /build-context/layerstyle.env /build-context/layerstyle_geometry.py /tmp/ &&
-( printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13e651af /tmp/comfyui-0.37.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/93810483a4739a1588236919a3128d3070244146" -o /tmp/comfyui-0.37.tar.gz \
+    && printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13e651af /tmp/comfyui-0.37.tar.gz | sha256sum -c - \
+    && curl -fsSL --retry 3 "https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/6ea2651e7df66d7585f6ffee804b20e92fb38b8a" -o /tmp/comfyui-gguf.tar.gz \
     && printf '%s  %s\n' 688126d5c2b8c4ff061f56b23c3c6791ac01dc366e98d41ef1aaef374c36f283 /tmp/comfyui-gguf.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI-0.37 /opt/tianyi/layerstyle-nodes/geometry \
     && tar -xzf /tmp/comfyui-0.37.tar.gz --strip-components=1 -C /opt/ComfyUI-0.37 \
@@ -586,8 +579,6 @@ RUN nodes=/opt/tianyi/blaze/custom_nodes/essentials \
     && printf '%s\n' 'from .sampling import InjectLatentNoise' \
         'NODE_CLASS_MAPPINGS = {"InjectLatentNoise+": InjectLatentNoise}' > "$nodes/__init__.py"
 
-ADD https://codeload.github.com/neuregex/ComfyUI-BerniniR/tar.gz/1bd2745ad0a5bc0f1e3e17fe12f6dfcdb1a8366a /tmp/bernini-r.tar.gz
-
 ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
 ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
 ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a
@@ -597,7 +588,8 @@ RUN \
     --mount=type=bind,source=wan21-wrapper-scaled-fp8.patch,target=/build-context/wan21-wrapper-scaled-fp8.patch \
     --mount=type=bind,source=wan21-wrapper-muxic500.patch,target=/build-context/wan21-wrapper-muxic500.patch \
     --mount=type=bind,source=wan21-wrapper-LICENSE,target=/build-context/wan21-wrapper-LICENSE <<'INSTALL'
-( printf '%s  %s\n' d48db50633a3ed300dee80e0b11827ca2d52c89817a29dd0de704004e126aef0 /tmp/bernini-r.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/neuregex/ComfyUI-BerniniR/tar.gz/1bd2745ad0a5bc0f1e3e17fe12f6dfcdb1a8366a" -o /tmp/bernini-r.tar.gz \
+    && printf '%s  %s\n' d48db50633a3ed300dee80e0b11827ca2d52c89817a29dd0de704004e126aef0 /tmp/bernini-r.tar.gz | sha256sum -c - \
     && plugin=/opt/tianyi/bernini-r/nodes/ComfyUI-BerniniR \
     && mkdir -p "$plugin" \
     && tar -xzf /tmp/bernini-r.tar.gz --strip-components=1 -C "$plugin" --wildcards \
@@ -640,6 +632,7 @@ cp -a /build-context/wan21-wrapper-scaled-fp8.patch /build-context/wan21-wrapper
 ( node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
     && depth=/opt/tianyi/ltx097-depth-nodes \
     && mkdir -p "$node" "$depth/LTXVideo" "$depth/VideoHelperSuite" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/61ee82b23b18b6d7665c665bef47dbc270215f7d" -o /tmp/comfyui-ltxvideo.tar.gz \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$node" --wildcards \
         '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/iclora.py' '*/iclora_attention.py' \
         '*/latents.py' '*/tiled_fusion_plan.py' \
@@ -649,22 +642,18 @@ cp -a /build-context/wan21-wrapper-scaled-fp8.patch /build-context/wan21-wrapper
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$int8" --exclude='*/example_workflows' --exclude='*/.github' \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$depth/LTXVideo" \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$depth/LTXVideo/__init__.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/4d907bee61e92c2e65af3bd6383a4e4d356126d1" -o /tmp/comfyui-video-helper.tar.gz \
     && tar -xzf /tmp/comfyui-video-helper.tar.gz --strip-components=1 -C "$depth/VideoHelperSuite" \
     && rm /tmp/comfyui-ltxvideo.tar.gz /tmp/comfyui-video-helper.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/av-17.1 av==17.1.0 )
 INSTALL
 
-ADD https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/48a88b2fde88e986c6444fa1f51589b6089d04f3 /tmp/int8-fast.tar.gz
-
 RUN plugin=/opt/tianyi/int8-fast/nodes/ComfyUI-INT8-Fast \
+    && curl -fsSL --retry 3 "https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/48a88b2fde88e986c6444fa1f51589b6089d04f3" -o /tmp/int8-fast.tar.gz \
     && printf '%s  %s\n' c8cec62c9a133b6ac0d63bdbb73592b6d8f0beab85b483e9e20aef268a62ffa1 /tmp/int8-fast.tar.gz | sha256sum -c - \
     && mkdir -p "$plugin" \
     && tar -xzf /tmp/int8-fast.tar.gz --strip-components=1 -C "$plugin" --wildcards --no-wildcards-match-slash '*/LICENSE' '*/*.py' '*/js' \
     && rm /tmp/int8-fast.tar.gz
-
-ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/08f892eace7a20ea441440f320dfa92f6d2abf5f /tmp/ltx-distilled.tar.gz
-
-ADD https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/0addfc6101f7a834c7fb6e0a1b26529360ab5350 /tmp/ltx-distilled-kj.tar.gz
 
 RUN \
     --mount=type=bind,source=ltx-distilled-core.patch,target=/build-context/ltx-distilled-core.patch \
@@ -672,7 +661,9 @@ RUN \
 cp -a /build-context/ltx-distilled-core.patch /build-context/ltx-distilled-registry.patch /tmp/ &&
 ( nodes=/opt/tianyi/ltx-distilled-nodes \
     && mkdir -p "$nodes/LTXVideo" "$nodes/KJNodes" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/08f892eace7a20ea441440f320dfa92f6d2abf5f" -o /tmp/ltx-distilled.tar.gz \
     && tar -xzf /tmp/ltx-distilled.tar.gz --strip-components=1 -C "$nodes/LTXVideo" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/0addfc6101f7a834c7fb6e0a1b26529360ab5350" -o /tmp/ltx-distilled-kj.tar.gz \
     && tar -xzf /tmp/ltx-distilled-kj.tar.gz --strip-components=1 -C "$nodes/KJNodes" \
     && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-core.patch \
     && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-registry.patch \
@@ -682,15 +673,13 @@ cp -a /build-context/ltx-distilled-core.patch /build-context/ltx-distilled-regis
     && rm /tmp/ltx-distilled.tar.gz /tmp/ltx-distilled-kj.tar.gz /tmp/ltx-distilled-core.patch /tmp/ltx-distilled-registry.patch )
 INSTALL
 
-ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/ba2626426fb6b4255c92706c01ce31f5e795619d /tmp/ltx097-canny.tar.gz
-
-ADD https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/9d9f4bedfc9f0321c19faf71855e228c93bd0dc9 /tmp/ltx097-essentials.tar.gz
-
 RUN nodes=/opt/tianyi/ltx097-canny-nodes \
     && kj=/opt/tianyi/ltx-distilled-nodes/KJNodes \
     && mkdir -p "$nodes/LTXVideo" "$nodes/Essentials" "$nodes/KJControl/nodes" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/ba2626426fb6b4255c92706c01ce31f5e795619d" -o /tmp/ltx097-canny.tar.gz \
     && tar -xzf /tmp/ltx097-canny.tar.gz --strip-components=1 -C "$nodes/LTXVideo" \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$nodes/LTXVideo/__init__.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/9d9f4bedfc9f0321c19faf71855e228c93bd0dc9" -o /tmp/ltx097-essentials.tar.gz \
     && tar -xzf /tmp/ltx097-essentials.tar.gz --strip-components=1 -C "$nodes/Essentials" --wildcards \
         '*/LICENSE' '*/image.py' '*/utils.py' \
     && printf '%s\n' 'from .image import ImageResize' 'NODE_CLASS_MAPPINGS = {"ImageResize+": ImageResize}' > "$nodes/Essentials/__init__.py" \
@@ -702,16 +691,11 @@ RUN nodes=/opt/tianyi/ltx097-canny-nodes \
         'NODE_CLASS_MAPPINGS = {"StringToFloatList": StringToFloatList, "FloatToSigmas": FloatToSigmas}' > "$nodes/KJControl/__init__.py" \
     && rm /tmp/ltx097-canny.tar.gz /tmp/ltx097-essentials.tar.gz
 
-ADD https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689 /tmp/calcuis-gguf.tar.gz
-
-RUN printf '%s  %s\n' f3c1b39493637427ba32151681f756e06b3ac0bed747808c476ba212cb0ddc40 /tmp/calcuis-gguf.tar.gz | sha256sum -c - \
+RUN curl -fsSL --retry 3 "https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689" -o /tmp/calcuis-gguf.tar.gz \
+    && printf '%s  %s\n' f3c1b39493637427ba32151681f756e06b3ac0bed747808c476ba212cb0ddc40 /tmp/calcuis-gguf.tar.gz | sha256sum -c - \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf \
     && tar -xzf /tmp/calcuis-gguf.tar.gz --strip-components=1 -C /opt/tianyi/calcuis-nodes/calcuis-gguf \
     && rm /tmp/calcuis-gguf.tar.gz
-
-ADD https://codeload.github.com/djghosh13/geneval/tar.gz/af4902f24d3ca90ebbb446dd9891a59e0f82725f /tmp/geneval.tar.gz
-
-ADD https://files.pythonhosted.org/packages/88/ef/862b968b07ae49c21e4d71984e5e9da887d24ab117e40980405b8e228d1d/mmcv-1.7.2.tar.gz /tmp/mmcv.tar.gz
 
 ARG IDM_VTON_REVISION=0d5f3ec2d737487a9bb24e4100936ad254780383
 RUN \
@@ -719,7 +703,9 @@ RUN \
     --mount=type=bind,source=requirements-geneval-c500.txt,target=/build-context/requirements-geneval-c500.txt \
     --mount=type=bind,source=geneval_cpu_sitecustomize.py,target=/build-context/geneval_cpu_sitecustomize.py <<'INSTALL'
 cp -a /build-context/geneval-cpu.patch /build-context/requirements-geneval-c500.txt /tmp/ &&
-( printf '%s  %s\n' fc2a3268f8d02b405e06c68f4e522d4a8d1d28782017f2e0e7abd17dccaaa824 /tmp/geneval.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/djghosh13/geneval/tar.gz/af4902f24d3ca90ebbb446dd9891a59e0f82725f" -o /tmp/geneval.tar.gz \
+    && printf '%s  %s\n' fc2a3268f8d02b405e06c68f4e522d4a8d1d28782017f2e0e7abd17dccaaa824 /tmp/geneval.tar.gz | sha256sum -c - \
+    && curl -fsSL --retry 3 "https://files.pythonhosted.org/packages/88/ef/862b968b07ae49c21e4d71984e5e9da887d24ab117e40980405b8e228d1d/mmcv-1.7.2.tar.gz" -o /tmp/mmcv.tar.gz \
     && printf '%s  %s\n' 2116a1609f9d3f59824074774366fd8b9410437bc95a24d535669b35d55352be /tmp/mmcv.tar.gz | sha256sum -c - \
     && mkdir -p /opt/geneval /opt/tianyi/geneval \
     && tar -xzf /tmp/geneval.tar.gz --strip-components=1 -C /opt/geneval \
@@ -739,8 +725,6 @@ mkdir -p /opt/tianyi/geneval && cp -a /build-context/geneval_cpu_sitecustomize.p
         peft==0.10.0 accelerate==0.29.3 huggingface-hub==0.25.2 )
 INSTALL
 
-ADD https://codeload.github.com/fashn-AI/fashn-vton-1.5/tar.gz/7c0f10af3f91ad4048fe9729c470a13ef905d25a /tmp/fashn-vton.tar.gz
-
 ARG TRIPOSG_REVISION=fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c
 RUN \
     --mount=type=bind,source=fashn-vton-c500.patch,target=/build-context/fashn-vton-c500.patch \
@@ -750,7 +734,8 @@ RUN \
     --mount=type=bind,source=partcrafter-inference.patch,target=/build-context/partcrafter-inference.patch \
     --mount=type=bind,source=hunyuan3d2/install-shape.sh,target=/build-context/hunyuan3d2/install-shape.sh <<'INSTALL'
 cp -a /build-context/fashn-vton-c500.patch /tmp/ &&
-( printf '%s  %s\n' b5b490bdec6d404d8db397f7bb7639d5d4d78f68677e90f9e3bc495d892032f8 /tmp/fashn-vton.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/fashn-AI/fashn-vton-1.5/tar.gz/7c0f10af3f91ad4048fe9729c470a13ef905d25a" -o /tmp/fashn-vton.tar.gz \
+    && printf '%s  %s\n' b5b490bdec6d404d8db397f7bb7639d5d4d78f68677e90f9e3bc495d892032f8 /tmp/fashn-vton.tar.gz | sha256sum -c - \
     && root=/opt/tianyi/fashn-vton \
     && mkdir -p "$root" \
     && tar -xzf /tmp/fashn-vton.tar.gz -C "$root" --strip-components=1 \
@@ -3547,13 +3532,12 @@ cp -a /build-context/alayaworld-a100.patch /build-context/alayaworld-muxic500-tr
 ( python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gguf-0.17 gguf==0.17.1 )
 INSTALL
 
-ADD https://codeload.github.com/Alpha-VLLM/Lumina-Video/tar.gz/${LUMINA_VIDEO_REVISION} /tmp/lumina-video.tar.gz
-
 ARG MOCHI_MUXIC500_REVISION=0c86aebf386e6622deadfb47ff1996878cefc0ac
 RUN \
     --mount=type=bind,source=lumina-video/inference.patch,target=/build-context/lumina-video/inference.patch <<'INSTALL'
 cp -a /build-context/lumina-video/inference.patch /tmp/ &&
 ( root=/opt/tianyi/lumina-video && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alpha-VLLM/Lumina-Video/tar.gz/${LUMINA_VIDEO_REVISION}" -o /tmp/lumina-video.tar.gz \
     && printf '%s  %s\n' c11d371a46eae8da40550e676e05c83f78df872d9368ba4aade307374f7a976d /tmp/lumina-video.tar.gz | sha256sum -c - \
     && tar -xzf /tmp/lumina-video.tar.gz -C "$root" --strip-components=1 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/inference.patch \
@@ -3562,13 +3546,12 @@ cp -a /build-context/lumina-video/inference.patch /tmp/ &&
     && rm /tmp/lumina-video.tar.gz /tmp/inference.patch )
 INSTALL
 
-ADD https://codeload.github.com/temilaj/mochi-1/tar.gz/${MOCHI_MUXIC500_REVISION} /tmp/mochi-muxic500.tar.gz
-
 RUN \
     --mount=type=bind,source=mochi-offload-writer.patch,target=/build-context/mochi-offload-writer.patch \
     --mount=type=bind,source=mochi-muxic500-attention.patch,target=/build-context/mochi-muxic500-attention.patch <<'INSTALL'
 cp -a /build-context/mochi-offload-writer.patch /build-context/mochi-muxic500-attention.patch /tmp/ &&
 ( root=/opt/tianyi/mochi-native && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/temilaj/mochi-1/tar.gz/${MOCHI_MUXIC500_REVISION}" -o /tmp/mochi-muxic500.tar.gz \
     && printf '%s  %s\n' c9d350fad7f705b73ec2da587fa3f3ce9420fbe00c444e66cadb73c2df40a964 /tmp/mochi-muxic500.tar.gz | sha256sum -c - \
     && tar -xzf /tmp/mochi-muxic500.tar.gz -C "$root" --strip-components=1 --wildcards '*/src/genmo' '*/LICENSE' \
     && patch --fuzz=0 -d "$root/src" -p1 < /tmp/mochi-offload-writer.patch \
@@ -3579,8 +3562,6 @@ cp -a /build-context/mochi-offload-writer.patch /build-context/mochi-muxic500-at
         attrs==24.2.0 referencing==0.35.1 rpds-py==0.20.0 \
     && rm /tmp/mochi-muxic500.tar.gz /tmp/mochi-offload-writer.patch /tmp/mochi-muxic500-attention.patch )
 INSTALL
-
-ADD https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/d3cfe21625e5170126ce06fbfcfe1d88108688c3 /tmp/ltx-kj.tar.gz
 
 ARG DRA_CTRL_REVISION=9120077dacc1eadd1b95d1eaa5af4f2f5243ae86
 ARG DIGIT_REVISION=cd6d8ca30a89d88cd5e4173ed4ec4e5f0d9493a1
@@ -3618,6 +3599,7 @@ RUN \
     --mount=type=bind,source=longlive2-generator.patch,target=/build-context/longlive2-generator.patch <<'INSTALL'
 ( nodes=/opt/tianyi/ltx-workflow-nodes \
     && mkdir -p "$nodes/KJControl" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/d3cfe21625e5170126ce06fbfcfe1d88108688c3" -o /tmp/ltx-kj.tar.gz \
     && tar -xzf /tmp/ltx-kj.tar.gz --strip-components=1 -C "$nodes/KJControl" \
     && printf '%s\n' 'from .nodes.image_nodes import ImageResizeKJv2' \
         'from .nodes.nodes import INTConstant, SimpleCalculatorKJ' \
@@ -3842,8 +3824,6 @@ cp -a /build-context/nv-generate-ixi-fid.patch /tmp/nv-generate-ixi-fid.patch &&
     && rm /tmp/nv-generate-ixi-fid.patch )
 INSTALL
 
-ADD https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/088128b224242e110d3906c6750e9a3a348a659b /tmp/steadydancer-wrapper.tar.gz
-
 ARG KONTEXT_TRYON_COMFY_REVISION=e18f53cca9062cc6b165e16712772437b80333f2
 ARG KONTEXT_TRYON_PULID_REVISION=ba90657fe6ffa8072ac169a949bfa5e4153bf48a
 ARG KONTEXT_TRYON_LAYERSTYLE_REVISION=a46b1e6d26d45be9784c49f7065ba44700ef2b63
@@ -3870,7 +3850,8 @@ RUN \
     --mount=type=bind,source=livetalk_xfuser_init.py,target=/build-context/livetalk_xfuser_init.py \
     --mount=type=bind,source=omniavatar-c500.patch,target=/build-context/omniavatar-c500.patch <<'INSTALL'
 cp -a /build-context/steadydancer-gguf-muxic500.patch /tmp/ &&
-( printf '%s  %s\n' b4e4ea27bc10dc97a0d724093dfe0a12869f808bd49e402a81ae264259d4a545 /tmp/steadydancer-wrapper.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/088128b224242e110d3906c6750e9a3a348a659b" -o /tmp/steadydancer-wrapper.tar.gz \
+    && printf '%s  %s\n' b4e4ea27bc10dc97a0d724093dfe0a12869f808bd49e402a81ae264259d4a545 /tmp/steadydancer-wrapper.tar.gz | sha256sum -c - \
     && root=/opt/tianyi/steadydancer-gguf \
     && mkdir -p "$root" \
     && cp -al /opt/ComfyUI-0.37/. "$root/" \
@@ -5084,8 +5065,6 @@ cp -a /build-context/model-sources.env /build-context/aim-muxic500.cpp /build-co
 INSTALL
 
 # Neta Lumina uses the 0.9.0 sampler and Lumina implementation.
-ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/refs/tags/v0.9.0 /tmp/comfyui-0.9.tar.gz
-
 ARG LINUM_V2_REVISION=298b1bb9186b5b9ff60331ee44de746734a79075
 ARG SEG_ROOM_REVISION=ba749e75940f6f90a123e8b0824fbd1fd2ab1379
 ARG COGVIDEO_SAT_REVISION=7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2
@@ -5100,7 +5079,8 @@ RUN \
     --mount=type=bind,source=charactergen-inference.patch,target=/build-context/charactergen-inference.patch \
     --mount=type=bind,source=charactergen-diffusers024.patch,target=/build-context/charactergen-diffusers024.patch \
     --mount=type=bind,source=charactergen-muxic500.patch,target=/build-context/charactergen-muxic500.patch <<'INSTALL'
-( printf '%s  %s\n' fd8d46309957d5793c811f0ee55e4ed464e70ae8e1024c57d488b8228a951990 /tmp/comfyui-0.9.tar.gz | sha256sum -c - \
+( curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/refs/tags/v0.9.0" -o /tmp/comfyui-0.9.tar.gz \
+    && printf '%s  %s\n' fd8d46309957d5793c811f0ee55e4ed464e70ae8e1024c57d488b8228a951990 /tmp/comfyui-0.9.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI-0.9 \
     && tar -xzf /tmp/comfyui-0.9.tar.gz --strip-components=1 -C /opt/ComfyUI-0.9 \
     && rm /tmp/comfyui-0.9.tar.gz ) &&
@@ -5233,8 +5213,6 @@ cp -a /build-context/model-sources.env /tmp/ &&
 mkdir -p /tmp/actionmesh && cp -a /build-context/actionmesh-muxic500/. /tmp/actionmesh
 INSTALL
 
-ADD https://files.pythonhosted.org/packages/d4/d3/6138f73ed3ca3104a5021f1d9e65a46472d2325d0f921e03914a95b2541d/diso-0.1.4.tar.gz /tmp/diso.tar.gz
-
 ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
 ARG SCAIL_PREVIEW_REVISION=518074fbe8838eeda05b7a72462eac2c089feec2
 ARG SHAPER_REVISION=d4402f55dc698104c69aaa7b5dc5e2c8e03bacd6
@@ -5272,6 +5250,7 @@ RUN \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/pytorch3d/common' '*/pytorch3d/ops' \
             '*/pytorch3d/structures' '*/pytorch3d/loss' '*/pytorch3d/transforms' '*/LICENSE' \
     && mv "$root/LICENSE" "$root/LICENSE.pytorch3d" \
+    && curl -fsSL --retry 3 "https://files.pythonhosted.org/packages/d4/d3/6138f73ed3ca3104a5021f1d9e65a46472d2325d0f921e03914a95b2541d/diso-0.1.4.tar.gz" -o /tmp/diso.tar.gz \
     && echo '2ada1c21b84f72fdcec6abc3c4e09200824a7cc9d5de9623a28052e8b1f22c95  /tmp/diso.tar.gz' | sha256sum -c - \
     && tar xzf /tmp/diso.tar.gz -C /tmp \
     && bash /tmp/actionmesh/build.sh "$root" /tmp/diso-0.1.4 \
