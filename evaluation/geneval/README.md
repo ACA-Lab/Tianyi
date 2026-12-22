@@ -1977,6 +1977,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_64x
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
 ```
 
+[SRPO Refine FP8 on C500](../../tianyi/platforms/MUXI_C500/srpo_refine_fp8/README.md)
+uses the first 100 GenEval prompts with seeds 42–141. The evaluator generates
+one 768 × 1024 image per prompt and runs Mask2Former on the C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model srpo_refine_fp8
+```
+
 [ERNIE-Image Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ernie_image_q4_k_m/README.md)
 uses the native prompt enhancer with seed 0 and generates 100 images with
 seeds 42–141. The CPU detector scores each image against its original prompt.

@@ -427,6 +427,7 @@ def main():
             "flux_rolls_royce_lora",
             "flux_srpo_rank128_rq",
             "rockerboo_flux_srpo",
+            "srpo_refine_fp8",
             "fofr_flux_80s_cyberpunk",
             "fofr_flux_handwriting",
             "fofr_sdxl_emoji",
@@ -1037,6 +1038,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "srpo_refine_fp8",
         "xinsir_anime_painter",
         "netayume_v35",
         "candy_punk",
