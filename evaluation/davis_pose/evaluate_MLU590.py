@@ -16,6 +16,11 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs") / MODEL / "davis-mlu590"
     )
+    parser.add_argument(
+        "--stage",
+        choices=["prepare", "encode", "evaluate"],
+        help="Run one stage when the CPU encoder and MLU590 use different hosts.",
+    )
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -26,11 +31,23 @@ def main():
         "-m",
         "evaluation.davis_pose.evaluate_MLU590",
     ]
-    subprocess.run([*judge, "prepare"], env=env, check=True)
+    if args.stage in (None, "prepare"):
+        subprocess.run([*judge, "prepare"], env=env, check=True)
+        if args.stage == "prepare":
+            return
+
     infer = ROOT / "tianyi/platforms/MLU_590" / MODEL / "run.sh"
-    subprocess.run(
-        [infer, "--requests", "/outputs/requests.jsonl"], env=env, check=True
-    )
+    requests = ["--requests", "/outputs/requests.jsonl"]
+    if args.stage == "encode":
+        subprocess.run([infer, "--encode-only", *requests], env=env, check=True)
+        return
+    if args.stage == "evaluate":
+        cases = (output / "requests.jsonl").read_text().splitlines()
+        cached = json.loads((output / "pose-cache/requests.json").read_text())
+        if len(cases) != 15 or cached != [json.loads(line) for line in cases]:
+            raise ValueError("Encoded poses do not match the 15 DAVIS requests")
+        requests = ["--from-cache"]
+    subprocess.run([infer, *requests], env=env, check=True)
     subprocess.run([*judge, "score"], env=env, check=True)
 
 

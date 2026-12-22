@@ -1,6 +1,6 @@
 # LTX-Video 0.9.7 Pose Control on MLU590
 
-The [pose IC-LoRA](https://huggingface.co/Lightricks/LTX-Video-ICLoRA-pose-13b-0.9.7) guides LTX-Video 13B with 33 consecutive pose maps. The [workflow](../../../models/ltx097_pose_control/workflow.json) uses strength 1, CFG 3 and 30 Euler ancestral steps to generate a 576 × 320 video at 24 fps.
+The [pose IC-LoRA](https://huggingface.co/Lightricks/LTX-Video-ICLoRA-pose-13b-0.9.7) guides [LTX-Video 13B](https://huggingface.co/Lightricks/LTX-Video) with 33 consecutive pose maps. The [workflow](../../../models/ltx097_pose_control/workflow.json) uses strength 1, CFG 3 and 30 Euler ancestral steps to generate a 576 × 320 video at 24 fps.
 
 ## Inference
 
@@ -18,4 +18,12 @@ The [DAVIS evaluator](../../../../evaluation/davis_pose/README.md) prepares 15 w
 
 ```sh
 python3 evaluation/davis_pose/evaluate_MLU590.py --model ltx097_pose_control
+```
+
+For separate hosts, run `prepare` and `evaluate` on MLU590 and `encode` on the host with `tianyi:a100-cu124`. Share `outputs/ltx097_pose_control/davis-mlu590/` or copy `poses/` and `requests.jsonl` to the encoder, then copy `pose-cache/` back.
+
+```sh
+python3 evaluation/davis_pose/evaluate_MLU590.py --model ltx097_pose_control --stage prepare
+python3 evaluation/davis_pose/evaluate_MLU590.py --model ltx097_pose_control --stage encode
+python3 evaluation/davis_pose/evaluate_MLU590.py --model ltx097_pose_control --stage evaluate
 ```
