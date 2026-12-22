@@ -4394,6 +4394,18 @@ and 0.5625 on A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ldm_text2im_large_256
 ```
 
+### ColoringBookRedmond V2 on MetaX C500
+
+Follow the [ColoringBookRedmond V2 setup](../../tianyi/platforms/MUXI_C500/coloringbook_redmond_v2/README.md#inference)
+and keep `TIANYI_ASSET_DIR` and `MUXI_RENDER_DEVICE` set. The launcher
+generates one image for each of the first 100 prompts with seeds 42–141.
+The detector runs on the C500. GenEval reports the mean of the single-object
+and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model coloringbook_redmond_v2
+```
+
 ### Archfey Anime on MetaX C500
 
 [Archfey Anime](../../tianyi/platforms/MUXI_C500/archfey_anime/README.md)
