@@ -167,6 +167,7 @@ def main():
             "nitro_diffusion",
             "mo_di_diffusion",
             "midjourney_v6_lora",
+            "mmd_v1_18_alpha",
             "ghibli_characters_flux_lora",
             "ghibli_diffusion",
             "golf_course_generator",

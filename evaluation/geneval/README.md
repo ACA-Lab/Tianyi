@@ -5667,3 +5667,13 @@ with 20 PNDM steps and guidance 7.5 at 512 × 512. GenEval uses seeds
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_v6_lora
 ```
+
+## MMD V1-18 Model Merge Alpha on MetaX C500
+
+Run [MMD V1-18 Model Merge Alpha](../../tianyi/platforms/MUXI_C500/mmd_v1_18_alpha/README.md)
+with 30 DPM++ steps with Karras sigmas and guidance 7 at 512 × 512. GenEval uses seeds
+42–141 for the first 100 prompts. The CPU detector scores the images.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mmd_v1_18_alpha
+```
