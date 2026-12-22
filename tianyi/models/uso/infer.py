@@ -15,7 +15,7 @@ from tianyi.models.text_to_image import run_cli
 from tianyi.models.uno_uso import set_checkpoint_paths
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     adapter = Path(snapshot_download(**config["adapter"])) / "uso_flux_v1.0"
     encoder_path = snapshot_download(**config["image_encoder"])
     set_checkpoint_paths(adapter / "dit_lora.safetensors")
@@ -31,7 +31,7 @@ def load_pipeline(config):
     with Image.open(BytesIO(content)) as image:
         ref = preprocess_ref(image.convert("RGB"), 512)
 
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     vision = (
         SiglipVisionModel.from_pretrained(encoder_path, local_files_only=True)
         .eval()
