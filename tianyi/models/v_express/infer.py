@@ -50,7 +50,7 @@ def checkpoints(cache):
     )
     vae = snapshot_download(
         "stabilityai/sd-vae-ft-mse",
-        revision="31f26fdeee1355a5c34592e401dd41e25a493",
+        revision="31f26fdeee1355a5c34592e401dd41e45d25a493",
         allow_patterns=["config.json", "diffusion_pytorch_model.safetensors"],
     )
     audio = snapshot_download(
