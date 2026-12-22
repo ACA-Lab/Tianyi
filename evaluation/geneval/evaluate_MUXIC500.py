@@ -461,6 +461,7 @@ def main():
             "hotshot_sdxl_512",
             "hitokomoru_diffusion_v2",
             "illustration_diffusion",
+            "illustrious_xl_v0_1",
             "illustrious_xl_v1_0",
             "illustrious_eye_size",
             "illustrious_v110",

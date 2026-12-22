@@ -5591,3 +5591,14 @@ two-object accuracies.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model haru_no_sumi
 ```
+
+### Illustrious XL v0.1 on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/illustrious_xl_v0_1/README.md#inference).
+The first 100 GenEval prompts use CPU seeds 42–141, 50 Euler steps and
+guidance 7.5. The mean category accuracy was 0.14375 on A100 and
+0.14375 on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v0_1
+```
