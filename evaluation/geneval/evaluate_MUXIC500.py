@@ -530,6 +530,7 @@ def main():
             "nai_anime_v1_curated",
             "nai_anime_v1_full",
             "nai_anime_v2",
+            "microscopic_diffusion",
             "midjourney_graffiti",
             "midjourney_papercut",
             "midjourney_paintart",

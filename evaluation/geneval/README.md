@@ -5706,3 +5706,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sketchstyle_cutesexyrobu
 
 The A100 score was 0.42500. Three C500 runs with the same settings scored
 0.45000, 0.36875 and 0.44375. Only the third run fell within 5% of A100.
+
+## Microscopic Diffusion on MetaX C500
+
+[Set up the model](../../tianyi/platforms/MUXI_C500/microscopic_diffusion/README.md#inference).
+The runner adds `Microscopic` to the first 100 prompts for generation.
+Use the same prefix when generating the A100 reference images. The CPU
+detector uses the original GenEval metadata on both platforms.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model microscopic_diffusion
+```
