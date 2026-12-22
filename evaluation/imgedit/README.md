@@ -2073,3 +2073,14 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glm_image_edit
 The command downloads the [ImgEdit benchmark and Judge](https://huggingface.co/datasets/sysuyy/ImgEdit/tree/f8de753484a2b6bd37f135fd20d308b66b09a523), runs [GLM-Image](../../tianyi/platforms/MUXI_C500/glm_image_edit/README.md) on the fixed 50 inputs and scores every output in the original sample order. The C500 run used the default vision-language attention for 35 images. After two incomplete visual token sequences, the remaining batches used eager attention for 8 images and SDPA for 7. The evaluator preserves those batches, the original instructions and seeds 42–91.
 
 Both runs sized the VAE input from the source token grid, which changed six source sizes. The paired A100 reference scored 3.50/5 (0.700) and C500 scored 3.51/5 (0.702). The earlier A100 score of 0.430 used mismatched output pairs. The corrected means include all Judge responses, including 16 score-order warnings on A100 and 14 on C500.
+
+### FlyMyAI InScene on MetaX C500
+
+Follow the [single-card setup](../../tianyi/platforms/MUXI_C500/qwen_edit_inscene/README.md#inference).
+The 50 edits use CPU seeds 42–91, 30 steps and true CFG 4. ImgEdit Judge
+scores three dimensions per edit. The mean was 3.83/5 on C500 and 3.85/5
+on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_inscene
+```
