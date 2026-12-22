@@ -38,9 +38,9 @@
   },
   "rank": 16,
   "sampling": {
-    "width": 512,
-    "height": 512,
-    "num_steps": 20,
+    "width": 1024,
+    "height": 768,
+    "num_steps": 50,
     "guidance": 4
   }
 }

@@ -533,6 +533,7 @@ mkdir /opt/tianyi/imgedit-native \
 INSTALL
 RUN --mount=type=bind,source=xflux/component-inputs.patch,target=/tmp/xflux-components.patch \
     --mount=type=bind,source=xflux/controlnet_MLU590.patch,target=/tmp/xflux-mlu.patch \
+    --mount=type=bind,source=xflux/realism-bf16.patch,target=/tmp/xflux-realism.patch \
     <<'INSTALL'
 set -e
 (
@@ -592,6 +593,12 @@ set -e
             "x-flux-$XFLUX_REVISION/LICENSE" "x-flux-$XFLUX_REVISION/src/flux" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/xflux-components.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/xflux-mlu.patch
+    root=/opt/tianyi/xflux-realism
+    mkdir -p "$root"
+    curl -fsSL "https://codeload.github.com/XLabs-AI/x-flux/tar.gz/$XFLUX_REALISM_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+            "x-flux-$XFLUX_REALISM_REVISION/LICENSE" "x-flux-$XFLUX_REALISM_REVISION/src/flux"
+    patch --fuzz=0 -d "$root" -p1 < /tmp/xflux-realism.patch
 )
 INSTALL
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
