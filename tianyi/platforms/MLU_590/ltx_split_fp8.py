@@ -1,4 +1,4 @@
-"""Keep LTX split weights in E4M3 and cast their consumers on MLU."""
+"""Cast FP8 weights for ComfyUI models on MLU590."""
 
 import os
 
@@ -7,10 +7,18 @@ import torch
 from .fp8 import widen
 
 ENABLED = os.environ.get("TIANYI_MLU_LTX_SPLIT_FP8") == "1"
+KREA_BLAZE = os.environ.get("TIANYI_MLU_KREA_BLAZE") == "1"
 LIGHT_MIGRATION = os.environ.get("TIANYI_MLU_LIGHT_MIGRATION") == "1"
 
 
 def cast_weight(weight, dtype):
+    if (
+        KREA_BLAZE
+        and weight.device.type == "mlu"
+        and weight.dtype == torch.float8_e5m2
+        and dtype == torch.bfloat16
+    ):
+        return weight.cpu().to(dtype=dtype).to(weight.device)
     if (
         ENABLED
         and weight.device.type == "mlu"
