@@ -36,6 +36,7 @@ def main(
         "nvidia_harmonizer",
         "deepgen_image_edit",
         "sd15_diffusers_img2img",
+        "benjamin_paine_sd15_img2img",
         "eimis_anime_diffusion_img2img",
         "anime_background_gan_hosoda",
         "anime_background_gan_miyazaki",
@@ -588,6 +589,7 @@ def main(
             "sd15_inpainting",
             "varedit",
             "glm_image_edit",
+            "benjamin_paine_sd15_img2img",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -765,6 +767,7 @@ def main(
             "chronoedit_14b_upscaler",
             "qwen_edit_inscene_2509",
             "imagdressing",
+            "benjamin_paine_sd15_img2img",
             "anypose",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
@@ -778,6 +781,7 @@ if __name__ == "__main__":
     main(
         judge_pythonpaths={
             "glm_image_edit": "/opt/tianyi/imgedit-judge",
+            "benjamin_paine_sd15_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "varedit": "/opt/tianyi/imgedit-judge",
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

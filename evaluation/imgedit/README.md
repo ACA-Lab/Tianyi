@@ -2084,3 +2084,14 @@ on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_inscene
 ```
+
+## Benjamin Paine SD 1.5 image-to-image on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/benjamin_paine_sd15_img2img/README.md)
+for model access and the A100 noise table. The benchmark edits 50 images at
+768 × 512 with the original safety checker enabled. ImgEdit Judge scores
+each source and output pair on C500.
+
+```bash
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model benjamin_paine_sd15_img2img
+```
