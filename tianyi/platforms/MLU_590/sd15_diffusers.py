@@ -1,4 +1,4 @@
-"""Run a published SD 1.5 Diffusers pipeline in FP16 on MLU590."""
+"""Run a published SD 1.5 Diffusers pipeline on MLU590."""
 
 import sys
 from functools import partial
@@ -119,7 +119,7 @@ def apply_fp16_bias(pipe):
 def generate_with_a100_latents(pipe, prompt, *, seed, generator_device, **sampling):
     import torch
 
-    from tianyi.platforms.MLU_590.a100_noise import draw_fp16_latents
+    from tianyi.platforms.MLU_590.a100_noise import draw_fp16_latents, initial_noise
 
     scale = pipe.vae_scale_factor
     shape = (
@@ -129,7 +129,8 @@ def generate_with_a100_latents(pipe, prompt, *, seed, generator_device, **sampli
         sampling["width"] // scale,
     )
     generator = torch.Generator(device=generator_device).manual_seed(seed)
-    latents = draw_fp16_latents(
+    draw = initial_noise if pipe.unet.dtype == torch.float32 else draw_fp16_latents
+    latents = draw(
         shape, generator=generator, device=generator_device, dtype=pipe.unet.dtype
     )
     with torch.inference_mode():

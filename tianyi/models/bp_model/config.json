@@ -26,7 +26,8 @@
     "height": 512,
     "width": 512,
     "num_inference_steps": 25,
-    "guidance_scale": 7.5
+    "guidance_scale": 7.5,
+    "clip_skip": 1
   },
   "torch_dtype": "float32"
 }
