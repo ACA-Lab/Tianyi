@@ -23,5 +23,5 @@ generates 33 frames at 480 × 832 and 16 fps, using 12 UniPC steps split
 evenly between the two experts, CFG 3.5 and shift 3.
 
 ```sh
-python3 -m evaluation.xdance_video_control.evaluate_MUXIC500
+python3 -m evaluation.xdance_video_control.evaluate_MUXIC500 --model wan22_fun_a14b_control_q6_k
 ```

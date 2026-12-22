@@ -16,10 +16,11 @@ Set `MUXI_RENDER_DEVICE` and follow the
 [C500 model instructions](../../tianyi/platforms/MUXI_C500/wan22_fun_a14b_control_q6_k/).
 
 ```bash
-python3 -m evaluation.xdance_video_control.evaluate_MUXIC500
+python3 -m evaluation.xdance_video_control.evaluate_MUXIC500 --model wan22_fun_a14b_control_q6_k
 ```
 
 The evaluator uses the same 15 driving clips, first-frame reference images,
 captions and seeds. The CPU DINO subject score was **0.95075** on C500 and
-**0.94971** on A100. With prepared inputs and generated videos in the output
-directory, pass `--score-only` to reproduce the score.
+**0.94971** on A100. The default output directory
+is `outputs/wan22_fun_a14b_control_q6_k/xdance-muxic500/`. Add `--score-only`
+to rescore the 15 videos using their saved requests and reference images.

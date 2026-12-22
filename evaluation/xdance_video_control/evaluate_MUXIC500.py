@@ -17,6 +17,7 @@ def main(
     prepare_args=(),
 ):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=(model,), default=model)
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "outputs" / model / "xdance-muxic500"
     )
@@ -32,7 +33,7 @@ def main(
         subprocess.run([*runner, prepare_module, *prepare_args], env=env, check=True)
         subprocess.run(
             [
-                ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh",
+                ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh",
                 "--requests",
                 "/outputs/requests.jsonl",
             ],
