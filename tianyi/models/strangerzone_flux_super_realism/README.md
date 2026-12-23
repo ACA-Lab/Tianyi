@@ -1,12 +1,25 @@
-# FLUX Super Realism LoRA
+# Super Realism on A100
 
-Apply the Super Realism LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/strangerzonehf/Flux-Super-Realism-LoRA/tree/321693353a5c05fe013ad431578d97e866159515) · [Sampling settings](config.json)
+[Super Realism](https://huggingface.co/strangerzonehf/Flux-Super-Realism-LoRA/tree/321693353a5c05fe013ad431578d97e866159515)
+is a FLUX.1-dev LoRA for realistic photography. This [preset](config.json)
+adds `Super Realism` to the start of each prompt.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+28 FlowMatch Euler steps and guidance 6 at 1024 × 1024.
 
 ```sh
-bash tianyi/models/strangerzone_flux_super_realism/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/strangerzone_flux_super_realism/bench.png
+bash tianyi/models/strangerzone_flux_super_realism/run.sh \
+    --prompt 'a red bicycle leaning against a brick wall' --seed 42 --output /outputs/strangerzone_flux_super_realism.png
 ```
 
-GenEval accepted 78/80 single-object images and 18/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.9375**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The model receives the same trigger for every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model strangerzone_flux_super_realism
