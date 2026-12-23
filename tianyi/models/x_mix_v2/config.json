@@ -4,12 +4,22 @@
     "revision": "6c366cbfe8cb2ad5773d69fb176351d30a75d1a1",
     "filename": "X-mix-V2.0.safetensors"
   },
+  "vae": {
+    "repo_id": "WarriorMama777/OrangeMixs",
+    "revision": "ec9df50045e9687fd7ea8116db84c4ad5c4a4358",
+    "filename": "VAEs/orangemix.vae.pt",
+    "sha256": "f921fb3f29891d2a77a6571e56b8b5052420d2884129517a333c60b1b4816cdf"
+  },
+  "embeddings": {},
   "sampling": {
-    "generator_device": "cpu",
     "width": 512,
     "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": ""
+    "negative_prompt": "",
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "clip_skip": 1,
+    "eta": 0.67,
+    "upscale": 2,
+    "denoising_strength": 0.55
   }
 }
