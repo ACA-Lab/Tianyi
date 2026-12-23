@@ -1,10 +1,18 @@
-# Realistic Vision V5.0 on MetaX C500
+# Realistic Vision v5.0 on MetaX C500
 
-Realistic Vision V5.0 is a Stable Diffusion checkpoint for photographic images. C500 and A100 use the same FP16 checkpoint and the external SD VAE FT-MSE from acceptance. Both generate 512 × 512 images with 30 Euler Ancestral steps, guidance 5.0, the same negative prompt, and a seeded GPU generator.
+[Realistic Vision v5.0](https://huggingface.co/SG161222/Realistic_Vision_V5.0_noVAE)
+generates photographic images from text. The [workflow](workflow.json)
+starts at 512 × 512, applies 4x-UltraSharp and resizes the result to
+1024 × 1024 with Lanczos interpolation. The second pass refines it at
+denoise strength 0.5. Both passes use 30 DPM++ 2M Karras steps,
+guidance 5 and the same seed.
 
 ## Inference
 
-Build the shared C500 image and select a render node. The launcher downloads both pinned weights on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [Realistic Vision V5.0 weights](https://huggingface.co/SG161222/Realistic_Vision_V5.0_noVAE/tree/1cc441aa09ff39008d47357101a3d4bea46c9d2e) · [SD VAE FT-MSE](https://huggingface.co/stabilityai/sd-vae-ft-mse/tree/31f26fdeee1355a5c34592e401dd41e45d25a493)
+Follow the [C500 setup](../README.md#setup) and run from the repository root.
+The first run downloads the checkpoint, the [ft-MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original)
+and [4x-UltraSharp](https://huggingface.co/Kim2091/UltraSharp) from Hugging Face
+at the revisions in [config.json](config.json).
 
 ```sh
 bash tianyi/platforms/MUXI_C500/realistic_vision_v5_0_novae/run.sh \
@@ -13,7 +21,8 @@ bash tianyi/platforms/MUXI_C500/realistic_vision_v5_0_novae/run.sh \
 
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.76875** on both C500 and A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141 and scores the final 1024 × 1024 images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae

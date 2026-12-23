@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "folder": "checkpoints",
+      "repo_id": "SG161222/Realistic_Vision_V5.0_noVAE",
+      "revision": "1cc441aa09ff39008d47357101a3d4bea46c9d2e",
+      "filename": "Realistic_Vision_V5.0.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "stabilityai/sd-vae-ft-mse-original",
+      "revision": "629b3ad3030ce36e15e70c5db7d91df0d60c627f",
+      "filename": "vae-ft-mse-840000-ema-pruned.safetensors"
+    },
+    {
+      "folder": "upscale_models",
+      "repo_id": "Kim2091/UltraSharp",
+      "revision": "920fe218c211f831b43cb30327f203e2b59f5dab",
+      "filename": "4x-UltraSharp.safetensors"
+    }
+  ],
+  "server_args": [
+    "--highvram",
+    "--disable-async-offload",
+    "--fp16-unet",
+    "--fp16-text-enc",
+    "--fp32-vae",
+    "--use-pytorch-cross-attention",
+    "--disable-all-custom-nodes"
+  ]
+}

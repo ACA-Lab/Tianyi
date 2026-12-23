@@ -1728,7 +1728,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nsfw_uncensored
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
@@ -5180,6 +5179,16 @@ and 20 two-object prompts. Each group contributes half of the overall score.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny
+```
+
+### Realistic Vision v5.0 on MetaX C500
+
+[Realistic Vision v5.0](../../tianyi/platforms/MUXI_C500/realistic_vision_v5_0_novae/README.md)
+uses 4x-UltraSharp between two 30-step Karras passes. GenEval scores the
+final 1024 × 1024 image for each of the first 100 prompts with seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 ```
 
 ### XLabs FLUX ControlNet Canny v2 on MetaX C500
