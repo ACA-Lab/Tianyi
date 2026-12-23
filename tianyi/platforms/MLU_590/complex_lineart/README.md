@@ -4,7 +4,7 @@
 
 ## Inference
 
-Run from the repository root. The [shared configuration](../../../models/complex_lineart/config.json) uses 512 × 512 images, 50 PNDM steps, guidance 7.5 and an empty negative prompt.
+Run from the repository root. The [shared configuration](../../../models/complex_lineart/config.json) uses 768 × 768 images, 50 PNDM steps, guidance 7.5 and an empty negative prompt.
 
 ```sh
 bash tianyi/platforms/MLU_590/complex_lineart/run.sh \
@@ -14,7 +14,7 @@ bash tianyi/platforms/MLU_590/complex_lineart/run.sh \
 ## Evaluation
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model complex_lineart
+python3 evaluation/geneval/evaluate_MLU590.py --model complex_lineart --full
 ```
 
-[GenEval](../../../../evaluation/geneval/README.md) generates 100 images using CPU seeds 42–141. The command runs the detector on MLU590. The archived comparison used the same A100 detector for both sets of images and scored **0.36875** for MLU590 and **0.37500** for A100.
+The full [GenEval evaluation](../../../../evaluation/geneval/README.md) runs all 553 prompts with seeds 42–594 and averages the six category scores.
