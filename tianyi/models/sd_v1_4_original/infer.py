@@ -4,10 +4,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from diffusers import KDPM2AncestralDiscreteScheduler
 from pytorch_lightning.callbacks import ModelCheckpoint
 
-from tianyi.models.stable_diffusion import load_single_file
+from tianyi.models.stable_diffusion import load_sd15_single_file
 from tianyi.models.text_to_image import run_cli
 
 
@@ -20,7 +19,7 @@ def load_pipeline(config):
         type(np.dtype("float64")),
     ]
     with torch.serialization.safe_globals(metadata_types):
-        return load_single_file(config, scheduler_class=KDPM2AncestralDiscreteScheduler)
+        return load_sd15_single_file(config, upcast_vae=False)
 
 
 if __name__ == "__main__":

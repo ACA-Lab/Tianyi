@@ -1,13 +1,22 @@
-# Stable Diffusion v1.4 Original
+# Stable Diffusion v1.4 on A100
 
-The archived A100 run used the released single-file checkpoint, its VAE and a separate CLIP encoder. It produced 512 × 512 images in FP16 with 20 DPM2 ancestral steps, guidance scale 7.5 and a seeded CUDA generator. The launcher includes Lightning to read the original checkpoint metadata. [Model release](https://huggingface.co/CompVis/stable-diffusion-v-1-4-original/tree/f0bb45b49990512c454cf2c5670b0952ef2f9c71) · [Generation settings](config.json)
+Stable Diffusion v1.4 generates images from text using the original CompVis checkpoint.
 
-```bash
-bash tianyi/models/sd_v1_4_original/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/sd_v1_4_original/bench.png
+## Inference
+
+The first run downloads the [weights](https://huggingface.co/CompVis/stable-diffusion-v-1-4-original/blob/f0bb45b49990512c454cf2c5670b0952ef2f9c71/sd-v1-4.ckpt) from Hugging Face.
+The text encoder, UNet and VAE run in FP16.
+
+```sh
+bash tianyi/models/sd_v1_4_original/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.70625**, with 77 of 80 single-object prompts and 9 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141 on the A100. The [preset](config.json) generates 512 × 512
+images with 50 PLMS steps and guidance 7.5.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model sd_v1_4_original
 ```
