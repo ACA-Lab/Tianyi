@@ -7673,3 +7673,26 @@ RUN root=/opt/tianyi/cubepart \
         scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 imageio==2.37.0 tifffile==2025.5.10 \
     && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
         'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
+
+ARG SPATIALGEN_REVISION=b941f7883139197d3177ce6d3fc33555bd98da49
+COPY spatialgen-inference.patch /tmp/spatialgen-inference.patch
+COPY spatialgen_MLU590.patch /tmp/spatialgen-mlu.patch
+RUN root=/opt/tianyi/spatialgen \
+    && source="SpatialGen-$SPATIALGEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/manycore-research/SpatialGen/tar.gz/$SPATIALGEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+            "$source/configs/test_spatialgen_sd21.yaml" "$source/diffusers_spatialgen" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialgen-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialgen-mlu.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        diffusers==0.39.0 transformers==4.57.0 accelerate==1.10.1 tokenizers==0.22.2 \
+        huggingface-hub==0.36.2 peft==0.21.0 numpy==2.2.6 Pillow==11.3.0 scipy==1.15.3 \
+        open3d==0.19.0 trimesh==4.4.9 shapely==2.1.2 pyquaternion==0.9.9 \
+        icecream==2.1.8 jaxtyping==0.2.23 typeguard==2.13.3 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        dash==3.2.0 plotly==6.3.1 narwhals==2.8.0 retrying==1.4.2 \
+    && for name in pytorch3d iopath fvcore portalocker yacs; do \
+        ln -s "/opt/tianyi/meshcoder/deps/$name" "$root/deps/$name" || exit 1; \
+    done \
+    && PYTHONPATH="$root:$root/deps" "$MLU_SCORE_PYTHON" -c \
+        'import torch_mlu, open3d; from pytorch3d.renderer import PointsRasterizer'
