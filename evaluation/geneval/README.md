@@ -2707,32 +2707,16 @@ images and averages the single-object and two-object accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1
 ~~~
 
-### FLUX Handwriting
+### FLUX Handwriting on C500
 
-[FLUX Handwriting](../../tianyi/platforms/MUXI_C500/fofr_flux_handwriting/README.md)
-uses the first 100 GenEval prompts without a trigger phrase. The CPU scorer
-averages single-object and two-object accuracy.
+The [FLUX Handwriting runner](../../tianyi/platforms/MUXI_C500/fofr_flux_handwriting/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141. The runner adds the `HWRIT handwriting,` prefix automatically.
+It generates 512 × 512 images in 20 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
 
-~~~sh
+```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_flux_handwriting
-~~~
-
-To reproduce the author's FP16 settings on A100, copy `requests.jsonl`
-and `images/*/metadata.jsonl` from `outputs/fofr_flux_handwriting/geneval100_muxic500/`
-to a fresh `outputs/fofr_flux_handwriting/a100/` directory, keeping the
-subdirectories. Run the FP16 entry point on A100.
-
-~~~sh
-TIANYI_OUTPUT_DIR="$PWD/outputs/fofr_flux_handwriting/a100" bash scripts/run_a100.sh a100-cu124-py310 \
-  python3 -m tianyi.platforms.MUXI_C500.fofr_flux_handwriting.infer --requests /outputs/requests.jsonl
-~~~
-
-Copy that directory back to the C500 host and use the same CPU scorer.
-
-~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_flux_handwriting \
-  --score-only --output-dir outputs/fofr_flux_handwriting/a100
-~~~
+```
 
 ### FLUX.1 Dev scaled FP8 on C500
 
