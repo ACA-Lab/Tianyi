@@ -28,5 +28,7 @@
       0.0,
       1.0
     ]
-  ]
+  ],
+  "mask_member": "google_scanned_objects/5pYaaCZLC4v/mask/000000.png",
+  "mask_sha256": "2019cae7075d4e960f88c6bde687cfad0408064bc2a0656f445ebe86f24313b8"
 }

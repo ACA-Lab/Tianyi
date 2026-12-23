@@ -7,6 +7,6 @@
   "evaluation_profile": "a100-cu124-openlrm",
   "dino": {
     "repo_id": "facebook/dino-vitb16",
-    "revision": "da87ea1cae18a080482dec8c748e524f42c1f667"
+    "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2"
   }
 }
