@@ -1322,7 +1322,7 @@ Chilled Remix v2 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilled_remix
 ~~~
 
-BracingEvoMix v1 uses the same 100 prompts and CPU seeds as A100.
+BracingEvoMix v1 uses EasyNegative and CLIP skip 2 on the first 100 prompts with CPU seeds 42–141.
 [BracingEvoMix v1 inference](../../tianyi/platforms/MUXI_C500/bracing_evo_mix_v1/README.md)
 
 ~~~sh
