@@ -1,17 +1,17 @@
 # RealVisXL v3.0
 
-Generate a single image on an A100.
+[RealVisXL v3.0](https://huggingface.co/SG161222/RealVisXL_V3.0/tree/5dd66d6fe796ff7b5a31595e5d0ac2f6a39e7ad9) is an SDXL checkpoint for photorealistic images. The launcher downloads the model and the SDXL base configuration from Hugging Face. It runs in FP32 at 1024 × 1024 with 25 DPM++ SDE Karras steps, guidance 7 and the model card’s negative prompt.
+
+## Inference
 
 ```sh
-bash tianyi/models/realvis_xl_v3_0/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/realvis_xl_v3_0/bench.png
+bash tianyi/models/realvis_xl_v3_0/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The archived run generated 1024 × 1024 images in FP32 with 25 steps, guidance scale 7, a CUDA generator and the EulerAncestralDiscreteScheduler scheduler. The checkpoint loader uses the SDXL base configuration and text encoders. [Published model](https://huggingface.co/SG161222/RealVisXL_V3.0/tree/5dd66d6fe796ff7b5a31595e5d0ac2f6a39e7ad9) · [Inference settings](config.json)
+## Evaluation
 
-Run all 100 GenEval prompts and score the outputs.
+[GenEval](../../../evaluation/geneval/) uses 100 prompts and seeds 42–141. Each seed controls both the initial noise and the Brownian noise on CPU.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model realvis_xl_v3_0
 ```
-
-The archived results give 80/80 correct single-object prompts and 15/20 correct two-object prompts. The mean of the two category accuracies is **0.875**. [GenEval protocol](../../../evaluation/geneval/README.md)
