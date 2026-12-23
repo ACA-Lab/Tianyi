@@ -1,17 +1,31 @@
-# Realistic Vision V5.0 noVAE
+# Realistic Vision v5.0 with DPM++ 2M Karras on A100
 
-Generate a single image on an A100.
+[Realistic Vision v5.0](https://huggingface.co/SG161222/Realistic_Vision_V5.0_noVAE/tree/1cc441aa09ff39008d47357101a3d4bea46c9d2e)
+is a Stable Diffusion 1.5 model for photographic images. The first pass
+uses 30 DPM++ 2M Karras steps at 512 × 512 with guidance 5.
+
+## Inference
+
+Use the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The first run downloads the checkpoint, the author's recommended
+[MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original/tree/629b3ad3030ce36e15e70c5db7d91df0d60c627f)
+and [4x-UltraSharp](https://huggingface.co/Kim2091/UltraSharp/tree/920fe218c211f831b43cb30327f203e2b59f5dab)
+from Hugging Face.
 
 ```sh
-bash tianyi/models/realistic_vision_v5_0_novae/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/realistic_vision_v5_0_novae/bench.png
+bash tianyi/models/realistic_vision_v5_0_novae/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The run loaded the separately published sd-vae-ft-mse VAE. It generated 512 × 512 images in FP16 with 30 steps, guidance scale 5, EulerAncestralDiscreteScheduler and a CUDA random generator. The archived negative prompt is fixed in the configuration. [Published model](https://huggingface.co/SG161222/Realistic_Vision_V5.0_noVAE/tree/1cc441aa09ff39008d47357101a3d4bea46c9d2e) · [Inference settings](config.json)
+The [workflow](workflow.json) applies 4x-UltraSharp and resizes the result to 1024 × 1024.
+A second pass refines the image with 30 steps at denoising strength 0.5.
+Both passes use the second negative prompt from the model card.
 
-Run all 100 GenEval prompts and score the text-to-image outputs.
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model realistic_vision_v5_0_novae
 ```
 
-The archived results give 79/80 correct single-object prompts and 11/20 correct two-object prompts. The mean of the two category accuracies is **0.76875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. The score averages single-object and two-object accuracy.
