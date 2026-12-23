@@ -1,13 +1,26 @@
-# Cornflower v7
+# Cornflower v7 on A100
 
-The archived A100 run used the released single-file checkpoint, its VAE and a separate CLIP encoder. It produced 640 × 960 images in FP16 with 20 DPM2 ancestral steps on the Karras schedule, guidance scale 7, CLIP skip 2 and a seeded CUDA generator. [Model release](https://huggingface.co/Toooajk/Cornflower_v7/tree/19b16123e55ddac20562e551f355a72926c189e6) · [Generation settings](config.json)
+[Cornflower v7](https://huggingface.co/Toooajk/Cornflower_v7/tree/19b16123e55ddac20562e551f355a72926c189e6) is a Stable Diffusion 1.5 model for illustrations.
+The first run downloads the checkpoint, six embeddings, the Phantom
+hypernetwork and the [CLIP encoder](https://huggingface.co/unsloth/FLUX.1-schnell/tree/9df3faa7ae3b6ddf0b2b69bb78616372897cc65c/text_encoder) from Hugging Face.
 
-```bash
-bash tianyi/models/cornflower_v7/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/cornflower_v7/bench.png
+## Inference
+
+The [preset](config.json) uses 20 DPM2 ancestral steps with Karras sigmas,
+guidance 7 and CLIP skip 2 at 640 × 960. The initial noise uses the requested
+seed. The sampler draws noise for subsequent steps from a separate CUDA
+generator seeded with that value plus 31,337.
+
+```sh
+bash tianyi/models/cornflower_v7/run.sh \
+    --prompt 'a photo of a bench' --seed 42 --output /outputs/cornflower_v7/bench.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.5875**, with 66 of 80 single-object prompts and 7 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts,
+one image per prompt and seeds 42–141.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model cornflower_v7
 ```
