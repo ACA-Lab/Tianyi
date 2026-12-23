@@ -2522,37 +2522,15 @@ The original A100 defaults are 50 steps and guidance 7.5. For a matched
 [A100 run](#comparing-the-same-inference-entry-on-a100), set
 `model=robo_diffusion_2_base` and use the same eager CLIP encoder.
 
-### Yayoi Mix v1
+### Yayoi Mix v2.8 beta on C500
 
-[Yayoi Mix v1](../../tianyi/platforms/MUXI_C500/yayoi_mix/README.md)
-uses all 553 original prompts and seeds 42–594.
-Each prompt uses the same seed for the CPU generator and the SDE sampler.
-The C500 evaluator uses Mask2Former and OpenCLIP ViT-L/14 with GELU.
+The [Yayoi Mix runner](../../tianyi/platforms/MUXI_C500/yayoi_mix/README.md)
+generates 553 images with seeds 42–594. GenEval uses Mask2Former for object
+detection and OpenCLIP ViT-L/14 with GELU for color matching. The overall
+score is the mean of the six category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model yayoi_mix --full
-```
-
-The default A100 launcher uses v28beta and PNDM. Run the v1 module
-on both hosts for a matching checkpoint, FP16 VAE and 40-step schedule.
-Make the C500 outputs available on the A100 host. Copy only the requests
-and labels for generation, then score both sets with the A100 evaluator.
-
-```bash
-base="$PWD/outputs/yayoi_mix"
-c500="$base/geneval553_muxic500"
-a100="$base/a100/geneval553"
-mkdir -p "$a100" "$base/c500/geneval553"
-(cd "$c500" && cp --parents requests.jsonl images/*/metadata.jsonl "$a100")
-TIANYI_OUTPUT_DIR="$a100" bash scripts/run_a100.sh a100-cu124-py310 \
-  env PYTHONPATH=/opt/tianyi/k-diffusion python3 -m tianyi.platforms.MUXI_C500.yayoi_mix.infer \
-  --requests /outputs/requests.jsonl
-
-cp -r "$c500/images" "$base/c500/geneval553/"
-for side in a100 c500; do
-  python3 -m evaluation.geneval.evaluate --model yayoi_mix --full \
-    --score-only --output-dir "$base/$side"
-done
 ```
 
 ### FLUX.1 Lite 8B
