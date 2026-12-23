@@ -1430,7 +1430,8 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
             -e PYTHONPATH=/opt/tianyi/diffusers039-text:/opt/tianyi/pid/deps:/opt/tianyi/imontage/deps:/workspace)
         if [ "$1" = --emi ]; then
-            runtime+=(-e ATTN_BACKEND=sdpa -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+            runtime+=(-e ATTN_BACKEND=sdpa -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e PYTHONPATH=/opt/tianyi/sdxl-watermark:/opt/tianyi/diffusers039-text:/opt/tianyi/pid/deps:/opt/tianyi/imontage/deps:/workspace)
         elif [ "$1" != --sdxl-lora039 ]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         fi
