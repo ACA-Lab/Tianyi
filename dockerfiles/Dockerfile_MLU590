@@ -4972,6 +4972,15 @@ root=/opt/tianyi/animate-lcm && mkdir -p "$root" \
 )
 INSTALL
 
+ARG FOLLOWYOURPOSE_REVISION=d5834409e6b572af7a9ef91e009675e2147820e4
+RUN --mount=type=bind,source=followyourpose-checkpoint-path.patch,target=/tmp/pose.patch \
+    root=/opt/tianyi/followyourpose && mkdir -p "$root" \
+    && source="FollowYourPose-$FOLLOWYOURPOSE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mayuelala/FollowYourPose/tar.gz/$FOLLOWYOURPOSE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/followyourpose" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pose.patch \
+    && ln -s /opt/tianyi/kiwi-edit/decord /opt/tianyi/kiwi-edit/decord.libs "$root/"
+
 ARG COSMOS_H_SURGICAL_REVISION=4f1d80a9c41682ee16e7e5361484b7a2deeb6d02
 RUN --mount=type=bind,source=cosmos-h-surgical_MLU590.patch,target=/tmp/cosmos-h-surgical.patch \
     --mount=type=bind,source=krea-realtime-fp8_MLU590.patch,target=/tmp/krea-realtime.patch \

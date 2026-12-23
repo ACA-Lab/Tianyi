@@ -661,6 +661,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/animatelcm-i2v/deps:/opt/tianyi/animatelcm-i2v:/workspace)
         shift
         ;;
+    --followyourpose-score)
+        devices=()
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e PYTHONPATH=/opt/tianyi/cosmos-h-resize:/opt/tianyi/followyourpose:/workspace)
+        shift
+        ;;
+    --followyourpose)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/followyourpose:/opt/tianyi/magictime/deps:/workspace)
+        shift
+        ;;
     --magictime)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
