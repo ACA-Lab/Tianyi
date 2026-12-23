@@ -2,8 +2,8 @@
 
 OpenDalle is an SDXL model that generates images from text. The
 [author's fast preset](https://huggingface.co/dataautogpt3/OpenDalle/blob/903212637ebf961e35f1bd85e7716d85e8212fa6/README.md#settings-for-opendalle-v10)
-uses 35 DPM2 steps. This runner uses Karras sigmas, guidance 7.5 and
-512 × 512 output. It loads the same FP16 weights as A100.
+uses 35 DPM2 steps. As on A100, the runner uses FP16 weights, guidance 7.5
+and 1024 × 1024 output with Karras sigmas disabled.
 
 ## Inference
 
@@ -21,8 +21,8 @@ bash tianyi/platforms/MUXI_C500/opendalle/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md#opendalle-on-c500) uses the
-first 100 prompts and CPU seeds 42–141. The guide includes the matching
-A100 command.
+first 100 prompts and CPU seeds 42–141. The A100 and C500 runs use the
+same sampling settings.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle
