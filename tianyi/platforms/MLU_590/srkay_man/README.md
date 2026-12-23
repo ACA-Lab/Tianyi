@@ -11,10 +11,10 @@ bash tianyi/platforms/MLU_590/srkay_man/run.sh \
     --prompt 'a photo of a bench' --seed 42 --output /outputs/srkay_man/bench.png
 ```
 
-## GenEval
+## Evaluation
 
-Run from the repository root. The evaluator generates 100 images on MLU590 and scores them on CPU using the same Docker image. The archived [GenEval](../../../../evaluation/geneval/README.md) scores were **0.53750** on MLU590 and **0.51875** on A100.
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
-```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model srkay_man
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model srkay_man --full
 ```
