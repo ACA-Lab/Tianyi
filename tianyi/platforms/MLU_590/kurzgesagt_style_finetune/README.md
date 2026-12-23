@@ -13,10 +13,8 @@ bash tianyi/platforms/MLU_590/kurzgesagt_style_finetune/run.sh \
 
 ## Evaluation
 
-GenEval runs 100 prompts and averages the single-object and two-object accuracies. The archived MLU590 run scored **0.63750**, with 78/80 and 6/20 correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model kurzgesagt_style_finetune
+python3 evaluation/geneval/evaluate_MLU590.py --model kurzgesagt_style_finetune --full
 ```
-
-Images, detector results and `geneval_metrics.json` go to `outputs/kurzgesagt_style_finetune/geneval100-mlu590/`.
