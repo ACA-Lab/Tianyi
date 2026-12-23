@@ -6155,3 +6155,16 @@ INSTALL
 
 COPY --from=photomaker_build /tmp/operators.so /opt/tianyi/photomaker/operators.so
 COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-mlx /opt/tianyi/bonsai-mlx
+
+ARG MOVIIGEN_REVISION=e9d5998a4425444836a20c282ec96251c0d837c5
+RUN --mount=type=bind,source=moviigen-muxic500.patch,target=/tmp/moviigen-muxic500.patch \
+    root=/opt/tianyi/moviigen && source="MoviiGen1.1-$MOVIIGEN_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ZulutionAI/MoviiGen1.1/tar.gz/$MOVIIGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/wan" "$source/LICENSE.txt" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        xfuser==0.4.0 yunchang==0.5.0 huggingface-hub==0.36.2 tokenizers==0.21.4 \
+        transformers==4.51.3 ftfy==6.3.1 wcwidth==0.8.3 easydict==1.13 \
+        httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 anyio==4.15.1 imageio==2.37.4 imageio-ffmpeg==0.5.1 \
+    && truncate -s 0 "$root/xfuser/__init__.py" \
+    && sed -i '/^def is_flash_attn_2_available(/a\    return False' "$root/transformers/utils/import_utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/moviigen-muxic500.patch

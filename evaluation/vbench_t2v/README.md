@@ -783,6 +783,16 @@ The C500 evaluator scores the 16 dimensions on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model aidealab_videojp
 ```
 
+### MoviiGen 1.1 BF16 on C500
+
+Follow the [two-card setup](../../tianyi/platforms/MUXI_C500/moviigen_1_1/README.md).
+The evaluator generates 15 clips with seeds 42–56, checks 33 frames per
+clip and reports the mean of the 16 VBench dimension scores on one C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model moviigen_1_1
+```
+
 ### MoviiGen1.1 Q4_K_M on C500
 
 The frozen proxy uses 15 prompts and one 81-frame clip per prompt. It scores

@@ -152,6 +152,7 @@ FRAMES = {
     "motion_consistency_model": 16,
     "musev": 12,
     "lumina_video": 96,
+    "moviigen_1_1": 33,
     "moviigen_1_1_q4_k_m": 81,
     "nava": 145,
     "nova_d48w1024_osp480": 33,
@@ -320,6 +321,7 @@ METRICS = {
     "ltx_video_0_9_1": "vbench_macro_mean_16",
     "musev": "vbench_macro_mean_16",
     "ltxv_wallace_gromit": "vbench_macro_mean_16_41f_proxy",
+    "moviigen_1_1": "vbench_macro_mean_16_proxy_33f_1of5",
     "moviigen_1_1_q4_k_m": "vbench_macro_mean_16_proxy_81f_1of5",
     "openvid_stdit": "vbench_t2v_macro_mean_16_b1_15proxy",
     "memflow": "vbench_t2v_macro_mean_16_15prompt_proxy",
@@ -682,7 +684,9 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
-    if model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
+    if model == "moviigen_1_1" and "MUXI_RENDER_DEVICES" in env:
+        env["MUXI_RENDER_DEVICES"] = env["MUXI_RENDER_DEVICES"].split(",")[0]
+    elif model in {"fastwan_qad_1_3b_sa2", "ltx23_distilled_nvfp4"}:
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "calcuis_wan21_t2v_q4_k_m",
