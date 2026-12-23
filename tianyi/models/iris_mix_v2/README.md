@@ -1,10 +1,24 @@
 # IrisMix v2
 
-The archived A100 evaluation generated 512 × 512 images with 50 DDIM steps, guidance scale 7.5 and a seeded CPU generator. The UNet and text encoder ran in FP16, with FP16 VAE decoding. [Checkpoint](https://huggingface.co/natsusakiyomi/IrisMix/tree/f636b59c76fb9c67ce11a89100c17de569875ff0) · [Pipeline configuration](<https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc>) · [Sampling settings](config.json)
+[IrisMix v2](https://huggingface.co/natsusakiyomi/IrisMix/tree/f636b59c76fb9c67ce11a89100c17de569875ff0) is an SD 1.5 checkpoint for anime illustrations.
+The loader reads the SD 1.5 configuration from [ModelScope](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5).
+The author's v2 preset uses DPM++ SDE Karras and guidance 9.5. The first pass
+renders at 512 × 512. The second enlarges the latent by 2.5× and denoises it
+at strength 0.6. Both passes run 40 steps with CPU noise.
 
-```bash
-bash tianyi/models/iris_mix_v2/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/iris_mix_v2.png
-python3 evaluation/geneval/evaluate.py --model iris_mix_v2
+## Inference
+
+Run from the repository root. The launcher downloads the model from Hugging Face.
+
+```sh
+bash tianyi/models/iris_mix_v2/run.sh \
+  --prompt 'a summer festival at dusk, paper lanterns, anime illustration' --seed 42 --output /outputs/irismix-v2.png
 ```
 
-The archived GenEval100 score is **0.71875**.
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model iris_mix_v2
+```
