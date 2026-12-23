@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590.dpo_sdxl_text2image_v1.precision import (
     attention,
     use_dpo_precision,
@@ -28,10 +28,12 @@ def load_pipeline(config):
 
 
 def generate(pipe, prompt, **sampling):
+    from tianyi.models.dpo_sdxl_text2image_v1.infer import generate as render
+
     native = F.scaled_dot_product_attention
     F.scaled_dot_product_attention = partial(attention, native)
     try:
-        return generate_image(pipe, prompt, **sampling)
+        return render(pipe, prompt, **sampling)
     finally:
         F.scaled_dot_product_attention = native
 

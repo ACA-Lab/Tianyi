@@ -3,15 +3,11 @@
 from pathlib import Path
 
 import torch
-from diffusers import (
-    EulerDiscreteScheduler,
-    StableDiffusionXLPipeline,
-    UNet2DConditionModel,
-)
+from diffusers import StableDiffusionXLPipeline, UNet2DConditionModel
 from huggingface_hub import snapshot_download
 
 from tianyi.models.autoencoder import Float32Decoder
-from tianyi.models.text_to_image import download_component, run_cli
+from tianyi.models.text_to_image import download_component, generate_image, run_cli
 
 
 def load_pipeline(config, device="cuda:0"):
@@ -41,13 +37,20 @@ def load_pipeline(config, device="cuda:0"):
     )
     pipe.vae.float()
     pipe.vae.register_to_config(force_upcast=False)
-    pipe.scheduler = EulerDiscreteScheduler.from_config(
-        pipe.scheduler.config, **config["scheduler"]
-    )
     return pipe.to(device)
+
+
+def generate(pipe, prompt, **sampling):
+    image = generate_image(pipe, prompt, **sampling)
+    return image.resize((512, 512))
 
 
 if __name__ == "__main__":
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = True
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+        generate=generate,
+    )
