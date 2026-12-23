@@ -1,17 +1,23 @@
-# RealVisXL v5.0
+# RealVisXL v5.0 on A100
 
-Generate a single image on an A100.
+RealVisXL v5.0 is an SDXL model for photorealistic images.
+This preset uses the [author's negative prompt and DPM++ 2M Karras sampler](https://huggingface.co/SG161222/RealVisXL_V5.0/blob/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc/README.md#L11-L16).
+
+## Inference
+
+Run from the repository root. The first run downloads the FP16 components
+from Hugging Face. The [shared configuration](config.json) sets the image size
+to 1024 × 1024, the step count to 50 and the guidance scale to 7.
 
 ```sh
-bash tianyi/models/realvis_xl_v5_0/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/realvis_xl_v5_0/bench.png
+bash tianyi/models/realvis_xl_v5_0/run.sh --prompt 'a red bicycle' --seed 42 --output /outputs/bicycle.png
 ```
 
-The archived run generated 1024 × 1024 images in FP16 with 25 steps, guidance scale 7, a CUDA generator and the EulerAncestralDiscreteScheduler scheduler. [Published model](https://huggingface.co/SG161222/RealVisXL_V5.0/tree/ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc) · [Inference settings](config.json)
+## Evaluation
 
-Run all 100 GenEval prompts and score the outputs.
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts.
+Both platforms draw the initial noise on CPU with seeds 42–594.
 
 ```sh
-python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0
+python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0 --full
 ```
-
-The archived results give 79/80 correct single-object prompts and 16/20 correct two-object prompts. The mean of the two category accuracies is **0.89375**. [GenEval protocol](../../../evaluation/geneval/README.md)
