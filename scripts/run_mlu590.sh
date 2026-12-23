@@ -11,6 +11,12 @@ runtime=()
 network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
+    --joyhallo)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/joyhallo:/opt/tianyi/joyhallo/deps:/workspace)
+        shift
+        ;;
     --spatialgen)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

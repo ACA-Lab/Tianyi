@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def load_network(checkpoint, unet_config, cfg):
+def load_network(checkpoint, unet_config, cfg, device):
     import torch
     from joyhallo.models.audio_proj import AudioProjModel
     from joyhallo.models.face_locator import FaceLocator
@@ -46,9 +46,10 @@ def load_network(checkpoint, unet_config, cfg):
         )
     weights = torch.load(checkpoint, map_location="cpu", mmap=True, weights_only=True)
     net.load_state_dict(weights, assign=True)
-    net.eval().to("cuda", dtype=torch.float16)
-    net.reference_unet.enable_xformers_memory_efficient_attention()
-    net.denoising_unet.enable_xformers_memory_efficient_attention()
+    net.eval().to(device, dtype=torch.float16)
+    if device == "cuda":
+        net.reference_unet.enable_xformers_memory_efficient_attention()
+        net.denoising_unet.enable_xformers_memory_efficient_attention()
     return net
 
 
@@ -77,7 +78,7 @@ def use_cpu_preprocessing(native):
     Separator.setup_torch_device = cpu_separator_device
 
 
-def animate(image, audio, output):
+def animate(image, audio, output, *, device="cuda", configure=None):
     import joyhallo_inference as native
     import torch
     from accelerate import Accelerator
@@ -121,7 +122,7 @@ def animate(image, audio, output):
         revision="451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
     )
     net = load_network(
-        checkpoint / "net.pth", json.loads(Path(architecture).read_text()), cfg
+        checkpoint / "net.pth", json.loads(Path(architecture).read_text()), cfg, device
     )
     vae = (
         AutoencoderKL.from_pretrained(
@@ -129,9 +130,11 @@ def animate(image, audio, output):
             local_files_only=True,
             torch_dtype=torch.float16,
         )
-        .to("cuda")
+        .to(device)
         .eval()
     )
+    if configure is not None:
+        configure(net)
     _, scheduler = native.get_noise_scheduler(cfg)
     use_cpu_preprocessing(native)
 
@@ -163,13 +166,19 @@ def animate(image, audio, output):
         shutil.move(video, output)
 
 
-def main():
+def main(*, device="cuda", configure=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--audio", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    animate(args.image.resolve(), args.audio.resolve(), args.output.resolve())
+    animate(
+        args.image.resolve(),
+        args.audio.resolve(),
+        args.output.resolve(),
+        device=device,
+        configure=configure,
+    )
 
 
 if __name__ == "__main__":

@@ -7740,3 +7740,18 @@ RUN --mount=type=bind,source=shaper-inference.patch,target=/tmp/shaper.patch \
         scikit-image==0.23.2 imageio==2.37.0 lazy-loader==0.4 tifffile==2024.5.22 \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 open3d==0.19.0 pyquaternion==0.9.9 \
         addict==2.4.0 dash==3.2.0 narwhals==2.8.0 plotly==6.3.1 retrying==1.4.2
+
+ARG JOYHALLO_REVISION=dbbe5b2db754ff1e707bdde3fc41a23b585aea17
+RUN --mount=type=bind,source=joyhallo_inference.py,target=/tmp/joyhallo_inference.py \
+    root=/opt/tianyi/joyhallo && mkdir -p "$root" \
+    && source="JoyHallo-$JOYHALLO_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jdh-algo/JoyHallo/tar.gz/$JOYHALLO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/joyhallo" "$source/scripts/inference.py" \
+    && python /tmp/joyhallo_inference.py "$root" \
+    && sed -i 's/torch\.cuda\./torch.mlu./g; s/"cuda"/"mlu:0"/g' "$root/joyhallo_inference.py" \
+    && sed -i '/^import xformers/d' "$root/joyhallo/models/motion_module.py" \
+    && "$MLU_PYTHON" -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.27.2 transformers==4.39.2 tokenizers==0.15.2 huggingface-hub==0.23.5 accelerate==0.28.0 \
+        audio-separator==0.17.2 mediapipe==0.10.14 onnxruntime==1.18.0 onnx2torch==1.5.14 protobuf==4.25.9 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
+        imageio-ffmpeg==0.5.1 pydub==0.25.1
