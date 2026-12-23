@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -12,6 +13,15 @@ from tianyi.models.modelscope_files import download_files
 REPO_ID = "facebook/ShapeR"
 REVISION = "a7ffd10934ba5057c521208651c1a11446ad6f30"
 UPSTREAM = Path("/opt/tianyi/shaper/infer_shape.py")
+
+
+def initial_noise(shape, device):
+    import torch
+
+    from tianyi.platforms.MLU_590.a100_noise import normal_noise
+
+    noise, _ = normal_noise(613, math.prod(shape))
+    return torch.from_numpy(noise).reshape(shape).to(device)
 
 
 def reconstruct(sample, output_dir, preset):

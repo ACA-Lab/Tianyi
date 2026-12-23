@@ -61,6 +61,8 @@ def main():
     if not args.score_only:
         reconstruct(sample, args.output_dir, "balance")
     metrics = score(args.output_dir / f"{SAMPLE}.glb", sample)
+    if not args.score_only:
+        metrics["generation_seed"] = 613
     report = json.dumps(metrics, indent=2)
     (args.output_dir / "metrics.json").write_text(report + "\n", encoding="utf-8")
     print(report)

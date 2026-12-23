@@ -2,6 +2,13 @@
 +++ b/infer_shape.py
 @@ -21,0 +22 @@
 +import torch_mlu
+@@ -51,0 +52,6 @@
++    import random
++
++    random.seed(613)
++    np.random.seed(613)
++    torch.manual_seed(613)
++    torch.mlu.manual_seed_all(613)
 @@ -111 +112,5 @@
 -    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 +    device = torch.device("mlu:0")
@@ -35,6 +42,11 @@
 @@ -31 +31 @@
 -from torchsparse import SparseTensor
 +from tianyi.platforms.MLU_590.shaper.sparse import SparseTensor
+@@ -201 +201,3 @@
+-            x_0 = torch.randn(
++            from tianyi.platforms.MLU_590.shaper.infer import initial_noise
++
++            x_0 = initial_noise(
 --- a/model/pointcloud_encoder.py
 +++ b/model/pointcloud_encoder.py
 @@ -9,2 +9,2 @@
