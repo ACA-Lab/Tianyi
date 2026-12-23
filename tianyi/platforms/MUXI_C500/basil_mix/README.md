@@ -1,11 +1,15 @@
 # Basil Mix on MetaX C500
 
-Basil Mix is a Stable Diffusion checkpoint for photographic portraits. C500 and A100 use the same published FP16 components.
-The shared pipeline uses 512 × 512 images, 50 PNDM steps, guidance 7.5 and CPU-generated noise.
-[Published checkpoint](https://huggingface.co/nuigurumi/basil_mix/tree/f2f4a8eb662416f9242e46d6df988157b04c9b7b)
+[Basil Mix](https://huggingface.co/nuigurumi/basil_mix/tree/f2f4a8eb662416f9242e46d6df988157b04c9b7b)
+is a Stable Diffusion model for realistic portraits.
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+## Inference
+
+Build the [shared C500 image](../README.md#setup) and set
+`MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads
+Basil Mix and the recommended [MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original)
+from Hugging Face. The FP16 pipeline uses 50 PNDM steps, guidance 7.5 and
+CPU-generated noise for 512 × 512 images.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/basil_mix/run.sh \
@@ -13,9 +17,10 @@ bash tianyi/platforms/MUXI_C500/basil_mix/run.sh \
   --output /outputs/basil_mix/portrait.png
 ```
 
-Run the same 100 GenEval prompts and seeds as A100.
-C500 scored **0.7375** and A100 scored **0.75625**.
-[GenEval dataset and results](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141. The evaluator averages single-object and two-object accuracy.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model basil_mix
