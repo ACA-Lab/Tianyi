@@ -24,7 +24,11 @@ def load_model(config):
     from tianyi.platforms.MLU_590.precision import set_precision
 
     set_precision()
-    return load_pipeline(config, device="mlu:0", prepare_pipeline=prepare_pipeline)
+    pipe = load_pipeline(config, device="mlu:0", prepare_pipeline=prepare_pipeline)
+    pipe.set_adapters(
+        pipe.get_active_adapters(), adapter_weights=[config["adapter_scale"]]
+    )
+    return pipe
 
 
 if __name__ == "__main__":

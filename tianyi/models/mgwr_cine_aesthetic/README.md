@@ -1,10 +1,25 @@
-# Cine Aesthetic
+# Cine Aesthetic on A100
 
-This adapter runs on FLUX.1-dev in BF16 with CPU offload on one A100. The archived run used 512 × 512 images, 20 steps, guidance 3.5 and a CUDA noise generator. [Adapter](https://huggingface.co/mgwr/Cine-Aesthetic/tree/5295cc0ff8bb6f05a2ede74be4750adfaafc10ac)
+[This LoRA](https://huggingface.co/mgwr/Cine-Aesthetic/tree/5295cc0ff8bb6f05a2ede74be4750adfaafc10ac)
+adds a cinematic look to FLUX.1-dev images. The launcher adds
+the `mgwr/cine` trigger to each prompt.
 
-```sh
-bash tianyi/models/mgwr_cine_aesthetic/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/mgwr_cine_aesthetic/bench.png
-python3 evaluation/geneval/evaluate.py --model mgwr_cine_aesthetic
+## Inference
+
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+and applies the LoRA at strength 0.8. Sampling uses BF16, 512 × 512 pixels,
+20 steps and guidance 3.5. Idle components move to host memory.
+
+```bash
+bash tianyi/models/mgwr_cine_aesthetic/run.sh \
+    --prompt 'a tram crossing a bridge at dusk' --seed 42 --output /outputs/mgwr_cine_aesthetic.png
 ```
 
-GenEval accepted 79 of 80 single-object images and 14 of 20 two-object images. The category mean was **0.84375**. [Evaluation](../../../evaluation/geneval)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and
+device seeds 42–141. The score averages single-object and two-object accuracy.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model mgwr_cine_aesthetic
+```
