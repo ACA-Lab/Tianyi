@@ -1223,7 +1223,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model abyss_orange_mix_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seventh_test
 ~~~
 
-Proteus RunDiffusion uses the same 100 prompts and GPU seeds as A100.
+Proteus RunDiffusion uses the first 100 prompts and CPU seeds 42–141.
 [Proteus RunDiffusion inference](../../tianyi/platforms/MUXI_C500/proteus_rundiffusion/README.md)
 
 ~~~sh
