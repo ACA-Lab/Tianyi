@@ -769,9 +769,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilloutmix_windwhinny
 ~~~
 
 [7th Heaven Izumi Abyssdiff](../../tianyi/platforms/MUXI_C500/seventh_heaven_izumi_abyssdiff/README.md)
-uses the first 100 prompts and CPU seeds 42–141. GenEval runs the detector
-on CPU and averages the accuracies for 80 single-object prompts and 20
-two-object prompts.
+uses the first 100 prompts with seeds 42–141. Both Karras passes use the
+same seed, 15 steps and guidance 5. GenEval scores the final 808 × 1024
+images on CPU and averages the single-object and two-object accuracies.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seventh_heaven_izumi_abyssdiff

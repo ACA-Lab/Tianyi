@@ -1,12 +1,16 @@
 """Generate images with 7th Heaven Izumi Abyssdiff on MetaX C500."""
 
-from runpy import run_module
+from pathlib import Path
 
-import torch
+from tianyi.models.comfy_video import run_text_workflow
 
 if __name__ == "__main__":
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = True
-    run_module(
-        "tianyi.models.seventh_heaven_izumi_abyssdiff.infer", run_name="__main__"
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "2",
+        __doc__,
+        seed_nodes=("5", "7"),
+        seed_field="seed",
+        save_node="9",
+        output_prefix="image",
     )

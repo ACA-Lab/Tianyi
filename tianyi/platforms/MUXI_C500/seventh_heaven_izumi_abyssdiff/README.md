@@ -1,19 +1,19 @@
 # 7th Heaven Izumi Abyssdiff on MetaX C500
 
 [7th Heaven Izumi Abyssdiff](https://huggingface.co/jkgirl/7thHeaven_Izumi_abyssdiff/tree/082f181d241b544ba9c35d80d573dbd107586f5e)
-is a Stable Diffusion text-to-image model. The C500 runner uses the
-[A100 pipeline](../../../models/seventh_heaven_izumi_abyssdiff/infer.py) to
-generate 512 × 512 images in FP16 with 50 DDIM steps, guidance 7.5 and an
-empty negative prompt. Both platforms draw the initial noise on CPU.
+is a Stable Diffusion text-to-image model. Its [ComfyUI workflow](workflow.json)
+generates a 608 × 768 latent, scales it to 808 × 1024 with nearest-exact
+interpolation and refines it at denoise strength 0.48. Both passes use
+15 DPM++ SDE Karras steps, guidance 5 and the same seed.
 
 ## Inference
 
 Follow the [MetaX C500 setup](../whitebox_cartoonizer/README.md) and run from
-the repository root. The first run downloads the checkpoint, the Stable
-Diffusion v1.5 configuration and the
-[CLIP text encoder and tokenizer](https://huggingface.co/unsloth/FLUX.1-schnell/tree/9df3faa7ae3b6ddf0b2b69bb78616372897cc65c)
-from Hugging Face. The [shared configuration](../../../models/seventh_heaven_izumi_abyssdiff/config.json)
-pins all three revisions.
+the repository root. The first run downloads the checkpoint and the
+[ft-MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original)
+from Hugging Face at the revisions in [config.json](config.json).
+The UNet and CLIP run in FP16. The workflow takes the penultimate CLIP layer
+and decodes the final latent in FP32.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/seventh_heaven_izumi_abyssdiff/run.sh \
