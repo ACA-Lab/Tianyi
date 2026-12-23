@@ -3,7 +3,8 @@
 [PixArt-LCM](https://huggingface.co/PixArt-alpha/PixArt-LCM-XL-2-1024-MS)
 generates 1024 × 1024 images from text in four steps. It uses the
 [A100 scheduler and sampling settings](../../../models/pixart_lcm_xl_2_1024_ms/config.json)
-with FP16 weights, guidance 0 and a seeded CPU generator.
+with FP16 weights, guidance 0 and a seeded CPU generator. Beautiful Soup
+and ftfy clean the text before T5 tokenization.
 
 ## Inference
 
