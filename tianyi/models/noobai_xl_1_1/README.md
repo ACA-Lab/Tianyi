@@ -1,17 +1,26 @@
 # NoobAI XL 1.1
 
-Generate a prompt on one A100.
+[NoobAI XL 1.1](https://huggingface.co/Laxhar/noobai-XL-1.1/tree/814a274af2b8097c0828819d561ec74c7d0c6cea)
+is an SDXL model for anime illustrations.
+
+## Inference
+
+Run from the repository root on one A100. The launcher downloads the
+[model components](config.json) from Hugging Face and loads them in FP16.
 
 ```sh
 bash tianyi/models/noobai_xl_1_1/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/noobai_xl_1_1/bench.png
 ```
 
-The archived run loaded the complete SDXL component snapshot in FP16. It used EulerDiscreteScheduler, 50 steps, guidance 7.5 and a CPU random generator at 512 × 512. [Published checkpoint](https://huggingface.co/Laxhar/noobai-XL-1.1/tree/814a274af2b8097c0828819d561ec74c7d0c6cea) · [Sampling parameters](config.json)
+Euler a runs for 30 steps at 832 × 1216 with guidance 6. The CPU generates
+the initial noise and the noise for each sampling step.
 
-Generate and score the 100 GenEval images.
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model noobai_xl_1_1
 ```
 
-The archived detector recorded 32/80 for single objects and 1/20 for two objects. The mean category accuracy is **0.225**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. The A100 images passed 69 of 80 single-object prompts
+and 9 of 20 two-object prompts, for a mean category accuracy of **0.65625**.
