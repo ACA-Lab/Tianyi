@@ -1,13 +1,44 @@
-"""Run DucHaiten AIart on a CUDA GPU."""
+"""Generate images with DucHaiten AIart and DPM++ 2S Ancestral Karras."""
 
+from functools import partial
 from pathlib import Path
 
-from tianyi.models.stable_diffusion import load_pipeline
+import torch
+from diffusers.pipelines.stable_diffusion_k_diffusion.pipeline_stable_diffusion_k_diffusion import (
+    StableDiffusionKDiffusionPipeline,
+)
+from diffusers.utils.torch_utils import randn_tensor
+from k_diffusion.sampling import sample_dpmpp_2s_ancestral
+
+from tianyi.models.stable_diffusion import load_pipeline as load_sd
 from tianyi.models.text_to_image import run_cli
 
 
-def main():
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+def sample(model, latents, sigmas, *, generator):
+    def noise(_sigma, _sigma_next):
+        return randn_tensor(
+            latents.shape,
+            generator=generator,
+            device=latents.device,
+            dtype=latents.dtype,
+        )
+
+    return sample_dpmpp_2s_ancestral(model, latents, sigmas, noise_sampler=noise)
+
+
+def load_pipeline(config, *, device):
+    pipe = load_sd(config, device=device)
+    pipe = StableDiffusionKDiffusionPipeline.from_pipe(pipe, torch_dtype=torch.float32)
+    pipe.sampler = sample
+    return pipe
+
+
+def main(device="cuda:0"):
+    run_cli(
+        partial(load_pipeline, device=device),
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
 
 
 if __name__ == "__main__":

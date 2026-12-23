@@ -22,14 +22,13 @@
     "use_safetensors": true
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 7.5,
-    "negative_prompt": "blurry, extra legs, deformed, watermark",
-    "num_images_per_prompt": 1,
-    "eta": 0.0,
-    "guidance_rescale": 0.0
-  }
+    "negative_prompt": "illustration, painting, cartoons, sketch, (worst quality:2), (low quality:2), (normal quality:2), lowres, bad anatomy, bad hands, ((monochrome)), ((grayscale)), collapsed eyeshadow, multiple eyeblows, vaginas in breasts, (cropped), oversaturated, extra limb, missing limbs, deformed hands, long neck, long body, imperfect, (bad hands), signature, watermark, username, artist name, conjoined fingers, deformed fingers, ugly eyes, imperfect eyes, skewed eyes, unnatural face, unnatural body, error",
+    "use_karras_sigmas": true
+  },
+  "prompt_prefix": "masterpiece, best quality, "
 }
