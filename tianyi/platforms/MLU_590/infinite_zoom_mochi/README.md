@@ -17,4 +17,4 @@ bash tianyi/platforms/MLU_590/infinite_zoom_mochi/run.sh --prompt 'a person swim
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model infinite_zoom_mochi
 ```
 
-[VBench T2V](../../../../evaluation/vbench_t2v/README.md) scores 15 clips across 16 dimensions. Each sample has 37 generated frames at 848 × 480. The writer repeats the final frame to match the 38-frame, 30 fps MP4 produced by MoviePy on A100.
+[VBench T2V](../../../../evaluation/vbench_t2v/README.md) scores 15 clips across 16 dimensions. Each sample has 37 generated frames at 848 × 480. The writer repeats the final frame to match MoviePy on A100. VBench [checks](config.json) all 38 frames of each 30 fps MP4 before scoring.
