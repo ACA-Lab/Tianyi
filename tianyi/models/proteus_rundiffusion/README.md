@@ -1,17 +1,23 @@
-# Proteus RunDiffusion
+# Proteus RunDiffusion on A100
 
-Generate a prompt on one A100.
+[Proteus RunDiffusion](https://huggingface.co/dataautogpt3/Proteus-RunDiffusion/tree/d65461fa756243981751c2cc895889af911bb045) is an SDXL model with a fine-tuned text encoder for a wider range of image styles.
+The first run downloads the Diffusers components from Hugging Face.
+
+## Inference
+
+The [preset](config.json) runs in FP16 at 768 × 768 with 20 Euler ancestral steps.
+It uses the author's guidance of 8.5 for standard prompts and a short negative
+prompt. SDXL takes the penultimate CLIP layer by default.
 
 ```sh
-bash tianyi/models/proteus_rundiffusion/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/proteus_rundiffusion/bench.png
+bash tianyi/models/proteus_rundiffusion/run.sh --prompt 'a photo of a red bicycle near a canal' --seed 42 --output /outputs/proteus.png
 ```
 
-The archived run loaded the complete SDXL component snapshot in FP16. It used EulerAncestralDiscreteScheduler, 20 steps, guidance 7 and a CUDA random generator at 768 × 768. [Published checkpoint](https://huggingface.co/dataautogpt3/Proteus-RunDiffusion/tree/d65461fa756243981751c2cc895889af911bb045) · [Sampling parameters](config.json)
+## GenEval
 
-Generate and score the 100 GenEval images.
+[GenEval](../../../evaluation/geneval/README.md) uses 100 prompts and seeds 42–141.
+Both platforms draw the initial and ancestral noise with a CPU generator.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model proteus_rundiffusion
 ```
-
-The archived detector recorded 79/80 for single objects and 8/20 for two objects. The mean category accuracy is **0.69375**. [GenEval protocol](../../../evaluation/geneval/README.md)
