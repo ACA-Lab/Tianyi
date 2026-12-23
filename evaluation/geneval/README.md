@@ -1201,11 +1201,9 @@ AbsoluteReality uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model absolute_reality
 ~~~
 
-OpenDalle uses the same 100 prompts and CPU seeds as A100.
-[OpenDalle inference](../../tianyi/platforms/MUXI_C500/opendalle/README.md)
+OpenDalle v1.1 uses the first 100 GenEval prompts.
 
 ~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_dalle_v1_1
 ~~~
 
@@ -5848,4 +5846,46 @@ on the C500 host. Score those images with the same GPU detector.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_3 \
   --score-only --output-dir outputs/proteus-03-a100
+```
+
+## OpenDalle on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/opendalle/README.md#inference)
+and run the first 100 GenEval prompts with CPU seeds 42–141.
+GenEval scored 0.77500 on A100 and 0.77500 on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle
+```
+
+The standalone A100 command uses 50 Euler steps. For a matched comparison,
+use the same [35-step DPM2 configuration](../../tianyi/platforms/MUXI_C500/opendalle/config.json)
+on both hosts. The entry point calls the A100 loader with Karras sigmas,
+guidance 7.5 and 512 × 512 output.
+
+On the A100 host, run these commands from the same branch.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/opendalle-a100"
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
+  tianyi.platforms.MUXI_C500.opendalle.infer \
+  --requests /outputs/requests.jsonl
+```
+
+Make the generated directory available at `outputs/opendalle-a100`
+on the C500 host. Score those images with the same C500 detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle \
+  --score-only --output-dir outputs/opendalle-a100
 ```
