@@ -19,10 +19,8 @@ bash tianyi/platforms/MLU_590/kohaku_xl_delta/run.sh \
 
 ## Evaluation
 
-```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model kohaku_xl_delta
-```
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 English prompts with seeds 42–594. The score is the mean accuracy across six categories.
 
-[GenEval](../../../../evaluation/geneval/README.md) uses 100 prompts with seeds 42–141.
-The CPU evaluator averages the accuracies for 80 single-object and 20 two-object
-prompts. Mean accuracy was **0.20000** on MLU590 and **0.20625** on A100.
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model kohaku_xl_delta --full
+```
