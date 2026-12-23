@@ -3,6 +3,6 @@ set -eu
 
 root=$(cd "$(dirname "$0")/../../.." && pwd)
 if [ "$#" -eq 0 ]; then
-    set -- --prompt 'a photo of a bench' --output outputs/ab4_5/bench.png
+    set -- --prompt 'a photo of a bench' --output /outputs/ab4_5/bench.png
 fi
-exec "$root/scripts/run_a100.sh" a100-cu124 python3 -m tianyi.models.ab4_5.infer "$@"
+exec "$root/scripts/run_a100.sh" a100-cu124-py310 python3 -m tianyi.models.ab4_5.infer "$@"

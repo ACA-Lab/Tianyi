@@ -1,17 +1,21 @@
 # AB4.5
 
-Generate one image on an A100.
+[AB4.5](https://huggingface.co/aioe/AB4.5_AC0.2/tree/eefa5b2fc8779beb5e225df8c3dec7785d99b30c) merges Anything v4.5 and Basil Mix for character illustrations with realistic textures. The launcher downloads the FP16 checkpoint, CLIP text encoder, tokenizer and SD 1.5 YAML from the [pinned revisions](config.json).
+
+## Inference
 
 ```sh
 bash tianyi/models/ab4_5/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/ab4_5/bench.png
 ```
 
-The archived run loaded `AB4.5-v1.0-fp16.safetensors` in FP16 using the SD 1.5 YAML, the checkpoint's VAE and a separate CLIP text encoder and tokenizer. Generation uses a CUDA random generator, 512 × 512 images, 30 KDPM2 ancestral steps with Karras sigmas, guidance scale 8 and CLIP skip 1. [Model weights](https://huggingface.co/aioe/AB4.5_AC0.2/tree/eefa5b2fc8779beb5e225df8c3dec7785d99b30c) · [Component revisions and sampler settings](config.json)
+A CPU generator supplies both the initial noise and the noise at each step.
 
-Run all 100 prompts and score the outputs.
+The default settings are 512 × 512 pixels, 30 KDPM2 Ancestral steps, Karras sigmas and guidance 13. The author's CLIP Skip 2 selects the penultimate layer (`clip_skip=1` in Diffusers). The default negative prompt is `(worst quality, low quality:1.2),`.
+
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model ab4_5
 ```
 
-The November 7 run scored 80/80 single-object prompts and 8/20 two-object prompts correctly. The mean category accuracy was **0.7**. [GenEval protocol](../../../evaluation/geneval/README.md)
+GenEval uses the first 100 prompts with seeds 42 through 141. The score averages single-object and two-object accuracy.
