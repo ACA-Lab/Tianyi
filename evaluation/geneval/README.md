@@ -1549,7 +1549,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b_anime_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_auguste_renoir
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_k_dj
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_v4
@@ -5935,3 +5934,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_union_pro_2
 The CPU detector accepted 6 of 80 single-object images and 0 of 20
 two-object images. The category mean was **0.0375**, matching the
 [A100 evaluation](../../tianyi/models/shakker_flux_union_pro_2/README.md).
+
+### FLUX President K-DJ on C500
+
+The [President K-DJ runner](../../tianyi/platforms/MUXI_C500/openfree_flux_president_k_dj/README.md)
+appends ` president_K_DJ` to each of the first 100 prompts and generates
+1024 × 1024 images with CPU seeds 42–141. GenEval scores both object groups on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_k_dj
+```

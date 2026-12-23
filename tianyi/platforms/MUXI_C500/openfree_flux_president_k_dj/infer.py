@@ -1,6 +1,9 @@
-"""Generate images with the FLUX President K-DJ LoRA on MetaX C500."""
+"""Generate an image with the FLUX President K-DJ LoRA on MetaX C500."""
 
-from tianyi.models.openfree_flux_president_k_dj.infer import main
+from pathlib import Path
+
+from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
-    main()
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

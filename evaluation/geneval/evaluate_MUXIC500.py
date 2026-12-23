@@ -959,6 +959,11 @@ def evaluate(
     fixture = COCO_REFERENCES.get(model)
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    platform_config = ROOT / "tianyi/platforms/MUXI_C500" / model / "config.json"
+    if platform_config.is_file() and not prompt_suffix:
+        prompt_suffix = json.loads(platform_config.read_text()).get(
+            "geneval_prompt_suffix", ""
+        )
     indices = positions
     if indices is None and count == 100:
         indices = config.get("geneval_rows")
