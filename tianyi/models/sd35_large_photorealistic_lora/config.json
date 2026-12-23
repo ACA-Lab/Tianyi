@@ -39,12 +39,12 @@
     "filename": "Photorealistic-SD3.5-Large-LoRA.safetensors"
   },
   "sampling": {
-    "width": 1024,
-    "height": 1024,
+    "width": 960,
+    "height": 1280,
     "generator_device": "cpu",
-    "num_inference_steps": 28,
-    "guidance_scale": 4.5,
-    "negative_prompt": "",
+    "num_inference_steps": 24,
+    "guidance_scale": 4.0,
+    "negative_prompt": "(lowres, low quality, worst quality)",
     "num_images_per_prompt": 1
   }
 }
