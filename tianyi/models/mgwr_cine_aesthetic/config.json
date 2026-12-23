@@ -5,6 +5,8 @@
     "revision": "5295cc0ff8bb6f05a2ede74be4750adfaafc10ac",
     "filename": "MGWR_Cine.safetensors"
   },
+  "prompt_prefix": "mgwr/cine, ",
+  "adapter_scale": 0.8,
   "sampling": {
     "generator_device": "cuda:0",
     "width": 512,
