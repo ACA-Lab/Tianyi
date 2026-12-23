@@ -2440,15 +2440,12 @@ done
 
 [Anything F222 Elysium](../../tianyi/platforms/MUXI_C500/anything_f222_elysium/README.md)
 uses 20 Euler steps, guidance 7 and a 512 × 768 canvas. The CPU detector
-scores the first 100 GenEval prompts. Both prompts use the penultimate
-CLIP layer, equivalent to WebUI's CLIP skip 2.
+scores the first 100 GenEval prompts. The positive prompt uses the penultimate
+CLIP layer. The empty negative prompt uses the default layer.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_f222_elysium
 ~~~
-
-The original A100 entry uses 50 DDIM steps at 512 × 512. For the author's
-settings, use the comparison commands below with `model=anything_f222_elysium`.
 
 ### Gf_style2
 

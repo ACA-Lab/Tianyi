@@ -18,8 +18,8 @@ bash tianyi/platforms/MUXI_C500/anything_f222_elysium/run.sh \
 ```
 
 The runner follows the author's sample settings with 20 Euler steps at
-512 × 768 and guidance 7. WebUI's CLIP skip 2 selects the penultimate
-layer for both prompts. Diffusers calls this `clip_skip=1`. The text encoder
+512 × 768 and guidance 7. Diffusers uses `clip_skip=1` for the positive
+prompt and the default layer for the empty negative prompt. The text encoder
 and U-Net run in FP16 and the VAE decodes in FP32.
 
 ## Evaluate on GenEval
