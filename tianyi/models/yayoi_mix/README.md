@@ -1,10 +1,30 @@
-# Yayoi Mix
+# Yayoi Mix v2.8 beta
 
-The archived A100 evaluation generated 512 × 512 images with 50 PNDM steps, guidance scale 7.5 and a seeded CPU generator. The UNet and text encoder ran in FP16, with FP32 VAE decoding. [Checkpoint](https://huggingface.co/Kotajiro/yayoi_mix/tree/c010d2719c1356172601da27356895619a7d18f9) · [Pipeline configuration](<https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc>) · [Sampling settings](config.json)
+[Yayoi Mix](https://huggingface.co/Kotajiro/yayoi_mix/tree/c010d2719c1356172601da27356895619a7d18f9)
+is a Stable Diffusion 1.5 checkpoint for realistic portraits. The launcher downloads
+`yayoi_mix_v28beta.fp16.safetensors` from Hugging Face and the
+[SD 1.5 configuration](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc)
+from ModelScope.
 
-```bash
-bash tianyi/models/yayoi_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/yayoi_mix.png
-python3 evaluation/geneval/evaluate.py --model yayoi_mix
+## Inference
+
+Use the CUDA 12.4 image with Python 3.10.
+Run from the repository root. The [sampling settings](config.json) use
+40 DPM++ SDE Karras steps and guidance 7 for a 512 × 512 image.
+The A100 runs the text encoder, UNet and VAE in FP16. The CPU supplies
+the initial noise and the Brownian noise used by the sampler.
+
+```sh
+bash tianyi/models/yayoi_mix/run.sh \
+    --prompt 'a garden with cherry blossoms and a stone bridge' \
+    --seed 42 --output /outputs/yayoi_mix.png
 ```
 
-The archived GenEval100 score is **0.76875**.
+## Evaluation
+
+```sh
+python3 evaluation/geneval/evaluate.py --model yayoi_mix --full
+```
+
+GenEval uses all 553 prompts with seeds 42–594. The final score is the mean
+of the six category accuracies.
