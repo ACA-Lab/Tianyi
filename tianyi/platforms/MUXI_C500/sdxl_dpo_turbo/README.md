@@ -1,10 +1,15 @@
 # SDXL DPO Turbo on MetaX C500
 
-SDXL DPO Turbo is an SDXL text-to-image checkpoint tuned with preference optimization. Both platforms use the same FP16 weights, 512 × 512 images, 50 Euler steps with leading timestep spacing, guidance 7.5, and a seeded CPU generator.
+[SDXL DPO Turbo](https://huggingface.co/thibaud/sdxl_dpo_turbo/tree/dc2cc23979a6bab82905ec6354fbd34aa82ad813)
+combines SDXL Turbo and SDXL DPO for text-to-image generation.
+It uses eight inference steps, guidance 5 and a CPU generator to produce
+1024 × 1024 images.
 
 ## Inference
 
-Build the shared C500 image and select a render node. The launcher downloads the pinned Diffusers checkpoint on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [SDXL DPO Turbo checkpoint](https://huggingface.co/thibaud/sdxl_dpo_turbo/tree/dc2cc23979a6bab82905ec6354fbd34aa82ad813)
+Build the [shared C500 image](../README.md#setup) and set
+`MUXI_RENDER_DEVICE` to your card's render node. The first run downloads
+the FP16 checkpoint from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sdxl_dpo_turbo/run.sh \
@@ -13,7 +18,8 @@ bash tianyi/platforms/MUXI_C500/sdxl_dpo_turbo/run.sh \
 
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.8125** on both platforms. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141 and averages the single-object and two-object scores.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_dpo_turbo
