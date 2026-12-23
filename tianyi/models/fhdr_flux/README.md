@@ -1,14 +1,20 @@
-# FHDR FLUX
+# FHDR FLUX on A100
 
-Run on one A100 using the CUDA 12.4 image. Accept the [checkpoint terms on Hugging Face](https://huggingface.co/kpsss34/FHDR_Uncensored) and set `HF_TOKEN` for automatic download. The archived setup uses 512 × 512 images, FP16 denoising, FP32 VAE decoding, 50 steps and guidance 7.5.
+[FHDR](https://huggingface.co/kpsss34/FHDR_Uncensored/tree/c18209de1387d7de8c0b34e13f6c536e5b469d3d) is a FLUX text-to-image checkpoint. Accept the repository terms and set `HF_TOKEN` before the first run.
+
+## Inference
+
+Generate a 1024 × 1024 image with 40 FlowMatch Euler steps and guidance 4.0.
+The pipeline runs in BF16 on one A100 and keeps idle components in host memory.
 
 ```bash
-tianyi/models/fhdr_flux/run.sh --prompt 'a photo of a bench' \
-  --seed 42 --output outputs/fhdr_flux.png
+bash tianyi/models/fhdr_flux/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/fhdr_flux/bench.png
 ```
+
+## GenEval
+
+The evaluator uses the same settings for the first 100 prompts, with CPU seeds 42–141.
 
 ```bash
 python3 evaluation/geneval/evaluate.py --model fhdr_flux
 ```
-
-The archived GenEval100 score was 0.85625.
