@@ -1,17 +1,17 @@
 # HassanBlend 1.5.1.2
 
-Generate a single image on an A100.
+[HassanBlend 1.5.1.2](https://huggingface.co/hassanblend/HassanBlend1.5.1.2/tree/c03dc82fb1bda6becfeffbfbf70a6268a08169f4) is a Stable Diffusion checkpoint for photorealistic images. The [author’s example](https://huggingface.co/hassanblend/HassanBlend1.5.1.2/blob/c03dc82fb1bda6becfeffbfbf70a6268a08169f4/app.py) uses 25 PNDM steps, guidance 7.5 and 512 × 512 output. Both runners use the [MSE VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse) from the author’s text-to-image example.
 
-```sh
-bash tianyi/models/hassanblend_1_5_1_2/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/hassanblend_1_5_1_2/bench.png
+## Inference
+
+```bash
+bash tianyi/models/hassanblend_1_5_1_2/run.sh --prompt 'a mountain village in early spring' --seed 42 --output /outputs/hassanblend_1_5_1_2/sample.png
 ```
 
-The archived run loaded the Diffusers components in FP16, including the bundled VAE. It used 20 steps, guidance scale 7.5, PNDMScheduler and a CUDA random generator for 512 × 512 images. [Published model](https://huggingface.co/hassanblend/HassanBlend1.5.1.2/tree/c03dc82fb1bda6becfeffbfbf70a6268a08169f4) · [Inference settings](config.json)
+## GenEval
 
-Run all 100 GenEval prompts and score the outputs.
+The [100-prompt evaluation](../../../evaluation/geneval/README.md) scored **0.69375** on A100 with the [settings above](config.json).
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model hassanblend_1_5_1_2
 ```
-
-The archived results give 75/80 correct single-object prompts and 6/20 correct two-object prompts. The mean of the two category accuracies is **0.61875**. [GenEval protocol](../../../evaluation/geneval/README.md)
