@@ -19,6 +19,7 @@
   "sampling": {
     "guidance_scale": 6,
     "num_inference_steps": 50,
-    "generator_device": "cuda:0"
+    "eta": 0.3,
+    "generator_device": "cpu"
   }
 }

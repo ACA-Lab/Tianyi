@@ -1,12 +1,16 @@
 # CompVis LDM Text-to-Image Large 256
 
-The archived A100 benchmark used CompVis's released LDM BERT encoder, conditional UNet, KL autoencoder and DDIM scheduler. It generated 256 × 256 images with FP16 weights, 50 steps, guidance scale 6 and a CUDA generator. [Model release](https://huggingface.co/CompVis/ldm-text2im-large-256/tree/30de525ca11a880baea4962827fb6cb0bb268955) · [Generation settings](config.json)
+[CompVis LDM Text-to-Image Large 256](https://huggingface.co/CompVis/ldm-text2im-large-256/tree/30de525ca11a880baea4962827fb6cb0bb268955) generates 256 × 256 images from text with a BERT encoder, a latent diffusion UNet and a KL autoencoder. The [CompVis example](https://huggingface.co/CompVis/ldm-text2im-large-256/blob/30de525ca11a880baea4962827fb6cb0bb268955/README.md) uses 50 DDIM steps, guidance 6 and eta 0.3. The [shared settings](config.json) use one CPU generator per image for the initial noise and all 50 DDIM steps.
+
+## Inference
 
 ```bash
-bash tianyi/models/ldm_text2im_large_256/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/ldm_text2im_large_256/bench.png
+bash tianyi/models/ldm_text2im_large_256/run.sh --prompt 'a painting of a squirrel eating a burger' --seed 42 --output /outputs/ldm_text2im_large_256/sample.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.5625**, with 74 of 80 single-object prompts and 4 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## GenEval
+
+On A100, [GenEval](../../../evaluation/geneval/README.md) accepted 74/80 single-object images and 1/20 two-object images. Mean category accuracy was **0.48750**.
 
 ```bash
 python3 evaluation/geneval/evaluate.py --model ldm_text2im_large_256
