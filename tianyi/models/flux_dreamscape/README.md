@@ -1,12 +1,25 @@
-# FLUX Dreamscape LoRA
+# FLUX Dreamscape on A100
 
-Apply the Dreamscape LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/bingbangboom/flux_dreamscape/tree/fbd65f4341f61ddb91b1f2192ab704e122b4a5a6) · [Sampling settings](config.json)
+[FLUX Dreamscape](https://huggingface.co/bingbangboom/flux_dreamscape/tree/fbd65f4341f61ddb91b1f2192ab704e122b4a5a6)
+creates dreamlike illustrations from short descriptions. This [preset](config.json)
+adds `in the style of BSstyle004` to the start of each prompt.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+20 FlowMatch Euler steps and guidance 3.5 at 512 × 512.
 
 ```sh
-bash tianyi/models/flux_dreamscape/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_dreamscape/bench.png
+bash tianyi/models/flux_dreamscape/run.sh \
+    --prompt 'a sailboat on a lake at dawn' --seed 42 --output /outputs/flux_dreamscape.png
 ```
 
-GenEval accepted 77/80 single-object images and 14/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.83125**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The model receives the same trigger for every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flux_dreamscape
