@@ -1,13 +1,20 @@
 # FLUX Claude Monet LoRA
 
-Apply the Claude Monet LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/openfree/claude-monet/tree/41ba142d73894bccfb630f863414107205ac6bf7) · [Sampling settings](config.json)
+This LoRA gives FLUX.1-dev images a Claude Monet painting style. It uses BF16,
+1024 × 1024 images, 28 FlowMatch Euler steps and guidance 3.5. Include
+`claude monet` in the prompt to activate the style. [Model card](https://huggingface.co/openfree/claude-monet/blob/41ba142d73894bccfb630f863414107205ac6bf7/README.md)
+
+## Inference
 
 ```sh
-bash tianyi/models/openfree_flux_claude_monet/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/openfree_flux_claude_monet/bench.png
+bash tianyi/models/openfree_flux_claude_monet/run.sh --prompt 'a garden pond with water lilies claude monet' --seed 42 --output /outputs/pond.png
 ```
 
-GenEval accepted 80/80 single-object images and 16/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.9**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model openfree_flux_claude_monet
 ```
+
+The benchmark appends the trigger to the first 100 GenEval prompts and scores
+the images against their original labels. [GenEval protocol](../../../evaluation/geneval/README.md)

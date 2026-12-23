@@ -113,7 +113,7 @@ def generate(model, directory, prompts, config, env, fixed_reference, prompt_suf
         with_references=bool(fixture),
         overrides=config.get("geneval_request_overrides"),
         fixed_reference=fixed_reference,
-        prompt_suffix=prompt_suffix,
+        prompt_suffix=prompt_suffix or config.get("geneval_prompt_suffix", ""),
     )
     if fixture:
         subprocess.run(
