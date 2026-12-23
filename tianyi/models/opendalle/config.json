@@ -26,19 +26,24 @@
     "text_encoder_2/model.safetensors"
   ],
   "torch_dtype": "float16",
-  "cpu_threads": null,
+  "cpu_threads": 4,
   "load_options": {
     "use_safetensors": true
   },
   "sampling": {
     "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 35,
     "guidance_scale": 7.5,
-    "negative_prompt": "",
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
+  },
+  "scheduler": {
+    "class": "KDPM2DiscreteScheduler",
+    "settings": {
+      "use_karras_sigmas": false
+    }
   }
 }
