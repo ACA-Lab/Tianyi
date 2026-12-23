@@ -1,12 +1,26 @@
-# FLUX Ghibli Cartoon LoRA
+# FLUX Ghibli Cartoon LoRA on A100
 
-Apply the Ghibli Cartoon LoRA to FLUX.1-dev on one A100. The archived settings used FP16 on the GPU with FP32 VAE decoding, 1024 × 1024 pixels, 28 steps and a 512-token T5 limit. Guidance was 3.5 with a CPU generator. [Adapter](https://huggingface.co/strangerzonehf/Ghibli-Flux-Cartoon-LoRA/tree/0c85dfc42654cc2af03d25b2ae9a9cdeef4b9f96) · [Sampling settings](config.json)
+[This LoRA](https://huggingface.co/strangerzonehf/Ghibli-Flux-Cartoon-LoRA/tree/0c85dfc42654cc2af03d25b2ae9a9cdeef4b9f96)
+gives FLUX.1-dev images a hand-drawn cartoon style. Start the prompt with
+`Ghibli Art` to use the style. The launcher downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face.
+
+## Inference
+
+The [author preset](config.json) uses BF16, 1280 × 832 pixels, 30 FlowMatch Euler
+steps and guidance 3.5. The text encoders, transformer and VAE move to the
+A100 in turn.
 
 ```sh
-bash tianyi/models/strangerzone_flux_ghibli_cartoon/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/strangerzone_flux_ghibli_cartoon/bench.png
+bash tianyi/models/strangerzone_flux_ghibli_cartoon/run.sh \
+    --prompt 'Ghibli Art, a coastal village at dusk' --seed 42 --output /outputs/village.png
 ```
 
-GenEval accepted 80/80 single-object images and 17/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.925**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts unchanged and CPU seeds 42–141.
+The score averages the single-object and two-object accuracies.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model strangerzone_flux_ghibli_cartoon
