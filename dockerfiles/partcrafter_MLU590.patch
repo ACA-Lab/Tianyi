@@ -1,0 +1,5 @@
+--- a/src/utils/inference_utils.py
++++ b/src/utils/inference_utils.py
+@@ -125 +125 @@
+-    expanded_tensor = torch.zeros(grid_size, grid_size, grid_size, device='cuda', dtype=dtype, requires_grad=False)
++    expanded_tensor = torch.zeros(grid_size, grid_size, grid_size, device=edge_coords.device, dtype=dtype, requires_grad=False)

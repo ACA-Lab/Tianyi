@@ -12,6 +12,7 @@ PROFILES = {
     "hy3d_bench_2048": "--hy3d-bench",
     "manifold": "--trellis-image-flash",
     "michelangelo": "--michelangelo",
+    "partcrafter": "--partcrafter",
     "trellis_normal": "--trellis-image-flash",
     "triposg": "--triposg",
 }

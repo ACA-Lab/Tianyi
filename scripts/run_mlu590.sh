@@ -2061,6 +2061,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/trellis2/deps:/workspace)
         shift
         ;;
+    --partcrafter)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/partcrafter:/opt/tianyi/imgedit:/opt/tianyi/ip-composition:/opt/tianyi/triposg/deps:/workspace)
+        shift
+        ;;
     --triposg)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

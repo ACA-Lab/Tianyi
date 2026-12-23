@@ -7511,3 +7511,17 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/baselines' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench-inference.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench_MLU590.patch
+
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=partcrafter-inference.patch,target=/tmp/partcrafter-inference.patch \
+    --mount=type=bind,source=partcrafter_MLU590.patch,target=/tmp/partcrafter_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/partcrafter && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/wgsxm/PartCrafter/tar.gz/$PARTCRAFTER_REVISION" -o /tmp/partcrafter.tgz \
+    && echo 'd7d1cf92c8d642af134f225ab447ff63b3b4784f1516d0c133c41e7cd0e2ccb6  /tmp/partcrafter.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/partcrafter.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        lazy-loader==0.5 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/partcrafter.tgz
