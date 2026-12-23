@@ -1,10 +1,19 @@
-# FLUX.1-dev SRPO
+# FLUX.1-dev SRPO on A100
 
-This run uses rockerBOO's Diffusers-format SRPO transformer with the FLUX.1-dev text encoders and VAE. The transformer and FP32 VAE ran on GPU 0, CLIP on GPU 1, and T5 on GPU 2. Generation used 1024 × 1024 images, 28 steps, guidance 3.5, and a CPU generator. [Checkpoint](https://huggingface.co/rockerBOO/flux.1-dev-SRPO/tree/7adc0b0d6cc5e11df02f18cb9f64e6fdd07e3bd8)
+[FLUX.1-dev SRPO](https://huggingface.co/rockerBOO/flux.1-dev-SRPO/tree/7adc0b0d6cc5e11df02f18cb9f64e6fdd07e3bd8) replaces the FLUX.1-dev transformer with a version trained using Semantic Relative Preference Optimization. The [BF16 preset](config.json) uses the author's guidance 3.5 and 1024 × 1024 resolution. Both platforms keep the 28 steps used in the A100 evaluation.
+
+## Inference
+
+Run from the repository root. The first run downloads the SRPO transformer from Hugging Face and the other FLUX.1-dev components from ModelScope. A CPU generator supplies the initial noise. Both text encoders, the transformer and the VAE run on one A100.
 
 ```sh
 bash tianyi/models/rockerboo_flux_srpo/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/rockerboo_flux_srpo/bench.png
+```
+
+## GenEval
+
+```sh
 python3 evaluation/geneval/evaluate.py --model rockerboo_flux_srpo
 ```
 
-GenEval accepted 79 of 80 single-object images and 17 of 20 two-object images. Mean category accuracy was **0.91875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The [GenEval subset](../../../evaluation/geneval/README.md) pairs 100 prompts with seeds 42–141. The score averages the accuracies for 80 single-object prompts and 20 two-object prompts.
