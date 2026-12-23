@@ -13,8 +13,8 @@ bash tianyi/platforms/MLU_590/videoaditor_flux_realism/run.sh \
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) scores 100 images on the CPU with seeds 42–141. With the two-step schedule, MLU590 passed 27 of 80 single-object prompts and A100 passed 26. Neither passed a two-object prompt. The category means were **0.16875** and **0.1625**, respectively.
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The final score averages six category accuracies.
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model videoaditor_flux_realism
+python3 evaluation/geneval/evaluate_MLU590.py --model videoaditor_flux_realism --full
 ```
