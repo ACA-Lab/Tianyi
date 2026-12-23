@@ -1,15 +1,15 @@
 # HighRiseMixV2 on MetaX C500
 
-HighRiseMixV2 is a Stable Diffusion 1.5 checkpoint for text-to-image generation.
-The [shared loader](../../../models/highrise_mix/infer.py) downloads the
-[FP16 checkpoint](https://huggingface.co/0RisingStar0/HighRiseMixV2/tree/2f8b6b701a00e10c7b75449c3c0655c52f505b17),
-CLIP and the SD 1.5 configuration on first use. The A100 and C500 runs
-use DDIM at 512 × 512, 20 steps, guidance 7.5 and eta 0.
+[HighRiseMixV2](https://huggingface.co/0RisingStar0/HighRiseMixV2) is a Stable
+Diffusion 1.5 text-to-image checkpoint. The C500 runner uses the same FP16
+weights and CPU-seeded noise as A100. It generates 512 × 768 images with
+25 DPM++ 2M Karras steps and guidance 9.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to your card's render node.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run
+downloads the checkpoint, CLIP encoder and tokenizer from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/highrise_mix/run.sh \
@@ -18,8 +18,8 @@ bash tianyi/platforms/MUXI_C500/highrise_mix/run.sh \
 
 ## Evaluation
 
-Run the first 100 [GenEval prompts](../../../../evaluation/geneval/README.md)
-with seeds 42–141. The score averages the single-object and two-object
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141. The overall score averages the single-object and two-object
 success rates.
 
 ```sh
