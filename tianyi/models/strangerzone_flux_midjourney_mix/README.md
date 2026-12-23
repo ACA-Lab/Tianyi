@@ -1,12 +1,25 @@
-# FLUX Midjourney Mix LoRA
+# Midjourney Mix on A100
 
-Apply the Midjourney Mix LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/strangerzonehf/Flux-Midjourney-Mix-LoRA/tree/7403da5790dc799ac5343faf74b26d25dafc4c88) · [Sampling settings](config.json)
+[Midjourney Mix](https://huggingface.co/strangerzonehf/Flux-Midjourney-Mix-LoRA/tree/7403da5790dc799ac5343faf74b26d25dafc4c88)
+adds a cinematic illustration style to FLUX.1-dev. This [preset](config.json)
+adds `midjourney mix` to the start of each prompt.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+20 FlowMatch Euler steps and guidance 3.5 at 768 × 1024.
 
 ```sh
-bash tianyi/models/strangerzone_flux_midjourney_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/strangerzone_flux_midjourney_mix/bench.png
+bash tianyi/models/strangerzone_flux_midjourney_mix/run.sh \
+    --prompt 'a blue train crossing a gorge' --seed 42 --output /outputs/strangerzone_flux_midjourney_mix.png
 ```
 
-GenEval accepted 80/80 single-object images and 15/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.875**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The model receives the same trigger for every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model strangerzone_flux_midjourney_mix
