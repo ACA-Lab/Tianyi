@@ -1,4 +1,4 @@
-"""Evaluate a MUXI C500 model on the fixed 50-image ImgEdit subset."""
+"""Evaluate a MUXI C500 model on the fixed ImgEdit subset."""
 
 import argparse
 import json
@@ -307,6 +307,15 @@ def main(
     )
     args = parser.parse_args()
 
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    options = (
+        json.loads(config.read_text())
+        if benchmark == "imgedit" and config.is_file()
+        else {}
+    )
+    excluded = options.get("imgedit_primary_excluded_ids", [])
+    if excluded:
+        output_name = f"imgedit{50 - len(excluded)}"
     output = (
         args.output_dir or ROOT / "outputs" / args.model / f"{output_name}_muxic500"
     )
@@ -338,11 +347,15 @@ def main(
         )
         if (ROOT / descriptions).is_file():
             prepare.extend(["--source-descriptions", str(descriptions)])
-        subprocess.run(
-            prepare,
-            env=env,
-            check=True,
-        )
+        subprocess.run(prepare, env=env, check=True)
+        if excluded:
+            # Seeds follow the original 50 positions, including the skipped edits.
+            path = output / "requests.jsonl"
+            lines = path.read_text().splitlines(keepends=True)
+            with path.open("w") as requests:
+                for line in lines:
+                    if json.loads(line)["sample_id"] not in excluded:
+                        requests.write(line)
     if args.phase in {"all", "generate"}:
         requests = (
             glm_requests(output)
@@ -354,15 +367,6 @@ def main(
         judge_args = []
         if args.judge_dir:
             judge_args.extend(["--model-dir", args.judge_dir])
-        config = ROOT / "tianyi/models" / args.model / "config.json"
-        options = (
-            json.loads(config.read_text())
-            if benchmark == "imgedit" and config.is_file()
-            else {}
-        )
-        if options.get("imgedit_primary_excluded_ids"):
-            excluded = options["imgedit_primary_excluded_ids"]
-            judge_args.extend(["--primary-exclude", *excluded])
         if (
             judge_fast_processor
             or options.get("imgedit_fast_processor")

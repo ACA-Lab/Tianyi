@@ -466,16 +466,16 @@ python3 evaluation/imgedit/evaluate_MUXIC500.py --model fluffy_kontext_lora
 ```
 
 For [FLUX.1 Kontext Dev](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev/README.md),
-generate all 50 edits on C500 from the original RGB images.
+prepare the inputs and generate 47 edits on C500. Preparation skips cases
+433, 1020 and 1026 and preserves the original seeds.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase prepare
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase generate
 ```
 
-Share or copy `outputs/flux1_kontext_dev/imgedit50_muxic500/` to the same
-path on the A100 host. Run the Judge there. It skips cases 433, 1020 and
-1026 and keeps the original seeds for the 47 scored images.
+Share or copy `outputs/flux1_kontext_dev/imgedit47_muxic500/` to the same
+path on the A100 host and run the ImgEdit Judge there.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux1_kontext_dev --phase score
