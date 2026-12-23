@@ -23,8 +23,8 @@ bash tianyi/platforms/MUXI_C500/renderartist_flux_toy_box/run.sh \
 
 Run [GenEval](../../../../evaluation/geneval/) on the first 100 prompts with device seeds
 42–141. The trigger words in the example apply only to that image.
-GenEval uses the original prompts for generation and scoring. The A100
-comparison also applies the LoRA at 0.8. The A100 launcher defaults to 1.0.
+GenEval uses the original prompts for generation and scoring. The LoRA
+strength is 0.8 on both A100 and C500.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_toy_box
