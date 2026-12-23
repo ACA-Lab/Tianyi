@@ -31,6 +31,7 @@
     "negative_prompt": "",
     "num_images_per_prompt": 1,
     "eta": 0.0,
-    "guidance_rescale": 0.0
+    "guidance_rescale": 0.0,
+    "clip_skip": 1
   }
 }
