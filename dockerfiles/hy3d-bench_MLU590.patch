@@ -1,0 +1,64 @@
+--- a/baselines/core/models/autoencoders/model.py
++++ b/baselines/core/models/autoencoders/model.py
+@@ -126 +126 @@
+-        device='cuda',
++        device='mlu',
+@@ -160 +160 @@
+-        device='cuda',
++        device='mlu',
+--- a/baselines/core/models/conditioner.py
++++ b/baselines/core/models/conditioner.py
+@@ -259 +259 @@
+-            random_p = torch.rand(len(image), device='cuda')
++            random_p = torch.rand(len(image), device='mlu')
+--- a/baselines/core/models/denoisers/hunyuan3d_v21/hunyuandit.py
++++ b/baselines/core/models/denoisers/hunyuan3d_v21/hunyuandit.py
+@@ -215 +215 @@
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+@@ -226 +226 @@
+-            with torch.backends.cuda.sdp_kernel(
++            with torch.backends.mlu.sdp_kernel(
+@@ -306 +306 @@
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+@@ -538 +538 @@
+-        device='cuda',
++        device='mlu',
+@@ -577 +577 @@
+-        device='cuda',
++        device='mlu',
+--- a/baselines/core/models/diffusion/flow_matching_sit.py
++++ b/baselines/core/models/diffusion/flow_matching_sit.py
+@@ -410 +410 @@
+-            with torch.amp.autocast(device_type='cuda'):
++            with torch.amp.autocast(device_type='mlu'):
+--- a/baselines/core/pipelines.py
++++ b/baselines/core/pipelines.py
+@@ -141 +141 @@
+-        device='cuda',
++        device='mlu',
+@@ -200 +200 @@
+-        device='cuda',
++        device='mlu',
+@@ -237 +237 @@
+-        device='cuda',
++        device='mlu',
+--- a/baselines/core/utils/utils.py
++++ b/baselines/core/utils/utils.py
+@@ -63,2 +63,2 @@
+-            self.start = torch.cuda.Event(enable_timing=True)
+-            self.end = torch.cuda.Event(enable_timing=True)
++            self.start = torch.mlu.Event(enable_timing=True)
++            self.end = torch.mlu.Event(enable_timing=True)
+@@ -72 +72 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/baselines/scripts_infer/infer.py
++++ b/baselines/scripts_infer/infer.py
+@@ -73 +73 @@
+-        torch.cuda.set_device(local_rank)
++        torch.mlu.set_device(local_rank)
+@@ -100 +100 @@
+-    device = torch.device(f'cuda:{local_rank}')
++    device = torch.device(f'mlu:{local_rank}')

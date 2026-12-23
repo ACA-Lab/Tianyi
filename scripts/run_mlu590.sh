@@ -1969,6 +1969,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ultrashape:/opt/tianyi/ultrashape/deps:/workspace)
         shift
         ;;
+    --hy3d-bench)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/hy3d-bench:/opt/tianyi/hunyuan3d-omni/deps:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --hunyuan3d-omni)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
