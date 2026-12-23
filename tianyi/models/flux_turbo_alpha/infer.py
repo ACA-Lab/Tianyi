@@ -1,8 +1,8 @@
-"""Generate an image with the FLUX Turbo Alpha LoRA."""
+"""Generate images with the FLUX.1 Turbo Alpha LoRA."""
 
 from pathlib import Path
 
-from tianyi.models.flux_lora_fp16 import load_pipeline
+from tianyi.models.flux_lora_fused import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
