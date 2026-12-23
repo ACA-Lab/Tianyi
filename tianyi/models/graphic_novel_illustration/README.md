@@ -1,17 +1,22 @@
-# Graphic Novel Illustration
+# Graphic Novel Illustration on A100
 
-Generate a single image on an A100.
+[Graphic Novel Illustration](https://huggingface.co/blink7630/graphic-novel-illustration/blob/1b7b5299e288d4b5984b7244a033b0649b01541a/README.md) draws comic panels with ink outlines and flat colors. The first run downloads SDXL 1.0 from ModelScope and the LoRA from Hugging Face.
+The author uses the adapter at full strength. The [shared preset](config.json) adds `graphic novel illustration` to each prompt.
+
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
 
 ```sh
-bash tianyi/models/graphic_novel_illustration/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/graphic_novel_illustration/bench.png
+bash tianyi/models/graphic_novel_illustration/run.sh --prompt 'a train crossing a mountain bridge' --seed 42 --output /outputs/graphic_novel_illustration/sample.png
 ```
 
-The run applied the LoRA at its default scale of 1.0 to SDXL Base 1.0 in FP16 on CUDA. It generated 512 × 512 images in 20 steps with guidance scale 5 and a CUDA generator. GenEval prompts are used verbatim. [Published adapter](https://huggingface.co/blink7630/graphic-novel-illustration/tree/1b7b5299e288d4b5984b7244a033b0649b01541a) · [Inference settings](config.json)
+Both platforms use FP16, 512 × 512 images, 20 Euler steps and guidance 5. The initial noise comes from a CPU generator.
 
-Run all 100 GenEval prompts and score the outputs.
+## GenEval
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model graphic_novel_illustration
 ```
 
-The archived results give 79/80 correct single-object prompts and 15/20 correct two-object prompts. The mean of the two category accuracies is **0.86875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The [GenEval subset](../../../evaluation/geneval/README.md) contains 80 single-object and 20 two-object prompts. The evaluator generates one image per prompt with seeds 42–141 and averages the two category scores.
