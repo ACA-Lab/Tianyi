@@ -1,8 +1,8 @@
-"""Generate an image with the FLUX Handwriting LoRA."""
+"""Generate images with the Flux Handwriting LoRA."""
 
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.flux_lora_fp16 import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
