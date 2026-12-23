@@ -1,17 +1,17 @@
 # Pokémon Stable Diffusion
 
-Generate a single image on an A100.
+This fine-tune generates Pokémon-style illustrations from text prompts. The first run downloads the weights from Hugging Face.
 
 ```sh
 bash tianyi/models/pokemon_stable_diffusion/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/pokemon_stable_diffusion/bench.png
 ```
 
-The archived run loaded the Diffusers components in FP16, including the bundled VAE. It used 50 steps, guidance scale 7.5, PNDMScheduler and a CPU random generator for 512 × 512 images. [Published model](https://huggingface.co/justinpinkney/pokemon-stable-diffusion/tree/811e00e56197502276d73ee1bc7e072b55a007e9) · [Inference settings](config.json)
+The launcher loads the Diffusers components in FP16, including the bundled VAE. It uses 50 PNDM steps and guidance 7.5 at 512 × 512. The CPU generates the initial noise. [Published model](https://huggingface.co/justinpinkney/pokemon-stable-diffusion/tree/811e00e56197502276d73ee1bc7e072b55a007e9) · [Inference settings](config.json)
 
-Run all 100 GenEval prompts and score the outputs.
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
 ```sh
-python3 evaluation/geneval/evaluate.py --model pokemon_stable_diffusion
+python3 evaluation/geneval/evaluate.py --model pokemon_stable_diffusion --full
 ```
-
-The archived results give 19/80 correct single-object prompts and 0/20 correct two-object prompts. The mean of the two category accuracies is **0.11875**. [GenEval protocol](../../../evaluation/geneval/README.md)

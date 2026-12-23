@@ -19,10 +19,8 @@ bash tianyi/platforms/MLU_590/pokemon_stable_diffusion/run.sh \
 
 ## Evaluation
 
-```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model pokemon_stable_diffusion
-```
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
-[GenEval](../../../../evaluation/geneval/README.md) uses 100 prompts with seeds 42–141.
-The CPU evaluator averages the accuracies for 80 single-object and 20 two-object prompts.
-MLU590 scored **0.11875** and A100 scored **0.11875**.
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model pokemon_stable_diffusion --full
+```
