@@ -7722,3 +7722,21 @@ RUN --mount=type=bind,source=mtvcraft-local-audio.patch,target=/tmp/mtv-audio.pa
         librosa==0.10.2.post1 imageio-ffmpeg==0.6.0 \
     && sed -i 's/HAS_TRITON = True/HAS_TRITON = False/' "$root/deps/deepspeed/__init__.py" \
     && sed -i '/^import wandb$/d' "$root/deps/sat/training/deepspeed_training.py"
+
+ARG SHAPER_REVISION=d4402f55dc698104c69aaa7b5dc5e2c8e03bacd6
+RUN --mount=type=bind,source=shaper-inference.patch,target=/tmp/shaper.patch \
+    --mount=type=bind,source=shaper_MLU590.patch,target=/tmp/shaper-mlu.patch \
+    root=/opt/tianyi/shaper && mkdir -p "$root" \
+    && source="ShapeR-$SHAPER_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/ShapeR/tar.gz/$SHAPER_REVISION" -o /tmp/shaper.tgz \
+    && echo '00c7a098f521d9d92c32a4814ad19b317f19cd2288d70604df5863463c077519  /tmp/shaper.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/shaper.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/NOTICE" "$source/infer_shape.py" \
+        "$source/dataset" "$source/model" "$source/preprocessing" "$source/postprocessing" \
+    && rm /tmp/shaper.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        trimesh==4.4.9 fast-simplification==0.2.0 sophuspy==1.2.0 torchdiffeq==0.2.5 \
+        scikit-image==0.23.2 imageio==2.37.0 lazy-loader==0.4 tifffile==2024.5.22 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 open3d==0.19.0 pyquaternion==0.9.9 \
+        addict==2.4.0 dash==3.2.0 narwhals==2.8.0 plotly==6.3.1 retrying==1.4.2

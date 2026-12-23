@@ -19,6 +19,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/spatialgen:/opt/tianyi/spatialgen/deps:/workspace)
         shift
         ;;
+    --shaper)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e XFORMERS_DISABLED=1
+            -e OMP_NUM_THREADS=8 -e PYTHONPATH=/workspace:/opt/tianyi/shaper/deps)
+        shift
+        ;;
     --mtvcraft)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

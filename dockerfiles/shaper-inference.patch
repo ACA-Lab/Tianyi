@@ -1,0 +1,67 @@
+--- a/infer_shape.py
++++ b/infer_shape.py
+@@ -26,7 +26,6 @@
+ import trimesh
+ from dataset.download import setup_data
+ from dataset.shaper_dataset import InferenceDataset
+-from model.download import setup_checkpoints
+ from model.flow_matching.shaper_denoiser import ShapeRDenoiser
+ from model.text.hf_embedder import TextFeatureExtractor
+ from model.vae3d.autoencoder import MichelangeloLikeAutoencoderWrapper
+@@ -99,10 +98,6 @@
+     args = parser.parse_args()
+
+     num_images, token_multiplier, num_steps = preset_configs[args.config]
+-
+-    # example override of weights stored in /home/yawarnihal/shaper_weights
+-    # todo: once the checkpoints are on huggingface, adjust this
+-    setup_checkpoints()
+
+     if not args.is_local_path:
+         setup_data(args.input_pkl)
+@@ -209,7 +204,7 @@
+             mesh = inference_dataset.rescale_back(
+                 batch["index"][0], mesh, args.do_transform_to_world
+             )
+-            tmp_output_path_mesh = "/tmp/mesh.obj"
++            tmp_output_path_mesh = "mesh.obj"
+             mesh.export(tmp_output_path_mesh)
+             # convert to glb
+             mesh = trimesh.load(tmp_output_path_mesh, force="mesh")
+--- a/model/text/hf_embedder.py
++++ b/model/text/hf_embedder.py
+@@ -22,7 +22,7 @@
+
+         if self.is_clip:
+             self.tokenizer: CLIPTokenizer = CLIPTokenizer.from_pretrained(
+-                version, max_length=max_length
++                version, max_length=max_length, revision=hf_kwargs.get("revision")
+             )
+             # pyre-fixme[8]: Attribute has type `CLIPTextModel`; used as
+             #  `PreTrainedModel`.
+@@ -31,7 +31,7 @@
+             )
+         else:
+             self.tokenizer: T5Tokenizer = T5Tokenizer.from_pretrained(
+-                version, max_length=max_length
++                version, max_length=max_length, revision=hf_kwargs.get("revision")
+             )
+             # pyre-fixme[8]: Attribute has type `T5EncoderModel`; used as
+             #  `PreTrainedModel`.
+@@ -69,6 +69,7 @@
+ def load_t5(device, max_length=256):
+     return HFEmbedder(
+         "google/t5-v1_1-xl",
++        revision="e827710dfd12562d3ef5ea28853b2d0b31859bc6",
+         is_clip=False,
+         max_length=max_length,
+         torch_dtype=torch.bfloat16,
+@@ -77,7 +78,7 @@
+
+ def load_clip(device):
+     return HFEmbedder(
+-        "openai/clip-vit-large-patch14",
++        "./clip",
+         is_clip=True,
+         max_length=77,
+         torch_dtype=torch.bfloat16,
