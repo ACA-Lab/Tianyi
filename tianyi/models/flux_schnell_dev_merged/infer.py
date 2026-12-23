@@ -35,8 +35,9 @@ def load_pipeline(config):
         Path(source) / "tokenizer_2", local_files_only=True
     )
     pipe = MultiGPUFluxPipeline.from_pretrained(
-        source, transformer=transformer, vae=vae, tokenizer_2=tokenizer, **options
+        source, transformer=transformer, vae=vae, tokenizer_2=None, **options
     )
+    pipe.tokenizer_2 = tokenizer
     vae.float()
     return place_pipeline(
         pipe,
