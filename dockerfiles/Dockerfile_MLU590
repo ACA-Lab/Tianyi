@@ -2760,6 +2760,19 @@ root=/opt/tianyi/ltx-audio && mkdir -p "$root/nodes" "$root/deps" \
 INSTALL
 
 ARG WAN22_NATIVE_REVISION=1ea34ff48f87168174e12956e200b1d908b1c5ff
+RUN --mount=type=bind,source=wan22-animate-a100.patch,target=/tmp/animate.patch \
+    --mount=type=bind,source=wan22-animate_MLU590.patch,target=/tmp/animate-mlu.patch \
+    root=/opt/tianyi/wan22-animate && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.2/tar.gz/$WAN22_NATIVE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/wan' '*/generate.py' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/animate.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/animate-mlu.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==0.34.2 transformers==4.57.3 diffusers==0.35.2 peft==0.17.1 \
+        pillow==10.4.0 safetensors==0.8.0 ftfy==6.3.1 easydict==1.13 decord==0.6.0 \
+        onnxruntime==1.20.0 coloredlogs==15.0.1 flatbuffers==24.3.25 humanfriendly==10.0 \
+        imageio==2.38.0 imageio-ffmpeg==0.8.1 moviepy==2.1.1 proglog==0.1.12 python-dotenv==1.1.1
+
 RUN --mount=type=bind,source=wan22-ti2v-native_MLU590.patch,target=/tmp/wan22-native.patch \
     --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     --mount=type=bind,source=ltx098_MLU590.patch,target=/tmp/ltx098_MLU590.patch \

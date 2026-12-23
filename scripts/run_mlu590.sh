@@ -2480,7 +2480,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-image-native:/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
-    --alayaworld|--morphic-frames-to-video)
+    --alayaworld|--morphic-frames-to-video|--wan22-animate)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
         if [ "${#cards[@]}" -ne 4 ]; then
             echo "${1#--} requires four cards" >&2
@@ -2498,7 +2498,17 @@ case "${1:-}" in
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
-        if [ "$1" = --morphic-frames-to-video ]; then
+        if [ "$1" = --wan22-animate ]; then
+            animate=/opt/tianyi/wan22-animate
+            runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+                -e MLU_VISIBLE_DEVICES=0,1,2,3 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e FAST=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+                -e PYTHONPATH="$animate/deps:$animate:$animate/wan/modules/animate/preprocess:/workspace"
+                -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/ffmpeg71/bin/ffmpeg
+                -e FFMPEG_BINARY=/opt/tianyi/ffmpeg71/bin/ffmpeg
+                -e PATH=/opt/tianyi/ffmpeg71/bin:/usr/local/bin:/usr/bin:/bin)
+        elif [ "$1" = --morphic-frames-to-video ]; then
             runtime+=(-e OPENBLAS_NUM_THREADS=1 -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
                 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
                 -e PYTHONPATH=/opt/tianyi/morphic:/opt/tianyi/morphic/deps:/workspace)
