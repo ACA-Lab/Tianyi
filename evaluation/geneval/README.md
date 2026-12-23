@@ -1259,14 +1259,6 @@ SemiRealMix uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model semi_real_mix
 ~~~
 
-ChenkinNoob XL v0.2 uses the same 100 prompts and GPU seeds as A100.
-GenEval scores the generated images on CPU.
-[ChenkinNoob XL v0.2 inference](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_2/README.md)
-
-~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_2
-~~~
-
 [JujoHotaru Comic 1 eye LoRA](../../tianyi/platforms/MUXI_C500/jujohotaru_comic_eye/README.md)
 uses the unfused SD 1.5 adapter at weight 1.0 with FP32 VAE decoding.
 Both platforms use the original 553 prompts and CPU seeds 42–594.
@@ -5888,4 +5880,48 @@ on the C500 host. Score those images with the same C500 detector.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle \
   --score-only --output-dir outputs/opendalle-a100
+```
+
+## ChenkinNoob XL on C500
+
+Run the first 100 GenEval prompts with GPU seeds 42–141. The A100 and
+C500 runs use Euler ancestral, 28 steps, guidance 5.5 and 1024 × 1024
+images. Both use FP16 for denoising and FP32 for VAE decoding.
+
+[ChenkinNoob XL v0.2](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_2/README.md) scored 0.66250 on A100 and 0.65625 on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_2
+```
+
+### Matched A100 run
+
+The standalone A100 examples use Euler. To compare the same sampler, run
+the C500 entry point on A100 with the model name from the command above.
+It uses the A100 SDXL loader with the author's Euler ancestral sampler.
+
+```sh
+model=chenkinnoob_xl_v0_2
+export TIANYI_OUTPUT_DIR="$PWD/outputs/$model-a100"
+python3 - <<'PYTHON'
+import os
+from pathlib import Path
+
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PYTHON
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
+  "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+```
+
+Copy the output directory to the same relative path on the C500 host
+and score the A100 images with the same CPU detector.
+
+```sh
+model=chenkinnoob_xl_v0_2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
+  --score-only --output-dir "outputs/$model-a100"
 ```
