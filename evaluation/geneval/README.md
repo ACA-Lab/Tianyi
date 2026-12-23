@@ -1146,7 +1146,7 @@ A100 scored **0.7625**.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model softserve_anime
 ~~~
 
-AnyPastel uses the same 100 prompts and CPU seeds as A100.
+AnyPastel uses the AnyPastel-nsfw-fp16 checkpoint and the first 100 prompts with CPU seeds 42–141.
 [AnyPastel inference](../../tianyi/platforms/MUXI_C500/any_pastel/README.md)
 
 ~~~sh

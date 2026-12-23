@@ -1,12 +1,15 @@
 # AnyPastel on MetaX C500
 
-AnyPastel generates pastel-style illustrations from text. Both platforms
-use the same published FP16 checkpoint and SD 1.5 configuration with
-512 × 512 output, 50 DDIM steps, guidance 7.5 and a seeded CPU generator.
-[Published checkpoint](https://huggingface.co/m4gnett/any-pastel/tree/2b99740da406d414a0e778d6f1c2b88b71b684f6)
+[AnyPastel](https://huggingface.co/m4gnett/any-pastel/tree/2b99740da406d414a0e778d6f1c2b88b71b684f6)
+generates pastel-style illustrations from text. The launcher downloads
+`AnyPastel-nsfw-fp16.safetensors` from Hugging Face and the
+[SD 1.5 configuration](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc)
+from ModelScope. It uses FP16, 50 DDIM steps, guidance 7.5 and 512 × 512 output.
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+## Inference
+
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
+and set `MUXI_RENDER_DEVICE` to the assigned render node.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/any_pastel/run.sh \
@@ -14,9 +17,11 @@ bash tianyi/platforms/MUXI_C500/any_pastel/run.sh \
   --output /outputs/any_pastel/bench.png
 ```
 
-Run the same 100 GenEval prompts and seeds as A100.
-C500 scored **0.68125** and A100 scored **0.69375**.
-[GenEval dataset and results](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+and CPU seeds 42–141. The overall score averages the single-object and
+two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model any_pastel
