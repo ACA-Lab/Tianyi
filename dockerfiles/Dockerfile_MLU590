@@ -7667,7 +7667,9 @@ RUN root=/opt/tianyi/cubepart \
     && curl -fsSL "https://raw.githubusercontent.com/Roblox/cube/$CUBEPART_REVISION/LICENSE" -o "$root/LICENSE" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cubepart.patch \
     && "$MLU_PYTHON" -m pip install --no-deps --target "$root/deps" fpsample==0.3.3 trimesh==4.4.9 warp-lang==1.9.1 \
-        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 scipy==1.15.3 \
+        diffusers==0.36.0 transformers==5.8.1 tokenizers==0.22.2 huggingface-hub==1.32.0 \
+        accelerate==1.15.0 peft==0.21.0 numpy==1.26.4 safetensors==0.8.0 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 einops==0.8.1 scipy==1.15.3 \
         scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 imageio==2.37.0 tifffile==2025.5.10 \
-    && PYTHONPATH="$root:$root/deps:/opt/tianyi/ltx" "$MLU_PYTHON" -c \
+    && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
         'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
