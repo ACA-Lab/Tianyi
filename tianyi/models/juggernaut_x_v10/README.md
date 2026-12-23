@@ -1,17 +1,24 @@
-# Juggernaut X v10
+# Juggernaut X v10 on A100
 
-Generate a prompt on one A100.
+[Juggernaut X](https://huggingface.co/RunDiffusion/Juggernaut-X-v10/tree/35e4f3ccbe745c3e1221715d04a452aaa1ee5761) is RunDiffusion’s SDXL model for photorealistic images.
+The first run downloads the original single-file checkpoint with its built-in VAE
+and the SDXL base configuration from Hugging Face.
+
+## Inference
+
+The [Karras preset](config.json) uses DPM++ 2M, 35 steps and guidance 5 at 832 × 1216.
+The prompt goes to both text encoders. As in the author’s example, the pipeline
+receives no negative prompt. Run from the repository root.
 
 ```sh
-bash tianyi/models/juggernaut_x_v10/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/juggernaut_x_v10/bench.png
+bash tianyi/models/juggernaut_x_v10/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/juggernaut.png
 ```
 
-The archived run loaded the complete SDXL component snapshot in FP16. It used EulerDiscreteScheduler, 50 steps, guidance 7.5 and a CPU random generator at 512 × 512. [Published checkpoint](https://huggingface.co/RunDiffusion/Juggernaut-X-v10/tree/35e4f3ccbe745c3e1221715d04a452aaa1ee5761) · [Sampling parameters](config.json)
+## GenEval
 
-Generate and score the 100 GenEval images.
+[GenEval](../../../evaluation/geneval/README.md) uses 100 prompts and seeds 42–141.
+Both platforms draw the initial noise with a CPU generator.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model juggernaut_x_v10
 ```
-
-The archived detector recorded 80/80 for single objects and 14/20 for two objects. The mean category accuracy is **0.85**. [GenEval protocol](../../../evaluation/geneval/README.md)
