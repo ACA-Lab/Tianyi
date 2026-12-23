@@ -33,10 +33,10 @@
     }
   },
   "sampling": {
-    "generator_device": "cuda:0",
-    "width": 768,
-    "height": 768,
-    "num_inference_steps": 20,
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
     "guidance_scale": 3.5,
     "max_sequence_length": 512
   }
