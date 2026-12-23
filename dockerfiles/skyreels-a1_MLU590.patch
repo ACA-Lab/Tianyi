@@ -1,0 +1,83 @@
+--- a/inference.py
++++ b/inference.py
+@@ -11 +11 @@
+-from moviepy.editor import ImageSequenceClip, AudioFileClip, VideoFileClip
++from tianyi.platforms.MLU_590.skyreels_a1.runtime import configure, install_noise
+@@ -97,0 +98,2 @@
++    parser.add_argument('--seed', type=int, default=42)
++    parser.add_argument('--face-weights', required=True)
+@@ -101 +103 @@
+-    seed = 43
++    seed = args.seed
+@@ -108 +110 @@
+-    generator = torch.Generator(device="cuda").manual_seed(seed)
++    generator = configure(seed)
+@@ -113 +115 @@
+-    processor = FaceAnimationProcessor(checkpoint='pretrained_models/smirk/SMIRK_em1.pt')
++    processor = FaceAnimationProcessor(device="mlu:0", checkpoint='pretrained_models/smirk/SMIRK_em1.pt', face_root=args.face_weights)
+@@ -115 +117 @@
+-    face_helper = FaceRestoreHelper(upscale_factor=1, face_size=512, crop_ratio=(1, 1), det_model='retinaface_resnet50', save_ext='png', device="cuda",)
++    face_helper = FaceRestoreHelper(upscale_factor=1, face_size=512, crop_ratio=(1, 1), det_model='retinaface_resnet50', save_ext='png', device="mlu:0", model_rootpath=args.face_weights)
+@@ -123 +125 @@
+-        frame_inter_model = init_frame_interpolation_model('pretrained_models/film_net/film_net_fp16.pt', device="cuda")
++        frame_inter_model = init_frame_interpolation_model('pretrained_models/film_net/film_net_fp16.pt', device="mlu:0")
+@@ -151,2 +153,2 @@
+-    pipe.to("cuda")
+-    pipe.enable_model_cpu_offload()
++    pipe.to("mlu:0")
++    pipe.enable_model_cpu_offload(device="mlu:0")
+@@ -153,0 +156 @@
++    install_noise(generator)
+@@ -231,23 +233,0 @@
+-    add_audio_to_video(video_path, args.driving_video_path, video_path.split(".")[0] + "_audio.mp4")
+-
+-    if target_fps == 12:
+-        target_h, target_w = sample_size[0], sample_size[1]
+-        final_images = []
+-        final_images2 =[]
+-        rescale_motions = rescale_motions[1:]
+-        control_frames = control_frames[1:]
+-        for q in range(len(out_samples)):
+-            frame1 = image
+-            frame2 = crop_and_resize(Image.fromarray(np.array(control_frames[q])).convert("RGB"), target_h, target_w)
+-            frame3 = Image.fromarray(np.array(out_samples[q])).convert("RGB")
+-
+-            result = Image.new('RGB', (target_w * 3, target_h))
+-            result.paste(frame1, (0, 0))
+-            result.paste(frame2, (target_w, 0))
+-            result.paste(frame3, (target_w * 2, 0))
+-            final_images.append(np.array(result))
+-
+-        video_out_path = os.path.join(save_path, save_path_name.split(".")[0]+"_merge.mp4")
+-        write_mp4(video_out_path, final_images, fps=12)
+-
+-        add_audio_to_video(video_out_path, args.driving_video_path, video_out_path.split(".")[0] + f"_audio.mp4")
+--- a/skyreels_a1/pre_process_lmk3d.py
++++ b/skyreels_a1/pre_process_lmk3d.py
+@@ -19 +18,0 @@
+-from moviepy.editor import ImageSequenceClip
+@@ -22 +21 @@
+-    def __init__(self, device='cuda', checkpoint="pretrained_models/smirk/smirk_encoder.pt"):
++    def __init__(self, device='cuda', checkpoint="pretrained_models/smirk/smirk_encoder.pt", face_root="~/.insightface"):
+@@ -24 +23 @@
+-        self.app = FaceAnalysis(allowed_modules=['detection'])
++        self.app = FaceAnalysis(root=face_root, allowed_modules=['detection'], providers=['CPUExecutionProvider'])
+@@ -32 +31 @@
+-        checkpoint_data = torch.load(checkpoint)
++        checkpoint_data = torch.load(checkpoint, map_location="cpu")
+@@ -329,0 +329 @@
++            from moviepy.editor import ImageSequenceClip
+--- a/skyreels_a1/src/renderer.py
++++ b/skyreels_a1/src/renderer.py
+@@ -214 +214 @@
+-        v_selected_tensor = torch.tensor(v_selected, dtype=torch.float32, device=transformed_vertices.device) #torch.Size([113, 3])
++        v_selected_tensor = torch.tensor(v_selected, dtype=torch.float32).to(transformed_vertices.device)
+--- a/skyreels_a1/src/smirk_encoder.py
++++ b/skyreels_a1/src/smirk_encoder.py
+@@ -7 +7 @@
+-def create_backbone(backbone_name, pretrained=True):
++def create_backbone(backbone_name, pretrained=False):
+--- a/skyreels_a1/skyreels_a1_i2v_pipeline.py
++++ b/skyreels_a1/skyreels_a1_i2v_pipeline.py
+@@ -248,0 +249 @@
++            model_rootpath='pretrained_models/SkyReels-A1-5B/eval/face_encoder',

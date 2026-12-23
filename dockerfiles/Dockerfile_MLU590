@@ -7755,3 +7755,23 @@ RUN --mount=type=bind,source=joyhallo_inference.py,target=/tmp/joyhallo_inferenc
         audio-separator==0.17.2 mediapipe==0.10.14 onnxruntime==1.18.0 onnx2torch==1.5.14 protobuf==4.25.9 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
         imageio-ffmpeg==0.5.1 pydub==0.25.1
+
+ARG SKYREELS_A1_REVISION=ff6892892e1406f6f8c6e8164544b4c374824a8e
+RUN --mount=type=bind,source=skyreels-a1_MLU590.patch,target=/tmp/skyreels_mlu.patch \
+    root=/opt/tianyi/skyreels-a1 && mkdir -p "$root" \
+    && source="SkyReels-A1-$SKYREELS_A1_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-A1/tar.gz/$SKYREELS_A1_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/inference.py" "$source/skyreels_a1" \
+    && sed -i 's/[[:blank:]]*$//' "$root/inference.py" "$root/skyreels_a1/"*.py "$root/skyreels_a1/src/"*.py \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/skyreels_mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        accelerate==1.15.0 huggingface-hub==0.36.2 timm==1.0.12 decord==0.6.0 \
+        mediapipe==0.10.21 protobuf==4.25.9 scikit-image==0.25.2 scipy==1.15.3 imageio-ffmpeg==0.6.0 \
+    && for name in pytorch3d iopath fvcore portalocker yacs; do \
+        ln -s "/opt/tianyi/meshcoder/deps/$name" "$root/deps/$name"; \
+    done \
+    && curl -fsSL --retry 3 https://files.pythonhosted.org/packages/01/f7/865755c8bdb837841938de622e6c8b5cb6b1c933bde3bd3332f0cd4574f1/chumpy-0.70.tar.gz -o /tmp/chumpy.tgz \
+    && echo 'a0275c2018784ca1302875567dc81761f5fd469fab9f3ac0f3e7c39e9180350a  /tmp/chumpy.tgz' | sha256sum -c - \
+    && tar xzf /tmp/chumpy.tgz -C "$root/deps" --strip-components=1 chumpy-0.70/chumpy \
+    && sed -i 's/inspect.getargspec/inspect.getfullargspec/g' "$root/deps/chumpy/ch.py" \
+    && rm /tmp/chumpy.tgz

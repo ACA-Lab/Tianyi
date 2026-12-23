@@ -11,6 +11,13 @@ runtime=()
 network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
+    --skyreels-a1)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
+            -e PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python -e MPLCONFIGDIR=/tmp/matplotlib
+            -e PYTHONPATH=/workspace:/opt/tianyi/skyreels-a1:/opt/tianyi/skyreels-a1/deps:/opt/tianyi/imgedit)
+        shift
+        ;;
     --joyhallo)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
