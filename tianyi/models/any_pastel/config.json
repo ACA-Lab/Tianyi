@@ -2,7 +2,7 @@
   "checkpoint": {
     "repo_id": "m4gnett/any-pastel",
     "revision": "2b99740da406d414a0e778d6f1c2b88b71b684f6",
-    "filename": "AnyPastel-fp16.safetensors"
+    "filename": "AnyPastel-nsfw-fp16.safetensors"
   },
   "pipeline_config": {
     "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
