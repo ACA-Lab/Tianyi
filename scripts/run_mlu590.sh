@@ -2112,6 +2112,14 @@ case "${1:-}" in
             -e MPLBACKEND=Agg -e PYTHONPATH=/opt/tianyi/vggsfm:/opt/tianyi/vggsfm/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --spar3d)
+        spar3d=/opt/tianyi/stable-point-aware-3d
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e FAST=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TIANYI_SPAR3D_RUNTIME=1 -e HOME=/hf-cache -e ALPHA_CLIP_PATH=/hf-cache/torch/alpha_clip
+            -e PYTHONPATH="/workspace:$spar3d:$spar3d/deps:$spar3d/alphaclip:/opt/tianyi/stable-fast-3d/deps")
+        shift
+        ;;
     --stable-fast-3d)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1

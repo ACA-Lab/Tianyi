@@ -3210,6 +3210,29 @@ RUN --mount=type=bind,source=stable-fast-3d/MLU590.patch,target=/tmp/sf3d.patch 
         Pillow==10.4.0 trimesh==4.4.9 \
     && rm -rf /tmp/sf3d.tgz "$root/texture_baker" "$root/uv_unwrapper"
 
+RUN --mount=type=bind,source=stable-point-aware-3d,target=/tmp/spar3d \
+    --mount=type=bind,source=model-sources.env,target=/tmp/spar3d.env \
+    . /tmp/spar3d.env \
+    && root=/opt/tianyi/stable-point-aware-3d && mkdir -p "$root/alphaclip" \
+    && source="stable-point-aware-3d-$SPAR3D_REVISION" && alpha="AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stability-AI/stable-point-aware-3d/tar.gz/$SPAR3D_REVISION" -o /tmp/spar3d.tgz \
+    && echo '13716b857beaf438ad2e54f43fbc4035bb63cb3783376a8a9e9d33997a6333b6  /tmp/spar3d.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/spar3d.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE.md" "$source/spar3d" "$source/load/tets/160_tets.npz" "$source/texture_baker" "$source/uv_unwrapper" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SunzeY/AlphaCLIP/tar.gz/$SPAR3D_ALPHACLIP_REVISION" \
+        | tar -xz -C "$root/alphaclip" --strip-components=1 "$alpha/alpha_clip" "$alpha/LICENSE" \
+    && cp /tmp/spar3d/Notice "$root/Notice" \
+    && find "$root/spar3d" "$root/texture_baker" -name '*.py' -exec sed -i 's/[[:blank:]]*$//' {} + \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/spar3d/MLU590.patch \
+    && g++ -std=c++17 -O3 -fopenmp -mavx2 -mfma -ffp-contract=off -shared -fPIC /tmp/spar3d/dinov2.cpp -o "$root/dinov2.so" \
+    && USE_CUDA=0 USE_METAL=0 USE_NATIVE_ARCH=0 MAX_JOBS=1 "$MLU_PYTHON" -m pip install \
+        --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" "$root/texture_baker" "$root/uv_unwrapper" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        loralib==0.1.2 antlr4-python3-runtime==4.9.3 jaxtyping==0.2.31 typeguard==2.13.3 \
+        numpy==1.26.4 scipy==1.15.3 gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
+    && printf '%s\n' 'import sys' 'sys.modules["transformer_engine"] = None' > "$root/sitecustomize.py" \
+    && rm -rf /tmp/spar3d.tgz "$root/texture_baker" "$root/uv_unwrapper"
+
 ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
 ARG TRIPLANEGAUSSIAN_POINT_E_REVISION=fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
 RUN --mount=type=bind,source=triplanegaussian_MLU590.patch,target=/tmp/triplanegaussian.patch \
