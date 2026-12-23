@@ -1,13 +1,22 @@
-# DateMix
+# DateMix on A100
 
-The archived A100 run used the UNet and VAE from `DateMix.safetensors` with a separate CLIP encoder. It generated 512 × 512 images in FP16 with 50 DDIM steps, guidance scale 7.5, an empty negative prompt and a seeded CPU generator. [Model release](https://huggingface.co/Hemlok/DateMix/tree/99635b6d35ce4c7f502bd6964cbdc0b142cac33a) · [Generation settings](config.json)
+DateMix is a Stable Diffusion 1.5 checkpoint for illustrations.
 
-```bash
-bash tianyi/models/datemix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/datemix/bench.png
+## Inference
+
+The first run downloads the [weights](https://huggingface.co/Hemlok/DateMix/blob/99635b6d35ce4c7f502bd6964cbdc0b142cac33a/DateMix.safetensors) from Hugging Face and the [pipeline configuration](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc) from ModelScope.
+The text encoder, UNet and VAE run in FP16.
+
+```sh
+bash tianyi/models/datemix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.70625**, with 77 of 80 single-object prompts and 9 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141 on the CPU. The [preset](config.json) generates 512 × 512
+images with 50 DDIM steps, guidance 7 and the penultimate CLIP layer.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model datemix
 ```
