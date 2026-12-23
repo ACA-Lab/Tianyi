@@ -2125,3 +2125,14 @@ new first turn. The evaluator checks for 17 frames per clip and averages
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegamer
 ```
+
+### Origami on C500
+
+Follow the [Origami setup](../../tianyi/platforms/MUXI_C500/wan_origami_lora/README.md#inference)
+to prepare the initial noise table. The runner uses the 15 fixed prompts and
+seeds 42–56 to generate 81-frame clips at 720 × 480 and 16 fps. VBench
+scores the clips on C500 and averages all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_origami_lora
+```

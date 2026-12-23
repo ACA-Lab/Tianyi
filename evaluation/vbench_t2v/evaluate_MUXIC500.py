@@ -220,6 +220,7 @@ FRAMES = {
     "wan_alpha_comfy": 33,
     "wan_alpha_native": 49,
     "wan_flat_color_v2": 9,
+    "wan_origami_lora": 81,
     "wan21_t2v_1_3b": 81,
     "wan21_t2v_1_3b_f16_gguf": 81,
     "wan21_t2v_1_3b_q4_0": 25,
