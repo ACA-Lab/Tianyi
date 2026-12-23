@@ -801,7 +801,7 @@ Replicant v3.0 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_v3_0
 ~~~
 
-DucHaiten AIart uses the same 100 prompts and GPU seeds as A100.
+DucHaiten AIart uses the first 100 prompts and CPU seeds 42–141 for initial and ancestral noise.
 [DucHaiten AIart inference](../../tianyi/platforms/MUXI_C500/duchaiten_aiart/README.md)
 
 ~~~sh
