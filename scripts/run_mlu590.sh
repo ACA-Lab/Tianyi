@@ -19,6 +19,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/spatialgen:/opt/tianyi/spatialgen/deps:/workspace)
         shift
         ;;
+    --mtvcraft)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_MTVCRAFT_SOURCE=/opt/tianyi/mtvcraft -e NUMBA_CACHE_DIR=/tmp/numba
+            -e PYTHONPATH=/workspace:/opt/tianyi/mtvcraft/mtv:/opt/tianyi/mtvcraft/deps:/opt/tianyi/imgedit)
+        shift
+        ;;
     --consisid)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -677,7 +684,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/game-editing:/opt/tianyi/comfy-ltx-control:/workspace)
         shift
         ;;
-    --cosmos-h-score|--ltx-depth-score|--game-editing-inputs)
+    --cosmos-h-score|--ltx-depth-score|--game-editing-inputs|--mtvcraft-audio)
         devices=()
         runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin)
         shift

@@ -1,0 +1,187 @@
+--- a/mtv/arguments.py
++++ b/mtv/arguments.py
+@@ -10 +10 @@
+-from sat.arguments import set_random_seed
++from tianyi.platforms.MLU_590.mtvcraft.runtime import initialize_distributed, set_random_seed
+@@ -95,21 +95,6 @@
+-    args.cuda = torch.cuda.is_available()
+-
+-    args.rank = int(os.getenv("RANK", "0"))
+-    args.world_size = int(os.getenv("WORLD_SIZE", "1"))
+-    if args.local_rank is None:
+-        args.local_rank = int(os.getenv("LOCAL_RANK", "0"))  # torchrun
+-
+-    if args.device == -1:
+-        if torch.cuda.device_count() == 0:
+-            args.device = "cpu"
+-        elif args.local_rank is not None:
+-            args.device = args.local_rank
+-        else:
+-            args.device = args.rank % torch.cuda.device_count()
+-
+-    if args.local_rank != args.device and args.mode != "inference":
+-        raise ValueError(
+-            "LOCAL_RANK (default 0) and args.device inconsistent. "
+-            "This can only happens in inference mode. "
+-            "Please use CUDA_VISIBLE_DEVICES=x for single-GPU training. "
+-        )
++    args.cuda = True
++    args.rank = int(os.environ["RANK"])
++    args.world_size = int(os.environ["WORLD_SIZE"])
++    args.local_rank = int(os.environ["LOCAL_RANK"])
++    args.device = torch.device("mlu:0")
++    args.distributed_backend = "cncl"
+@@ -193,77 +177,0 @@
+-def initialize_distributed(args):
+-    """Initialize torch.distributed."""
+-    if torch.distributed.is_initialized():
+-        if mpu.model_parallel_is_initialized():
+-            if args.model_parallel_size != mpu.get_model_parallel_world_size():
+-                raise ValueError(
+-                    "model_parallel_size is inconsistent with prior configuration."
+-                    "We currently do not support changing model_parallel_size."
+-                )
+-            return False
+-        else:
+-            if args.model_parallel_size > 1:
+-                warnings.warn(
+-                    "model_parallel_size > 1 but torch.distributed is not initialized via SAT."
+-                    "Please carefully make sure the correctness on your own."
+-                )
+-            mpu.initialize_model_parallel(args.model_parallel_size)
+-        return True
+-    # the automatic assignment of devices has been moved to arguments.py
+-    if args.device == "cpu":
+-        pass
+-    else:
+-        torch.cuda.set_device(args.device)
+-    # Call the init process
+-    init_method = "tcp://"
+-    args.master_ip = os.getenv("MASTER_ADDR", "localhost")
+-
+-    if args.world_size == 1:
+-        from sat.helpers import get_free_port
+-
+-        default_master_port = str(get_free_port())
+-    else:
+-        default_master_port = "6000"
+-    args.master_port = os.getenv("MASTER_PORT", default_master_port)
+-    init_method += args.master_ip + ":" + args.master_port
+-    torch.distributed.init_process_group(
+-        backend=args.distributed_backend, world_size=args.world_size, rank=args.rank, init_method=init_method
+-    )
+-
+-    # Set the model-parallel / data-parallel communicators.
+-    mpu.initialize_model_parallel(args.model_parallel_size)
+-
+-    # Set vae context parallel group equal to model parallel group
+-    from sgm.util import set_context_parallel_group, initialize_context_parallel
+-
+-    if args.model_parallel_size <= 2:
+-        set_context_parallel_group(args.model_parallel_size, mpu.get_model_parallel_group())
+-    else:
+-        initialize_context_parallel(2)
+-    # mpu.initialize_model_parallel(1)
+-    # Optional DeepSpeed Activation Checkpointing Features
+-    if args.deepspeed:
+-        import deepspeed
+-
+-        deepspeed.init_distributed(
+-            dist_backend=args.distributed_backend, world_size=args.world_size, rank=args.rank, init_method=init_method
+-        )
+-        # # It seems that it has no negative influence to configure it even without using checkpointing.
+-        # deepspeed.checkpointing.configure(mpu, deepspeed_config=args.deepspeed_config, num_checkpoints=args.num_layers)
+-    else:
+-        # in model-only mode, we don't want to init deepspeed, but we still need to init the rng tracker for model_parallel, just because we save the seed by default when dropout.
+-        try:
+-            import deepspeed
+-            from deepspeed.runtime.activation_checkpointing.checkpointing import (
+-                _CUDA_RNG_STATE_TRACKER,
+-                _MODEL_PARALLEL_RNG_TRACKER_NAME,
+-            )
+-
+-            _CUDA_RNG_STATE_TRACKER.add(_MODEL_PARALLEL_RNG_TRACKER_NAME, 1)  # default seed 1
+-        except Exception as e:
+-            from sat.helpers import print_rank0
+-
+-            print_rank0(str(e), level="DEBUG")
+-
+-    return True
+-
+-
+--- a/mtv/diffusion_video.py
++++ b/mtv/diffusion_video.py
+@@ -154 +154 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -192 +192 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -199 +199 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -212 +212 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+@@ -234 +234 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+--- a/mtv/sgm/modules/diffusionmodules/sampling.py
++++ b/mtv/sgm/modules/diffusionmodules/sampling.py
+@@ -35 +35 @@
+-        device: str = "cuda",
++        device: str = "mlu",
+--- a/mtv/sgm/modules/encoders/modules.py
++++ b/mtv/sgm/modules/encoders/modules.py
+@@ -241 +241 @@
+-        device="cuda",
++        device="mlu",
+@@ -276 +276 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("mlu", enabled=False):
+--- a/mtv/sgm/utils/audio_processor.py
++++ b/mtv/sgm/utils/audio_processor.py
+@@ -40 +40 @@
+-        device="cuda",
++        device="mlu",
+--- a/mtv/sample_video.py
++++ b/mtv/sample_video.py
+@@ -10,0 +11 @@
++import torch_mlu
+@@ -53 +54 @@
+-def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="cuda"):
++def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="mlu"):
+@@ -156 +157 @@
+-    model = model.to("cuda")
++    model = model.to("mlu")
+@@ -169 +170 @@
+-            model.conditioner = model.conditioner.to('cuda')
++            model.conditioner = model.conditioner.to('mlu')
+@@ -189 +190 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -220 +221 @@
+-                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("cuda"), (c, uc))
++                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("mlu"), (c, uc))
+@@ -228 +229 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -322 +323 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -330,2 +331,2 @@
+-                model.first_stage_model = model.first_stage_model.to('cuda')
+-                torch.cuda.empty_cache()
++                model.first_stage_model = model.first_stage_model.to('mlu')
++                torch.mlu.empty_cache()
+@@ -343 +344 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -357 +358 @@
+-                last_5_img = last_5_img.permute(0,2,1,3,4).cuda().to(torch.bfloat16).contiguous()
++                last_5_img = last_5_img.permute(0,2,1,3,4).to("mlu:0").to(torch.bfloat16).contiguous()
+@@ -365 +366 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -391,0 +393 @@
++    torch.distributed.destroy_process_group()
