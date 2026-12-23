@@ -28,17 +28,18 @@
     "trained_betas": null,
     "skip_prk_steps": true,
     "set_alpha_to_one": false,
-    "prediction_type": "epsilon",
+    "prediction_type": "v_prediction",
     "timestep_spacing": "leading",
     "steps_offset": 1
   },
+  "schedule": {
+    "steps": 20,
+    "hires_denoise": 0.6
+  },
   "sampling": {
-    "negative_prompt": "",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "num_images_per_prompt": 1,
-    "generator_device": "cpu"
+    "width": 640,
+    "height": 960,
+    "guidance_scale": 10,
+    "hires_scale": 1.6
   }
 }

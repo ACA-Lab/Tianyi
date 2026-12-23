@@ -1,19 +1,23 @@
-"""Generate images with Replicant v1.0 on MLU590."""
+"""Run the two-pass Replicant sampler on MLU590."""
 
 from pathlib import Path
 
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590.sd15_diffusers import apply_fp16_bias, prepare_runtime
 
-CONFIG = Path(__file__).resolve().parents[3] / "models/replicant_v1_0/config.json"
 
-
-def load_pipeline(config):
+def main():
     prepare_runtime()
     from tianyi.models.replicant_v1_0 import infer
 
-    return apply_fp16_bias(infer.load_pipeline(config, device="mlu:0"))
+    def load_model(config):
+        model = infer.load_model(config, device="mlu:0")
+        apply_fp16_bias(model[0])
+        return model
+
+    config = Path(infer.__file__).with_name("config.json")
+    run_cli(load_model, config, __doc__, generate=infer.generate)
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, CONFIG, __doc__)
+    main()
