@@ -1379,8 +1379,8 @@ Diffusers 0.36.0 and Transformers 4.51.3. The original A100 entry uses 50 Euler
 steps at 512 × 512 and guidance 7.5. Score both sets of images with the same CPU detector.
 
 [Animagine XL](../../tianyi/platforms/MUXI_C500/animagine_xl/README.md)
-uses 50 Euler ancestral steps and guidance 12. It generates 1024 × 1024 images
-for the first 100 prompts and scores them on CPU.
+uses the author's negative prompt, 50 Euler ancestral steps and guidance 12.
+It scores 100 watermarked 1024 × 1024 images on CPU with seeds 42–141.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl
