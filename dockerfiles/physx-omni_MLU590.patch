@@ -1,0 +1,9 @@
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -9 +8,0 @@
+-import rembg
+@@ -101,0 +101 @@
++            import rembg
+@@ -390 +390 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()

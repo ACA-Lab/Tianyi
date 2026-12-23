@@ -28,9 +28,9 @@ CONFIG = Path(__file__).with_name("config.json")
 PROMPT = Path("/opt/tianyi/physx-omni/dataset/example_64_finetune_rle.txt")
 
 
-def predict_parts(image, checkpoint, processor, output):
+def predict_parts(image, checkpoint, processor, output, loader):
     seed_generation(42)
-    vlm = load_vlm(checkpoint, processor)
+    vlm = loader(checkpoint, processor)
     messages = image_query(image, PROMPT.read_text())
     overview = respond(vlm, messages, max_length=32768)
     (output / "object_description.txt").write_text(overview)
@@ -52,16 +52,16 @@ def predict_parts(image, checkpoint, processor, output):
 
 
 @torch.inference_mode()
-def decode_parts(image, parts, trellis, output):
+def decode_parts(image, parts, trellis, output, device):
     seed_generation(42)
     pipe = TrellisImageTo3DPipeline.from_pretrained(trellis)
-    pipe.cuda()
+    pipe.to(torch.device(device))
     offsets = np.cumsum([0, *(len(part) for part in parts)])
     boundaries = list(zip(offsets[:-1].tolist(), offsets[1:].tolist(), strict=True))
     coords = np.concatenate(parts)
     coords = np.pad(coords, ((0, 0), (1, 0)))
     result = pipe.run_decoder(
-        torch.as_tensor(coords, device="cuda", dtype=torch.int32),
+        torch.as_tensor(coords, device=device, dtype=torch.int32),
         image,
         seed=42,
         eachcoords=boundaries,
@@ -80,24 +80,24 @@ def decode_parts(image, parts, trellis, output):
     return trimesh.util.concatenate(meshes)
 
 
-def generate(image_path, output):
+def generate(image_path, output, *, device="cuda", loader=load_vlm):
     config = json.loads(CONFIG.read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
     trellis = snapshot_download(**config["trellis"])
     output.parent.mkdir(parents=True, exist_ok=True)
     image = foreground_image(image_path)
-    parts = predict_parts(image, checkpoint, config["processor"], output.parent)
-    torch.cuda.empty_cache()
-    decode_parts(image, parts, trellis, output.parent).export(output)
+    parts = predict_parts(image, checkpoint, config["processor"], output.parent, loader)
+    torch.get_device_module(device).empty_cache()
+    decode_parts(image, parts, trellis, output.parent, device).export(output)
     return output
 
 
-def main():
+def main(generate_mesh=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    generate(args.image, args.output)
+    generate_mesh(args.image, args.output)
 
 
 if __name__ == "__main__":

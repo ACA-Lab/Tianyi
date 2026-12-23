@@ -3298,7 +3298,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --physx-anything)
+    --physx-anything|--physx-omni)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ATTN_BACKEND=sdpa -e SPARSE_BACKEND=mlu -e XFORMERS_DISABLED=1
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4

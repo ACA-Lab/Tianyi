@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-RUNTIMES = {"physx_anything": "--physx-anything"}
+RUNTIMES = {"physx_anything": "--physx-anything", "physx_omni": "--physx-omni"}
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -26,7 +26,7 @@ def main():
             ROOT / "scripts/run_mlu590.sh",
             RUNTIMES[args.model],
             "-c",
-            'from evaluation.physx_gso.evaluate import main; main("tianyi.platforms.MLU_590", ("physx_anything",))',
+            'from evaluation.physx_gso.evaluate import main; main("tianyi.platforms.MLU_590")',
             "--model",
             args.model,
             "--output-dir",

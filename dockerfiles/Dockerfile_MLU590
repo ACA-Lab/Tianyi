@@ -7602,3 +7602,19 @@ RUN --mount=type=bind,source=physx_MLU590.patch,target=/tmp/physx.patch \
     && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
         PYTHONPATH="$root:/opt/tianyi/physx-deps:/opt/tianyi/imgedit:/opt/tianyi/trellis-image/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" "$MLU_PYTHON" -c \
         'from trellis.pipelines import TrellisImageTo3DPipeline; from transformers import Qwen2_5_VLForConditionalGeneration; import qwen_vl_utils, gdown'
+
+RUN --mount=type=bind,source=physx_MLU590.patch,target=/tmp/physx.patch \
+    --mount=type=bind,source=physx-omni-inference.patch,target=/tmp/source.patch \
+    --mount=type=bind,source=physx-omni_MLU590.patch,target=/tmp/decoder.patch \
+    root=/opt/tianyi/physx-omni && mkdir -p "$root" \
+    && rev=46fa1cd0b6883d4d14431d51c3326ef80a85ef64 && src="PhysX-Omni-$rev" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ziangcao0312/PhysX-Omni/tar.gz/$rev" \
+        | tar -xz -C "$root" --strip-components=1 "$src/trellis" "$src/dataset/example_64_finetune_rle.txt" "$src/1vlm_demo.py" "$src/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/source.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/physx.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/decoder.patch \
+    && ln -s /opt/tianyi/trellis-image/utils3d "$root/utils3d" \
+    && sed '/^from rembg import remove$/d' "$root/1vlm_demo.py" > "$root/physx_omni_voxels.py" \
+    && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
+        PYTHONPATH="$root:/opt/tianyi/physx-deps:/opt/tianyi/imgedit:/opt/tianyi/trellis-image/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" "$MLU_PYTHON" -c \
+        'from trellis.pipelines import TrellisImageTo3DPipeline; from transformers import Qwen2_5_VLForConditionalGeneration; import physx_omni_voxels, qwen_vl_utils, gdown'
