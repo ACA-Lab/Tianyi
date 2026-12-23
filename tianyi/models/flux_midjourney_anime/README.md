@@ -1,17 +1,26 @@
-# FLUX Midjourney Anime
+# FLUX MidJourney Anime on A100
 
-Generate a single image on an A100.
+[FLUX MidJourney Anime](https://huggingface.co/brushpenbob/flux-midjourney-anime/tree/330ecc166d1383b6a6914c8f62ffcf57c50889e3)
+adds anime-style illustration to FLUX.1-dev. This [preset](config.json)
+adds `egmid` to the start of each prompt.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use FP16,
+20 FlowMatch Euler steps and guidance 3.5 at 512 × 512.
 
 ```sh
-bash tianyi/models/flux_midjourney_anime/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_midjourney_anime/bench.png
+bash tianyi/models/flux_midjourney_anime/run.sh \
+    --prompt 'a train passing a mountain lake at dusk' --seed 42 --output /outputs/flux_midjourney_anime.png
 ```
 
-The run applied the LoRA at its default scale of 1.0 to FLUX.1-dev in BF16 with model CPU offload. It generated 512 × 512 images in 20 steps with guidance scale 3.5 and a CUDA generator. GenEval prompts are used verbatim. [Published adapter](https://huggingface.co/brushpenbob/flux-midjourney-anime/tree/330ecc166d1383b6a6914c8f62ffcf57c50889e3) · [Inference settings](config.json)
+## Evaluation
 
-Run all 100 GenEval prompts and score the outputs.
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The launcher adds the trigger to every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flux_midjourney_anime
 ```
-
-The archived results give 80/80 correct single-object prompts and 15/20 correct two-object prompts. The mean of the two category accuracies is **0.875**. [GenEval protocol](../../../evaluation/geneval/README.md)
