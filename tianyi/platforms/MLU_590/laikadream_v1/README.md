@@ -14,8 +14,8 @@ bash tianyi/platforms/MLU_590/laikadream_v1/run.sh
 ```
 
 The evaluation generates 100 images from seeds 42–141 and downloads the
-35 reviewed Wikimedia Commons dog references. The frozen crops use the current
-Commons thumbnails. The A100 and MLU590 scores use these same crops. Clean-FID
+35 Wikimedia Commons dog photos. It checks each 256 × 256 crop from the
+[same thumbnails as A100](../../../../evaluation/clean_fid/commons_dogs.jsonl). Clean-FID
 writes FID and KID to
 `outputs/laikadream_v1/clean_fid_mlu590/metrics.json`.
 
