@@ -4812,12 +4812,12 @@ uses 20 steps, guidance 3.5 and a 512-token limit.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model svdq_int4_flux1_dev
 ```
 
-### FLUX Midjourney Anime on MetaX C500
+### FLUX MidJourney Anime on C500
 
-Follow the [sampler setup](../../tianyi/platforms/MUXI_C500/flux_midjourney_anime/README.md#inference)
-and keep `TIANYI_ASSET_DIR` set. The runner uses the first 100 prompts with
-seeds 42–141. Both platforms scored 80/80 on single objects and 15/20 on
-two objects, for a mean category accuracy of **0.875**.
+The [FLUX MidJourney Anime runner](../../tianyi/platforms/MUXI_C500/flux_midjourney_anime/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141. The runner adds the `egmid,` prefix automatically.
+It generates 512 × 512 images in 20 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_midjourney_anime
