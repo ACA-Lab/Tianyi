@@ -22,8 +22,8 @@
     "safety_checker": null
   },
   "sampling": {
-    "generator_device": "cuda:0",
-    "num_inference_steps": 25,
+    "generator_device": "cpu",
+    "num_inference_steps": 50,
     "width": 512,
     "height": 512,
     "guidance_scale": 7.5,
