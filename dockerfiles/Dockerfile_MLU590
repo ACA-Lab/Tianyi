@@ -7696,3 +7696,9 @@ RUN root=/opt/tianyi/spatialgen \
     done \
     && PYTHONPATH="$root:$root/deps" "$MLU_SCORE_PYTHON" -c \
         'import torch_mlu, open3d; from pytorch3d.renderer import PointsRasterizer'
+
+RUN root=/opt/tianyi/consisid \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" \
+        diffusers==0.36.0 transformers==4.51.3 accelerate==1.15.0 tokenizers==0.21.4 \
+        consisid-eva-clip==1.0.2 onnx==1.17.0 onnx2torch==1.5.15 imageio-ffmpeg==0.6.0 \
+    && cp -a /opt/tianyi/facexlib/facexlib "$root/"
