@@ -1,17 +1,26 @@
 # MergeStove 2.5D
 
-Generate a single image on an A100.
+[MergeStove 2.5D](https://huggingface.co/LieDeath/MergeStove2.5D/tree/d99c2c327b384ef1f3a7e28d6428a55d986d0d53)
+is an anime-style Stable Diffusion checkpoint for noncommercial use.
+The first run downloads the original mk1/mk2 blend and its VAE from Hugging Face.
+
+## Inference
 
 ```sh
-bash tianyi/models/mergestove_2_5d/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/mergestove_2_5d/bench.png
+bash tianyi/models/mergestove_2_5d/run.sh \
+    --prompt 'a photo of a bench' --seed 42 --output /outputs/mergestove_2_5d/bench.png
 ```
 
-The archived run loaded the Diffusers components in FP16, including the bundled VAE. It used 50 steps, guidance scale 7.5, EulerAncestralDiscreteScheduler and a CPU random generator for 512 × 512 images. [Published model](https://huggingface.co/LieDeath/MergeStove2.5D/tree/d99c2c327b384ef1f3a7e28d6428a55d986d0d53) · [Inference settings](config.json)
+The [settings](config.json) follow the [author’s two-pass recipe](https://huggingface.co/LieDeath/MergeStove2.5D/blob/fe8f90e99c4e09b39ed33d6833f836a91eae6ace/README.md).
+Both passes use 15 DPM++ SDE Karras steps and guidance 8. The first pass
+works at 512 × 512 resolution. The second doubles the latent dimensions
+and denoises at strength 0.7 for a 1024 × 1024 result.
 
-Run all 100 GenEval prompts and score the outputs.
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model mergestove_2_5d
 ```
 
-The archived results give 77/80 correct single-object prompts and 10/20 correct two-object prompts. The mean of the two category accuracies is **0.73125**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses 100 prompts and seeds
+42–141. Each seed controls both the initial noise and the Brownian noise on CPU.
