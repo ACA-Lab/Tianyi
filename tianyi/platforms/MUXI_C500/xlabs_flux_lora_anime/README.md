@@ -1,22 +1,30 @@
-# XLabs FLUX Anime LoRA on MetaX C500
+# XLabs Anime LoRA on MetaX C500
 
-The [XLabs Anime LoRA](https://huggingface.co/XLabs-AI/flux-lora-collection/tree/9ddb42ad970b5d31f50ac02d223adea81413ba4c) adds an anime style to images generated from text. The runner downloads the converted adapter `anime_lora_comfy_converted.safetensors` from Hugging Face and [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
+[XLabs Anime](https://huggingface.co/XLabs-AI/flux-lora-collection) adds anime
+styling to FLUX.1-dev. The native XLabs sampler appends `, anime` to the
+prompt and loads `anime_lora.safetensors` at strength 0.9.
 
 ## Inference
 
-Build the [shared C500 image](../README.md#setup) and set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root.
+Follow the [C500 setup](../README.md#setup) and copy the shared
+[A100 noise table](../pyramid_flow_sd3/README.md#inference) to
+`outputs/a100-trig.npz`. The launcher downloads the BF16 base model from
+ModelScope and the adapter from Hugging Face.
 
-~~~bash
+```sh
 bash tianyi/platforms/MUXI_C500/xlabs_flux_lora_anime/run.sh \
-  --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
-~~~
+    --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
+```
 
-The [A100 configuration](https://github.com/ACA-Lab/Tianyi/blob/0179772d10269231f9331b5acd878ae3279a2e4b8e94a89cb509a5e6b167e6cd/tianyi/models/xlabs_flux_lora_anime/config.json) and [C500 configuration](config.json) use BF16 with model CPU offload, 20 steps, guidance 3.5 and 512 × 512 output. The author's 1024 × 1024 X-Flux example uses the original adapter with an FP8 base.
+The [preset](config.json) generates 1024 × 1024 images in 25 steps with
+guidance 4. Classifier-free guidance starts at step index 5 with scale 3.5.
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md#xlabs-flux-anime-lora-on-c500) scores the first 100 prompts with seeds 42 through 141. The overall score averages the single-object and two-object accuracies.
+[GenEval](../../../../evaluation/geneval/README.md#xlabs-flux-anime-lora-on-c500)
+uses the first 100 prompts and seeds 42–141. The CPU detector scores the
+single-object and two-object groups and reports their mean accuracy.
 
-~~~bash
+```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
-~~~
+```

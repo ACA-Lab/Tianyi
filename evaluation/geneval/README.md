@@ -5356,12 +5356,10 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
 
 ### XLabs FLUX Anime LoRA on C500
 
-Use the [converted adapter](../../tianyi/platforms/MUXI_C500/xlabs_flux_lora_anime/README.md)
-with the first 100 GenEval prompts and device seeds 42–141.
-The CPU detector scored 78/80 single-object and 17/20 two-object prompts
-on C500, for a mean category accuracy of **0.91250**.
-The [A100 run](https://github.com/ACA-Lab/Tianyi/blob/0179772d10269231f9331b5acd878ae3279a2e4b8e94a89cb509a5e6b167e6cd/tianyi/models/xlabs_flux_lora_anime/README.md)
-scored 79/80 and 17/20, or **0.91875**.
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_lora_anime/README.md)
+to prepare the noise table. The XLabs sampler uses the original anime adapter,
+25 steps and guidance 4 at 1024 × 1024. GenEval runs the first 100 prompts with
+seeds 42–141 and averages the two category accuracies on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
