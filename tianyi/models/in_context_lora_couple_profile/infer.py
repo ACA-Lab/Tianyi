@@ -1,4 +1,4 @@
-"""Generate images with In-Context LoRA Couple Profile."""
+"""Generate paired profile illustrations with In-Context LoRA."""
 
 from pathlib import Path
 

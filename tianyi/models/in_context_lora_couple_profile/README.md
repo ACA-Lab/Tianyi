@@ -1,13 +1,26 @@
-# In-Context LoRA Couple Profile
+# In-Context LoRA for Couple Profiles on A100
 
-The A100 run uses FLUX.1-dev in BF16 with model CPU offload and generates 1024 × 512 images in 20 steps at guidance scale 3.5. [Published adapter](https://huggingface.co/ali-vilab/In-Context-LoRA/tree/16dae427a8509229309b85bc5345dfeffee5fc2e) · [Inference settings](config.json)
+[In-Context LoRA for Couple Profiles](https://huggingface.co/ali-vilab/In-Context-LoRA/tree/16dae427a8509229309b85bc5345dfeffee5fc2e)
+generates two related profile illustrations side by side with FLUX.1-dev. This [preset](config.json)
+uses the author's 2048 × 1024 canvas. Describe the two sides with `[LEFT]` and `[RIGHT]`.
 
-\`\`\`bash
-bash tianyi/models/in_context_lora_couple_profile/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/in_context_lora_couple_profile/bench.png
-\`\`\`
+## Inference
 
-The 100-prompt GenEval run scored **0.93125**, with 77 of 80 single-object prompts and 18 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+20 FlowMatch Euler steps and guidance 3.5 at 2048 × 1024.
 
-\`\`\`bash
+```sh
+bash tianyi/models/in_context_lora_couple_profile/run.sh \
+    --prompt 'Two cartoon owls at night. [LEFT] An owl in a scarf looks right. [RIGHT] An owl in a hat looks left.' --seed 42 --output /outputs/in_context_lora_couple_profile.png
+```
+
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The evaluator sends the original prompts without a layout prefix.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model in_context_lora_couple_profile
-\`\`\`
+```
