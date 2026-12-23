@@ -2114,3 +2114,14 @@ mean of all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vdo_hotshot_xl
 ```
+
+## AnimeGamer on C500
+
+[Prepare the rounding tables](../../tianyi/platforms/MUXI_C500/animegamer/README.md#inference)
+and set `TIANYI_ASSET_DIR` to their directory. Each of the 15 prompts starts a
+new first turn. The evaluator checks for 17 frames per clip and averages
+16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegamer
+```

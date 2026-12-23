@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
+    "animegamer": 17,
     "animegen_t2v": 81,
     "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
@@ -243,6 +244,7 @@ FRAMES = {
 }
 
 METRICS = {
+    "animegamer": "vbench_macro_mean_16",
     "animegen_t2v": "vbench_macro_mean_16",
     "animatediff_lora_pan_left": "vbench_macro_mean_16",
     "animatediff_lora_pan_right": "vbench_macro_mean_16",
@@ -404,6 +406,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     cpu_score = model in {
         "allegro",
         "allegro_t2v_40x720p",
+        "animegamer",
         "animegen_t2v",
         "skyreels_v2_df_1_3b_540p_native",
         "aidealab_videojp",

@@ -1,0 +1,38 @@
+--- a/MLLM/src/models_clm/models.py
++++ b/MLLM/src/models_clm/models.py
+@@ -13,0 +14 @@
++from tianyi.platforms.MUXI_C500.animegamer.infer import bidirectional_attention
+@@ -470,0 +472 @@
++    @bidirectional_attention()
+--- a/VDM_Decoder/dit_video_concat.py
++++ b/VDM_Decoder/dit_video_concat.py
+@@ -907 +907,2 @@
+-        t_emb = timestep_embedding(timesteps, self.model_channels, repeat_only=False, dtype=self.dtype)
++        from tianyi.platforms.MUXI_C500.animegamer.decoder import time_embedding
++        t_emb = time_embedding(timesteps)
+--- a/VDM_Decoder/sgm/modules/diffusionmodules/discretizer.py
++++ b/VDM_Decoder/sgm/modules/diffusionmodules/discretizer.py
+@@ -111 +111,2 @@
+-        alphas_cumprod_sqrt = alphas_cumprod.sqrt()
++        from tianyi.platforms.MUXI_C500.animegamer.decoder import schedule_sqrt
++        alphas_cumprod_sqrt = schedule_sqrt(alphas_cumprod)
+--- a/VDM_Decoder/sgm/modules/diffusionmodules/sampling.py
++++ b/VDM_Decoder/sgm/modules/diffusionmodules/sampling.py
+@@ -624 +624,2 @@
+-        h, r, lamb, lamb_next = self.get_variables(
++        from tianyi.platforms.MUXI_C500.animegamer.decoder import coefficients, noise_like
++        factors, noise = coefficients(
+@@ -627,7 +628,3 @@
+-        mult = [
+-            append_dims(mult, x.ndim)
+-            for mult in self.get_mult(h, r, alpha_cumprod_sqrt, next_alpha_cumprod_sqrt, previous_alpha_cumprod_sqrt)
+-        ]
+-        mult_noise = append_dims((1 - next_alpha_cumprod_sqrt**2) ** 0.5 * (1 - (-2 * h).exp()) ** 0.5, x.ndim)
+-
+-        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * torch.randn_like(x)
++        mult = [append_dims(factor, x.ndim) for factor in factors]
++        mult_noise = append_dims(noise, x.ndim)
++        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * noise_like(x)
+@@ -639 +636 @@
+-            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * torch.randn_like(x)
++            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * noise_like(x)
