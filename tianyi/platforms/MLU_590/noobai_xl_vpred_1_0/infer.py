@@ -20,14 +20,12 @@ def load_mlu_pipeline(config):
 
     import torch
     import torch_mlu  # noqa: F401
-    from diffusers import EulerDiscreteScheduler
 
     from tianyi.models.stable_diffusion_xl import load_pipeline
 
     torch.backends.mlu.matmul.allow_tf32 = False
     torch.backends.cnnl.allow_tf32 = True
     pipe = load_pipeline(config, device="cpu")
-    pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
     return pipe.to("mlu:0")
 
 
