@@ -338,7 +338,8 @@ WavyFusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wavyfusion
 ~~~
 
-MagicalMix v2 uses 20 DPM2 ancestral steps and GPU seeds 42–141.
+MagicalMix v2 uses CPU seeds 42–141 for the first 100 prompts.
+Score the final 1024 × 1536 images after the 30-step refinement pass.
 [MagicalMix v2 inference](../../tianyi/platforms/MUXI_C500/magical_mix_v2/README.md)
 
 ~~~sh
