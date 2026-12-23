@@ -3233,6 +3233,29 @@ RUN --mount=type=bind,source=stable-point-aware-3d,target=/tmp/spar3d \
     && printf '%s\n' 'import sys' 'sys.modules["transformer_engine"] = None' > "$root/sitecustomize.py" \
     && rm -rf /tmp/spar3d.tgz "$root/texture_baker" "$root/uv_unwrapper"
 
+ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
+RUN --mount=type=bind,source=isotropic3d_MLU590.patch,target=/tmp/isotropic3d.patch \
+    root=/opt/tianyi/isotropic3d && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pkunliu/Isotropic3D/tar.gz/$ISOTROPIC3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/launch.py' '*/configs' '*/isotropic' '*/threestudio' \
+    && curl -fsSL --retry 3 https://codeload.github.com/KAIR-BAIR/nerfacc/tar.gz/refs/tags/v0.5.2 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/nerfacc' \
+    && cd "$root" \
+    && echo '9cf55767aa4339723107ec87c09728477f1801deb099cb23d16a48514f7e12ef  nerfacc/estimators/occ_grid.py' | sha256sum -c - \
+    && find . -name '*.py' -exec sed -i 's/[[:blank:]]*$//' {} + \
+    && find threestudio/data threestudio/models threestudio/systems -name __init__.py -exec truncate -s 0 {} + \
+    && patch --fuzz=0 -p1 < /tmp/isotropic3d.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 scipy==1.14.1 pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
+        open-clip-torch==3.3.0 timm==1.0.19 ftfy==6.3.1 jaxtyping==0.2.31 typeguard==2.13.3 trimesh==4.5.3 \
+        rich==15.0.0 markdown-it-py==4.0.0 mdurl==0.1.2 pygments==2.19.2 einops==0.8.2 loguru==0.7.3 \
+        diffusers==0.39.0 transformers==4.57.1 tokenizers==0.22.2 huggingface-hub==0.36.2 safetensors==0.8.0 \
+        accelerate==1.13.0 kornia==0.8.3 kornia-rs==0.1.14 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 pillow==11.0.0 opencv-python-headless==4.11.0.86 \
+        gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
+    && sed -i 's/background_im.putpalette(im_frames\[0\].im.palette)/background_im.putpalette(im_frames[0].im.palette, rawmode=im_frames[0].im.palette.mode)/' deps/PIL/GifImagePlugin.py \
+    && PYTHONPATH="$root/deps" "$MLU_PYTHON" -c 'import torch_mlu, xformers, nerfacc, gdown, open_clip, kornia; from pytorch_lightning.loggers import TensorBoardLogger'
+
 ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
 RUN --mount=type=bind,source=direct3d-s2_MLU590.patch,target=/tmp/direct3d-s2.patch \
     root=/opt/tianyi/direct3d-s2 && mkdir -p "$root" \

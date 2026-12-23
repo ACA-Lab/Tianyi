@@ -2112,6 +2112,19 @@ case "${1:-}" in
             -e MPLBACKEND=Agg -e PYTHONPATH=/opt/tianyi/vggsfm:/opt/tianyi/vggsfm/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --isotropic3d|--isotropic3d-data)
+        iso=/opt/tianyi/isotropic3d
+        runtime=(-e PYTHONPATH="/workspace:$iso:$iso/deps" -e OPENBLAS_NUM_THREADS=1)
+        if [[ $1 == --isotropic3d ]]; then
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=1 -e ENABLE_FALLBACK_TO_CPU=0
+                -e ENABLE_MLU_FAIL_FALLBACK=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True)
+        else
+            devices=()
+            runtime+=(-e OMP_NUM_THREADS=4 -e HOME=/hf-cache -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        fi
+        shift
+        ;;
     --direct3d-s2)
         direct3d=/opt/tianyi/direct3d-s2
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
