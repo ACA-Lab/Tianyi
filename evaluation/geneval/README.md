@@ -1519,7 +1519,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdvn_flux_dev_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seek_art_mega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pola_photo_flux
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model postercraft_v1_rl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_infinity
@@ -5770,4 +5769,47 @@ on the C500 host. Score those images with the same CPU detector.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_lightning \
   --score-only --output-dir outputs/juggernaut-lightning-a100
+```
+
+## Proteus v0.4 on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/proteus_v0_4/README.md#inference)
+and run the first 100 GenEval prompts with GPU seeds 42–141.
+GenEval scored 0.85000 on A100 and 0.85000 on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
+```
+
+The standalone A100 example uses the same sampling settings with the built-in VAE.
+For a matched run, use the [configuration](../../tianyi/platforms/MUXI_C500/proteus_v0_4/config.json)
+on both hosts. It selects the author's FP16 VAE, 20 KDPM2 ancestral
+steps, guidance 4 and 1024 × 1024 output.
+
+On A100, run the same entry point from this branch. It uses the A100
+SDXL loader and reads the sampling settings from the linked configuration.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/proteus-04-a100"
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
+  tianyi.platforms.MUXI_C500.proteus_v0_4.infer \
+  --requests /outputs/requests.jsonl
+```
+
+Make the generated directory available at `outputs/proteus-04-a100`
+on the C500 host. Score those images with the same CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4 \
+  --score-only --output-dir outputs/proteus-04-a100
 ```
