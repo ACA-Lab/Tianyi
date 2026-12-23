@@ -1,0 +1,102 @@
+--- a/core/common.py
++++ b/core/common.py
+@@ -18,5 +18,5 @@
+ def autocast(f):
+     def do_autocast(*args, **kwargs):
+-        with torch.cuda.amp.autocast(
++        with torch.mlu.amp.autocast(
+             enabled=True,
+             dtype=torch.get_autocast_gpu_dtype(),
+--- a/core/models/samplers/ddim.py
++++ b/core/models/samplers/ddim.py
+@@ -24,6 +24,6 @@
+     def register_buffer(self, name, attr):
+         if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            if attr.device != torch.device("mlu"):
++                attr = attr.to(torch.device("mlu"))
+         setattr(self, name, attr)
+
+--- a/main/evaluation/funcs.py
++++ b/main/evaluation/funcs.py
+@@ -135,6 +135,6 @@
+     )
+
+-    cond_mask = model.cond_mask.to("cuda")
+-    proxy_z0 = torch.zeros((b, c, unit_length, h, w), dtype=torch.float32).to("cuda")
++    cond_mask = model.cond_mask.to("mlu")
++    proxy_z0 = torch.zeros((b, c, unit_length, h, w), dtype=torch.float32).to("mlu")
+     batch_samples = None
+     last_offset = None
+--- a/core/modules/encoders/condition.py
++++ b/core/modules/encoders/condition.py
+@@ -45,5 +45,5 @@
+         return c
+
+-    def get_unconditional_conditioning(self, bs, device="cuda"):
++    def get_unconditional_conditioning(self, bs, device="mlu"):
+         # 1000 classes --> 0 ... 999, one extra class for ucg (class 1000)
+         uc_class = self.n_classes - 1
+@@ -63,5 +63,5 @@
+
+     def __init__(
+-        self, version="google/t5-v1_1-large", device="cuda", max_length=77, freeze=True
++        self, version="google/t5-v1_1-large", device="mlu", max_length=77, freeze=True
+     ):
+         super().__init__()
+@@ -107,5 +107,5 @@
+         self,
+         version="openai/clip-vit-large-patch14",
+-        device="cuda",
++        device="mlu",
+         max_length=77,
+         freeze=True,
+@@ -164,5 +164,5 @@
+         model,
+         jit=False,
+-        device="cuda" if torch.cuda.is_available() else "cpu",
++        device="mlu" if torch.cuda.is_available() else "cpu",
+         antialias=True,
+         ucg_rate=0.0,
+@@ -226,5 +226,5 @@
+         arch="ViT-H-14",
+         version=None,
+-        device="cuda",
++        device="mlu",
+         max_length=77,
+         freeze=True,
+@@ -296,5 +296,5 @@
+         arch="ViT-H-14",
+         version=None,
+-        device="cuda",
++        device="mlu",
+         max_length=77,
+         freeze=True,
+@@ -378,5 +378,5 @@
+         arch="ViT-H-14",
+         version=None,
+-        device="cuda",
++        device="mlu",
+         freeze=True,
+         layer="pooled",
+@@ -489,5 +489,5 @@
+         clip_version="openai/clip-vit-large-patch14",
+         t5_version="google/t5-v1_1-xl",
+-        device="cuda",
++        device="mlu",
+         clip_max_length=77,
+         t5_max_length=77,
+--- a/core/models/diffusion.py
++++ b/core/models/diffusion.py
+@@ -976,7 +976,7 @@
+         mask_full_for_input = torch.cat(
+             [
+-                mask_preserving_condition.repeat(
+-                    1, 1, condition_images_latents.size(2), 1, 1
+-                ),
++                mask_preserving_condition.expand(
++                    -1, -1, condition_images_latents.size(2), -1, -1
++                ).contiguous(),
+                 mask_preserving_target.repeat(1, 1, condition_rays.size(2), 1, 1),
+             ],

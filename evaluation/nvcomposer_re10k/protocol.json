@@ -1,0 +1,24 @@
+{
+  "dataset": {
+    "repo_id": "yiren-lu/re10k_pixelsplat",
+    "revision": "e223003099b7504724dfd6886972b6f6fea5b76f",
+    "repo_type": "dataset",
+    "filename": "test/000376.torch"
+  },
+  "scene": "dc73b0a330cdfd28",
+  "context_indices": [52, 101],
+  "reference_indices": [69, 84, 95],
+  "frame_sha256": {
+    "52": "3438a78c31e02ef230f61c3149d4821a2389170cf43966382eac5e5c5b889dbf",
+    "101": "7c34c36a6fd5acbcfce1ed000f5ec9c6f8c2c3c19444f7bbc61c5b0d81c34549",
+    "69": "9929eb9bd82316d79d350290c8a4be8a20cf8ebc3a7f556157ce871b723907ec",
+    "84": "1028b9010ce33a7284de74befbb50853851065519514f5fc03014fcbee3b85a1",
+    "95": "49921aa9d46dca2ac4ba2c242252ce0f0fcc9752ca16d0b7a64dbef7fefd29b6"
+  },
+  "seed": 42,
+  "steps": 8,
+  "angle_x": 0,
+  "angle_y": 5,
+  "radius": 1,
+  "generated_frames": 14
+}

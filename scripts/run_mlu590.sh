@@ -11,6 +11,12 @@ runtime=()
 network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
+    --nvcomposer)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/nvcomposer:/opt/tianyi/nvcomposer/deps:/workspace)
+        shift
+        ;;
     --stdgen|--stdgen-score|--stdgen-prepare)
         stdgen=/opt/tianyi/stdgen
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python

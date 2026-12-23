@@ -7618,3 +7618,26 @@ RUN --mount=type=bind,source=physx_MLU590.patch,target=/tmp/physx.patch \
     && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
         PYTHONPATH="$root:/opt/tianyi/physx-deps:/opt/tianyi/imgedit:/opt/tianyi/trellis-image/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" "$MLU_PYTHON" -c \
         'from trellis.pipelines import TrellisImageTo3DPipeline; from transformers import Qwen2_5_VLForConditionalGeneration; import physx_omni_voxels, qwen_vl_utils, gdown'
+
+ARG NVCOMPOSER_REVISION=41a43ffb1c39585014ea7b0e46749862d2d9a43a
+COPY nvcomposer-sdpa.patch /tmp/nvcomposer-sdpa.patch
+COPY nvcomposer_MLU590.patch /tmp/nvcomposer_MLU590.patch
+RUN root=/opt/tianyi/nvcomposer \
+    && source="NVComposer-$NVCOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/NVComposer/tar.gz/$NVCOMPOSER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/app.py" "$source/configs/dual_stream/nvcomposer.yaml" \
+            "$source/core" "$source/main/evaluation" "$source/utils" \
+    && sed -n -e '/^import PIL.Image/,/^from core.models.samplers.ddim /p' \
+        -e '/^def compose_data_item(/,/^def parse_to_np_array(/{ /^def parse_to_np_array(/d; p; }' \
+        "$root/app.py" > "$root/nvcomposer_views.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer-sdpa.patch \
+    && sed -i 's/\r$//' "$root/main/evaluation/funcs.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --target "$root/deps" \
+        pytorch-lightning==2.1.2 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+        open-clip-torch==2.20.0 taming-transformers==0.0.1 kornia==0.7.3 kornia-rs==0.1.9 av==12.3.0 numpy==1.26.4 \
+    && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
+        'from core.models.diffusion import DualStreamMultiViewDiffusionModel; from nvcomposer_views import compose_data_item, tensor_to_mp4' \
+    && rm "$root/app.py" /tmp/nvcomposer_MLU590.patch /tmp/nvcomposer-sdpa.patch
