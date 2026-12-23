@@ -3,7 +3,7 @@
 [CyberRealistic Pony](https://huggingface.co/cyberdelia/CyberRealisticPony)
 is an SDXL checkpoint for generating photographic images from text.
 The [A100 loader](../../../models/stable_diffusion_xl.py) loads the V10.0
-checkpoint into FP32 for inference on both platforms.
+checkpoint and its built-in VAE in FP16.
 
 ## Inference
 
@@ -17,9 +17,9 @@ bash tianyi/platforms/MUXI_C500/cyberrealistic_pony/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The [sampling settings](../../../models/cyberrealistic_pony/config.json)
-use 25 Euler ancestral steps, guidance 7 and an empty negative prompt.
-The device generator produces one 1024 × 1024 image per prompt.
+The [sampling settings](config.json)
+use 30 DPM++ 2M Karras steps and guidance 5. Each prompt uses a seeded
+CPU generator to produce one 896 × 1152 image.
 
 ## Evaluation
 
