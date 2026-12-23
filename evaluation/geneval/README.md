@@ -1137,10 +1137,9 @@ the two category accuracies gives **0.7125** on C500 and **0.68125** on A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model softpasty_flux_dev
 ~~~
 
-[Softserve Anime](../../tianyi/platforms/MUXI_C500/softserve_anime/README.md) uses the
-first 100 prompts unchanged, with seeds 42–141 on both platforms. C500 scored
-73/80 on single objects and 11/20 on two objects, for an overall **0.73125**.
-A100 scored **0.7625**.
+[SoftServe Anime](../../tianyi/platforms/MUXI_C500/softserve_anime/README.md)
+runs the first 100 prompts with CPU seeds 42–141, 20 steps and guidance 3.5.
+The launcher appends `sftsrv style illustration` before tokenization.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model softserve_anime
