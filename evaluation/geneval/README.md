@@ -5935,3 +5935,13 @@ appends ` president_K_DJ` to each of the first 100 prompts and generates
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_k_dj
 ```
+
+### FLUX String Sandal on C500
+
+The [String Sandal runner](../../tianyi/platforms/MUXI_C500/openfree_flux_string_sandal/README.md)
+appends ` SS` to each of the first 100 prompts and generates
+1024 × 1024 images with CPU seeds 42–141. GenEval scores both object groups on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
+```
