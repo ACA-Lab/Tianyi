@@ -9,7 +9,7 @@ from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion_img2i
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.sd_turbo_img2img import infer
-from tianyi.platforms.MUXI_C500.sd_turbo_img2img.philox import latent_noise
+from tianyi.platforms.MUXI_C500._philox import float32_normal
 
 
 def draw_noise(draw, offset, shape, *, generator, **kwargs):
@@ -18,7 +18,8 @@ def draw_noise(draw, offset, shape, *, generator, **kwargs):
     native = draw(shape, generator=generator, **kwargs)
     if generator.get_offset() != offset + 4:
         raise RuntimeError("Unexpected SD-Turbo RNG advance")
-    return torch.from_numpy(latent_noise(generator.initial_seed(), offset)).to(native)
+    noise = float32_normal(generator.initial_seed(), offset, shape, fused_rounding=True)
+    return torch.from_numpy(noise).to(native)
 
 
 def generate(pipe, *, prompt, **kwargs):
