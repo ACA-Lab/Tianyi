@@ -32,13 +32,10 @@
   },
   "sampling": {
     "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": "",
-    "num_images_per_prompt": 1,
-    "eta": 0.0,
-    "guidance_rescale": 0.0
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
   }
 }

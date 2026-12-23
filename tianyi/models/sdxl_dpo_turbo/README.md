@@ -1,17 +1,24 @@
-# SDXL DPO Turbo
+# SDXL DPO Turbo on A100
 
-Generate a prompt on one A100.
+[SDXL DPO Turbo](https://huggingface.co/thibaud/sdxl_dpo_turbo/tree/dc2cc23979a6bab82905ec6354fbd34aa82ad813) merges SDXL Turbo and SDXL DPO for text-to-image
+generation. This preset uses the eight inference steps specified in the
+[model card](https://huggingface.co/thibaud/sdxl_dpo_turbo/blob/dc2cc23979a6bab82905ec6354fbd34aa82ad813/README.md#L14-L16).
+The checkpoint uses Euler sampling at 1024 × 1024 with the default guidance
+scale of 5.
+
+## Inference
+
+Run from the repository root. The first run downloads the Diffusers
+components from Hugging Face and loads the model in FP16.
 
 ```sh
-bash tianyi/models/sdxl_dpo_turbo/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/sdxl_dpo_turbo/bench.png
+bash tianyi/models/sdxl_dpo_turbo/run.sh --prompt 'a red bicycle' --seed 42 --output /outputs/bicycle.png
 ```
 
-The archived run loaded the complete SDXL component snapshot in FP16. It used EulerDiscreteScheduler, 50 steps, guidance 7.5 and a CPU random generator at 512 × 512. [Published checkpoint](https://huggingface.co/thibaud/sdxl_dpo_turbo/tree/dc2cc23979a6bab82905ec6354fbd34aa82ad813) · [Sampling parameters](config.json)
-
-Generate and score the 100 GenEval images.
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model sdxl_dpo_turbo
 ```
 
-The archived detector recorded 78/80 for single objects and 13/20 for two objects. The mean category accuracy is **0.8125**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts with seeds 42–141. Both devices use the same CPU generator.
