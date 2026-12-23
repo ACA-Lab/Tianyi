@@ -7656,3 +7656,18 @@ RUN root=/opt/tianyi/midi-3d \
         scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 imageio==2.37.0 tifffile==2025.5.10 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/imgedit" "$MLU_PYTHON" -c \
         'from midi.pipelines.pipeline_midi import MIDIPipeline; from scripts.inference_midi import run_midi'
+
+ARG CUBEPART_REVISION=3c6d06ddbef3160a1e1950cb13ab63dd12a61e50
+COPY cubepart_MLU590.patch /tmp/cubepart.patch
+RUN root=/opt/tianyi/cubepart \
+    && source="cube-$CUBEPART_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/Roblox/cube/tar.gz/$CUBEPART_REVISION" \
+        | tar xz -C "$root" --strip-components=2 "$source/cubepart/cube_part" "$source/cubepart/configs" \
+    && curl -fsSL "https://raw.githubusercontent.com/Roblox/cube/$CUBEPART_REVISION/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cubepart.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --target "$root/deps" fpsample==0.3.3 trimesh==4.4.9 warp-lang==1.9.1 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 scipy==1.15.3 \
+        scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 imageio==2.37.0 tifffile==2025.5.10 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/ltx" "$MLU_PYTHON" -c \
+        'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
