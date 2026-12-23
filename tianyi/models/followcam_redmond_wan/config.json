@@ -55,7 +55,7 @@
     "low": {
       "repo_id": "artificialguybr/FollowCam-Redmond-WAN2-T2V-14B",
       "revision": "b572fd620de638dd71ed33aef3f201a85c48f227",
-      "filename": "[WAN2.2]Followcam_Redmond_high_noise.safetensors"
+      "filename": "[WAN2.2]Followcam_Redmond_low_noise.safetensors"
     }
   },
   "adapter_scale": 1.0,
