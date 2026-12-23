@@ -55,7 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-video", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
@@ -65,10 +65,10 @@ def main():
         args.prompt,
         skeleton_path=str(args.pose_video),
         frame_skeleton_stride=5,
-        video_length=8,
+        video_length=32,
         height=512,
         width=512,
-        num_inference_steps=25,
+        num_inference_steps=50,
         guidance_scale=12.5,
         generator=torch.Generator(device="cuda").manual_seed(args.seed),
     )
