@@ -1,13 +1,25 @@
-# FLUX Tarot v1 LoRA
+# FLUX Tarot v1 on A100
 
-Apply the Tarot v1 LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 768 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/multimodalart/flux-tarot-v1/tree/d2700dd8c2956338a384c367ef2809b826cc81da) · [Sampling settings](config.json)
+[This LoRA](https://huggingface.co/multimodalart/flux-tarot-v1/tree/d2700dd8c2956338a384c367ef2809b826cc81da)
+generates tarot card illustrations with FLUX.1-dev. The portrait preset
+uses 768 × 1024 pixels, 20 FlowMatch Euler steps and guidance 3.5.
 
-```sh
-bash tianyi/models/multimodalart_flux_tarot/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/multimodalart_flux_tarot/bench.png
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Inference uses BF16.
+
+```bash
+bash tianyi/models/multimodalart_flux_tarot/run.sh \
+    --prompt 'a tarot card of the sun above a field of wildflowers' --seed 42 --output /outputs/multimodalart_flux_tarot.png
 ```
 
-GenEval accepted 79/80 single-object images and 19/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.96875**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141. The evaluator sends the prompts without a prefix.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model multimodalart_flux_tarot
 ```
