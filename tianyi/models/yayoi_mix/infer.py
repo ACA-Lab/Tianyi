@@ -8,12 +8,12 @@ from tianyi.models.stable_diffusion import load_embedded_single_file
 from tianyi.models.text_to_image import run_cli
 
 
-def main(device="cuda:0"):
+def main(**kwargs):
     load = partial(
         load_embedded_single_file,
         scheduler_class=RealVisScheduler,
         upcast_vae=False,
-        device=device,
+        **kwargs,
     )
     run_cli(load, Path(__file__).with_name("config.json"), __doc__, generate=generate)
 

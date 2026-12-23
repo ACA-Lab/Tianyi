@@ -23,9 +23,8 @@ bash tianyi/platforms/MLU_590/yayoi_mix/run.sh \
 ## Evaluation
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model yayoi_mix
+python3 evaluation/geneval/evaluate_MLU590.py --model yayoi_mix --full
 ```
 
-[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-and seeds 42–141. The score averages the accuracies on 80 single-object
-and 20 two-object prompts. The detector runs on CPU.
+GenEval uses all 553 prompts with seeds 42–594. The final score is the mean
+of the six category accuracies.
