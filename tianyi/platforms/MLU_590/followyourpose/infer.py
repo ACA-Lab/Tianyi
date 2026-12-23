@@ -1,4 +1,4 @@
-"""Turn a pose track and a prompt into an eight-frame GIF on MLU590."""
+"""Turn a pose track and a prompt into a 32-frame GIF on MLU590."""
 
 from functools import partial
 

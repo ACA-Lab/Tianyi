@@ -1,8 +1,8 @@
 # Follow-Your-Pose on MLU590
 
 [Follow-Your-Pose](https://github.com/mayuelala/FollowYourPose) animates a text prompt
-using a video of a skeleton. It reads every fifth frame and produces an eight-frame
-512 × 512 GIF at 8 fps. The A100 and MLU590 runs use 25 DDIM steps and guidance 12.5.
+using a video of a skeleton. It reads every fifth frame and produces a 32-frame
+512 × 512 GIF at 8 fps. The A100 and MLU590 runs use 50 DDIM steps and guidance 12.5.
 
 ## Inference
 
@@ -14,13 +14,13 @@ on the first run.
 ```sh
 bash tianyi/platforms/MLU_590/followyourpose/run.sh \
     --pose-video /outputs/vis_ikun_pose2.mov --prompt 'A person dancing on a beach' \
-    --seed 42 --output /outputs/generated.gif
+    --seed 33 --output /outputs/generated.gif
 ```
 
 ## Evaluation
 
 The [motion test](../../../../evaluation/followyourpose_motion/README.md) uses one
-pose track and one prompt. It compares the speed of motion across the seven
+pose track and one prompt. It compares the speed of motion across the first seven
 frame pairs and writes the Pearson correlation to `metrics.json`.
 
 ```sh

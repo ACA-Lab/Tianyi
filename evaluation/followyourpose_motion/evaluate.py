@@ -18,28 +18,30 @@ POSE_URL = (
     "d5834409e6b572af7a9ef91e009675e2147820e4/pose_example/vis_ikun_pose2.mov"
 )
 POSE_SHA256 = "8360c8107698eb39f9d397900471a681d6c65aa4d50e7c49072e581cacec565f"
-FRAME_INDICES = list(range(0, 40, 5))
+FRAME_INDICES = list(range(0, 160, 5))
 
 
 def source_frames(path):
     video = VideoReader(str(path))
     frames = torch.from_numpy(video.get_batch(FRAME_INDICES).asnumpy()).float()
-    frames = CenterCropVideo(512)(Resize(512)(frames.permute(3, 0, 1, 2)))
+    frames = CenterCropVideo(512)(
+        Resize(512, antialias=True)(frames.permute(3, 0, 1, 2))
+    )
     return frames.permute(1, 2, 3, 0).numpy().clip(0, 255).astype(
         np.uint8
     ), 5 / video.get_avg_fps()
 
 
 def output_frames(path):
-    frames, durations = [], []
+    frames = []
     with Image.open(path) as gif:
+        if gif.n_frames != len(FRAME_INDICES) or gif.size != (512, 512):
+            raise ValueError("Expected 32 GIF frames at 512 × 512.")
         for frame in ImageSequence.Iterator(gif):
+            if frame.info.get("duration") != 120:
+                raise ValueError("Expected a 120 ms GIF frame interval.")
             frames.append(np.asarray(frame.convert("RGB")))
-            durations.append(frame.info["duration"])
-    interval = float(np.median(durations)) / 1000
-    if len(frames) != len(FRAME_INDICES) or interval <= 0:
-        raise ValueError("Expected eight GIF frames with a positive frame interval.")
-    return frames, interval
+    return frames, 0.12
 
 
 def motion_profile(frames, interval):
@@ -63,13 +65,14 @@ def motion_profile(frames, interval):
 def score(pose, generated):
     source, source_dt = source_frames(pose)
     output, output_dt = output_frames(generated)
-    source_speed = motion_profile(source, source_dt)
-    output_speed = motion_profile(output, output_dt)
+    # Keep the same seven transitions as the original motion benchmark.
+    source_speed = motion_profile(source[:8], source_dt)
+    output_speed = motion_profile(output[:8], output_dt)
     if source_speed.std() == 0 or output_speed.std() == 0:
         raise ValueError("Pearson correlation requires nonconstant motion profiles.")
     return {
         "pearson_r": float(np.corrcoef(source_speed, output_speed)[0, 1]),
-        "source_frame_indices": FRAME_INDICES,
+        "source_frame_indices": FRAME_INDICES[:8],
         "source_dt_seconds": source_dt,
         "output_dt_seconds": output_dt,
         "source_motion_speed_px_s": source_speed.tolist(),

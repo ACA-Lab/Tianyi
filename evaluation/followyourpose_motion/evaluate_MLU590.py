@@ -32,7 +32,7 @@ def main():
             "--prompt",
             "A person dancing on a beach",
             "--seed",
-            "42",
+            "33",
             "--output",
             "/outputs/generated.gif",
         ],
