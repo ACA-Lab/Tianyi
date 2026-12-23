@@ -6,12 +6,14 @@
     "filename": "vintage-ads-flux-1350.safetensors"
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 3.5,
     "num_images_per_prompt": 1,
-    "max_sequence_length": 256
-  }
+    "max_sequence_length": 256,
+    "negative_prompt": ""
+  },
+  "prompt_prefix": "a vintage ad of "
 }
