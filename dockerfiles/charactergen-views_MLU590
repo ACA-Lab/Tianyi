@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+root=/opt/tianyi/character-gen
+export PYTHONPATH="$root/2D_Stage:$root/deps:/opt/tianyi/mofa-hybrid/deps:/workspace"
+exec /torch/venv3/pytorch/bin/python -m tianyi.platforms.MLU_590.character_gen.views "$@"

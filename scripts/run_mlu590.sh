@@ -661,6 +661,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/animatelcm-i2v/deps:/opt/tianyi/animatelcm-i2v:/workspace)
         shift
         ;;
+    --character-gen)
+        character=/opt/tianyi/character-gen
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH="$character/3D_Stage:$character/deps:/opt/tianyi/mofa-hybrid/deps:/workspace")
+        shift
+        ;;
     --followyourpose-score)
         devices=()
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
