@@ -102,6 +102,10 @@ FROM scratch AS puffin_source
 ADD --checksum=sha256:fb20118d5b434e397ca06c285efeff2a768d9e6e89ab7efb78e9ff1ef4b437b2 \
     https://codeload.github.com/KangLiao929/Puffin/tar.gz/c6d9ae5e63bc79d5d01554235b7c1d3772c327c8 /puffin.tgz
 
+FROM scratch AS meshanything_source
+ADD --checksum=sha256:d5cb39784cfcde6a03bf7996c6e485732276964bdc32a87c3a71f4f724e6bd1b \
+    https://codeload.github.com/buaacyw/MeshAnything/tar.gz/7a3cd736a5caa48950af40fdb11a5f0185229e85 /meshanything.tgz
+
 FROM scratch AS meshanything_v2_source
 ADD --checksum=sha256:2ace17f4cc490eca9f3208711db403b5f0c975a9f7ba69e7de36ad28c9eb2cb1 \
     https://codeload.github.com/buaacyw/MeshAnythingV2/tar.gz/461d3b6ed750ab3443281b2e4a0e30e8ee98097e /meshanything-v2.tgz
@@ -2889,6 +2893,15 @@ root=/opt/tianyi/puffin && mkdir -p "$root" \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==1.0.12
 )
 INSTALL
+
+RUN --mount=type=bind,from=meshanything_source,source=/meshanything.tgz,target=/tmp/meshanything.tgz \
+    --mount=type=bind,source=meshanything-inference.patch,target=/tmp/meshanything-inference.patch \
+    --mount=type=bind,source=meshanything_MLU590.patch,target=/tmp/meshanything_MLU590.patch \
+    root=/opt/tianyi/meshanything && mkdir -p "$root" \
+    && tar -xzf /tmp/meshanything.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.txt' '*/MeshAnything' '*/main.py' '*/mesh_to_pc.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanything-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanything_MLU590.patch
 
 RUN --mount=type=bind,from=meshanything_v2_source,source=/meshanything-v2.tgz,target=/tmp/meshanything-v2.tgz \
     --mount=type=bind,source=meshanythingv2-inference.patch,target=/tmp/meshanythingv2-inference.patch \

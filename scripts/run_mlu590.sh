@@ -2009,11 +2009,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/puffin:/opt/tianyi/puffin/deps:/opt/tianyi/mmlu-tr451:/opt/tianyi/kairos/deps:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --meshanything-v2)
+    --meshanything|--meshanything-v2)
+        mesh_dir=/opt/tianyi/${1#--}
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_DISABLE_TRANSFORMER_ENGINE=1
-            -e PYTHONPATH=/opt/tianyi/meshanything-v2:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/mapanything/deps:/workspace)
+            -e PYTHONPATH="$mesh_dir:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/mapanything/deps:/workspace")
         shift
         ;;
     --vggsfm)
