@@ -3,6 +3,35 @@
     "repo_id": "hotshotco/SDXL-512",
     "revision": "f2710b284a1c0a8b28dfffc3797cc82cb6ec09fe"
   },
+  "torch_dtype": "float32",
+  "load_options": {
+    "use_safetensors": true,
+    "add_watermarker": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "original_size": [
+      4096,
+      4096
+    ],
+    "crops_coords_top_left": [
+      0,
+      0
+    ],
+    "target_size": [
+      1024,
+      1024
+    ]
+  },
   "component_files": [
     "model_index.json",
     "scheduler/scheduler_config.json",
@@ -22,21 +51,5 @@
     "text_encoder/model.safetensors",
     "text_encoder_2/config.json",
     "text_encoder_2/model.safetensors"
-  ],
-  "torch_dtype": "float16",
-  "cpu_threads": null,
-  "load_options": {
-    "use_safetensors": true
-  },
-  "sampling": {
-    "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": "",
-    "num_images_per_prompt": 1,
-    "eta": 0.0,
-    "guidance_rescale": 0.0
-  }
+  ]
 }
