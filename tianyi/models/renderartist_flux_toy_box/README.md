@@ -1,13 +1,24 @@
-# FLUX Toy Box LoRA
+# FLUX Toy Box v2 on A100
 
-Apply the Toy Box LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/renderartist/toyboxflux/tree/bd130738659a807465f27d09cbd1718a27c9d8e0) · [Sampling settings](config.json)
+[This LoRA](https://huggingface.co/renderartist/toyboxflux/tree/bd130738659a807465f27d09cbd1718a27c9d8e0)
+draws packaged toys. The example uses the `t0yb0x` trigger.
 
-```sh
-bash tianyi/models/renderartist_flux_toy_box/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/renderartist_flux_toy_box/bench.png
+## Inference
+
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+and applies the LoRA at strength 0.8. Sampling uses BF16, 512 × 512 pixels,
+20 steps and guidance 3.5. Idle components move to host memory.
+
+```bash
+bash tianyi/models/renderartist_flux_toy_box/run.sh \
+    --prompt 't0yb0x, simple toy design, detailed toy design, 3D render, a blue toy train' --seed 42 --output /outputs/renderartist_flux_toy_box.png
 ```
 
-GenEval accepted 79/80 single-object images and 17/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.91875**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and
+device seeds 42–141. The score averages single-object and two-object accuracy.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model renderartist_flux_toy_box
 ```

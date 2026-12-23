@@ -5,6 +5,7 @@
     "revision": "bd130738659a807465f27d09cbd1718a27c9d8e0",
     "filename": "Toy_Box_Flux_v2_renderartist.safetensors"
   },
+  "adapter_scale": 0.8,
   "sampling": {
     "generator_device": "cuda:0",
     "width": 512,
