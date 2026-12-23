@@ -1,17 +1,22 @@
-# CyberRealistic Pony
+# CyberRealistic Pony V10 on A100
 
-Generate a single image on an A100.
+[CyberRealistic Pony](https://huggingface.co/cyberdelia/CyberRealisticPony/tree/bf85880a58614199d0391c93151211be2832bb8c) combines Pony Diffusion with CyberRealistic for photorealistic illustrations.
+The first run downloads the V10 FP16 checkpoint with its built-in VAE and the SDXL base configuration from Hugging Face.
+
+## Inference
+
+The [Karras preset](config.json) uses DPM++ 2M, 30 steps and guidance 5 at 896 × 1152.
+Run from the repository root.
 
 ```sh
-bash tianyi/models/cyberrealistic_pony/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/cyberrealistic_pony/bench.png
+bash tianyi/models/cyberrealistic_pony/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/pony.png
 ```
 
-The archived run generated 1024 × 1024 images in FP32 with 25 steps, guidance scale 7, a CUDA generator and the EulerAncestralDiscreteScheduler scheduler. The checkpoint loader uses the SDXL base configuration and text encoders. [Published model](https://huggingface.co/cyberdelia/CyberRealisticPony/tree/bf85880a58614199d0391c93151211be2832bb8c) · [Inference settings](config.json)
+## GenEval
 
-Run all 100 GenEval prompts and score the outputs.
+[GenEval](../../../evaluation/geneval/README.md) uses 100 prompts and seeds 42–141.
+Both platforms draw the initial noise with a CPU generator.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model cyberrealistic_pony
 ```
-
-The archived results give 74/80 correct single-object prompts and 12/20 correct two-object prompts. The mean of the two category accuracies is **0.7625**. [GenEval protocol](../../../evaluation/geneval/README.md)
