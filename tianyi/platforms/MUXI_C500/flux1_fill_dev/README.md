@@ -1,6 +1,6 @@
 # FLUX.1 Fill Dev on MetaX C500
 
-FLUX.1 Fill Dev edits the masked region of an image using a text instruction. This launcher supplies a full-frame white mask, computes the CLIP pooled embedding on CPU and generates on C500 at 1232 × 1632. [Model weights](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/tree/358293da0354175698b67ec8299acf928313a78a)
+FLUX.1 Fill Dev edits the masked region of an image using a text instruction. The C500 launcher uses the same full-frame white RGB mask and [sampling settings](../../../models/flux1_fill_dev/config.json) as the A100 launcher. It computes the pooled CLIP embedding on CPU and runs 50 steps on C500 at 1232 × 1632 with guidance 30. [Model weights](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/tree/358293da0354175698b67ec8299acf928313a78a)
 
 ## Inference
 

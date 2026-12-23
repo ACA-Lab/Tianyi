@@ -72,7 +72,7 @@ def main():
 
     run_cli(
         load_pipeline,
-        partial(infer.edit_full_frame, generator_device="cpu"),
+        partial(infer.edit_full_frame, generator_device="cpu", mask_mode="RGB"),
         Path(infer.__file__).with_name("config.json"),
         __doc__,
     )
