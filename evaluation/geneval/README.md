@@ -1764,16 +1764,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_med
 ```
 
 [Complex Lineart](../../tianyi/platforms/MUXI_C500/complex_lineart/README.md)
-uses all 553 text prompts with CPU seeds 42–594. Only the generator adds
-the `ComplexLA style,` prefix. GenEval scores the original prompts and uses
-OpenCLIP ViT-L/14 with GELU for the two color categories.
+uses all 553 GenEval prompts with CPU seeds 42–594. The runner uses the
+same 768 × 768 inputs, 50 PNDM steps and guidance 7.5 as the A100 preset.
+OpenCLIP ViT-L/14 with GELU scores the two color categories.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model complex_lineart --full
 ```
-
-See [Complex Lineart on A100 and C500](#complex-lineart-on-a100-and-c500)
-to compare the two runs with the same detector.
 
 [Kohaku XL Delta](../../tianyi/platforms/MUXI_C500/kohaku_xl_delta/README.md)
 uses all 553 prompts at 512 × 512. The two color categories use OpenCLIP
@@ -2566,36 +2563,6 @@ The original A100 entry uses 28 steps at 1024 × 1024 with FP16 and FP32
 VAE decoding. To repeat the [paired run](#comparing-the-same-inference-entry-on-a100),
 set `model=strangerzone_flux_ghibli_cartoon` on both hosts. This runs the
 same BF16 pipeline at 1280 × 832 with 30 steps and guidance 3.5.
-
-### Complex Lineart on A100 and C500
-
-The archived A100 preset uses 512 × 512 and omits the style prefix. For the
-553-prompt comparison, both hosts use the [same settings](../../tianyi/platforms/MUXI_C500/complex_lineart/config.json)
-and generate at 768 × 768 with 50 PNDM steps, guidance 7.5 and no negative prompt.
-
-After the C500 run, copy `outputs/complex_lineart/geneval553_muxic500/` to
-`outputs/complex_lineart/c500/geneval553/` on the A100 host. From the
-repository root on A100, reuse the requests and prompt metadata in a fresh
-directory. The inference script adds `ComplexLA style,` once per prompt.
-
-```bash
-base="$PWD/outputs/complex_lineart"
-mkdir "$base/geneval553"
-(
-  cd "$base/c500/geneval553" || exit 1
-  cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval553/"
-)
-TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
-  python3 -m tianyi.platforms.MUXI_C500.complex_lineart.infer --requests /outputs/requests.jsonl
-```
-
-Score both sets on A100. The six-category mean in `geneval_metrics.json`
-was **0.074980** for A100 images and **0.072586** for C500 images.
-
-```bash
-python3 -m evaluation.geneval.evaluate --model complex_lineart --full --score-only
-python3 -m evaluation.geneval.evaluate --model complex_lineart --full --score-only --output-dir outputs/complex_lineart/c500
-```
 
 ### Shakker FLUX Depth ControlNet on C500
 

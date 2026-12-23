@@ -22,12 +22,11 @@
     "safety_checker": null
   },
   "sampling": {
-    "guidance_scale": 7.5,
-    "height": 768,
-    "num_images_per_prompt": 1,
-    "num_inference_steps": 50,
+    "negative_prompt": "",
     "width": 768,
+    "height": 768,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
     "generator_device": "cpu"
-  },
-  "prompt_prefix": "ComplexLA style, "
+  }
 }
