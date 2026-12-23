@@ -1,12 +1,25 @@
-# Shuttle Jaguar
+# Shuttle Jaguar on A100
 
-The denoiser and FP32 VAE ran on GPU 0. CLIP ran on GPU 1 and T5 on GPU 2. The archived run enabled VAE tiling and slicing. It generated 512 × 512 images at 50 steps and guidance 7.5 with a CPU generator and a 512-token T5 limit. [Model](https://huggingface.co/shuttleai/shuttle-jaguar/tree/33e7e758b248720802c1b479a2931e525a3eb3f5) · [Configuration](config.json)
+[Shuttle Jaguar](https://huggingface.co/shuttleai/shuttle-jaguar/tree/33e7e758b248720802c1b479a2931e525a3eb3f5) is a text-to-image model based on Shuttle 3 Diffusion.
+This entry follows the author's four-step Diffusers example.
+
+## Inference
+
+The first run downloads the pinned checkpoint from Hugging Face.
+The [shared settings](config.json) use BF16, 1024 × 1024 images and a 256-token
+limit. The example passes guidance 3.5. This checkpoint has no guidance
+embedding, so the transformer ignores that value.
 
 ```sh
-bash tianyi/models/shuttle_jaguar/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/shuttle_jaguar/bench.png
+bash tianyi/models/shuttle_jaguar/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-GenEval accepted 75/80 single-object images and 13/20 two-object images across 100 prompts. Mean category accuracy was **0.79375**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) scores one image for each of
+the first 100 prompts. Both platforms draw initial noise on the CPU with
+seeds 42–141.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model shuttle_jaguar

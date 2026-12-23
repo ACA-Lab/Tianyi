@@ -1,8 +1,8 @@
-"""Generate images with Shuttle Jaguar."""
+"""Generate images with Shuttle Jaguar in four steps."""
 
 from pathlib import Path
 
-from tianyi.models.flux_multi_gpu import load_pipeline
+from tianyi.models.flux_checkpoint import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
