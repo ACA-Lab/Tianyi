@@ -28,17 +28,22 @@
     "variant": "fp16",
     "use_safetensors": true
   },
-  "lora": {
+  "scheduler": {
+    "class": "TCDScheduler",
+    "settings": {}
+  },
+  "adapter": {
     "repo_id": "h1t/TCD-SDXL-LoRA",
     "revision": "81499fdd85015a3d54595bbdddb5fe29d449e103",
     "filename": "pytorch_lora_weights.safetensors"
   },
   "sampling": {
     "generator_device": "cuda:0",
-    "eta": 0.3,
-    "guidance_scale": 0.0,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "num_inference_steps": 4,
-    "width": 512
+    "guidance_scale": 0,
+    "eta": 0.3,
+    "num_images_per_prompt": 1
   }
 }
