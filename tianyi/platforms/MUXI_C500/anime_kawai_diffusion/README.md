@@ -18,13 +18,14 @@ bash tianyi/platforms/MUXI_C500/anime_kawai_diffusion/run.sh \
 
 The 512 × 512 pipeline uses 28 DEIS steps and guidance 7.5. We interpret the
 [author’s CLIP skip 2](https://huggingface.co/Ojimi/anime-kawai-diffusion/blob/2ed4e298263fa0cae5c0778e6aac303ad907503f/README.md#tips)
-as the penultimate layer for both prompts. Diffusers calls this `clip_skip=1`.
+as `clip_skip=1` in Diffusers. The text encoder uses the penultimate layer
+for the prompt and the final layer for the empty negative prompt.
 
 ## Evaluation
 
 The [GenEval comparison](../../../../evaluation/geneval/README.md#anime-kawai-diffusion-on-metax-c500)
-uses the first 100 prompts and seeds 42–141. Both platforms run this entry
-point to use the same sampling settings.
+uses the first 100 prompts and seeds 42–141. The score averages the single-object
+and two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_kawai_diffusion
