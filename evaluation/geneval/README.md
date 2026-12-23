@@ -1686,7 +1686,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hypernetwork_collection_1l52ve
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xverse
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_anime
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
@@ -5934,4 +5933,15 @@ appends ` SS` to each of the first 100 prompts and generates
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
+```
+
+### XLabs FLUX Realism on C500
+
+Prepare the [shared noise table](../../tianyi/platforms/MUXI_C500/xlabs_flux_realism_lora/README.md#inference)
+before running GenEval. The sampler generates one 1024 × 768 image per
+prompt in 50 steps with guidance 4. The CPU evaluator scores the first
+100 images in two object categories.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
 ```

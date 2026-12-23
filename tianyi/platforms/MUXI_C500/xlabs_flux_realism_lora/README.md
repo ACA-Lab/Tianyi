@@ -1,15 +1,26 @@
-# XLabs FLUX Realism LoRA
+# XLabs FLUX Realism LoRA on MetaX C500
 
-XLabs Realism is a rank-16 LoRA that adapts FLUX.1-dev for photographic images. C500 and A100 use the native XLabs sampler with BF16, 20 steps, guidance 4.0 and a device random generator at 512 × 512. The autoencoder decodes in FP32. [Native sampler](https://github.com/XLabs-AI/x-flux/tree/9d9a348afa7ef3d4e09a0a40c67a349af9e28a88) · [LoRA weights](https://huggingface.co/XLabs-AI/flux-RealismLora/tree/1965e17d2e745fcbf8f4004bdbdf603421ef37a8)
+[XLabs Realism](https://huggingface.co/XLabs-AI/flux-RealismLora) is a rank-16
+LoRA for photographic images. The native XLabs sampler runs FLUX.1-dev in
+BF16 at 1024 × 768 with 50 steps and guidance 4. The decoder uses FP32.
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the weights from Hugging Face and ModelScope, including the 44.5 GB T5 checkpoint.
+## Inference
+
+Follow the [C500 setup](../README.md#setup) and place the shared
+[A100 noise table](../pyramid_flow_sd3/README.md#inference) in
+`outputs/a100-trig.npz`. The first run downloads the LoRA and T5 from
+Hugging Face and the FLUX.1-dev and CLIP weights from ModelScope.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/xlabs_flux_realism_lora/run.sh \
   --prompt 'a portrait in soft afternoon light' --seed 42 --output /outputs/realism.png
 ```
 
-The separate evaluator generates images for the frozen 100 prompts and scores them with GenEval. The archived scores were 0.75000 on C500 and 0.78750 on A100. [GenEval protocol](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md#xlabs-flux-realism-on-c500)
+runs the first 100 prompts with seeds 42–141. The evaluator averages the
+single-object and two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
