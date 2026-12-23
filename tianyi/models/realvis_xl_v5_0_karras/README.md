@@ -16,9 +16,9 @@ bash tianyi/models/realvis_xl_v5_0_karras/run.sh --prompt 'a red bicycle' --seed
 
 ## Evaluation
 
-[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts.
-Both platforms draw the initial noise on CPU with seeds 42–141.
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts.
+Both platforms draw the initial noise on CPU with seeds 42–594.
 
 ```sh
-python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0_karras
+python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0_karras --full
 ```
