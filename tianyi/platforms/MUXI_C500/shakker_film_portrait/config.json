@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "Shakker-Labs/FilmPortrait",
+    "revision": "74f498f944141287e7a8e62c85c66ac85e7df34f",
+    "filename": "filmfotos.safetensors"
+  },
+  "lora_scale": 0.9,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5
+  }
+}

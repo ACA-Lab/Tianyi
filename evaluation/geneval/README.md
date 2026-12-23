@@ -2291,9 +2291,12 @@ uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_isometric_3d
 ```
 
-[Shakker Film Portrait on C500](../../tianyi/platforms/MUXI_C500/shakker_film_portrait/README.md)
-generates one 768 × 1024 image for each of the first 100 GenEval prompts.
-The runner uses seeds 42–141, 24 steps and guidance 3.5.
+### Shakker FilmPortrait on C500
+
+The [FilmPortrait runner](../../tianyi/platforms/MUXI_C500/shakker_film_portrait/README.md)
+adds the author's film photography phrase to the first 100 prompts. It
+fuses the LoRA at 0.9 and uses CPU seeds 42–141. GenEval checks the
+768 × 1024 images against the original object descriptions.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_film_portrait

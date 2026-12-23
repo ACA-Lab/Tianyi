@@ -1,21 +1,27 @@
-# FLUX Film Portrait LoRA on MetaX C500
+# Shakker FilmPortrait on MetaX C500
 
-Film Portrait applies a film photography look to FLUX.1-dev images. Both platforms
-use BF16 at 768 × 1024, with 24 steps, guidance 3.5 and the same per-image seed.
-The C500 runner reconstructs the initial CUDA Philox draw on the host.
-[Adapter](https://huggingface.co/Shakker-Labs/FilmPortrait/tree/74f498f944141287e7a8e62c85c66ac85e7df34f) ·
-[Base checkpoint](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+[FilmPortrait](https://huggingface.co/Shakker-Labs/FilmPortrait) is a
+FLUX.1-dev LoRA for portraits with film grain and the colors of reversal
+film. The runner appends `filmfotos, film grain, reversal film photography`
+to the prompt and fuses the adapter at 0.9.
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node.
-The runner downloads the public checkpoints on first use.
+## Inference
+
+Follow the [C500 setup](../README.md#setup). The runner downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and FilmPortrait from Hugging Face. It generates a
+768 × 1024 image in BF16 with 24 steps and guidance 3.5.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/shakker_film_portrait/run.sh \
-  --prompt 'a portrait of a cyclist at a train station' --seed 42 --output /outputs/portrait.png
+  --prompt 'a portrait of a potter in a sunlit studio' --seed 42 --output /outputs/portrait.png
 ```
 
-The 100-prompt GenEval run scored **0.76875** on C500 and **0.775** on A100. Both
-platforms use the same prompts, seeds and category averages. [GenEval protocol](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md#shakker-filmportrait-on-c500)
+uses the first 100 prompts and CPU seeds 42–141. The overall score is
+the mean of the single-object and two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_film_portrait
