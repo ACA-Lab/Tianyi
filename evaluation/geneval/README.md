@@ -2341,9 +2341,13 @@ and A100, with scoring on CPU for C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_hanbok_lora
 ```
 
-[FLUX Turbo Alpha on C500](../../tianyi/platforms/MUXI_C500/flux_turbo_alpha/README.md)
-uses the A100 benchmark settings for the first 100 GenEval prompts, with
-seeds 42 through 141. The detector runs on CPU.
+### FLUX.1 Turbo Alpha on C500
+
+The [FLUX.1 Turbo Alpha runner](../../tianyi/platforms/MUXI_C500/flux_turbo_alpha/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141.
+It fuses the LoRA at strength 1.0 and generates 1024 × 1024 images in
+8 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_turbo_alpha
