@@ -7,15 +7,13 @@
     "scheduler/scheduler_config.json",
     "text_encoder/config.json",
     "unet/config.json",
-    "vae/config.json",
     "tokenizer/vocab.json",
     "tokenizer/merges.txt",
     "tokenizer/special_tokens_map.json",
     "tokenizer/tokenizer_config.json",
     "feature_extractor/preprocessor_config.json",
     "text_encoder/pytorch_model.bin",
-    "unet/diffusion_pytorch_model.bin",
-    "vae/diffusion_pytorch_model.bin"
+    "unet/diffusion_pytorch_model.bin"
   ],
   "load_options": {
     "safety_checker": null,
@@ -32,5 +30,15 @@
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse-original",
+    "revision": "629b3ad3030ce36e15e70c5db7d91df0d60c627f",
+    "filename": "vae-ft-mse-840000-ema-pruned.safetensors"
+  },
+  "vae_config": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "filename": "config.json"
   }
 }
