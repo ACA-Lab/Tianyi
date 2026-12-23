@@ -6,13 +6,8 @@ SDXL Base turns a text prompt into a 128 × 128 latent. The refiner takes that l
 
 Accept the terms for [Base 0.9](https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9) and [Refiner 0.9](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-0.9) on Hugging Face and sign in before the first download. The launcher fetches both pinned revisions.
 
-Build the shared noise tables once on an A100 with PyTorch 2.6 and CUDA 12.4. Mount the same `HF_HOME` on the MLU host.
-
-```sh
-python3 -m scripts.build_mlu590_sincos
-```
-
-Run both stages on one MLU590.
+Both stages start a fresh CPU generator at the same seed. The base and
+refiner run on one MLU590.
 
 ```sh
 bash tianyi/platforms/MLU_590/sdxl_refiner_0_9/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/sdxl_refiner_0_9/bench.png
@@ -20,7 +15,9 @@ bash tianyi/platforms/MLU_590/sdxl_refiner_0_9/run.sh --prompt 'a photo of a ben
 
 ## Evaluation
 
-GenEval generates 100 images on MLU590 and scores them on the CPU. The mean of the single-object and two-object scores was 0.7750 on MLU590 and 0.8125 on A100.
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100
+prompts and seeds 42–141. The CPU scorer averages single-object and
+two-object accuracy.
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model sdxl_refiner_0_9

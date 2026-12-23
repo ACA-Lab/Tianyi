@@ -1,9 +1,12 @@
 """Generate a 1024 × 1024 image with SDXL Base and Refiner 0.9 on MLU590."""
 
-from tianyi.models.text_to_image import generate_image
+from pathlib import Path
+
+from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590.group_norm import use_centered_group_norm
 from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
-from tianyi.platforms.MLU_590.sdxl_philox import patch_first_draw, run
+
+CONFIG = Path(__file__).resolve().parents[3] / "models/sdxl_refiner_0_9/config.json"
 
 
 def load_pipeline(config):
@@ -17,12 +20,5 @@ def load_pipeline(config):
     return pipeline
 
 
-def generate(pipeline, prompt, **sampling):
-    # The base and refiner each start a fresh generator at the same seed.
-    base, refiner = pipeline.args
-    with patch_first_draw(base), patch_first_draw(refiner):
-        return generate_image(pipeline, prompt, **sampling)
-
-
 if __name__ == "__main__":
-    run("sdxl_refiner_0_9", __doc__, loader=load_pipeline, generate_image_fn=generate)
+    run_cli(load_pipeline, CONFIG, __doc__)
