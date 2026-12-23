@@ -7641,3 +7641,18 @@ RUN root=/opt/tianyi/nvcomposer \
     && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
         'from core.models.diffusion import DualStreamMultiViewDiffusionModel; from nvcomposer_views import compose_data_item, tensor_to_mp4' \
     && rm "$root/app.py" /tmp/nvcomposer_MLU590.patch /tmp/nvcomposer-sdpa.patch
+
+ARG MIDI_3D_REVISION=b6ec9f62532320ff0db671da84381cd60ac1db9b
+COPY midi-3d_MLU590.patch /tmp/midi-3d.patch
+RUN root=/opt/tianyi/midi-3d \
+    && source="MIDI-3D-$MIDI_3D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/MIDI-3D/tar.gz/$MIDI_3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/midi" \
+            "$source/scripts/__init__.py" "$source/scripts/inference_midi.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/midi-3d.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --target "$root/deps" \
+        numpy==1.26.4 scipy==1.15.3 trimesh==4.4.9 Pillow==12.3.0 gdown==5.2.0 \
+        scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 imageio==2.37.0 tifffile==2025.5.10 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/imgedit" "$MLU_PYTHON" -c \
+        'from midi.pipelines.pipeline_midi import MIDIPipeline; from scripts.inference_midi import run_midi'
