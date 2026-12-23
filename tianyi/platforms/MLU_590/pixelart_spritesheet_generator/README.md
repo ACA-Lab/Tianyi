@@ -13,10 +13,8 @@ bash tianyi/platforms/MLU_590/pixelart_spritesheet_generator/run.sh \
 
 ## Evaluation
 
-GenEval runs 100 prompts and averages the single-object and two-object accuracies. The archived MLU590 run scored **0.34375**, with 47/80 and 2/20 correct. [GenEval protocol](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model pixelart_spritesheet_generator
+python3 evaluation/geneval/evaluate_MLU590.py --model pixelart_spritesheet_generator --full
 ```
-
-Images, detector results and `geneval_metrics.json` go to `outputs/pixelart_spritesheet_generator/geneval100-mlu590/`.
