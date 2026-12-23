@@ -1641,7 +1641,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_yarn_art_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model min_illust_background_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model classic_anim_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cornflower_v7
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_lightning
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_v9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_x_v10
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xi_v11
@@ -5728,4 +5727,47 @@ detector uses the original GenEval metadata on both platforms.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model microscopic_diffusion
+```
+
+## Juggernaut XL Lightning on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/juggernaut_xl_lightning/README.md#inference)
+and run the first 100 GenEval prompts with CPU seeds 42–141. Both platforms
+scored 0.875 with the six-step configuration.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_lightning
+```
+
+The standalone A100 example uses 50 Euler steps at 512 × 512 with guidance
+7.5. For a matched run, use the [six-step configuration](../../tianyi/platforms/MUXI_C500/juggernaut_xl_lightning/config.json)
+on both hosts. The Python entry point calls the A100 loader with
+`DPMSolverSinglestepScheduler`, Karras sigmas, guidance 1.8 and 1024 × 1024
+output.
+
+On the A100 host, run these commands from the same branch.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/juggernaut-lightning-a100"
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
+  tianyi.platforms.MUXI_C500.juggernaut_xl_lightning.infer \
+  --requests /outputs/requests.jsonl
+```
+
+Make the generated directory available at `outputs/juggernaut-lightning-a100`
+on the C500 host. Score those images with the same CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_lightning \
+  --score-only --output-dir outputs/juggernaut-lightning-a100
 ```
