@@ -15,8 +15,7 @@ CONFIG = (
 
 
 def load_pipeline(config):
-    pipe = load_components(config, use_safetensors=True)
-    pipe.fuse_lora(lora_scale=1.0)
+    pipe = load_components(config)
     use_weight_dtype_for_norms(pipe.text_encoder_3)
     return pipe.to("mlu:0")
 
