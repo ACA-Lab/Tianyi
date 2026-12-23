@@ -7,9 +7,9 @@
   },
   "sampling": {
     "generator_device": "cuda:0",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 20,
+    "width": 1024,
+    "height": 768,
+    "num_inference_steps": 30,
     "guidance_scale": 3.5,
     "max_sequence_length": 256,
     "num_images_per_prompt": 1
