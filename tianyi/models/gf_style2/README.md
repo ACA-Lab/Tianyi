@@ -1,13 +1,27 @@
 # Gf_style2
 
-The A100 run used `Gf_style2.ckpt` at 512 × 512, with 50 PNDM steps, guidance 7.5 and CPU-seeded noise. The text encoder and U-Net ran in FP16 and the bundled VAE decoded in FP32. [Checkpoint](https://huggingface.co/xiaolxl/Gf_style2/tree/0ba97a9f34fd7eac063e6075dd7579fbf7a19620)
+[Gf_style2](https://huggingface.co/xiaolxl/Gf_style2/tree/0ba97a9f34fd7eac063e6075dd7579fbf7a19620)
+is a Stable Diffusion model for illustrations inspired by traditional Chinese
+costumes and game characters. The checkpoint includes its own VAE.
+
+## Inference
+
+Run from the repository root with the A100 CUDA 12.4 Python 3.10 image.
 
 ```bash
-bash tianyi/models/gf_style2/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/models/gf_style2/run.sh \
+    --prompt 'a scholar beside a lotus pond' --seed 42 --output /outputs/scholar.png
 ```
+
+The [configuration](config.json) uses 30 DPM++ SDE Karras steps at 768 × 768,
+guidance 5 and the negative prompt from the model card. CLIP takes the first
+75 tokens of the negative prompt. The VAE decodes in FP32.
+
+## Evaluation
 
 ```bash
-python3 evaluation/geneval/evaluate.py --model gf_style2
+python3 evaluation/geneval/evaluate.py --model gf_style2 --full
 ```
 
-The archived 100-prompt evaluation passed 77/80 single-object and 11/20 two-object prompts. Mean category accuracy was **0.75625**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts
+with CPU seeds 42–594. The score averages accuracy over six categories.
