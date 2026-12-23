@@ -1,13 +1,19 @@
-# RainierMix
+# RainierMix on A100
 
-The archived A100 run loaded the released Diffusers checkpoint in FP16 and decoded its latents in FP32. It generated 512 × 512 images with 20 PNDM steps, guidance scale 7.5 and a seeded CUDA generator. [Model release](https://huggingface.co/Hemlok/RainierMix/tree/46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9) · [Generation settings](config.json)
+[RainierMix](https://huggingface.co/Hemlok/RainierMix/tree/46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9) is a Stable Diffusion 1.5 checkpoint. It uses the penultimate CLIP layer (`clip_skip=1`), 50 DDIM steps and guidance 7.5. The UNet and text encoder run in FP16 and the VAE decodes in FP32.
 
-```bash
-bash tianyi/models/rainier_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/rainier_mix/bench.png
+## Inference
+
+The first run downloads the weights from Hugging Face. Run from the repository root to generate a 512 × 512 image.
+
+```sh
+bash tianyi/models/rainier_mix/run.sh --prompt 'A snowy mountain reflected in a lake' --seed 42 --output /outputs/example.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.6875**, with 74 of 80 single-object prompts and 9 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
-python3 evaluation/geneval/evaluate.py --model rainier_mix
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts and CPU seeds 42–594. The score averages the accuracies of the six categories.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model rainier_mix --full
 ```

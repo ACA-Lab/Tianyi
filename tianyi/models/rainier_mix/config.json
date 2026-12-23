@@ -24,9 +24,11 @@
   "sampling": {
     "guidance_scale": 7.5,
     "width": 512,
-    "num_inference_steps": 20,
+    "num_inference_steps": 50,
     "height": 512,
     "num_images_per_prompt": 1,
-    "generator_device": "cuda:0"
+    "generator_device": "cpu",
+    "clip_skip": 1,
+    "negative_prompt": null
   }
 }
