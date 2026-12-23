@@ -28,13 +28,20 @@
   "load_options": {
     "use_safetensors": true
   },
+  "scheduler": {
+    "class": "EulerDiscreteScheduler",
+    "settings": {
+      "prediction_type": "v_prediction",
+      "rescale_betas_zero_snr": true
+    }
+  },
   "sampling": {
     "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": "",
+    "width": 832,
+    "height": 1216,
+    "num_inference_steps": 28,
+    "guidance_scale": 5,
+    "negative_prompt": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro",
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
