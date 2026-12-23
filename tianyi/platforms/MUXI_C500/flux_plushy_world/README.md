@@ -1,20 +1,25 @@
 # Plushy World FLUX on MetaX C500
 
-Plushy World is a LoRA for generating images in a plush-toy style with FLUX.1-dev. The C500 launcher shares the A100 pipeline and uses BF16 with model CPU offload. Both platforms use 512 × 512 output, 20 FlowMatch Euler steps, guidance 3.5, and a 256-token text limit. C500 uses MACA's A100-compatible CUDA generator. [Published adapter](https://huggingface.co/alvdansen/plushy-world-flux/tree/1c55f0319860d5ee982c34a79834fc3dc7ac02be)
+[Plushy World FLUX](https://huggingface.co/alvdansen/plushy-world-flux) is a LoRA for generating
+plush toys with FLUX.1-dev. The BF16 pipeline uses CPU offload,
+20 FlowMatch Euler steps, guidance 3.5 and a 256-token limit at 512 × 512.
+The launcher adds the adapter's trigger phrase to each prompt.
 
 ## Inference
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the adapter and base weights. [C500 setup](../whitebox_cartoonizer/README.md)
+[Build the shared image](../README.md#setup) and set `MUXI_RENDER_DEVICE`
+to the assigned render node. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux_plushy_world/run.sh \
-  --prompt '3dcndylnd style, a plush rabbit sitting on a bench' \
-  --seed 42 --output /outputs/rabbit.png
+  --prompt 'a plush rabbit sitting on a bench' --seed 42 --output /outputs/flux_plushy_world/sample.png
 ```
 
 ## Evaluation
 
-Both platforms use the 100 GenEval prompts as published. Mean category accuracy was **0.83125** on C500 and **0.8375** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with CPU seeds 42–141 and scores one image per prompt.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_plushy_world
