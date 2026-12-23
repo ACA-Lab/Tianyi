@@ -13,8 +13,8 @@ bash tianyi/platforms/MLU_590/moefussion_v3/run.sh \
 
 ## GenEval
 
-The evaluator uses the first 100 prompts and seeds 42–141. Images are generated on MLU590 and scored on CPU in the same Docker image. The [GenEval](../../../../evaluation/geneval/README.md) score was **0.85000** on MLU590 and **0.88750** on A100.
+Generate one image per prompt on the MLU. The CPU scorer in the same image averages accuracy over all six [GenEval](../../../../evaluation/geneval/README.md) categories. The 553 prompts use seeds 42–594.
 
-```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model moefussion_v3
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model moefussion_v3 --full
 ```
