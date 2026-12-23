@@ -3268,11 +3268,13 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --trellis-image|--trellis-image-flash)
+    --trellis-image|--trellis-image-flash|--trellis-image-large)
         attention=sdpa
         tf32=1
         if [ "$1" = --trellis-image-flash ]; then
             attention=flash_attn
+            tf32=0
+        elif [ "$1" = --trellis-image-large ]; then
             tf32=0
         fi
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

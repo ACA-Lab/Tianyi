@@ -7538,3 +7538,7 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         lazy-loader==0.5 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/partcrafter.tgz
+
+RUN --mount=type=bind,source=trellis_image_MLU590.c,target=/tmp/trellis_image.c \
+    gcc -O3 -fPIC -shared -fopenmp -mavx2 -mfma -mf16c -ffp-contract=off \
+        /tmp/trellis_image.c -lm -o /opt/tianyi/trellis-image/structure.so

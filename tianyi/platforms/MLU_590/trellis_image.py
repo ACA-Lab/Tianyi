@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -12,7 +13,7 @@ from PIL import Image
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def reconstruct(images, output, seed=42, steps=8, *, config):
+def reconstruct(images, output, seed=42, steps=8, *, config, adapt=None):
     with Image.open(images["front"]) as source:
         image = source.convert("RGBA")
     if image.getchannel("A").getextrema() == (255, 255):
@@ -27,7 +28,7 @@ def reconstruct(images, output, seed=42, steps=8, *, config):
     pipe = TrellisImageTo3DPipeline.from_pretrained(model)
     pipe.to(torch.device("mlu"))
     sampler = {"steps": steps}
-    with torch.inference_mode():
+    with torch.inference_mode(), adapt(pipe) if adapt else nullcontext():
         mesh = pipe.run(
             image,
             seed=seed,
@@ -45,7 +46,7 @@ def reconstruct(images, output, seed=42, steps=8, *, config):
     ).export(output)
 
 
-def main(config, description, *, default_steps=8):
+def main(config, description, *, default_steps=8, adapt=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
@@ -53,5 +54,10 @@ def main(config, description, *, default_steps=8):
     parser.add_argument("--steps", type=int, default=default_steps)
     args = parser.parse_args()
     reconstruct(
-        {"front": args.image}, args.output, args.seed, args.steps, config=config
+        {"front": args.image},
+        args.output,
+        args.seed,
+        args.steps,
+        config=config,
+        adapt=adapt,
     )

@@ -13,6 +13,7 @@ PROFILES = {
     "manifold": "--trellis-image-flash",
     "michelangelo": "--michelangelo",
     "partcrafter": "--partcrafter",
+    "trellis_image_large": "--trellis-image-large",
     "trellis_normal": "--trellis-image-flash",
     "triposg": "--triposg",
 }
