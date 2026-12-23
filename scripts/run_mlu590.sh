@@ -11,6 +11,13 @@ runtime=()
 network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
+    --actionmesh)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e FAST=0
+            -e PYTHONPATH=/workspace:/opt/tianyi/actionmesh:/opt/tianyi/actionmesh/deps:/opt/tianyi/triposg/deps:/opt/tianyi/meshcoder/deps)
+        shift
+        ;;
     --skyreels-a1)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
