@@ -3039,10 +3039,12 @@ uses FlowMatch Euler and LoRA strength 1.0. Both platforms use the first
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model simple_vector_flux
 ```
 
-[Seawolf K9 FLUX.1 LoRA on C500](../../tianyi/platforms/MUXI_C500/seawolf_flux_k9/README.md)
-uses the 512 × 512 BF16 workflow from the aligned A100 run. GenEval
-uses the same 100 fixed prompts and seeds and reports the mean of the
-two categories present in the subset.
+### Seawolf K9 on C500
+
+The [K9 runner](../../tianyi/platforms/MUXI_C500/seawolf_flux_k9/README.md)
+uses 28 FlowMatch Euler steps at 1024 × 1024 with guidance 3.5 and FP32
+VAE decoding. GenEval pairs the first 100 prompts with CPU seeds 42–141
+and reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seawolf_flux_k9
