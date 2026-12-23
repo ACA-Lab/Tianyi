@@ -1,14 +1,14 @@
-"""Run Pixel Art XL on a CUDA GPU."""
+"""Run Pixel Art XL with the SDXL 0.9 VAE."""
 
+from functools import partial
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.sdxl_lora import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
-
-def main():
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
-
-
 if __name__ == "__main__":
-    main()
+    run_cli(
+        partial(load_pipeline, add_watermarker=False),
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
