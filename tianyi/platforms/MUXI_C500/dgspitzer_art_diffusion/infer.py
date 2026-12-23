@@ -1,6 +1,18 @@
-"""Run the shared model inference on MetaX C500."""
+"""Generate images with DGSpitzer Art Diffusion on MetaX C500."""
 
-from tianyi.models.dgspitzer_art_diffusion.infer import main
+from pathlib import Path
+
+from diffusers import EulerAncestralDiscreteScheduler
+
+from tianyi.models.stable_diffusion import load_pipeline as load_sd
+from tianyi.models.text_to_image import run_cli
+
+
+def load_pipeline(config):
+    pipe = load_sd(config)
+    pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+    return pipe
+
 
 if __name__ == "__main__":
-    main()
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
