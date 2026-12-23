@@ -1,13 +1,26 @@
-# XLabs FLUX Anime LoRA
+# XLabs Anime LoRA on A100
 
-The A100 run uses FLUX.1-dev in BF16 with model CPU offload and generates 512 × 512 images in 20 steps at guidance scale 3.5. [Published adapter](https://huggingface.co/XLabs-AI/flux-lora-collection/tree/9ddb42ad970b5d31f50ac02d223adea81413ba4c) · [Inference settings](config.json)
+[XLabs Anime](https://huggingface.co/XLabs-AI/flux-lora-collection/tree/9ddb42ad970b5d31f50ac02d223adea81413ba4c)
+adds anime styling to FLUX.1-dev. This [preset](config.json) follows the
+[XLabs example](https://github.com/XLabs-AI/x-flux/blob/47495425dbed499be1e8e5a6e52628b07349cba2/README.md#lora-1)
+with the BF16 base and `anime_lora.safetensors`. The sampler appends `, anime` to the prompt.
 
-\`\`\`bash
-bash tianyi/models/xlabs_flux_lora_anime/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_lora_anime/bench.png
-\`\`\`
+## Inference
 
-The 100-prompt GenEval run scored **0.91875**, with 79 of 80 single-object prompts and 17 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+Run from the repository root. The launcher downloads the base model from ModelScope
+and the adapter from Hugging Face.
 
-\`\`\`bash
+```sh
+bash tianyi/models/xlabs_flux_lora_anime/run.sh \
+    --prompt 'A corgi in a house made of sushi' --seed 42 --output /outputs/corgi.png
+```
+
+## GenEval
+
+```sh
 python3 evaluation/geneval/evaluate.py --model xlabs_flux_lora_anime
-\`\`\`
+```
+
+[GenEval](../../../evaluation/geneval/README.md) uses 100 prompts and seeds 42–141.
+Both platforms use the XLabs LoRA weight 0.9 and generate 1024 × 1024 images in 25 steps
+with guidance 4. The sampler starts classifier-free guidance at step index 5 with scale 3.5.
