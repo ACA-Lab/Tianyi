@@ -99,10 +99,8 @@ def load_embedded_single_file(
     )
 
 
-def load_sd15_single_file(config, *, scheduler_class=PNDMScheduler, upcast_vae=True):
-    """Use the original SD 1.5 Diffusers configuration with a merged checkpoint."""
-    checkpoint = hf_hub_download(**config["checkpoint"])
-    base = snapshot_download(
+def sd15_config_directory():
+    return snapshot_download(
         "stable-diffusion-v1-5/stable-diffusion-v1-5",
         revision="451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
         allow_patterns=[
@@ -113,10 +111,20 @@ def load_sd15_single_file(config, *, scheduler_class=PNDMScheduler, upcast_vae=T
             "feature_extractor/*.json",
         ],
     )
+
+
+def load_sd15_single_file(
+    config, *, scheduler_class=PNDMScheduler, upcast_vae=True, **components
+):
+    """Use the original SD 1.5 Diffusers configuration with a merged checkpoint."""
+    checkpoint = hf_hub_download(**config["checkpoint"])
+    base = sd15_config_directory()
     scheduler = scheduler_class.from_pretrained(
         base, subfolder="scheduler", **config.get("scheduler", {})
     )
-    return _load_embedded_pipeline(checkpoint, base, scheduler, upcast_vae=upcast_vae)
+    return _load_embedded_pipeline(
+        checkpoint, base, scheduler, upcast_vae=upcast_vae, **components
+    )
 
 
 def _load_embedded_pipeline(
