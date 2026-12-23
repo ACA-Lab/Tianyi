@@ -4312,11 +4312,12 @@ prompt metadata.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_flux_vintage_ads
 ```
 
-### FLUX Claude Monet LoRA on MetaX C500
+### FLUX Claude Monet on C500
 
-The [C500 launcher](../../tianyi/platforms/MUXI_C500/openfree_flux_claude_monet/README.md)
-generates one 512 × 512 image per prompt with seeds 42–141. The CPU detector
-scores the first 100 GenEval prompts.
+The [claude monet runner](../../tianyi/platforms/MUXI_C500/openfree_flux_claude_monet/README.md)
+generates 1024 × 1024 images in 28 steps with CPU seeds 42–141.
+GenEval appends `claude monet` to each of the first 100 prompts and scores the
+images against the original object descriptions.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_claude_monet
