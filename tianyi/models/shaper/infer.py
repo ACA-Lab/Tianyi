@@ -14,6 +14,13 @@ REVISION = "a7ffd10934ba5057c521208651c1a11446ad6f30"
 UPSTREAM = Path("/opt/tianyi/shaper/infer_shape.py")
 
 
+def initial_noise(shape, device):
+    import torch
+
+    generator = torch.Generator(device=device).manual_seed(613)
+    return torch.randn(shape, generator=generator, device=device, dtype=torch.float32)
+
+
 def reconstruct(sample, output_dir, preset):
     checkpoints = Path(
         snapshot_download(

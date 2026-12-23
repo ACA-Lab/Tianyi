@@ -8,6 +8,14 @@
  from model.flow_matching.shaper_denoiser import ShapeRDenoiser
  from model.text.hf_embedder import TextFeatureExtractor
  from model.vae3d.autoencoder import MichelangeloLikeAutoencoderWrapper
+@@ -52,0 +52,7 @@
++    import random
++
++    random.seed(613)
++    np.random.seed(613)
++    torch.manual_seed(613)
++    torch.backends.cuda.matmul.allow_tf32 = False
++    torch.backends.cudnn.allow_tf32 = False
 @@ -99,10 +98,6 @@
      args = parser.parse_args()
 
@@ -65,3 +73,10 @@
          is_clip=True,
          max_length=77,
          torch_dtype=torch.bfloat16,
+--- a/model/flow_matching/shaper_denoiser.py
++++ b/model/flow_matching/shaper_denoiser.py
+@@ -201 +201,3 @@
+-            x_0 = torch.randn(
++            from tianyi.models.shaper.infer import initial_noise
++
++            x_0 = initial_noise(

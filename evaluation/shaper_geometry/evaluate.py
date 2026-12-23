@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -24,8 +25,14 @@ def main():
             DATASET, SAMPLE + ".pkl", repo_type="dataset", revision=REVISION
         )
     )
+    if (
+        hashlib.sha256(sample.read_bytes()).hexdigest()
+        != "c5aac7d0dcfd5b4b75260fb0b41819fc6028796e713c7bb7c2493b68de20c4cd"
+    ):
+        raise ValueError("Unexpected ShapeR reference pickle")
     reconstruct(sample, args.output_dir, "balance")
     metrics = score(args.output_dir / f"{SAMPLE}.glb", sample)
+    metrics["generation_seed"] = 613
     report = json.dumps(metrics, indent=2)
     (args.output_dir / "metrics.json").write_text(report + "\n", encoding="utf-8")
     print(report)
