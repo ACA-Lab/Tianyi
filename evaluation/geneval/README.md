@@ -4296,6 +4296,18 @@ was 0.10625.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kipaki_egyptian_scifi
 ```
 
+### AnimeScreenCap on MetaX C500
+
+Follow the [AnimeScreenCap setup](../../tianyi/platforms/MUXI_C500/anime_screencap/README.md#inference)
+to prepare the rounding tables. The evaluator uses the first 100 GenEval
+prompts verbatim, as in the A100 run. It generates one 512 × 512 image per
+prompt in FP16 with 50 DDIM steps, guidance 7.5 and CPU seeds 42–141.
+The CPU evaluator averages the single-object and two-object accuracies.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_screencap
+```
+
 ### ChemPunk on MetaX C500
 
 [ChemPunk](../../tianyi/platforms/MUXI_C500/chem_punk/README.md)

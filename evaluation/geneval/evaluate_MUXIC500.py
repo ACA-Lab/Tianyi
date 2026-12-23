@@ -393,6 +393,7 @@ def main():
             "kipaki_egyptian_scifi",
             "ldm_text2im_large_256",
             "candy_punk",
+            "anime_screencap",
             "chem_punk",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
@@ -1019,6 +1020,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     if model in (
         "a_certain_thing",
+        "anime_screencap",
         "all_in_one_pixel_model",
         "enna_sketch_style",
         "el_dorado",
