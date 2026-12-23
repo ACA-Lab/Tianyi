@@ -1,10 +1,23 @@
-# JujoHotaru Comic 1 eye LoRA
+# JujoHotaru Comic 1 on A100
 
-Apply [Comic 1 Type 1](https://huggingface.co/JujoHotaru/lora/tree/43dc6309b7d79357b80f72c37a38f7be6d557415) to the [SD 1.5 Diffusers base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc). The A100 run uses LoRA weight 1.0, 50 PNDM steps, CFG 7.5 and 512 × 512 images.
+[Comic 1](https://huggingface.co/JujoHotaru/lora/tree/43dc6309b7d79357b80f72c37a38f7be6d557415)
+is a Stable Diffusion 1.5 LoRA for manga-style eyes.
+
+## Inference
+
+The launcher downloads [SD 1.5](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
+and the adapter on the first run. It uses LoRA weight 1.0, 50 PNDM steps,
+guidance 7.5 and FP32 VAE decoding at 512 × 512.
 
 ```sh
-bash tianyi/models/jujohotaru_comic_eye/run.sh --prompt 'anime portrait with comic >_< eyes' --seed 42 --output /outputs/comic.png
-python3 evaluation/geneval/evaluate.py --model jujohotaru_comic_eye
+bash tianyi/models/jujohotaru_comic_eye/run.sh --prompt 'a comic portrait with expressive eyes' --seed 42 --output /outputs/comic.png
 ```
 
-The [GenEval100 evaluation](../../../evaluation/geneval/) scored **0.6375**: 78/80 single-object prompts and 6/20 two-object prompts.
+## Evaluation
+
+Use `--full` for all 553 [GenEval](../../../evaluation/geneval/README.md) prompts and seeds 42–594.
+The score is the mean accuracy across six categories.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model jujohotaru_comic_eye --full
+```
