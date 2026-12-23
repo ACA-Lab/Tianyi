@@ -1,6 +1,8 @@
 # Proteus v0.4 on MLU590
 
-[Proteus v0.4](https://huggingface.co/dataautogpt3/ProteusV0.4) is an SDXL text-to-image model. The runner downloads the original FP16 pipeline weights from Hugging Face and uses the [A100 negative prompt and sampling settings](../../../models/proteus_v0_4/config.json). At 1024 × 1024, the 20 KDPM2 ancestral steps take 39 UNet calls with guidance 4.
+[Proteus v0.4](https://huggingface.co/dataautogpt3/ProteusV0.4/tree/0dfa4101db540e7a4b2b6ba6f87d8d7219e84513) is an SDXL fine-tune for text-to-image generation.
+The [author's preset](../../../models/proteus_v0_4/config.json) uses 20 KDPM2 ancestral steps, guidance 4
+and the [FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/207b116dae70ace3637169f1ddd2434b91b3a8cd) at 1024 × 1024.
 
 ## Inference
 

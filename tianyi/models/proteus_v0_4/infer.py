@@ -1,14 +1,9 @@
-"""Run Proteus v0.4 on a CUDA GPU."""
+"""Run the Proteus v0.4 Diffusers example on A100."""
 
 from pathlib import Path
 
-from tianyi.models.stable_diffusion_xl import load_pipeline
+from tianyi.models.proteus_v0_2.infer import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
-
-def main():
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
-
-
 if __name__ == "__main__":
-    main()
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

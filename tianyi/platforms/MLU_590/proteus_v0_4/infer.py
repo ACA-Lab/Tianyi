@@ -13,7 +13,7 @@ from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
 
 def load_pipeline(config):
     prepare_runtime()
-    from tianyi.models.stable_diffusion_xl import load_pipeline as load_sdxl
+    from tianyi.models.proteus_v0_2.infer import load_pipeline as load_sdxl
     from tianyi.platforms.MLU_590.proteus_v0_4.schedule import Scheduler
 
     pipe = load_sdxl(config, device="mlu:0")
