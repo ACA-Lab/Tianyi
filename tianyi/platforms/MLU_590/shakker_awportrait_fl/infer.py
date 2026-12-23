@@ -16,7 +16,6 @@ def load_pipeline(config):
 
     import torch_mlu  # noqa: F401
 
-    # Transformers casts T5 states back to FP16 before scaling by the norm weight.
     sys.modules["apex.normalization"] = None
 
     from tianyi.models.shakker_awportrait_fl.infer import load_pipeline as load_flux
