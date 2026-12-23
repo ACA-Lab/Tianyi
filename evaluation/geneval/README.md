@@ -5891,3 +5891,18 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model spo_sdxl_4k_10ep
 The C500 run matched 60 of 80 single-object prompts and 3 of 20
 two-object prompts. The mean of the two category accuracies was **0.4500**.
 The [A100 run](../../tianyi/models/spo_sdxl_4k_10ep/README.md) scored **0.4625**.
+
+## Shakker FLUX Union Pro 2.0 on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/shakker_flux_union_pro_2/README.md#inference).
+The first 100 GenEval prompts use seeds 42–141 and the same 512 × 768
+Canny condition. The pipeline runs 30 steps at guidance 3.5, with
+ControlNet strength 0.7 for the first 80% of the steps.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_union_pro_2
+```
+
+The CPU detector accepted 6 of 80 single-object images and 0 of 20
+two-object images. The category mean was **0.0375**, matching the
+[A100 evaluation](../../tianyi/models/shakker_flux_union_pro_2/README.md).
