@@ -1,21 +1,24 @@
 # Pixel Art XL on MetaX C500
 
-[Pixel Art XL](https://huggingface.co/nerijs/pixel-art-xl) is a LoRA for generating pixel art with [SDXL Base 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0). The first run downloads the base model from ModelScope and the adapter from Hugging Face.
+[Pixel Art XL](https://huggingface.co/nerijs/pixel-art-xl) is a LoRA for
+pixel art. The pinned [SDXL Base 1.0 release](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b)
+includes the 0.9 VAE recommended by the author.
 
 ## Inference
 
-[Build the shared C500 image and select a card](../README.md#setup). Run from the repository root.
+Follow the [C500 setup](../README.md#setup). The runner downloads both
+checkpoints from Hugging Face. It generates a 1024 × 1024 image with LoRA
+strength 1, 50 Euler steps and guidance 7.5.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/pixel_art_xl/run.sh \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+  --prompt 'a red bicycle' --seed 42 --output /outputs/bicycle.png
 ```
-
-Both platforms use FP16 weights, LoRA scale 1, 512 × 512 images, 50 Euler steps, guidance 7.5 and a CPU generator.
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) scores the first 100 prompts with seeds 42–141. The overall score averages single-object and two-object accuracy. Both platforms scored **0.125**.
+[GenEval](../../../../evaluation/geneval/README.md#pixel-art-xl-on-metax-c500)
+scores the first 100 prompts at full resolution with CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_art_xl
