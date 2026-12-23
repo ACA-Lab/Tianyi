@@ -5968,6 +5968,18 @@ RUN --mount=type=bind,source=wan-dancer-inference.patch,target=/tmp/wan-dancer-i
         joblib==1.5.3 threadpoolctl==3.6.0 einops==0.8.1 sentencepiece==0.2.0 decord==0.6.0 \
         addict==2.4.0 yapf==0.43.0 tomli==2.2.1 opencv-python-headless==4.10.0.84 ftfy==6.3.1 wcwidth==0.2.13
 
+ARG STEPVIDEO_T2V_REVISION=675e08c0dd08aaf60b4da1a2ce57e9bd0d8af31c
+RUN --mount=type=bind,source=stepvideo-t2v-a100.patch,target=/tmp/stepvideo-t2v-a100.patch \
+    --mount=type=bind,source=stepvideo-t2v-muxic500.patch,target=/tmp/stepvideo-t2v-muxic500.patch \
+    root=/opt/tianyi/stepvideo-t2v \
+    && source="Step-Video-T2V-$STEPVIDEO_T2V_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stepfun-ai/Step-Video-T2V/tar.gz/$STEPVIDEO_T2V_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/api" "$source/stepvideo" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-t2v-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-t2v-muxic500.patch \
+    && truncate -s 0 "$root/stepvideo/text_encoder/__init__.py"
+
 ARG STEPVIDEO_TI2V_REVISION=27f252d14eece208fcf3d13b5faf3e048047046f
 RUN --mount=type=bind,source=stepvideo-ti2v-a100.patch,target=/tmp/stepvideo-ti2v-a100.patch \
     --mount=type=bind,source=stepvideo-ti2v-muxic500.patch,target=/tmp/stepvideo-ti2v-muxic500.patch \

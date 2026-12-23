@@ -2136,3 +2136,14 @@ scores the clips on C500 and averages all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_origami_lora
 ```
+
+### StepVideo T2V on MetaX C500
+
+Complete the [StepVideo setup](../../tianyi/platforms/MUXI_C500/stepvideo_t2v/README.md#inference)
+and run the following command from the repository root. The evaluator
+generates 15 clips on one C500, checks for 34 frames per clip and scores
+all 16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model stepvideo_t2v
+```

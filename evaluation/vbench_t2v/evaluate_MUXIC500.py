@@ -161,6 +161,7 @@ FRAMES = {
     "longlive_rag": 93,
     "longlive2_5b": 29,
     "shotstream": 81,
+    "stepvideo_t2v": 34,
     "open_sora_plan_v13": 33,
     "opensora_v2": 129,
     "openvid_stdit": 16,
@@ -537,6 +538,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "sana_video_2b_480p",
         "longlive2_5b",
         "shotstream",
+        "stepvideo_t2v",
         "scaled_ltxv_fp16",
         "self_forcing_dmd",
         "show_1_base",
@@ -606,6 +608,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_doom_fps",
         "remade_fire",
         "zai_cogvideox_15_5b",
+        "stepvideo_t2v",
     }:
         config = ROOT / "tianyi/models" / model / "config.json"
         options = json.loads(config.read_text())
@@ -638,6 +641,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "longcat_video",
             "ltx_video_097_dev",
             "scrappy_pixar_toon",
+            "stepvideo_t2v",
             "ltx23_soft_enhance",
             "sulphur_2_distilled_fp8",
         }:
@@ -710,6 +714,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "sana_video_2b_480p",
         "animegen_t2v",
         "tuneavideo_redshift_man_skiing",
+        "stepvideo_t2v",
         "vantage_ltx2_dev_q4",
         "turbowan21_14b_480p",
         "turbowan21_14b_720p",

@@ -1,0 +1,36 @@
+--- a/api/call_remote_server.py
++++ b/api/call_remote_server.py
+@@ -91,0 +92,2 @@
++        from tianyi.platforms.MUXI_C500.stepvideo_t2v.text_encoder import setup
++        setup(self.text_encoder)
+--- a/stepvideo/modules/model.py
++++ b/stepvideo/modules/model.py
+@@ -18 +18 @@
+-from xfuser.model_executor.models.customized.step_video_t2v.blocks import StepVideoTransformerBlock, PatchEmbed
++from stepvideo.modules.blocks import StepVideoTransformerBlock, PatchEmbed
+@@ -21 +20,0 @@
+-from stepvideo.parallel import parallel_forward
+@@ -23,4 +22 @@
+-from xfuser.model_executor.models.customized.step_video_t2v.normalization import (
+-        PixArtAlphaTextProjection,
+-        AdaLayerNormSingle
+-    )
++from stepvideo.modules.normalization import PixArtAlphaTextProjection, AdaLayerNormSingle
+@@ -73 +69 @@
+-                    attention_type=attention_type
++                    attention_type="torch"
+@@ -101 +97 @@
+-        self.parallel = attention_type=='parallel'
++        self.parallel = False
+@@ -117 +112,0 @@
+-    @parallel_forward
+--- a/stepvideo/modules/rope.py
++++ b/stepvideo/modules/rope.py
+@@ -2 +1,0 @@
+-from stepvideo.parallel import get_sequence_parallel_world_size, get_sequence_parallel_rank
+@@ -80,4 +79 @@
+-            if parallel:
+-                mesh = torch.chunk(mesh_grid[:, :, i], get_sequence_parallel_world_size(),dim=1)[get_sequence_parallel_rank()].clone()
+-            else:
+-                mesh = mesh_grid[:, :, i].clone()
++            mesh = mesh_grid[:, :, i].clone()
