@@ -30,16 +30,15 @@
     }
   },
   "sampling": {
-    "height": 512,
-    "width": 512,
-    "num_frames": 16,
-    "num_inference_steps": 30,
-    "guidance_scale": 7.5,
-    "negative_prompt": "",
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "num_inference_steps": 3,
+    "guidance_scale": 1.0,
     "output_type": "pt"
   },
-  "fps": 8,
-  "vbench_decoded_frames": 17,
+  "fps": 16,
+  "vbench_decoded_frames": 81,
   "vbench_sample_count": 50,
   "vbench_background_frame_batch": 1
 }
