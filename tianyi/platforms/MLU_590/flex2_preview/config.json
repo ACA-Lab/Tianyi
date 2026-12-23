@@ -1,1 +1,3 @@
-{"geneval_device": "cpu"}
+{
+  "imgedit_slow_processor": true
+}

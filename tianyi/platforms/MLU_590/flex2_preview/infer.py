@@ -1,10 +1,16 @@
-"""Generate with the Flex.2 ComfyUI graph on MLU590."""
+"""Inpaint an image with Flex.2 Preview on MLU590."""
 
+import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import List, get_args, get_origin, get_type_hints
 
-from tianyi.models.flex2_preview.infer import main
+from tianyi.models.flex2_preview.infer import generate_image, load_pipeline
+from tianyi.models.flex2_preview_inpaint.infer import stage_inputs
+from tianyi.models.image_to_image import read_requests
+
+MODEL = Path(__file__).resolve().parents[3] / "models/flex2_preview_inpaint"
 
 
 def configure_device():
@@ -28,5 +34,28 @@ def configure_device():
     torch.library.infer_schema = infer_list_schema
 
 
+def main():
+    requests = read_requests(__doc__)
+    config = json.loads((MODEL / "config.json").read_text())
+    with TemporaryDirectory(prefix="flex2-") as temporary:
+        work = Path(temporary)
+        pipeline = load_pipeline(
+            config,
+            directory=work,
+            comfy_root=Path("/opt/tianyi/flex2-preview/comfy"),
+            configure_device=configure_device,
+            workflow=MODEL / "workflow.json",
+        )
+        _, graph, _ = pipeline
+        for index, request in enumerate(requests):
+            source, mask = stage_inputs(work / "input", request, index)
+            graph["11"]["inputs"]["image"] = source
+            graph["12"]["inputs"]["image"] = mask
+            result = generate_image(pipeline, request["prompt"], seed=request["seed"])
+            output = Path(request["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            result.save(output)
+
+
 if __name__ == "__main__":
-    main(Path("/opt/tianyi/flex2-preview/comfy"), configure_device)
+    main()

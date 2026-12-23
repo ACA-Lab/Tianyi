@@ -27,7 +27,9 @@ class LocalServer:
         pass
 
 
-def load_pipeline(config, *, directory, comfy_root, configure_device):
+def load_pipeline(
+    config, *, directory, comfy_root, configure_device, workflow=ROOT / "workflow.json"
+):
     prepare_workspace(directory, config["models"])
     sys.path.insert(0, str(comfy_root))
     from comfy.cli_args import args
@@ -46,7 +48,7 @@ def load_pipeline(config, *, directory, comfy_root, configure_device):
     sys.modules[spec.name] = plugin
     spec.loader.exec_module(plugin)
     nodes.NODE_CLASS_MAPPINGS.update(plugin.NODE_CLASS_MAPPINGS)
-    graph = json.loads((ROOT / "workflow.json").read_text())
+    graph = json.loads(workflow.read_text())
     executor = execution.PromptExecutor(
         LocalServer(), cache_args={"lru": 0, "ram": 16.0, "ram_inactive": 0.0}
     )
