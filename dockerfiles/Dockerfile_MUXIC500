@@ -81,6 +81,13 @@ RUN export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
     && mxcc -x maca -offload-arch xcore1000 --maca-path=/opt/maca -O3 -fPIC -shared \
         -Xclang -ffp-contract=off /tmp/photomaker.cpp -o /tmp/operators.so
 
+FROM llama_metax_build AS i1_build
+
+COPY i1-muxic500.cpp /tmp/i1.cpp
+RUN export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
+    && mxcc -x maca -offload-arch xcore1000 --maca-path=/opt/maca -O3 -fPIC -shared \
+        -Xclang -ffp-contract=off /tmp/i1.cpp -L/opt/maca/lib -lmcruntime -o /tmp/ops.so
+
 FROM llama_metax_build AS bonsai_mlx_build
 
 COPY bonsai-mlx-muxic500/ /tmp/bonsai-mlx/
@@ -6227,3 +6234,13 @@ RUN root=/opt/tianyi/animegamer \
         pytorch-lightning==2.3.3 torchmetrics==1.4.3 lightning-utilities==0.11.9 ftfy==6.3.1 \
         webdataset==0.2.100 portalocker==2.10.1 iopath==0.1.10 imageio-ffmpeg==0.8.2 \
     && rm /tmp/animegamer-inference.patch /tmp/animegamer-muxic500.patch
+
+COPY --from=i1_build /tmp/ops.so /opt/tianyi/i1/ops.so
+COPY i1-muxic500.patch /tmp/
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/i1-sources.env \
+    . /tmp/i1-sources.env \
+    && root=/opt/tianyi/i1 \
+    && source="https://raw.githubusercontent.com/zlab-princeton/i1/$I1_SOURCE_REVISION" \
+    && curl -fsSL "$source/torch_inference/generate.py" -o "$root/i1_generate.py" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/i1-muxic500.patch

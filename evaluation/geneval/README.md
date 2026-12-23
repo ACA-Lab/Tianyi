@@ -5191,6 +5191,17 @@ final 1024 × 1024 image for each of the first 100 prompts with seeds 42–141.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 ```
 
+### i1-3B on MetaX C500
+
+Prepare the [i1 rounding tables](../../tianyi/platforms/MUXI_C500/i1_3b/README.md#inference).
+GenEval uses the first 100 prompts without rewriting, seeds 42–141 and
+one 1024 × 1024 image per prompt. The detector runs on CPU.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model i1_3b
+```
+
 ### XLabs FLUX ControlNet Canny v2 on MetaX C500
 
 Follow the [Canny v2 setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_canny_v2/README.md#inference).
