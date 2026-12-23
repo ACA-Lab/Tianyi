@@ -329,6 +329,19 @@ For an A100 comparison, temporarily set `"vbench_score_device": "cpu"`,
 in the [A100 configuration](../../tianyi/models/zai_cogvideox_5b/config.json),
 then run `python3 -m evaluation.vbench_t2v.evaluate --model zai_cogvideox_5b`.
 
+### TransPixar on C500
+
+Follow the [TransPixar setup](../../tianyi/platforms/MUXI_C500/transpixar/README.md#inference)
+to prepare `outputs/photomaker.npz`. For seeds 42–56, the evaluator generates
+15 pairs of 49-frame RGB and alpha videos. VBench scores the premultiplied
+RGB clips on CPU across all 16 dimensions. The alpha mattes remain under
+`videos/native_alpha/` in the output directory.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model transpixar
+```
+
 ### CogVideoX1.5-5B on C500
 
 Capture the 15 BF16 initial noise tensors on A100 and copy the resulting

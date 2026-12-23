@@ -6268,3 +6268,14 @@ RUN --mount=type=bind,source=tooncomposer-a100.patch,target=/tmp/tooncomposer.pa
     && sed -i 's/, lightning,/,/; s/lightning.LightningModule/torch.nn.Module/' "$root/tooncomposer.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffsynth==1.1.7 modelscope==1.31.0 ftfy==6.3.1 wcwidth==0.2.13 imageio-ffmpeg==0.5.1
+
+ARG TRANSPIXAR_REVISION=a704f8037f5ceb93770eb432f9db847ad5a49c27
+RUN root=/opt/tianyi/transpixar \
+    && mkdir -p "$root" \
+    && source="TransPixeler-$TRANSPIXAR_REVISION" \
+    && curl -fsSL "https://codeload.github.com/wileewang/TransPixeler/tar.gz/$TRANSPIXAR_REVISION" -o /tmp/transpixar.tgz \
+    && tar -xzf /tmp/transpixar.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE.md" "$source/CogVideoX/pipeline_rgba.py" "$source/CogVideoX/rgba_utils.py" \
+    && rm /tmp/transpixar.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        peft==0.17.1 imageio==2.37.0 imageio-ffmpeg==0.6.0

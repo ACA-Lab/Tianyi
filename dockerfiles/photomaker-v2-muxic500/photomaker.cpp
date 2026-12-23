@@ -91,10 +91,11 @@ __device__ inline float qk(const float *q, const float *kt, int M, int i) {
   }
   return s;
 }
+template <int Width = 128>
 __device__ inline float pv(float s, const float *a, const float *v, int n,
                            int d) {
 #pragma unroll 1
-  for (int j = 0; j < 128; j += 8) {
+  for (int j = 0; j < Width; j += 8) {
     float b[8];
 #pragma unroll
     for (int u = 0; u < 8; u++) b[u] = j + u < n ? v[(j + u) * 64 + d] : 0.f;
@@ -266,5 +267,56 @@ extern "C" int vision(int B, const float *Q, const float *K, const float *V,
                       float *Z, const float *tab, const int *ld,
                       const signed char *sd, mcStream_t stream) {
   vision257<<<B * 257, 64, 0, stream>>>(Q, K, V, Z, tab, ld, sd);
+  return int(mcGetLastError());
+}
+
+// TransPixar uses BF16 probabilities and adds one to the keys before limit.
+__device__ inline float bfround(float x) {
+  unsigned i = __float_as_int(x);
+  return __int_as_float((i + 32767 + ((i >> 16) & 1)) & 0xffff0000);
+}
+__device__ inline float part(const float *a, int t) {
+  float s = 0;
+  for (int u = 0; u < 8; u++) s += a[(u / 2) * 8 + t * 2 + u % 2];
+  return s;
+}
+__device__ inline float den(float d, const float *s) {
+  for (int i = 0; i < 8; i += 4) d += (s[i] + s[i + 1]) + (s[i + 2] + s[i + 3]);
+  return d;
+}
+__global__ void rgba(int R, int M, int limit, const float *Q, const float *K,
+                     const float *V, float *Z, const float *tab) {
+  constexpr float log2e = 1.4426950408889634f;
+  int r = blockIdx.x, b = r / R, t = threadIdx.x;
+  __shared__ float a[64], red[64], s[8];
+  float z = 0, ma = -INFINITY, d = 0;
+  for (int j = 0; j < M; j += 64) {
+    float x =
+        qk(Q + r * 64, K + b * M * 64, M, j + t) * .125f + float(j + t < limit);
+    red[t] = x;
+    __syncthreads();
+    for (int w = 32; w; w >>= 1) {
+      if (t < w) red[t] = fmaxf(red[t], red[t + w]);
+      __syncthreads();
+    }
+    float old = ma;
+    ma = fmaxf(ma, red[0]);
+    float alpha = ex(old * log2e - ma * log2e, tab);
+    a[t] = x = ex(x * log2e - ma * log2e, tab);
+    __syncthreads();
+    if (t < 8) s[t] = part(a + 32 * (t >> 2), t & 3);
+    __syncthreads();
+    d = den(d * alpha, s);
+    a[t] = bfround(x);
+    __syncthreads();
+    z = pv<64>(z * alpha, a, V + (b * M + j) * 64, M - j, t);
+    __syncthreads();
+  }
+  Z[r * 64 + t] = z * __fdiv_rn(1.f, d);
+}
+extern "C" int rgba_attention(int B, int R, int M, int limit, const float *Q,
+                              const float *K, const float *V, float *Z,
+                              const float *tab, mcStream_t stream) {
+  rgba<<<B * R, 64, 0, stream>>>(R, M, limit, Q, K, V, Z, tab);
   return int(mcGetLastError());
 }
