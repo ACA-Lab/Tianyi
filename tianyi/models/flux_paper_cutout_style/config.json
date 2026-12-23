@@ -1,16 +1,18 @@
 {
   "base": "flux_1_dev",
   "sampling": {
-    "generator_device": "cuda:0",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 20,
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
     "guidance_scale": 3.5,
-    "max_sequence_length": 256
+    "max_sequence_length": 512,
+    "num_images_per_prompt": 1
   },
   "lora": {
     "repo_id": "Norod78/Flux_1_Dev_LoRA_Paper-Cutout-Style",
     "revision": "5cdd7ac47ad1b99f705ac2a03a39d480d34abb5d",
     "filename": "Flux_1_Dev_LoRA_Paper-Cutout-Style.safetensors"
-  }
+  },
+  "geneval_prompt_suffix": ", Paper Cutout Style"
 }
