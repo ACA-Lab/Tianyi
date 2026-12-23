@@ -16,8 +16,6 @@
     "tokenizer_2/vocab.json",
     "unet/config.json",
     "unet/diffusion_pytorch_model.bin",
-    "vae/config.json",
-    "vae/diffusion_pytorch_model.bin",
     "text_encoder/config.json",
     "text_encoder/pytorch_model.bin",
     "text_encoder_2/config.json",
@@ -42,5 +40,13 @@
   "scheduler": {
     "class": "KDPM2AncestralDiscreteScheduler",
     "settings": {}
+  },
+  "vae": {
+    "repo_id": "madebyollin/sdxl-vae-fp16-fix",
+    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
   }
 }
