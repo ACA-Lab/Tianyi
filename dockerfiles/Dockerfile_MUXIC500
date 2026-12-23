@@ -6256,3 +6256,15 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/i1-sources.env \
     && curl -fsSL "$source/torch_inference/generate.py" -o "$root/i1_generate.py" \
     && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/i1-muxic500.patch
+
+ARG TOONCOMPOSER_REVISION=53dc3df95eca4f6a2e3e4c9dea0160a339b12f1c
+RUN --mount=type=bind,source=tooncomposer-a100.patch,target=/tmp/tooncomposer.patch \
+    root=/opt/tianyi/tooncomposer && mkdir -p "$root" \
+    && source="ToonComposer-$TOONCOMPOSER_REVISION" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/ToonComposer/tar.gz/$TOONCOMPOSER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/tooncomposer.py" "$source/model" "$source/pipeline" "$source/scheduler" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tooncomposer.patch \
+    && sed -i 's/, lightning,/,/; s/lightning.LightningModule/torch.nn.Module/' "$root/tooncomposer.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffsynth==1.1.7 modelscope==1.31.0 ftfy==6.3.1 wcwidth==0.2.13 imageio-ffmpeg==0.5.1
