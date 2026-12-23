@@ -24,11 +24,11 @@
   },
   "sampling": {
     "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": "",
+    "width": 704,
+    "height": 704,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, bad feet",
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
