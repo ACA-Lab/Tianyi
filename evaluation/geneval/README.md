@@ -4550,7 +4550,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro_single
 
 ### FLUX Dreamscape on MetaX C500
 
-Generate one image per prompt with [Dreamscape](../../tianyi/platforms/MUXI_C500/flux_dreamscape/README.md) and device seeds 42 through 141. On C500 the CPU detector accepted 78 of 80 single-object images and 13 of 20 two-object images, giving a mean category accuracy of 0.81250.
+[FLUX Dreamscape on C500](../../tianyi/platforms/MUXI_C500/flux_dreamscape/README.md) uses CPU seeds 42–141 for the first 100 prompts, 20 steps, guidance 3.5 and a 512-token limit.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dreamscape
