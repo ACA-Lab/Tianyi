@@ -3041,9 +3041,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 \
 ```
 
 [SvenN SDXL Emoji on C500](../../tianyi/platforms/MUXI_C500/svenn_sdxl_emoji/README.md)
-replaces the opening `a photo of` with `An <s0><s1> emoji of` for generation.
-GenEval scores the images against the original metadata. The A100 reference
-with the trigger and LoRA strength 0.8 scored **0.625**.
+uses the UNet adapter at strength 0.8, the first 100 prompts and CPU seeds
+42–141. Each image uses 50 Euler steps and guidance 7.5 at 512 × 512.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model svenn_sdxl_emoji
