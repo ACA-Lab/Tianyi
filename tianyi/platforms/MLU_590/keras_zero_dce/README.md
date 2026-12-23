@@ -13,10 +13,14 @@ bash tianyi/platforms/MLU_590/keras_zero_dce/run.sh --image /outputs/low.png --o
 
 ## Evaluation
 
+[TIMIR v1](../../../../evaluation/timir_lowlight/README.md) uses 50 low-light
+photographs at their original resolution. ImgEdit Judge compares each result
+with its input. The final score is the mean rating divided by five.
+
 ```sh
-python3 evaluation/lol_eval15/evaluate_MLU590.py --model keras_zero_dce
+python3 evaluation/timir_lowlight/evaluate_MLU590.py --model keras_zero_dce
 ```
 
-The evaluator downloads LOL v1, resizes the 15 test pairs to 256 × 256
-with bilinear sampling and reports mean RGB PSNR.
-[Dataset archive](https://huggingface.co/keras-io/low-light-image-enhancement/blob/eb992d12eca55d932541b1c59f1e735718f41179/lol_dataset.zip)
+If Mendeley returns HTTP 403, download the [TIMIR v1 archive](https://data.mendeley.com/public-api/zip/3jhhtc57t5/download/1).
+Save the enclosed `Dataset - TIMIR.zip` as
+`${HF_HOME:-$HOME/.cache/huggingface}/torch/hub/timir-v1-296dd75d.zip`.
