@@ -5437,7 +5437,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mix_pro_v4
 ### Graphic Novel Illustration on MetaX C500
 
 [Graphic Novel Illustration](../../tianyi/platforms/MUXI_C500/graphic_novel_illustration/README.md)
-generates one 512 × 512 image per prompt. The first 100 GenEval prompts use seeds 42–141, 20 Euler steps and guidance 5. The adapter receives each prompt unchanged, with no negative prompt.
+generates one 512 × 512 image per prompt. The first 100 prompts use CPU seeds 42–141,
+20 Euler steps and guidance 5. The launcher prefixes each prompt with
+`graphic novel illustration` and disables watermarking.
 The CPU evaluator reports the mean of the two category accuracies.
 
 ```sh

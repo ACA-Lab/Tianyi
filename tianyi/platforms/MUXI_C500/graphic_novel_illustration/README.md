@@ -2,9 +2,10 @@
 
 [Graphic Novel Illustration](https://huggingface.co/blink7630/graphic-novel-illustration)
 is a LoRA for drawing comic panels with SDXL Base 1.0. The C500 launcher uses
-the [A100 loader](../../../models/graphic_novel_illustration/infer.py) with
+the [SDXL loader](../../../models/diffusion_lora.py) with
 the default adapter scale of 1.0. It generates a 512 × 512 image in FP16 with
-20 Euler steps and guidance 5.
+20 Euler steps and guidance 5. It adds the trigger `graphic novel illustration`
+to each prompt, draws noise on CPU and disables watermarking.
 
 ## Inference
 
