@@ -6,12 +6,13 @@
     "filename": "couple-profile.safetensors"
   },
   "sampling": {
-    "generator_device": "cuda:0",
-    "width": 1024,
-    "height": 512,
+    "generator_device": "cpu",
+    "width": 2048,
+    "height": 1024,
     "num_inference_steps": 20,
     "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
     "max_sequence_length": 256,
-    "num_images_per_prompt": 1
+    "negative_prompt": ""
   }
 }

@@ -2326,8 +2326,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_sketch
 ```
 
 [In-Context LoRA Couple Profile on C500](../../tianyi/platforms/MUXI_C500/in_context_lora_couple_profile/README.md)
-generates one 1024 × 512 image for each of the first 100 prompts. The CPU
-scorer averages the single-object and two-object accuracies.
+uses CPU seeds 42–141 and generates one 2048 × 1024 image per prompt in
+20 steps. GenEval averages the single-object and two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model in_context_lora_couple_profile
