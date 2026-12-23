@@ -1,14 +1,19 @@
-# Seawolf K9 FLUX.1 LoRA
+# Seawolf K9 on A100
 
-The K9 LoRA is a text-to-image adapter for FLUX.1-dev. The archived
-GenEval run used the BF16 base with CPU offload, 20 FlowMatch Euler
-steps, guidance 3.5 and a GPU seed to generate 512 × 512 images.
-[Adapter](https://huggingface.co/seawolf2357/flux-lora-military-artillery-k9/tree/e0697018338236296713f268ec55d7d4c737661b) · [Base weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files?Revision=7a2a78fe44f3a51c8ab95f1b6de4de8148def560)
+[Seawolf K9](https://huggingface.co/seawolf2357/flux-lora-military-artillery-k9/tree/e0697018338236296713f268ec55d7d4c737661b) is a LoRA for [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev). It adds the K9 vehicle to the model's vocabulary. The launcher downloads the adapter from Hugging Face and the base model from ModelScope.
 
-```sh
-bash tianyi/models/seawolf_flux_k9/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
-python3 evaluation/geneval/evaluate.py --model seawolf_flux_k9
+## Inference
+
+The example generates a 1024 × 1024 image in 28 FlowMatch Euler steps at guidance 3.5. The generator draws noise on CPU. The transformer uses FP16 and the VAE decodes in FP32.
+
+```bash
+bash tianyi/models/seawolf_flux_k9/run.sh --prompt 'A vehicle parked in front of a museum' --seed 42 --output /outputs/vehicle.png
 ```
 
-The 100-prompt GenEval run scored **0.86875**.
-[Evaluation](../../../evaluation/geneval/README.md)
+## Evaluation
+
+GenEval uses the first 100 prompts unchanged with seeds 42–141. The final score averages single-object and two-object accuracy.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model seawolf_flux_k9
+```
