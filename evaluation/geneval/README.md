@@ -2071,23 +2071,8 @@ scores the first 100 prompts with the CPU detector.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbo_f16
 ```
 
-The original A100 entry uses 28 steps and CFG 4.5. For the four-step
-comparison, copy `requests.jsonl` and `images/*/metadata.jsonl` from the
-C500 run into a fresh `outputs/turbo-a100/` directory, keeping the same
-layout. Run the four-step module in the A100 image.
-
-```sh
-TIANYI_OUTPUT_DIR="$PWD/outputs/turbo-a100" \
-  bash scripts/run_a100.sh a100-cu124-ltx-gguf python3 \
-  -m tianyi.platforms.MUXI_C500.sd35_large_turbo_f16.infer --requests /outputs/requests.jsonl
-```
-
-Bring the A100 output directory back to the C500 host for CPU scoring.
-
-```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbo_f16 \
-  --score-only --output-dir outputs/turbo-a100
-```
+With four steps and CFG 1, A100 and C500 each scored 80/80 for single
+objects and 17/20 for two objects. The mean category accuracy was **0.925**.
 
 [TensorArt SD3.5 Large TurboX](../../tianyi/platforms/MUXI_C500/sd35_large_turbox/README.md)
 generates one 768 × 1024 image per prompt. Run all 553 prompts with
