@@ -1547,7 +1547,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b_anime_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_3
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_auguste_renoir
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_k_dj
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney
@@ -2360,6 +2359,16 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
+```
+
+### FLUX Korea Palace on C500
+
+The [Korea Palace runner](../../tianyi/platforms/MUXI_C500/openfree_flux_korea_palace/README.md)
+generates 1024 × 1024 images from the first 100 prompts with CPU seeds
+42–141. GenEval scores both object groups on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
 ```
 
 ### Juggernaut X v10 on C500
