@@ -4880,14 +4880,14 @@ image per prompt with 50 Flax PNDM steps and guidance 7.5.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flax_midjourney_v4
 ```
 
-### IrisMix v5 on MetaX C500
+### IrisMix v2 on MetaX C500
 
-Follow the [IrisMix v5 setup](../../tianyi/platforms/MUXI_C500/iris_mix_v5/README.md#inference).
-The evaluator generates one 512 × 512 image per prompt with 50 DDIM steps,
-guidance 7.5 and CPU seeds 42–141. It scores the first 100 GenEval prompts.
+Follow the [IrisMix v2 setup](../../tianyi/platforms/MUXI_C500/iris_mix_v2/README.md#inference).
+GenEval scores the first 100 prompts with CPU seeds 42–141. Use the
+1280 × 1280 outputs after both DPM++ SDE Karras passes.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model iris_mix_v5
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model iris_mix_v2
 ```
 
 ### X-mix V2.0 on MetaX C500

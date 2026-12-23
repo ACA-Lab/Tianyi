@@ -547,7 +547,7 @@ def main():
             "mix_pro_v4",
             "koala_700m",
             "himawari_mix_v8",
-            "iris_mix_v5",
+            "iris_mix_v2",
             "mrfakename_z_image_turbo",
             "multimodalart_flux_vintage_ads",
             "multimodalart_flux_tarot",
