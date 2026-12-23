@@ -5365,6 +5365,18 @@ seeds 42–141 and averages the two category accuracies on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
 ```
 
+### Color-Canny ControlNet on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/color_canny_controlnet/README.md)
+uses the first 100 GenEval prompts and their COCO val2014 photos.
+Seven two-object prompts use a composite of two crops. The detector scores
+the generated images against the original prompts and averages the two
+groups' accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model color_canny_controlnet
+```
+
 ### Pixel Art XL on MetaX C500
 
 Follow the [Pixel Art XL setup](../../tianyi/platforms/MUXI_C500/pixel_art_xl/README.md#inference) to select a card. Generate the first 100 prompts at 1024 × 1024 with the SDXL 0.9 VAE, 50 Euler steps and guidance 7.5. The CPU scorer uses the full-resolution images.

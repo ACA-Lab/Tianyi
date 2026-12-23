@@ -16,6 +16,7 @@ from evaluation.geneval.evaluate import (
 
 FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
+    "color_canny_controlnet": "coco_val2014.jsonl",
     "control_lora_depth_128_sdxl": FULL_COCO,
     "flex_1_alpha_redux": "coco_val2014.jsonl",
     "ip_composition_adapter_sdxl": FULL_COCO,
@@ -276,6 +277,7 @@ def main():
             "marvel_what_if_diffusion",
             "epic_photogasm",
             "clone_diffusion",
+            "color_canny_controlnet",
             "cogview4_6b",
             "ranma_diffusion",
             "sd_wikiart_v2",
