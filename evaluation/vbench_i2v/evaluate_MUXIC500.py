@@ -161,6 +161,7 @@ def main():
             "wan21_i2v_720p_q3_k_s",
             "wan21_i2v_fusionx_q6_k",
             "wan21_i2v_lightx2v_distill",
+            "wan22_i2v_moe_distill_lightx2v",
             "wan21_lightx2v_i2v_14b",
             "wan21_lightx2v_720p_step_cfg_distill",
             "wan21_native_vace_1_3b",
@@ -353,6 +354,7 @@ def main():
         "wan21_vace_14b",
         "wan22_i2v_arcshot",
         "wan21_i2v_lightx2v_distill",
+        "wan22_i2v_moe_distill_lightx2v",
         "wan21_lightx2v_i2v_14b",
         "wan21_lightx2v_720p_step_cfg_distill",
         "wan21_vace_1_3b_q4_k_m_repaired",
@@ -442,6 +444,7 @@ def main():
         "wan21_vace_14b",
         "wan22_i2v_lightning_a14b",
         "wan21_i2v_lightx2v_distill",
+        "wan22_i2v_moe_distill_lightx2v",
         "yume_i2v_540p",
         "zai_cogvideox_5b_i2v",
     ):

@@ -1641,3 +1641,13 @@ Example 03 turns opposite to the five left-pan labels. Both platforms exclude
 camera motion and average the other nine dimension scores over 60 judgments.
 The CPU evaluation reported `vbench_i2v_macro_mean_9_proxy` of 0.870638
 on C500 and 0.870809 on A100.
+
+### Wan2.2 I2V A14B MoE Distill on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_moe_distill_lightx2v/README.md#inference).
+The evaluator runs four DMD2 steps per reference image with seeds 42–56.
+It checks all 15 clips for 81 frames and scores the ten I2V dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_moe_distill_lightx2v
+```
