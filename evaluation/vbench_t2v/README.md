@@ -2103,3 +2103,14 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animate_lcm
 ```
 
 The mean across the 16 dimensions was **0.711649** on C500 and **0.709262** on A100.
+
+### VDO Hotshot-XL on MetaX C500
+
+[VDO Hotshot-XL](../../tianyi/platforms/MUXI_C500/vdo_hotshot_xl/README.md)
+uses guidance 5 and 30 Euler ancestral steps for each of the 15 prompts.
+The CPU scorer checks that each clip decodes to eight frames and reports the
+mean of all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vdo_hotshot_xl
+```
