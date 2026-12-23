@@ -1635,7 +1635,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_dpo_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v3_0_vae
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aom3_hll4_final
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model superhero_diffusion
@@ -5154,6 +5153,17 @@ GenEval scores all 553 prompts with seeds 42–594 and GELU for color checks.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model videoaditor_flux_realism --full
+```
+
+### Realistic Vision v1.3 on MetaX C500
+
+[Realistic Vision v1.3](../../tianyi/platforms/MUXI_C500/realistic_vision_v1_3/README.md)
+uses two 25-step DPM++ 2M Karras passes per prompt with guidance 7.
+GenEval scores the final 1024 × 1024 images for the first 100 prompts
+with seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_3
 ```
 
 ### XLabs FLUX ControlNet Canny on MetaX C500

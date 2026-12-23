@@ -1,10 +1,16 @@
 # Realistic Vision v1.3 on MetaX C500
 
-Realistic Vision v1.3 is a Stable Diffusion model for generating photorealistic images from text. The runner downloads the pinned Diffusers checkpoint on first use. It generates 512 × 512 images in FP16 with 25 PNDM steps, CFG 7.5, and a CUDA seed on the allocated card. [Realistic Vision v1.3 weights](https://huggingface.co/SG161222/Realistic_Vision_V1.3/tree/ccab6f93ea53608f383a3c6728d73ba3e86e8c99)
+[Realistic Vision v1.3](https://huggingface.co/SG161222/Realistic_Vision_V1.3)
+generates photographic images from text. The [workflow](workflow.json)
+starts at 512 × 512, doubles the latent resolution with bilinear interpolation
+and refines the image at denoise strength 0.35. Both passes use the same seed,
+25 DPM++ 2M Karras steps and guidance 7.
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
+Follow the [C500 setup](../README.md#setup) and run from the repository root.
+The first run downloads the [pinned checkpoint](config.json) from Hugging Face.
+The UNet and text encoder use FP16. The VAE decodes the image in FP32.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/realistic_vision_v1_3/run.sh \
@@ -14,7 +20,8 @@ bash tianyi/platforms/MUXI_C500/realistic_vision_v1_3/run.sh \
 
 ## Evaluation
 
-The evaluator scores object presence and counts using the 100 GenEval prompts. C500 scored **0.74375** and A100 scored **0.73750**. [GenEval data and evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141 and scores the final 1024 × 1024 images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_3

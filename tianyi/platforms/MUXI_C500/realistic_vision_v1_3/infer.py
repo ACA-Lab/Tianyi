@@ -1,6 +1,16 @@
 """Generate images with Realistic Vision v1.3 on MetaX C500."""
 
-from tianyi.models.realistic_vision_v1_3.infer import main
+from pathlib import Path
+
+from tianyi.models.comfy_video import run_text_workflow
 
 if __name__ == "__main__":
-    main()
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "2",
+        __doc__,
+        seed_nodes=("5", "7"),
+        seed_field="seed",
+        save_node="9",
+        output_prefix="image",
+    )

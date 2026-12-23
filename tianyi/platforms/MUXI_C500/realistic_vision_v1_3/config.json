@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "folder": "checkpoints",
+      "repo_id": "SG161222/Realistic_Vision_V1.3",
+      "revision": "ccab6f93ea53608f383a3c6728d73ba3e86e8c99",
+      "filename": "Realistic_Vision_V1.3.safetensors"
+    }
+  ],
+  "server_args": [
+    "--highvram",
+    "--disable-async-offload",
+    "--fp16-unet",
+    "--fp16-text-enc",
+    "--fp32-vae",
+    "--use-pytorch-cross-attention",
+    "--disable-all-custom-nodes"
+  ]
+}
