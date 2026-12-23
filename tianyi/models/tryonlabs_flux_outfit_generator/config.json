@@ -8,7 +8,10 @@
     "generator_device": "cpu",
     "width": 1024,
     "height": 1024,
-    "num_inference_steps": 28,
-    "guidance_scale": 3.5
-  }
+    "num_inference_steps": 40,
+    "guidance_scale": 4.5,
+    "num_images_per_prompt": 1
+  },
+  "adapter_name": "default",
+  "adapter_scale": 1.0
 }
