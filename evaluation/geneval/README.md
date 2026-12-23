@@ -366,7 +366,7 @@ China Chic Illustration uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model china_chic_illustration
 ~~~
 
-HARDblend uses the same 100 prompts and CPU seeds as A100.
+HARDblend uses the first 100 prompts and device seeds 42–141.
 [HARDblend inference](../../tianyi/platforms/MUXI_C500/hardblend/README.md)
 
 ~~~sh
