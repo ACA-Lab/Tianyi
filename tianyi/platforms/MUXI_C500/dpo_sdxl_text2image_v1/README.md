@@ -21,8 +21,7 @@ bash tianyi/platforms/MUXI_C500/dpo_sdxl_text2image_v1/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md#diffusion-dpo-sdxl) scores the
-resized images for the first 100 prompts. Use the same entry point on A100
-to reproduce the author's settings.
+resized images for the first 100 prompts using CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1

@@ -27,6 +27,9 @@
   ],
   "sampling": {
     "guidance_scale": 5.0,
-    "generator_device": "cpu"
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50
   }
 }

@@ -2719,7 +2719,7 @@ python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0 --full --score-on
   --output-dir outputs/realvis_xl_v5_0/c500
 ~~~
 
-### Diffusion-DPO SDXL
+### Playground v2.5
 
 [Playground v2.5](../../tianyi/platforms/MUXI_C500/playground_v2_5/README.md)
 uses the first 100 prompts with device seeds 42–141, 50 DPM++ 2M Karras
@@ -2730,31 +2730,15 @@ and 20 two-object prompts. GenEval averages the two accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_5
 ~~~
 
+### Diffusion-DPO SDXL
+
 [Diffusion-DPO SDXL](../../tianyi/platforms/MUXI_C500/dpo_sdxl_text2image_v1/README.md)
-uses CPU seeds 42–141 and the first 100 prompts with no negative prompt.
-The CPU detector scores the resized 512 × 512 images. The overall score is
-the mean of single-object and two-object accuracy.
+generates the first 100 prompts at 1024 × 1024 with 50 Euler steps,
+guidance 5 and CPU seeds 42–141. GenEval scores the resized 512 × 512
+images and averages the single-object and two-object accuracies.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1
-~~~
-
-The original A100 launcher generates at 512 × 512 with guidance 7.5. For
-a comparison at 1024 × 1024 with guidance 5, copy `requests.jsonl` and
-`images/*/metadata.jsonl` from `outputs/dpo_sdxl_text2image_v1/geneval100_muxic500/`
-to a fresh `outputs/dpo_sdxl_text2image_v1/a100/` directory, keeping the
-subdirectories. Run the same pipeline on A100.
-
-~~~sh
-TIANYI_OUTPUT_DIR="$PWD/outputs/dpo_sdxl_text2image_v1/a100" bash scripts/run_a100.sh a100-cu124-py310 \
-  python3 -m tianyi.platforms.MUXI_C500.dpo_sdxl_text2image_v1.infer --requests /outputs/requests.jsonl
-~~~
-
-Return that directory to the C500 host to score the A100 images.
-
-~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1 \
-  --score-only --output-dir outputs/dpo_sdxl_text2image_v1/a100
 ~~~
 
 ### FLUX Handwriting

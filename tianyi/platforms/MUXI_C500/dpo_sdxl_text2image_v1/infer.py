@@ -30,6 +30,7 @@ def load_pipeline(config):
         vae=vae,
         torch_dtype=torch.float16,
         use_safetensors=True,
+        add_watermarker=False,
         local_files_only=True,
     ).to("cuda:0")
 
