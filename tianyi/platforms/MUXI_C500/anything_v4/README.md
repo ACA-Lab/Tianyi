@@ -1,8 +1,8 @@
 # Anything v4.0 on MetaX C500
 
 Anything v4.0 is a Stable Diffusion 1.5 model for anime illustrations.
-The C500 runner uses the [A100 configuration](../../../models/anything_v4/config.json)
-to generate 512 × 512 images in 50 PNDM steps with guidance 7.5 and an
+The C500 runner uses the [sampling preset](config.json)
+to generate 512 × 512 images in 20 DPM++ 2M Karras steps with guidance 7 and an
 empty negative prompt. The text encoder and U-Net run in FP16. The VAE
 decodes in FP32.
 
