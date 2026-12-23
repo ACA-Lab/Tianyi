@@ -10,8 +10,8 @@ bash tianyi/platforms/MLU_590/kohbanye_pixel_art_style/run.sh --prompt 'pixel ar
 
 ## Evaluation
 
-```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model kohbanye_pixel_art_style
-```
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
-The archived GenEval scores over 100 prompts were 0.63750 on MLU590 and 0.65000 on A100.
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model kohbanye_pixel_art_style --full
+```
