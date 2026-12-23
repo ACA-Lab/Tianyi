@@ -1624,7 +1624,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model min_illust_background_di
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model classic_anim_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cornflower_v7
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_v9
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_x_v10
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xi_v11
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model something_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3_1
@@ -2361,6 +2360,16 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
+```
+
+### Juggernaut X v10 on C500
+
+Use the [FP16 checkpoint and Karras preset](../../tianyi/platforms/MUXI_C500/juggernaut_x_v10/README.md).
+The first 100 prompts run at 832 × 1216 with 35 DPM++ 2M steps, guidance 5
+and CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_x_v10
 ```
 
 ### SomethingV2.2
