@@ -6200,3 +6200,10 @@ import torch
 omega = torch.exp(-math.log(10000) * torch.arange(128, dtype=torch.float32) / 128)
 omega.numpy().tofile("/opt/tianyi/xflux/omega.f32")
 PYTHON
+
+# XLabs Canny v2 uses the host for the first image block and hint projections.
+RUN --mount=type=bind,source=xflux/canny-v2.cpp,target=/tmp/canny-v2.cpp \
+    g++ -O3 -std=c++17 -fopenmp -fPIC -shared -mavx512f -mavx512dq -mfma -ffp-contract=off \
+        /tmp/canny-v2.cpp -o /opt/tianyi/xflux/canny-v2.so \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/xflux/canny-v2 \
+        transformers==4.43.3 tokenizers==0.19.1 huggingface-hub==0.24.5 accelerate==0.30.1

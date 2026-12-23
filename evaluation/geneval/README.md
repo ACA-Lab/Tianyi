@@ -5161,6 +5161,18 @@ and 20 two-object prompts. Each group contributes half of the overall score.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny
 ```
 
+### XLabs FLUX ControlNet Canny v2 on MetaX C500
+
+Follow the [Canny v2 setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_canny_v2/README.md#inference).
+The evaluator downloads the [COCO val2014 references](coco_val2014.jsonl)
+for the first 100 prompts, including seven two-object composites. With seeds
+42–141 the CPU detector accepted 57/80 single-object and 5/20 two-object
+images. The category mean was **0.48125** on C500 and **0.4625** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v2
+```
+
 ### XLabs FLUX IP-Adapter on MetaX C500
 
 Follow the [model setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/README.md#inference).
