@@ -6190,3 +6190,13 @@ RUN --mount=type=bind,source=vggsfm-inference.patch,target=/tmp/vggsfm-inference
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         hydra-core==1.3.2 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
         poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 kornia==0.7.4 kornia-rs==0.1.14
+
+# Use the same FP32 exponential as XLabs on PyTorch 2.4.1.
+RUN ATEN_CPU_CAPABILITY=avx2 PYTHONPATH=/opt/tianyi/conflux/score python3 - <<'PYTHON'
+import math
+
+import torch
+
+omega = torch.exp(-math.log(10000) * torch.arange(128, dtype=torch.float32) / 128)
+omega.numpy().tofile("/opt/tianyi/xflux/omega.f32")
+PYTHON

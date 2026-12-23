@@ -5183,6 +5183,17 @@ GenEval scores all 553 prompts with seeds 42–594 and GELU for color checks.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model videoaditor_flux_realism --full
 ```
 
+### XLabs FLUX ControlNet Canny on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_canny/README.md#inference).
+The evaluator downloads [COCO val2014 photos](coco_val2014.jsonl) and runs
+100 prompts with seeds 42–141. The CPU detector scores 80 single-object
+and 20 two-object prompts. Each group contributes half of the overall score.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny
+```
+
 ### XLabs FLUX IP-Adapter on MetaX C500
 
 Follow the [model setup](../../tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/README.md#inference).
