@@ -1776,6 +1776,15 @@ ViT-L/14 with GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kohaku_xl_delta --full
 ```
 
+[Kohaku XL Epsilon](../../tianyi/platforms/MUXI_C500/kohaku_xl_epsilon/README.md)
+generates all 553 images at 512 × 512 with CPU seeds 42–594. The C500
+evaluator uses OpenCLIP ViT-L/14 with GELU for the two color categories
+and reports the mean accuracy across all six categories.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kohaku_xl_epsilon --full
+```
+
 [Kohbanye Pixel Art Style](../../tianyi/platforms/MUXI_C500/kohbanye_pixel_art_style/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 The single-image example adds `pixelartstyle` for the style. GenEval leaves
