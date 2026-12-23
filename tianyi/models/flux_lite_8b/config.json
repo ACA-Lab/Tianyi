@@ -51,5 +51,8 @@
     "num_inference_steps": 28,
     "max_sequence_length": 512,
     "negative_prompt": ""
-  }
+  },
+  "dtype": "bfloat16",
+  "cpu_offload": false,
+  "threads": 4
 }
