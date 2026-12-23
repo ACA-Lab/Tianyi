@@ -1,14 +1,20 @@
-"""Run Softserve Anime on a CUDA GPU."""
+"""Generate an image with the FLUX SoftServe Anime LoRA."""
 
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.text_to_image import generate_image, run_cli
 
 
-def main():
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+def generate(pipe, prompt, *, prompt_suffix, **sampling):
+    return generate_image(pipe, prompt + prompt_suffix, **sampling)
 
 
 if __name__ == "__main__":
-    main()
+    from tianyi.models.diffusion_lora import load_pipeline
+
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+        generate=generate,
+    )

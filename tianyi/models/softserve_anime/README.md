@@ -1,17 +1,26 @@
-# Softserve Anime
+# SoftServe Anime on A100
 
-Generate a single image on an A100.
+[SoftServe Anime](https://huggingface.co/alvdansen/softserve_anime/tree/ead1ecbc8f406d3fa1918f61661c7bfec30ce7b3)
+is a FLUX.1-dev LoRA for anime-style illustration. This [preset](config.json)
+appends `sftsrv style illustration` to each prompt, as recommended by the author.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+20 FlowMatch Euler steps and guidance 3.5 at 512 × 512. The T5 input length is 256.
 
 ```sh
-bash tianyi/models/softserve_anime/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/softserve_anime/bench.png
+bash tianyi/models/softserve_anime/run.sh \
+    --prompt 'a short stack of pancakes on a green plate' --seed 42 --output /outputs/softserve_anime.png
 ```
 
-The run applied the LoRA at its default scale of 1.0 to FLUX.1-dev in BF16 with model CPU offload. It generated 512 × 512 images in 20 steps with guidance scale 3.5 and a CUDA generator. GenEval prompts are used verbatim. [Published adapter](https://huggingface.co/alvdansen/softserve_anime/tree/ead1ecbc8f406d3fa1918f61661c7bfec30ce7b3) · [Inference settings](config.json)
+## Evaluation
 
-Run all 100 GenEval prompts and score the outputs.
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The model receives the same trigger for every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model softserve_anime
 ```
-
-The archived results give 74/80 correct single-object prompts and 12/20 correct two-object prompts. The mean of the two category accuracies is **0.7625**. [GenEval protocol](../../../evaluation/geneval/README.md)
