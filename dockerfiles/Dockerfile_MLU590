@@ -7585,3 +7585,20 @@ RUN --mount=type=bind,source=charactergen-inference.patch,target=/tmp/character.
         pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 lpips==0.1.4 typeguard==4.4.4 \
     && cp -r /tmp/character-attention "$root/deps/xformers" \
     && bash /tmp/character.sh "$root"
+
+RUN --mount=type=bind,source=physx_MLU590.patch,target=/tmp/physx.patch \
+    --mount=type=bind,source=physx-anything-inference.patch,target=/tmp/source.patch \
+    --mount=type=bind,source=physx-anything_MLU590.patch,target=/tmp/decoder.patch \
+    root=/opt/tianyi/physx-anything && mkdir -p "$root" \
+    && rev=e221826e6176d940905126d1894f9c1c933b70a8 && src="PhysX-Anything-$rev" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ziangcao0312/PhysX-Anything/tar.gz/$rev" \
+        | tar -xz -C "$root" --strip-components=1 "$src/trellis" "$src/dataset/overall_prompt.txt" "$src/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/source.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/physx.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/decoder.patch \
+    && ln -s /opt/tianyi/trellis-image/utils3d "$root/utils3d" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/physx-deps \
+        plyfile==1.1.5 trimesh==4.4.1 easydict==1.13 gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
+    && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
+        PYTHONPATH="$root:/opt/tianyi/physx-deps:/opt/tianyi/imgedit:/opt/tianyi/trellis-image/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" "$MLU_PYTHON" -c \
+        'from trellis.pipelines import TrellisImageTo3DPipeline; from transformers import Qwen2_5_VLForConditionalGeneration; import qwen_vl_utils, gdown'

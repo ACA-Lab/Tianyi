@@ -64,12 +64,10 @@ def score(mesh, ground_truth):
     }
 
 
-def main():
+def main(package="tianyi.models", models=("physx_anything", "physx_omni")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/physx_gso"))
-    parser.add_argument(
-        "--model", choices=["physx_anything", "physx_omni"], default="physx_anything"
-    )
+    parser.add_argument("--model", choices=models, default=models[0])
     args = parser.parse_args()
     output = args.output_dir
     (output / "inputs").mkdir(parents=True, exist_ok=True)
@@ -78,7 +76,7 @@ def main():
     with ZipFile(rendering_archive()) as archive:
         prepare(archive, fixture, POSITION, output)
     name = fixture["object_id"]
-    inference = import_module(f"tianyi.models.{args.model}.infer")
+    inference = import_module(f"{package}.{args.model}.infer")
     mesh = inference.generate(output / "inputs" / f"{name}.png", output / "mesh.ply")
     result = {
         "model": args.model,

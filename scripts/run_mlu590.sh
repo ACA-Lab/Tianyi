@@ -3298,6 +3298,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --physx-anything)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ATTN_BACKEND=sdpa -e SPARSE_BACKEND=mlu -e XFORMERS_DISABLED=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/${1#--}:/opt/tianyi/physx-deps:/opt/tianyi/imgedit:/opt/tianyi/trellis-image/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps:/workspace)
+        shift
+        ;;
     --trellis-image|--trellis-image-flash|--trellis-image-large)
         attention=sdpa
         tf32=1
