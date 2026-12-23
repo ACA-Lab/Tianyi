@@ -1,12 +1,18 @@
 # XLabs FLUX Realism LoRA
 
-Generate a 512 × 512 image with a rank-16 Realism LoRA on FLUX.1-dev. One A100 runs the native XLabs sampler in BF16. The text and flow models move back to the CPU between stages. The first run fetches the FLUX backbone and autoencoder, the CLIP text encoder, Google's original T5 v1.1 XXL checkpoint and the LoRA. The T5 download alone is 44.5 GB. [Model](https://huggingface.co/XLabs-AI/flux-RealismLora/tree/1965e17d2e745fcbf8f4004bdbdf603421ef37a8) · [Native sampler](https://github.com/XLabs-AI/x-flux/tree/9d9a348afa7ef3d4e09a0a40c67a349af9e28a88) · [Sampling settings and model revisions](config.json)
+[XLabs FLUX Realism LoRA](https://huggingface.co/XLabs-AI/flux-RealismLora/tree/1965e17d2e745fcbf8f4004bdbdf603421ef37a8) is a rank-16 adapter for generating photorealistic images with FLUX.1-dev. The [XLabs example](https://github.com/XLabs-AI/x-flux/blob/9d9a348afa7ef3d4e09a0a40c67a349af9e28a88/README.md#lora-1) uses a 1024 × 768 canvas. The [sampler](config.json) runs 50 steps with guidance 4. The text encoders and FLUX run in BF16 on one A100.
 
-```sh
-bash tianyi/models/xlabs_flux_realism_lora/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_realism_lora/bench.png
+## Inference
+
+Run from the repository root. The first run downloads the LoRA and T5 from Hugging Face and the FLUX.1-dev weights, autoencoder and CLIP from ModelScope. Allow about 69 GB for the cache.
+
+```bash
+bash tianyi/models/xlabs_flux_realism_lora/run.sh --prompt 'a photo of a wooden bench in a park on a misty morning' --seed 42 --output /outputs/xlabs_flux_realism_lora/sample.png
 ```
 
-The archived run used 20 steps, guidance 4 and a CUDA noise generator. GenEval accepted 78/80 single-object images and 12/20 two-object images. Mean category accuracy was **0.7875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## GenEval
+
+The text encoders and FLUX take turns on the A100. [GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts with seeds 42–141 and averages accuracy for single-object and two-object prompts.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model xlabs_flux_realism_lora
