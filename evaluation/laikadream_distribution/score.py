@@ -22,7 +22,8 @@ def references(directory, archived_crop):
         )
         for row in rows:
             name = row["filename"]
-            if name == ARCHIVED_CROP:
+            use_archived = name == ARCHIVED_CROP and archived_crop is not None
+            if use_archived:
                 with Image.open(archived_crop) as source:
                     image = source.convert("RGB")
             else:
@@ -35,10 +36,9 @@ def references(directory, archived_crop):
                     image = image.crop((x, y, x + width, y + height)).resize(
                         (256, 256), Image.Resampling.LANCZOS
                     )
-            if hashlib.sha256(image.tobytes()).hexdigest() != row["rgb_sha256"]:
-                raise ValueError(
-                    f"Reference crop {name} differs from the archived pixels"
-                )
+            digest = row["archived_rgb_sha256" if use_archived else "rgb_sha256"]
+            if hashlib.sha256(image.tobytes()).hexdigest() != digest:
+                raise ValueError(f"Reference crop {name} differs from the fixture")
             image.save(directory / name)
     return len(rows)
 
@@ -63,7 +63,7 @@ def score(output, archived_crop):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
-    parser.add_argument("--archived-crop", type=Path, default=Path("/outputs/002.png"))
+    parser.add_argument("--archived-crop", type=Path)
     args = parser.parse_args()
     score(args.output_dir, args.archived_crop)
 

@@ -1,11 +1,14 @@
-# LaikaDream dog image distribution
+# LaikaDream v1 distribution evaluation
 
-Generate 100 images with seeds 42 through 141 and evaluate them against the original 35 Wikimedia Commons dog crops.
+Run from the repository root. The script generates 100 dog images with seeds
+42–141, downloads 35 Wikimedia Commons thumbnails and checks the RGB hash of
+each 256 × 256 crop against the [reference list](references.json).
 
 ```bash
-python -m evaluation.laikadream_distribution.evaluate --archived-crop /path/to/002.png
+python3 -m evaluation.laikadream_distribution.evaluate
 ```
 
-Use `expanded_evaluation/reference/reviewed_reference/002.png` from the A100 archive `M001053-dog-expanded-fid-20261108`. The current thumbnail for that file has different pixels. The evaluator downloads the other 34 sources and checks every final crop against its recorded RGB hash. Source pages, authors, licenses and crop coordinates are listed in [the reference manifest](references.json).
-
-The archived Clean-FID 0.1.35 metrics are **FID 335.4919131669** and **KID 0.1431414135**. The small reference set is concentrated in dog events. The scores describe this subset.
+Clean-FID 0.1.35 writes FID and KID to `outputs/laikadream_v1/metrics.json`.
+Use `--score-only` to reuse the images in `generated/`. To reproduce the
+earlier reference set, pass `--archived-crop /path/to/002.png` with the
+original crop of Lafayette Square.

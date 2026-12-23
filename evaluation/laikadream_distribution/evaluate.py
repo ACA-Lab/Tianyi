@@ -12,9 +12,20 @@ ROOT = Path(__file__).resolve().parents[2]
 CROP_SHA256 = "e132ffd01bf405602122493ab3d99104de965c877a8450ca79b7853067559346"
 
 
+def archived_crop_args(path, output):
+    if path is None:
+        return []
+    if file_hash(path) != CROP_SHA256:
+        raise ValueError("--archived-crop must be the original 002.png")
+    crop = output / "002.png"
+    if path.resolve() != crop:
+        shutil.copyfile(path, crop)
+    return ["--archived-crop", "/outputs/002.png"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archived-crop", type=Path, required=True)
+    parser.add_argument("--archived-crop", type=Path)
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "outputs/laikadream_v1"
     )
@@ -22,11 +33,7 @@ def main():
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    if file_hash(args.archived_crop) != CROP_SHA256:
-        raise ValueError("--archived-crop must be the original 002.png")
-    crop = output / "002.png"
-    if args.archived_crop.resolve() != crop:
-        shutil.copyfile(args.archived_crop, crop)
+    crop_args = archived_crop_args(args.archived_crop, output)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
         subprocess.run(
@@ -52,6 +59,7 @@ def main():
             "/opt/vbench/bin/python",
             "-m",
             "evaluation.laikadream_distribution.score",
+            *crop_args,
         ],
         env=env,
         check=True,
