@@ -39,12 +39,18 @@
     "skip_prk_steps": true
   },
   "sampling": {
-    "generator_device": "cpu",
-    "negative_prompt": "",
+    "negative_prompt": "EasyNegative",
     "width": 512,
     "height": 512,
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
-    "num_images_per_prompt": 1
+    "num_images_per_prompt": 1,
+    "clip_skip": 1
+  },
+  "embedding": {
+    "repo_id": "gsdf/EasyNegative",
+    "repo_type": "dataset",
+    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+    "filename": "EasyNegative.safetensors"
   }
 }
