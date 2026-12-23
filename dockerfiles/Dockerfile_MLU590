@@ -7492,3 +7492,12 @@ RUN --mount=type=bind,source=scail-preview_MLU590.patch,target=/tmp/scail-previe
             "$source/LICENSE.txt" "$source/generate.py" "$source/convert.py" "$source/configs" "$source/wan" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" decord==0.6.0 easydict==1.13
+
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/hunyuan3d21 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tar.gz/$HUNYUAN3D_21_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/hy3dshape/hy3dshape' '*/LICENSE' '*/Notice.txt' \
+    && sed -i "s/device='cuda'/device='mlu'/g" "$root/hy3dshape/hy3dshape/pipelines.py" \
+    && PYTHONPATH="$root/hy3dshape:/opt/tianyi/hunyuan3d2/deps" "$MLU_PYTHON" \
+        -c 'from hy3dshape import Hunyuan3DDiTFlowMatchingPipeline'

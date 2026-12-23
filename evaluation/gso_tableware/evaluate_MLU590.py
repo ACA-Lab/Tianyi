@@ -11,6 +11,7 @@ RUNTIMES = {
     "openlrm_obj_large": "--openlrm",
     "openlrm_mix_large": "--openlrm",
     "hunyuan3d_2_shape": "--hunyuan3d2",
+    "hunyuan3d_21_shape": "--hunyuan3d21",
 }
 ROOT = Path(__file__).resolve().parents[2]
 
