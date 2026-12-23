@@ -1236,7 +1236,8 @@ Photon v1 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photon_v1
 ~~~
 
-AmbientMix uses the same 100 prompts and GPU seeds as A100.
+AmbientMix uses CPU seeds 42–141 for the first 100 prompts.
+GenEval scores the 1280 × 1920 images after UltraSharp and 10 refinement steps.
 [AmbientMix inference](../../tianyi/platforms/MUXI_C500/ambientmix/README.md)
 
 ~~~sh
