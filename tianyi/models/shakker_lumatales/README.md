@@ -1,12 +1,26 @@
-# FLUX Lumatales LoRA
+# Lumatales-FL on A100
 
-Apply the Lumatales LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 800 × 1920 pixels, 24 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/Shakker-Labs/Lumatales-FL/tree/8a07771494f995f4a39dd8afde023012195217a5) · [Sampling settings](config.json)
+[Shakker Labs' Lumatales-FL](https://huggingface.co/Shakker-Labs/Lumatales-FL/tree/8a07771494f995f4a39dd8afde023012195217a5)
+adds bold colors and a storybook illustration style to FLUX.1-dev.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face.
+
+## Inference
+
+Describe the scene without the trigger. The [shared settings](config.json)
+prepend `gushirensheng\(style\)` to each prompt. The CPU fuses the LoRA at strength 0.9
+and draws the initial noise. The A100 generates an 800 × 1920 image in
+BF16 with 24 steps and guidance 3.5.
 
 ```sh
-bash tianyi/models/shakker_lumatales/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/shakker_lumatales/bench.png
+bash tianyi/models/shakker_lumatales/run.sh \
+    --prompt 'a faded red truck beside a cactus on an empty desert road' --seed 42 --output /outputs/example.png
 ```
 
-GenEval accepted 80/80 single-object images and 14/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.85**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the same trigger for the first 100 prompts with seeds 42–141.
+The score averages single-object and two-object accuracy.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model shakker_lumatales

@@ -1,8 +1,8 @@
-"""Generate an image with the FLUX Lumatales LoRA."""
+"""Generate stylized illustrations with Lumatales-FL."""
 
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.flux_lora_fused import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":

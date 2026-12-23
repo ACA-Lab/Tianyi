@@ -5,13 +5,13 @@
     "revision": "8a07771494f995f4a39dd8afde023012195217a5",
     "filename": "Lumatales.safetensors"
   },
+  "lora_scale": 0.9,
+  "prompt_prefix": "gushirensheng\\(style\\), ",
   "sampling": {
-    "generator_device": "cuda:0",
-    "width": 800,
-    "height": 1920,
+    "generator_device": "cpu",
     "num_inference_steps": 24,
     "guidance_scale": 3.5,
-    "num_images_per_prompt": 1,
-    "max_sequence_length": 256
+    "width": 800,
+    "height": 1920
   }
 }
