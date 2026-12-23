@@ -19,7 +19,7 @@ bash tianyi/platforms/MUXI_C500/proteus_v0_3/run.sh \
 
 ## Evaluation
 
-Run the first 100 GenEval prompts with GPU seeds 42–141. The
+Run the first 100 GenEval prompts with CPU seeds 42–141. The
 [GenEval guide](../../../../evaluation/geneval/README.md#proteus-v03-on-c500)
 includes the matching A100 command and scoring instructions.
 

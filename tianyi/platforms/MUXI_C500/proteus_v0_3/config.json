@@ -27,19 +27,15 @@
     "use_safetensors": false
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 1024,
     "height": 1024,
     "num_inference_steps": 20,
-    "guidance_scale": 7,
+    "guidance_scale": 7.0,
     "negative_prompt": "nsfw, bad quality, bad anatomy, worst quality, low quality, low resolutions, extra fingers, blur, blurry, ugly, wrongs proportions, watermark, image artifacts, lowres, ugly, jpeg artifacts, deformed, noisy image",
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
-  },
-  "scheduler": {
-    "class": "KDPM2AncestralDiscreteScheduler",
-    "settings": {}
   },
   "vae": {
     "repo_id": "madebyollin/sdxl-vae-fp16-fix",
@@ -48,5 +44,9 @@
       "config.json",
       "diffusion_pytorch_model.safetensors"
     ]
+  },
+  "scheduler": {
+    "class": "KDPM2AncestralDiscreteScheduler",
+    "settings": {}
   }
 }

@@ -5755,17 +5755,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4 \
 ## Proteus v0.3 on C500
 
 Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/proteus_v0_3/README.md#inference)
-and run the first 100 GenEval prompts with GPU seeds 42–141.
-GenEval scored 0.90000 on A100 and 0.90000 on C500.
+and run the first 100 GenEval prompts with CPU seeds 42–141. The
+[configuration](../../tianyi/platforms/MUXI_C500/proteus_v0_3/config.json)
+uses the author's FP16 VAE, 20 KDPM2 ancestral steps, guidance 7 and
+1024 × 1024 output.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_3
 ```
-
-The standalone A100 example uses 50 Euler steps at 512 × 512, guidance 7.5 and a CPU generator.
-For a matched run, use the [configuration](../../tianyi/platforms/MUXI_C500/proteus_v0_3/config.json)
-on both hosts. It selects the author's FP16 VAE, 20 KDPM2 ancestral
-steps, guidance 7 and 1024 × 1024 output.
 
 On A100, run the same entry point from this branch. It uses the A100
 SDXL loader and reads the sampling settings from the linked configuration.
