@@ -1,6 +1,9 @@
-"""Generate images with Proteus v0.3 on MetaX C500."""
+"""Generate images with Proteus v0.3 and the author's FP16 VAE."""
 
-from runpy import run_module
+from pathlib import Path
+
+from tianyi.models.proteus_v0_2.infer import load_pipeline
+from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
-    run_module("tianyi.models.proteus_v0_3.infer", run_name="__main__")
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

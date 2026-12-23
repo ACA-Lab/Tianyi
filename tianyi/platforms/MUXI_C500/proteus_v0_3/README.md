@@ -1,22 +1,27 @@
 # Proteus v0.3 on MetaX C500
 
-Proteus v0.3 is an SDXL checkpoint for generating images from text.
-The shared inference settings use FP16 weights, 512 × 512 images,
-50 Euler steps and guidance scale 7.5.
-[Published checkpoint](https://huggingface.co/dataautogpt3/ProteusV0.3/tree/915e423763ae349867d2f5b74a0ee750535e3fd2)
+[Proteus v0.3](https://huggingface.co/dataautogpt3/ProteusV0.3/tree/915e423763ae349867d2f5b74a0ee750535e3fd2) is an SDXL model that generates images from text.
+The author's Diffusers example pairs the checkpoint with the
+[FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/207b116dae70ace3637169f1ddd2434b91b3a8cd)
+and uses 20 KDPM2 ancestral steps at 1024 × 1024 with guidance 7.
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+## Inference
+
+Build the [shared C500 image](../README.md#setup) and set
+`MUXI_RENDER_DEVICE` to the allocated render node. The shared C500
+image downloads the model and VAE on first use.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/proteus_v0_3/run.sh \
-  --prompt 'a ceramic vase on a wooden table beside a window' --seed 42 \
-  --output /outputs/proteus_v0_3/vase.png
+  --prompt 'a photo of a bench' --seed 42 \
+  --output /outputs/proteus_v0_3/bench.png
 ```
 
-Run the same 100 GenEval prompts and seeds as A100.
-Both platforms scored **0.825**.
-[GenEval dataset and results](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+Run the first 100 GenEval prompts with GPU seeds 42–141. The
+[GenEval guide](../../../../evaluation/geneval/README.md#proteus-v03-on-c500)
+includes the matching A100 command and scoring instructions.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_3
