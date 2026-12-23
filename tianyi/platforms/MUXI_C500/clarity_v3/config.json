@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "nDimensional/Clarity",
+    "revision": "1c005d5ae78d672074765f3ed5a69fa3cc42821d",
+    "filename": "Clarity_v3.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "deformed, bad anatomy, disfigured, missing limb, floating limbs, twisted, blurry, fused fingers, long neck, words, logo, text, mutated hands, mutated fingers"
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse-original",
+    "revision": "629b3ad3030ce36e15e70c5db7d91df0d60c627f",
+    "filename": "vae-ft-mse-840000-ema-pruned.safetensors"
+  }
+}
