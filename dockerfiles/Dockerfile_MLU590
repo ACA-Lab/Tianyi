@@ -3233,6 +3233,20 @@ RUN --mount=type=bind,source=stable-point-aware-3d,target=/tmp/spar3d \
     && printf '%s\n' 'import sys' 'sys.modules["transformer_engine"] = None' > "$root/sitecustomize.py" \
     && rm -rf /tmp/spar3d.tgz "$root/texture_baker" "$root/uv_unwrapper"
 
+ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
+RUN --mount=type=bind,source=direct3d-s2_MLU590.patch,target=/tmp/direct3d-s2.patch \
+    root=/opt/tianyi/direct3d-s2 && mkdir -p "$root" \
+    && source="*-$DIRECT3D_S2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DreamTechAI/Direct3D-S2/tar.gz/$DIRECT3D_S2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards "$source/direct3d_s2" "$source/LICENSE.txt" \
+    && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
+    && find "$root/direct3d_s2" -name '*.py' -exec sed -i 's/[[:blank:]]*$//' {} + \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/direct3d-s2.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.2 \
+        trimesh==4.5.3 numpy==1.26.4 scipy==1.14.1 scikit-image==0.25.2 networkx==3.4.2 \
+        imageio==2.37.0 lazy-loader==0.4 tifffile==2025.5.10
+
 ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
 ARG TRIPLANEGAUSSIAN_POINT_E_REVISION=fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
 RUN --mount=type=bind,source=triplanegaussian_MLU590.patch,target=/tmp/triplanegaussian.patch \

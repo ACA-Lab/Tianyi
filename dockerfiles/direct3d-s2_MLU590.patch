@@ -1,0 +1,108 @@
+--- a/direct3d_s2/models/conditioner.py
++++ b/direct3d_s2/models/conditioner.py
+@@ -17 +17 @@
+-        dino_model = torch.hub.load(model, version, pretrained=True)
++        dino_model = torch.hub.load("/opt/tianyi/direct3d-s2/dinov2", version, source="local", pretrained=True)
+--- a/direct3d_s2/modules/attention/full_attn.py
++++ b/direct3d_s2/modules/attention/full_attn.py
+@@ -9 +9 @@
+-    import flash_attn
++    from tianyi.platforms.MLU_590.direct3d_s2 import attention as flash_attn
+--- a/direct3d_s2/modules/sparse/attention/full_attn.py
++++ b/direct3d_s2/modules/sparse/attention/full_attn.py
+@@ -9 +9 @@
+-    import flash_attn
++    from tianyi.platforms.MLU_590.direct3d_s2 import attention as flash_attn
+--- a/direct3d_s2/modules/sparse/attention/serialized_attn.py
++++ b/direct3d_s2/modules/sparse/attention/serialized_attn.py
+@@ -11 +11 @@
+-    import flash_attn
++    from tianyi.platforms.MLU_590.direct3d_s2 import attention as flash_attn
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/module/spatial_sparse_attention.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/module/spatial_sparse_attention.py
+@@ -4 +4 @@
+-from flash_attn import flash_attn_varlen_func
++from tianyi.platforms.MLU_590.direct3d_s2.attention import flash_attn_varlen_func
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/__init__.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/__init__.py
+@@ -1,2 +1 @@
+-from .compressed_attention import get_block_score
+-from .selection_attention import spatial_selection_attention
++from tianyi.platforms.MLU_590.direct3d_s2.selection import get_block_score, spatial_selection_attention
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/window_attention.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/window_attention.py
+@@ -3 +3 @@
+-import flash_attn
++from tianyi.platforms.MLU_590.direct3d_s2 import attention as flash_attn
+--- a/direct3d_s2/modules/sparse/attention/windowed_attn.py
++++ b/direct3d_s2/modules/sparse/attention/windowed_attn.py
+@@ -10 +10 @@
+-    import flash_attn
++    from tianyi.platforms.MLU_590.direct3d_s2 import attention as flash_attn
+--- a/direct3d_s2/modules/sparse/basic.py
++++ b/direct3d_s2/modules/sparse/basic.py
+@@ -44 +44 @@
+-                SparseTensorData = importlib.import_module('torchsparse').SparseTensor
++                SparseTensorData = importlib.import_module('tianyi.platforms.MLU_590.direct3d_s2.sparse').SparseTensor
+--- a/direct3d_s2/modules/sparse/conv/conv_torchsparse.py
++++ b/direct3d_s2/modules/sparse/conv/conv_torchsparse.py
+@@ -4 +4 @@
+-from torchsparse.utils import make_ntuple
++from tianyi.platforms.MLU_590.direct3d_s2.sparse import make_ntuple, conv3d, Conv3d
+@@ -8,2 +7,0 @@
+-    if 'torchsparse' not in globals():
+-        import torchsparse
+@@ -19 +17 @@
+-    out = torchsparse.nn.functional.conv3d(input.data, weight, kernel_size=kernel_size, stride=stride, dilation=dilation, padding=padding, bias=bias, training=training)
++    out = conv3d(input.data, weight, kernel_size=kernel_size, stride=stride, dilation=dilation, padding=padding, bias=bias, training=training)
+@@ -31,3 +29 @@
+-        if 'torchsparse' not in globals():
+-            import torchsparse
+-        self.conv = torchsparse.nn.Conv3d(in_channels, out_channels, kernel_size, stride, padding, dilation, bias)
++        self.conv = Conv3d(in_channels, out_channels, kernel_size, stride, padding, dilation, bias)
+@@ -53,3 +49 @@
+-        if 'torchsparse' not in globals():
+-            import torchsparse
+-        self.conv = torchsparse.nn.Conv3d(in_channels, out_channels, kernel_size, stride, 0, dilation, bias, transposed=True)
++        self.conv = Conv3d(in_channels, out_channels, kernel_size, stride, 0, dilation, bias, transposed=True)
+--- a/direct3d_s2/modules/sparse/spatial.py
++++ b/direct3d_s2/modules/sparse/spatial.py
+@@ -28 +28 @@
+-        coord = list(input.coords.unbind(dim=-1))
++        coord = list(input.coords.cpu().long().unbind(dim=-1))
+@@ -40 +40 @@
+-            torch.zeros(code.shape[0], input.feats.shape[1], device=input.feats.device, dtype=torch.float64),
++            torch.zeros(code.shape[0], input.feats.shape[1], device="cpu", dtype=torch.float64),
+@@ -43 +43,2 @@
+-            src=input.feats.double(),
++            src=input.feats.cpu().double(),
++            include_self=True,
+@@ -46 +47,2 @@
+-        new_feats = new_feats.to(dtype)
++        new_feats = new_feats.to(dtype).to(input.feats.device)
++        idx = idx.to(input.feats.device)
+@@ -53 +55 @@
+-        out = SparseTensor(new_feats, new_coords, input.shape,)
++        out = SparseTensor(new_feats, new_coords.to(input.coords), input.shape)
+--- a/direct3d_s2/pipeline.py
++++ b/direct3d_s2/pipeline.py
+@@ -247 +247,2 @@
+-        latents = torch.randn(latent_shape, dtype=self.dtype, device=self.device, generator=generator)
++        from tianyi.platforms.MLU_590.direct3d_s2.noise import latents_for_stage
++        latents = latents_for_stage(latent_shape, self.dtype, self.device, generator, mode)
+@@ -306 +306,0 @@
+-            torch.cuda.empty_cache()
+@@ -335 +334,0 @@
+-        torch.cuda.empty_cache()
+@@ -345 +343,0 @@
+-            torch.cuda.empty_cache()
+--- a/direct3d_s2/utils/__init__.py
++++ b/direct3d_s2/utils/__init__.py
+@@ -6 +5,0 @@
+-from .fill_hole import postprocess_mesh
+--- a/direct3d_s2/utils/mesh.py
++++ b/direct3d_s2/utils/mesh.py
+@@ -3 +2,0 @@
+-import udf_ext
+@@ -10,0 +10 @@
++    import udf_ext

@@ -2112,6 +2112,14 @@ case "${1:-}" in
             -e MPLBACKEND=Agg -e PYTHONPATH=/opt/tianyi/vggsfm:/opt/tianyi/vggsfm/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --direct3d-s2)
+        direct3d=/opt/tianyi/direct3d-s2
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e FAST=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH="/workspace:$direct3d:$direct3d/deps")
+        shift
+        ;;
     --spar3d)
         spar3d=/opt/tianyi/stable-point-aware-3d
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
