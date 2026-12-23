@@ -122,6 +122,7 @@ def main():
             "octafuzz",
             "open_dalle_v1_1",
             "absolute_reality",
+            "spo_sdxl_4k_10ep",
             "proteus_v0_3",
             "epic_realism",
             "guofeng_3_4",

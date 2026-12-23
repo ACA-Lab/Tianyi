@@ -5877,3 +5877,17 @@ model=chenkinnoob_xl_v0_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
   --score-only --output-dir "outputs/$model-a100"
 ```
+
+## SPO SDXL 4k-p 10ep on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/spo_sdxl_4k_10ep/README.md#inference).
+The first 100 prompts use CPU seeds 42–141, 50 Euler steps, guidance 7.5
+and 512 × 512 output. The CPU detector scores the saved PNGs.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model spo_sdxl_4k_10ep
+```
+
+The C500 run matched 60 of 80 single-object prompts and 3 of 20
+two-object prompts. The mean of the two category accuracies was **0.4500**.
+The [A100 run](../../tianyi/models/spo_sdxl_4k_10ep/README.md) scored **0.4625**.
