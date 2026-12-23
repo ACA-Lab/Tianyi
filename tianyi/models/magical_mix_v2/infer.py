@@ -1,16 +1,49 @@
-"""Generate images with MagicalMix v2."""
+"""Generate images with the MagicalMix v2 Softer preset."""
 
+from functools import partial
 from pathlib import Path
 
-from diffusers import KDPM2AncestralDiscreteScheduler
+import torch
+from diffusers import (
+    EulerAncestralDiscreteScheduler,
+    StableDiffusionImg2ImgPipeline,
+)
+from torch.nn.functional import interpolate
 
-from tianyi.models.stable_diffusion import load_single_file
+from tianyi.models.sd15_author import conditioning, load_pipeline
 from tianyi.models.text_to_image import run_cli
 
+CONFIG = Path(__file__).with_name("config.json")
 
-def load_pipeline(config):
-    return load_single_file(config, scheduler_class=KDPM2AncestralDiscreteScheduler)
+
+@torch.inference_mode()
+def generate(
+    pipe,
+    prompt,
+    *,
+    seed,
+    negative_prompt,
+    clip_skip,
+    hires_scale,
+    hires_steps,
+    hires_strength,
+    **sampling,
+):
+    inputs = conditioning(pipe, prompt, negative_prompt, clip_skip, seed)
+    latents = pipe(**inputs, **sampling, output_type="latent").images
+    return StableDiffusionImg2ImgPipeline.from_pipe(pipe)(
+        **inputs,
+        image=interpolate(latents, scale_factor=hires_scale, mode="bilinear"),
+        guidance_scale=sampling["guidance_scale"],
+        strength=hires_strength,
+        num_inference_steps=round(hires_steps / hires_strength),
+    ).images[0]
+
+
+def main():
+    load = partial(load_pipeline, scheduler_class=EulerAncestralDiscreteScheduler)
+    run_cli(load, CONFIG, __doc__, generate=generate)
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    main()
