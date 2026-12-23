@@ -20,7 +20,9 @@ bash tianyi/platforms/MLU_590/kohaku_xl_epsilon/run.sh \
 ## Evaluation
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model kohaku_xl_epsilon
+python3 evaluation/geneval/evaluate_MLU590.py --model kohaku_xl_epsilon --full
 ```
 
-[GenEval](../../../../evaluation/geneval/README.md) generates 100 images with seeds 42–141. The CPU evaluator averages the single-object and two-object accuracies. Both platforms scored **0.13125**.
+The MLU generates one image per prompt with seeds 42–594.
+[GenEval](../../../../evaluation/geneval/README.md) scores the 553 images
+on the host CPU and averages accuracy over six categories.
