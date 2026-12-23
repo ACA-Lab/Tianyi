@@ -23,9 +23,8 @@ run in FP16 on MLU590, and the bundled VAE decodes in FP32.
 ## Evaluation
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model gf_style2
+python3 evaluation/geneval/evaluate_MLU590.py --model gf_style2 --full
 ```
 
-[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-with seeds 42–141. The MLU590 detector scores 80 single-object and 20
-two-object prompts. The score is the mean of the two category accuracies.
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts
+with CPU seeds 42–594. The score averages accuracy over six categories.

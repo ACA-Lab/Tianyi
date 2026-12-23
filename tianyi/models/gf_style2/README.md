@@ -20,9 +20,8 @@ guidance 5 and the negative prompt from the model card. CLIP takes the first
 ## Evaluation
 
 ```bash
-python3 evaluation/geneval/evaluate.py --model gf_style2
+python3 evaluation/geneval/evaluate.py --model gf_style2 --full
 ```
 
-[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
-with seeds 42–141. The portrait example's subject tags are omitted so that
-each prompt specifies which objects to draw.
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts
+with CPU seeds 42–594. The score averages accuracy over six categories.
