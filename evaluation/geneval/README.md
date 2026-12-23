@@ -2220,9 +2220,12 @@ the images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model glif_how2draw
 ```
 
-[FLUX Icon Kit on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_icon_kit/README.md)
-uses 28 steps and seeds 42–141. The first 100 prompts pass through unchanged,
-without the optional `Icon Kit` prefix. GenEval scores the images on CPU.
+### FLUX Icon Kit on C500
+
+The [FLUX Icon Kit runner](../../tianyi/platforms/MUXI_C500/strangerzone_flux_icon_kit/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141.
+It generates 1280 × 832 images in 30 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_icon_kit
