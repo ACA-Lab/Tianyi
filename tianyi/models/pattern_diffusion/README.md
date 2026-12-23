@@ -1,17 +1,19 @@
 # Pattern Diffusion
 
-Generate an image on one A100.
+[Pattern Diffusion](https://huggingface.co/Arrexel/pattern-diffusion/tree/89dbf0d25ec8621d880bfa07edf8275cb1e176d6) generates seamless surface patterns from text. It is based on Stable Diffusion 2. The [author's example](https://huggingface.co/Arrexel/pattern-diffusion/blob/89dbf0d25ec8621d880bfa07edf8275cb1e176d6/README.md) uses 50 DDPM steps at 1024 × 1024. To hide seams, the pipeline shifts the latents during the first 40 steps and switches to circular padding after step 41.
 
-```sh
-bash tianyi/models/pattern_diffusion/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/pattern_diffusion/bench.png
+## Inference
+
+The launcher downloads the checkpoint from Hugging Face on first use.
+
+```bash
+bash tianyi/models/pattern_diffusion/run.sh --prompt 'a repeating pattern of blue flowers and green leaves on white cotton' --seed 42 --output /outputs/pattern_diffusion/sample.png
 ```
 
-The archived loader used the FP16 Diffusers pipeline with the checkpoint's DDIMScheduler. Its sampling configuration specifies 512 × 512 images, 50 steps, guidance 7.5 and a CPU random generator. [Published model](https://huggingface.co/Arrexel/pattern-diffusion/tree/89dbf0d25ec8621d880bfa07edf8275cb1e176d6) · [Sampling parameters](config.json)
+## Evaluation
 
-Run the full 100-prompt GenEval evaluation.
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141. Each image starts with zero padding.
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model pattern_diffusion
 ```
-
-The archived detector scored 9/80 for single objects and 0/20 for two objects. The mean category accuracy is **0.05625**. [GenEval protocol](../../../evaluation/geneval/README.md)
