@@ -16,7 +16,10 @@ def load_emoji_pipeline(config, device):
     adapter = load_file(hf_hub_download(**config["lora"]))
     # The published weights use the original UNet attention processor keys.
     state = convert_unet_state_dict_to_peft(adapter)
-    pipe.load_lora_weights({f"unet.{key}": value for key, value in state.items()})
+    pipe.load_lora_weights(
+        {f"unet.{key}": value for key, value in state.items()}, adapter_name="emoji"
+    )
+    pipe.set_adapters("emoji", adapter_weights=config["lora_scale"])
     return pipe.to(device)
 
 
