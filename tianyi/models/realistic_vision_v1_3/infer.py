@@ -1,16 +1,21 @@
-"""Run Realistic Vision v1.3 on a CUDA GPU."""
+"""Generate a Realistic Vision v1.3 image with two Karras passes."""
 
 from pathlib import Path
 
-import torch
-
-from tianyi.models.stable_diffusion import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.comfy_video import run_text_workflow
 
 
-def main():
-    torch.set_num_threads(4)
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+def main(prepare_adapter=None):
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "2",
+        __doc__,
+        prepare_adapter=prepare_adapter,
+        seed_nodes=("5", "7"),
+        seed_field="seed",
+        save_node="9",
+        output_prefix="image",
+    )
 
 
 if __name__ == "__main__":
