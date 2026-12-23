@@ -1,19 +1,22 @@
-"""Generate images with 7th Heaven Izumi Abyssdiff."""
+"""Generate a 7th Heaven Izumi Abyssdiff image with two Karras passes."""
 
 from pathlib import Path
 
-from diffusers import DDIMScheduler
-from transformers import CLIPImageProcessor
-
-from tianyi.models.stable_diffusion import load_single_file
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.comfy_video import run_text_workflow
 
 
-def load_pipeline(config):
-    pipe = load_single_file(config, scheduler_class=DDIMScheduler)
-    pipe.register_modules(feature_extractor=CLIPImageProcessor())
-    return pipe
+def main(prepare_adapter=None):
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "2",
+        __doc__,
+        prepare_adapter=prepare_adapter,
+        seed_nodes=("5", "7"),
+        seed_field="seed",
+        save_node="9",
+        output_prefix="image",
+    )
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    main()
