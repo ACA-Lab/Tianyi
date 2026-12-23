@@ -5,6 +5,13 @@ import os
 import subprocess
 from pathlib import Path
 
+RUNTIMES = {
+    "openlrm_obj_base": "--openlrm",
+    "openlrm_obj_small": "--openlrm",
+    "openlrm_obj_large": "--openlrm",
+    "openlrm_mix_large": "--openlrm",
+    "hunyuan3d_2_shape": "--hunyuan3d2",
+}
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -13,12 +20,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=(
-            "openlrm_obj_base",
-            "openlrm_obj_small",
-            "openlrm_obj_large",
-            "openlrm_mix_large",
-        ),
+        choices=RUNTIMES,
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -28,7 +30,7 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--openlrm",
+            RUNTIMES[args.model],
             "-c",
             'from evaluation.gso_tableware.score import main; main("platforms.MLU_590")',
             "--model",
