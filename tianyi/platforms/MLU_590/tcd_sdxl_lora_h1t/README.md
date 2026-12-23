@@ -14,8 +14,9 @@ bash tianyi/platforms/MLU_590/tcd_sdxl_lora_h1t/run.sh \
 
 ## GenEval
 
-The [evaluator](../../../../evaluation/geneval/README.md) generates 100 images on MLU590 with seeds 42–141 and scores them on CPU. The mean of the single-object and two-object accuracy rates was **0.79375** on MLU590 and **0.79375** on A100.
+GenEval uses all 553 prompts with seeds 42–594 and averages accuracy across
+six categories. Scoring runs on CPU.
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model tcd_sdxl_lora_h1t
+python3 evaluation/geneval/evaluate_MLU590.py --model tcd_sdxl_lora_h1t --full
 ```

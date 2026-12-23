@@ -10,8 +10,8 @@ bash tianyi/models/tcd_sdxl_lora_h1t/run.sh --prompt 'a mountain village at sunr
 
 ## GenEval
 
-The [100-prompt evaluation](../../../evaluation/geneval/README.md) scored **0.79375** on A100 with the [settings above](config.json).
+The [553-prompt evaluation](../../../evaluation/geneval/README.md) uses the [same settings](config.json) and seeds 42–594.
 
 ```bash
-python3 evaluation/geneval/evaluate.py --model tcd_sdxl_lora_h1t
+python3 evaluation/geneval/evaluate.py --model tcd_sdxl_lora_h1t --full
 ```
