@@ -17,11 +17,8 @@ bash tianyi/platforms/MLU_590/paint_journey_v2/run.sh \
 
 ## Evaluation
 
-```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model paint_journey_v2
-```
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts with seeds 42–594. The score is the mean accuracy across the six categories.
 
-[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-with seeds 42–141. The CPU evaluator counted 80/80 single-object and 5/20
-two-object images as correct. The mean of the two accuracies was **0.625**
-on MLU590 and **0.61875** on A100.
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model paint_journey_v2 --full
+```
