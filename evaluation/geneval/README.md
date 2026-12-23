@@ -4298,8 +4298,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_aesthetic_anime
 ### FLUX Vintage Ads LoRA on MetaX C500
 
 The [C500 launcher](../../tianyi/platforms/MUXI_C500/multimodalart_flux_vintage_ads/README.md)
-generates one 512 × 512 image per prompt with seeds 42–141. The CPU detector
-scores the first 100 GenEval prompts.
+adds `a vintage ad of` to the first 100 prompts and generates a 512 × 512
+image for each with CPU seeds 42–141. The CPU detector uses the original
+prompt metadata.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_flux_vintage_ads
