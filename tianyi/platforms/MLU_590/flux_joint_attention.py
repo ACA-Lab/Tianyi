@@ -105,12 +105,12 @@ def load_pipeline(config):
     return pipe
 
 
-def run(config, description, *, fuse_scale=False):
+def run(config, description, *, fuse_scale=False, loader=load_pipeline):
     rotary = transformer_flux.get_1d_rotary_pos_embed
     transformer_flux.get_1d_rotary_pos_embed = rotary_tables
     F.scaled_dot_product_attention = partial(joint_attention, fuse_scale=fuse_scale)
     try:
-        run_cli(load_pipeline, config, description)
+        run_cli(loader, config, description)
     finally:
         F.scaled_dot_product_attention = native_attention
         transformer_flux.get_1d_rotary_pos_embed = rotary
