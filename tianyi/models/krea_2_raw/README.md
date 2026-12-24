@@ -1,13 +1,19 @@
-# Krea 2 Raw
+# Krea 2 Raw on A100
 
-The GenEval run used the original Raw checkpoint at 512 × 512 with 50 FlowMatch Euler steps, guidance 7.5 and an empty negative prompt. The FP16 transformer and FP32 VAE share the first A100. The FP16 Qwen3-VL text encoder runs on the second. Accept the publisher’s terms and provide `HF_TOKEN` to download the gated model. [Checkpoint](https://huggingface.co/krea/Krea-2-Raw/tree/6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603)
+[Krea 2 Raw](https://huggingface.co/krea/Krea-2-Raw/tree/6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603) is the non-distilled Krea 2 text-to-image model. Accept the model terms and set `HF_TOKEN` to download the checkpoint.
 
-```sh
-GPU_ID=0,1 bash tianyi/models/krea_2_raw/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/krea_2_raw/bench.png
+## Inference
+
+Generate a 1024 × 1024 image with 52 FlowMatch Euler steps, guidance 3.5 and an empty negative prompt. The text encoder, transformer and VAE run in BF16 on one A100. Idle components stay in host memory.
+
+```bash
+bash tianyi/models/krea_2_raw/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/krea_2_raw/bench.png
 ```
 
-GenEval accepted 79/80 single-object and 19/20 two-object outputs. The category mean was **0.96875** across the 100 prompts, with CPU seeds 42–141. [Evaluation](../../../evaluation/geneval/README.md)
+## GenEval
 
-```sh
-GPU_ID=0,1 python3 evaluation/geneval/evaluate.py --model krea_2_raw
+The evaluator uses the same settings for the first 100 prompts with CPU seeds 42–141.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model krea_2_raw
 ```

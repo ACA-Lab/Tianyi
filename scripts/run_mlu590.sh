@@ -3123,8 +3123,10 @@ case "${1:-}" in
         shift
         ;;
     --krea2-raw)
-        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
-            -e PYTHONPATH=/opt/tianyi/krea2-raw:/workspace -e TRITON_CACHE_DIR=/hf-cache/triton)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/diffusers039-transformers581:/workspace)
         shift
         ;;
     --krea2-turbo)
