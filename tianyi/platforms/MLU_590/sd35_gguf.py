@@ -16,12 +16,10 @@ from tianyi.platforms.MLU_590.comfy_0185 import LocalServer
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def configure_comfy():
+def configure_device():
     from comfy import model_management as management
-    from comfy.ldm.modules.diffusionmodules.mmdit import RMSNorm
 
     native_bf16 = management.should_use_bf16
-    native_rms_norm = RMSNorm.forward
 
     def should_use_bf16(device=None, *args, **kwargs):
         device = (
@@ -34,6 +32,17 @@ def configure_comfy():
                 and torch.mlu.get_device_properties(device).major > 3
             )
         return native_bf16(device, *args, **kwargs)
+
+    management.should_use_bf16 = should_use_bf16
+    management.synchronize = torch.mlu.synchronize
+
+
+def configure_comfy():
+    from comfy import model_management as management
+    from comfy.ldm.modules.diffusionmodules.mmdit import RMSNorm
+
+    configure_device()
+    native_rms_norm = RMSNorm.forward
 
     def rms_norm(module, value):
         if value.device.type != "mlu" or value.dtype != torch.float16:
@@ -53,12 +62,17 @@ def configure_comfy():
             result = result.mul(weight)
         return result
 
-    management.should_use_bf16 = should_use_bf16
-    management.synchronize = torch.mlu.synchronize
     RMSNorm.forward = rms_norm
 
 
-async def load_nodes(work, folders, extra_nodes):
+async def load_nodes(
+    work,
+    folders,
+    extra_nodes,
+    *,
+    configure=configure_comfy,
+    modules=("nodes_sd3.py", "nodes_model_advanced.py"),
+):
     from comfy import options
 
     options.enable_args_parsing()
@@ -72,7 +86,7 @@ async def load_nodes(work, folders, extra_nodes):
         else:
             sys.modules["triton"] = previous_triton
 
-    configure_comfy()
+    configure()
 
     import folder_paths
     import nodes
@@ -85,7 +99,7 @@ async def load_nodes(work, folders, extra_nodes):
         )
 
     extras = Path(os.environ["TIANYI_COMFY_ROOT"]) / "comfy_extras"
-    for filename in ("nodes_sd3.py", "nodes_model_advanced.py"):
+    for filename in modules:
         if not await nodes.load_custom_node(
             str(extras / filename), module_parent="comfy_extras"
         ):
@@ -94,6 +108,22 @@ async def load_nodes(work, folders, extra_nodes):
     plugin = os.environ["TIANYI_CITY96_GGUF"]
     if not await nodes.load_custom_node(plugin):
         raise RuntimeError(f"Could not load GGUF nodes from {plugin}")
+
+
+def create_executor():
+    import execution
+    from comfy import model_management
+
+    ram = model_management.total_ram / 1024.0
+    return execution.PromptExecutor(
+        LocalServer(),
+        cache_type=execution.CacheType.RAM_PRESSURE,
+        cache_args={
+            "lru": 0,
+            "ram": min(10.0, max(2.0, ram * 0.1)),
+            "ram_inactive": min(128.0, ram),
+        },
+    )
 
 
 def generate(requests, work, graph, config, *, extra_nodes=None):
@@ -111,18 +141,8 @@ def generate(requests, work, graph, config, *, extra_nodes=None):
     )
 
     import execution
-    from comfy import model_management
 
-    ram = model_management.total_ram / 1024.0
-    executor = execution.PromptExecutor(
-        LocalServer(),
-        cache_type=execution.CacheType.RAM_PRESSURE,
-        cache_args={
-            "lru": 0,
-            "ram": min(10.0, max(2.0, ram * 0.1)),
-            "ram_inactive": min(128.0, ram),
-        },
-    )
+    executor = create_executor()
     for index, request in enumerate(requests):
         prefix = f"image-{index:05d}"
         graph["4"]["inputs"]["text"] = request["prompt"]
