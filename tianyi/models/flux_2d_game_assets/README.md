@@ -1,13 +1,27 @@
-# FLUX 2D Game Assets LoRA
+# FLUX 2D Game Assets on A100
 
-Apply the 2D Game Assets LoRA to FLUX.1-dev on one A100. The archived settings used FP16 on the GPU with FP32 VAE decoding, 512 × 512 pixels, 50 steps and a 512-token T5 limit. Guidance was 7.5 with a CPU generator. [Adapter](https://huggingface.co/gokaygokay/Flux-2D-Game-Assets-LoRA/tree/61c3e47e0568abae216f7c16d511473aced59489) · [Sampling settings](config.json)
+[2D Game Assets](https://huggingface.co/gokaygokay/Flux-2D-Game-Assets-LoRA/tree/61c3e47e0568abae216f7c16d511473aced59489)
+is a FLUX.1-dev LoRA for illustrated game items. The launcher downloads the
+[base model](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and loads the adapter from Hugging Face without merging it.
 
-```sh
-bash tianyi/models/flux_2d_game_assets/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_2d_game_assets/bench.png
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
+The model generates 512 × 512 images in 50 FlowMatch Euler steps with
+guidance 7.5. The VAE decodes in FP32.
+
+```bash
+bash tianyi/models/flux_2d_game_assets/run.sh \
+    --prompt 'a painted wooden treasure chest with brass fittings' --seed 42 \
+    --output /outputs/flux_2d_game_assets/chest.png
 ```
 
-GenEval accepted 69/80 single-object images and 6/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.58125**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
-python3 evaluation/geneval/evaluate.py --model flux_2d_game_assets
+Use `--full` to score all 553 [GenEval](../../../evaluation/geneval/README.md)
+prompts across six categories. The CPU generator uses seeds 42–594.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model flux_2d_game_assets --full
 ```
