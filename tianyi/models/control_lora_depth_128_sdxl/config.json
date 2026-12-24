@@ -24,7 +24,7 @@
     "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
     "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
   },
-  "geneval_references": "coco_val2014.jsonl",
+  "geneval_references": "coco_val2014_553.jsonl",
   "server_args": [
     "--reserve-vram",
     "4"
