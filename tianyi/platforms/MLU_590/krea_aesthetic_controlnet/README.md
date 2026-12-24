@@ -14,8 +14,8 @@ bash tianyi/platforms/MLU_590/krea_aesthetic_controlnet/run.sh \
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) keeps the Canny image fixed across 100 prompts with seeds 42–141. The CPU scorer counted 43/80 single-object and 8/20 two-object matches on each platform, for a mean of **0.46875**.
+[GenEval](../../../../evaluation/geneval/README.md) keeps the Canny image fixed across all 553 prompts with seeds 42–594. Scoring runs on CPU.
 
-```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model krea_aesthetic_controlnet
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model krea_aesthetic_controlnet --full
 ```
