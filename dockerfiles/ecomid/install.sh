@@ -21,6 +21,10 @@ done
 patch -d "$plugin" -p1 < /tmp/ecomid/cpu-projections.patch
 mv /tmp/ecomid/table_euler /opt/tianyi/ecomid-nodes/
 
+if [[ "${1:-}" == --nodes-only ]]; then
+    exit 0
+fi
+
 python -m venv --without-pip --system-site-packages /opt/ecomid
 echo /opt/comfy/lib/python3.10/site-packages > /opt/ecomid/lib/python3.10/site-packages/comfy.pth
 /opt/ecomid/bin/python -m pip install cython==3.3.0

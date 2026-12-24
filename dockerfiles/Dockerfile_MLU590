@@ -7923,3 +7923,10 @@ RUN --mount=type=bind,source=calcuis-wan_MLU590.patch,target=/tmp/calcuis-wan.pa
     root=/opt/tianyi/calcuis-wan \
     && cp -al /opt/ComfyUI-0.37 "$root" \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/calcuis-wan.patch
+
+RUN --mount=type=bind,source=ecomid,target=/tmp/ecomid,rw \
+    --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
+    . /tmp/video-sources.env \
+    && ECOMID_REVISION="$ECOMID_REVISION" bash /tmp/ecomid/install.sh --nodes-only \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ecomid \
+        numpy==1.26.4

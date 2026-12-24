@@ -5962,6 +5962,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lumen:/opt/tianyi/lumen/deps:/workspace)
         shift
         ;;
+    --ecomid)
+        comfy=/opt/tianyi/flex2-preview/comfy
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT="$comfy" -e NO_ALBUMENTATIONS_UPDATE=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_WAIT_POLICY=PASSIVE
+            -e PYTHONPATH="$comfy:/opt/tianyi/ecomid:/opt/tianyi/comfy-ltx:/opt/tianyi/hi3d/deps:/opt/tianyi/facexlib:/opt/tianyi/liveportrait/deps:/workspace")
+        shift
+        ;;
     --vidxtend)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
