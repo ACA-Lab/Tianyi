@@ -3,5 +3,5 @@
     "num_inference_steps": 28,
     "guidance_scale": 2.5
   },
-  "imgedit_primary_excluded_ids": ["1020", "1026", "433"]
+  "imgedit_excluded_ids": [1020, 1026, 433]
 }

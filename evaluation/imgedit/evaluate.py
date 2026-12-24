@@ -30,13 +30,18 @@ def main(
     stage.add_argument("--generate-only", action="store_true")
     stage.add_argument("--score-only", action="store_true")
     args = p.parse_args()
+    model = ROOT / "tianyi/models" / args.model
+    config = model / "config.json"
+    excluded = []
+    if benchmark == "imgedit" and not args.smoke and config.is_file():
+        excluded = json.loads(config.read_text()).get("imgedit_excluded_ids", [])
+    count = 50 - len(excluded)
     directory = (args.output_dir or Path("outputs") / args.model) / (
-        f"{benchmark}-smoke" if args.smoke else f"{benchmark}50"
+        f"{benchmark}-smoke" if args.smoke else f"{benchmark}{count}"
     )
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
-    model = ROOT / "tianyi/models" / args.model
     if not args.score_only:
         benchmark_args = ["1" if args.smoke else "50"]
         task_file = model / settings
@@ -50,6 +55,8 @@ def main(
         )
         if (ROOT / descriptions).is_file():
             benchmark_args.extend(["--source-descriptions", str(descriptions)])
+        if excluded:
+            benchmark_args.extend(["--exclude", *map(str, excluded)])
         subprocess.run(
             [
                 launcher,
@@ -73,12 +80,6 @@ def main(
         )
     if args.generate_only:
         return
-    judge_args = []
-    config = model / "config.json"
-    if benchmark == "imgedit" and not args.smoke and config.is_file():
-        excluded = json.loads(config.read_text()).get("imgedit_primary_excluded_ids")
-        if excluded:
-            judge_args = ["--primary-exclude", *excluded]
     subprocess.run(
         [
             launcher,
@@ -86,7 +87,6 @@ def main(
             "python",
             "-m",
             "evaluation.imgedit._judge",
-            *judge_args,
         ],
         env=env,
         check=True,

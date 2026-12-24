@@ -35,7 +35,9 @@ def judge_prompt(original, schema):
     }
 
 
-def prepare(archive, output, ids, instructions=None, source_descriptions=None):
+def prepare(
+    archive, output, ids, instructions=None, source_descriptions=None, *, exclude=()
+):
     schema = json.loads((ROOT / "response_schema.json").read_text())
     output.mkdir(parents=True, exist_ok=True)
     (output / "inputs").mkdir(exist_ok=True)
@@ -49,6 +51,8 @@ def prepare(archive, output, ids, instructions=None, source_descriptions=None):
         )
         with (output / "requests.jsonl").open("w") as requests:
             for index, sample_id in enumerate(ids):
+                if sample_id in exclude:
+                    continue
                 row = annotations[str(sample_id)]
                 image = data.extractfile(f"{MEMBERS}/{row['id']}").read()
                 (output / "inputs" / f"{sample_id}.jpg").write_bytes(image)
@@ -83,6 +87,7 @@ if __name__ == "__main__":
     parser.add_argument("count", type=int)
     parser.add_argument("instructions", type=Path, nargs="?")
     parser.add_argument("--source-descriptions", type=Path)
+    parser.add_argument("--exclude", nargs="+", type=int, default=())
     args = parser.parse_args()
     archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
     ids = json.loads((ROOT / "samples.json").read_text())
@@ -94,4 +99,11 @@ if __name__ == "__main__":
         if args.source_descriptions
         else None
     )
-    prepare(archive, Path("/outputs"), ids[: args.count], instructions, descriptions)
+    prepare(
+        archive,
+        Path("/outputs"),
+        ids[: args.count],
+        instructions,
+        descriptions,
+        exclude=args.exclude,
+    )
