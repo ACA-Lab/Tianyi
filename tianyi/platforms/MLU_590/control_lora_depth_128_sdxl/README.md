@@ -13,14 +13,17 @@ bash tianyi/platforms/MLU_590/control_lora_depth_128_sdxl/run.sh --image /output
 
 ## Evaluation
 
-GenEval uses the same 100 COCO depth maps as the [MiDaS adapter](../t2i_adapter_midas_sdxl/README.md). If the cache is empty, build it once on A100 and share `$HF_HOME/tianyi/midas-dpt` with the MLU host.
+GenEval uses [100 COCO references](../../../../evaluation/geneval/coco_val2014_553.jsonl) with seeds 42–141.
+On A100, use the `MLU_590` branch to generate the depth maps once. Share `$HF_HOME/tianyi/midas-dpt` with the MLU host.
 
-```sh
-bash scripts/run_a100.sh a100-cu124-py310 python3 -m evaluation.geneval.prepare_midas
+```bash
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m evaluation.geneval.prepare_midas --model control_lora_depth_128_sdxl
 ```
 
-MLU590 generates the images with seeds 42–141. The CPU evaluator measured a mean category accuracy of 0.6000 on MLU590 and 0.5875 on A100.
+Run on MLU590 with the same cache.
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model control_lora_depth_128_sdxl
 ```
+
+Add `--full` to both commands to evaluate all 553 prompts.

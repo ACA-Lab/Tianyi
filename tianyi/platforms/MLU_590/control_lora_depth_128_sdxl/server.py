@@ -1,6 +1,8 @@
 """Keep ComfyUI's CPU initial noise and match the FP32 Euler ancestral draws."""
 
+import sys
 from functools import wraps
+from tempfile import TemporaryDirectory
 
 import torch
 
@@ -42,4 +44,6 @@ def prepare():
 if __name__ == "__main__":
     from tianyi.platforms.MLU_590.comfy_z_image_server import run
 
-    run(prepare)
+    with TemporaryDirectory() as frontend:
+        sys.argv.extend(("--front-end-root", frontend))
+        run(prepare)

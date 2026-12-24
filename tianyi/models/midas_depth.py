@@ -5,8 +5,6 @@ from PIL import Image
 from torch.nn.functional import interpolate
 from transformers import DPTForDepthEstimation, DPTImageProcessor
 
-from tianyi.models.diffusers_img2img import sample_image
-
 
 class MidasDepth:
     def __init__(self, source, *, device="cuda:0", **model_options):
@@ -37,6 +35,8 @@ class MidasDepth:
 
 
 def generate(components, request, sampling, *, generator_device):
+    from tianyi.models.diffusers_img2img import sample_image
+
     pipe, estimate_depth = components
     with Image.open(request["image"]) as reference:
         condition = estimate_depth(reference.convert("RGB"))
