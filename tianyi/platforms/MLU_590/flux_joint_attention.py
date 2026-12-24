@@ -82,6 +82,11 @@ def load_pipeline(config):
     torch.mlu.set_device(0)
     torch.backends.mlu.matmul.allow_tf32 = False
     torch.backends.cnnl.allow_tf32 = True
+    if "checkpoint" in config:
+        from tianyi.models.flux_checkpoint import load_pipeline as load_checkpoint
+
+        return load_checkpoint(config, device="mlu:0")
+
     bases = Path(__file__).resolve().parents[2] / "models/lora_bases.json"
     checkpoint = json.loads(bases.read_text())["flux_1_dev"]["checkpoint"]
     pipe = FluxPipeline.from_pretrained(
