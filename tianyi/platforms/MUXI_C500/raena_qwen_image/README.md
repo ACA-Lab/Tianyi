@@ -1,20 +1,26 @@
 # Raena Qwen-Image on MetaX C500
 
-Raena is a text-to-image LoRA for Qwen-Image. The C500 launcher uses the A100 inference configuration with the BF16 base, adapter weight 1, 20 sampling steps and true CFG 4 at 512 × 512. The first run downloads the pinned [Qwen-Image base](https://huggingface.co/Qwen/Qwen-Image/tree/75e0b4be04f60ec59a75f475837eced720f823b6) and [Raena adapter](https://huggingface.co/Raelina/Raena-Qwen-Image/tree/77225b21fcf208d88ab47254361c754947d7c637).
+[Raena](https://huggingface.co/Raelina/Raena-Qwen-Image) is a LoRA for
+anime-style illustrations. The [workflow](workflow.json) combines Raena
+and the eight-step Lightning LoRA with a Q4_K_M model and text encoder.
+It uses Euler sampling with the `bong_tangent` scheduler and CFG 1.
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE` to your card's render node.
+Build the [shared C500 image](../README.md#setup) and set
+`MUXI_RENDER_DEVICE` to the card's render node. The first run downloads
+the five files listed in [config.json](config.json) from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/raena_qwen_image/run.sh \
-  --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
+    --prompt "a red bicycle under a cherry tree" --seed 42 --output /outputs/raena.png
 ```
 
 ## Evaluation
 
+[GenEval](../../../../evaluation/geneval/README.md) generates one
+1024 × 1408 image per prompt using the first 100 prompts and seeds 42–141.
+
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 ```
-
-[GenEval100](../../../../evaluation/geneval/README.md) uses the same 100 prompts and CPU generator seeds 42–141 as the A100 evaluation. The accepted C500 run scored **0.96875**.

@@ -1470,7 +1470,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightning_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rsq_qwen_image
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_qwen_image_q4_k_m
@@ -2215,6 +2214,16 @@ the images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model glif_how2draw
+```
+
+### Raena Qwen-Image on MetaX C500
+
+The [Raena workflow](../../tianyi/platforms/MUXI_C500/raena_qwen_image/README.md)
+runs the first 100 prompts at 1024 × 1408. Each prompt replaces the text in
+node 7. Node 6 uses seeds 42–141, eight Euler steps and CFG 1.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 ```
 
 ### FLUX Icon Kit on C500
