@@ -1,46 +1,47 @@
-"""Generate images with DeciDiffusion v2.0 on MetaX C500."""
+"""Generate images with DeciDiffusion v2.0."""
 
+import runpy
 from pathlib import Path
 
 import torch
-from diffusers import DDIMScheduler, DiffusionPipeline
+from diffusers import AutoencoderKL
+from diffusers.pipelines.stable_diffusion.safety_checker import (
+    StableDiffusionSafetyChecker,
+)
 from huggingface_hub import snapshot_download
+from transformers import CLIPImageProcessor, CLIPTextModel, CLIPTokenizer
 
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500._philox import fp16_normal
+
+CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config):
-    snapshot = Path(
+def load_pipeline(config, device="cuda:0"):
+    root = Path(
         snapshot_download(**config["checkpoint"], allow_patterns=config["files"])
     )
-    pipe = DiffusionPipeline.from_pretrained(
-        snapshot,
-        custom_pipeline=str(snapshot / "pipeline.py"),
-        torch_dtype=torch.float16,
+    pipeline = runpy.run_path(str(root / "pipeline.py"))["DeciDiffusionPipeline"]
+
+    def load(model, name):
+        return model.from_pretrained(
+            root, subfolder=name, torch_dtype=torch.float16, use_safetensors=True
+        )
+
+    # The constructor creates its own scheduler and an untrained FlexibleUNet.
+    pipe = pipeline(
+        vae=load(AutoencoderKL, "vae"),
+        text_encoder=load(CLIPTextModel, "text_encoder"),
+        tokenizer=CLIPTokenizer.from_pretrained(root / "tokenizer"),
+        feature_extractor=CLIPImageProcessor.from_pretrained(
+            root / "feature_extractor"
+        ),
+        safety_checker=load(StableDiffusionSafetyChecker, "safety_checker"),
         unet=None,
-        safety_checker=None,
-        local_files_only=True,
+        scheduler=None,
     )
-    # The constructor creates an untrained FlexibleUNet and replaces the scheduler.
-    pipe.unet = pipe.unet.from_pretrained(
-        snapshot, subfolder="flexible_unet", torch_dtype=torch.float16
-    )
-    scheduler = dict(pipe.scheduler.config)
-    scheduler.pop("_use_default_values", None)
-    pipe.scheduler = DDIMScheduler.from_config(scheduler)
-    return pipe.to("cuda:0")
-
-
-def initial_latents(request):
-    noise = fp16_normal(request["seed"], 0, (1, 4, 64, 64), fused_rounding=True)
-    return {"latents": torch.from_numpy(noise).to("cuda:0")}
+    pipe.unet = load(type(pipe.unet), "flexible_unet")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
-    run_cli(
-        load_pipeline,
-        Path(__file__).with_name("config.json"),
-        __doc__,
-        request_inputs=initial_latents,
-    )
+    run_cli(load_pipeline, CONFIG, __doc__)

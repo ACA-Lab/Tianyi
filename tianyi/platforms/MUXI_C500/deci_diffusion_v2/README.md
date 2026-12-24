@@ -2,8 +2,9 @@
 
 DeciDiffusion v2.0 generates 512 × 512 images from text using a compact
 FlexibleUNet. The C500 pipeline loads the [published weights](https://huggingface.co/Deci/DeciDiffusion-v2-0/tree/82c0da63edee713406247ce4dcdc847ac618fbd5)
-in FP16. It uses the A100 sampling settings of 30 DDIM steps, guidance 7.0
-and guidance rescale 0.8. The initial latents follow the A100 Philox layout.
+in FP16. The author's Squeezed DPM scheduler uses 10 denoising steps for
+a request of 16 steps, with guidance 7.5 and guidance rescale 0.8. The
+pipeline samples the initial noise on CPU and runs the safety checker.
 
 ## Inference
 
