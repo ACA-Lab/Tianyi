@@ -1,22 +1,31 @@
 # Wan2.1 Fun Control 14B Q4_K_M
 
-The A100 workflow uses the [city96 GGUF](https://huggingface.co/city96/Wan2.1-Fun-14B-Control-gguf) with the Wan 2.1 text encoder and VAE. It generates a 49-frame, 832 × 480 WebP at 16 FPS.
+[Wan2.1 Fun Control](https://huggingface.co/city96/Wan2.1-Fun-14B-Control-gguf)
+uses a control video and a prompt to guide motion. This example follows a
+dancer’s pose for 49 frames at 832 × 480 and 16 fps. The workflow uses 30
+UniPC steps, CFG 5 and shift 5.
 
-Example input · [dancer-pose.mp4](dancer-pose.mp4)
+## Inference
 
-```bash
-tianyi/models/wan21_fun_control_14b_q4_k_m/run.sh \
-  --control /workspace/tianyi/models/wan21_fun_control_14b_q4_k_m/dancer-pose.mp4 --output /outputs/generated.webp
+Run from the repository root. The first run downloads the Q4_K_M model,
+UMT5 text encoder and Wan VAE.
+
+```sh
+mkdir -p outputs
+curl -fL -o outputs/pose.mp4 https://pai-aigc-photog.oss-cn-hangzhou.aliyuncs.com/cogvideox_fun/asset/v1.1/pose.mp4
+bash tianyi/models/wan21_fun_control_14b_q4_k_m/run.sh \
+    --control /outputs/pose.mp4 --seed 370 \
+    --prompt 'A person dances on a stage, full-body view.' \
+    --output /outputs/generated.webp
 ```
-
-Use `--control-url` to download the control clip from an HTTPS URL. The original fixture is `source_validation/control.mp4` in the AOSS archive `s3://cq02a-aoss/result_pass/M000370-wanfun-control-vbench-proxy-20261124/`. Its SHA-256 is `466177c2cf101c1ab30d877b61122576f31432a74da156e65a157bcebf715a2c`. The defaults in the workflow use the archived prompt and seed 370.
 
 ## Evaluation
 
-```bash
-scripts/run_a100.sh a100-cu117-xdance python -m evaluation.wan21_fun_control_vbench.evaluate \
-  --ffmpeg /opt/tianyi/xdance/bin/ffmpeg \
-  --video /outputs/generated.webp --output /outputs/vbench_metrics.json
-```
+Use the same prompt to score the WebP. VBench checks all 49 frames and
+reports the mean of nine visual quality scores for this clip.
 
-The archived single-clip VBench 0.1.5 mean was **0.7342930035250731**. The scorer converts the decoded WebP frames to FFV1 and averages nine visual quality dimensions. The dog clip has no human-action label. The score measures the generated clip's visual quality across those dimensions.
+```sh
+scripts/run_a100.sh a100-cu117-xdance python -m evaluation.wan21_fun_control_vbench.evaluate \
+    --video /outputs/generated.webp --output /outputs/vbench_metrics.json --ffmpeg /opt/tianyi/xdance/bin/ffmpeg \
+    --prompt 'A person dances on a stage, full-body view.'
+```

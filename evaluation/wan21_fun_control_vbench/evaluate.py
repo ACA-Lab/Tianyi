@@ -15,10 +15,12 @@ WORKFLOW = (
 )
 
 
-def main():
+def main(*, device="cuda:0"):
+    workflow = json.loads(WORKFLOW.read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True, help="Generated WebP")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--prompt", default=workflow["5"]["inputs"]["text"])
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
     output = args.output.resolve()
@@ -26,13 +28,12 @@ def main():
     # VBench dispatches by suffix. Decord reads the lossless Matroska container.
     video = output.parent / "wanfun_control_lossless.mp4"
     encode_ffv1([args.video.resolve()], video, fps=16, ffmpeg=args.ffmpeg)
-    workflow = json.loads(WORKFLOW.read_text())
     metrics = score_clip(
         video,
-        workflow["5"]["inputs"]["text"],
+        args.prompt,
         output.parent / "vbench",
         expected_frames=workflow["7"]["inputs"]["length"],
-        device="cuda:0",
+        device=device,
         dimensions=[name for name in DIMENSIONS if name != "human_action"],
     )
     metrics[METRIC] = metrics.pop("macro_mean_9")
