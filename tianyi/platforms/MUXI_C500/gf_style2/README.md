@@ -6,8 +6,7 @@ and the [SD 1.5 configuration](https://huggingface.co/stable-diffusion-v1-5/stab
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Run from the repository root.
+Follow the [C500 setup](../README.md#setup). Run from the repository root.
 
 ```bash
 bash tianyi/platforms/MUXI_C500/gf_style2/run.sh \
@@ -15,9 +14,10 @@ bash tianyi/platforms/MUXI_C500/gf_style2/run.sh \
   --output /outputs/gf_style2/example.png
 ```
 
-The [sampler settings](config.json) use 50 DPM++ SDE Karras steps at 768 × 768
-with guidance 7.5. The text encoder and U-Net use FP16. The checkpoint’s
-VAE decodes in FP32. The negative prompt is empty.
+The [configuration](config.json) uses 30 DPM++ SDE Karras steps at 768 × 768,
+guidance 5 and the model card’s negative prompt. The CPU generates the initial
+noise and the noise for each step. The text encoder and U-Net run in FP16.
+The checkpoint’s VAE decodes in FP32.
 
 ## Evaluation
 

@@ -2464,35 +2464,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_f222_elysium
 ### Gf_style2
 
 [Gf_style2](../../tianyi/platforms/MUXI_C500/gf_style2/README.md)
-uses all 553 original prompts and seeds 42–594.
-Each prompt uses the same seed for the CPU generator and the SDE sampler.
-The C500 evaluator uses Mask2Former and OpenCLIP ViT-L/14 with GELU.
+uses all 553 prompts with CPU seeds 42–594. Each image takes 30 DPM++ SDE
+Karras steps at 768 × 768 with guidance 5. GenEval averages the accuracy of
+the six categories.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style2 --full
-```
-
-The default A100 launcher samples at 512 × 512 with PNDM. For the
-768 × 768 comparison, run the same DPM++ SDE Karras entry on both hosts.
-Keep the original benchmark text without the model card’s portrait tags.
-Make the C500 outputs available on the A100 host. Copy only the requests
-and labels for generation, then score both sets with the A100 evaluator.
-
-```bash
-base="$PWD/outputs/gf_style2"
-c500="$base/geneval553_muxic500"
-a100="$base/a100/geneval553"
-mkdir -p "$a100" "$base/c500/geneval553"
-(cd "$c500" && cp --parents requests.jsonl images/*/metadata.jsonl "$a100")
-TIANYI_OUTPUT_DIR="$a100" bash scripts/run_a100.sh a100-cu124-py310 \
-  env PYTHONPATH=/opt/tianyi/k-diffusion python3 -m tianyi.platforms.MUXI_C500.gf_style2.infer \
-  --requests /outputs/requests.jsonl
-
-cp -r "$c500/images" "$base/c500/geneval553/"
-for side in a100 c500; do
-  python3 -m evaluation.geneval.evaluate --model gf_style2 --full \
-    --score-only --output-dir "$base/$side"
-done
 ```
 
 ### Robo Diffusion 2 Base
