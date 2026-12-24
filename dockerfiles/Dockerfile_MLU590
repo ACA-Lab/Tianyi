@@ -7943,3 +7943,16 @@ RUN --mount=type=bind,source=ltx23-distilled-int4_MLU590.patch,target=/tmp/ltx23
     root=/opt/tianyi/ltx23-distilled-int4 \
     && cp -al /opt/tianyi/flex2-preview/comfy "$root" \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/ltx23-distilled-int4.patch
+
+ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16
+RUN --mount=type=bind,source=ditto_rope_MLU590.cpp,target=/tmp/ditto_rope.cpp \
+    root=/opt/tianyi/ditto && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EzioBy/Ditto/tar.gz/$DITTO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && cd "$root" \
+    && sed -i '/reshape(f \* h \* w, 1, -1)/s/\.to(x.device)$//' \
+        diffsynth/models/wan_video_dit.py diffsynth/pipelines/wan_video_new.py \
+    && echo '7ec65a7c5b5b598a28e1fafaf030ca97f54738d85e614db3f3f235cda0775b0b  diffsynth/models/wan_video_dit.py' | sha256sum -c - \
+    && echo '7940d51738357089a29d1119e27a258fc2cf7c3364f3d435759e17d533d7fb89  diffsynth/pipelines/wan_video_new.py' | sha256sum -c - \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" imageio-ffmpeg==0.6.0 \
+    && g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math -fopenmp -fPIC -shared /tmp/ditto_rope.cpp -o rope.so

@@ -1,0 +1,33 @@
+{
+  "repo_id": "Coraxor/IVEBench",
+  "revision": "1e6cb655c0a537f6093edcf18e2607fb03e76734",
+  "samples": [
+    {
+      "filename": "ivebenchdb_mp4_short/short_0001.mp4",
+      "prompt": "Convert the video to a watercolor style",
+      "seed": 42,
+      "source_frames": 92,
+      "source_sha256": "5c9d758e231e6b1fba9690d38b4401c8903a34411b7010fba7da74d7a766d346",
+      "normalized_sha256": "cc73e61e08e1bd822db2970af980930e4ce2659c4acb8486f927336d242844b3",
+      "encoder_threads": 2
+    },
+    {
+      "filename": "ivebenchdb_mp4_short/short_0002.mp4",
+      "prompt": "Transform the video into an oil painting style",
+      "seed": 43,
+      "source_frames": 118,
+      "source_sha256": "b94e148f3297edd00f8be798d35f531a1beaaeeb284e30011dee2f15a4feb053",
+      "normalized_sha256": "8c12575d9aeeb51b82a8388c1fd919cb18d887adfac964d29847521d523ecde8",
+      "encoder_threads": 15
+    },
+    {
+      "filename": "ivebenchdb_mp4_short/short_0015.mp4",
+      "prompt": "Change the turquoise waves to black.",
+      "seed": 67,
+      "source_frames": 105,
+      "source_sha256": "b0a7c0ddf9da64005477013aec88c37415f3c631ea872dddb574e908bf3716e7",
+      "normalized_sha256": "853f72c226a0704d0949058297eff98a2e5fdcbaa7716078063e8b6c192a42f8",
+      "encoder_threads": 2
+    }
+  ]
+}
