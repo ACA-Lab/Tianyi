@@ -1479,7 +1479,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightnin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rsq_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_qwen_image
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_qwen_image_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_dev_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_schnell_q4_k_s
@@ -5933,4 +5932,14 @@ and seeds 42–141. The detector runs on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_1600m_1024
+```
+
+### Qwen-Image HeadshotX on MetaX C500
+
+[HeadshotX](../../tianyi/platforms/MUXI_C500/qwen_image_headshotx/README.md)
+generates one 1024 × 1024 image for each of the first 100 prompts. It uses
+50 steps, true CFG 4, LoRA weight 1 and CPU seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
 ```
