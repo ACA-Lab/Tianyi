@@ -7,10 +7,17 @@
   },
   "sampling": {
     "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
     "num_images_per_prompt": 1
-  }
+  },
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
+  },
+  "prompt_prefix": "lego minifig of ",
+  "lora_scale": 0.8,
+  "geneval_device": "cpu"
 }

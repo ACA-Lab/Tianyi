@@ -1,10 +1,25 @@
 # LEGO Minifig XL
 
-The A100 run applied LEGO Minifig XL to SDXL Base 1.0 at the default LoRA scale. It used 512 × 512 output, FP16, Euler sampling, 50 steps, guidance 7.5 and a CPU noise generator. [Adapter](https://huggingface.co/nerijs/lego-minifig-xl/tree/bcc956d2e32379f9990305bb6f3c4ac7e6de0916)
+[LEGO Minifig XL](https://huggingface.co/nerijs/lego-minifig-xl) turns a description
+into a minifigure scene. The launcher prefixes each prompt with `lego minifig of `
+and applies the LoRA to SDXL Base 1.0 at strength 0.8. It uses 50 Euler steps
+at 1024 × 1024 with guidance 7.5.
 
-```sh
-bash tianyi/models/lego_minifig_xl/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/lego_minifig_xl/bench.png
-python3 evaluation/geneval/evaluate.py --model lego_minifig_xl
+## Inference
+
+Run from the repository root. The first run downloads the pinned files from
+Hugging Face. Sampling starts from CPU noise and runs on one A100.
+
+```bash
+bash tianyi/models/lego_minifig_xl/run.sh --prompt 'a photo of a bench' \
+    --seed 42 --output /outputs/lego_minifig_xl/bench.png
 ```
 
-GenEval accepted 55/80 single-object images and 8/20 two-object images. The category mean was **0.54375**. [Evaluation](../../../evaluation/geneval)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts with
+seeds 42–141. Both platforms score the generated images on CPU.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model lego_minifig_xl
+```
