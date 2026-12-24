@@ -1,13 +1,25 @@
-# FLUX Retro Comic LoRA
+# Retro Comic Flux v2 on A100
 
-Apply the Retro Comic LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/renderartist/retrocomicflux/tree/46f73222df6c97c9f56c3bef42a11979ba5d5aeb) · [Sampling settings](config.json)
+[This LoRA](https://huggingface.co/renderartist/retrocomicflux/tree/46f73222df6c97c9f56c3bef42a11979ba5d5aeb)
+gives FLUX.1-dev the look of printed comic panels. The adapter runs at
+strength 0.8 with 20 DEIS steps and guidance 3.5 at 512 × 512.
 
-```sh
-bash tianyi/models/renderartist_flux_retro_comic/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/renderartist_flux_retro_comic/bench.png
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Inference uses BF16.
+
+```bash
+bash tianyi/models/renderartist_flux_retro_comic/run.sh \
+    --prompt 'c0m1c, comic book panel, a lighthouse above a stormy sea' --seed 42 --output /outputs/renderartist_flux_retro_comic.png
 ```
 
-GenEval accepted 79/80 single-object images and 18/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.94375**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
-python3 evaluation/geneval/evaluate.py --model renderartist_flux_retro_comic
+[GenEval](../../../evaluation/geneval/README.md) uses all 553 prompts across six categories
+with seeds 42–594. The evaluator sends the prompts without a prefix.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model renderartist_flux_retro_comic --full
 ```

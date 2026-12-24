@@ -5,6 +5,7 @@
     "revision": "46f73222df6c97c9f56c3bef42a11979ba5d5aeb",
     "filename": "Retro_Comic_Flux_v2_renderartist.safetensors"
   },
+  "adapter_scale": 0.8,
   "sampling": {
     "generator_device": "cuda:0",
     "width": 512,
