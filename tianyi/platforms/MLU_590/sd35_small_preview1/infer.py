@@ -11,7 +11,7 @@ CONFIG = Path(__file__).resolve().parents[3] / "models/sd35_small_preview1/confi
 
 def load_pipeline(config):
     prepare_runtime()
-    # The fused Apex norm returns FP32 to an FP16 T5 projection.
+    # The fused Apex norm returns FP32 to a BF16 T5 projection.
     sys.modules["apex.normalization"] = None
 
     from tianyi.models.sd35_small_preview1.infer import load_pipeline as load_sd35

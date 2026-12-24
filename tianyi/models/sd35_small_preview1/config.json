@@ -46,10 +46,10 @@
   },
   "sampling": {
     "negative_prompt": "",
-    "width": 1024,
-    "height": 1024,
-    "num_inference_steps": 28,
-    "guidance_scale": 4.5,
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 40,
+    "guidance_scale": 5.0,
     "generator_device": "cpu"
   }
 }
