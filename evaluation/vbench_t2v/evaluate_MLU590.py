@@ -177,6 +177,7 @@ RUNTIMES = {
     "stepvideo_t2v": "--vbench-cpu",
     "abiray_sulphur_2_q4_k_m": "--vbench-cpu",
     "sulphur_2_q4_k_m": "--vbench-cpu",
+    "sulphur_2_distill_mlx_q4": "--vbench-cpu",
     "sulphur_2_base": "--vbench-t2v",
     "sulphur_2_distilled_fp8": "--vbench-cpu",
     "temporal_diff": "--vbench-cpu",

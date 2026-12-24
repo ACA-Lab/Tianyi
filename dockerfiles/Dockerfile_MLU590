@@ -7892,3 +7892,10 @@ RUN --mount=type=bind,source=wan-alpha_MLU590.patch,target=/tmp/wan-alpha_MLU590
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/wan-alpha_MLU590.patch \
     && /torch/venv3/pytorch_infer/bin/python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         numpy==1.26.4 diffusers==0.31.0 easydict==1.13 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0
+
+RUN --mount=type=bind,source=sulphur-q4-upsampler.patch,target=/tmp/sulphur-q4-upsampler.patch \
+    --mount=type=bind,source=sulphur-mlx-q4_MLU590.patch,target=/tmp/sulphur-mlx-q4_MLU590.patch \
+    root=/opt/tianyi/sulphur-mlx-q4 \
+    && cp -al /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sulphur-q4-upsampler.patch \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/sulphur-mlx-q4_MLU590.patch

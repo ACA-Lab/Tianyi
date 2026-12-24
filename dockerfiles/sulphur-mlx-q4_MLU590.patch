@@ -1,0 +1,35 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1975,7 +1975,6 @@
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -648,3 +648,3 @@
+
+-    indices = theta ** (
++    indices = torch.tensor(theta, device=device, dtype=torch.float32) ** (
+         torch.linspace(
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -520,3 +520,4 @@
+         theta_numerator = torch.arange(0, head_dim, 2, device=device).float()
+-        inv_freq = 1.0 / (t ** (theta_numerator / head_dim))
++        base = theta_numerator.new_tensor(t)
++        inv_freq = 1.0 / (base ** (theta_numerator / head_dim))
+
+--- a/comfy/k_diffusion/sampling.py
++++ b/comfy/k_diffusion/sampling.py
+@@ -155,3 +155,3 @@
+         # log((1 - t) / t) = log((1 - sigma) / sigma)
+-        return sigma.logit().neg()
++        return sigma.cpu().logit().neg().to(sigma.device)
+     return sigma.log().neg()
