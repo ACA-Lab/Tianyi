@@ -7956,3 +7956,7 @@ RUN --mount=type=bind,source=ditto_rope_MLU590.cpp,target=/tmp/ditto_rope.cpp \
     && echo '7940d51738357089a29d1119e27a258fc2cf7c3364f3d435759e17d533d7fb89  diffsynth/pipelines/wan_video_new.py' | sha256sum -c - \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" imageio-ffmpeg==0.6.0 \
     && g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math -fopenmp -fPIC -shared /tmp/ditto_rope.cpp -o rope.so
+
+# Wan2.1-Fun-1.3B-Control uses Diffusers 0.39 and Accelerate 1.13.
+RUN mkdir /opt/tianyi/videox-fun/control \
+    && ln -s /opt/tianyi/morphic/deps/diffusers* /opt/tianyi/morphic/deps/accelerate* /opt/tianyi/videox-fun/control/

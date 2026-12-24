@@ -4152,13 +4152,17 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --wan21-fun-control)
+    --wan21-fun-control|--wan21-fun-1.3b-control)
+        packages=/opt/tianyi/flux2
+        if [ "$1" = --wan21-fun-1.3b-control ]; then
+            packages=/opt/tianyi/videox-fun/control
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e VIDEOX_ATTENTION_TYPE=SDPA
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flux2:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
+            -e PYTHONPATH="/opt/tianyi/videox-fun:$packages:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace")
         shift
         ;;
     --wan21-fun-pose|--wan21-fun-reward|--wan21-fun-inp|--wan21-fun-i2v)

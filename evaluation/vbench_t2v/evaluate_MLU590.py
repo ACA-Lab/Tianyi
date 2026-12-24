@@ -204,6 +204,7 @@ RUNTIMES = {
     "vdo_hotshot_xl": "--vbench-cpu",
     "videocrafter2": "--vbench-cpu",
     "wan13b_causvid_musubi": "--vbench-t2v-eight-threads",
+    "wan21_fun_1_3b_control": "--vbench-cpu",
     "wan21_fun_reward_loras": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control_camera": "--vbench-cpu",
     "wan21_fun_v11_1_3b_inp": "--vbench-cpu",

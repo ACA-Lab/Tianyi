@@ -19,6 +19,7 @@
     ]
   },
   "pipeline": "control",
+  "writer": "videox",
   "placement": "sequential",
   "sampling": {
     "height": 576,
