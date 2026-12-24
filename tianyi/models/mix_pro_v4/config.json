@@ -1,32 +1,32 @@
 {
   "checkpoint": {
-    "repo_id": "AIARTCHAN/MIX-Pro-V4",
-    "revision": "82c019c1f7994e2ef40f9cb2863ff61398a489f6"
+    "repo_id": "GIMG/AIChan_Model",
+    "revision": "2a1edc1980f150f35a71abbc37e9d9f43b5b5e7e",
+    "filename": "Blend/MIX-Pro/V4/MIX-Pro-V4.safetensors"
   },
-  "component_files": [
-    "unet/config.json",
-    "unet/diffusion_pytorch_model.bin",
-    "vae/config.json",
-    "vae/diffusion_pytorch_model.bin",
-    "text_encoder/config.json",
-    "text_encoder/pytorch_model.bin",
-    "tokenizer/vocab.json",
-    "tokenizer/merges.txt",
-    "tokenizer/tokenizer_config.json",
-    "tokenizer/special_tokens_map.json",
-    "scheduler/scheduler_config.json"
-  ],
-  "load_options": {
-    "use_safetensors": false,
-    "safety_checker": null,
-    "feature_extractor": null
+  "upscaler": {
+    "repo_id": "Kim2091/UltraSharp",
+    "revision": "3c2bf859e21f302710889f21fae31bd7489ca8e8",
+    "filename": "4x-UltraSharp.pth"
+  },
+  "scheduler": {
+    "beta_schedule": "scaled_linear",
+    "timestep_spacing": "linspace",
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
   },
   "sampling": {
-    "generator_device": "cuda:0",
-    "height": 512,
     "width": 512,
+    "height": 768,
     "num_inference_steps": 20,
-    "guidance_scale": 7.5,
-    "eta": 0.0
+    "guidance_scale": 7,
+    "clip_skip": 1,
+    "negative_prompt": "Worst Quality, Low Quality, Poorly Made Bad 3D, Lousy Bad Realistic",
+    "weighted_prefix": "Worst Quality, Low Quality",
+    "weight": 1.4,
+    "upscale": 2,
+    "hires_steps": 8,
+    "hires_denoise": 0.5
   }
 }
