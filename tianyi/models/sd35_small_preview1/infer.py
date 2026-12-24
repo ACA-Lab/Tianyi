@@ -10,15 +10,15 @@ from pipeline_stable_diffusion_3_S import StableDiffusion3SPipeline
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     pipe = StableDiffusion3SPipeline.from_pretrained(
         snapshot_download(**config["checkpoint"]),
-        torch_dtype=torch.float16,
+        torch_dtype=torch.bfloat16,
         use_safetensors=True,
         local_files_only=True,
     )
     pipe.scheduler = FlowMatchEulerDiscreteScheduler(**config["scheduler"])
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
