@@ -30,6 +30,16 @@ def main():
     )
 
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
+    fixture_args = []
+    if count := settings.get("vbench_i2v_count"):
+        output = output.with_name(f"vbench-i2v{count}-mlu590")
+        output.mkdir(parents=True, exist_ok=True)
+        spec = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+        spec["fixtures"] = spec["fixtures"][:count]
+        spec["sample_count"] = count
+        (output / "fixtures.json").write_text(json.dumps(spec, indent=2) + "\n")
+        fixture_args = ["--fixtures", "/outputs/fixtures.json"]
+
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     if memory := settings.get("vbench_i2v_amt_memory_mib"):
         env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
@@ -46,6 +56,8 @@ def main():
     elif args.model == "stable_animator":
         frames = 16
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "cosmos_predict2_14b_i2v":
+        runtime = "--vbench-cpu"
     elif args.model == "storymem":
         frames = settings["sampling"]["frame_num"]
         runtime = "--vbench-cpu"
@@ -101,7 +113,9 @@ def main():
     elif settings.get("vbench_i2v_disable_custom_tf32"):
         runtime = "--vbench-i2v-disable-custom-tf32"
     judge = [RUN_MLU, runtime, "-m"]
-    subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
+    subprocess.run(
+        [*judge, "evaluation.vbench_i2v._dataset", *fixture_args], env=env, check=True
+    )
     subprocess.run(
         [runner, "--requests", "/outputs/requests.jsonl", *inference_args],
         env=env,
@@ -112,6 +126,7 @@ def main():
         "evaluation.vbench_i2v._score_MLU590",
         "--expected-frames",
         str(frames),
+        *fixture_args,
     ]
     if settings.get("vbench_i2v_exclude_camera_motion"):
         score.append("--exclude-camera-motion")

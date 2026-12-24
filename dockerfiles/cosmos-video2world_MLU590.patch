@@ -1,0 +1,37 @@
+--- a/cosmos_guardrail/cosmos_guardrail.py
++++ b/cosmos_guardrail/cosmos_guardrail.py
+@@ -230,3 +230,3 @@
+             logger.error(f"Unexpected error occurred when running Qwen3Guard guardrail: {e}")
+-            return True, "Unexpected error occurred when running Qwen3Guard guardrail."
++            raise
+
+--- a/cosmos_guardrail/cosmos_utils.py
++++ b/cosmos_guardrail/cosmos_utils.py
+@@ -32,3 +32,3 @@
+         except Exception as e:
+-            logger.error(f"Error reading file {file}: {str(e)}")
++            raise
+
+@@ -141,3 +141,3 @@
+     logger.debug("Loading pretrained model from {}".format(pretrained_path))
+-    pretrained_dict = torch.load(pretrained_path, weights_only=True)
++    pretrained_dict = torch.load(pretrained_path, map_location="cpu", weights_only=True)
+     if "state_dict" in pretrained_dict.keys():
+--- a/diffusers/hooks/group_offloading.py
++++ b/diffusers/hooks/group_offloading.py
+@@ -168,7 +168,3 @@
+
+-        self._torch_accelerator_module = (
+-            getattr(torch, torch.accelerator.current_accelerator().type)
+-            if hasattr(torch, "accelerator")
+-            else torch.cuda
+-        )
++        self._torch_accelerator_module = torch.mlu
+
+@@ -668,4 +664,4 @@
+     if use_stream:
+-        if torch.cuda.is_available():
+-            stream = torch.cuda.Stream()
++        if torch.mlu.is_available():
++            stream = torch.mlu.Stream()
+         elif hasattr(torch, "xpu") and torch.xpu.is_available():

@@ -1,5 +1,6 @@
 """Prepare the 15 official VBench I2V condition images and their inference requests."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -34,7 +35,9 @@ def prepare(crop_zip, annotations, fixtures, output):
 
 
 def main():
-    spec = json.loads((HERE / "fixtures.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures", type=Path, default=HERE / "fixtures.json")
+    spec = json.loads(parser.parse_args().fixtures.read_text())
     torch_cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch"))
     cache = torch_cache / "vbench-i2v" / spec["revision"]
     crop_zip = gdown.cached_download(

@@ -1,0 +1,14 @@
+{
+  "guardrail": {
+    "repo_id": "nvidia/Cosmos-1.0-Guardrail",
+    "revision": "cf03c0395fac8c4de386c0bdab12cc4fc8d66362",
+    "allow_patterns": [
+      "blocklist/**",
+      "face_blur_filter/Resnet50_Final.pth"
+    ]
+  },
+  "guardrail_text": {
+    "repo_id": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc"
+  }
+}

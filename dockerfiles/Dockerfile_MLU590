@@ -7930,3 +7930,11 @@ RUN --mount=type=bind,source=ecomid,target=/tmp/ecomid,rw \
     && ECOMID_REVISION="$ECOMID_REVISION" bash /tmp/ecomid/install.sh --nodes-only \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ecomid \
         numpy==1.26.4
+
+RUN --mount=type=bind,source=cosmos-video2world_MLU590.patch,target=/tmp/cosmos-video2world.patch \
+    root=/opt/tianyi/cosmos-video2world-14b \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        cosmos-guardrail==0.3.2 nltk==3.9.3 transformers==5.8.1 peft==0.21.0 accelerate==1.10.1 \
+        huggingface-hub==1.7.2 tokenizers==0.22.1 imageio==2.37.2 imageio-ffmpeg==0.6.0 \
+    && cp -al /opt/tianyi/cosmos-predict2/diffusers "$root/" \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/cosmos-video2world.patch
