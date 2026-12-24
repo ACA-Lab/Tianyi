@@ -1,16 +1,18 @@
 # Wan2.1 LongCat step 500 on MLU590
 
-The step-500 LongCat LoRA runs at scale 1 on the BF16 Wan2.1 1.3B text-to-video model. It uses the same UniPC schedule, seeded CPU generator and model offload as A100. The workflow generates 17 frames at 832 × 480 in 16 steps and writes an MP4 at 8 fps. [LoRA](https://huggingface.co/lightx2v/Wan2.1-T2V-1.3B-longcat-step500) · [Base model](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/tree/0fad780a534b6463e45facd96134c9f345acfa5b)
+[LongCat step 500](https://huggingface.co/lightx2v/Wan2.1-T2V-1.3B-longcat-step500/tree/9eecd5cdb2d94abb0c524ec7f8b63083011b178b) is a text-to-video LoRA for [Wan2.1 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/tree/0fad780a534b6463e45facd96134c9f345acfa5b). The loader applies the adapter at scale 1 and runs the model in BF16.
 
 ## Inference
 
+Generate 81 frames at 832 × 480 with 50 UniPC steps and guidance 4.5. The output is an H.264 video at 16 fps.
+
 ```sh
-bash tianyi/platforms/MLU_590/wan21_longcat_step500/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/longcat-step500.mp4
+bash tianyi/platforms/MLU_590/wan21_longcat_step500/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/wan21_longcat_step500/sample.mp4
 ```
 
-## Evaluation
+## VBench
 
-The shared VBench evaluator generates 15 clips on the MLU590 and scores them on the CPU. The archived 16-dimension mean was 0.685180 on MLU590 and 0.684899 on A100.
+The evaluator generates 15 clips with CPU seeds 42–56 and reports the mean over 16 dimensions. Scoring runs on CPU.
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model wan21_longcat_step500
