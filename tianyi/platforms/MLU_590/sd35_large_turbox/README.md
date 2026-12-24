@@ -22,11 +22,11 @@ bash tianyi/platforms/MLU_590/sd35_large_turbox/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md#mlu590) generates one
-image per prompt with seeds 42–141 and scores the images on MLU590.
-The score averages accuracy on 80 single-object and 20 two-object prompts.
+image per prompt with seeds 42–594 and scores the images on MLU590.
+The score averages accuracy over six categories across all 553 prompts.
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model sd35_large_turbox
+python3 evaluation/geneval/evaluate_MLU590.py --model sd35_large_turbox --full
 ```
 
-See `outputs/sd35_large_turbox/geneval100-mlu590/geneval_metrics.json` for the results.
+See `outputs/sd35_large_turbox/geneval553-mlu590/geneval_metrics.json` for the results.
