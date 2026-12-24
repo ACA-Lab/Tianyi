@@ -6,9 +6,12 @@ describes what to draw.
 
 ## Inference
 
-Build the [shared image](../whitebox_cartoonizer/README.md#inference), set
+Build the [shared image](../README.md#setup), set
 `MUXI_RENDER_DEVICE` to the assigned card and save a photo as
-`outputs/reference.jpg`. The first run downloads the adapter and
+`outputs/reference.jpg`. Copy the
+[shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) to
+`outputs/a100-trig.npz` to reproduce the initial noise for each seed.
+The first run downloads the adapter and
 [CLIP-H](https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729/models/image_encoder)
 from Hugging Face and [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 from ModelScope.
@@ -25,13 +28,14 @@ The output is 1152 × 768.
 
 ## Evaluation
 
-Run [GenEval](../../../../evaluation/geneval/README.md) with 553 prompts
+Run [GenEval](../../../../evaluation/geneval/README.md) with the first 100 prompts
 and their matched COCO references. The evaluator downloads the photos,
-generates one image per prompt and averages the six category accuracies.
+generates one image per prompt with seeds 42–141 and averages the single-object
+and two-object accuracies.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_composition_adapter_sdxl --full
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_composition_adapter_sdxl
 ```
 
-Results go to `outputs/ip_composition_adapter_sdxl/geneval553_muxic500/`.
+Results go to `outputs/ip_composition_adapter_sdxl/geneval100_muxic500/`.
 Append `--score-only` to reuse those outputs.
