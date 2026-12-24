@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.flux_lora_offload import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 
