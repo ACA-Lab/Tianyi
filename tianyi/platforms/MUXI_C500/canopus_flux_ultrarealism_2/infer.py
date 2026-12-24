@@ -1,10 +1,9 @@
-"""Run the shared model inference on MetaX C500."""
+"""Generate an image with the Canopus FLUX UltraRealism 2.0 on MetaX C500."""
 
-from runpy import run_module
+from pathlib import Path
+
+from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.MUXI_C500.flux_lora_offload import load_pipeline
 
 if __name__ == "__main__":
-    run_module(
-        "tianyi.models.canopus_flux_ultrarealism_2.infer",
-        run_name="__main__",
-        alter_sys=True,
-    )
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

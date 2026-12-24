@@ -1425,7 +1425,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cafe_instagram_unofficial
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_face_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nerijs_flux_dark_fantasy
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealism_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cats_musical_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_v6
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model comic_diffusion
@@ -2373,6 +2372,17 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
+```
+
+### Canopus UltraRealism 2.0 on C500
+
+The [Canopus UltraRealism 2.0 runner](../../tianyi/platforms/MUXI_C500/canopus_flux_ultrarealism_2/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141.
+It generates 1024 × 1024 images in 50 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealism_2
 ```
 
 ### FLUX Korea Palace on C500
