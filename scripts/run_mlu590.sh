@@ -11,6 +11,13 @@ runtime=()
 network=${TIANYI_MLU_DEFAULT_NETWORK:-}
 workspace=/workspace
 case "${1:-}" in
+    --deci-v2)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e PYTHONPATH=/opt/tianyi/deci-v2:/opt/tianyi/imgedit:/workspace
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+        shift
+        ;;
     --actionmesh)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

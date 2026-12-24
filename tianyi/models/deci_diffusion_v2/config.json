@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "Deci/DeciDiffusion-v2-0",
+    "revision": "82c0da63edee713406247ce4dcdc847ac618fbd5"
+  },
+  "files": [
+    "feature_extractor/preprocessor_config.json",
+    "flexible_unet/config.json",
+    "flexible_unet/diffusion_pytorch_model.safetensors",
+    "model_index.json",
+    "pipeline.py",
+    "safety_checker/config.json",
+    "safety_checker/model.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 16,
+    "guidance_scale": 7.5,
+    "guidance_rescale": 0.8,
+    "generator_device": "cpu"
+  }
+}

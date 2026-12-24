@@ -7960,3 +7960,9 @@ RUN --mount=type=bind,source=ditto_rope_MLU590.cpp,target=/tmp/ditto_rope.cpp \
 # Wan2.1-Fun-1.3B-Control uses Diffusers 0.39 and Accelerate 1.13.
 RUN mkdir /opt/tianyi/videox-fun/control \
     && ln -s /opt/tianyi/morphic/deps/diffusers* /opt/tianyi/morphic/deps/accelerate* /opt/tianyi/videox-fun/control/
+
+# The released FlexibleUNet targets Diffusers 0.21.4.
+RUN root=/opt/tianyi/deci-v2 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.21.4 \
+    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download as cached_download, hf_hub_download/' \
+        "$root/diffusers/utils/dynamic_modules_utils.py"
