@@ -2966,34 +2966,11 @@ PNDM steps, guidance 7.5, and CPU seeds 42–141. [Inference setup](../../tianyi
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
 ```
 
-For a matched A100 run, use the same Diffusers snapshot, including its CLIP
-text encoder. The standalone A100 launcher loads a separate encoder. On the
-A100 host, prepare the requests and run the shared pipeline.
-
-```sh
-export TIANYI_OUTPUT_DIR="$PWD/outputs/runway-sd15-a100"
-python3 - <<'PY'
-import os
-from pathlib import Path
-
-from evaluation.geneval.evaluate import load_prompts, write_requests
-
-output = Path(os.environ["TIANYI_OUTPUT_DIR"])
-output.mkdir(parents=True, exist_ok=True)
-write_requests(output, load_prompts(100))
-PY
-bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
-  tianyi.platforms.MUXI_C500.runway_stable_diffusion_v1_5.infer \
-  --requests /outputs/requests.jsonl
-```
-
-Make the A100 output directory available as `outputs/runway-sd15-a100` on the
-C500 host. Use the same CPU detector to score the A100 images.
-
-```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 \
-  --model runway_stable_diffusion_v1_5 --score-only --output-dir outputs/runway-sd15-a100
-```
+The C500 run uses the CLIP text encoder bundled with the SD 1.5 snapshot.
+It matched the [A100 run](https://github.com/ACA-Lab/Tianyi/tree/91023200c91ef9348a49a8e7e2a6abcad3d0fb2e3891523e1f35fc5006c33c52/tianyi/models/runway_stable_diffusion_v1_5)
+on all 100 prompts. Both runs passed 77 of 80 single-object prompts and
+7 of 20 two-object prompts. GenEval averages the two accuracies for an
+overall score of **0.65625**.
 
 [SvenN SDXL Emoji on C500](../../tianyi/platforms/MUXI_C500/svenn_sdxl_emoji/README.md)
 uses the UNet adapter at strength 0.8, the first 100 prompts and CPU seeds
