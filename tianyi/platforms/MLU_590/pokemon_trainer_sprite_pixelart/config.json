@@ -1,0 +1,17 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "sWizad/pokemon-trainer-sprite-pixelart",
+    "revision": "3983303618ef72350cae6371239c43a21f14fc18",
+    "filename": "pk_trainer_xl_v1.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  },
+  "geneval_device": "cpu"
+}
