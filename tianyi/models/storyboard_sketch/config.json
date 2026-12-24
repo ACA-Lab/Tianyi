@@ -6,11 +6,16 @@
     "filename": "Storyboard_sketch.safetensors"
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 5.0,
     "num_images_per_prompt": 1
-  }
+  },
+  "prompt_prefix": "storyboard sketch of ",
+  "load_options": {
+    "add_watermarker": false
+  },
+  "lora_scale": 0.8
 }
