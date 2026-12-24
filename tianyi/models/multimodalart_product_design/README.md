@@ -1,10 +1,25 @@
 # FLUX Product Design
 
-This adapter runs on FLUX.1-dev in BF16 with CPU offload on one A100. The archived run used 512 × 512 images, 20 steps, guidance 3.5 and a CUDA noise generator. [Adapter](https://huggingface.co/multimodalart/product-design/tree/020c805db2cce8dff8d3698a034f85664ffc57fe)
+This LoRA turns a description of an object into a product design concept.
+The launcher appends `product designed by prdsgn` to each prompt and uses
+the adapter at strength 1.0.
 
-```sh
-bash tianyi/models/multimodalart_product_design/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/multimodalart_product_design/bench.png
-python3 evaluation/geneval/evaluate.py --model multimodalart_product_design
+## Inference
+
+The launcher fetches FLUX.1-dev from ModelScope and the [LoRA](https://huggingface.co/multimodalart/product-design/tree/020c805db2cce8dff8d3698a034f85664ffc57fe)
+from Hugging Face. It generates a 1024 × 1024 image in BF16 with 28 steps,
+guidance 3.5 and a maximum text length of 512 tokens.
+
+```bash
+bash tianyi/models/multimodalart_product_design/run.sh \
+    --prompt 'a desk lamp with a curved walnut stem' --seed 42 --output /outputs/multimodalart_product_design.png
 ```
 
-GenEval accepted 80 of 80 single-object images and 15 of 20 two-object images. The category mean was **0.875**. [Evaluation](../../../evaluation/geneval)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts and seeds
+42–141. The CPU generator supplies the initial noise for both platforms.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model multimodalart_product_design
+```

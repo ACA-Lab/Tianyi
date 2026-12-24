@@ -6,6 +6,7 @@ import torch
 from huggingface_hub import hf_hub_download
 
 from tianyi.models.diffusion_lora import _load_base
+from tianyi.models.text_to_image import generate_image
 
 
 def load_pipeline(config):
@@ -17,3 +18,7 @@ def load_pipeline(config):
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
     pipe.enable_model_cpu_offload(gpu_id=0, device="cuda")
     return pipe
+
+
+def generate(pipe, prompt, *, prompt_suffix, **sampling):
+    return generate_image(pipe, prompt + prompt_suffix, **sampling)
