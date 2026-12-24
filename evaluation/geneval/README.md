@@ -1526,7 +1526,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hasbulla
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model iso_cities
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_redmond_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model longcat_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model longcat_image_dev
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model itercomp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jwst_deep_space_diffusion
@@ -2375,6 +2374,17 @@ and CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_x_v10
+```
+
+### LongCat-Image on MetaX C500
+
+[LongCat-Image](../../tianyi/platforms/MUXI_C500/longcat_image/README.md)
+rewrites each of the first 100 prompts during inference. Sampling uses
+1344 × 768 images, 50 steps, guidance 4 and CPU seeds 42–141.
+Scoring uses the original GenEval object labels.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model longcat_image
 ```
 
 ### SomethingV2.2
