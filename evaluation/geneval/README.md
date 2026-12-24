@@ -1550,7 +1550,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b_anime_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_3
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_auguste_renoir
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_v4
@@ -4745,6 +4744,16 @@ in 28 steps with guidance 3.5 and score them on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_pokemon_trainer_sprites
+```
+
+### FLUX Renoir on MetaX C500
+
+[FLUX Renoir](../../tianyi/platforms/MUXI_C500/openfree_flux_pierre_auguste_renoir/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 1024 × 1024 images
+in 28 steps with guidance 3.5 and score them on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_auguste_renoir
 ```
 
 ### Animation2K on MetaX C500

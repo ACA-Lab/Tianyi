@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/pierre-auguste-renoir",
+    "revision": "6ee541bec52ca5bf1bbbe00c962523fdf5c3182c",
+    "filename": "pierre-auguste-renoir.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  }
+}

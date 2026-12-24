@@ -1,6 +1,19 @@
-"""Generate images with the FLUX Renoir adapter on MetaX C500."""
+"""Generate images with FLUX Renoir on MetaX C500."""
 
-from tianyi.models.openfree_flux_pierre_auguste_renoir.infer import main
+from pathlib import Path
+
+from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.text_to_image import generate_image, run_cli
+
+
+def generate(pipe, prompt, **kwargs):
+    return generate_image(pipe, prompt + " Renoir", **kwargs)
+
 
 if __name__ == "__main__":
-    main()
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+        generate=generate,
+    )
