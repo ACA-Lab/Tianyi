@@ -5013,6 +5013,14 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-calcuis-wan)
+        comfy=/opt/tianyi/calcuis-wan
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TIANYI_COMFY_ROOT="$comfy"
+            -e PYTHONPATH="$comfy:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/workspace")
+        shift
+        ;;
     --comfy-wan-gguf-native)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

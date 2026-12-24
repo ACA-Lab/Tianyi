@@ -44,6 +44,7 @@ RUNTIMES = {
     "calcuis_hunyuan_video_gguf": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "calcuis_mochi_fp8": "--vbench-cpu",
+    "calcuis_wan21_t2v_q4_k_m": "--vbench-t2v-no-fallback",
     "candle_ltx_video_098_2b": "--candle-ltx-score",
     "causal_forcing": "--vbench-t2v",
     "causvid": "--vbench-t2v",
