@@ -7878,3 +7878,17 @@ RUN --mount=type=bind,source=hunyuan3d1-inference.patch,target=/tmp/hunyuan3d1-i
     && printf '%s\n' 'import sys' 'sys.modules["deepspeed"] = None' > "$root/sitecustomize.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         jaxtyping==0.2.31 typeguard==2.13.3 PyMCubes==0.1.6 scipy==1.15.3 scikit-image==0.25.2
+
+ARG WAN_ALPHA_REVISION=58044108cd4b9896c41d6149f0f2e7195feec166
+RUN --mount=type=bind,source=wan-alpha_MLU590.patch,target=/tmp/wan-alpha_MLU590.patch \
+    root=/opt/tianyi/wan-alpha-v1 \
+    && source="Wan-Alpha-$WAN_ALPHA_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$WAN_ALPHA_REVISION" -o /tmp/wan-alpha.tgz \
+    && echo "21df552c8a788a380821cab62aea65b176ddb64032472278d99132148ddc3d3e  /tmp/wan-alpha.tgz" | sha256sum -c - \
+    && tar xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=2 "$source/Wan-Alpha_v1.0/wan" \
+    && tar xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && rm /tmp/wan-alpha.tgz \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/wan-alpha_MLU590.patch \
+    && /torch/venv3/pytorch_infer/bin/python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 diffusers==0.31.0 easydict==1.13 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0

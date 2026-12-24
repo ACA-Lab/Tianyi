@@ -5320,6 +5320,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ooo-anima/deps:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
+    --wan-alpha-native)
+        wan=/opt/tianyi/wan-alpha-v1
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e FAST=0 -e OMP_NUM_THREADS=10 -e MKL_NUM_THREADS=10
+            -e IMAGEIO_FFMPEG_EXE="$wan/deps/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
+            -e PYTHONPATH="$wan/deps:$wan:/workspace")
+        shift
+        ;;
     --comfy-wan-ti2v-gguf|--comfy-wan-alpha)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
