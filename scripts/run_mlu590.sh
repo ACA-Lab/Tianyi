@@ -5004,6 +5004,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --comfy-wan-fun-control)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-wan-gguf|--comfy-wan-gguf-chunked|--comfy-wan-gguf-i2v|--comfy-wan-gguf-vace|--comfy-wan-fun-inp|--comfy-wan-gguf-fused|--comfy-wan-gguf-control)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1

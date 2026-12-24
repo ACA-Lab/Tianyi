@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/Wan2.1-Fun-14B-Control-gguf",
+      "revision": "00f122002f58515399198e6f5c60be2dcb6ffdd8",
+      "filename": "wan2.1-fun-14b-control-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "sha256": "7b8850f1961e1cf8a77cca4c964a358d303f490833c6c087d0cff4b2f99db2af"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
