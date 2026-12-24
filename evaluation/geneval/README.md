@@ -1396,6 +1396,14 @@ to reproduce the comparison.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
 ~~~
 
+[Lumière Alpha on C500](../../tianyi/platforms/MUXI_C500/flux_lumiere_alpha/README.md)
+uses 30 Euler steps with a beta schedule and FLUX guidance 3 at 1408 × 1408.
+GenEval scores the first 100 prompts with seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lumiere_alpha
+```
+
 Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
 and choose the command for your model. GenEval downloads the Mask2Former
 and OpenCLIP weights on first use.
@@ -1491,7 +1499,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_monochrome_manga
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_pokemon_trainer_sprites
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lumiere_alpha
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_srpo_rank128_rq
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v4_0
