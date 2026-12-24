@@ -4130,6 +4130,7 @@ ARG CHSCORE_COTRACKER_LICENSE_REVISION=6d62d873faafec671d3eb2188424778f84104a66
 ARG LHM_SAM2_REVISION=8d52c01a6a7a1efe5a01c193fb5a13366654cdaf
 ARG SKYREELS_A1_REVISION=ff6892892e1406f6f8c6e8164544b4c374824a8e
 ARG CUBEPART_REVISION=3c6d06ddbef3160a1e1950cb13ab63dd12a61e50
+ARG FLASHHEAD_REVISION=9bc03de06bb0de82cd6bc477804512ae06144bf2
 ARG FLASHTALK_REVISION=2ba2e1e801d59a9f526212a5aae5d374db8f2978
 ARG MOTIONPRO_REVISION=347097c0d1e76d299a089b00fcc247e927d9159a
 ARG SPATIALEDIT_REVISION=8b0b3519e88a7f91213f8ad4cf079f8f27f1d91d
@@ -4293,6 +4294,20 @@ cp -a /build-context/cubepart-muxic500.patch /tmp/cubepart-muxic500.patch &&
         regex==2025.11.3 tokenizers==0.22.2 transformers==5.8.1 trimesh==4.4.9 \
         typer==0.20.0 typing-extensions==4.16.0 \
     && rm /tmp/cubepart-muxic500.patch ) &&
+( root=/opt/tianyi/flashhead \
+    && source="SoulX-FlashHead-$FLASHHEAD_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Soul-AILab/SoulX-FlashHead/tar.gz/$FLASHHEAD_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/generate_video.py" "$source/flash_head" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        mediapipe==0.10.21 protobuf==4.25.8 absl-py==2.5.1 attrs==26.1.0 flatbuffers==26.12.11 \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 kiwisolver==1.5.1 \
+        pyparsing==3.3.4 python-dateutil==2.9.0.post0 sounddevice==0.5.6 cffi==2.1.1 pycparser==3.11 \
+        librosa==0.10.2.post1 soundfile==0.14.0 soxr==1.2.0 pyloudnorm==0.1.1 audioread==3.1.0 \
+        numba==0.68.1 llvmlite==0.50.0 cloudpickle==3.1.3 scikit-learn==1.7.2 threadpoolctl==3.8.0 joblib==1.6.0 \
+        lazy-loader==0.6 pooch==1.9.0 decorator==5.3.2 msgpack==1.2.4 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+        xfuser==0.8.0 yunchang==0.6.4 distvae==0.2.0 easydict==1.13 loguru==0.8.0 ftfy==6.3.1 \
+        wcwidth==0.9.6 future==1.0.0 scenedetect==0.6.7.1 python-speech-features==0.6 ) &&
 cp -a /build-context/soulx-flashtalk-muxic500.patch /tmp/ &&
 ( root=/opt/tianyi/flashtalk \
     && source="SoulX-FlashTalk-$FLASHTALK_REVISION" \
