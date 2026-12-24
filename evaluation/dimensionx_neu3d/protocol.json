@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "repo_id": "2inf/Neural-3D-Video-Dataset",
+    "revision": "37975376636d9dd1c1fdfb035d05395e913eaae5",
+    "repo_type": "dataset"
+  },
+  "directory": "coffee_martini_processed/256/images",
+  "input": "sample_001_cam01.jpg",
+  "references": [
+    "sample_000_cam00.jpg",
+    "sample_018_cam00.jpg"
+  ],
+  "files": {
+    "sample_000_cam00.jpg": "07a109ad9e64e8973595f864c5c87e875331b40f6bc4a8e755623e20da15b41b",
+    "sample_001_cam01.jpg": "5e24b1dbb0ce0503cd83f579ac1cde4b77ca339271ef0df84c802854c4526526",
+    "sample_018_cam00.jpg": "45c2d121d8f6912a1ca8744c664a6dc0203c6ba372339cb61cdfa0f99b6ca2a5"
+  },
+  "prompt": "A coffee martini being prepared on a kitchen counter, realistic documentary video, stable camera motion.",
+  "seed": 42,
+  "num_frames": 9,
+  "num_inference_steps": 10,
+  "frame_indices": [
+    0,
+    4,
+    8
+  ]
+}

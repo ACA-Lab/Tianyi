@@ -4071,6 +4071,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/opensora-v2:/opt/tianyi/opensora-v2/deps:/workspace)
         shift
         ;;
+    --dimensionx|--dimensionx-score)
+        runtime=(-e OMP_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        if [ "$1" = --dimensionx-score ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0)
+        fi
+        shift
+        ;;
     --cogvideox-canny)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
