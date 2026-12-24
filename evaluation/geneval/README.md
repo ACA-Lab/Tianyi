@@ -1273,18 +1273,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model jujohotaru_comic_eye --f
 ```
 
 [NoobAI XL V-Pred 1.0](../../tianyi/platforms/MUXI_C500/noobai_xl_vpred_1_0/README.md)
-uses all 553 original prompts and CPU seeds 42–594. GenEval averages the six
-category accuracies and uses OpenCLIP ViT-L/14 with GELU for the color tests.
+uses 28 Euler steps with v-prediction, zero terminal SNR and guidance 5
+at 832 × 1216. GenEval runs all 553 prompts with CPU seeds 42–594 and
+averages six category accuracies. The two color tests use OpenCLIP ViT-L/14
+with GELU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model noobai_xl_vpred_1_0 --full
 ```
-
-For an A100 comparison, run the same [Python entry point](../../tianyi/platforms/MUXI_C500/noobai_xl_vpred_1_0/infer.py)
-and [settings](../../tianyi/platforms/MUXI_C500/noobai_xl_vpred_1_0/config.json)
-in the A100 image. They use Euler v-prediction with zero terminal SNR,
-28 steps and guidance 5 at 832 × 1216. The archived A100 preset uses
-epsilon prediction at 512 × 512.
 
 [NoobAI XL 1.1](../../tianyi/platforms/MUXI_C500/noobai_xl_1_1/README.md)
 generates illustrations with Euler a at 832 × 1216, 30 steps and guidance 6.
