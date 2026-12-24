@@ -1,16 +1,27 @@
-# IP Composition Adapter for SDXL
+# IP Composition Adapter for SDXL on A100
 
-Generate a 1152 × 768 image from a prompt and a composition reference on one A100. The FP32 pipeline uses SDXL 1.0, CLIP-H, adapter scale 1.0, 30 Euler steps and guidance 3. [Adapter](https://huggingface.co/ostris/ip-composition-adapter/tree/0d2ed55c441a20c20e09da4dc086097703f26b61) · [CLIP-H](https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729/models/image_encoder)
+The [composition adapter](https://huggingface.co/ostris/ip-composition-adapter)
+uses a reference image to guide the layout of an SDXL image. The launcher
+downloads SDXL 1.0 from ModelScope and the adapter and
+[CLIP-H encoder](https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729/models/image_encoder)
+from Hugging Face.
 
-Example input · [bench.jpg](bench.jpg)
+## Inference
 
-```sh
-tianyi/models/ip_composition_adapter_sdxl/run.sh --image /workspace/tianyi/models/ip_composition_adapter_sdxl/bench.jpg \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+Save the reference as `outputs/reference.jpg` and run from the repository root.
+The FP32 pipeline uses 30 Euler steps at 1152 × 768, guidance 3 and adapter scale 1.
+
+```bash
+bash tianyi/models/ip_composition_adapter_sdxl/run.sh --image /outputs/reference.jpg \
+    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-GenEval100 uses 93 COCO val2014 photos and seven two-object composites as references. The archived run accepted 77/80 single-object images and 8/20 two-object images for a mean category accuracy of **0.68125**. [Reference mapping](../../../evaluation/geneval/coco_val2014.jsonl) · [Evaluation](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
-python3 evaluation/geneval/evaluate.py --model ip_composition_adapter_sdxl
+The full [GenEval](../../../evaluation/geneval/README.md) run uses 553 prompts
+and seeds 42–594. The evaluator downloads the COCO val2014 images listed in
+the [reference mapping](../../../evaluation/geneval/coco_val2014_553.jsonl) and applies the recorded crops.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model ip_composition_adapter_sdxl --full
 ```

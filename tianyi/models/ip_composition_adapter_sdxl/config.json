@@ -16,5 +16,5 @@
     "num_inference_steps": 30,
     "guidance_scale": 3.0
   },
-  "geneval_references": "coco_val2014.jsonl"
+  "geneval_references": "coco_val2014_553.jsonl"
 }

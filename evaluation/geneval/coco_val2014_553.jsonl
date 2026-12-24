@@ -1,0 +1,553 @@
+{"prompt":"a photo of a bench","sources":[{"image_id":388290,"sha256":"024934be9877104cfbe9056617661ee88d3abf034aa9406488c51769b6671c68"}]}
+{"prompt":"a photo of a cow","sources":[{"image_id":14888,"sha256":"aba25018b65a2a52ce7d77e68c6501e532084cd327e6cb230225e302fca95f4c"}]}
+{"prompt":"a photo of a bicycle","sources":[{"image_id":171809,"sha256":"0941b20fd1c68aeb0ee26eed61ce4930f1e371ae3b3a5c97455b3cf888cff2fb"}]}
+{"prompt":"a photo of a clock","sources":[{"image_id":226244,"sha256":"c8df44f842bd1548908ab9d5148db98e2e890678fe13a155312281da8331ee2a"}]}
+{"prompt":"a photo of a carrot","sources":[{"image_id":397681,"sha256":"2d0a0055517147f3a0be7a13ab375f2ad3d41194f8a9d33fb510ca058c5e4662"}]}
+{"prompt":"a photo of a suitcase","sources":[{"image_id":210276,"sha256":"8db0238d36836afc53733de9a47ca23ea278a5189981091d6a9793262b767c8b"}]}
+{"prompt":"a photo of a fork","sources":[{"image_id":456816,"sha256":"be52bc4916c4f7a93c77d828eb6166eafe7953bec34d1d7e04e0782468ac8436"}]}
+{"prompt":"a photo of a surfboard","sources":[{"image_id":489339,"sha256":"4e73bea0e5458aaba76e67979fb8ffa9e24c038edd19edc79f261fbf7f09368f"}]}
+{"prompt":"a photo of a refrigerator","sources":[{"image_id":521357,"sha256":"366bf8150fac80b8151223d4eaff676ce37a27a7afe6e8eee7e7403a661cedb0"}]}
+{"prompt":"a photo of a cup","sources":[{"image_id":346621,"sha256":"e96e6419dda78cc869d19b51c200f6a79b51eefc865d9a43a3ac74fadbd206c7"}]}
+{"prompt":"a photo of a microwave","sources":[{"image_id":85390,"sha256":"b908c00d55623b92f58f0c43aae9fd9ea96d347a0877a09bdbfead60fa6d336c"}]}
+{"prompt":"a photo of a potted plant","sources":[{"image_id":331764,"sha256":"5ffd90eb754c4fa81627e7d4605c1275e1e567608b31a6bb45ee915156710d27"}]}
+{"prompt":"a photo of a snowboard","sources":[{"image_id":526133,"sha256":"a77444479e761b24acdd9c1331c15bc255ad0753bc331675288b11f480e5c75b"}]}
+{"prompt":"a photo of a zebra","sources":[{"image_id":294724,"sha256":"b72529b002108aab30f3e34aa9af124c1847e00879aff0269d2b165b19d808a0"}]}
+{"prompt":"a photo of a parking meter","sources":[{"image_id":273450,"sha256":"d7be4ee5741663091e4134c74073d113fc05c6643bfe5ab1510ed9331660976b"}]}
+{"prompt":"a photo of a spoon","sources":[{"image_id":523175,"sha256":"9afa6e90c19eae8ba5efa9aef2e1a74d349552ab57753d7f69e42654118e578a"}]}
+{"prompt":"a photo of a skateboard","sources":[{"image_id":523394,"sha256":"928c8fcdeafd62912f8a03125f8a744e11871aaf18ad7e4d34ca8e1d4184a41f"}]}
+{"prompt":"a photo of a car","sources":[{"image_id":274657,"sha256":"58547c13cadd2aa53f86ce72fc5ce35388da40c19fb054c23763bf1ca15caf81"}]}
+{"prompt":"a photo of a motorcycle","sources":[{"image_id":385473,"sha256":"2696b0b6a7a842945f74bcfc13e197220675d133390e318e64734069aeaaa9b5"}]}
+{"prompt":"a photo of a traffic light","sources":[{"image_id":458221,"sha256":"9484f771a15101af12e1e66967d2517e6caf8920ab5cff79375f1d549c4d7b2c"}]}
+{"prompt":"a photo of a book","sources":[{"image_id":16606,"sha256":"fcfc9c469d65a70a71ce33672ef8359ab415b91c688da85f4d87cb43f97d728b"}]}
+{"prompt":"a photo of a couch","sources":[{"image_id":58001,"sha256":"d0adf6bbd38bc16cbaf860d798bcf46ff48fdf0d6625ff8ef8eddc9769c812fe"}]}
+{"prompt":"a photo of a backpack","sources":[{"image_id":258113,"sha256":"4045803478eddd7350e18df4c9415a2241997468652ec70bce0f35a4eb3fbe59"}]}
+{"prompt":"a photo of a computer keyboard","sources":[{"image_id":208340,"sha256":"f1bbe9b0e27ce4d77ae4d810067b701cdbbd536e30e7b07b3f7a9dda6f9f5672"}]}
+{"prompt":"a photo of a toaster","sources":[{"image_id":439827,"sha256":"265510c3e592fe87e42861f7e98fe0b443b6fa5bfc0924a68a4dd51f7a60dc3e"}]}
+{"prompt":"a photo of a bird","sources":[{"image_id":363812,"sha256":"c8068faa0964eae4bf029ae891212d429fd7a5447917f42fb7f9f46dd7733afc"}]}
+{"prompt":"a photo of a bowl","sources":[{"image_id":96473,"sha256":"56543069726da706f4b4836a9c9e3927756d3f762e5fe24643eab9142c80992a"}]}
+{"prompt":"a photo of a dog","sources":[{"image_id":474272,"sha256":"217dee53c55f99881542d8b9c952e6e2e5a5c98e0aca95c5386bd08de50f18f7"}]}
+{"prompt":"a photo of a tie","sources":[{"image_id":249792,"sha256":"f0d6c0e616d79fe85225f9a876c6a3df2780b3d81315aa88e19028e145dd20de"}]}
+{"prompt":"a photo of a laptop","sources":[{"image_id":212292,"sha256":"7027c5bca60f78453622ebddd82203a458ddb717f71ef000edf7735810dbf41a"}]}
+{"prompt":"a photo of a computer mouse","sources":[{"image_id":9721,"sha256":"315dcc8dd03ef7b37871e8aeecfc22aaebade0a3c40ae09ee646d6096c04e90e"}]}
+{"prompt":"a photo of a sandwich","sources":[{"image_id":518773,"sha256":"9a17fe36587e5bd80c7d4464a341c8a9794e141bbe7208ea3dbade798380e2c1"}]}
+{"prompt":"a photo of a baseball bat","sources":[{"image_id":542792,"sha256":"bd5ae4d39de3a613eb642ca5d44a22839cb733e0e8235c40ca7e7f844b5ae81e"}]}
+{"prompt":"a photo of a train","sources":[{"image_id":344271,"sha256":"a9822191a727c4ae0f0e77f7086071ba6155dc506667de28c7775332397f44de"}]}
+{"prompt":"a photo of a cell phone","sources":[{"image_id":118034,"sha256":"eed69cab6b974945d771e29ff33258f8bd59b150e22735ad82c35b9bc5027700"}]}
+{"prompt":"a photo of a chair","sources":[{"image_id":355124,"sha256":"c1205798790fc0dce69426050080f1fd09d287632026d0f80b0a2e5e8da45aef"}]}
+{"prompt":"a photo of a tv","sources":[{"image_id":216014,"sha256":"4c038c8cf91837eceb590debe3b44bd68f373e64c4f99a7d0c9836e3490a63a0"}]}
+{"prompt":"a photo of a broccoli","sources":[{"image_id":556726,"sha256":"0f662b0b5fe8c738e6b43bcada8f7834c4df08da0afa66968c82e9a881017c77"}]}
+{"prompt":"a photo of a bed","sources":[{"image_id":20207,"sha256":"d4212f27bf5c8f46da1f3cc4421a56325b739787500caea917039f966ff417a8"}]}
+{"prompt":"a photo of a skis","sources":[{"image_id":31202,"sha256":"e8ef8516f7725974af8299706f66f0d6324127d796645503a9f8b42abb868de6"}]}
+{"prompt":"a photo of a handbag","sources":[{"image_id":231022,"sha256":"4bc1d440010c90a31fed4d800c5499e4dd9a9b39d8a7074e02e363f7fca36e76"}]}
+{"prompt":"a photo of a pizza","sources":[{"image_id":415874,"sha256":"9a1e61d4bbcc69043570e65c7f4521ab4d01780881df6a797c7b2e712dbeb790"}]}
+{"prompt":"a photo of a frisbee","sources":[{"image_id":165157,"sha256":"866f83540028b574701381185586d46b5b3f999f929b8d66d6c85dd2e7758878"}]}
+{"prompt":"a photo of a scissors","sources":[{"image_id":6177,"sha256":"f37fd66200d8301540a9c79c5e21c5b507122c19b11e0b4ddc27267eb35d316e"}]}
+{"prompt":"a photo of a bottle","sources":[{"image_id":197398,"sha256":"2dce36aec84851030e64eef4b1be64765e39edf0ee88b1205a99350b336f0af0"}]}
+{"prompt":"a photo of an elephant","sources":[{"image_id":394288,"sha256":"35b4da02057eb02c365d773a6c791800887618f2212c82a22c345886f451c39d"}]}
+{"prompt":"a photo of a toilet","sources":[{"image_id":572075,"sha256":"3c27212d7f93eca002b5df24ca18c12ba3b458b6ddcc68ad108a9e4164163a53"}]}
+{"prompt":"a photo of an oven","sources":[{"image_id":13991,"sha256":"7d33a301fba9f4abcba62a0bd5caff804432885fe480b385d4461ac21e5ee01e"}]}
+{"prompt":"a photo of an orange","sources":[{"image_id":157270,"sha256":"43902e865aa21f2e4b265c9f68e041fb684b6695db3f555dd717aaac782063c7"}]}
+{"prompt":"a photo of a person","sources":[{"image_id":131800,"sha256":"a8dae6e7686d955700056622e3b7c0532984266411905ae7f07964e29909d8c6"}]}
+{"prompt":"a photo of a teddy bear","sources":[{"image_id":383494,"sha256":"b43b5efc97023d1dc865c234bf81c1b64d65dcb901cb9edcb32047107f40f0fa"}]}
+{"prompt":"a photo of a vase","sources":[{"image_id":32992,"sha256":"80cb9918610ce2da214d7f9bfd74033c27e4ec1671f870a3f7117a557e9ce1f0"}]}
+{"prompt":"a photo of a banana","sources":[{"image_id":468777,"sha256":"1f4093a2426ddb06de91334941d624d6e3de7b9aab7cff408a3491ea98556f73"}]}
+{"prompt":"a photo of a toothbrush","sources":[{"image_id":581338,"sha256":"24e2b032af83470905be1d4a5aa337783408632ad11ea6f452b6a4998ab9b836"}]}
+{"prompt":"a photo of a tv remote","sources":[{"image_id":460251,"sha256":"46de9adfd4e2c5ced4b95edec5276f3b878c49c9ac7f4a56d57c9413cd7573a0"}]}
+{"prompt":"a photo of a dining table","sources":[{"image_id":10583,"sha256":"f163a37f278b6edd09952332066e01a00cf80e3137b427dd49732b91edc3fa9b"}]}
+{"prompt":"a photo of a stop sign","sources":[{"image_id":486162,"sha256":"dacfa5e7e54766a11954711c513cee8d4842d266567cd7f478138ac0a72df92e"}]}
+{"prompt":"a photo of a sheep","sources":[{"image_id":500477,"sha256":"d156b0dbc2698a24b97541e5bd1b601971de0d1a10fdffdfe30c7c630a82f27f"}]}
+{"prompt":"a photo of a fire hydrant","sources":[{"image_id":423256,"sha256":"651195904c5e648b5cd83ab22a38ebf90ef9e9c8e7ae4f34dcc31db434ab0f81"}]}
+{"prompt":"a photo of an airplane","sources":[{"image_id":499402,"sha256":"ccfc330ab3081d05857992c3938f991a4a53f2db791c5ae2205d759ec3f7fbc4"}]}
+{"prompt":"a photo of a giraffe","sources":[{"image_id":566699,"sha256":"0582dd7d65fd846f2c11e5254ac7b6ffe1752f931c646b73d40730213970b025"}]}
+{"prompt":"a photo of a horse","sources":[{"image_id":279279,"sha256":"ed724ae135704609b50f6a6384cc09695bf659ecf4a07a55d8c5d368c145b2b3"}]}
+{"prompt":"a photo of a cat","sources":[{"image_id":466392,"sha256":"93f68d0c2f16eb324e67cb193599989c48813a75177206a19b19bcfdb22670b2"}]}
+{"prompt":"a photo of a donut","sources":[{"image_id":193041,"sha256":"fc218a8a894194b3ad4e520cc4ead524185bd8f35d7c6e7bf1357ee40cd3a5e3"}]}
+{"prompt":"a photo of a boat","sources":[{"image_id":433554,"sha256":"7f2fbdfea6cadf7bbcc68204aae4f41c14f8ebb6c02d650896b8da770f3cf9bd"}]}
+{"prompt":"a photo of a baseball glove","sources":[{"image_id":5934,"sha256":"9b59fc6038ade4818a65b8165e5cdfd0ca9de26adf3013639e6016da59cec89c"}]}
+{"prompt":"a photo of a hair drier","sources":[{"image_id":563615,"sha256":"2407b92103ab76586b2f3283a4c3d509d512eac5f5253ad88b284dfd84e0558d"}]}
+{"prompt":"a photo of a sink","sources":[{"image_id":7722,"sha256":"7d56da56ca0b3d3ccb8049e4789d40181bd68d9868244b088e3d171ab8b119bc"}]}
+{"prompt":"a photo of a cake","sources":[{"image_id":313176,"sha256":"1bbff5ff1c4d4cb557085d7610c4dbd5d28b0269ec88e8479640e980441ac3e8"}]}
+{"prompt":"a photo of a wine glass","sources":[{"image_id":276616,"sha256":"e5e63d9802c61ba30cb2dfd688dbf25c7574f5e57c720a7a553804107355d301"}]}
+{"prompt":"a photo of an apple","sources":[{"image_id":533329,"sha256":"2b37a9445d133b5ec9b387c75e297a0b12a7045b9b86251e167d6f7c015d2a50"}]}
+{"prompt":"a photo of a bus","sources":[{"image_id":36077,"sha256":"2ff8a1563c63c24073cec4c9b3ffdb930b0fbcf1df0fce349c1171a364d9f92d"}]}
+{"prompt":"a photo of a tennis racket","sources":[{"image_id":389986,"sha256":"49661f79345410da614f541d8f672c8da0fc927491a97ce9322786e51622fb46"}]}
+{"prompt":"a photo of a knife","sources":[{"image_id":57072,"sha256":"37e2c298d0ab40ff68f21ce8408962e95ae511bb948f21ddc397992bdba4571e"}]}
+{"prompt":"a photo of a hot dog","sources":[{"image_id":548555,"sha256":"e61e37fc4855b10f036c2793bda2744fe26bee1d1063d307dab7360208602089"}]}
+{"prompt":"a photo of a truck","sources":[{"image_id":343481,"sha256":"81407358fe8b6a06d67e0db546929df24ea9fd43776b7745b9b3806e31f81b22"}]}
+{"prompt":"a photo of an umbrella","sources":[{"image_id":392511,"sha256":"d81ad4faf3c8dd3015855fc578cbe64333ee2e1e9c74872541e261520fba332b"}]}
+{"prompt":"a photo of a sports ball","sources":[{"image_id":558955,"sha256":"d374903afefe633db92341479c19f61eacc7c1b59ea84aad3618e7f099d3cc31"}]}
+{"prompt":"a photo of a bear","sources":[{"image_id":285908,"sha256":"ba26976b9f50bf60d69d0fa92ad4a1735335ae7966fa0e37e8fb93848a963af1"}]}
+{"prompt":"a photo of a kite","sources":[{"image_id":137408,"sha256":"ef9038e75e7c5544f37e611c0808988192ecc5e77087bb985aa76e180d1b494c"}]}
+{"prompt":"a photo of a bench and a sports ball","sources":[{"image_id":489023,"sha256":"98dfa8f9a8e79503302cf589f6e4dd092a48e51d3621db591208465d56ea2bc0"}]}
+{"prompt":"a photo of a toothbrush and a snowboard","sources":[{"image_id":248310,"sha256":"e0b58514dfdef28968215445a915b4ae59c0b0be361197ee0af8edfac136782b","crop_xywh":[0,0,640,468]},{"image_id":244931,"sha256":"9973006138c3981659726e6481f8eb5898481ea20b8fd96bfbebe03707e788bf","crop_xywh":[0,0,640,427]}]}
+{"prompt":"a photo of a toaster and an oven","sources":[{"image_id":11360,"sha256":"72111e3d868de87067e5e8b77eab1ddc0490220d18ed128b81b2c5d2b5da171b"}]}
+{"prompt":"a photo of a broccoli and a vase","sources":[{"image_id":307564,"sha256":"b9fa565f7a42937f7c4b689c9c73be1d5eba0d3af643d03f371413e21b973a00"}]}
+{"prompt":"a photo of a tennis racket and a wine glass","sources":[{"image_id":179285,"sha256":"8a073b6b3ff9aed193eb22d87c9bcb92faa6ab92c202136c0350db803ff3b2d9","crop_xywh":[0,0,428,640]},{"image_id":467973,"sha256":"d7bef1b02cb3d24df2a000c123932a94784ffe72313cdd501ce6dbcfb8b965fc","crop_xywh":[0,0,375,500]}]}
+{"prompt":"a photo of a fork and a knife","sources":[{"image_id":250766,"sha256":"142e27f10892847cc2c5c2ac2bd9db6955e2412cb0657adac881151183a39a8a"}]}
+{"prompt":"a photo of a hair drier and a cake","sources":[{"image_id":134738,"sha256":"2cb3f1647b8db55655e3e78bc14383ed5e0e7b79779c1498d6319c8646f57177","crop_xywh":[238,50,402,430]},{"image_id":301494,"sha256":"101793dd1ef1c2d9b3d4244920b4c59e9fd231ae0ba78e8ad783ee87603b569a","crop_xywh":[0,0,640,419]}]}
+{"prompt":"a photo of a horse and a giraffe","sources":[{"image_id":82138,"sha256":"eee27f48aeb0b60db1bbcaaeab19c911eaf4c661db5600ffadaddfffcbd9215f"}]}
+{"prompt":"a photo of a horse and a computer keyboard","sources":[{"image_id":566324,"sha256":"433724092b30ff3db2e7f2fdd7355ad293995feb4c55724f2ee00e57d00c6470"}]}
+{"prompt":"a photo of a toothbrush and a carrot","sources":[{"image_id":316047,"sha256":"2be62156635cb60ebe86e2301226d5b035ad12f890b21382a67192b5e8544852","crop_xywh":[0,0,500,334]},{"image_id":243190,"sha256":"9f7934cc607d6fd3b6be3782fd5434c46382f84930dc2696970f14a6668b599d","crop_xywh":[0,0,625,425]}]}
+{"prompt":"a photo of a cake and a zebra","sources":[{"image_id":212384,"sha256":"aee334cff82371f675604627d61f07241239192ac19ed6f4c7f93020faf17884"}]}
+{"prompt":"a photo of a hair drier and a bear","sources":[{"image_id":416930,"sha256":"c7ea4370d263a17002c7fe0c51a0ff0b515e3b84a1de84a0874dfdc14895a705","crop_xywh":[278,0,362,363]},{"image_id":499104,"sha256":"3e9e075a303e70f28fd6f491327939ff59248acd0acce31ef01daa8641fa5357","crop_xywh":[0,0,495,640]}]}
+{"prompt":"a photo of a knife and a zebra","sources":[{"image_id":25096,"sha256":"2115b6f6929bdbc88618a070f61bffaf944dfce7d666b4c8227151524d3bfc28"}]}
+{"prompt":"a photo of a couch and a wine glass","sources":[{"image_id":497444,"sha256":"8d0263003d417e0d0f9c2bb67203950f598d5d19cb8dffa44a4403ce81431665"}]}
+{"prompt":"a photo of a frisbee and a vase","sources":[{"image_id":63399,"sha256":"aa7edf14a192907d8ea22ec726273354dc7af555378f7527e2fbbe60b5628da8","crop_xywh":[77,0,563,425]},{"image_id":498100,"sha256":"bc5ed40b606eeff53eac216a2df96ad913b899c94da411af35f2cc16bdc0f96d","crop_xywh":[0,0,524,640]}]}
+{"prompt":"a photo of a book and a laptop","sources":[{"image_id":325211,"sha256":"4832ae8e6c5b96299235d1b0fa78b8cc45f012d7b9aa63b025e7f1281f53c6c9"}]}
+{"prompt":"a photo of a dining table and a bear","sources":[{"image_id":13980,"sha256":"ee05b2fc5f72ccc4fa80e911c3b83748a22f1bec65ee4de5dee066c229f37ef6","crop_xywh":[0,0,640,457]},{"image_id":453438,"sha256":"5f37b1fe54563dd14649611dfc3d980862e5c232555bbe6344302b55d938a7d5","crop_xywh":[0,0,359,640]}]}
+{"prompt":"a photo of a frisbee and a couch","sources":[{"image_id":368980,"sha256":"34419d3229899b7e46e73baf1450fe246e294afb8b1e102faad959a8ef1afd88"}]}
+{"prompt":"a photo of a couch and a horse","sources":[{"image_id":96420,"sha256":"920e65335f60183b9c37321d04c65101bcc0e9ff0f42f30d77950f5211068f35"}]}
+{"prompt":"a photo of a toilet and a computer mouse","sources":[{"image_id":203085,"sha256":"77c78b33c70749cfb561f33a7130caaf2e5bebfdbc766304f752cf652ee1d723"}]}
+{"prompt":"a photo of a bottle and a refrigerator","sources":[{"image_id":560700,"sha256":"0fff2d57bf749c38b933ee7f37a259c908ccb7f6ed1d85f22aca5520f882a952"}]}
+{"prompt":"a photo of a potted plant and a backpack","sources":[{"image_id":265916,"sha256":"fbe9809a873247b5aa1ca807fe1cf9760c57b1a38d058faad235ffc6c11d8e86"}]}
+{"prompt":"a photo of a skateboard and a cake","sources":[{"image_id":184402,"sha256":"65deb6dccdf29229dcad3c6f70051510d78c367183e99be008263fa58d77adbf","crop_xywh":[0,0,500,333]},{"image_id":488522,"sha256":"b1777c2d033c82a6a4b3fe80a5f297d5bd401c1e91291ad24cde2fa3f676e1c1","crop_xywh":[0,0,375,500]}]}
+{"prompt":"a photo of a broccoli and a parking meter","sources":[{"image_id":76138,"sha256":"e1d353db681a6eac681a3eefc8c581effdd45fd53ebad36c9261b8e52e1ea607","crop_xywh":[0,0,640,427]},{"image_id":57006,"sha256":"227b625262927d312afda1de77fa2c33cccc2f2da2fdf75675702b5525accf5a","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a zebra and a bed","sources":[{"image_id":1818,"sha256":"e638b349929d13bb27e148f4303a576e0a964ef81c0907d36748e0adb822a8e6","crop_xywh":[0,0,640,425]},{"image_id":52637,"sha256":"b34010754bdaa621c9e60d849d0fdc5e62e5344830e7860cd6e471eca2250fef","crop_xywh":[0,0,640,462]}]}
+{"prompt":"a photo of an oven and a bed","sources":[{"image_id":3716,"sha256":"276ad47e5320c12b1cb4d4a7c9de6705947efba03b62343667f57efe297072d1"}]}
+{"prompt":"a photo of a baseball bat and a fork","sources":[{"image_id":14756,"sha256":"f8644a4a96a6589e44d481fc708029b609124612172b3a008d835218c51b9cba","crop_xywh":[0,7,500,493]},{"image_id":292363,"sha256":"6f1fc21f308020f958dbfe4c5517cd9600a113ebce33766eaea506bc0ce2705d","crop_xywh":[0,88,612,524]}]}
+{"prompt":"a photo of a vase and a spoon","sources":[{"image_id":6484,"sha256":"38e72f004e4d46e003fa67f4deca961a0093f417ffef62307c92e5138ea68edf"}]}
+{"prompt":"a photo of a skateboard and a sink","sources":[{"image_id":31061,"sha256":"0588075857ec0e4947729039127f1161703782b40e06577740e55d6ddd2c0b75"}]}
+{"prompt":"a photo of a pizza and a bench","sources":[{"image_id":53183,"sha256":"ffeac9082568a7cedba432e737199723152920e3dda51f911cf0a0051d6f863c"}]}
+{"prompt":"a photo of a bowl and a pizza","sources":[{"image_id":281074,"sha256":"e03f74f2da21cfdfb49fc46b84c45b8ed593c20c01c677f3de97482d8bf550a1"}]}
+{"prompt":"a photo of a tennis racket and a bird","sources":[{"image_id":80194,"sha256":"12683b70f78590b515c7b854579d4e7cc4debc9c25b2e9bd55447b925396a711","crop_xywh":[0,0,640,480]},{"image_id":400994,"sha256":"d2331289adccf3a35f474cce9ab148d2c22082fab1d32650c4e1fb2f36fdd806","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a wine glass and a bear","sources":[{"image_id":147590,"sha256":"ca467394fb9019b4b72b3f62e71460f10ebf1970e94d328d2001bd64d9910a62","crop_xywh":[0,0,427,640]},{"image_id":551739,"sha256":"cd5bf245bf90e831f7c5cc833959d6826f96bf31afbc9298401030d10a34d62a","crop_xywh":[0,0,640,360]}]}
+{"prompt":"a photo of a fork and a book","sources":[{"image_id":9050,"sha256":"cc93270cd675877e2642b216908cb2f127234687aa5ce78b00f815079e89b334"}]}
+{"prompt":"a photo of a scissors and a bowl","sources":[{"image_id":576704,"sha256":"ac237281ba05bf63d44b4d86895f87157cac776ab9b55e2707224b726635f3db"}]}
+{"prompt":"a photo of a laptop and a carrot","sources":[{"image_id":317898,"sha256":"e7f1b57ec4857f9916ed993605569185f8355386287532c9dfb1bcd3624fe792"}]}
+{"prompt":"a photo of a stop sign and a bottle","sources":[{"image_id":463633,"sha256":"3e41f0a56df7806702cd793b24dc15e4d07704f1ed28ddfa05e6d2c73422c5fa"}]}
+{"prompt":"a photo of a microwave and a truck","sources":[{"image_id":388042,"sha256":"89ffaca17b6baa99da6f22bac8318d4d77015012b68d1a86e51b0023e71e5efa"}]}
+{"prompt":"a photo of a person and a bear","sources":[{"image_id":519688,"sha256":"e54d2f991f096c86d8958fe4c31de58c27b2cefcf404411c1029f533ec02e799"}]}
+{"prompt":"a photo of a frisbee and a cell phone","sources":[{"image_id":431136,"sha256":"c01abd72421b22cc3234cc3b87a1da4eed6db358babd8263ada7abe17f7e8073"}]}
+{"prompt":"a photo of a parking meter and a teddy bear","sources":[{"image_id":200401,"sha256":"f64b210be00ca6e7b4a6172f7e071e40b2e68eeac302f6300251484706499936","crop_xywh":[0,0,480,640]},{"image_id":230004,"sha256":"252fbba31bb078d8a4c2c0f5f3510f4fa45d34897d8453d418e3af6d07581137","crop_xywh":[0,0,512,640]}]}
+{"prompt":"a photo of a tennis racket and a bicycle","sources":[{"image_id":504091,"sha256":"b82d2c917b35bb3295c74b472d4a0b15877abd09a009df75457305533c5e2873"}]}
+{"prompt":"a photo of a stop sign and a motorcycle","sources":[{"image_id":99425,"sha256":"a8acddb12f4dec1cbef5b137e789b9bfc146583c8c395f606a348f0851da6994"}]}
+{"prompt":"a photo of a fire hydrant and a tennis racket","sources":[{"image_id":93853,"sha256":"b1d202d45724f874f5c77d2cefe8bc21a7678782ce1b9faa186e7994ec5c038b"}]}
+{"prompt":"a photo of a scissors and a sandwich","sources":[{"image_id":176841,"sha256":"68b9b42855911620bff3456c597d09a0dc7796a0dd747b2044c9806cbf398d25"}]}
+{"prompt":"a photo of a pizza and a book","sources":[{"image_id":194724,"sha256":"ef3c018f96fdab2b7bfb28ffd8b952535c8c1084d2a39eb5133c14e585c137c4"}]}
+{"prompt":"a photo of a giraffe and a computer mouse","sources":[{"image_id":437564,"sha256":"f8afb8e89b8cb62b3e9c1f7da8b576a40d9c92a290464bfdf3f8545ddb2540eb"}]}
+{"prompt":"a photo of a stop sign and a toaster","sources":[{"image_id":153568,"sha256":"2572061c45d8a5928053f6fb64ab672f68967350ee07aaea7279fe0f02c51d33","crop_xywh":[0,0,500,400]},{"image_id":66841,"sha256":"fdb9a021ab591319d13ff2c999e7faa3c2ea95cbcd090bb58ea724c7cb263373","crop_xywh":[0,41,336,459]}]}
+{"prompt":"a photo of a computer mouse and a zebra","sources":[{"image_id":35498,"sha256":"0cd1700049bb6eaac11eaa185144de0b80d2c876d53a4f276c9140f327d4c10e","crop_xywh":[7,0,421,358]},{"image_id":381385,"sha256":"727fa6b7b6a04c7968e56d6d433addb3c3738734156cb369739bb5d58951c3bb","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a chair and a bench","sources":[{"image_id":109869,"sha256":"45a96fcf098bdcdc31479a0d2e6ac745642b72abc54f7faf5cda61c270928ece"}]}
+{"prompt":"a photo of a tv and a carrot","sources":[{"image_id":520862,"sha256":"e8984812d5e81e6d962d8b6f5a68767a007e845dcc669e74de37addac49cc252"}]}
+{"prompt":"a photo of a surfboard and a suitcase","sources":[{"image_id":124620,"sha256":"747e720f22d19d4affcf039a8f96ef95a1ba1877016ae9cea013c80b77b93a0d","crop_xywh":[0,0,640,428]},{"image_id":304545,"sha256":"6fd870d7d530062a891ef165d9e4c5f40df23003e129ec4754b5997ce7014fd7","crop_xywh":[0,0,640,522]}]}
+{"prompt":"a photo of a computer keyboard and a laptop","sources":[{"image_id":25138,"sha256":"22f4b8df6d81cccf39e46ff5a4e30cf89824b5455c409694623b03cd380eb91c"}]}
+{"prompt":"a photo of a computer keyboard and a microwave","sources":[{"image_id":140122,"sha256":"35724c3acf584796fc1773d373a611455cfd9bdcb77abde7f3431cee95c61de1"}]}
+{"prompt":"a photo of a scissors and a bird","sources":[{"image_id":62154,"sha256":"43e2267c1f757294641b93f3a4bdb3ebeb0ccf689df57ccf6c10da34863000f6"}]}
+{"prompt":"a photo of a person and a snowboard","sources":[{"image_id":107360,"sha256":"8a677716420e6062793d9347cc37b8be30656d8328837527ecefde134d260735"}]}
+{"prompt":"a photo of a cow and a horse","sources":[{"image_id":156756,"sha256":"5222bb2da19e59efb001039d69ed1f8475b179d7dfb5d622b0f8827a4d096b13"}]}
+{"prompt":"a photo of a handbag and a refrigerator","sources":[{"image_id":423919,"sha256":"59349073a40b5b7905dcbcdd908aefbc28e9ca359e0a8b27a2c5a25f0ae43b8b"}]}
+{"prompt":"a photo of a chair and a laptop","sources":[{"image_id":137888,"sha256":"a96cdc26618b1671775800985b889df17f344bd6882d0fe5be587f8703d8c4e0"}]}
+{"prompt":"a photo of a toothbrush and a bench","sources":[{"image_id":228551,"sha256":"6750702662645c206ca1fa03f10d25f19fc29fdb36d42b7ca9aeef47d6e3ad59","crop_xywh":[99,0,435,411]},{"image_id":319687,"sha256":"d148b345e465a2c5d767acab0e50b551c8de9d92609319102dd81324806369e3","crop_xywh":[0,0,640,457]}]}
+{"prompt":"a photo of a book and a baseball bat","sources":[{"image_id":132540,"sha256":"5ff62594870f3b4d7e1c73429a528dfea92cbc79dc66beb36e5fa50ee9b071a6"}]}
+{"prompt":"a photo of a horse and a train","sources":[{"image_id":318671,"sha256":"cd6e3ee943b5ac5a7c5d85fd703b7ccfe113ef2ee34961a770b4589d09c6be85"}]}
+{"prompt":"a photo of a bench and a vase","sources":[{"image_id":262360,"sha256":"1c63e815601d7b11146e77f4a8a0937d53491bab93cd2b5ff25c94bd61f2b7c3"}]}
+{"prompt":"a photo of a traffic light and a backpack","sources":[{"image_id":419790,"sha256":"bf2e47069b1918dc0f59a250d040b40cf71f735c41416dd95c7c118b8e633ae0"}]}
+{"prompt":"a photo of a sports ball and a cow","sources":[{"image_id":525297,"sha256":"458be8c566911ff38268e9b19415b564c881e595fac62b6fa1a1c9587a6f0a85"}]}
+{"prompt":"a photo of a computer mouse and a spoon","sources":[{"image_id":202998,"sha256":"baed2bb15d2000cded18d111d6d684f7fd49e01cb8b318e88c716561306a3670"}]}
+{"prompt":"a photo of a tv and a bicycle","sources":[{"image_id":167486,"sha256":"1198b8e38fa916c2dd72b00a17ab8944f52547aaee81b3098b9c1ca55e6fa0d1"}]}
+{"prompt":"a photo of a bench and a snowboard","sources":[{"image_id":574804,"sha256":"66d5af0d487f2b4452fe392a704027e086157caf92a39ceb1f47a5cc0d69c3a0"}]}
+{"prompt":"a photo of a toothbrush and a toilet","sources":[{"image_id":80172,"sha256":"67f96f2c7683eae55f9fb06ba9515f189e83cdc361edf1c3b295a76526211753"}]}
+{"prompt":"a photo of a person and an apple","sources":[{"image_id":451038,"sha256":"44c50fe375029e7b22846ca13eb0a33c0d00c89d02430a143effe072acf24b29"}]}
+{"prompt":"a photo of a sink and a sports ball","sources":[{"image_id":121904,"sha256":"5f4e39f53f0cfb4a43bd9ad9be46ec54801078632cdb8707f9f1822ef87ff856"}]}
+{"prompt":"a photo of a stop sign and a dog","sources":[{"image_id":70493,"sha256":"5ba338564727d8b2c426086202e5a5b3bd8612b48ae6980fc65a0213fafdc3cb"}]}
+{"prompt":"a photo of a knife and a stop sign","sources":[{"image_id":363581,"sha256":"7499f8ea0e576444807ad1d81453aa3f10d7d48f3403edddbf862a9d654a0418"}]}
+{"prompt":"a photo of a wine glass and a handbag","sources":[{"image_id":309662,"sha256":"4ed23333e8c3a8f2679bcc52ebcf41343eba033274cef7c5d55c33d57b5930b2"}]}
+{"prompt":"a photo of a bowl and a skis","sources":[{"image_id":145666,"sha256":"d659de2aadb11b95dff44259c58bc532a12ff20f94f42c1858c3515bb2a5606a","crop_xywh":[0,0,640,479]},{"image_id":348795,"sha256":"ab99707712578cdca58f43c8fa963ead89a04528a8674087dcfe980886fe220b","crop_xywh":[0,0,640,426]}]}
+{"prompt":"a photo of a frisbee and an apple","sources":[{"image_id":292266,"sha256":"14b6393379d0dcacb1f205ad38543e0a4dc15c645dae6ff327810dc2a68b9a1a","crop_xywh":[0,0,500,500]},{"image_id":548957,"sha256":"2daafa4f366a4dd2848173e053386162aee9c2256e7a303dc10171ecb3e37c90","crop_xywh":[0,0,640,426]}]}
+{"prompt":"a photo of a computer keyboard and a cell phone","sources":[{"image_id":408578,"sha256":"c6a2e0cfd40f2e4010078f9541dcfb5284585af94cea926d0e51153667194539"}]}
+{"prompt":"a photo of a stop sign and a fork","sources":[{"image_id":388873,"sha256":"6b25797c236f146cf6075dca62c6ee2cfc0b4dfbc061760c005866ee5658cb15","crop_xywh":[0,0,640,480]},{"image_id":146127,"sha256":"7f3f1ebac0fccdc32034e755cf84e414d5f34431f9ed3f997bb3cb4fa34ac470","crop_xywh":[9,0,631,480]}]}
+{"prompt":"a photo of a potted plant and a boat","sources":[{"image_id":424284,"sha256":"c5c7fd256ed5c9789b00bb93cd02bf749a8a81207a452a79a310820d99f24105"}]}
+{"prompt":"a photo of a tv and a cell phone","sources":[{"image_id":405368,"sha256":"cf75d8a84cdd679795119b04aa5c26857c70a787611b0dbbe08a1ae07fa18f02"}]}
+{"prompt":"a photo of a tie and a broccoli","sources":[{"image_id":319221,"sha256":"ff9a0504881a530dbbe7a126975b5e3c89977e5c76e014eb87b8ac5c42814d1a"}]}
+{"prompt":"a photo of a potted plant and a donut","sources":[{"image_id":176696,"sha256":"c37c4b2ae72744c0801098fd31510728221bb356ac2f92e4f76df17df501a8b4"}]}
+{"prompt":"a photo of a person and a sink","sources":[{"image_id":290515,"sha256":"d501a957147b4b8fee7483787a1288b5fb03b4d3b63b05ebbad9a6577c4849d7"}]}
+{"prompt":"a photo of a couch and a snowboard","sources":[{"image_id":254838,"sha256":"c24688921ea41bd28428d9d497807e1bc3b1892891f79dae7c6a45fb11bce5d4","crop_xywh":[0,0,640,427]},{"image_id":452687,"sha256":"1bc5d92450f4637f93cfa7a5684110dc4b48568bf1b5325f39db129411607048","crop_xywh":[0,0,500,375]}]}
+{"prompt":"a photo of a fork and a baseball glove","sources":[{"image_id":100132,"sha256":"2dd093a056d3cade4d1ac332fc39672c7446271a91c3beeba9ba674054ea74d0","crop_xywh":[176,37,464,443]},{"image_id":226744,"sha256":"69a462ff1a8ff6d085624ad6e0e574e97ec865148b5ffa1ecde3c1bb9f358f5c","crop_xywh":[0,0,640,427]}]}
+{"prompt":"a photo of an apple and a toothbrush","sources":[{"image_id":510898,"sha256":"6bcd898778627d98d1f31cfa02e129a6bb3490ab213ddca58e07b130515921b0","crop_xywh":[0,35,478,605]},{"image_id":293832,"sha256":"c4c45d8b3cfd175efb321e0bb3dabd36da41546d8e1c772c28cc57c7c513b06e","crop_xywh":[0,0,498,427]}]}
+{"prompt":"a photo of a bus and a baseball glove","sources":[{"image_id":416596,"sha256":"a7fca75176b2c585b257b6fab564f3dcfa51e12f5085f1078ce7542f79d17487"}]}
+{"prompt":"a photo of a person and a stop sign","sources":[{"image_id":249936,"sha256":"6f2ca486cb18de072dbaf2a199ef531fbb4e7172cb75715672713e23fb662d6c"}]}
+{"prompt":"a photo of a carrot and a couch","sources":[{"image_id":500110,"sha256":"95c12e7aff95a6014418fc922fd56d0f667fd096763db7fb4b14217954992714"}]}
+{"prompt":"a photo of a baseball bat and a bear","sources":[{"image_id":403675,"sha256":"a66d6f12707022ff4967526d4fe7b5eef4475e50e3a0f6eadf9e0a21fc5b93f2","crop_xywh":[156,39,484,524]},{"image_id":285,"sha256":"f3a2974ce3686332609124c70e3e6a2e3aca43fccf1cd1bd7c5c03820977f57d","crop_xywh":[0,0,586,640]}]}
+{"prompt":"a photo of a fire hydrant and a train","sources":[{"image_id":86133,"sha256":"8344fdbcedd5487fe8f9a43293e689eaae4ecb331f0b9df796db6ca972fcdda1"}]}
+{"prompt":"a photo of a baseball glove and a carrot","sources":[{"image_id":195715,"sha256":"d5eb2dc21c186df72c3c67140d6a8e2d51c8ce597b4906de93bf08a9a9f025f2","crop_xywh":[0,0,640,570]},{"image_id":6415,"sha256":"54b9383413f05c04b7b07d889c4672f54edd6b3b8a3b8a86676c5bf96d0a0aa6","crop_xywh":[0,0,640,426]}]}
+{"prompt":"a photo of a microwave and a bench","sources":[{"image_id":70987,"sha256":"6a415f9a0b0eabf4aba12c88eaa952a922f687cf9ee3c9730f85c51848e6e7f6"}]}
+{"prompt":"a photo of a cake and a stop sign","sources":[{"image_id":270672,"sha256":"4e2e7a384cac558d7e1600fae74dd7d44a4adbe8d666c843513e129c8cb411d3"}]}
+{"prompt":"a photo of a car and a computer mouse","sources":[{"image_id":565034,"sha256":"5def435fcaca845bb87706b8d0de6b91b1e0050c9121a72013a785fc61717a31"}]}
+{"prompt":"a photo of a suitcase and a dining table","sources":[{"image_id":473433,"sha256":"020504b47ab81ed4b84cafcfb2735f1a201059a290ddc51b6149ac6f6d29485a"}]}
+{"prompt":"a photo of a person and a traffic light","sources":[{"image_id":449895,"sha256":"b5b0647c179730809b82cf5151da6ca2b783298d0b5779332c0f9d35b7e8c015"}]}
+{"prompt":"a photo of a cell phone and a horse","sources":[{"image_id":222075,"sha256":"878a04e307a5c613f5c479fe13e4a1d2069f94cfaad4adc03f82faa1a1a27591"}]}
+{"prompt":"a photo of a baseball bat and a giraffe","sources":[{"image_id":133559,"sha256":"90e0160b0c15a881f0816edaa7bfda75c2e2a3916381b15ccabe5c6179e99f37","crop_xywh":[0,0,640,436]},{"image_id":257910,"sha256":"d394f61d236643aa0c89ea71891412cf9ee6c5e80009737924ef4b384dd3fca1","crop_xywh":[0,0,427,640]}]}
+{"prompt":"a photo of two clocks","sources":[{"image_id":357254,"sha256":"4feab72f47475777f080fddea47e074895974bf850f4622a39a68cf483d94ddc"}]}
+{"prompt":"a photo of two backpacks","sources":[{"image_id":524245,"sha256":"0c09f416abad6f3af3cff66cad5777a09562b156bc1ba4564f840fd3b470556b"}]}
+{"prompt":"a photo of four handbags","sources":[{"image_id":28273,"sha256":"37ba4da1cd882f5d4bc0ccdedcceff550326429a369ecfd312793dbeeb03a425"}]}
+{"prompt":"a photo of two frisbees","sources":[{"image_id":244822,"sha256":"7d47906bedc8708afb397f2f39eb678ae30da3b5e34e0ed8334c3b014025c388"}]}
+{"prompt":"a photo of three sports balls","sources":[{"image_id":492723,"sha256":"9748e3b2dcd6ab26b03d209b78c65f67c87ce6a39d319823f71a842c23406949"}]}
+{"prompt":"a photo of two bears","sources":[{"image_id":132622,"sha256":"839511d6f6e7688d319b01d6977fc2cc642cb91e8fae4a2e0562c1322d894bf2"}]}
+{"prompt":"a photo of two ties","sources":[{"image_id":324051,"sha256":"7c37602654e4e64dc4669b06ce377a8465dd543a1896e51cd14a12ee73687c4c"}]}
+{"prompt":"a photo of four sinks","sources":[{"image_id":189939,"sha256":"8adef1dcf59a5cfb518046e8c5dd183ea4fd9b91e91dc3bb0e7ec12cbbb9cb77"}]}
+{"prompt":"a photo of two toothbrushs","sources":[{"image_id":160666,"sha256":"a7bfafb7a35760c7ab6fc4c8afef40f8d79f4ecb6d3659f67bb00f17e2335d88"}]}
+{"prompt":"a photo of three persons","sources":[{"image_id":149646,"sha256":"64934a803a0f0dd747903147217d7291217d5d248571d7bf4184a9f86620b8fd"}]}
+{"prompt":"a photo of three tennis rackets","sources":[{"image_id":301102,"sha256":"8df7fef569050b40f8043d213d1891609d339b8a39deeac218e29c5987b90cdb"}]}
+{"prompt":"a photo of four bowls","sources":[{"image_id":160421,"sha256":"8e37b77d91b3c4494001b8e5a4229105ed24fa4babba8214ce35617edecddcd0"}]}
+{"prompt":"a photo of four vases","sources":[{"image_id":348488,"sha256":"11d01eec53a9abc31331ac2a73d484e6024e781bcad839f1afc60670462ff1c0"}]}
+{"prompt":"a photo of three cups","sources":[{"image_id":362219,"sha256":"dd9a909d222d4e94513140732d5637ece19bb972bab7bfae8444f450ae6e3f01"}]}
+{"prompt":"a photo of four computer keyboards","sources":[{"image_id":188416,"sha256":"5b089629c20ae3a5ea93b42e00f2cdd759dbae2d42df5495d85171a989607aba"}]}
+{"prompt":"a photo of three sinks","sources":[{"image_id":185773,"sha256":"3b3991778b7f4e928790c05ee3d44e17eb12ad5e99ae3bdd77783e4c1da90bf4"}]}
+{"prompt":"a photo of two ovens","sources":[{"image_id":209755,"sha256":"6309f55168112a5949d5fa76fa563367cb9b787b41c8a6909068bc6a76c79f1a"}]}
+{"prompt":"a photo of two toilets","sources":[{"image_id":544009,"sha256":"9992c64d32a8b0c2695da10356b6c193fb1daa49525d819f105ee9733ae53eb7"}]}
+{"prompt":"a photo of two bicycles","sources":[{"image_id":327529,"sha256":"98b76d0e268d7719a1397a0d3f858d525ada0c1b1cae1695b19e40e1215ce916"}]}
+{"prompt":"a photo of two trains","sources":[{"image_id":483374,"sha256":"e6673caf22f657b6e62b10741bb07525cfecf640291f0b5c860be772688f28bc"}]}
+{"prompt":"a photo of three oranges","sources":[{"image_id":133161,"sha256":"326deb84b8a0770c29e3f9621f9f189e1f5e26f3c7d4139284f0ca0fdf41ab66"}]}
+{"prompt":"a photo of three buses","sources":[{"image_id":47516,"sha256":"e516dde43185059dfc0fdbf97e1b4146b84d499b5bafc07c601293dcfc1c2d5e"}]}
+{"prompt":"a photo of three handbags","sources":[{"image_id":314396,"sha256":"87ae03aa1d77f6877ad6fda56247b36020f5d02b41e468f163af1920baca680a"}]}
+{"prompt":"a photo of three snowboards","sources":[{"image_id":69411,"sha256":"ab60d11eca57dc86bcde9da16ee76057cba261e4d3d020d63d44aa55dff856f3"}]}
+{"prompt":"a photo of two snowboards","sources":[{"image_id":415872,"sha256":"4ceba7ce2eb9b04541b62c16d4ef8d8a22d794f72d20486fc3309186d837577e"}]}
+{"prompt":"a photo of four dogs","sources":[{"image_id":480226,"sha256":"a64b9197ab73dda20eb686faf532e0367b94f33206a55871db64834ba6ff7425"}]}
+{"prompt":"a photo of three apples","sources":[{"image_id":406570,"sha256":"2790f0224bf5f6315f6480b3c5dc46130dfeeffb1a12bb58b6d686c1cd616065"}]}
+{"prompt":"a photo of two sheeps","sources":[{"image_id":512938,"sha256":"8453bbf4477b29a0b20ff922736c2eb68abc289129bb57cdfed017e4f0485226"}]}
+{"prompt":"a photo of three hot dogs","sources":[{"image_id":575625,"sha256":"5b5d68bd5d28d7a05eaa648577fbc3d8c9309e7ec688b83e6f337c65ca739438"}]}
+{"prompt":"a photo of three zebras","sources":[{"image_id":350278,"sha256":"9aa6706151f279bddb5e9d337d45d9d79f5249b8299de11f2604edc9517f001d"}]}
+{"prompt":"a photo of three kites","sources":[{"image_id":306549,"sha256":"620def72de3224eeef717df640e2fb2b204eb8972d9b7a3a9e7e408b29e88e61"}]}
+{"prompt":"a photo of four apples","sources":[{"image_id":303937,"sha256":"a47deb7114bcea89bfbe68b60abfc40219c5dd5d70d7a0a8bdb9f6358dfb7445"}]}
+{"prompt":"a photo of three cell phones","sources":[{"image_id":104320,"sha256":"36b4001d0c7d374e72cdf2ce3a5eec78024c96a304e87064cc76cb824b13f683"}]}
+{"prompt":"a photo of four baseball gloves","sources":[{"image_id":518974,"sha256":"9eb6106c8d12e8fe088880b9440a6bbca266ce258303d02f5709d65056df640c"}]}
+{"prompt":"a photo of three computer keyboards","sources":[{"image_id":208028,"sha256":"d5c7d1c4741762972c804eb45fb0ebcc18dd0bb1d2ceeb088d92776d849b9ceb"}]}
+{"prompt":"a photo of two beds","sources":[{"image_id":137130,"sha256":"f880a39ea4dfefd6919818ea03c11ab7b4bd3b785103d2697110f79cfb3ce6db"}]}
+{"prompt":"a photo of two tv remotes","sources":[{"image_id":402765,"sha256":"1237e8abab5205c4ad3f3026c3f8cd088687beb35567ce18c64b680013e76854"}]}
+{"prompt":"a photo of three fire hydrants","sources":[{"image_id":495379,"sha256":"bfc153f060179a9e0a849ccf2d97785a56897548ac44f5c3e5fedd3235137048"}]}
+{"prompt":"a photo of three books","sources":[{"image_id":55155,"sha256":"d16d90d93f5bcb764b37c4bc5c7e70afe50311180d3535a35e4ce31b152cc34d"}]}
+{"prompt":"a photo of four giraffes","sources":[{"image_id":15811,"sha256":"18400c358203b883e7a71dcd8e1feb64fb2e8e04cb81e1240233832bada59636"}]}
+{"prompt":"a photo of two vases","sources":[{"image_id":364699,"sha256":"908f0ccce888d9df8aee6a9389da4d0fbaa2206a4a910602211c46911bf18a76"}]}
+{"prompt":"a photo of four donuts","sources":[{"image_id":205196,"sha256":"f72ed7f587998e3a5bb10d9dfa75a2469c7fddc6c82b3a27b8568feba110d3f2"}]}
+{"prompt":"a photo of four chairs","sources":[{"image_id":492886,"sha256":"1e54884c81b44c4f7d04f01ee1a0c15afb1affa85199f8405b2fd85f55ad519f"}]}
+{"prompt":"a photo of three baseball bats","sources":[{"image_id":149115,"sha256":"3f1c1e96d9a7b1b59cbcf1014a50766b55bafc16fbdaf7c0655881f2a220b59c"}]}
+{"prompt":"a photo of four stop signs","sources":[{"image_id":465550,"sha256":"b82c4634c3dd96fc483d994b6f8d085161b25aeadbcba6f8bf69cf751f1881b5"}]}
+{"prompt":"a photo of two pizzas","sources":[{"image_id":273688,"sha256":"4268a467a9ebd8170814dd77ff7c4966f27567f459daacb65fc9324d07d55f93"}]}
+{"prompt":"a photo of three refrigerators","sources":[{"image_id":256337,"sha256":"c0528207b347594e2aed45c0a90324a50f85efddde69d0a449f68ff06d41e271"}]}
+{"prompt":"a photo of two fire hydrants","sources":[{"image_id":15862,"sha256":"06a77adb9bca147b31649f10515bac0f9007f9f664a27919dced37d2f8f9f77e"}]}
+{"prompt":"a photo of three giraffes","sources":[{"image_id":57345,"sha256":"e029e956013810cbb1c6d9a8a58b625d5c1b581cfd7856c95a16479ae4ddef5a"}]}
+{"prompt":"a photo of four tvs","sources":[{"image_id":38439,"sha256":"e0a421c6eb84b1035a34970ebe9aafb9307c2b9df9a3ba6990664809517f720d"}]}
+{"prompt":"a photo of three wine glasses","sources":[{"image_id":184425,"sha256":"773f0cb141fb2103c64eb130de802dfd36ad1fedde0a9aa6dfc117ca9fd9bbc1"}]}
+{"prompt":"a photo of four broccolis","sources":[{"image_id":364973,"sha256":"5a774baf445a90bd12c38388aad981383f0cba4a5cf22f3d33c80d15ed906dd8"}]}
+{"prompt":"a photo of three trucks","sources":[{"image_id":380979,"sha256":"3ac169afa765c7997dec1c471bc306e873d9ae4c22cac84c472910e1a137a0c0"}]}
+{"prompt":"a photo of two trucks","sources":[{"image_id":402903,"sha256":"3e439a35776ad08f2544bd2de1b67c30475a2faf40e2784e3a3349eeaec19794"}]}
+{"prompt":"a photo of two carrots","sources":[{"image_id":572790,"sha256":"1133036045092247981f892c88314b4c4aa7959626f6e1d0b093b72768f6f4c5"}]}
+{"prompt":"a photo of two sandwichs","sources":[{"image_id":220270,"sha256":"41f0d7c74594e40d5d4828c92ee1c814b791114d03e340a365ec4c21c69dc6e2"}]}
+{"prompt":"a photo of four traffic lights","sources":[{"image_id":227125,"sha256":"1f91f667ac9e99fd6442be5770074cf658fbe7651d12282c77cf70064d77f060"}]}
+{"prompt":"a photo of four clocks","sources":[{"image_id":79657,"sha256":"605937be308222e7bb6c80518ec74493f97e862bb3a313489b1c4c74f1488904"}]}
+{"prompt":"a photo of two cars","sources":[{"image_id":290234,"sha256":"b130ab1ae0b094dcbfef933d4ea04b5d6189e6806a5f6e61e46e0f7a17cccfdc"}]}
+{"prompt":"a photo of two bananas","sources":[{"image_id":188906,"sha256":"1c6858f084758d4be308a95511c230afc166ed0dbbd704b60525d86e6a2a4d90"}]}
+{"prompt":"a photo of two wine glasses","sources":[{"image_id":241832,"sha256":"c8c81f5c52f148369cf0f62c36e9b5caa7c667440bafbed731dc636830ace73b"}]}
+{"prompt":"a photo of three pizzas","sources":[{"image_id":478981,"sha256":"3c6843b1e4eacfc11931cb905bc4cdc773aff4c0c5ecea455139da36fd183f3e"}]}
+{"prompt":"a photo of four knifes","sources":[{"image_id":149251,"sha256":"ff9273481884455aaa1a4e9001d58f0288253a10ebc401b81eea79d191dc11a2"}]}
+{"prompt":"a photo of three suitcases","sources":[{"image_id":224861,"sha256":"f8808eca71ff3325cf65b8f30f1186518ea13f04f97f4a3f76bca5483d1e37de"}]}
+{"prompt":"a photo of four zebras","sources":[{"image_id":393557,"sha256":"0775a80cccdd8613e1cca813b5f89b7cfb78e75e601dc4094dfe88478e8bcddb"}]}
+{"prompt":"a photo of two teddy bears","sources":[{"image_id":563758,"sha256":"58e4eefe5bf19a8b359ad532a104adc7f3fd7ebb0ce7e4004b3e555d56a3d9b7"}]}
+{"prompt":"a photo of four skateboards","sources":[{"image_id":210654,"sha256":"e93209d2222a87e473592e30566e9160dae0f839d419691c99410e85ac9ae9e1"}]}
+{"prompt":"a photo of four hot dogs","sources":[{"image_id":248238,"sha256":"936ed534fafec08e31a1f4b570371c6de38139258bec69287c56b3a6b3323c07"}]}
+{"prompt":"a photo of three birds","sources":[{"image_id":82021,"sha256":"dc136210a35fecfc7687b5ba16f8e791b0ddddf34498721a43f047c8a75e0e65"}]}
+{"prompt":"a photo of four boats","sources":[{"image_id":536589,"sha256":"50d64a9a1f147e1505e6dd3f8ff5ac12ce03dda21ef97299c8d18951b69621fb"}]}
+{"prompt":"a photo of four microwaves","sources":[{"image_id":199681,"sha256":"1a1f2ae67509d3e9572428773f931ff5727157a4af9764bcc113b102bb0c8a0e"}]}
+{"prompt":"a photo of two hair driers","sources":[{"image_id":466763,"sha256":"d7afbdf74882afaa36fbcb42bb5ab3022d80134364d19191d8d2aac5eb18856e"}]}
+{"prompt":"a photo of three laptops","sources":[{"image_id":219894,"sha256":"07dd879beb0d6b188d7197cd5b459404aa3fde745ac789b8c31b6612aa4867a8"}]}
+{"prompt":"a photo of three cows","sources":[{"image_id":225480,"sha256":"1e676bdf29aa575b06405e8c263687c2c3d9cf5faeab354ab67b94658af30197"}]}
+{"prompt":"a photo of two parking meters","sources":[{"image_id":145480,"sha256":"8da9771f365a9566077e2187de8f2ccd627a5a143008ca061cccd7fbba4ca441"}]}
+{"prompt":"a photo of four benchs","sources":[{"image_id":500859,"sha256":"6aa96f48c0f92c5a98331009b0a6919016cd44340dc335626d693a224ff41a7c"}]}
+{"prompt":"a photo of three benchs","sources":[{"image_id":576305,"sha256":"7de0f87bc02f694b14805be6060beea40888ddc5970de435948e8262bd3cee55"}]}
+{"prompt":"a photo of four frisbees","sources":[{"image_id":207046,"sha256":"8024982920ff9f3236433cc269abea7d6fccde111c393c42e50425bae4d98d2b"}]}
+{"prompt":"a photo of four books","sources":[{"image_id":87638,"sha256":"4885e8c0a3863eeabf52e6cdff2e5048aa0829b4c00b58d5e108b8eaff459fb7"}]}
+{"prompt":"a photo of four buses","sources":[{"image_id":336628,"sha256":"32098d1beaac80a3adc13a582c53b558c824894bbe78e15646beefc76d9050df"}]}
+{"prompt":"a photo of a blue fire hydrant","sources":[{"image_id":439969,"sha256":"f06bc3464202cec3fab071e0770ce89043a02c229c17f23587b5ddad19537932"}]}
+{"prompt":"a photo of a pink car","sources":[{"image_id":339852,"sha256":"1f0bbfa4e5b0ff85043160f4be69c10b1c4e23e57df27410626b286c8471984e"}]}
+{"prompt":"a photo of a purple cup","sources":[{"image_id":573791,"sha256":"1ba9d10d71443268039824f0c3d4e68bd1c36d294471d5fb7f841e080960784c"}]}
+{"prompt":"a photo of a blue cow","sources":[{"image_id":249964,"sha256":"3985b6674ab5949879e7fc071a4b1b4f2d26b5786c08d92dfb3aac273e469ff7"}]}
+{"prompt":"a photo of a yellow boat","sources":[{"image_id":491515,"sha256":"9bfddff756c692d71b67ae8217c630a7f299294fe84e0c916a1b71d57c30d172"}]}
+{"prompt":"a photo of a blue umbrella","sources":[{"image_id":139472,"sha256":"3f7acc50570911baf761447de96f713edc166da4d7ac817991a222d53bf6a787"}]}
+{"prompt":"a photo of a blue elephant","sources":[{"image_id":118579,"sha256":"d081df4a59d45b6d6713cca078c5a6a4406bf483ca78dce370141674bc1b9249"}]}
+{"prompt":"a photo of a yellow elephant","sources":[{"image_id":519208,"sha256":"251ea96f960403b82085683813326671034e3dfa5171887bd155fb14528a9534"}]}
+{"prompt":"a photo of a red bicycle","sources":[{"image_id":109055,"sha256":"dfc836167987263c93bd0d5bb25cd405ea3d127540f33c4cc4825c11ad327126"}]}
+{"prompt":"a photo of a purple suitcase","sources":[{"image_id":309402,"sha256":"435f988809013254ebeb73e107dcfd53e82f062b1ff4431765916fe5b483f36a"}]}
+{"prompt":"a photo of a purple hair drier","sources":[{"image_id":257169,"sha256":"b1a0b5dcd9742ca925af048c9ca73de276337a08b39ed91e7f7cfc94f289e635"}]}
+{"prompt":"a photo of a white sandwich","sources":[{"image_id":159831,"sha256":"ee734826d9acf404c15b29acda2071c11a00b975bca4f7958588c5d704098997"}]}
+{"prompt":"a photo of a purple elephant","sources":[{"image_id":369037,"sha256":"d6ff29e1dce6399b303c6cfa2a10934c0c2ff8286480147b43ec20ddbe1b179b"}]}
+{"prompt":"a photo of a green microwave","sources":[{"image_id":223374,"sha256":"766d2562e47922ae0e968033f7599b28e6a9c9d38d1e08d313f072d44af16db9"}]}
+{"prompt":"a photo of a red zebra","sources":[{"image_id":220526,"sha256":"25a21c7e4cd89d614674125ecc40e49a5a7f171df2b90f17ef9bd93d5ec2dc11"}]}
+{"prompt":"a photo of a red apple","sources":[{"image_id":366493,"sha256":"c8ad96b30abef02acdbea3b0c16b9868c924817a35279f2ad90c8ad86145c182"}]}
+{"prompt":"a photo of a yellow tv remote","sources":[{"image_id":21592,"sha256":"f6675f46c3a31879ebc467a6ceca8ffab9d4e9d1fed1de8b8c00052c32a1e538"}]}
+{"prompt":"a photo of a blue toilet","sources":[{"image_id":56212,"sha256":"ff1f2efb31d7a4eb54a7b3d324c853b26627abd8e3a118a9e4d94eb72989ede4"}]}
+{"prompt":"a photo of an orange orange","sources":[{"image_id":469294,"sha256":"94e379a6fdbd830e7b13503ac1287800db6045968753d85c83df5e705448f8f5"}]}
+{"prompt":"a photo of a black donut","sources":[{"image_id":46428,"sha256":"8fb92c32d62decf03f45d438c09661e1c00b948bacf7f3c1b24a94b106f1b887"}]}
+{"prompt":"a photo of a red vase","sources":[{"image_id":204670,"sha256":"99b0b2a378d8fdfe281b25f33cb424fd08296d44a73877b26f5e8044b3a77bb5"}]}
+{"prompt":"a photo of a purple pizza","sources":[{"image_id":288714,"sha256":"2a31dd0502297b64675432b93aab3a6f77c70204332cc9f3b456eb7c3ef5aecf"}]}
+{"prompt":"a photo of a pink skateboard","sources":[{"image_id":161978,"sha256":"e63efa78dc3ef4bc5490566bfac5a21b3669e1ec12f3dc700462cd6c196d46ef"}]}
+{"prompt":"a photo of a green skateboard","sources":[{"image_id":393115,"sha256":"810ec9c453a1e857b7c555a5b52b31c1e754a61a2b6d944c59f52fc870448a48"}]}
+{"prompt":"a photo of a purple bear","sources":[{"image_id":343571,"sha256":"06b1e1f02e1c501ccf57d5a0b5b2c9d7ae54eef249bc5b2e2d668b5c70e005bd"}]}
+{"prompt":"a photo of a brown chair","sources":[{"image_id":495996,"sha256":"2f33fb4a190f8013cc8be77d9cef067dbdbee179afb6df9742b8f93116e142d6"}]}
+{"prompt":"a photo of a brown computer keyboard","sources":[{"image_id":90365,"sha256":"87cb81a1ead727f0afcb89f7509faaad2ff59f9d933b6e10813441a4d2efeeae"}]}
+{"prompt":"a photo of an orange cow","sources":[{"image_id":34418,"sha256":"7e31a08a16f311ad4327d57f3aa127ccead495d2eacbf7d4a2d53ba7f4710d56"}]}
+{"prompt":"a photo of a brown skis","sources":[{"image_id":31542,"sha256":"4a201701f3c119f46c19c9454c5048292dd7b9af6e2ffa03b6b606e4777f8b4d"}]}
+{"prompt":"a photo of a white kite","sources":[{"image_id":336771,"sha256":"1b1ed7336cedead472439e7277990935fe1d306578ec1d1b10c4339c72f9aa8c"}]}
+{"prompt":"a photo of a red dog","sources":[{"image_id":392818,"sha256":"8918cd7c88cfe2bf32a8417abf5ad4a0402d677573c149fb29de7a6b9b6490f5"}]}
+{"prompt":"a photo of a green couch","sources":[{"image_id":382668,"sha256":"ca6c97f130d69bc32aaf8be2506952ee224a23472e16e5817dea2001aa713789"}]}
+{"prompt":"a photo of a yellow airplane","sources":[{"image_id":554459,"sha256":"4b4cc4b7499703bb9b386c7473497b3b37b37e47a52916af76d9b6c8e9867458"}]}
+{"prompt":"a photo of an orange tv","sources":[{"image_id":263588,"sha256":"a4f56b6feeda0c4626b30871549f1b359f2b52225276b193ad0f050af8fd09cf"}]}
+{"prompt":"a photo of a white scissors","sources":[{"image_id":340930,"sha256":"a5d2ff6f3bef3a3d053908adf0bfe7e4727c2287612391157711ad3ce5def638"}]}
+{"prompt":"a photo of a pink cell phone","sources":[{"image_id":22623,"sha256":"93699b28cbecfe8f38fd82e3201ed1c7310fe664206a97306c806a4000c09a80"}]}
+{"prompt":"a photo of a green surfboard","sources":[{"image_id":484614,"sha256":"12a85ea6a8628e1b4dbdcc1f84c19ccdac5aee8be39e28c0a7e825f932bcaa3b"}]}
+{"prompt":"a photo of a white fire hydrant","sources":[{"image_id":507135,"sha256":"deba704c81241a49cf8772b99d13be82915d66bdf85ab6f9a09782a48cfb7f59"}]}
+{"prompt":"a photo of a black bicycle","sources":[{"image_id":536321,"sha256":"e16b77d9f5b688633638f578942ab25ae0cf1fbeb3ff1a7508a326a569ac3986"}]}
+{"prompt":"a photo of a purple carrot","sources":[{"image_id":531875,"sha256":"cd179b0394998ee82b7a9838408ff63955e89161383efaeb12f477bd0ca4aacd"}]}
+{"prompt":"a photo of a black dining table","sources":[{"image_id":22446,"sha256":"81e7d6176d3bcca7f0163382c9a41458eeccd4e7722da56073c4536a488025e7"}]}
+{"prompt":"a photo of a purple potted plant","sources":[{"image_id":156915,"sha256":"9fe16b7f3a4b2cbab9b3982bfead30fc838afdbe4486711296e546038ae7f01e"}]}
+{"prompt":"a photo of a purple backpack","sources":[{"image_id":477673,"sha256":"5dceeb63a677940cf9f26c16818af85843af68163fb7ba0d00027afb62fcc4b8"}]}
+{"prompt":"a photo of a yellow train","sources":[{"image_id":566757,"sha256":"ecfb58386b93e71fbb5e0ff9c98a515bbe3181ce323c43d22f1f171924d29322"}]}
+{"prompt":"a photo of a pink potted plant","sources":[{"image_id":207072,"sha256":"4ea1cd27a9415a8761b03d0702d5db63a71f37dc62d4c5657c737f9c187aa896"}]}
+{"prompt":"a photo of a red giraffe","sources":[{"image_id":92680,"sha256":"f9a0c6f62989fc6678139fdf4055fe808ed87a377992cbfb6662b8dc00882753"}]}
+{"prompt":"a photo of a brown bear","sources":[{"image_id":183949,"sha256":"78ca0966342eb2e72d1d3ffa959fd952ca016536e17db916d14b2c79b411997d"}]}
+{"prompt":"a photo of a black train","sources":[{"image_id":78170,"sha256":"e9ccccb034030771eafc383d2872bce55e7ff395313b610ffc1215eeb72912a3"}]}
+{"prompt":"a photo of an orange laptop","sources":[{"image_id":271068,"sha256":"d3db8260653e117001ed0f487f0f52233ab78d12ccdc1e08ed93c3d56a1261c3"}]}
+{"prompt":"a photo of a green hot dog","sources":[{"image_id":336320,"sha256":"dffade0369edc56e71477c8ead5f8866d6cbf797961f6a32abba1e2f811cdc25"}]}
+{"prompt":"a photo of a yellow parking meter","sources":[{"image_id":251379,"sha256":"a0b84767680a3e1cb5bd3adc73d221887f6a22c2190ec50d123c6fc6feaadc30"}]}
+{"prompt":"a photo of a red potted plant","sources":[{"image_id":217183,"sha256":"595b3d30c3e4b2348d836c3892b00fb1a4c0623986961fa683dc1dd0d82f2e6f"}]}
+{"prompt":"a photo of a green traffic light","sources":[{"image_id":260232,"sha256":"ea039f357dd95f15bb904815d6c33268821d605af7d43b3c27f1f6363bd58603"}]}
+{"prompt":"a photo of a blue tv","sources":[{"image_id":443649,"sha256":"3ea9dc0fac144c11d7d9867ffaeac6baddf833820e161644d56e8babd71c87bc"}]}
+{"prompt":"a photo of a brown refrigerator","sources":[{"image_id":411666,"sha256":"1c79e8c972f5b78848bd2893b8dec1dffebb7a4377e24a908059e80b786de8fc"}]}
+{"prompt":"a photo of a black tv remote","sources":[{"image_id":66046,"sha256":"f05740168f9ed127b467027161c5c00d7f9735594b92921fe0af294ab3641ecc"}]}
+{"prompt":"a photo of a purple scissors","sources":[{"image_id":419098,"sha256":"fbf7ff5b448fa587c053afb742a85183a00999369e3f3578d5549506d151aa26"}]}
+{"prompt":"a photo of a yellow orange","sources":[{"image_id":186929,"sha256":"62f22de2d2c4af3c501124f286bfdc4de9b46d304c36eb0a40bb040e4db19d49"}]}
+{"prompt":"a photo of a brown toaster","sources":[{"image_id":360101,"sha256":"d52f1cab27563dec71d3f68f592161debfabc084f251a910043497d4b2028baa"}]}
+{"prompt":"a photo of a red parking meter","sources":[{"image_id":548528,"sha256":"dca257e736836f353a2630a56c5db087ee95179287653f800ce9e0f1dd9a2fcb"}]}
+{"prompt":"a photo of a brown orange","sources":[{"image_id":427802,"sha256":"04092af8586b1873cc8c73bf5af31fb40861718d4f67a7f3d4101db3377e8b3e"}]}
+{"prompt":"a photo of a green clock","sources":[{"image_id":54335,"sha256":"1d5a2bad195d7fa7b65286c44b62f23ce684d4a1092ece11e768213415fb92cc"}]}
+{"prompt":"a photo of a white sheep","sources":[{"image_id":442979,"sha256":"86f1597f3c484c68ea167d92a77dcf5801d47ac76038480b4158d1e150db10f8"}]}
+{"prompt":"a photo of a yellow oven","sources":[{"image_id":446354,"sha256":"d73bace37200b64bc7a159cdbd20070e4fba3467c32999e168602cf557078f49"}]}
+{"prompt":"a photo of a green vase","sources":[{"image_id":388413,"sha256":"7b5ff5f7390ff1763c8fae7fc0a8222f1eae39f6d585d66b437b24a9885c92ad"}]}
+{"prompt":"a photo of a black teddy bear","sources":[{"image_id":369998,"sha256":"4f417b27e8f193efc185cac90fbf3a20fdb721c453978e023f75b039acceafe2"}]}
+{"prompt":"a photo of a yellow carrot","sources":[{"image_id":174239,"sha256":"c29646e7157daafe288f36873d2c212bb818bc15f030584c5f5c146f423a6a67"}]}
+{"prompt":"a photo of a black hot dog","sources":[{"image_id":135436,"sha256":"608d866c328f2ad3d2145a7cd53a9e81330ceee94bce5d3489fa90f1ce9f0e8d"}]}
+{"prompt":"a photo of a red scissors","sources":[{"image_id":318730,"sha256":"fd5ef2f32f1f2ab0352def124137dd04bfc8d6263c64e3e9a58370ba87098fb1"}]}
+{"prompt":"a photo of a white teddy bear","sources":[{"image_id":355971,"sha256":"5e25c69014a60ddc65a88b865ae31ef579167c2ae56c90bba176d99ca522b354"}]}
+{"prompt":"a photo of a black skis","sources":[{"image_id":129812,"sha256":"e2dbab4ad13bb7028fae05f009fe64cfdbaaeb4afdd8bb64e6135b91b3e39337"}]}
+{"prompt":"a photo of a blue dining table","sources":[{"image_id":25216,"sha256":"3737c67ed3766cfb3ceba160061aa675dd4fa29a3c420f98536c761b80af40b2"}]}
+{"prompt":"a photo of a black refrigerator","sources":[{"image_id":155974,"sha256":"1bc5f5e2e83f02e603da13727150de3740c26656e64aa0675c893ef17899ea1c"}]}
+{"prompt":"a photo of a white dog","sources":[{"image_id":273642,"sha256":"8240577ced75299e16c82f693cbd111aa501be43382162e2c5a32e169521edea"}]}
+{"prompt":"a photo of an orange scissors","sources":[{"image_id":140021,"sha256":"25c774576d2cc55c9ca35d4209c2c370d85e32e1ef1bce59036fc7552047d5a0"}]}
+{"prompt":"a photo of a red cell phone","sources":[{"image_id":202343,"sha256":"57f3969ceb2c2345547bdbe1b250f0e697042792711ba8dc1067874ff12946c8"}]}
+{"prompt":"a photo of a white orange","sources":[{"image_id":379922,"sha256":"04d44f6e94c98712c83f2c1dd094dc49e28cfc4dd8b1a3f0d1826dd43228b021"}]}
+{"prompt":"a photo of a blue clock","sources":[{"image_id":184762,"sha256":"09b8cae54375d9aedc310d4d12a17943518e1749a40dd6967ec963d8ea8a196c"}]}
+{"prompt":"a photo of a blue carrot","sources":[{"image_id":196009,"sha256":"1ce40717e790580b664ceb944b9739502d1f6b36173f2ca7372df35d1030104a"}]}
+{"prompt":"a photo of a green motorcycle","sources":[{"image_id":81103,"sha256":"ea633b888be36bedd9b0cdc22230151c7e7f948cc8c8ff6d96de4e08e83621cc"}]}
+{"prompt":"a photo of a pink stop sign","sources":[{"image_id":145073,"sha256":"68a3be0b8c160425e3c53cdc3a954e4cf3baf007c56b1f4b4de5136d7f139faa"}]}
+{"prompt":"a photo of a black vase","sources":[{"image_id":285349,"sha256":"90d1860527359f379c0ae6b270b1e1d5aaebd06c17151619788d46969e6e8a05"}]}
+{"prompt":"a photo of a black backpack","sources":[{"image_id":79653,"sha256":"ae1e1b9034ba62b30ac8cb6ab813cd3a5cbc1b2995bc0181a7e39d741db7e536"}]}
+{"prompt":"a photo of a red car","sources":[{"image_id":440359,"sha256":"ebb14626e54dab076f2114aef4b86fbea7f453ab2c6f5191a216c87dc39817d7"}]}
+{"prompt":"a photo of a green computer mouse","sources":[{"image_id":443723,"sha256":"fd011381463b4093f0badecd9595c2faf4936d69f05a4989544e730903663637"}]}
+{"prompt":"a photo of a red backpack","sources":[{"image_id":467197,"sha256":"a52cc6ec8b44b099f9f62ca437a8a9895765eefb80847ea7241e1ac6e8988aa2"}]}
+{"prompt":"a photo of a green bus","sources":[{"image_id":53580,"sha256":"f2c1ca127677994884fc0086f02392868062926bc51dd6a4018630c90bc8fa7c"}]}
+{"prompt":"a photo of an orange toaster","sources":[{"image_id":353398,"sha256":"11646dc0c4c3812a8798b3eb833345861aacb03a2841778788128497c87cb11c"}]}
+{"prompt":"a photo of a yellow fork","sources":[{"image_id":504711,"sha256":"5c2031a9bbcc3ed6bb6180e5b105f90a1efb697552b74a7bd8c2a8905a876212"}]}
+{"prompt":"a photo of a pink parking meter","sources":[{"image_id":503183,"sha256":"c449c546e6ec51ee5403741983e4fa6ede9ab7a31e0afe5588208f32dc5c34e6"}]}
+{"prompt":"a photo of a blue book","sources":[{"image_id":185768,"sha256":"5944c26e065ba39fc7433c5bec801de79fcd784942338f76f2c3aabc8ec6b627"}]}
+{"prompt":"a photo of a yellow broccoli","sources":[{"image_id":559838,"sha256":"f41b348fe8658ac78025a68e2b932795eb0811ff343f305e2d75113d569aded0"}]}
+{"prompt":"a photo of an orange computer mouse","sources":[{"image_id":417804,"sha256":"0984139251768201f74ed89b20a1e00d9ed81e1dbb5dc1ef0ffaa599265ee436"}]}
+{"prompt":"a photo of a red cake","sources":[{"image_id":131379,"sha256":"e02499dfc2e14ad5afa664f8adace760c01dd03a13d35d4fb67e95e9a2fc3138"}]}
+{"prompt":"a photo of a dog right of a teddy bear","sources":[{"image_id":205854,"sha256":"fcd71ea8dec43c2aa51f6e466af501fed149b1fb6143cee537ee1a290c54f0d1"}]}
+{"prompt":"a photo of a wine glass above a kite","sources":[{"image_id":111593,"sha256":"c3d69e7b309fc35cbe678d6d6741d34c1d11feb654964168631ee15de239ff83"}]}
+{"prompt":"a photo of a couch below a cup","sources":[{"image_id":115846,"sha256":"b08df9cebfd20deac5060fc57c18cf6a02e42a482aa8a4c6120f8f265fe91836"}]}
+{"prompt":"a photo of a laptop left of a cow","sources":[{"image_id":235692,"sha256":"a891b7d181422cce2231d4dda1d1580fcc9808e178219b1f43307c5da633957d","crop_xywh":[0,0,640,384]},{"image_id":77811,"sha256":"4f2292d532b2c8442acd4cf02bb7057ea25852dd89a466abceb904585dd22b3c","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a fork above a hair drier","sources":[{"image_id":123125,"sha256":"3b93acc3823578d5f48c6836bbccd31263d5aa346e25fc9e1363e38cb41a1866","crop_xywh":[152,0,488,538]},{"image_id":166805,"sha256":"38a881187ce6be2fd94c24d761984e53dc4c848298caa00470e5b21a77189927","crop_xywh":[0,0,640,425]}]}
+{"prompt":"a photo of a tie right of a baseball bat","sources":[{"image_id":136915,"sha256":"52e676f1c7ad54796f249b175caf31b93c22348914b6f94d279d298dc2e6d4d7"}]}
+{"prompt":"a photo of a stop sign above a fork","sources":[{"image_id":519299,"sha256":"cc5815e0d1d3ab7c7b7e1f64d72f379cef868a2b1b02b5800a160bd4b1e86c81","crop_xywh":[115,0,525,448]},{"image_id":252332,"sha256":"f2545620c6878bd0faf03dff4f32409a174c1f52bae525170f014abbaae4294b","crop_xywh":[0,0,629,480]}]}
+{"prompt":"a photo of a bird below a skateboard","sources":[{"image_id":1561,"sha256":"025a17e7706027e432b6d675bfb541c41d9426a4a465c38e08aca06a68f7666b"}]}
+{"prompt":"a photo of an apple above a tv","sources":[{"image_id":472109,"sha256":"c4e27356a6d2fbcaaab23a6abb485842bdf368cdbad9c40aaab5fbb4e05bb842"}]}
+{"prompt":"a photo of a train above a potted plant","sources":[{"image_id":426175,"sha256":"509878d6612c6f9e92c63794e085be75187e283a396c829002a216d99536aa43"}]}
+{"prompt":"a photo of a truck left of a refrigerator","sources":[{"image_id":246955,"sha256":"306e72e84267160b960d6747d006129ad0cbbbf629416038a64c8ec08eb695ea"}]}
+{"prompt":"a photo of a tv remote below a cow","sources":[{"image_id":195367,"sha256":"8ec9f10ad04adab88c0819cb2eadf3e4a74482cfbc35efa68b089b0b22df57c8","crop_xywh":[0,0,503,640]},{"image_id":502024,"sha256":"e5d5ed5d2292b1a2f5ecda2a4ec2c6114974c50beea1e099601477e2ab7bc5e4","crop_xywh":[0,0,480,640]}]}
+{"prompt":"a photo of a bottle right of a train","sources":[{"image_id":376625,"sha256":"81267617f13de3900abfe82e0e48f5b66ca43b2092cac9b3c15e8606ebf81b72"}]}
+{"prompt":"a photo of a dog above a cow","sources":[{"image_id":142722,"sha256":"3b8d45f0b2d4b79bea4f4b050f17d919246c5af9ead6da6161280cfa4e10b581"}]}
+{"prompt":"a photo of a skateboard above a person","sources":[{"image_id":496980,"sha256":"c7e1f12385ab111ca130cbb3d3b674bbe943b646569f5ecd0fb74de9cfa911fe"}]}
+{"prompt":"a photo of a baseball glove below an umbrella","sources":[{"image_id":569526,"sha256":"836291ccc3908e2ac50c850259b6505c0afff5c19cbce58bd62bc7b7a346ba5e"}]}
+{"prompt":"a photo of a dining table right of an oven","sources":[{"image_id":87414,"sha256":"299537584f1d328fa2ae3ec497fc07a5e2db8b423076582fdedd24e1dc40d7ad"}]}
+{"prompt":"a photo of a hot dog left of a suitcase","sources":[{"image_id":124116,"sha256":"b519d4dca23c99921bbd132a525a65acdd8ea39464684b72096b009354663487","crop_xywh":[0,0,500,313]},{"image_id":455422,"sha256":"8f127ec6b74c8b2080b27537a021e21607e6ac257f365dee1a1928f889876c7c","crop_xywh":[0,0,500,334]}]}
+{"prompt":"a photo of a bus below a toothbrush","sources":[{"image_id":403863,"sha256":"502d5049636fd0d69a1fe2cca68267dda59f515f526c958634f7d041bdb729b7","crop_xywh":[0,0,640,428]},{"image_id":38817,"sha256":"3795bf8afd420aae436effd332d89d9f73a467fbcd852b6235cf3d0d56d4cebf","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a backpack right of a sandwich","sources":[{"image_id":29059,"sha256":"456dc09ca8146a22d2b3864ef9f80706bd145a2f0130395301f768a97ebd05cc"}]}
+{"prompt":"a photo of a cake below a baseball bat","sources":[{"image_id":281972,"sha256":"6e83af22bcb981525f617a12bfaf8e819acf90bb23fb929c85b3999d1b44aee3","crop_xywh":[62,0,517,457]},{"image_id":493334,"sha256":"06be922134b4177ddea7373a1c92c3236d12e290a9b43c9dfbc018c36fa235f6","crop_xywh":[0,0,500,311]}]}
+{"prompt":"a photo of a dog right of a tie","sources":[{"image_id":468541,"sha256":"919fe8c45071428bd2995e69dcaaa0ca9108502727ac25e9ccf41225c8a38290"}]}
+{"prompt":"a photo of a suitcase right of a boat","sources":[{"image_id":224117,"sha256":"948eb9f3142f3a2e74b3f99ae494481df069a1326d8cdd542f5f5bd6953dff05"}]}
+{"prompt":"a photo of a bear above a clock","sources":[{"image_id":529494,"sha256":"1cbbd552bfe960b55daf69058ad61943cb02c23b534e62e8fadf6cf40bf168d9","crop_xywh":[0,0,500,375]},{"image_id":155540,"sha256":"d9d51fa7bf54eea87faa28063f7f6c62abb44ae571c6bbcfe39d070a4977a297","crop_xywh":[0,0,315,500]}]}
+{"prompt":"a photo of a tv remote left of an umbrella","sources":[{"image_id":557130,"sha256":"e1cd61d550517fc1829907ec40c9d167d9ce05f053f544777056b0de4e6b9782"}]}
+{"prompt":"a photo of a sports ball left of an umbrella","sources":[{"image_id":382030,"sha256":"cab3e31ffcf1280eeae580449164bbc659d9e558989be91c5e5a280eda030a4f"}]}
+{"prompt":"a photo of a train right of a dining table","sources":[{"image_id":111347,"sha256":"8f5f09d1a3211b272cdf7b9a5c84d60a7d319b16ed678ac858ac65e60fcde499"}]}
+{"prompt":"a photo of a hair drier below an elephant","sources":[{"image_id":388674,"sha256":"50a2f57788ec161e618960b6a62063bc9e5f26ac54e78ffd3e8ac17b9f587333","crop_xywh":[0,0,640,427]},{"image_id":177262,"sha256":"a1bb62d6a7befb034f217a0a57af174147c1d4e5b53d94d691789a62211b667b","crop_xywh":[0,134,440,346]}]}
+{"prompt":"a photo of a tennis racket right of a spoon","sources":[{"image_id":367424,"sha256":"bfd68c8c48db52d70bcc1dc64aebd5ac8df40f246e556c5ae5fc9e8f33ffef99","crop_xywh":[0,0,480,360]},{"image_id":129186,"sha256":"0dbc2270b6a34163ce3880a377cecb8e2e9da5272263e2a0c00b5a3dc282baf1","crop_xywh":[0,2,450,448]}]}
+{"prompt":"a photo of a wine glass right of a hot dog","sources":[{"image_id":398604,"sha256":"eccfbab2008b40b48e754ad99745973e726da408c3d0bdcdc2c1306503e15de6"}]}
+{"prompt":"a photo of a computer mouse left of a bench","sources":[{"image_id":225352,"sha256":"3cdf276c31b21519043cad82e0cfc81c35061f057395a7d007f689a45d0d4163"}]}
+{"prompt":"a photo of a carrot left of an orange","sources":[{"image_id":240323,"sha256":"a862cef3d4e1da186807371445ceaffc236d77516cc6ec232b78b60ee08ab68c"}]}
+{"prompt":"a photo of a kite above a toothbrush","sources":[{"image_id":252403,"sha256":"8234125f2999a2dd930983a2aa9b4bc38ea78b5ca34eee6fd2f73208008fbcfa","crop_xywh":[0,0,463,375]},{"image_id":550729,"sha256":"3d1fd96cae55f0d0ead3cd28341f1364ec7d70e4829bb0ca1fb18770d60b5209","crop_xywh":[0,0,640,482]}]}
+{"prompt":"a photo of a toaster below a traffic light","sources":[{"image_id":341635,"sha256":"2d0367b72f4d1522e8bda4d2bfab086bbc551cf763caed6fced7bf7156ea959a","crop_xywh":[0,35,428,553]},{"image_id":232348,"sha256":"2c8120553032e12232a900a098b4d42b57c02818eba56b36485ef541bb750a72","crop_xywh":[38,77,461,425]}]}
+{"prompt":"a photo of a cat below a baseball glove","sources":[{"image_id":267321,"sha256":"22e4f7567debfeef6558cadc5d0fc8cf87f3bc2af4b4bdff9803380c8e96def4"}]}
+{"prompt":"a photo of a skis right of a zebra","sources":[{"image_id":220344,"sha256":"543b16a352f4f8e09cea7e751b7211755cbbd3a8c8564a5f12d731a6aeebaf0b","crop_xywh":[0,0,640,427]},{"image_id":462805,"sha256":"92da451882ebfecf4f7a80e87e1047fcfd59f498d68988b21e54daf5840880de","crop_xywh":[0,107,480,533]}]}
+{"prompt":"a photo of a stop sign above a chair","sources":[{"image_id":196754,"sha256":"15234c0a7d167f219c517b09cd91f86fc30542f68772d953aabf9908637644d0"}]}
+{"prompt":"a photo of a stop sign above a parking meter","sources":[{"image_id":369751,"sha256":"57d5d8701f72bcd01989b9252ed1f2d92a54bda330be182e838071c70f7f06ba"}]}
+{"prompt":"a photo of a hot dog right of a skateboard","sources":[{"image_id":492362,"sha256":"f42e9fe48bafa7571d3d862c19a2601e405eba5beb056a694e0e698eb42845a6"}]}
+{"prompt":"a photo of a pizza below a computer keyboard","sources":[{"image_id":430002,"sha256":"bef3447eec6498c13d62dccb845252bae61804fb724f7b5e20ebaec607b2d16a"}]}
+{"prompt":"a photo of a hair drier left of a toilet","sources":[{"image_id":194288,"sha256":"52f5a290c5b7953fa8b3ab9f26264980b824035b6e210d52e67f4e345adda450"}]}
+{"prompt":"a photo of a cow left of a stop sign","sources":[{"image_id":580418,"sha256":"2387868faabda108661e76843ac40a74a72f9d4e370a7e52dd31430647e41c7a"}]}
+{"prompt":"a photo of a suitcase above a skis","sources":[{"image_id":153205,"sha256":"1a12a0b2471f4446f3ed067bbfc88a2ba381a25a17711a99a5ccc677eee4e935"}]}
+{"prompt":"a photo of a book above a laptop","sources":[{"image_id":257629,"sha256":"9ba5545c0c702b2444739868fcc17a816f55202faec1790773f27477b204b45a"}]}
+{"prompt":"a photo of a toothbrush below a pizza","sources":[{"image_id":366099,"sha256":"d75b6de8da95f5bba617b6a9f89e99d92f64fafa839327b35ac4013f41cf9a1a","crop_xywh":[0,0,640,360]},{"image_id":8418,"sha256":"3679630e67c1a6b4c9c0722ba006aaf5ff05da485d737c9d10f9deb7da541867","crop_xywh":[0,0,406,426]}]}
+{"prompt":"a photo of a toilet left of a kite","sources":[{"image_id":418893,"sha256":"aa0f27c8e3b8296dd1b3041260caf82e790e021931ea1c7401fcd27cbef9843c","crop_xywh":[0,0,640,480]},{"image_id":125944,"sha256":"8dba648a1bc8755a794c2f13216963497e6ea63be870e167f98445d62901ae7e","crop_xywh":[0,0,480,640]}]}
+{"prompt":"a photo of a tie above a sink","sources":[{"image_id":203119,"sha256":"cd300ff9a6d7cd5ee0073366b4205d9835909e1a29896cb8f0628ad225875b98"}]}
+{"prompt":"a photo of a bird left of a couch","sources":[{"image_id":463618,"sha256":"3eb86005bb553fc3da100c0b383dda98d20c00c1d1bcf426eda6a68dbf7b1576"}]}
+{"prompt":"a photo of a bed right of a sports ball","sources":[{"image_id":35672,"sha256":"3b29d666929d27d7a51d7a94e520558e4d5964a66b962e23397935ea2cfa677d"}]}
+{"prompt":"a photo of an elephant below a surfboard","sources":[{"image_id":198043,"sha256":"7af0fe2bc797e6f8fb8de1f18ed284a8362f09d72a4200fa431109731bf14940","crop_xywh":[0,32,478,608]},{"image_id":123410,"sha256":"b4616d969bd6f711872198012ef3958face1dbb149795a707b9861a242d8fa86","crop_xywh":[0,0,600,399]}]}
+{"prompt":"a photo of a frisbee right of a motorcycle","sources":[{"image_id":455261,"sha256":"4a656672858d729f624d2a4e947e07a4f18d1deaa62b7956b0198dcff30cfb1e","crop_xywh":[0,0,500,334]},{"image_id":60132,"sha256":"c59610c6b12c797ddd4d57b9b61cd38c5e0347fef40ccf63ba5c83796f69be6b","crop_xywh":[0,68,437,445]}]}
+{"prompt":"a photo of a vase above a fire hydrant","sources":[{"image_id":67616,"sha256":"824b722f5251918066fa4e2689167145918aa77cb8094a9fb2f2d70fd85d1ca1"}]}
+{"prompt":"a photo of a zebra left of an elephant","sources":[{"image_id":279208,"sha256":"8f7dcf74931b5a69b4c295ee7acec69e76b467843b8299f8cabc9718bacc2110"}]}
+{"prompt":"a photo of a bench left of a bear","sources":[{"image_id":292435,"sha256":"3ecdbac7d9bf7e970a397dd83fd52e3bc6bafb07b27380be0fbd2e07334773e4"}]}
+{"prompt":"a photo of a donut right of a bench","sources":[{"image_id":513060,"sha256":"9ee9d0b99d795a9da1b205a63013898ac7f176bd8457b5fb44472800393ce05e"}]}
+{"prompt":"a photo of a frisbee below a horse","sources":[{"image_id":345209,"sha256":"e3274073cdbf63da6d2677a77074c1600e71c9e631e2700fe19ed3759b972d9e","crop_xywh":[0,0,585,640]},{"image_id":26371,"sha256":"80019563d3dd6ceda98a3a6e97793cde85c645df496ffaba81194e1763743314","crop_xywh":[0,76,343,299]}]}
+{"prompt":"a photo of a computer keyboard above a snowboard","sources":[{"image_id":304817,"sha256":"c8f4493243e1870c4fd0c0abdb2b739838965da66594e984f276505ae6bc9990","crop_xywh":[0,0,640,480]},{"image_id":578964,"sha256":"b4747b499ad70903a4d53cfcd25e894a957e846e58f93152c84e69e190e17e95","crop_xywh":[0,0,640,428]}]}
+{"prompt":"a photo of a tv below a cow","sources":[{"image_id":180383,"sha256":"a7de7c564d02c8fcb83da53387c06352aa56934386ab4321635f35daa3005658"}]}
+{"prompt":"a photo of an elephant below a horse","sources":[{"image_id":510877,"sha256":"5da3879655180d596367544d1215fd89cf036801e985e9f1f1a08f61387bcaa0","crop_xywh":[0,0,529,640]},{"image_id":234370,"sha256":"b5857a8019650d6aefe5681d6e03c6288ab146aa76eb4d904de74401ec4b7e7b","crop_xywh":[0,0,640,640]}]}
+{"prompt":"a photo of a suitcase left of a banana","sources":[{"image_id":80517,"sha256":"b1d2f648252cd5fa9b2fc4fb02705affb8d23c00c4ef73bc817c9e810d86a8b4"}]}
+{"prompt":"a photo of a train below an airplane","sources":[{"image_id":446113,"sha256":"ea5d8fe253b6be8b29bb7254efb269d5efd4b91adca587de7502d4b2890e74bf"}]}
+{"prompt":"a photo of a cat below a backpack","sources":[{"image_id":506586,"sha256":"e421b8186a54c776a445ef3597e915511c297aa3b7dc132c5a1f6d64956d4e3e"}]}
+{"prompt":"a photo of a backpack below a cake","sources":[{"image_id":134133,"sha256":"ae111b0f4b116d60bbfe7c820439ad7549815f1690d72b5129d231829f916e60"}]}
+{"prompt":"a photo of a sandwich below a knife","sources":[{"image_id":15079,"sha256":"a44d7b20692b108c648ba73018390297bad07d23b8be13dd24bc637bd31534ba"}]}
+{"prompt":"a photo of a bicycle above a parking meter","sources":[{"image_id":326317,"sha256":"8ed3ea819ec6f97f9c4fbb14bdc34fc57c7e4cd0275b11e6e284ec8695517b4e"}]}
+{"prompt":"a photo of a knife right of a suitcase","sources":[{"image_id":68745,"sha256":"df9ecfc995c272186bbcee38514762cc32999740b5ff00133e59ac498424ffa5"}]}
+{"prompt":"a photo of a hot dog above a knife","sources":[{"image_id":139306,"sha256":"db23df20d323f9f678e5e1661707b6b3cca53b11ac79187b33fcfb37e29793bd"}]}
+{"prompt":"a photo of a zebra right of a parking meter","sources":[{"image_id":58089,"sha256":"cbf998740ba9de9a5891d23c14059ece93e2d35e4709a03c96f1a4b2cb7b49e1","crop_xywh":[77,0,423,333]},{"image_id":223174,"sha256":"176c3b8dd224d03de284838af43fd2581563db0b81dd35062f20ed6a27d6be76","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a chair left of a zebra","sources":[{"image_id":366576,"sha256":"11fce54ee47a2f9d9c1de230ad22a393d5cd72f3e6786441e2fdedabec1e3645"}]}
+{"prompt":"a photo of a cow below an airplane","sources":[{"image_id":504101,"sha256":"b3d51fbfaa73bdc41b58289819a14ebb432de9fc8cfdc51e1b0c04d3ef329856"}]}
+{"prompt":"a photo of a cup left of an umbrella","sources":[{"image_id":123704,"sha256":"5619c3a11423a915a83c52311689f14bea9c7df4a7669549d8d41a4f2017042f"}]}
+{"prompt":"a photo of a zebra below a computer keyboard","sources":[{"image_id":158779,"sha256":"6ab8a982c11f01742cb474f2205305c801027a6be8458fbca2df6b25ce982c49","crop_xywh":[0,0,640,427]},{"image_id":451263,"sha256":"064a1c61dd3d02699066bb4aeeccc49d5f89bbfab0a73d3da872776ef8d0250c","crop_xywh":[0,0,640,427]}]}
+{"prompt":"a photo of a zebra below a broccoli","sources":[{"image_id":264540,"sha256":"5b6f872c62968d5a8ea688dd09bca87a5d23a74c837aa144744b4bbc2715059f"}]}
+{"prompt":"a photo of a laptop below a sports ball","sources":[{"image_id":190236,"sha256":"703b3b3f8d8ee32af794427e6271765f22e120387d6c2f994606b120f7cb3e6a"}]}
+{"prompt":"a photo of a truck left of a baseball bat","sources":[{"image_id":444199,"sha256":"42fcf7a2ff1d6875bf907c194136674ae7d88e16bc398490310c908e29b930a8"}]}
+{"prompt":"a photo of a refrigerator above a baseball bat","sources":[{"image_id":391269,"sha256":"420e288b16bd9e26c0500d09e3d5575123e2dd94eb90eb9e8ff2bbba778a0208"}]}
+{"prompt":"a photo of a tv above a baseball bat","sources":[{"image_id":115772,"sha256":"267626eb1a2f3644a8510e4b13d7c815c47852cfa303b02037380a5f01621d4e"}]}
+{"prompt":"a photo of a baseball glove right of a bear","sources":[{"image_id":92839,"sha256":"8cef3815ef0704e21f1c9700db528de5159408edf517831c79b7eedab9a07557","crop_xywh":[0,0,640,517]},{"image_id":407298,"sha256":"4b09a3f5a827a10c3217929a528cc6eef65e9b6db0881da21dbad0dea2eef1cc","crop_xywh":[187,47,453,433]}]}
+{"prompt":"a photo of a refrigerator below a scissors","sources":[{"image_id":139721,"sha256":"115a95ab455399f494313af3bb63d72cb9f88203a608082284b9b90f8d1f3feb"}]}
+{"prompt":"a photo of a dining table above a suitcase","sources":[{"image_id":280761,"sha256":"436adc6f32d3985b4cb670ead5464dce865e3364464ddda5bcc5befc52802935"}]}
+{"prompt":"a photo of a parking meter above a broccoli","sources":[{"image_id":232627,"sha256":"b18a4ce0b2d56571b7494390c037b2a32e31a22cdc3dc56dd286ff5a7649214d","crop_xywh":[0,0,640,480]},{"image_id":361321,"sha256":"4082e84699f7294136ae47dedb1c1906aeefc4c796e3fbdfb7c85fc9963b6c68","crop_xywh":[0,24,427,602]}]}
+{"prompt":"a photo of a frisbee above a truck","sources":[{"image_id":144723,"sha256":"4ea4a6ce0880d30436e7c794fb541870a5397c08534062230fbbfa2e72aa9fed"}]}
+{"prompt":"a photo of a pizza right of a banana","sources":[{"image_id":479448,"sha256":"218870fecd899d2de9d1c572f473b36ee6f82217c6a752e9134d7ee47a0bf92b"}]}
+{"prompt":"a photo of a bus above a boat","sources":[{"image_id":362092,"sha256":"55d135994bf2fc7215c9267bfa1dfb37453d6c4e03f29ca15045f08b13b9fc58"}]}
+{"prompt":"a photo of a cell phone left of a tennis racket","sources":[{"image_id":35279,"sha256":"ad30a4335a65035ef96c5503151ea47370e6f66e65b70a44c26ed1c4d580df95"}]}
+{"prompt":"a photo of a horse right of a broccoli","sources":[{"image_id":15278,"sha256":"7f16701e7994ba6bfffe83abaa9d87b128c0d612e11f014001c51a6fc10ade58","crop_xywh":[0,0,640,480]},{"image_id":30843,"sha256":"b9f68c459e0d080ccd523a081caef51b544ee0541446e4ce7066ba1c4eb73b0b","crop_xywh":[0,0,333,640]}]}
+{"prompt":"a photo of a broccoli above a bottle","sources":[{"image_id":226170,"sha256":"aa5b2ec855eb54a37b4b0808f9e4f655a20c03f88878b4d03695f71448d69bd2"}]}
+{"prompt":"a photo of a vase right of a horse","sources":[{"image_id":530278,"sha256":"f0c987e2a4717f9f2e5f0f0d5d341abb82a2e926e7e6fc9f56d72b654a863bfc"}]}
+{"prompt":"a photo of a bear above a spoon","sources":[{"image_id":352533,"sha256":"6c48b5131ac5d7890c7baecebfa4a5ddc4d3d8e0b251d0c37f2800f4d592c619","crop_xywh":[0,0,640,480]},{"image_id":493067,"sha256":"2b5011a096bd357c33bf8951a8d4cdf650521aac224d987827cd64e0d0057e33","crop_xywh":[0,0,640,425]}]}
+{"prompt":"a photo of a zebra right of a bed","sources":[{"image_id":184401,"sha256":"26744904937b81bfc246db57daece46eeb9da0a0fbaa2f927fa0abc004f054cd","crop_xywh":[0,0,500,333]},{"image_id":115379,"sha256":"35bb3eb54e575bd86a1340629e4193d65495e4e2e14ef86631d06599e2907a3e","crop_xywh":[0,0,500,334]}]}
+{"prompt":"a photo of a cow right of a laptop","sources":[{"image_id":233919,"sha256":"d2dd14e1163156d05b182015454151c8c8c0197d90fd5c8988a260c21e25ce8c","crop_xywh":[0,0,640,426]},{"image_id":412887,"sha256":"932fcc2cd5cfba5a45af33e3530590accfff799088d6555642efc2404a98baaa","crop_xywh":[0,0,483,640]}]}
+{"prompt":"a photo of a bed right of a frisbee","sources":[{"image_id":448236,"sha256":"11a9b8f25976793a0fa7a3cd4e3b8608851a726d2a3d90121739ee1187b51918"}]}
+{"prompt":"a photo of a tie right of a motorcycle","sources":[{"image_id":298225,"sha256":"e687f3982e6a23b8548ad46c742442e33a1fc91b795cb0ced25bed51daed3425"}]}
+{"prompt":"a photo of a laptop right of a tv","sources":[{"image_id":535185,"sha256":"4a75054d118022364c18fbb46a26f533047dc840eec65e29b717f469366d922b"}]}
+{"prompt":"a photo of a cell phone right of a chair","sources":[{"image_id":572210,"sha256":"caf522ea14b426318bb6cdead605a08dc3e5d4bdc6b159c66d6a5eeced8b82d7"}]}
+{"prompt":"a photo of a couch below a potted plant","sources":[{"image_id":106712,"sha256":"907f88d6d29160485126e77d82da44b09556a0be40cc628fc76598d36333deb4"}]}
+{"prompt":"a photo of a clock below a tv","sources":[{"image_id":505243,"sha256":"90803ab58e3d16b9b3b45996c96d2cd5f5e2645f2334002ccbe5b1be56b73929"}]}
+{"prompt":"a photo of a couch below a vase","sources":[{"image_id":571550,"sha256":"27de6823841c107ee8e99796e5d535b4461dc55c0794acc9d8f6d53cad09256a"}]}
+{"prompt":"a photo of a donut below a cat","sources":[{"image_id":380525,"sha256":"294ed11825f7320fba0f6e79b12431f506ae6366310817dd7d5fa35d9fa39b11"}]}
+{"prompt":"a photo of a couch left of a toaster","sources":[{"image_id":543090,"sha256":"bc16819dc708cc1d5faf50661af2bf9320c29ccbec5bf39c633aaa995d3ecd65"}]}
+{"prompt":"a photo of a purple wine glass and a black apple","sources":[{"image_id":360209,"sha256":"03634cb07937c91b1c5ce0356bdd562287a950a2c864c8f0c9d481aabad4a0ed"}]}
+{"prompt":"a photo of a green bus and a purple microwave","sources":[{"image_id":570539,"sha256":"adebfe6c709de875533fe7e9c8b94eb0b71b62f7cc2216e1aef5d21287dcab6f","crop_xywh":[0,0,372,500]},{"image_id":359947,"sha256":"49b5ecbbf99730245dc5b549cb36be96ff2c97c18555e63a0d5e907b2d7e9c17","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a green skis and a brown airplane","sources":[{"image_id":194704,"sha256":"b7c16f3b7f0eab44a598bdf30e1d6904ab7fd75aa53df5b9a857c0ad1f9991a1","crop_xywh":[0,0,640,424]},{"image_id":64629,"sha256":"e32a8da32d22aef9dbc9f5c90ccd0a9ad1c40926007ac7a9acbdc7b14720b8be","crop_xywh":[0,0,640,426]}]}
+{"prompt":"a photo of a yellow computer keyboard and a black sink","sources":[{"image_id":88988,"sha256":"588bcc84f5372ccbd539694942af770c53a6c0dd35a61ab4abc571349779360b"}]}
+{"prompt":"a photo of a pink oven and a green motorcycle","sources":[{"image_id":459749,"sha256":"6b8f56136fdeb4228360905a08df5cda14e8d6075c1fbfaeb75ee88bf67910c1","crop_xywh":[0,0,640,479]},{"image_id":268259,"sha256":"5d77aa83d1ff153e9a558b842151c7964d33d4351f28c867075f0174e38478fa","crop_xywh":[0,0,640,426]}]}
+{"prompt":"a photo of a purple parking meter and a red laptop","sources":[{"image_id":564336,"sha256":"259fb73d152522fb39114a5f861e97a8bebae0c0c4811f37efa233dd276b4d4f"}]}
+{"prompt":"a photo of a yellow skateboard and an orange computer mouse","sources":[{"image_id":481573,"sha256":"4e84dea6549eb1c36daa3e7fa6a454eab6fb5910318c2e9ac1482034fa4ea918","crop_xywh":[0,51,565,588]},{"image_id":61025,"sha256":"6b8e3abe0b5eabbb826f7efe1b2945f23c4bd1528865305e1edfb5fc0667d4d4","crop_xywh":[78,0,471,425]}]}
+{"prompt":"a photo of a red skis and a brown tie","sources":[{"image_id":332067,"sha256":"2f975e440a01c4e093e224e2ab619f403bd0b6dc8494cb43d4ef0ee881c0d27c","crop_xywh":[0,0,585,383]},{"image_id":354507,"sha256":"99aecf0bfc7f48b02cd2c96964c879fae22c37e2455c990aef14d76066a3454a","crop_xywh":[0,0,612,612]}]}
+{"prompt":"a photo of a pink skateboard and a black train","sources":[{"image_id":324872,"sha256":"e1a96bf71c7ba91c65250f086cd982d13ff08337b46db17ecf88505009bfc90a"}]}
+{"prompt":"a photo of a white handbag and a purple bed","sources":[{"image_id":293027,"sha256":"172e1b849c0c3bde26845308469b12ae145404f9ec5b8d5bbb90cb0cdf67a785"}]}
+{"prompt":"a photo of a purple elephant and a brown sports ball","sources":[{"image_id":571219,"sha256":"1b5937731accc6eb9cd404df2a5e2d747c431222db6d7ad33109c7a778aeae76"}]}
+{"prompt":"a photo of a purple dog and a black dining table","sources":[{"image_id":273083,"sha256":"1eb920c44604c9e16d1c62229ac828e36343df58238a50f74c1c5aedb7481656"}]}
+{"prompt":"a photo of a white dining table and a red car","sources":[{"image_id":200365,"sha256":"07e7c9a11f8cdcbdbf9f65d35bda3f188135240023ed5873a8d235958838cf05"}]}
+{"prompt":"a photo of a blue cell phone and a green apple","sources":[{"image_id":216277,"sha256":"a0f22aeeca99a5663c65f7e11f440c37b4b911a41535ed0a3d650face687c202"}]}
+{"prompt":"a photo of a red car and an orange potted plant","sources":[{"image_id":259555,"sha256":"82addf17f56b13ba2f5522b1fb8c9d7d4a087bca06598ddb24122595b26f084f"}]}
+{"prompt":"a photo of a brown carrot and a white potted plant","sources":[{"image_id":144959,"sha256":"1be5bcc6fc971df210f392a147f8545d8730952f30cafefc05b0821cc9ab613e"}]}
+{"prompt":"a photo of a black kite and a green bear","sources":[{"image_id":428658,"sha256":"6eab350a0a47bdd5fd5c07505a99eab0e08550f26eb05d882366c0413af1163b","crop_xywh":[0,0,577,508]},{"image_id":307658,"sha256":"0db1ecf55f6c507c17a500f7948b185ad6f32e8fa7f36c08c495bd590a6f6a32","crop_xywh":[0,0,589,640]}]}
+{"prompt":"a photo of a blue laptop and a brown bear","sources":[{"image_id":577522,"sha256":"8f31d04943c45a62374152ced06b0822ffe64e50f7bc046e88e738e968abe3f4","crop_xywh":[0,0,640,640]},{"image_id":192676,"sha256":"8096ddeea4c3b34a6700b381b9a3ca110d64e9b17788042bb547050f6e9b7a95","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a green teddy bear and a brown kite","sources":[{"image_id":436605,"sha256":"5d711d68e7e37af4a3aef575007ef011076031bb5d7df7a036432ca4988a916e"}]}
+{"prompt":"a photo of a yellow stop sign and a blue potted plant","sources":[{"image_id":547435,"sha256":"456e3b672ebb42b5288504e84e1b48a6f57f2b8b72ad90b0d30b585320556262"}]}
+{"prompt":"a photo of an orange snowboard and a green cat","sources":[{"image_id":446473,"sha256":"c2e70f21e55d3eaff29282f91424ceb309fba0fe319b9facddcb6e6ef7a687a1","crop_xywh":[91,21,499,406]},{"image_id":250924,"sha256":"746e9e80d70a7fa3b735051952e18513c3c48bac4bdcf58edc9f4ac6d8914af7","crop_xywh":[0,0,500,375]}]}
+{"prompt":"a photo of an orange truck and a pink sink","sources":[{"image_id":54133,"sha256":"ce5e9f9e80296780ec59c1b627059004e2bf76c7c927595379253894c6072c7a"}]}
+{"prompt":"a photo of a brown hot dog and a purple pizza","sources":[{"image_id":551129,"sha256":"e65d2b6e2b56283743793afc3111cc2e86668f7576c0a7cebafc43782cb75c66"}]}
+{"prompt":"a photo of a green couch and an orange umbrella","sources":[{"image_id":319350,"sha256":"d4a286290e27c491eeead67f42df184dd15f26c6a3e33a546b1fe3b152d0a026"}]}
+{"prompt":"a photo of a brown bed and a pink cell phone","sources":[{"image_id":469398,"sha256":"e229b7f25c3d0126134390f29b256bb734e346f7d6baa0f0ce2f7ff7440216c1"}]}
+{"prompt":"a photo of a black broccoli and a yellow cake","sources":[{"image_id":133622,"sha256":"394c979da6f917dfe7f689694212894a5e1212ceb6cdde3b1bfd62f54b55d67d"}]}
+{"prompt":"a photo of a red train and a purple bear","sources":[{"image_id":34115,"sha256":"631313c5f8fc08b636df67eac7090ebc5801d340e3912fa12b130b4abb0f8afa","crop_xywh":[0,0,320,480]},{"image_id":298738,"sha256":"40d18e68193a82eecf07bb677405ae4e01bb2cb6e3fa065e953f3a0c00912f0c","crop_xywh":[0,27,427,613]}]}
+{"prompt":"a photo of a purple tennis racket and a black sink","sources":[{"image_id":19592,"sha256":"9aff6e5851f73f03916250f9690b45af36700081be3b900ce201549f2915b98d","crop_xywh":[0,0,640,427]},{"image_id":483447,"sha256":"9b4252c26634e0bff9e5dfea5d8a3d0fec4f954a56f378a020a0d39a6c3c6a09","crop_xywh":[0,0,500,375]}]}
+{"prompt":"a photo of a blue vase and a black banana","sources":[{"image_id":528176,"sha256":"e7c37827546628f380e7aed25cff6622db6ece68e2c8f4a58dc1a93a7c96815e"}]}
+{"prompt":"a photo of a blue clock and a white cup","sources":[{"image_id":13473,"sha256":"d0485ce418ed4523b196fe1138920ef273a3333cc6e3ea35b58ec9c2a0dea55e"}]}
+{"prompt":"a photo of a red umbrella and a blue couch","sources":[{"image_id":576385,"sha256":"7a51e8deb3dac060995ad970ac55737679a808bed686edc9dddf94ed1103b91e"}]}
+{"prompt":"a photo of a white handbag and a red giraffe","sources":[{"image_id":191758,"sha256":"589494a8c88575e86aac4495b807a4db3649d2167bb4c7d7d463ca8d1208501b"}]}
+{"prompt":"a photo of a pink tv remote and a blue airplane","sources":[{"image_id":224004,"sha256":"7a362040ab823395cf2904afc4e77ed0134685d0d3e34e71e1e55710a60da2a8","crop_xywh":[43,0,586,426]},{"image_id":105465,"sha256":"667e4dc8794c30182619a0c3bcd42d3758be9193493db396bc5a92fa687c5971","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a pink handbag and a black scissors","sources":[{"image_id":254167,"sha256":"67f14b755ce1b0794c7eb521a57a9c9e37c53ff1c80578d7a5cee8d03c0bb563"}]}
+{"prompt":"a photo of a brown car and a pink hair drier","sources":[{"image_id":466981,"sha256":"cd7d428e18e4e8a1869c1b623b71b87d1983a35b81b715561ce322d0755ea4e9"}]}
+{"prompt":"a photo of a black bus and a brown cell phone","sources":[{"image_id":245162,"sha256":"1128d7b798e16fa7055c36b62c224a4c9888f1344562542e7a84b114f086e326"}]}
+{"prompt":"a photo of a purple sheep and a pink banana","sources":[{"image_id":367310,"sha256":"29432b4dba04e4cecb2fb0aba7ffa3f1af0e58e55f1f01ba94a23a69fa94c05b"}]}
+{"prompt":"a photo of a blue handbag and a white cell phone","sources":[{"image_id":384335,"sha256":"eb9ee734686139df3b3621584f9f088aef9a0c567f116ec2a6d9493907e29741"}]}
+{"prompt":"a photo of a white pizza and a green umbrella","sources":[{"image_id":212853,"sha256":"f532e66866594b75a0fd266554e350ad75064ee5126ae76e4205cb5309e2cef4"}]}
+{"prompt":"a photo of a white tie and a purple skateboard","sources":[{"image_id":162021,"sha256":"e7f707c22cc3145c211eda7c22b86830e53bd58cf40b31b66eae703f50dd1c9a"}]}
+{"prompt":"a photo of a yellow sports ball and a green boat","sources":[{"image_id":266579,"sha256":"f1df85693830fbc92189b030cca927c04982a0ecf630a0017a348c5039ed3eb2"}]}
+{"prompt":"a photo of a white wine glass and a brown giraffe","sources":[{"image_id":494433,"sha256":"50b9354579274efbad8e5ca0711c849402ffb7d497fb8cfc6c4052eba8bbadfd","crop_xywh":[9,0,598,427]},{"image_id":285957,"sha256":"887b5b694f1cb4f5699de5be916c0d08f86c627a44515d8bc49557e37bbe2ac8","crop_xywh":[0,0,375,500]}]}
+{"prompt":"a photo of a yellow bowl and a white baseball glove","sources":[{"image_id":348263,"sha256":"41ec30cfa2420b6430f9cfee7b2d14e1c775661307b6d308211d0cd16464b694"}]}
+{"prompt":"a photo of an orange microwave and a black spoon","sources":[{"image_id":429366,"sha256":"5007acfca17eb1899bb03767627675dd22551d287264e3cb4c2a19d121eabf2d"}]}
+{"prompt":"a photo of an orange skateboard and a pink bowl","sources":[{"image_id":227882,"sha256":"6625bc42b714d31eb3b8d70eb76f94fdd50bfeb4d72052cabcb4639aba241501"}]}
+{"prompt":"a photo of a blue toilet and a white suitcase","sources":[{"image_id":15918,"sha256":"e9910d8bf1554ccfede809b85fc23df727c9914c0755a7a639102e397723e0ba"}]}
+{"prompt":"a photo of a white boat and an orange hot dog","sources":[{"image_id":135266,"sha256":"ca5e81dc77e81ce0d32b611f404d4fa01ca1bb433176074017d4ef2c360fa36f"}]}
+{"prompt":"a photo of a yellow dining table and a pink dog","sources":[{"image_id":343680,"sha256":"7fdd8606d931ba08eca857b1a73a8399b5b66eecf23a3841ea77c26f37e37f60"}]}
+{"prompt":"a photo of a red cake and a purple chair","sources":[{"image_id":1290,"sha256":"c2c64b6cd080e9d8eabe6fb8377aedd2a3ab6b02f0545cfb8c360a07b945358f"}]}
+{"prompt":"a photo of a blue tie and a pink dining table","sources":[{"image_id":221350,"sha256":"2f6d31a17acd66622800b73f87aa6a9fc0d86728ff6a027319a3ef2e054e0f32"}]}
+{"prompt":"a photo of a blue cow and a black computer keyboard","sources":[{"image_id":189152,"sha256":"260565215479597558cf894611dc61f4c9626c964c737b608b25009a80022910","crop_xywh":[0,0,640,457]},{"image_id":287741,"sha256":"4918809842f4f1593717588b43945baf9a25d0dab4fc2570f30b83cc1e24d77d","crop_xywh":[0,0,640,480]}]}
+{"prompt":"a photo of a yellow pizza and a green oven","sources":[{"image_id":52664,"sha256":"df82a3339648d8034a7333cc0121ec1c870b290e345746ffa5797c51f21b56bd"}]}
+{"prompt":"a photo of a red laptop and a brown car","sources":[{"image_id":403107,"sha256":"fe691a6a607d9c4548261e4b2036fca45bd846c2bf9a02faa60f7a045bba0525"}]}
+{"prompt":"a photo of a purple computer keyboard and a blue scissors","sources":[{"image_id":569272,"sha256":"c8704c61a9e5b1b936eeb42a7b94378036b326157d1e4ddd33e6790f2eb87d00"}]}
+{"prompt":"a photo of a green surfboard and an orange oven","sources":[{"image_id":407614,"sha256":"dd3bddaa96d4d0beb4d8770a77dd76cbd9507f771e9d3c301ef84199ab8c083c"}]}
+{"prompt":"a photo of a yellow parking meter and a pink refrigerator","sources":[{"image_id":271780,"sha256":"5190db5210e6fa9f15d8c3f50313ae3e76cd1d63afa94188a98b4f6f528bb47b","crop_xywh":[0,0,480,640]},{"image_id":182050,"sha256":"449f741754636fd2e76f6247f23040c2c7bc884fdf289004103af179410b7e2b","crop_xywh":[0,0,335,500]}]}
+{"prompt":"a photo of a brown computer mouse and a purple bottle","sources":[{"image_id":276488,"sha256":"3877da794afe9783ecab8ca42b5d5414b4aecff6fb52d54adfc7936fcb74320a"}]}
+{"prompt":"a photo of a red umbrella and a green cow","sources":[{"image_id":184613,"sha256":"b829dedd2d88a9f75d279160b38ca0518e25468e0f7eac3ce0fb36945eeda580"}]}
+{"prompt":"a photo of a red giraffe and a black cell phone","sources":[{"image_id":68650,"sha256":"b839733790fffdbd74582ec535a2adf8f6769d81a8c8cd7f77c34a87fba8e372"}]}
+{"prompt":"a photo of a brown oven and a purple train","sources":[{"image_id":194746,"sha256":"08e39064a965e47d55df33298f53892e1f7dd4f1c1a4715dd73c0d471a8f70b5","crop_xywh":[0,0,500,375]},{"image_id":203483,"sha256":"0aa0fe86115efa77e99561381571a20a4e118b8cc0b815d4e7e0c45c41274315","crop_xywh":[0,0,426,640]}]}
+{"prompt":"a photo of a blue baseball bat and a pink book","sources":[{"image_id":209130,"sha256":"4509f7385bc98faa9d5725b6c11712df06db0e751c73ec6f3f667eee2ec22fd4"}]}
+{"prompt":"a photo of a green cup and a yellow bowl","sources":[{"image_id":114861,"sha256":"e447c41aaf3f8ac9b5cc0aa27eca3e7297b2149361834aa4db5a4cb8a5ad7e86"}]}
+{"prompt":"a photo of a yellow suitcase and a brown bus","sources":[{"image_id":572525,"sha256":"2fc8a76985218b365ccbb369712b0728c23c1b1f98f739224eecf7e2ad0f8f07"}]}
+{"prompt":"a photo of an orange motorcycle and a pink donut","sources":[{"image_id":437099,"sha256":"71d53ca4062b56f81970ac20e4d48443996b098f9c326f42e83cb9e13dc4df0c"}]}
+{"prompt":"a photo of an orange giraffe and a white baseball glove","sources":[{"image_id":79188,"sha256":"c02055fda44d9b96cfa570fd7eded4b53769da9e3c0ff8ca7d4e7ed43300f44a","crop_xywh":[0,0,480,640]},{"image_id":27932,"sha256":"9ab6d8c5a124427d77add9827dc6ad58ce94efb003c34e5e20699acd82f43731","crop_xywh":[1,81,223,223]}]}
+{"prompt":"a photo of an orange handbag and a green carrot","sources":[{"image_id":163852,"sha256":"0372a17b96a270d08ecabcc23b91ee85b0ff6d73e08fb0aa256f3d15ebc5f91e"}]}
+{"prompt":"a photo of a black bottle and a white refrigerator","sources":[{"image_id":302716,"sha256":"5c59638d2e4822c034181be85236600eaf4e35fb4a0c7b03b55d6bd933718a70"}]}
+{"prompt":"a photo of a white dog and a blue potted plant","sources":[{"image_id":108761,"sha256":"c6da2eaa885c81369df8d8ecb56426399da4e490fa6bd593f91a2c869061f103"}]}
+{"prompt":"a photo of an orange handbag and a red car","sources":[{"image_id":302219,"sha256":"7d9094bacdf89dfbbb0bf565dfd3cd1a51234ffb3078081b4e8f75653d41f8da"}]}
+{"prompt":"a photo of a red stop sign and a blue book","sources":[{"image_id":293022,"sha256":"d2e064dc9562eb97658a8305132ee705de264aaa72dd354da24047b31f369459"}]}
+{"prompt":"a photo of a yellow car and an orange toothbrush","sources":[{"image_id":560474,"sha256":"6c04067b47b2bb2cd73f043f845d08d923e42ad8c08c6917ed5602f880b6d1d2"}]}
+{"prompt":"a photo of a black potted plant and a yellow toilet","sources":[{"image_id":428234,"sha256":"69f14ff008c04a84fc96966c55f40c246763bf0e30f0ccc17a31133d1b0eb2b7"}]}
+{"prompt":"a photo of a brown dining table and a white suitcase","sources":[{"image_id":146150,"sha256":"df5093dc02dd78c4b975a3c386d660e4a36f04ec9d74c43e9f751b086d7e6725"}]}
+{"prompt":"a photo of an orange donut and a yellow stop sign","sources":[{"image_id":443602,"sha256":"f7fce5d34fbcaed5a19e9c8a4cca6668c10d2c0b2f70ec6b35f5cbc50ae13c72"}]}
+{"prompt":"a photo of a green suitcase and a blue boat","sources":[{"image_id":445722,"sha256":"db8bb6fad9da7aed50f31a2dd066a63d7dd70f37b1cbec921e8274bd045ab887"}]}
+{"prompt":"a photo of an orange tennis racket and a yellow sports ball","sources":[{"image_id":487266,"sha256":"e32dca6324859cffabecfb18ce3b992cf8e8a06db0ced0886b20a3f91f7fabe2"}]}
+{"prompt":"a photo of a purple computer keyboard and a red chair","sources":[{"image_id":235203,"sha256":"7478f243560bafe53231f3b12114a2d063761f0b2e22fc5bc93faed938be2956"}]}
+{"prompt":"a photo of a purple suitcase and an orange pizza","sources":[{"image_id":535602,"sha256":"5b066089649e779b605ab3fc1484e9794289b228ef7a4cd973a9230c8502efc7"}]}
+{"prompt":"a photo of a white bottle and a blue sheep","sources":[{"image_id":559956,"sha256":"6ab5c1accd150f89bbadf27485c48c15a39088e3f6619a523cb0b6499e460d6d"}]}
+{"prompt":"a photo of a purple backpack and a white umbrella","sources":[{"image_id":436348,"sha256":"053becd671f9c54b8c869e2f8eab1f43676df13533c34f356be92a5fc6a63078"}]}
+{"prompt":"a photo of an orange potted plant and a black spoon","sources":[{"image_id":363431,"sha256":"89a267bb42ea98c87fff278f755dd5a8d5b0c1946780132c9774f58c450ade4d"}]}
+{"prompt":"a photo of a green tennis racket and a black dog","sources":[{"image_id":279331,"sha256":"9ded02e7148e4298d080271689a53290ab39297dca85f69219eae23d397fbdd4"}]}
+{"prompt":"a photo of a yellow handbag and a blue refrigerator","sources":[{"image_id":520124,"sha256":"a60c4b235dc434cb5f83aa7858d0f40e3d5d5390afe7c80eb6a5ee6c5cc84777"}]}
+{"prompt":"a photo of a pink broccoli and a red sink","sources":[{"image_id":452784,"sha256":"1112fba959efa3f56affb54cff3f1127856b812838d98dbe3c67cca1b8e37407"}]}
+{"prompt":"a photo of a red bowl and a pink sink","sources":[{"image_id":167443,"sha256":"cad950dfd67ab79451564e8b4918acbfe7c05d1fcfd80d6356f961719de5916a"}]}
+{"prompt":"a photo of a white toilet and a red apple","sources":[{"image_id":557239,"sha256":"4be278c0baaa40215dbfac38410f5bc77aa9f24f1cede5d04f4b9ecf954fb906","crop_xywh":[0,0,640,479]},{"image_id":6614,"sha256":"5c4214d0503ea4ad699298cdca84ab631496d58d0ccdc4f6bafba9553fe067c6","crop_xywh":[0,0,500,396]}]}
+{"prompt":"a photo of a pink dining table and a black sandwich","sources":[{"image_id":157980,"sha256":"772eae1bf4fd7a68d1602427239ee260933f9daeff9a9bf0a51ec16709801ff6"}]}
+{"prompt":"a photo of a black car and a green parking meter","sources":[{"image_id":428769,"sha256":"72531ffa2d21777954fc78ae6ea15601f1dc825cff2e4d82487eb8fa74ddaa98"}]}
+{"prompt":"a photo of a yellow bird and a black motorcycle","sources":[{"image_id":524361,"sha256":"2311f615d51b79500879e8e30fda5b806034154e94e2da4146d12f579121d50e"}]}
+{"prompt":"a photo of a brown giraffe and a white stop sign","sources":[{"image_id":38709,"sha256":"b704103f2cec05c6e4f358110de71ac0c512ae4a8f1e41d859178156f1ad42a1"}]}
+{"prompt":"a photo of a white banana and a black elephant","sources":[{"image_id":28540,"sha256":"76cc97e3a28c51f488290a2836306fffb63da8ed31fefccc7b12614fa643d02f"}]}
+{"prompt":"a photo of an orange cow and a purple sandwich","sources":[{"image_id":6266,"sha256":"9740d5cf5b2f070bf12d34eb8a1c8d8db2d563f199b514e6647c47f5622014cc","crop_xywh":[0,0,480,640]},{"image_id":274651,"sha256":"f3e434fdd4c8933a6e63f98b47b9bd0d31f329e377e12340b0cbaa55fbe1d2a1","crop_xywh":[0,0,535,357]}]}
+{"prompt":"a photo of a red clock and a black cell phone","sources":[{"image_id":133034,"sha256":"180b5b668fda24b0c1467c6916d1546f0efeb880690c79a34d15c55126dee5b0"}]}
+{"prompt":"a photo of a brown knife and a blue donut","sources":[{"image_id":156637,"sha256":"6ae7f766e6938e5397fee58178aea3869cf2ed2f0a36c15d14947b75b1fb2978"}]}
+{"prompt":"a photo of a red cup and a pink handbag","sources":[{"image_id":351808,"sha256":"f04198515475ce8b98a35f0da8adfec6e23751fa5fa8d6808688bbcaf680a5da"}]}
+{"prompt":"a photo of a yellow bicycle and a red motorcycle","sources":[{"image_id":564132,"sha256":"1c58101930214e57c53922bc3d6971485bc7aa856c4372fef15b46a8985b8fb7"}]}
+{"prompt":"a photo of a red orange and a purple broccoli","sources":[{"image_id":542922,"sha256":"47c50b97e72aa4cbcf4db7b322ca8a0e8b117f1b8b093f6c9e79103ec71f9b46"}]}
+{"prompt":"a photo of an orange traffic light and a white toilet","sources":[{"image_id":279024,"sha256":"a1d8b42d99a21898f90106bde57a8fb99b4ae9d8790f3795f10a56b80510f182"}]}
+{"prompt":"a photo of a green cup and a red pizza","sources":[{"image_id":545039,"sha256":"6c09c2d6db2f9ab7838f9a978f291c3ae97a5260e917e4a128486de97c96d3cb"}]}
+{"prompt":"a photo of a blue pizza and a yellow baseball glove","sources":[{"image_id":74139,"sha256":"1c114bab4197e77defe2184e9e516c723b9ddde1a224459614c48ccabe553c98","crop_xywh":[0,0,640,434]},{"image_id":63104,"sha256":"3d788a58e11a96194dcc8d2f4d441f8184d87311e5967ceb1d680992f2aff380","crop_xywh":[297,226,315,372]}]}
