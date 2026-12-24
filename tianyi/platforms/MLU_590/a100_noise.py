@@ -160,3 +160,16 @@ def initial_noise(shape, *, generator, device, dtype):
     native = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
     noise, _ = normal_noise(generator.initial_seed(), native.numel())
     return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
+
+
+def draw_edit_noise(shape, *, generator, device, dtype, layout=None):
+    """Follow the A100 generator through VAE encoding and denoising."""
+    import torch
+
+    noise, offset = normal_noise(
+        generator.initial_seed(), math.prod(shape), generator.get_offset()
+    )
+    generator.set_offset(offset)
+    # CUDA adds the mean before rounding to the requested dtype, even for -0.
+    noise += 0.0
+    return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
