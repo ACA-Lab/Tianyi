@@ -858,7 +858,7 @@ if __name__ == "__main__":
             "flux2_klein_base_9b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_base_9b_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_background_remove_lora": "/opt/tianyi/imgedit-judge",
-            "klein_object_remove_lora": "/opt/tianyi/imgedit-judge",
+            "klein_object_remove_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_outpaint_lora": "/opt/tianyi/imgedit-judge",
             "qwen_edit_anything2real": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_multiple_angles": "/opt/tianyi/imgedit-judge",

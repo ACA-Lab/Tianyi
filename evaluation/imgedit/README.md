@@ -806,7 +806,10 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_klein_9b_kv_g
 ```
 
 [Klein 4B Object Remove LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_object_remove_lora/README.md)
-uses the 50 original ImgEdit inputs without adding highlights. Generation uses a Lanczos thumbnail within 512 × 512 and the prefix `Remove the highlighted object from the scene`. The judge receives the original image and instruction.
+uses the original 50 images without adding highlights or making thumbnails.
+The BF16 base model runs 28 steps with guidance 5 and LoRA weight 1.1.
+The judge uses the same image processor as A100 (Transformers 4.51.3)
+and scores each edit against the original image and instruction.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_object_remove_lora
