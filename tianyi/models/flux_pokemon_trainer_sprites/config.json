@@ -1,6 +1,5 @@
 {
-  "adapter_name": "index_lora",
-  "adapter_scale": 1.0,
+  "base": "flux_1_dev",
   "lora": {
     "repo_id": "sWizad/pokemon-trainer-sprites-pixelart-flux",
     "revision": "e48ccabd7d42a7903ddaf867d6359f12420fa33f",
@@ -11,6 +10,7 @@
     "width": 1024,
     "height": 1024,
     "num_inference_steps": 28,
-    "guidance_scale": 3.5
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
   }
 }
