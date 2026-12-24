@@ -30,13 +30,13 @@
       "vae/diffusion_pytorch_model.safetensors"
     ]
   },
-  "dtype": "float16",
+  "dtype": "bfloat16",
   "distilled": false,
   "sampling": {
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 52,
+    "guidance_scale": 3.5,
     "generator_device": "cpu",
     "negative_prompt": ""
   }
