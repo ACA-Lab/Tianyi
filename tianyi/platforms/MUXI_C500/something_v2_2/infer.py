@@ -1,94 +1,74 @@
-"""Generate SomethingV2.2 illustrations with two DPM++ 2M Karras passes."""
+"""Generate a SomethingV2.2 image with a second pass in latent space."""
 
-import json
 from pathlib import Path
 
 import torch
-from k_diffusion.external import DiscreteEpsDDPMDenoiser
-from k_diffusion.sampling import get_sigmas_karras, sample_dpmpp_2m
+from diffusers import DPMSolverMultistepScheduler, StableDiffusionImg2ImgPipeline
+from huggingface_hub import hf_hub_download
 from torch.nn.functional import interpolate
 
-from tianyi.models.something_v2_2 import infer
+from tianyi.models.stable_diffusion import load_pipeline
 from tianyi.models.text_to_image import run_cli
-from tianyi.models.textual_inversion import load_embedding
 
 
-def load_pipeline(config):
-    base = Path(infer.__file__).with_name("config.json")
-    pipe = infer.load_pipeline(json.loads(base.read_text()))
-    load_embedding(pipe, config["embedding"], config["sampling"]["negative_prompt"])
-    pipe.vae.float()
+class KarrasScheduler(DPMSolverMultistepScheduler):
+    def set_timesteps(self, num_inference_steps, device=None):
+        # The author's preset discards the penultimate sigma.
+        super().set_timesteps(num_inference_steps + 1, device=device)
+        self.timesteps = self.timesteps[:-1]
+        self.sigmas = torch.cat((self.sigmas[:-2], self.sigmas[-1:]))
+        self.num_inference_steps = num_inference_steps
 
-    def epsilon(x, t, cond):
-        return pipe.unet(x.to(pipe.unet.dtype), t, encoder_hidden_states=cond).sample
 
-    denoiser = DiscreteEpsDDPMDenoiser(
-        epsilon, pipe.scheduler.alphas_cumprod, quantize=False
+def load_model(config):
+    scheduler = KarrasScheduler(**config["scheduler"])
+    pipe = load_pipeline(config, scheduler=scheduler)
+    pipe.load_textual_inversion(
+        hf_hub_download(**config["embedding"]), token="EasyNegative"
     )
-    device = pipe.unet.device
-
-    def schedule(steps):
-        return get_sigmas_karras(
-            steps, denoiser.sigma_min.item(), denoiser.sigma_max.item()
-        )
-
-    steps = config["hires_steps"]
-    total = int(steps / config["denoising_strength"])
-    low = schedule(config["base_steps"])
-    high = schedule(total)[total - steps :]
-    return pipe, denoiser.to(device), low.to(device), high.to(device)
+    return pipe
 
 
-def encode(pipe, prompt, negative_prompt):
-    # WebUI Clip Skip 2 normalizes the penultimate layer on both branches.
-    prompts = pipe.maybe_convert_prompt([prompt, negative_prompt], pipe.tokenizer)
-    tokens = pipe.tokenizer(
-        prompts,
-        padding="max_length",
-        max_length=77,
-        truncation=False,
-        return_tensors="pt",
+def conditioning(pipe, prompt, negative_prompt, clip_skip, seed):
+    device = pipe.device
+    positive, _ = pipe.encode_prompt(prompt, device, 1, False, clip_skip=clip_skip)
+    negative, _ = pipe.encode_prompt(
+        negative_prompt, device, 1, False, clip_skip=clip_skip
     )
-    encoder = pipe.text_encoder
-    hidden = encoder(
-        tokens.input_ids.to(encoder.device), output_hidden_states=True
-    ).hidden_states
-    return encoder.text_model.final_layer_norm(hidden[-2])
+    return {
+        "prompt_embeds": positive,
+        "negative_prompt_embeds": negative,
+        "generator": torch.Generator("cpu").manual_seed(seed),
+    }
 
 
 @torch.inference_mode()
 def generate(
-    model, prompt, *, seed, width, height, hires_scale, guidance_scale, negative_prompt
+    pipe,
+    prompt,
+    *,
+    seed,
+    negative_prompt,
+    clip_skip,
+    hires_scale,
+    hires_steps,
+    hires_strength,
+    **sampling,
 ):
-    pipe, denoise, low, high = model
-    context = encode(pipe, prompt, negative_prompt)
-    base = (height // 8, width // 8)
-    hires = tuple(int(n * 8 * hires_scale) // 8 for n in base)
-
-    def guided(x, sigma):
-        positive, negative = denoise(
-            torch.cat((x, x)), sigma.repeat(2), cond=context
-        ).chunk(2)
-        return negative + (positive - negative) * guidance_scale
-
-    def noise(size):
-        generator = torch.Generator(device="cpu").manual_seed(seed)
-        return torch.randn((1, 4, *size), generator=generator, dtype=torch.float16).to(
-            pipe.unet.device
-        )
-
-    x = sample_dpmpp_2m(guided, noise(base) * low[0], low, disable=True)
-    x = interpolate(x, size=hires, mode="nearest-exact")
-    x = sample_dpmpp_2m(guided, x + noise(hires) * high[0], high, disable=True)
-    latents = x.to(pipe.vae.dtype) / pipe.vae.config.scaling_factor
-    image = pipe.vae.decode(latents, return_dict=False)[0]
-    return pipe.image_processor.postprocess(image, output_type="pil")[0]
+    inputs = conditioning(pipe, prompt, negative_prompt, clip_skip, seed)
+    latents = pipe(**inputs, **sampling, output_type="latent").images
+    size = tuple(round(length * hires_scale) for length in latents.shape[-2:])
+    refine = StableDiffusionImg2ImgPipeline.from_pipe(pipe, torch_dtype=pipe.dtype)
+    return refine(
+        **inputs,
+        image=interpolate(latents, size=size, mode="nearest-exact"),
+        guidance_scale=sampling["guidance_scale"],
+        strength=hires_strength,
+        num_inference_steps=round(hires_steps / hires_strength),
+    ).images[0]
 
 
 if __name__ == "__main__":
     run_cli(
-        load_pipeline,
-        Path(__file__).with_name("config.json"),
-        __doc__,
-        generate=generate,
+        load_model, Path(__file__).with_name("config.json"), __doc__, generate=generate
     )
