@@ -21,7 +21,7 @@ bash tianyi/platforms/MUXI_C500/svdq_int4_flux1_dev/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-with device seeds 42–141. Both platforms use 768 × 768 images, 20 steps,
+with CPU seeds 42–141. The [configuration](config.json) uses 1024 × 1024 images, 50 steps,
 guidance 3.5 and a 512-token limit. The text encoders and VAE run in BF16.
 
 ```sh
