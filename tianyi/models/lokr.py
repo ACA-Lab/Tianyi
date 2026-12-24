@@ -5,7 +5,7 @@ from safetensors import safe_open
 
 
 @torch.no_grad()
-def merge_lokr(transformer, weight, map_name=str):
+def merge_lokr(transformer, weight, map_name=str, *, scale=1.0):
     parameters = dict(transformer.named_parameters())
     with safe_open(weight, framework="pt", device="cpu") as state:
         for key in sorted(state.keys()):
@@ -18,4 +18,4 @@ def merge_lokr(transformer, weight, map_name=str):
                     parameter.device, torch.float32
                 )
                 update = torch.kron(left, right).reshape(parameter.shape)
-                parameter.add_(update.to(parameter.dtype))
+                parameter.add_(update.to(parameter.dtype), alpha=scale)

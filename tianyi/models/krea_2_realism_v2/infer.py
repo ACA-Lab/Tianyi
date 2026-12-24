@@ -18,7 +18,12 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    merge_lokr(pipe.transformer, hf_hub_download(**config["adapter"]), parameter_name)
+    merge_lokr(
+        pipe.transformer,
+        hf_hub_download(**config["adapter"]),
+        parameter_name,
+        scale=config["adapter_scale"],
+    )
     pipe.enable_model_cpu_offload()
     return pipe
 
