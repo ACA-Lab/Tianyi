@@ -1,4 +1,5 @@
 {
+  "base": "flux_1_dev",
   "lora": {
     "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-Children-Simple-Sketch",
     "revision": "e71e7326cd798e27d3db3453c29f7428fc0318f2",
@@ -8,7 +9,10 @@
     "generator_device": "cpu",
     "width": 1024,
     "height": 1024,
-    "num_inference_steps": 28,
-    "guidance_scale": 3.5
-  }
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  },
+  "lora_scale": 1.5,
+  "prompt_prefix": "sketched style,"
 }
