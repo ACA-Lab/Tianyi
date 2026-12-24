@@ -4146,10 +4146,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model neta_lumina_v1
 ### LEGO Minifig XL on MetaX C500
 
 [LEGO Minifig XL](../../tianyi/platforms/MUXI_C500/lego_minifig_xl/README.md)
-uses SDXL Base 1.0 at 512 × 512 with 50 Euler steps, guidance 7.5 and
-CPU seeds 42–141. The same CPU detector scored 57/80 single-object
-and 7/20 two-object images on C500, compared with 55/80 and 8/20 on A100.
-Mean category accuracy was 0.53125 on C500 and 0.54375 on A100.
+uses 50 Euler steps at 1024 × 1024 and guidance 7.5.
+Run the first 100 prompts with CPU seeds 42–141 and score the images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lego_minifig_xl

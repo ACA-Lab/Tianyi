@@ -1,26 +1,27 @@
 # LEGO Minifig XL on MetaX C500
 
-[LEGO Minifig XL](https://huggingface.co/nerijs/lego-minifig-xl) turns
-text descriptions into toy minifigures. The runner downloads the LoRA and
-[SDXL Base 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0).
-It uses the A100 settings of 512 × 512 pixels, LoRA weight 1.0, FP16, 50 Euler
-steps, guidance 7.5 and a CPU noise generator.
+[LEGO Minifig XL](https://huggingface.co/nerijs/lego-minifig-xl/tree/bcc956d2e32379f9990305bb6f3c4ac7e6de0916) is an SDXL LoRA that turns the subject into a plastic minifigure.
+The runner prepends `lego minifig of` to the prompt and sets the LoRA strength to 0.8.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to the assigned render node. Run from the repository root.
+Follow the [C500 setup](../README.md#setup). The first run downloads the
+model and [SDXL base files](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)
+from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/lego_minifig_xl/run.sh \
-    --prompt 'lego minifig of a samurai' --seed 42 --output /outputs/lego_minifig_xl/samurai.png
+  --prompt 'a botanist holding a fern' --seed 42 --output /outputs/example.png
 ```
+
+Sampling uses 50 Euler steps at 1024 × 1024 with guidance 7.5.
+The text encoders and UNet use FP16 and the VAE decodes in FP32.
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval) runs the first 100 prompts unchanged
-at 512 × 512 and scores the results on CPU. The paired evaluation gave a
-mean category accuracy of 0.53125 on C500 and 0.54375 on A100.
+[GenEval](../../../../evaluation/geneval/README.md) generates one image per
+prompt for the first 100 prompts with CPU seeds 42–141. The CPU detector
+scores the images and reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lego_minifig_xl
