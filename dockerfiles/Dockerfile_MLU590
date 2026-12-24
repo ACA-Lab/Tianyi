@@ -7862,3 +7862,19 @@ RUN root=/opt/tianyi/zenctrl \
     && echo "cd3330bef01a4e2edb00ba201530b6fce29d92d6c5a750e6f73dd0f2cf4bf5f3  /tmp/zenctrl.tgz" | sha256sum -c - \
     && tar xzf /tmp/zenctrl.tgz -C "$root" --strip-components=1 "ZenCtrl-$ZENCTRL_REVISION/LICENSE" "ZenCtrl-$ZENCTRL_REVISION/flux" \
     && rm /tmp/zenctrl.tgz
+
+ARG HUNYUAN3D1_REVISION=454284503670312d4e06f6251c9be2f9f6d0fae7
+RUN --mount=type=bind,source=hunyuan3d1-inference.patch,target=/tmp/hunyuan3d1-inference.patch \
+    --mount=type=bind,source=hunyuan3d1_MLU590.patch,target=/tmp/hunyuan3d1_MLU590.patch \
+    root=/opt/tianyi/hunyuan3d1 \
+    && source="Hunyuan3D-1-$HUNYUAN3D1_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent/Hunyuan3D-1/tar.gz/$HUNYUAN3D1_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/infer" "$source/mvd" "$source/svrm" \
+            "$source/LICENSE.txt" "$source/Notice" \
+    && printf '\n%s\n' 'Tencent Hunyuan is licensed under the Tencent Hunyuan Non-Commercial License Agreement, Copyright © 2024 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.' >> "$root/Notice" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1_MLU590.patch \
+    && printf '%s\n' 'import sys' 'sys.modules["deepspeed"] = None' > "$root/sitecustomize.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        jaxtyping==0.2.31 typeguard==2.13.3 PyMCubes==0.1.6 scipy==1.15.3 scikit-image==0.25.2

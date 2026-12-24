@@ -366,6 +366,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/magihuman-fp8/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --hunyuan3d1)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,size=1g -e TRITON_CACHE_DIR=/triton-cache
+            -e HOME=/hf-cache -e U2NET_HOME=/hf-cache/u2net -e NUMBA_CACHE_DIR=/tmp/numba
+            -e PYTHONPATH=/opt/tianyi/hunyuan3d1:/opt/tianyi/hunyuan3d1/deps:/opt/tianyi/hi3d/deps:/opt/tianyi/shaper/deps:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --zenctrl)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

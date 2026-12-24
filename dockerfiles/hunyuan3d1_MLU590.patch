@@ -1,0 +1,86 @@
+--- a/svrm/ldm/models/svrm.py
++++ b/svrm/ldm/models/svrm.py
+@@ -41 +40,0 @@
+-    import xatlas
+@@ -70 +68,0 @@
+-from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
+@@ -76,0 +75 @@
++    import xatlas
+@@ -141,0 +141 @@
++        self.device = next(self.parameters()).device
+@@ -165 +165 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -168 +168 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -201,7 +201,3 @@
+-            mesh = Mesh(
+-                v_pos = torch.from_numpy(np.asarray(mesh.vertices)).to(self.device),
+-                t_pos_idx = torch.from_numpy(np.asarray(mesh.triangles)).to(self.device),
+-                v_rgb = torch.from_numpy(np.asarray(mesh.vertex_colors)).to(self.device)
+-            )
+-            vtx_refine = mesh.v_pos.cpu().numpy()
+-            faces_refine = mesh.t_pos_idx.cpu().numpy()
++            # Keep Open3D coordinates on the host. MLU would narrow them to FP32.
++            vtx_refine = np.asarray(mesh.vertices)
++            faces_refine = np.asarray(mesh.triangles)
+@@ -242,0 +239 @@
++        from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
+--- a/svrm/ldm/modules/attention.py
++++ b/svrm/ldm/modules/attention.py
+@@ -9,11 +9,4 @@
+-FLASH_IS_AVAILABLE = XFORMERS_IS_AVAILBLE = False
+-try:
+-    from flash_attn import flash_attn_qkvpacked_func, flash_attn_func
+-    FLASH_IS_AVAILABLE = True
+-except:
+-    try:
+-        import xformers
+-        import xformers.ops
+-        XFORMERS_IS_AVAILBLE = True
+-    except:
+-        pass
++import xformers.ops
++
++FLASH_IS_AVAILABLE = False
++XFORMERS_IS_AVAILBLE = True
+--- a/svrm/predictor.py
++++ b/svrm/predictor.py
+@@ -61 +61 @@
+-        weights = load_file("./weights/svrm/svrm.safetensors")
++        weights = load_file(ckpt_path)
+@@ -144 +144 @@
+-        with torch.cuda.amp.autocast():
++        with torch.autocast("mlu", dtype=torch.float16):
+--- a/infer/utils.py
++++ b/infer/utils.py
+@@ -31 +30,0 @@
+-from torch.cuda.amp import autocast, GradScaler
+@@ -43,0 +43 @@
++    torch.mlu.manual_seed_all(seed)
+@@ -74 +74 @@
+-        with autocast():
++        with torch.autocast("mlu", dtype=torch.float16):
+--- a/infer/image_to_views.py
++++ b/infer/image_to_views.py
+@@ -82 +82 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -87 +87 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -99 +99 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/infer/views_to_mesh.py
++++ b/infer/views_to_mesh.py
+@@ -68 +68 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -73 +73 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -115 +115 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
