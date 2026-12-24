@@ -3,7 +3,7 @@
     "repo_id": "Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro",
     "revision": "b8f5aa82147723080efc9221f4fa5cc030dd38c4"
   },
-  "geneval_references": "coco_val2014.jsonl",
+  "geneval_references": "coco_val2014_553.jsonl",
   "geneval_request_overrides": {
     "0": {"offload": "sequential"},
     "1": {"offload": "sequential"},
