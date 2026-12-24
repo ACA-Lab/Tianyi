@@ -4,7 +4,7 @@
 
 ## Inference
 
-The first run downloads the checkpoint from Hugging Face. The [shared settings](../../../models/allegro/config.json) enable caption cleaning and use 100 Euler ancestral steps at guidance 7.5.
+The first run downloads the checkpoint from Hugging Face. The [shared settings](../../../models/allegro/config.json) keep the prompt unchanged and use 100 Euler ancestral steps at guidance 7.5.
 
 ```sh
 bash tianyi/platforms/MLU_590/allegro/run.sh --prompt "a person swimming in ocean" --seed 42 --output /outputs/allegro/swimmer.mp4
