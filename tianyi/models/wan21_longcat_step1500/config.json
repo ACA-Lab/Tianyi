@@ -1,13 +1,13 @@
 {
   "generator_device": "cpu",
-  "fps": 8,
+  "fps": 16,
   "sampling": {
     "height": 480,
     "width": 832,
-    "num_frames": 17,
+    "num_frames": 81,
     "negative_prompt": "blurry, distorted, low quality",
     "guidance_scale": 4.5,
-    "num_inference_steps": 16,
+    "num_inference_steps": 50,
     "output_type": "np"
   },
   "base": {
