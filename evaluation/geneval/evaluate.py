@@ -140,11 +140,12 @@ def generate(model, directory, prompts, config, env, fixed_reference, prompt_suf
     )
 
 
-def score(directory, prompts, env):
+def score(directory, prompts, env, *, device="cuda"):
+    profile = "a100-cu117-eval-cpu" if device == "cpu" else "a100-cu117-eval"
     subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
-            "a100-cu117-eval",
+            profile,
             "python",
             "-m",
             "evaluation.geneval._detect",
@@ -185,7 +186,7 @@ def evaluate(
         generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix)
     if generate_only:
         return None
-    return score(directory, prompts, env)
+    return score(directory, prompts, env, device=config.get("geneval_device", "cuda"))
 
 
 def main():

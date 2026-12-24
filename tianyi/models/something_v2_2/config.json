@@ -20,17 +20,10 @@
     "beta_start": 0.00085,
     "beta_end": 0.012,
     "beta_schedule": "scaled_linear",
-    "trained_betas": null,
-    "clip_sample": false,
-    "set_alpha_to_one": false,
-    "steps_offset": 1,
     "prediction_type": "epsilon",
-    "thresholding": false,
-    "dynamic_thresholding_ratio": 0.995,
-    "clip_sample_range": 1.0,
-    "sample_max_value": 1.0,
-    "timestep_spacing": "leading",
-    "rescale_betas_zero_snr": false
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
   },
   "load_options": {
     "use_safetensors": false,
@@ -38,12 +31,21 @@
     "feature_extractor": null
   },
   "sampling": {
-    "negative_prompt": "",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "num_images_per_prompt": 1,
-    "generator_device": "cpu"
-  }
+    "width": 456,
+    "height": 592,
+    "num_inference_steps": 20,
+    "guidance_scale": 7,
+    "negative_prompt": "EasyNegative",
+    "clip_skip": 1,
+    "hires_scale": 1.65,
+    "hires_steps": 12,
+    "hires_strength": 0.53
+  },
+  "embedding": {
+    "repo_id": "gsdf/EasyNegative",
+    "repo_type": "dataset",
+    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+    "filename": "EasyNegative.safetensors"
+  },
+  "geneval_device": "cpu"
 }

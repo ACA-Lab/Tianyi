@@ -109,6 +109,7 @@ case "$profile" in
         ;;
     a100-cu117-eval) profile=a100-cu117 ;;
     a100-cu117-eval-cpu)
+        runtime_env=(-e TIANYI_GENEVAL_DEVICE=cpu -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         profile=a100-cu117
         use_gpu=false
         ;;

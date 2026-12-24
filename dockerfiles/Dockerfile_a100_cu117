@@ -19,6 +19,8 @@ COPY evaluator-sources.env /opt/tianyi/evaluator-sources.env
 RUN . /opt/tianyi/evaluator-sources.env \
     && curl -fsSL "https://codeload.github.com/djghosh13/geneval/tar.gz/${GENEVAL_COMMIT}" -o /tmp/geneval.tar.gz \
     && mkdir /opt/geneval && tar -xzf /tmp/geneval.tar.gz --strip-components=1 -C /opt/geneval \
+    && sed -i 's/^assert DEVICE == "cuda"$/assert DEVICE == os.environ.get("TIANYI_GENEVAL_DEVICE", "cuda")/' \
+        /opt/geneval/evaluation/evaluate_images.py \
     && rm /tmp/geneval.tar.gz
 
 # GenEval and VBench inherit this single copy of the CUDA 11.7 PyTorch libraries.
