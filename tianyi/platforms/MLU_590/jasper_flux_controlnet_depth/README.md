@@ -14,16 +14,18 @@ bash tianyi/platforms/MLU_590/jasper_flux_controlnet_depth/run.sh \
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) uses 93 COCO photos and seven composites. To reproduce the benchmark, run the following command once on A100 and share `$HF_HOME/tianyi/midas-dpt` with the MLU host. Skip this step if the depth maps are already cached.
+Each sample uses 28 steps at 512 × 512, guidance 3.5 and control strength 0.6.
+GenEval uses [100 COCO references](../../../../evaluation/geneval/coco_val2014_553.jsonl) with seeds 42–141.
+On A100, use the `MLU_590` branch to generate the depth maps once. Share `$HF_HOME/tianyi/midas-dpt` with the MLU host.
 
-```sh
-bash scripts/run_a100.sh a100-cu124-py310 python3 -m evaluation.geneval.prepare_midas
+```bash
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m evaluation.geneval.prepare_midas --model jasper_flux_controlnet_depth
 ```
 
-Run on MLU590 with the [same settings](../../../models/jasper_flux_controlnet_depth/config.json) as A100. Each prompt uses 20 steps at 512 × 512, guidance 3.5 and control strength 0.6.
+Run on MLU590 with the same cache.
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model jasper_flux_controlnet_depth
 ```
 
-The MLU run passed 72 of 80 single-object prompts and 14 of 20 two-object prompts. Mean category accuracy was 0.80000 on MLU590 and 0.80625 on A100.
+Add `--full` to both commands to evaluate all 553 prompts.
