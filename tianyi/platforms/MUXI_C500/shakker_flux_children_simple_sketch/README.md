@@ -24,15 +24,13 @@ moving to C500. It uses 24 FlowMatch Euler steps and guidance 3.5 at
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) uses 553 prompts with
-CPU seeds 42–594. Only the generation prompt receives the style prefix.
+[GenEval](../../../../evaluation/geneval/README.md#shakker-flux-children-simple-sketch-on-metax-c500)
+uses the first 100 prompts with CPU seeds 42–141. Only the generation
+prompt receives the style prefix.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_children_simple_sketch --full
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_children_simple_sketch
 ```
 
-Images and scores go to `outputs/shakker_flux_children_simple_sketch/geneval553_muxic500/`.
-Add `--score-only` to score an existing run.
-
-For the 553-image comparison, use the same BF16 configuration on A100
-and score both sets with the A100 detector. See the [paired GenEval commands](../../../../evaluation/geneval/README.md#shakker-flux-children-simple-sketch-on-metax-c500).
+Images and scores go to `outputs/shakker_flux_children_simple_sketch/geneval100_muxic500/`.
+Use `--score-only` to rescore existing images or `--full` for all 553 prompts.
