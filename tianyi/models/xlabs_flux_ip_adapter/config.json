@@ -9,7 +9,7 @@
     "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
   },
   "projection_tokens": 4,
-  "geneval_references": "coco_val2014.jsonl",
+  "geneval_references": "coco_val2014_553.jsonl",
   "sampling": {
     "width": 512,
     "height": 512,
