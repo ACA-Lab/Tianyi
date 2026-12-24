@@ -6,12 +6,11 @@
     "filename": "Flux_1_Dev_LoRA_AestheticAnime.safetensors"
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 3.5,
-    "num_images_per_prompt": 1,
     "max_sequence_length": 256
   }
 }

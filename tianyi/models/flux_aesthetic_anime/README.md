@@ -1,13 +1,27 @@
-# FLUX Aesthetic Anime LoRA
+# FLUX Aesthetic Anime
 
-Apply the Aesthetic Anime LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/dataautogpt3/FLUX-AestheticAnime/tree/ba98f43cf0059dc67ce2b1a7e718458bd74b9513) · [Sampling settings](config.json)
+This LoRA gives FLUX.1-dev images an anime illustration style. It runs at
+strength 1.0 and takes a plain prompt without a trigger word.
 
-```sh
-bash tianyi/models/flux_aesthetic_anime/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_aesthetic_anime/bench.png
+## Inference
+
+The launcher fetches FLUX.1-dev from ModelScope and the [LoRA](https://huggingface.co/dataautogpt3/FLUX-AestheticAnime/tree/ba98f43cf0059dc67ce2b1a7e718458bd74b9513)
+from Hugging Face. It generates a 512 × 512 image in BF16 with 20 steps,
+guidance 3.5 and a maximum text length of 256 tokens.
+
+```bash
+bash tianyi/models/flux_aesthetic_anime/run.sh \
+    --prompt 'a hilltop town under pink evening clouds' --seed 42 --output /outputs/flux_aesthetic_anime.png
 ```
 
-GenEval accepted 77/80 single-object images and 13/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.80625**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts and seeds
+42–141 with a CPU generator. For the paired comparison, add `--generate-only`
+and score both image sets with the same MLU590 detector. On the MLU_590
+branch, pass `--score-only outputs/flux_aesthetic_anime/geneval100` to
+`python3 evaluation/geneval/evaluate_MLU590.py --model flux_aesthetic_anime`.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model flux_aesthetic_anime
 ```
