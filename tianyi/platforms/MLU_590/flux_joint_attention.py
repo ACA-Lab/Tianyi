@@ -97,7 +97,12 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="author"
     )
     pipe.set_adapters(["author"], adapter_weights=[config["adapter_scale"]])
-    return pipe.to("mlu:0")
+    pipe.to("mlu:0")
+    if config.get("fuse_lora"):
+        # Merge on the card to keep the adapter delta in BF16.
+        pipe.fuse_lora()
+        pipe.unload_lora_weights()
+    return pipe
 
 
 def run(config, description, *, fuse_scale=False):
