@@ -21,10 +21,10 @@ bash tianyi/platforms/MLU_590/kolors_ip_adapter_plus_author/run.sh \
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md#mlu590) pairs each of its first 100 prompts
-with the same [portrait](https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg), using seeds 42–141. The batch
+[GenEval](../../../../evaluation/geneval/README.md#mlu590) pairs all 553 prompts
+with the same [portrait](https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg), using seeds 42–594. The batch
 downloads and verifies the reference automatically.
 
 ```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model kolors_ip_adapter_plus_author
+python3 evaluation/geneval/evaluate_MLU590.py --model kolors_ip_adapter_plus_author --full
 ```
