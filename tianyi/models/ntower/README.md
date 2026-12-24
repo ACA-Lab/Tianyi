@@ -1,13 +1,27 @@
-# Namsan Tower LoRA
+# Namsan Tower for FLUX
 
-Generate images with the Namsan Tower LoRA on FLUX.1-dev. The launcher downloads the LoRA from Hugging Face and the BF16 base from ModelScope. Inference uses one A100 with CPU offload. [LoRA and license](https://huggingface.co/seawolf2357/ntower/tree/286feaf49a72bb784f3c5889aa56439aff248474) · [Base weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files?Revision=7a2a78fe44f3a51c8ab95f1b6de4de8148def560)
+This LoRA depicts N Seoul Tower and its surroundings on Namsan. The
+launcher adds `namsan tower` at the end of each prompt and uses strength 1.0.
 
-```sh
-bash tianyi/models/ntower/run.sh --prompt 'namsan tower over Seoul at dusk' --output /outputs/ntower/seoul.png
+## Inference
+
+The launcher fetches FLUX.1-dev from ModelScope and the [LoRA](https://huggingface.co/seawolf2357/ntower/tree/286feaf49a72bb784f3c5889aa56439aff248474)
+from Hugging Face. It generates a 512 × 512 image in BF16 with 20 steps,
+guidance 3.5 and a maximum text length of 256 tokens.
+
+```bash
+bash tianyi/models/ntower/run.sh \
+    --prompt 'a night view of Seoul from a wooded hillside' --seed 42 --output /outputs/ntower.png
 ```
 
-```sh
+## Evaluation
+
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts and seeds
+42–141 with a CPU generator. For the paired comparison, add `--generate-only`
+and score both image sets with the same MLU590 detector. On the MLU_590
+branch, pass `--score-only outputs/ntower/geneval100` to
+`python3 evaluation/geneval/evaluate_MLU590.py --model ntower`.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model ntower
 ```
-
-The archived A100 run scored **0.86875** on the first 100 GenEval prompts. It generated 512 × 512 images with 20 denoising steps, guidance 3.5, and CUDA seeds 42–141. The frozen prompts omit the trigger phrase, so the benchmark measures prompt adherence. [GenEval protocol](../../../evaluation/geneval/README.md)
