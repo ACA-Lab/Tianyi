@@ -5,10 +5,13 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import imageio_ffmpeg
+import torch
+from torchvision.models import inception_v3
 from torchvision.transforms import CenterCrop, Compose, Normalize, Resize, ToTensor
 
 from evaluation.dimensionx_neu3d.evaluate import PROTOCOL
-from evaluation.inception_kid import features, kid, load_model
+from evaluation.inception_kid import features, kid
 
 
 def score(root):
@@ -23,7 +26,16 @@ def score(root):
             Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
     )
-    model = load_model()
+    state = torch.hub.load_state_dict_from_url(
+        "https://download.pytorch.org/models/inception_v3_google-1a9a5a14.pth",
+        map_location="cpu",
+        check_hash=True,
+        weights_only=True,
+    )
+    model = inception_v3(weights=None, init_weights=False)
+    model.load_state_dict(state)
+    model.fc = torch.nn.Identity()
+    model.eval().cuda()
     refs = features(
         model, transform, [root / "inputs" / name for name in config["references"]]
     )
@@ -31,7 +43,7 @@ def score(root):
         frames = Path(directory)
         subprocess.run(
             [
-                "ffmpeg",
+                imageio_ffmpeg.get_ffmpeg_exe(),
                 "-v",
                 "error",
                 "-y",
