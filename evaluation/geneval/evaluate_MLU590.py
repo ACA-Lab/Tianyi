@@ -47,7 +47,7 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
         raise ValueError(f"Expected {count} GenEval prompts, found {len(prompts)}")
 
     fixture = config.get("geneval_references")
-    if fixture and count == 553:
+    if fixture and count == 553 and fixture != "coco_val2014_553.jsonl":
         raise ValueError("The COCO reference set only covers 100 GenEval prompts")
     write_requests(
         directory,

@@ -18,3 +18,5 @@ GenEval fetches the COCO val2014 photos for [100 prompts](../../../../evaluation
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model ip_composition_adapter_sdxl
 ```
+
+Add `--full` to evaluate all 553 prompts.
