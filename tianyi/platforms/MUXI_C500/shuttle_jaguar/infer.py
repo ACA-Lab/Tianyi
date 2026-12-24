@@ -1,9 +1,9 @@
-"""Generate images with Shuttle Jaguar on three MetaX C500 cards."""
+"""Generate images with Shuttle Jaguar in four steps on MetaX C500."""
 
-import sys
-from runpy import run_module
+from pathlib import Path
+
+from tianyi.models.flux_checkpoint import load_pipeline
+from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
-    # The MACA FlashAttention extension lacks the backward operator Diffusers imports.
-    sys.modules["flash_attn"] = None
-    run_module("tianyi.models.shuttle_jaguar.infer", run_name="__main__")
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

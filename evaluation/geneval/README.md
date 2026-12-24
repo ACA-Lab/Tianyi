@@ -5409,8 +5409,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model graphic_novel_illustrati
 ### Shuttle Jaguar on MetaX C500
 
 [Shuttle Jaguar](../../tianyi/platforms/MUXI_C500/shuttle_jaguar/README.md)
-uses three C500 cards to generate the first 100 images with CPU seeds 42–141.
-Each 512 × 512 image takes 50 steps with guidance 7.5. GenEval scores the
+generates the first 100 images with CPU seeds 42–141. Each 1024 × 1024
+image takes four steps in BF16 with guidance 3.5. GenEval scores the
 80 single-object and 20 two-object prompts on CPU and averages their accuracies.
 
 ```sh
