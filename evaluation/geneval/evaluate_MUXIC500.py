@@ -680,6 +680,7 @@ def main():
             "rsq_qwen_image",
             "sammod",
             "sana_1600m_512",
+            "sana_1600m_1024",
             "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
             "sd_3_5_medium_turbo",

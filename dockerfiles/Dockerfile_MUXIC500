@@ -81,6 +81,13 @@ RUN export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
     && mxcc -x maca -offload-arch xcore1000 --maca-path=/opt/maca -O3 -fPIC -shared \
         -Xclang -ffp-contract=off /tmp/photomaker.cpp -o /tmp/operators.so
 
+FROM llama_metax_build AS sana_1024_build
+
+COPY sana-muxic500.cpp /tmp/sana.cpp
+RUN export MACA_PATH=/opt/maca PATH="/opt/maca/mxgpu_llvm/bin:$PATH" \
+    && mxcc -x maca -offload-arch xcore1000 --maca-path=/opt/maca -O3 -fPIC -shared \
+        -Xclang -ffp-contract=off /tmp/sana.cpp -L/opt/maca/lib -lmcruntime -o /tmp/sana.so
+
 FROM llama_metax_build AS i1_build
 
 COPY i1-muxic500.cpp /tmp/i1.cpp
@@ -6262,6 +6269,7 @@ RUN root=/opt/tianyi/animegamer \
         webdataset==0.2.100 portalocker==2.10.1 iopath==0.1.10 imageio-ffmpeg==0.8.2 \
     && rm /tmp/animegamer-inference.patch /tmp/animegamer-muxic500.patch
 
+COPY --from=sana_1024_build /tmp/sana.so /opt/tianyi/sana-1024/ops.so
 COPY --from=i1_build /tmp/ops.so /opt/tianyi/i1/ops.so
 COPY i1-muxic500.patch /tmp/
 RUN --mount=type=bind,source=model-sources.env,target=/tmp/i1-sources.env \

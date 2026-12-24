@@ -5924,3 +5924,13 @@ appends ` president_PJH` to each of the first 100 prompts and generates
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_pjh
 ```
+
+### SANA-1600M 1024px on C500
+
+Prepare the [SANA rounding tables](../../tianyi/platforms/MUXI_C500/sana_1600m_1024/README.md)
+before running the first 100 prompts. The sampler uses 20 steps, guidance 4.5
+and seeds 42–141. The detector runs on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_1600m_1024
+```
