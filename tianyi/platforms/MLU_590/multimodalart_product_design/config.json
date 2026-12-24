@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "multimodalart/product-design",
+    "revision": "020c805db2cce8dff8d3698a034f85664ffc57fe",
+    "filename": "product-design.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  },
+  "prompt_suffix": " product designed by prdsgn"
+}
