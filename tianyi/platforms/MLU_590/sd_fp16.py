@@ -1,5 +1,7 @@
 """Preserve FP16 rounding in SD convolutions and batched CLIP projections."""
 
+from types import MethodType
+
 import torch
 
 from tianyi.platforms.MLU_590.wan13b_causvid_musubi.ops import project
@@ -19,8 +21,12 @@ def linear(layer, inputs):
 
 
 def separate_linear_bias(model):
-    from types import MethodType
-
     for layer in model.modules():
         if type(layer) is torch.nn.Linear and layer.bias is not None:
             layer.forward = MethodType(linear, layer)
+
+
+def separate_convolution_bias(model):
+    for layer in model.modules():
+        if type(layer) is torch.nn.Conv2d and layer.bias is not None:
+            layer.forward = MethodType(convolution, layer)
