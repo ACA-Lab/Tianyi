@@ -1501,7 +1501,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_anime_v52
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxs_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdvn_flux_dev_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seek_art_mega
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pola_photo_flux
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model postercraft_v1_rl
@@ -5675,6 +5674,17 @@ detector uses the original GenEval metadata on both platforms.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model microscopic_diffusion
+```
+
+## Segmind Vega on C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/segmind_vega/README.md#inference).
+The evaluator runs the first 100 prompts at 512 × 512 with CPU seeds 42–141,
+50 Euler steps and guidance 7.5. The overall score is the mean of the
+accuracies for 80 single-object and 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega
 ```
 
 ## Juggernaut XL Lightning on C500
