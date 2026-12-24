@@ -42,7 +42,7 @@
     "num_images_per_prompt": 1,
     "enable_cfg_renorm": true,
     "cfg_renorm_min": 0.0,
-    "enable_prompt_rewrite": false,
+    "enable_prompt_rewrite": true,
     "generator_device": "cpu"
   }
 }

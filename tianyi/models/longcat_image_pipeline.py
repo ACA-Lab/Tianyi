@@ -1,4 +1,4 @@
-"""Load the LongCat-Image family with A100 model CPU offload."""
+"""Load the LongCat-Image family on an A100."""
 
 import torch
 from diffusers import LongCatImageEditPipeline, LongCatImagePipeline
@@ -8,13 +8,15 @@ from PIL import Image
 from tianyi.models.diffusers_img2img import sample_image
 
 
-def load_pipeline(config, pipeline_class=LongCatImagePipeline):
+def load_pipeline(config, pipeline_class=LongCatImagePipeline, *, device=None):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     pipe = pipeline_class.from_pretrained(
         snapshot, torch_dtype=torch.bfloat16, local_files_only=True
     )
+    if device is not None:
+        return pipe.to(device)
     pipe.enable_model_cpu_offload(gpu_id=0)
     return pipe
 

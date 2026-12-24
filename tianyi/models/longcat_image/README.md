@@ -1,13 +1,34 @@
-# LongCat-Image
+# LongCat-Image on A100
 
-The archived A100 run used the LongCat-Image transformer, Qwen2.5-VL encoder, tokenizer, processor and VAE from this release. It generated 1344 × 768 images in BF16 with model CPU offload, 50 flow-matching Euler steps, guidance scale 4 and a CPU random generator. CFG renormalization was enabled and each GenEval prompt was used verbatim. [Model release](https://huggingface.co/meituan-longcat/LongCat-Image/tree/d2ea50b79a930074c37b9b97ce45e3b2ea8cf4d8) · [Generation settings](config.json)
+[LongCat-Image](https://huggingface.co/meituan-longcat/LongCat-Image)
+rewrites each prompt before generating a 1344 × 768 image. The text
+encoder, transformer and VAE stay on one A100 in BF16. Sampling uses
+50 flow-matching Euler steps, guidance 4 and CFG renormalization.
+
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
+The first run downloads the checkpoint pinned in [config.json](config.json).
 
 ```bash
-bash tianyi/models/longcat_image/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/longcat_image/bench.png
+bash tianyi/models/longcat_image/run.sh --prompt 'a wooden bench under a cherry tree' \
+    --seed 42 --output /outputs/longcat_image.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.95**, with 80 of 80 single-object prompts and 18 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and
+seeds 42–141. Scoring uses the original prompts.
 
 ```bash
 python3 evaluation/geneval/evaluate.py --model longcat_image
+```
+
+For the cross-platform comparison, add `--generate-only` to this command.
+Copy the resulting `outputs/longcat_image/geneval100` directory to the MLU
+host. In the `MLU_590` checkout, score both sets with the same detector.
+
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model longcat_image \
+    --score-only outputs/longcat_image/geneval100
 ```
