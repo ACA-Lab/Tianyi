@@ -56,7 +56,7 @@ def main():
     elif args.model == "stable_animator":
         frames = 16
         inference_args = settings["vbench_i2v_inference_args"]
-    elif args.model == "cosmos_predict2_14b_i2v":
+    elif args.model in ("cosmos_predict2_14b_i2v", "cosmos_predict2_2b_i2v"):
         runtime = "--vbench-cpu"
     elif args.model == "storymem":
         frames = settings["sampling"]["frame_num"]
@@ -130,6 +130,8 @@ def main():
     ]
     if settings.get("vbench_i2v_exclude_camera_motion"):
         score.append("--exclude-camera-motion")
+    if refusal := settings.get("vbench_i2v_guardrail_refusal"):
+        score.extend(("--guardrail-refusal", refusal))
     if metric := settings.get("vbench_i2v_metric"):
         score.extend(("--metric-name", metric))
     subprocess.run(score, env=env, check=True)

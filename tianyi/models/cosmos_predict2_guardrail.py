@@ -10,6 +10,15 @@ from huggingface_hub import snapshot_download
 
 
 class CosmosSafetyChecker(cosmos_guardrail.CosmosSafetyChecker):
+    # Accelerate needs the current placement of the wrapped Qwen classifier.
+    @property
+    def device(self):
+        return self.nn_models[0].model.device
+
+    @property
+    def dtype(self):
+        return self.nn_models[0].model.dtype
+
     def to(self, *args, **kwargs):
         # Accelerate expects Module.to() to return the module.
         super().to(*args, **kwargs)

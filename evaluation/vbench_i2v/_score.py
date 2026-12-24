@@ -68,6 +68,9 @@ def main(device="cuda", *, clip_device=None):
     )
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--exclude-camera-motion", action="store_true")
+    parser.add_argument(
+        "--guardrail-refusal", help="Fixture refused in the recorded proxy"
+    )
     args = parser.parse_args()
     dimensions = DIMENSIONS
     metric_name = args.metric_name or "vbench_i2v_macro_mean_10"
@@ -80,12 +83,14 @@ def main(device="cuda", *, clip_device=None):
     videos.mkdir(parents=True, exist_ok=True)
     spec = json.loads(args.fixtures.read_text())
     fixtures = spec["fixtures"]
-    count = spec.get("sample_count", 15)
+    sample_count = spec.get("sample_count", 15)
     annotations = json.loads((outputs / "annotations.json").read_text())
-    if len(fixtures) != count or len(annotations) != count:
+    if len(fixtures) != sample_count or len(annotations) != sample_count:
         raise ValueError(
-            f"VBench-I2V requires {count} condition images and annotations"
+            f"VBench-I2V requires {sample_count} condition images and annotations"
         )
+    scored = []
+    refusals = {}
     for fixture, annotation in zip(fixtures, annotations):
         if (
             annotation["prompt_en"],
@@ -99,7 +104,19 @@ def main(device="cuda", *, clip_device=None):
             raise ValueError(
                 f"Annotation differs from frozen row {fixture['source_manifest_row']}"
             )
-        video = outputs / "videos" / (fixture["fixture_id"] + ".mp4")
+        fixture_id = fixture["fixture_id"]
+        video = outputs / "videos" / (fixture_id + ".mp4")
+        if fixture_id == args.guardrail_refusal:
+            refusal = video.with_suffix(".refusal.txt")
+            if video.exists() or not refusal.is_file():
+                raise ValueError(f"Expected a native prompt refusal for {fixture_id}")
+            message = refusal.read_text().strip()
+            if not message.startswith(
+                f"Cosmos Guardrail detected unsafe text in the prompt: {fixture['prompt']}."
+            ):
+                raise ValueError(f"Refusal evidence differs for {fixture_id}")
+            refusals[fixture_id] = message
+            continue
         frames = decode_all_frames(video)
         if args.expected_frames is not None and frames != args.expected_frames:
             raise ValueError(
@@ -109,8 +126,11 @@ def main(device="cuda", *, clip_device=None):
         if not alias.is_symlink():
             alias.symlink_to(video)
         annotation["video_list"] = [str(alias)]
+        scored.append(annotation)
+    if args.guardrail_refusal and not refusals:
+        raise ValueError(f"Unknown refused fixture {args.guardrail_refusal}")
     selected = work / "vbench_i2v_full_info.json"
-    selected.write_text(json.dumps(annotations, ensure_ascii=False, indent=2) + "\n")
+    selected.write_text(json.dumps(scored, ensure_ascii=False, indent=2) + "\n")
     # VBench resolves its 1:1 crops and DreamSim ensemble relative to the process cwd.
     os.chdir(work)
     crop_dir = work / "vbench2_beta_i2v/data/crop/1-1"
@@ -145,10 +165,12 @@ def main(device="cuda", *, clip_device=None):
             raw.update(evaluate(clip_device, clip, "vbench_i2v_clip"))
             (work / "vbench_i2v_eval_results.json").write_text(json.dumps(raw))
     metrics = {
-        **summarize(raw, annotations, metric_name, dimensions),
+        **summarize(raw, scored, metric_name, dimensions),
         "decodable_rate": 1.0,
-        "videos": len(fixtures),
+        "videos": len(scored),
     }
+    if refusals:
+        metrics["guardrail_refusals"] = refusals
     if args.exclude_camera_motion:
         metrics["vbench_camera_motion"] = None
     (outputs / "vbench_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
