@@ -1943,7 +1943,8 @@ BitDance-14B-64x runs the publisher’s binary diffusion sampler for the same 10
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_64x
 ```
 
-[FLUX.1-dev SRPO on C500](../../tianyi/platforms/MUXI_C500/rockerboo_flux_srpo/README.md) uses the same 100 single- and two-object prompts as A100.
+[FLUX.1-dev SRPO on C500](../../tianyi/platforms/MUXI_C500/rockerboo_flux_srpo/README.md) uses the BF16 transformer with 28 steps and guidance 3.5.
+Run the first 100 prompts with CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
