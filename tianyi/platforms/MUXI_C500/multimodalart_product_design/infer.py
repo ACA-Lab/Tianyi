@@ -1,18 +1,19 @@
-"""Generate images with the FLUX Product Design adapter on MetaX C500."""
+"""Generate images with FLUX Product Design on MetaX C500."""
 
 from pathlib import Path
 
-from peft.tuners.lora import model as lora_model
-
-from tianyi.models.multimodalart_product_design import infer
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.text_to_image import generate_image, run_cli
 
 
-def bitsandbytes_available():
-    return False
+def generate(pipe, prompt, **kwargs):
+    return generate_image(pipe, prompt + " product designed by prdsgn", **kwargs)
 
 
 if __name__ == "__main__":
-    lora_model.is_bnb_available = bitsandbytes_available
-    lora_model.is_bnb_4bit_available = bitsandbytes_available
-    run_cli(infer.load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+        generate=generate,
+    )

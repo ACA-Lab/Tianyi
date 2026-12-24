@@ -2116,7 +2116,11 @@ each input. GenEval scores the original 100 prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mgwr_cine_aesthetic
 ```
 
-[FLUX Product Design on C500](../../tianyi/platforms/MUXI_C500/multimodalart_product_design/README.md) applies the published LoRA to the same 100 prompts at 512 × 512.
+### FLUX Product Design on MetaX C500
+
+[FLUX Product Design](../../tianyi/platforms/MUXI_C500/multimodalart_product_design/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 1024 × 1024 images
+in 28 steps with guidance 3.5 and score them on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_product_design
