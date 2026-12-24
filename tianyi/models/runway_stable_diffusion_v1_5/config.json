@@ -1,17 +1,26 @@
 {
   "checkpoint": {
     "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
-    "filename": "v1-5-pruned-emaonly.safetensors"
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
   },
-  "original_config": {
-    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
-    "filename": "v1-inference.yaml"
-  },
-  "clip": {
-    "repo_id": "unsloth/FLUX.1-schnell",
-    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  "component_files": [
+    "feature_extractor/preprocessor_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null,
+    "requires_safety_checker": false
   },
   "sampling": {
     "negative_prompt": "",
@@ -21,17 +30,5 @@
     "guidance_scale": 7.5,
     "num_images_per_prompt": 1,
     "generator_device": "cpu"
-  },
-  "scheduler": {
-    "num_train_timesteps": 1000,
-    "beta_start": 0.00085,
-    "beta_end": 0.012,
-    "beta_schedule": "scaled_linear",
-    "trained_betas": null,
-    "skip_prk_steps": true,
-    "set_alpha_to_one": false,
-    "prediction_type": "epsilon",
-    "timestep_spacing": "leading",
-    "steps_offset": 1
   }
 }
