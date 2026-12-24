@@ -13,8 +13,7 @@ to generate nine 720 × 480 frames at 8 fps with seed 42 and ten denoising steps
 The video and scores are saved as `generated.mp4` and `metrics.json` under
 `outputs/dimensionx/neu3d_c500/`. Use `--score-only` to reuse the video.
 
-The evaluator extracts Inception-v3 pool3 features from frames 0, 4 and 8
-and compares them with camera 0 at times 0 and 18. Unpaired polynomial KID
-was **0.893718** on C500 and **0.916043** on A100. This small sample gives
-a high-variance estimate. Both clips showed flicker in later frames, which
-the frame-based score does not measure.
+The evaluator uses the A100 decoder and Inception-v3 weights. It compares
+frames 0, 4 and 8 with camera 0 at times 0 and 18 using unpaired polynomial
+KID. With only three generated frames and two references, the estimate has
+high variance and does not measure flicker between frames.

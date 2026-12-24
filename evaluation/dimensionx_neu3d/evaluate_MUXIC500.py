@@ -45,6 +45,7 @@ def main():
             check=True,
             env=env,
         )
+    env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/vace-preview"
     subprocess.run(
         [runner, "-m", "evaluation.dimensionx_neu3d.score"], check=True, env=env
     )
