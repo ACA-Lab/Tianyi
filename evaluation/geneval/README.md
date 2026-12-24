@@ -1608,7 +1608,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_taro
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_animex_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_cute_3d_kawaii
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_ghibli_art
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_super_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmoe_sd_4x2_v0
@@ -2533,6 +2532,17 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lite_8b
 The original A100 loader uses FP16 with FP32 VAE decoding. For a matched
 [A100 run](#comparing-the-same-inference-entry-on-a100), set
 `model=flux_lite_8b` to use the same single-card BF16 pipeline on both hosts.
+
+### Midjourney Mix on C500
+
+The [Midjourney Mix runner](../../tianyi/platforms/MUXI_C500/strangerzone_flux_midjourney_mix/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141. The runner adds the `midjourney mix,` prefix automatically.
+It generates 768 × 1024 images in 20 steps with guidance 3.5.
+GenEval reports the mean of the two category accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix
+```
 
 ### FLUX Ghibli Cartoon LoRA
 
