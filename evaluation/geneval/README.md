@@ -1288,9 +1288,8 @@ epsilon prediction at 512 × 512.
 
 [NoobAI XL 1.1](../../tianyi/platforms/MUXI_C500/noobai_xl_1_1/README.md)
 generates illustrations with Euler a at 832 × 1216, 30 steps and guidance 6.
-GenEval scores the first 100 prompts on CPU with seeds 42–141 and an empty
-negative prompt. For comparison, use the same [sampling settings](../../tianyi/platforms/MUXI_C500/noobai_xl_1_1/config.json)
-on A100. The original A100 runner uses 512 × 512, 50 steps and guidance 7.5.
+For the first 100 prompts, the runner uses CPU seeds 42–141 and an empty
+negative prompt. GenEval averages the single-object and two-object accuracies.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model noobai_xl_1_1

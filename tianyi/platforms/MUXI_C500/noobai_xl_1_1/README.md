@@ -22,13 +22,7 @@ bash tianyi/platforms/MUXI_C500/noobai_xl_1_1/run.sh \
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model noobai_xl_1_1
 ```
 
-The [GenEval evaluator](../../../../evaluation/geneval/README.md) generates one
-image per prompt with CPU seeds 42–141. It averages single-object and two-object
-accuracy. To generate the same example on A100 with this configuration, run
-the same Python entry point in the A100 image.
-
-```sh
-bash scripts/run_a100.sh a100-cu124-py310 python3 -m tianyi.platforms.MUXI_C500.noobai_xl_1_1.infer \
-  --prompt 'a stone bridge over a forest stream' --seed 42 \
-  --output /outputs/noobai_xl_1_1/bridge-a100.png
-```
+[GenEval](../../../../evaluation/geneval/README.md) generates one image for
+each of the first 100 prompts with CPU seeds 42–141. On C500, the model
+matched 72 of 80 single-object prompts and 9 of 20 two-object prompts.
+The mean of the two accuracies was **0.675**.
