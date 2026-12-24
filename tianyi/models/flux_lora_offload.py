@@ -15,7 +15,13 @@ def load_pipeline(config):
     torch.backends.cudnn.allow_tf32 = True
     pipe, _ = _load_base(config)
     adapter = Path(hf_hub_download(**config["lora"]))
-    pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    if name := config.get("adapter_name"):
+        pipe.load_lora_weights(
+            str(adapter.parent), weight_name=adapter.name, adapter_name=name
+        )
+        pipe.set_adapters([name], adapter_weights=[config["adapter_scale"]])
+    else:
+        pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
     pipe.enable_model_cpu_offload(gpu_id=0, device="cuda")
     return pipe
 
