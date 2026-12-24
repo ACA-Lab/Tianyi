@@ -1,13 +1,28 @@
-# Shakker FLUX One-Click Creative Template
+# Creative Template for FLUX
 
-Generate an image with the One-Click Creative Template LoRA on FLUX.1-dev. One A100 holds the FP16 pipeline. The recorded generation used 1024 × 1024 pixels, 28 FlowMatch Euler steps, guidance 3.5 and a CPU generator. [Model](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-One-Click-Creative-Template/tree/afbc18d632453e452a6baf0a0cc7bbd8a2d7e155) · [Sampling parameters](config.json)
+This LoRA arranges four photographs around a central cartoon. Describe
+the subject only. The launcher appends the layout instructions and merges
+the adapter at strength 1.0 on the MLU.
 
-```sh
-bash tianyi/models/shakker_flux_creative_template/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/shakker_flux_creative_template/bench.png
+## Inference
+
+The launcher fetches FLUX.1-dev from ModelScope and the [LoRA](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-One-Click-Creative-Template/tree/afbc18d632453e452a6baf0a0cc7bbd8a2d7e155)
+from Hugging Face. It generates a 960 × 1280 image in BF16 with 24 steps,
+guidance 3.5 and a maximum text length of 512 tokens.
+
+```bash
+bash tianyi/models/shakker_flux_creative_template/run.sh \
+    --prompt 'a red bicycle outside a bakery' --seed 42 --output /outputs/shakker_flux_creative_template.png
 ```
 
-The archived GenEval run used 100 prompts. The detector accepted 76/80 single-object and 15/20 two-object images, yielding mean category accuracy **0.85**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```sh
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts and seeds
+42–141 with a CPU generator. For the paired comparison, add `--generate-only`
+and score both image sets with the same MLU590 detector. On the MLU_590
+branch, pass `--score-only outputs/shakker_flux_creative_template/geneval100` to
+`python3 evaluation/geneval/evaluate_MLU590.py --model shakker_flux_creative_template`.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model shakker_flux_creative_template
 ```
