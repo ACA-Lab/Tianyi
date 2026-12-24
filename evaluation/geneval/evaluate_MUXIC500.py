@@ -407,6 +407,7 @@ def main():
             "shakker_awportrait_cn2",
             "libreflux",
             "ovis_image_7b",
+            "shuttle_3_diffusion",
             "shuttle_3_diffusion_q8_0",
             "hunyuanimage21",
             "hunyuandit_v1_2",
