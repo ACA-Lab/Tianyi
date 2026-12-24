@@ -6469,7 +6469,13 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)
+    --qwen-edit-causal)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-wan-vace --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/qwen-edit-causal:/workspace
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
+    --flux2|--flux2-kv|--wan-vace|--vbench|--ltx|--comfy-ltx|--comfy-gguf)
         runtime=(--entrypoint "/usr/local/bin/tianyi-mlu-${1#--}" --device "/dev/cambricon_ipcm$card")
         shift
         ;;
