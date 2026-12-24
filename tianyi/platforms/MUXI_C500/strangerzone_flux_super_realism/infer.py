@@ -1,10 +1,9 @@
-"""Generate images with the Super Realism FLUX LoRA on MetaX C500."""
+"""Generate an image with the FLUX Super Realism LoRA on MetaX C500."""
 
 from pathlib import Path
 
 from tianyi.models.diffusion_lora import load_pipeline
-from tianyi.models.strangerzone_flux_super_realism import infer
 from tianyi.models.text_to_image import run_cli
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

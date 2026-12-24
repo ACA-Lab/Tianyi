@@ -1616,7 +1616,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_animex
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_cute_3d_kawaii
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_ghibli_art
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_super_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmoe_sd_4x2_v0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_base_0_9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_flash
@@ -2557,6 +2556,17 @@ The original A100 entry uses 28 steps at 1024 × 1024 with FP16 and FP32
 VAE decoding. To repeat the [paired run](#comparing-the-same-inference-entry-on-a100),
 set `model=strangerzone_flux_ghibli_cartoon` on both hosts. This runs the
 same BF16 pipeline at 1280 × 832 with 30 steps and guidance 3.5.
+
+### FLUX Super Realism on C500
+
+The [FLUX Super Realism runner](../../tianyi/platforms/MUXI_C500/strangerzone_flux_super_realism/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141. The runner adds the `Super Realism,` prefix automatically.
+It generates 1024 × 1024 images in 28 steps with guidance 6.
+GenEval reports the mean of the two category accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_super_realism
+```
 
 ### Shakker FLUX Depth ControlNet on C500
 
