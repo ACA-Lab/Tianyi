@@ -16,8 +16,11 @@ The MLU runs the BF16 transformer with CPU offload. The CLIP text encoder proces
 
 ## Evaluation
 
-```sh
+GenEval pairs the first 100 prompts with [COCO val2014 crops](../../../../evaluation/geneval/coco_val2014_553.jsonl).
+The evaluator downloads the reference images and uses seeds 42–141.
+
+```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model xlabs_flux_ip_adapter
 ```
 
-[GenEval](../../../../evaluation/geneval/) uses 93 individual COCO photos and seven composites made from the [specified crops](../../../../evaluation/geneval/coco_val2014.jsonl). The CPU scorer evaluates all 100 outputs. The reference scores were 0.3500 on A100 and 0.3625 on MLU590.
+Add `--full` to evaluate all 553 prompts.
