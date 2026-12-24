@@ -13,6 +13,7 @@ RUNTIMES = {
     "allegro_t2v_40x720p": "--vbench-cpu",
     "amd_hummingbird_t2v": "--vbench-t2v",
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
+    "animegamer": "--vbench-cpu",
     "animegen_t2v": "--vbench-cpu",
     "animov_0_1_1": "--vbench-cpu",
     "animov_512x": "--vbench-cpu",

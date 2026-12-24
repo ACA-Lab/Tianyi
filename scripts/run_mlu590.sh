@@ -5330,6 +5330,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ooo-anima/deps:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
+    --animegamer)
+        anime=/opt/tianyi/animegamer
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e FAST=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e ENABLE_FALLBACK_TO_CPU=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e DISABLE_XFORMERS=1 -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+            -e PYTHONPATH="/workspace:$anime:$anime/deps:/opt/tianyi/cogvideo-sat/deps")
+        shift
+        ;;
     --wan-alpha-native)
         wan=/opt/tianyi/wan-alpha-v1
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python

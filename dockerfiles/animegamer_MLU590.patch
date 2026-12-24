@@ -1,0 +1,53 @@
+--- a/MLLM/src/models/mistral/modeling_mistral.py
++++ b/MLLM/src/models/mistral/modeling_mistral.py
+@@ -92,3 +92,4 @@
+         hidden_states = hidden_states.to(torch.float32)
+-        variance = hidden_states.pow(2).mean(-1, keepdim=True)
++        from tianyi.platforms.MLU_590.animegamer.mistral import mean_square
++        variance = mean_square(hidden_states)
+         hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+--- a/MLLM/src/models_clm/models.py
++++ b/MLLM/src/models_clm/models.py
+@@ -1,2 +1,4 @@
+ import torch
++from unittest.mock import patch
++from tianyi.platforms.MLU_590.animegamer.mistral import visible_attention
+ import math
+@@ -470,2 +472,3 @@
+
++    @patch.object(F, "scaled_dot_product_attention", visible_attention)
+     def generate_bi(self,
+--- a/inference_MLLM.py
++++ b/inference_MLLM.py
+@@ -86,2 +86,4 @@
+ agent_model.eval().to(device, dtype=dtype)
++from tianyi.platforms.MLU_590.animegamer.mistral import prepare_projections
++prepare_projections(agent_model)
+ print('Init agent model Done')
+--- a/VDM_Decoder/sgm/modules/diffusionmodules/discretizer.py
++++ b/VDM_Decoder/sgm/modules/diffusionmodules/discretizer.py
+@@ -109,3 +109,6 @@
+         to_torch = partial(torch.tensor, dtype=torch.float32, device=device)
+-        alphas_cumprod = to_torch(alphas_cumprod)
++        if return_idx:
++            alphas_cumprod = torch.tensor(alphas_cumprod, dtype=torch.float32, device="cpu").to(device)
++        else:
++            alphas_cumprod = to_torch(alphas_cumprod)
+         alphas_cumprod_sqrt = alphas_cumprod.sqrt()
+--- a/VDM_Decoder/sgm/modules/diffusionmodules/sampling.py
++++ b/VDM_Decoder/sgm/modules/diffusionmodules/sampling.py
+@@ -632,3 +632,3 @@
+
+-        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * torch.randn_like(x)
++        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * self.noise(x)
+         if old_denoised is None or torch.sum(next_alpha_cumprod_sqrt) < 1e-14:
+@@ -638,3 +638,3 @@
+             denoised_d = mult[2] * denoised - mult[3] * old_denoised
+-            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * torch.randn_like(x)
++            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * self.noise(x)
+
+@@ -645,2 +645,4 @@
+     def __call__(self, denoiser, x, cond, uc=None, num_steps=None, scale=None, scale_emb=None, flow=None, aroutput=None):
++        from tianyi.platforms.MLU_590.animegamer.decoder import SamplerNoise
++        self.noise = SamplerNoise()
+         x, s_in, alpha_cumprod_sqrt, num_sigmas, cond, uc, timesteps = self.prepare_sampling_loop(

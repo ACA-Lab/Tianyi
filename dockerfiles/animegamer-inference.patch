@@ -1,0 +1,56 @@
+--- a/MLLM/src/models_clm/peft_models.py
++++ b/MLLM/src/models_clm/peft_models.py
+@@ -1 +1,2 @@
++# Tianyi: adapt embedding initialization to one GPU without ZeRO.
+ from peft import (
+@@ -20,3 +21,3 @@
+ import hydra
+-import deepspeed
++from contextlib import nullcontext
+
+@@ -55,8 +56,3 @@
+         if vocab_size - old_vocab_size > 0:
+-            # Use DeepSpeed's utility for handling parameters across multiple GPUs.
+-            with deepspeed.zero.GatheredParameters(
+-                list(model.get_input_embeddings().parameters()) +
+-                list(model.get_output_embeddings().parameters()),
+-                modifier_rank=0
+-            ):
++            with nullcontext():
+                 # Get the current input embeddings.
+--- a/VDM_Decoder/arguments.py
++++ b/VDM_Decoder/arguments.py
+@@ -1 +1,2 @@
++# Tianyi: keep the inference CLI independent of a DeepSpeed engine.
+ import argparse
+@@ -70,5 +71,7 @@
+
+-    import deepspeed
+-
+-    parser = deepspeed.add_config_arguments(parser)
++    # Inference uses no DeepSpeed engine; expose its CLI flags without importing
++    # DeepSpeed, whose import requires a CUDA compiler absent from the fixed image.
++    parser.add_argument("--deepspeed", action="store_true")
++    parser.add_argument("--deepspeed_config", default=None)
++    parser.add_argument("--deepspeed_mpi", action="store_true")
+
+--- a/VDM_Decoder/configs/cogvideox_2b.yaml
++++ b/VDM_Decoder/configs/cogvideox_2b.yaml
+@@ -1 +1,2 @@
++# Tianyi: use the matching ModelScope T5 snapshot.
+ model:
+@@ -94,3 +95,3 @@
+           params:
+-            model_dir: "google/t5-v1_1-xxl"
++            model_dir: "./checkpoints/t5-v1_1-xxl"
+             max_length: 226
+--- a/VDM_Decoder/sgm/modules/encoders/ip_encoder.py
++++ b/VDM_Decoder/sgm/modules/encoders/ip_encoder.py
+@@ -1 +1,2 @@
++# Tianyi: use the pinned local OpenCLIP checkpoint.
+ import torch
+@@ -56,3 +57,3 @@
+
+-    def __init__(self, arch="ViT-B-16", version="laion2b_s34b_b88k", device="cuda",
++    def __init__(self, arch="ViT-B-16", version="./checkpoints/open_clip_pytorch_model.bin", device="cuda",
+                  freeze=True, layer="pooled", antialias=True):
