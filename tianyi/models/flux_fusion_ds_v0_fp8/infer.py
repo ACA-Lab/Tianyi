@@ -10,13 +10,14 @@ from diffusers import (
     FluxTransformer2DModel,
 )
 from huggingface_hub import hf_hub_download
+from transformers import T5EncoderModel
 
 from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     bases = json.loads(
         Path(__file__).parents[1].joinpath("lora_bases.json").read_text()
     )
@@ -24,7 +25,8 @@ def load_pipeline(config):
     files = {
         name: digest
         for name, digest in base["files"].items()
-        if not name.endswith((".safetensors", ".index.json"))
+        if name.startswith("text_encoder_2/")
+        or not name.endswith((".safetensors", ".index.json"))
     }
     source = download_files(base["repo_id"], base["revision"], files)
     checkpoint = hf_hub_download(**config["checkpoint"])
@@ -37,12 +39,22 @@ def load_pipeline(config):
         checkpoint, subfolder="transformer", guidance_embeds=False, **options
     )
     vae = Float32Decoder.from_single_file(checkpoint, subfolder="vae", **options)
+    # T5 keeps some output projections in FP32 when loaded with torch_dtype alone.
+    t5 = T5EncoderModel.from_pretrained(
+        source,
+        subfolder="text_encoder_2",
+        torch_dtype=torch.float16,
+        local_files_only=True,
+    ).half()
     pipe = FluxPipeline.from_single_file(
-        checkpoint, transformer=transformer, vae=vae, **options
+        checkpoint, transformer=transformer, text_encoder_2=t5, vae=vae, **options
     )
     pipe.scheduler = FlowMatchEulerDiscreteScheduler(**config["scheduler"])
-    pipe.to("cuda")
     pipe.vae.float()
+    if device == "cuda":
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 

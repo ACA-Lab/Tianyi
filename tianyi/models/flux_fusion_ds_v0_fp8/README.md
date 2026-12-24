@@ -1,13 +1,26 @@
-# FLUX Fusion DS v0 FP8
+# FLUX Fusion DS FP8
 
-The all-in-one checkpoint supplies the transformer, both text encoders and the VAE. The FLUX.1-dev repository supplies the configuration and tokenizers. The transformer has no guidance embedding. The archived run used one A100 with FP16 inference and FP32 VAE decoding. Sampling used 1024 × 1024 pixels, 28 steps, guidance 3.5 and a CPU generator. [Checkpoint](https://huggingface.co/Anibaaal/Flux-Fusion-DS-merge-gguf-nf4-fp4-fp8-fp16/tree/94fdba188396c46afd25e0ea8eb803f7b4b9fb4d) · [Sampling settings](config.json)
+[FLUX Fusion DS](https://huggingface.co/Anibaaal/Flux-Fusion-DS-merge-gguf-nf4-fp4-fp8-fp16)
+generates images from text in eight steps. The runner downloads the FP8
+checkpoint from Hugging Face and the FLUX.1-dev configuration, tokenizers
+and T5 weights from ModelScope.
 
-```sh
-bash tianyi/models/flux_fusion_ds_v0_fp8/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_fusion_ds_v0_fp8/bench.png
+## Inference
+
+The [settings](config.json) use 1536 × 1536 pixels and a CPU seed.
+The text encoders and transformer run in FP16, and the VAE decodes in
+FP32. On a 40 GiB A100, idle components move to host memory between stages.
+
+```bash
+bash tianyi/models/flux_fusion_ds_v0_fp8/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-GenEval accepted 77/80 single-object and 15/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.85625**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## GenEval
 
-```sh
+The first 100 prompts use seeds 42–141. [GenEval](../../../evaluation/geneval/README.md)
+reports the mean of single-object and two-object accuracy.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model flux_fusion_ds_v0_fp8
 ```
