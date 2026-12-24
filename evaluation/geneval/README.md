@@ -4236,11 +4236,11 @@ for an overall score of 0.10625.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model candy_punk
 ```
 
-### FLUX Aesthetic Anime LoRA on MetaX C500
+### FLUX Aesthetic Anime on MetaX C500
 
-The [C500 launcher](../../tianyi/platforms/MUXI_C500/flux_aesthetic_anime/README.md)
-generates one 512 × 512 image per prompt with seeds 42–141. The CPU detector
-scores the first 100 GenEval prompts.
+[FLUX Aesthetic Anime](../../tianyi/platforms/MUXI_C500/flux_aesthetic_anime/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 512 × 512 images
+in 20 steps with guidance 3.5 and score them on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_aesthetic_anime
