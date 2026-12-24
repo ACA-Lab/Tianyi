@@ -24,9 +24,9 @@
     ]
   },
   "sampling": {
-    "width": 768,
-    "height": 768,
-    "num_inference_steps": 30,
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
     "guidance_scale": 5.0,
     "negative_prompt": "",
     "num_images_per_prompt": 1

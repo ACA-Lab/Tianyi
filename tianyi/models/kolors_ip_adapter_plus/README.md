@@ -1,13 +1,30 @@
-# Kolors IP-Adapter Plus
+# Kolors IP-Adapter Plus on A100
 
-Generate an image from a reference and a prompt on one A100. The launcher uses the shared CUDA 12.4 image. It downloads the pinned Kolors base and IP-Adapter Plus weights from Hugging Face.
+[IP-Adapter Plus](https://huggingface.co/Kwai-Kolors/Kolors-IP-Adapter-Plus)
+combines a reference image with a text prompt. The launcher downloads the
+adapter and [Kolors](https://huggingface.co/Kwai-Kolors/Kolors-diffusers)
+from Hugging Face.
 
-Example input · [reference.jpg](reference.jpg)
+## Inference
 
-```bash
+The [author's example](https://github.com/Kwai-Kolors/Kolors/tree/038818d244ed103056abd10f429729a26af4d239/ipadapter)
+uses a portrait, an adapter scale of 0.5 and 50 Euler steps at 1024 × 1024
+with guidance 5. The VAE decodes in FP32 to avoid overflow.
+
+```sh
+mkdir -p outputs
+curl -fL https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg -o outputs/test_ip.jpg
 bash tianyi/models/kolors_ip_adapter_plus/run.sh \
-  --image /workspace/tianyi/models/kolors_ip_adapter_plus/reference.jpg --prompt "A portrait in a garden." \
-  --output /outputs/kolors-ip-adapter.png
+    --image /outputs/test_ip.jpg --prompt '穿着黑色T恤衫，上面中文绿色大字写着“可图”' \
+    --seed 66 --output /outputs/kolors.png
 ```
 
-[Fixed-reference GenEval evaluation](../../../evaluation/kolors_ip_adapter_geneval/) · [Model card and license](https://huggingface.co/Kwai-Kolors/Kolors-IP-Adapter-Plus)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) pairs all 553 prompts
+with the same [portrait](https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg), using seeds 42–594. The batch
+downloads and verifies the reference automatically.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model kolors_ip_adapter_plus --full
+```
