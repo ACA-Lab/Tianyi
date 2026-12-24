@@ -4817,7 +4817,6 @@ shares the A100 sampling configuration. It generates one 512 × 512 image
 for each of the first 100 prompts with seeds 42–141 and 20 steps.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_pjh
 ```
 
 ### SVDQuant INT4 FLUX.1-dev on MetaX C500
@@ -5942,4 +5941,14 @@ prompt in 50 steps with guidance 4. The CPU evaluator scores the first
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
+```
+
+### FLUX President PJH on C500
+
+The [President PJH runner](../../tianyi/platforms/MUXI_C500/openfree_flux_president_pjh/README.md)
+appends ` president_PJH` to each of the first 100 prompts and generates
+1024 × 1024 images with CPU seeds 42–141. GenEval scores both object groups on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_pjh
 ```
