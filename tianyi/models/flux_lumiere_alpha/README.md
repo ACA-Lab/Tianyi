@@ -1,13 +1,29 @@
-# FLUX.1 Lumière Alpha
+# FLUX.1 Lumière Alpha on A100
 
-Generate a 1024 × 1024 image with the Lumière Alpha transformer and the FLUX.1-dev text encoders and VAE. The A100 benchmark loaded the FP8 transformer checkpoint into FP16, sampled 28 FlowMatch Euler steps with shift 1 and guidance scale 3.5, and decoded the latents in FP32. Noise comes from a seeded CPU generator. [Lumière checkpoint](https://huggingface.co/aixonlab/flux.1-lumiere-alpha/tree/11735b8d6804fd12da2d1f3cb40e94ada5148709) · [FLUX.1-dev release](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files?Revision=7a2a78fe44f3a51c8ab95f1b6de4de8148def560) · [Generation settings](config.json)
+[Lumière Alpha](https://huggingface.co/aixonlab/flux.1-lumiere-alpha/tree/11735b8d6804fd12da2d1f3cb40e94ada5148709)
+is a FLUX.1-dev fine-tune for realistic images. This preset follows the
+[author's ComfyUI example](https://huggingface.co/aixonlab/flux.1-lumiere-alpha/blob/11735b8d6804fd12da2d1f3cb40e94ada5148709/comfy/lumiere_alpha_workflow.json)
+with 30 Euler steps, a beta schedule and guidance 3 at 1408 × 1408.
 
-```bash
-bash tianyi/models/flux_lumiere_alpha/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_lumiere_alpha/bench.png
+## Inference
+
+Use the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads the FP8 checkpoint, CLIP-L and the Q6_K T5
+encoder from Hugging Face and the FLUX.1-dev VAE from ModelScope.
+
+```sh
+bash tianyi/models/flux_lumiere_alpha/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The official evaluator marked 78 of 80 single-object prompts and 16 of 20 two-object prompts correct, giving a score of **0.8875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The [workflow](workflow.json) passes your prompt straight to the text encoders.
+It runs the transformer and VAE in BF16.
 
-```bash
+## Evaluation
+
+```sh
 python3 evaluation/geneval/evaluate.py --model flux_lumiere_alpha
 ```
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. The score averages single-object and two-object accuracy.
