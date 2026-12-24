@@ -11,10 +11,10 @@ bash tianyi/platforms/MLU_590/spark_chroma_v1/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/spark_chroma_v1/bench.png
 ```
 
-## Evaluation
+## GenEval
+
+The MLU generates 553 images with seeds 42–594. GenEval scores them on the CPU and averages the six category scores.
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model spark_chroma_v1
+python3 evaluation/geneval/evaluate_MLU590.py --model spark_chroma_v1 --full
 ```
-
-GenEval generates 100 images on MLU590 with seeds 42–141 and scores them on CPU. The mean of the single-object and two-object accuracies is 0.85.
