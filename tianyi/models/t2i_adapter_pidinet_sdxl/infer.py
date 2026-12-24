@@ -15,7 +15,7 @@ def load_components(config, device="cuda:0"):
     weights = Path(hf_hub_download(**config["edge_detector"]))
     detector = PidiNetDetector.from_pretrained(
         str(weights.parent), filename=weights.name, local_files_only=True
-    )
+    ).to(device)
     return load_pipeline(config, device=device), detector
 
 
