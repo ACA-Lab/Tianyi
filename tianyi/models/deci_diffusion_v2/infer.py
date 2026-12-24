@@ -1,43 +1,47 @@
 """Generate images with DeciDiffusion v2.0."""
 
-import sys
+import runpy
 from pathlib import Path
 
 import torch
-from diffusers import DDIMScheduler, DiffusionPipeline
-from diffusers.configuration_utils import FrozenDict
-from diffusers.models.transformers import transformer_2d
+from diffusers import AutoencoderKL
+from diffusers.pipelines.stable_diffusion.safety_checker import (
+    StableDiffusionSafetyChecker,
+)
 from huggingface_hub import snapshot_download
-from safetensors.torch import load_file
+from transformers import CLIPImageProcessor, CLIPTextModel, CLIPTokenizer
 
 from tianyi.models.text_to_image import run_cli
 
+CONFIG = Path(__file__).with_name("config.json")
 
-def load_pipeline(config):
-    snapshot = Path(
+
+def load_pipeline(config, device="cuda:0"):
+    root = Path(
         snapshot_download(**config["checkpoint"], allow_patterns=config["files"])
     )
-    sys.modules.setdefault("diffusers.models.transformer_2d", transformer_2d)
-    pipe = DiffusionPipeline.from_pretrained(
-        snapshot,
-        custom_pipeline=str(snapshot / "pipeline.py"),
-        torch_dtype=torch.float16,
-        local_files_only=True,
-        use_safetensors=True,
-        safety_checker=None,
-        feature_extractor=None,
-    )
+    pipeline = runpy.run_path(str(root / "pipeline.py"))["DeciDiffusionPipeline"]
 
-    # The released constructor replaces the supplied UNet with a fresh FlexibleUNet.
-    weights = snapshot / "flexible_unet/diffusion_pytorch_model.safetensors"
-    pipe.unet.load_state_dict(load_file(weights), strict=True)
-    pipe.unet.to(dtype=torch.float16)
-    pipe._internal_dict = FrozenDict(
-        {name: value for name, value in pipe.config.items() if name != "image_encoder"}
+    def load(model, name):
+        return model.from_pretrained(
+            root, subfolder=name, torch_dtype=torch.float16, use_safetensors=True
+        )
+
+    # The constructor creates its own scheduler and an untrained FlexibleUNet.
+    pipe = pipeline(
+        vae=load(AutoencoderKL, "vae"),
+        text_encoder=load(CLIPTextModel, "text_encoder"),
+        tokenizer=CLIPTokenizer.from_pretrained(root / "tokenizer"),
+        feature_extractor=CLIPImageProcessor.from_pretrained(
+            root / "feature_extractor"
+        ),
+        safety_checker=load(StableDiffusionSafetyChecker, "safety_checker"),
+        unet=None,
+        scheduler=None,
     )
-    pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
-    return pipe.to("cuda:0")
+    pipe.unet = load(type(pipe.unet), "flexible_unet")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    run_cli(load_pipeline, CONFIG, __doc__)

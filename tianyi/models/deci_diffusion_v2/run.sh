@@ -5,4 +5,4 @@ root=$(cd "$(dirname "$0")/../../.." && pwd)
 if [ "$#" -eq 0 ]; then
     set -- --prompt 'a photo of a bench' --output /outputs/deci_diffusion_v2/bench.png
 fi
-exec "$root/scripts/run_a100.sh" a100-cu124-py310 python -m tianyi.models.deci_diffusion_v2.infer "$@"
+exec "$root/scripts/run_a100.sh" a100-cu124-deci-v2 python -m tianyi.models.deci_diffusion_v2.infer "$@"
