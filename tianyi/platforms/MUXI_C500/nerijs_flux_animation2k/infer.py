@@ -12,4 +12,4 @@ def load_pipeline(config):
 
 
 if __name__ == "__main__":
-    infer.run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
+    infer.run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
