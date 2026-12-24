@@ -1,14 +1,25 @@
 # Silicon29
 
-The A100 evaluation used the publisher’s Silicon29 checkpoint at 512 × 512, with 50 PNDM steps, CFG 7.5 and CPU-seeded noise. The text encoder, U-Net and VAE all run in FP16. The checkpoint and SD 1.5 configuration are downloaded on first use. [Checkpoint](https://huggingface.co/Xynon/SD-Silicon/tree/248976c6a1b70526b9faebaa197ee04104bc56ef/Silicon29)
+[Silicon29](https://huggingface.co/Xynon/SD-Silicon) is an SD
+1.5 merge with a WD 1.3 VAE. DPM++ 2M runs for 42 steps
+at 512 × 512 with guidance 13. A second pass refines the enlarged latents
+for another 42 steps at strength 0.5, giving a 1024 × 1024 image.
+
+## Inference
+
+Run from the repository root with the [Docker image](../../../dockerfiles/README.md).
+The first run downloads the files pinned in [config.json](config.json).
 
 ```bash
-GPU_ID=0 tianyi/models/silicon29/run.sh \
-  --prompt "a photo of a bench" --seed 42 --output /outputs/silicon29.png
+bash tianyi/models/silicon29/run.sh --prompt 'a portrait of a violinist in a sunlit studio' --seed 42 --output /outputs/silicon29.png
 ```
+
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. The A100 generates the images. The CPU scores them
+in the `a100-cu117` image. Rebuild it once to enable CPU scoring.
 
 ```bash
 python3 evaluation/geneval/evaluate.py --model silicon29
 ```
-
-The archived run passed 75 of 80 single-object prompts and 7 of 20 two-object prompts, for a category mean of **0.64375**. [GenEval protocol](../../../evaluation/geneval/README.md)

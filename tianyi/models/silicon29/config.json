@@ -8,8 +8,16 @@
     "generator_device": "cpu",
     "width": 512,
     "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": ""
-  }
+    "num_inference_steps": 42,
+    "guidance_scale": 13.0,
+    "negative_prompt": "",
+    "hires_scale": 2,
+    "hires_steps": 42,
+    "hires_strength": 0.5
+  },
+  "scheduler": {
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2
+  },
+  "geneval_device": "cpu"
 }
