@@ -6,9 +6,22 @@ from struct import pack, unpack
 import torch
 
 
-def group_norm(module, original, eps, dimensions, value):
+def group_norm(module, original, eps, dimensions, value, *, native=False):
     if value.ndim not in dimensions or value.dtype != torch.float16:
         return original(value)
+    if native and value.ndim == 4:
+        batch, channels, height, width = value.shape
+        result, _, _ = torch.native_group_norm(
+            value.contiguous(),
+            module.weight,
+            module.bias,
+            batch,
+            channels,
+            height * width,
+            module.num_groups,
+            eps,
+        )
+        return result
     if value.ndim == 3:
         return affine_group_norm(module, eps, value.unsqueeze(-1)).squeeze(-1)
     return affine_group_norm(module, eps, value)
@@ -33,12 +46,12 @@ def affine_group_norm(module, eps, value):
     return torch.addcmul(offset, value.float(), scale).half()
 
 
-def use_fp16_group_norm(model, *, dimensions=(4,)):
+def use_fp16_group_norm(model, *, dimensions=(4,), native=False):
     for module in model.modules():
         if isinstance(module, torch.nn.GroupNorm):
             eps = unpack("e", pack("e", module.eps))[0]
             module.forward = partial(
-                group_norm, module, module.forward, eps, dimensions
+                group_norm, module, module.forward, eps, dimensions, native=native
             )
 
 

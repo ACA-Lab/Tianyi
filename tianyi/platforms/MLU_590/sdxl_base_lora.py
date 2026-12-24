@@ -38,7 +38,7 @@ def load_with_fp16_unet(config):
     return apply_fp16_unet(load_pipeline(config))
 
 
-def apply_fp16_unet(pipe):
+def apply_fp16_unet(pipe, *, native_norm=False):
     from types import MethodType
 
     import torch
@@ -46,7 +46,7 @@ def apply_fp16_unet(pipe):
     from tianyi.platforms.MLU_590.group_norm import use_fp16_group_norm
     from tianyi.platforms.MLU_590.sd_fp16 import convolution
 
-    use_fp16_group_norm(pipe.unet)
+    use_fp16_group_norm(pipe.unet, native=native_norm)
     # SDXL decodes in FP32. Only the UNet needs FP16 rounding before bias.
     for layer in pipe.unet.modules():
         if isinstance(layer, torch.nn.Conv2d) and layer.bias is not None:
