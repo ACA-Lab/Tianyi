@@ -1,6 +1,7 @@
 """Run FLUX joint attention in BF16 on MLU590."""
 
 import json
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -16,6 +17,19 @@ from tianyi.platforms.MLU_590.flux_rope import rotary_tables
 native_attention = F.scaled_dot_product_attention
 
 
+def scaled_attention(query, key, value, scale):
+    # Scale inside the dot product to avoid rounding the unscaled BF16 logits.
+    keys = key.flatten(0, 1).transpose(1, 2)
+    values = value.flatten(0, 1)
+    blocks = []
+    for part in query.flatten(0, 1).split(512, dim=1):
+        scores = torch.baddbmm(
+            query.new_empty((1, 1, 1)), part, keys, beta=0.0, alpha=scale
+        )
+        blocks.append(torch.bmm(scores.softmax(-1), values))
+    return torch.cat(blocks, dim=1).view(query.shape)
+
+
 def joint_attention(
     query,
     key,
@@ -26,6 +40,7 @@ def joint_attention(
     *,
     scale=None,
     enable_gqa=False,
+    fuse_scale=False,
 ):
     if (
         query.device.type != "mlu"
@@ -52,6 +67,8 @@ def joint_attention(
     # Split only the queries so each softmax still covers every text and image key.
     if scale is None:
         scale = query.size(-1) ** -0.5
+    if fuse_scale:
+        return scaled_attention(query, key, value, scale)
     keys = key.transpose(-1, -2)
     blocks = []
     for part in query.split(512, dim=-2):
@@ -78,10 +95,10 @@ def load_pipeline(config):
     return pipe.to("mlu:0")
 
 
-def run(config, description):
+def run(config, description, *, fuse_scale=False):
     rotary = transformer_flux.get_1d_rotary_pos_embed
     transformer_flux.get_1d_rotary_pos_embed = rotary_tables
-    F.scaled_dot_product_attention = joint_attention
+    F.scaled_dot_product_attention = partial(joint_attention, fuse_scale=fuse_scale)
     try:
         run_cli(load_pipeline, config, description)
     finally:

@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Retro-Pixel-Flux-LoRA",
+    "revision": "fd15150d154c9cf2ab68ce30dca7ee6c05729578",
+    "filename": "Retro-Pixel.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  },
+  "prompt_prefix": "Retro Pixel, "
+}
