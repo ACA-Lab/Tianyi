@@ -18,10 +18,12 @@ bash tianyi/models/ip_composition_adapter_sdxl/run.sh --image /outputs/reference
 
 ## Evaluation
 
-The full [GenEval](../../../evaluation/geneval/README.md) run uses 553 prompts
-and seeds 42–594. The evaluator downloads the COCO val2014 images listed in
-the [reference mapping](../../../evaluation/geneval/coco_val2014_553.jsonl) and applies the recorded crops.
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+and seeds 42–141. It downloads the COCO val2014 images listed in the
+[reference mapping](../../../evaluation/geneval/coco_val2014_553.jsonl) and applies the recorded crops.
 
 ```bash
-python3 evaluation/geneval/evaluate.py --model ip_composition_adapter_sdxl --full
+python3 evaluation/geneval/evaluate.py --model ip_composition_adapter_sdxl
 ```
+
+Add `--full` to evaluate all 553 prompts.
