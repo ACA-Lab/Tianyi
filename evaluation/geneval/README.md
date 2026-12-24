@@ -2846,8 +2846,10 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_fashion_hut
 
 ### FLUX Logo Design on C500
 
-Evaluate the frozen 100 prompts using the original 512 × 512 sampling
-settings. [Inference setup](../../tianyi/platforms/MUXI_C500/prithiv_flux_logo_design/README.md)
+The [Logo Design runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_logo_design/README.md)
+generates 1024 × 1024 images from the first 100 GenEval prompts using CPU
+seeds 42–141, 50 steps and guidance 3.5. GenEval averages the two category
+accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_logo_design

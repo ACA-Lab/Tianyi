@@ -1,21 +1,25 @@
-# FLUX Logo Design LoRA on MetaX C500
+# FLUX Logo Design on MetaX C500
 
-Logo Design is an adapter for generating logo-style images with FLUX.1-dev.
-The shared launcher downloads the base and adapter on first use. It runs in
-BF16 with model CPU offload, using 20 steps, 512 × 512 pixels, guidance 3.5
-and a 256-token T5 limit. [LoRA weights](https://huggingface.co/prithivMLmods/Logo-Design-Flux-LoRA/tree/307814a5744708c566eb4f66cee10f7a7a5ed7dc)
-· [FLUX.1-dev base](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+The [FLUX Logo Design LoRA](https://huggingface.co/prithivMLmods/Logo-Design-Flux-LoRA)
+creates logos and typographic marks. It runs on FLUX.1-dev in BF16 at 1024 × 1024
+with 50 FlowMatch Euler steps, guidance 3.5 and a 512-token limit.
 
-[Build the shared image](../README.md#setup) from the repository root and select the render node
-for your C500.
+## Inference
+
+Follow the [C500 setup](../README.md#setup). The runner downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/prithiv_flux_logo_design/run.sh \
-  --prompt 'a logo of a blue bird on a white background' --seed 42 --output /outputs/flux-logo.png
+  --prompt 'Logo Design, a mountain badge for North Peak' --seed 42 --output /outputs/sample.png
 ```
 
-The evaluator uses the same frozen 100 prompts and seeds as A100 and scores
-the images on CPU. [GenEval setup](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md) runs the first 100 prompts
+with CPU seeds 42–141. The score averages single-object
+and two-object accuracy.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_logo_design
