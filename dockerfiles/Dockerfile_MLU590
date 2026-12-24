@@ -7938,3 +7938,8 @@ RUN --mount=type=bind,source=cosmos-video2world_MLU590.patch,target=/tmp/cosmos-
         huggingface-hub==1.7.2 tokenizers==0.22.1 imageio==2.37.2 imageio-ffmpeg==0.6.0 \
     && cp -al /opt/tianyi/cosmos-predict2/diffusers "$root/" \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/cosmos-video2world.patch
+
+RUN --mount=type=bind,source=ltx23-distilled-int4_MLU590.patch,target=/tmp/ltx23-distilled-int4.patch \
+    root=/opt/tianyi/ltx23-distilled-int4 \
+    && cp -al /opt/tianyi/flex2-preview/comfy "$root" \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/ltx23-distilled-int4.patch
