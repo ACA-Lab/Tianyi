@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "nerijs/animation2k-flux",
+    "revision": "f6e499a1b99a962979e043a26b086640d0961189",
+    "filename": "animation2k_v1.safetensors"
+  },
+  "adapter_scale": 1.2,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  }
+}
