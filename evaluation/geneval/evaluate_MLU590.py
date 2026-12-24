@@ -24,7 +24,9 @@ CONTAINER = ROOT / "scripts/run_mlu590.sh"
 SCORER = (CONTAINER, "--score")
 
 
-def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix=""):
+def evaluate(
+    model, directory, count, *, fixed_reference=None, prompt_suffix="", score_only=False
+):
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text())
     platform = MODELS / model / "config.json"
@@ -45,6 +47,9 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
     prompts = [json.loads(metadata[index]) for index in indices[:count]]
     if len(prompts) != count:
         raise ValueError(f"Expected {count} GenEval prompts, found {len(prompts)}")
+
+    if score_only:
+        return score(directory, prompts, scorer, env)
 
     fixture = config.get("geneval_references")
     if fixture and count == 553 and fixture != "coco_val2014_553.jsonl":
@@ -73,15 +78,21 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
     run_inference(
         MODELS / model / "run.sh", directory, env, config.get("geneval_group_size")
     )
-    run(
+    return score(directory, prompts, scorer, env)
+
+
+def score(directory, prompts, scorer, env):
+    subprocess.run(
         [
             *scorer,
             "-m",
             "evaluation.geneval._detect",
             "/outputs/images",
             "/outputs/geneval_results.jsonl",
-            *(["--clip-gelu"] if count == 553 else []),
-        ]
+            *(["--clip-gelu"] if len(prompts) == 553 else []),
+        ],
+        env=env,
+        check=True,
     )
 
     results = directory / "geneval_results.jsonl"
@@ -102,6 +113,12 @@ def main():
     group.add_argument(
         "--full", action="store_true", help="Score all 553 GenEval prompts"
     )
+    parser.add_argument(
+        "--score-only",
+        type=Path,
+        metavar="RUN",
+        help="Score an existing GenEval run directory",
+    )
     args = parser.parse_args()
     if not (MODELS / args.model / "run.sh").is_file():
         parser.error(f"Model {args.model!r} has no MLU590 inference entry")
@@ -111,7 +128,13 @@ def main():
     directory = base / (
         "geneval-smoke-mlu590" if args.smoke else f"geneval{count}-mlu590"
     )
-    metrics = evaluate(args.model, directory, count)
+    if args.score_only:
+        directory = args.score_only
+        if not (directory / "images").is_dir():
+            parser.error("--score-only expects a run directory containing images/")
+    metrics = evaluate(
+        args.model, directory, count, score_only=args.score_only is not None
+    )
     print(
         f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
     )
