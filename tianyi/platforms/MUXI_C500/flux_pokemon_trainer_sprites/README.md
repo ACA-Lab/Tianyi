@@ -1,24 +1,26 @@
-# Pokémon Trainer Sprites Pixel Art FLUX on MetaX C500
+# Trainer Sprites on MetaX C500
 
-This [LoRA](https://huggingface.co/sWizad/pokemon-trainer-sprites-pixelart-flux) gives [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) a pixel-art sprite style. The shared C500 image downloads both checkpoints on first use.
+[Trainer Sprites](https://huggingface.co/sWizad/pokemon-trainer-sprites-pixelart-flux/tree/e48ccabd7d42a7903ddaf867d6359f12420fa33f) is a LoRA for FLUX.1-dev that draws pixel art character sprites.
 
 ## Inference
 
-Run from the repository root with the render node for your allocated card.
+Follow the [C500 setup](../README.md#setup). The first run downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the adapter from Hugging Face.
 
-~~~sh
+```sh
 bash tianyi/platforms/MUXI_C500/flux_pokemon_trainer_sprites/run.sh \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
-~~~
+  --prompt 'a traveler by a stone bridge' --seed 42 --output /outputs/traveler.png
+```
 
-The [A100 settings](../../../models/flux_pokemon_trainer_sprites/config.json) use 1024 × 1024 pixels, 28 steps, guidance 3.5, LoRA scale 1.0 and a CPU generator. The pipeline runs in FP16. Three full-resolution VAE GroupNorm layers compute in FP32 to avoid variance overflow and return FP16 activations.
+The BF16 pipeline uses 28 FlowMatch Euler steps at 1024 × 1024, guidance 3.5,
+a 512-token limit and a CPU generator.
 
 ## Evaluation
 
-Run [GenEval](../../../../evaluation/geneval/README.md) on the first 100 prompts with seeds 42–141.
+[GenEval](../../../../evaluation/geneval/README.md) runs the first 100 prompts
+with seeds 42–141 and scores the images on CPU.
 
-~~~sh
+```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_pokemon_trainer_sprites
-~~~
-
-Both platforms matched 3 of 80 single-object prompts and 0 of 20 two-object prompts. The mean category accuracy was 0.01875.
+```

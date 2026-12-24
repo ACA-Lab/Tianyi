@@ -1495,7 +1495,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_dedistilled_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_dev_abliterated
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_eric_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_monochrome_manga
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_pokemon_trainer_sprites
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_srpo_rank128_rq
@@ -4736,6 +4735,16 @@ only to the transformer. The CPU evaluator scores all 100 images.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_krea_extracted_rank256
+```
+
+### Trainer Sprites on MetaX C500
+
+[Trainer Sprites](../../tianyi/platforms/MUXI_C500/flux_pokemon_trainer_sprites/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 1024 × 1024 images
+in 28 steps with guidance 3.5 and score them on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_pokemon_trainer_sprites
 ```
 
 ### Animation2K on MetaX C500
