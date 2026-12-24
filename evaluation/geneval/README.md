@@ -1664,7 +1664,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_qw
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_z
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_live_3d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_vector_journey
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v4_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_1_novae
@@ -2788,6 +2787,17 @@ sampling parameters as A100. [Inference setup](../../tianyi/platforms/MUXI_C500/
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model spark_chroma_preview
+```
+
+### Ton618 Only Stickers on C500
+
+The [Ton618 Only Stickers runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_ton618_stickers/README.md)
+adds `Only Sticker,` to the first 100 GenEval prompts and uses CPU seeds 42–141.
+It generates 1024 × 1024 images in 28 steps with guidance 3.5. The CPU scorer
+reports the mean of the two category accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
 ```
 
 ### FLUX Coloring Book by prithivMLmods on C500

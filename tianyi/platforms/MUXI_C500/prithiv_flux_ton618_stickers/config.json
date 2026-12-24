@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "prithivMLmods/Ton618-Only-Stickers-Flux-LoRA",
+    "revision": "e807d7f5734cfbdd019f659b8e2a86e1af7fd81c",
+    "filename": "only-stickers.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  },
+  "prompt_prefix": "Only Sticker, "
+}
