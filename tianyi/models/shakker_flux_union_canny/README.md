@@ -1,6 +1,6 @@
 # Shakker Labs FLUX.1-dev Union Pro Canny on A100
 
-[FLUX.1-dev Union Pro](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro/tree/b8f5aa82147723080efc9221f4fa5cc030dd38c4) uses the edges of a reference photo to guide image generation. The launcher downloads the pinned ControlNet and the [FLUX.1-dev base](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files). It resizes the reference to 512 × 512, applies Canny thresholds 100 and 200, and runs 12 denoising steps with guidance 3.5.
+[FLUX.1-dev Union Pro](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro/tree/b8f5aa82147723080efc9221f4fa5cc030dd38c4) uses the edges of a reference photo to guide image generation. The launcher downloads the pinned ControlNet and the [FLUX.1-dev base](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files). It resizes the reference to 512 × 512, applies Canny thresholds 100 and 200, and runs 24 denoising steps with guidance 3.5.
 
 ## Inference
 

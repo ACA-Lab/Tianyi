@@ -13,7 +13,7 @@
   "sampling": {
     "width": 512,
     "height": 512,
-    "num_inference_steps": 12,
+    "num_inference_steps": 24,
     "guidance_scale": 3.5,
     "control_mode": 0,
     "controlnet_conditioning_scale": 0.7,
