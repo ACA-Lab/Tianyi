@@ -2,13 +2,15 @@
 
 from pathlib import Path
 
-from tianyi.models.flux_checkpoint import load_pipeline
-from tianyi.models.text_to_image import run_cli
-
-CONFIG = (
-    Path(__file__).resolve().parents[3] / "models/pixelwave_flux_dev_03/config.json"
-)
-
+from tianyi.models.comfy_video import run_text_workflow
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, CONFIG, __doc__)
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "4",
+        __doc__,
+        seed_nodes=("9",),
+        seed_field="seed",
+        save_node="11",
+        output_prefix="image",
+    )

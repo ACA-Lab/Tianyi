@@ -1,25 +1,28 @@
 # PixelWave FLUX.1-dev 03 on MetaX C500
 
-[PixelWave FLUX.1-dev 03](https://huggingface.co/mikeyandfriends/PixelWave_FLUX.1-dev_03/tree/0da454d0c56e707e0b30b0581f1ff8596afef08c)
-generates 1024 × 1024 images from text with a BF16 FLUX pipeline.
-The C500 runner uses model CPU offload and the [A100 sampling settings](../../../models/pixelwave_flux_dev_03/config.json)
-of 30 steps, guidance 3.5 and a 512-token T5 limit.
+[PixelWave](https://huggingface.co/mikeyandfriends/PixelWave_FLUX.1-dev_03)
+is a FLUX.1-dev fine-tune for text-to-image generation. The
+[ComfyUI workflow](workflow.json) uses the BF16 checkpoint, DPM++ 2M
+and the SGM Uniform schedule. It generates 1024 × 1024 images in 30 steps
+with FLUX guidance 3.5 and sampler CFG 1.
 
 ## Inference
 
-[Build the shared image](../whitebox_cartoonizer/README.md#inference) and set
-`MUXI_RENDER_DEVICE` to the allocated card. The runner downloads the checkpoint
-from Hugging Face on first use.
+Build the [shared C500 image](../README.md#setup) and set
+`MUXI_RENDER_DEVICE` to the card's render node. Accept the
+[FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev)
+and set `HF_TOKEN` for access to the VAE. The launcher downloads the
+[model and encoders](config.json) from Hugging Face.
 
 ```sh
-tianyi/platforms/MUXI_C500/pixelwave_flux_dev_03/run.sh \
-  --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MUXI_C500/pixelwave_flux_dev_03/run.sh \
+    --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) generates one image for each
-of the first 100 prompts using CPU seeds 42–141. Both platforms scored 0.91875 and agreed on all 100 images.
+[GenEval](../../../../evaluation/geneval/README.md) runs the same workflow
+on the first 100 prompts with seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelwave_flux_dev_03
