@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "openfree/pierre-auguste-renoir",
     "revision": "6ee541bec52ca5bf1bbbe00c962523fdf5c3182c",

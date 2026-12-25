@@ -21,6 +21,7 @@ bash tianyi/platforms/MLU_590/openfree_flux_pierre_auguste_renoir/run.sh \
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts.
 Both platforms draw initial noise on the CPU with seeds 42–141.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model openfree_flux_pierre_auguste_renoir
