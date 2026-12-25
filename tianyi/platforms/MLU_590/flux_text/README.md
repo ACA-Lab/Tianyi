@@ -16,7 +16,10 @@ bash tianyi/platforms/MLU_590/flux_text/run.sh \
 
 ## Evaluation
 
-The [VDEBench word-fill evaluator](../../../../evaluation/vde_wordfill/README.md) prepares 50 document edits and renders each target glyph. ImgEdit Judge compares the three inputs and the edited page against the original instruction.
+The [VDEBench word-fill evaluator](../../../../evaluation/vde_wordfill/README.md) prepares 50 document edits and renders each target glyph. Run all 50 edits in order. The VAE stream starts at seed 42
+and advances twice per edit. Each fill latent has a separate seed from 42 to 91.
+ImgEdit Judge compares the three inputs and the edited page against the original
+instruction and scores three criteria on a scale of 1 to 5.
 
 ```sh
 python3 evaluation/vde_wordfill/evaluate_MLU590.py --model flux_text

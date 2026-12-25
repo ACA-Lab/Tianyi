@@ -1,19 +1,28 @@
 # FLUX-Text
 
-The word-fill model edits text in a document using a white glyph canvas with
-black text, an editable-region mask, and a source image. The archived run used
-one A100, FLUX.1 Fill dev in BF16, the multisize adapter, and 28 denoising steps.
-The launcher shares the CUDA 12.4 image and uses the author's low-memory path.
-Downloading the FLUX.1 Fill dev base requires Hugging Face access to that model.
+[FLUX-Text](https://huggingface.co/GD-ML/FLUX-Text) replaces text in a document.
+It takes a glyph image, a region mask and the original page, in that order.
+The multisize adapter selects a resolution from the page dimensions.
+
+## Inference
+
+Accept the [FLUX.1 Fill dev license](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
+and set `HF_TOKEN`. The launcher uses the [author's low-memory pipeline](https://github.com/AMAP-ML/FluxText/tree/d406544eed05a4a705693ff8e50b02382879fc79)
+in BF16 with 28 steps and guidance 3.5.
 
 ```bash
 bash tianyi/models/flux_text/run.sh \
-    --image outputs/glyph.png outputs/mask.png outputs/source.png \
-    --prompt 'A document with the title "Annual report"' --output outputs/filled.png
-python3 -m evaluation.vde_wordfill.evaluate --model flux_text
+    --image /workspace/tianyi/models/flux_text/report-glyph.png /workspace/tianyi/models/flux_text/report-mask.png /workspace/tianyi/models/flux_text/report-canvas.png \
+    --prompt 'A document with the title "Annual report"' --seed 42 --output /outputs/filled.png
 ```
 
-The archived 50-case score was **3.65 / 5 = 0.73**. The current public FLUX-Text
-revision supplies the same adapter and YAML as the archived revision.
+## Evaluation
 
-[Author code](https://github.com/AMAP-ML/FluxText/tree/d406544eed05a4a705693ff8e50b02382879fc79) · [Adapter](https://huggingface.co/GD-ML/FLUX-Text/tree/dcebeaee2f9fdb2876706a9b803b9413408f1f4f) · [Evaluation](../../../evaluation/vde_wordfill/README.md)
+[VDEBench](../../../evaluation/vde_wordfill/README.md) runs 50 edits in order.
+The VAE stream starts at seed 42 and advances twice per edit. Fill latents use
+separate seeds from 42 to 91. ImgEdit Judge scores each edit on three criteria.
+The final score is the mean rating divided by five.
+
+```bash
+python3 evaluation/vde_wordfill/evaluate.py --model flux_text
+```

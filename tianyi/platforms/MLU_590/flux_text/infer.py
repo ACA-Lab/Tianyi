@@ -15,7 +15,6 @@ def load_pipeline(config):
     prepare_runtime()
     from tianyi.models.flux_text.infer import load_pipeline as load
 
-    torch.manual_seed(42)
     torch.mlu.manual_seed_all(42)
     pipe, model = load(config)
     positions = pipe.transformer.pos_embed.forward
