@@ -1594,7 +1594,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model aurora_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kenshi_01_clipfix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clarity_v3
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model silicon29
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v1_curated
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lcm_dreamshaper_v7
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega_rt
@@ -2394,6 +2393,18 @@ generates 1024 × 1024 images from the first 100 prompts with CPU seeds
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
+```
+
+### Silicon29
+
+[Silicon29 on C500](../../tianyi/platforms/MUXI_C500/silicon29/README.md)
+uses the first 100 prompts with CPU seeds 42–141.
+DPM++ 2M uses guidance 13 and 42 steps at 512 × 512.
+The second pass doubles the latent resolution and runs another 42 steps
+at strength 0.5 to produce a 1024 × 1024 image.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model silicon29
 ```
 
 ### Juggernaut X v10 on C500
