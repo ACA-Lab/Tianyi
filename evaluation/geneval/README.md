@@ -4385,7 +4385,10 @@ The C500 run matched 77 of 80 single-object prompts and 9 of 20 two-object promp
 
 ### A Certain Thing on MetaX C500
 
-Follow the [model setup](../../tianyi/platforms/MUXI_C500/a_certain_thing/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+The [A Certain Thing runner](../../tianyi/platforms/MUXI_C500/a_certain_thing/README.md)
+generates a 512 × 512 image for each of the first 100 prompts. It uses
+28 Euler ancestral steps, guidance 11 and CPU seeds 42–141. GenEval scores
+the images on CPU and averages single-object and two-object accuracy.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_thing

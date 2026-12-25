@@ -1,21 +1,25 @@
 # A Certain Thing on MetaX C500
 
-[A Certain Thing](https://huggingface.co/JosephusCheung/ACertainThing) is a Stable Diffusion model for anime illustrations. The shared loader uses the text encoder, UNet, VAE and scheduler from the published checkpoint.
+[A Certain Thing](https://huggingface.co/JosephusCheung/ACertainThing) is a Stable Diffusion model for anime illustrations.
+The C500 runner uses the checkpoint's 11-layer CLIP encoder and runs the
+UNet and VAE in FP16.
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to the render node assigned to your card. The first run downloads the weights to the Hugging Face cache.
+Follow the [C500 setup](../README.md#setup). The first run downloads the
+weights from Hugging Face. The runner generates a 512 × 512 image with
+28 Euler ancestral steps, guidance 11 and a CPU generator.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/a_certain_thing/run.sh \
   --prompt 'an illustrated mountain railway in spring' --seed 42 --output /outputs/sample.png
 ```
 
-Both platforms use 512 × 512 images, 50 DDIM steps, guidance 7.5 and a CPU generator. C500 loads the weights in FP16. The final CLIP LayerNorm and VAE decode compute in FP32 and return FP16 outputs.
-
 ## Evaluation
 
-Follow the [GenEval setup](../../../../evaluation/geneval/README.md) for the prompts and detector weights. The default run generates one image per prompt for the first 100 prompts with seeds 42–141, then scores them on CPU.
+[GenEval](../../../../evaluation/geneval/README.md#a-certain-thing-on-metax-c500)
+uses the first 100 prompts with seeds 42–141. The CPU scorer reports the
+mean of single-object and two-object accuracy.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_thing
