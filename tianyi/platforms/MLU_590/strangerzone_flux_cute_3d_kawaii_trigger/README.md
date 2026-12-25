@@ -21,6 +21,7 @@ bash tianyi/platforms/MLU_590/strangerzone_flux_cute_3d_kawaii_trigger/run.sh \
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
 The model receives the same trigger for every prompt. Scoring uses the original object labels.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model strangerzone_flux_cute_3d_kawaii_trigger

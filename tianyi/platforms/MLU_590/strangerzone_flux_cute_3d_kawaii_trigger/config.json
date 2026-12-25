@@ -1,0 +1,3 @@
+{
+  "geneval_disable_matmul_tf32": true
+}
