@@ -1,19 +1,26 @@
-# Retro Pixel FLUX LoRA on MetaX C500
+# FLUX Retro Pixel on MetaX C500
 
-Retro Pixel adapts FLUX.1-dev to generate pixel-art images. C500 and A100 use the same BF16 base and load the unfused adapter at scale 1.0. Both use 512 × 512 output, 20 Flow Match Euler steps, guidance 3.5, a maximum text sequence length of 256, and a seeded GPU generator.
+[FLUX Retro Pixel](https://huggingface.co/prithivMLmods/Retro-Pixel-Flux-LoRA/tree/fd15150d154c9cf2ab68ce30dca7ee6c05729578) is a LoRA for FLUX.1-dev that renders scenes as pixel art.
+The runner prepends `Retro Pixel,` to each prompt.
 
 ## Inference
 
-Build the shared C500 image and select a render node. The launcher downloads the pinned base and adapter on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [FLUX.1-dev base](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) · [Retro Pixel adapter](https://huggingface.co/prithivMLmods/Retro-Pixel-Flux-LoRA/tree/fd15150d154c9cf2ab68ce30dca7ee6c05729578)
+Follow the [C500 setup](../README.md#setup). The first run downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the adapter from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/prithiv_flux_retro_pixel/run.sh \
-  --prompt 'pixel art of a village at dusk with lanterns' --seed 42 --output /outputs/village.png
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
+
+The BF16 pipeline uses 28 FlowMatch Euler steps at 1024 × 1024, guidance 3.5,
+a 512-token limit and a CPU generator.
 
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.91875** on C500 and **0.89375** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) runs the first 100 prompts
+with seeds 42–141 and scores the images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_retro_pixel

@@ -1607,7 +1607,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_sdxlvae_t5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_xl_2_1024_ms
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model plasmo_woolitize
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_retro_pixel
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_epic_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_tarot
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_animex_v2
@@ -4771,6 +4770,16 @@ in 28 steps with guidance 3.5 and score them on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_auguste_renoir
+```
+
+### FLUX Retro Pixel on MetaX C500
+
+[FLUX Retro Pixel](../../tianyi/platforms/MUXI_C500/prithiv_flux_retro_pixel/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 1024 × 1024 images
+in 28 steps with guidance 3.5 and score them on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_retro_pixel
 ```
 
 ### Animation2K on MetaX C500
