@@ -1989,7 +1989,6 @@ mkdir -p /tmp/sf3d-wheels/ && cp -a /build-context/stable-fast-3d/inference.patc
         | tar xz -C "$root/deps" --strip-components=1 "AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION/alpha_clip" "AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION/LICENSE" \
     && cp /build-context/spar3d/Notice "$root/" \
     && patch -p1 --fuzz=0 -d "$root" < /build-context/spar3d/inference.patch \
-    && patch -p1 --fuzz=0 -d "$root" < /build-context/spar3d/sampler-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         loralib==0.1.2 trimesh==4.4.1 gdown==5.2.0 PySocks==1.7.1 beautifulsoup4==4.12.3 soupsieve==2.6 ) &&
 cp -a /build-context/triposr-inference.patch /tmp/ &&

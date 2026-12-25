@@ -23,7 +23,8 @@ bash tianyi/platforms/MUXI_C500/stable_point_aware_3d/run.sh \
 ## Evaluation
 
 The [GSO evaluation](../../../../evaluation/gso_spar3d/README.md#metax-c500)
-measures the distance between the reconstructed mesh and one registered scan.
+reconstructs the tableware set from a masked image and compares the mesh
+with its registered scan using Chamfer-L1.
 
 ```sh
 python3 -m evaluation.gso_spar3d.evaluate_MUXIC500
