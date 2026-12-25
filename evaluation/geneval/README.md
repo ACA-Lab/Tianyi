@@ -5057,9 +5057,10 @@ A100 scored 68/80 and 5/20 for **0.55**.
 
 ### AltDiffusion-m9 on MetaX C500
 
-Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/alt_diffusion_m9/README.md#inference)
-to prepare the A100 lookup table. The runner keeps the safety checker enabled
-and uses 25 PNDM steps and guidance 7.5 for all 100 prompts.
+The [C500 runner](../../tianyi/platforms/MUXI_C500/alt_diffusion_m9/README.md#inference)
+uses 25 DPM-Solver++ steps with guidance 7.5 and the bundled safety checker.
+Generate the first 100 images at 512 × 512 with CPU seeds 42–141, then
+score them on the CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model alt_diffusion_m9
