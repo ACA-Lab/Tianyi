@@ -1617,7 +1617,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model plasmo_woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_epic_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_tarot
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_animex_v2
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_cute_3d_kawaii
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_ghibli_art
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmoe_sd_4x2_v0
@@ -4041,6 +4040,15 @@ host. Score those images with the same CPU detector.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 \
   --model proteus_v0_1 --score-only --output-dir outputs/proteus-a100
+```
+
+[Cute 3D Kawaii on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_cute_3d_kawaii/README.md)
+uses 20 FlowMatch Euler steps at 768 × 1024 with guidance 3.5 and CPU
+seeds 42–141. On the first 100 prompts, C500 scored 0.39375 and A100
+scored 0.38125.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_cute_3d_kawaii
 ```
 
 [Pattern Diffusion on C500](../../tianyi/platforms/MUXI_C500/pattern_diffusion/README.md)
