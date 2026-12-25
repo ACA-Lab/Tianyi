@@ -40,7 +40,7 @@ def joint_attention(
     *,
     scale=None,
     enable_gqa=False,
-    fuse_scale=False,
+    kernel=None,
 ):
     if (
         query.device.type != "mlu"
@@ -67,8 +67,8 @@ def joint_attention(
     # Split only the queries so each softmax still covers every text and image key.
     if scale is None:
         scale = query.size(-1) ** -0.5
-    if fuse_scale:
-        return scaled_attention(query, key, value, scale)
+    if kernel is not None:
+        return kernel(query, key, value, scale)
     keys = key.transpose(-1, -2)
     blocks = []
     for part in query.split(512, dim=-2):
@@ -105,10 +105,12 @@ def load_pipeline(config):
     return pipe
 
 
-def run(config, description, *, fuse_scale=False, loader=load_pipeline):
+def run(config, description, *, fuse_scale=False, loader=load_pipeline, kernel=None):
     rotary = transformer_flux.get_1d_rotary_pos_embed
     transformer_flux.get_1d_rotary_pos_embed = rotary_tables
-    F.scaled_dot_product_attention = partial(joint_attention, fuse_scale=fuse_scale)
+    if fuse_scale:
+        kernel = scaled_attention
+    F.scaled_dot_product_attention = partial(joint_attention, kernel=kernel)
     try:
         run_cli(loader, config, description)
     finally:

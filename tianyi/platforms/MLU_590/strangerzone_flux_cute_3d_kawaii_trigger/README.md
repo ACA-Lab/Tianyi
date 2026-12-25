@@ -9,7 +9,8 @@ adds `Cute 3d Kawaii` to the start of each prompt.
 Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and run from the repository root.
 The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
-20 FlowMatch Euler steps and guidance 3.5 at 768 × 1024.
+20 FlowMatch Euler steps and guidance 3.5 at 768 × 1024. The MLU scales
+queries and keys before each BF16 dot product and processes 512 queries at a time.
 
 ```sh
 bash tianyi/platforms/MLU_590/strangerzone_flux_cute_3d_kawaii_trigger/run.sh \
