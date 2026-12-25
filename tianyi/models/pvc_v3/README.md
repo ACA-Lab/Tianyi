@@ -1,13 +1,20 @@
-# PVC v3
+# PVC v3 on A100
 
-The archived A100 run loaded the released UNet, CLIP encoder and VAE in FP16. It generated 512 × 512 images with the checkpoint's PNDM scheduler, 50 steps, guidance scale 7.5, an empty negative prompt and a seeded CPU generator. [Model release](https://huggingface.co/p1atdev/pvc-v3/tree/1222cea362bfa36297519969d9b0fcf88ef1c9f6) · [Generation settings](config.json)
+[PVC v3](https://huggingface.co/p1atdev/pvc-v3/tree/1222cea362bfa36297519969d9b0fcf88ef1c9f6) generates images of painted PVC figurines. The first run downloads the checkpoint from Hugging Face.
 
-```bash
-bash tianyi/models/pvc_v3/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/pvc_v3/bench.png
+The [Diffusers example](https://huggingface.co/p1atdev/pvc-v3/blob/1222cea362bfa36297519969d9b0fcf88ef1c9f6/README.md) uses 20 steps and guidance 7. Both platforms produce 768 × 768 images with the bundled PNDM scheduler.
+
+## Inference
+
+```sh
+bash tianyi/models/pvc_v3/run.sh --prompt 'a blue bird on a branch' --seed 42 --output /outputs/pvc_v3/sample.png
 ```
 
-Run all 100 GenEval prompts from the repository root. The archived score was **0.76875**, with 79 of 80 single-object prompts and 11 of 20 two-object prompts correct. [GenEval protocol](../../../evaluation/geneval/README.md)
+## GenEval
 
-```bash
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and seeds 42–141.
+Both platforms draw the initial noise on CPU and use an empty negative prompt.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model pvc_v3
 ```
