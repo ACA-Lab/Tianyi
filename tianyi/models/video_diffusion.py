@@ -101,6 +101,7 @@ def run_cli(
     image_conditioned=False,
     image_only=False,
     prepare_condition=None,
+    request_inputs=None,
     offload_device=None,
     placement_override=None,
     resident_device="cuda:0",
@@ -151,6 +152,8 @@ def run_cli(
                     inputs["image"] = image
                 else:
                     inputs.update(prepare_condition(image, config["sampling"]))
+            if request_inputs is not None:
+                inputs.update(request_inputs(row, config["sampling"]))
             frames = pipe(
                 generator=generator,
                 **inputs,

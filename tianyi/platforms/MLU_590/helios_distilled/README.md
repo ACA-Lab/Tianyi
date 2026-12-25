@@ -6,7 +6,11 @@ Helios-Distilled generates 33-frame videos with two denoising steps per pyramid 
 bash tianyi/platforms/MLU_590/helios_distilled/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/helios_distilled/sample.mp4
 ```
 
-The 15-prompt VBench run scored **0.307823** on MLU590 and **0.307769** on A100. [VBench protocol](../../../../evaluation/vbench_t2v/README.md)
+The MLU runner processes attention in blocks and splits the feed-forward output projection at the first two resolutions.
+
+## Evaluation
+
+Each of the 15 VBench prompts uses its own seed from 42 to 56 for the CPU generator and both device-side upsampling stages. VBench scores all 16 dimensions on CPU and encodes one frame at a time for background consistency. [VBench protocol](../../../../evaluation/vbench_t2v/README.md)
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model helios_distilled

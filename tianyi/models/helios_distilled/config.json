@@ -17,6 +17,9 @@
   "placement": "sequential",
   "generator_device": "cpu",
   "fps": 16,
+  "vbench_decoded_frames": 33,
+  "vbench_background_frame_batch": 1,
+  "vbench_device": "cpu",
   "sampling": {
     "height": 256,
     "width": 448,
