@@ -8,22 +8,22 @@
     },
     {
       "folder": "text_encoders",
-      "repo_id": "comfyanonymous/flux_text_encoders",
-      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
-      "filename": "clip_l.safetensors"
+      "repo_id": "silveroxides/CLIP-Collection",
+      "revision": "a154f444f879a6c12894604ec8e4cfbcf972092e",
+      "filename": "t5xxl_flan_fp8_scaled.safetensors"
     },
     {
       "folder": "text_encoders",
-      "repo_id": "comfyanonymous/flux_text_encoders",
-      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
-      "filename": "t5xxl_fp16.safetensors"
+      "repo_id": "zer0int/CLIP-GmP-ViT-L-14",
+      "revision": "0b0bcd1f834709cca4b197dceacd9a04858077de",
+      "filename": "ViT-L-14-TEXT-detail-improved-hiT-GmP-TE-only-HF.safetensors"
     },
     {
       "folder": "vae",
-      "repo_id": "AI-ModelScope/FLUX.1-dev",
-      "modelscope_revision": "a23b462e3c4e0923fa80e4a077d0f60c42825316",
-      "filename": "ae.safetensors",
-      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "modelscope_revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "filename": "ae.safetensors"
     }
   ],
   "server_args": [

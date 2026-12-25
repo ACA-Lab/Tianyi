@@ -1,137 +1,125 @@
 {
-  "1": {
-    "class_type": "UNETLoader",
-    "inputs": {
-      "unet_name": "Flux1-Dev-SRPO-v1-fp8.safetensors",
-      "weight_dtype": "fp8_e4m3fn"
-    }
-  },
-  "2": {
-    "class_type": "DualCLIPLoader",
-    "inputs": {
-      "clip_name1": "clip_l.safetensors",
-      "clip_name2": "t5xxl_fp16.safetensors",
-      "type": "flux",
-      "device": "default"
-    }
-  },
-  "3": {
-    "class_type": "VAELoader",
-    "inputs": {
-      "vae_name": "ae.safetensors"
-    }
-  },
-  "4": {
-    "class_type": "CLIPTextEncode",
-    "inputs": {
-      "clip": [
-        "2",
-        0
-      ],
-      "text": ""
-    }
-  },
-  "5": {
-    "class_type": "FluxGuidance",
-    "inputs": {
-      "conditioning": [
-        "4",
-        0
-      ],
-      "guidance": 3.5
-    }
-  },
-  "6": {
-    "class_type": "EmptySD3LatentImage",
-    "inputs": {
-      "width": 768,
-      "height": 768,
-      "batch_size": 1
-    }
-  },
-  "7": {
-    "class_type": "RandomNoise",
-    "inputs": {
-      "noise_seed": 42
-    }
-  },
-  "8": {
-    "class_type": "BasicGuider",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "conditioning": [
-        "5",
-        0
-      ]
-    }
-  },
-  "9": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-      "sampler_name": "euler"
-    }
-  },
-  "10": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-      "model": [
-        "1",
-        0
-      ],
-      "scheduler": "simple",
-      "steps": 28,
-      "denoise": 1.0
-    }
-  },
-  "11": {
-    "class_type": "SamplerCustomAdvanced",
-    "inputs": {
-      "noise": [
-        "7",
-        0
-      ],
-      "guider": [
-        "8",
-        0
-      ],
-      "sampler": [
-        "9",
-        0
-      ],
-      "sigmas": [
-        "10",
-        0
-      ],
-      "latent_image": [
-        "6",
-        0
-      ]
-    }
-  },
-  "12": {
-    "class_type": "VAEDecode",
+  "52": {
     "inputs": {
       "samples": [
-        "11",
+        "110",
         0
       ],
       "vae": [
-        "3",
+        "434",
         0
       ]
-    }
+    },
+    "class_type": "VAEDecode"
   },
-  "13": {
-    "class_type": "SaveImage",
+  "110": {
+    "inputs": {
+      "seed": 42,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "beta",
+      "denoise": 1.0,
+      "model": [
+        "118",
+        0
+      ],
+      "positive": [
+        "119",
+        0
+      ],
+      "negative": [
+        "428",
+        0
+      ],
+      "latent_image": [
+        "525",
+        0
+      ]
+    },
+    "class_type": "KSampler"
+  },
+  "118": {
+    "inputs": {
+      "max_shift": 1.15,
+      "base_shift": 0.5,
+      "width": 768,
+      "height": 1024,
+      "model": [
+        "443",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingFlux"
+  },
+  "119": {
+    "inputs": {
+      "guidance": 3.5,
+      "conditioning": [
+        "455",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance"
+  },
+  "428": {
+    "inputs": {
+      "text": "bad image, bad photo, bad hand, bad finger, logo, Backlight, worst quality, low resolution, distorted, twisted, watermark.",
+      "clip": [
+        "436",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "434": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "436": {
+    "inputs": {
+      "clip_name1": "t5xxl_flan_fp8_scaled.safetensors",
+      "clip_name2": "ViT-L-14-TEXT-detail-improved-hiT-GmP-TE-only-HF.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader"
+  },
+  "443": {
+    "inputs": {
+      "unet_name": "Flux1-Dev-SRPO-v1-fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "455": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "436",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "525": {
+    "inputs": {
+      "width": 768,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "559": {
     "inputs": {
       "images": [
-        "12",
+        "52",
         0
       ],
       "filename_prefix": "image"
-    }
+    },
+    "class_type": "SaveImage"
   }
 }
