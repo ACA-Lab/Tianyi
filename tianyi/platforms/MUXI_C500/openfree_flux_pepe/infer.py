@@ -1,48 +1,42 @@
-"""Run the FLUX Pepe LoRA on MetaX C500."""
+"""Generate images with FLUX Pepe on MetaX C500."""
 
-from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
-import peft.tuners.lora.model as lora
 import torch
-from diffusers.pipelines.flux import pipeline_flux
-from diffusers.utils.torch_utils import randn_tensor
-from torch.nn import functional as F
+from diffusers.models.attention_dispatch import dispatch_attention_fn
+from diffusers.models.transformers import transformer_flux
 
-from tianyi.models.openfree_flux_pepe import infer
-from tianyi.platforms.MUXI_C500.pyramid_flow_sd3.noise import normal
-
-
-def initial_noise(shape, generator, device, dtype):
-    # Advance the C500 generator once, as in the original FLUX sampler.
-    randn_tensor(shape, generator=generator, device=device, dtype=dtype)
-    values = normal(generator.initial_seed(), torch.Size(shape).numel())
-    return torch.from_numpy(values).reshape(shape).to(device=device, dtype=dtype)
+from tianyi.models.diffusion_lora import load_pipeline
+from tianyi.models.text_to_image import generate_image, run_cli
 
 
-def t5_output(layer, x):
-    # Round the running sum to BF16 after each group of T5 channels.
-    total = 0
-    for start, end in ((0, 3456), (3456, 6912), (6912, 10240)):
-        part = F.linear(x[..., start:end].float(), layer.weight[:, start:end].float())
-        total = (total + part).bfloat16().float()
-    return total.bfloat16()
+def joint_attention(query, key, value, attn_mask=None, **kwargs):
+    if attn_mask is not None:
+        return dispatch_attention_fn(query, key, value, attn_mask=attn_mask, **kwargs)
+
+    # Scale the already rounded BF16 dot product in BF16.
+    scale = query.size(-1) ** -0.5
+    queries = query.transpose(1, 2)
+    keys = key.transpose(1, 2).flatten(0, 1).transpose(1, 2)
+    values = value.transpose(1, 2).flatten(0, 1)
+    blocks = []
+    for part in queries.flatten(0, 1).split(512, dim=1):
+        scores = torch.bmm(part, keys)
+        scores.mul_(scale)
+        blocks.append(torch.bmm(scores.softmax(-1), values))
+    return torch.cat(blocks, dim=1).view_as(queries).transpose(1, 2)
 
 
-def load_pipeline(config):
-    pipe = infer.load_pipeline(config)
-    for block in pipe.text_encoder_2.encoder.block:
-        layer = block.layer[-1].DenseReluDense.wo
-        target = "_old_forward" if hasattr(layer, "_hf_hook") else "forward"
-        setattr(layer, target, partial(t5_output, layer))
-    return pipe
+def generate(pipe, prompt, **kwargs):
+    return generate_image(pipe, prompt + " pepe", **kwargs)
 
 
 if __name__ == "__main__":
-    lora.is_bnb_available = lambda: False
-    lora.is_bnb_4bit_available = lambda: False
-    with patch.object(pipeline_flux, "randn_tensor", initial_noise):
-        infer.run_cli(
-            load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__
+    with patch.object(transformer_flux, "dispatch_attention_fn", joint_attention):
+        run_cli(
+            load_pipeline,
+            Path(__file__).with_name("config.json"),
+            __doc__,
+            generate=generate,
         )
