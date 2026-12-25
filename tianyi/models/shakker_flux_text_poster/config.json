@@ -4,6 +4,7 @@
     "revision": "0be8bb508a393379cc3be31108b4767a925425d3",
     "filename": "FLUX-dev-lora-Text-Poster.safetensors"
   },
+  "prompt_prefix": "Text poster, ",
   "sampling": {
     "generator_device": "cpu",
     "width": 1024,
