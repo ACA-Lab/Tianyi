@@ -453,6 +453,8 @@ def evaluate_variant(model, config, output, *, variant=None):
         "wan13b_causvid_musubi",
     }:
         score.append("--framewise-background")
+    if config.get("vbench_match_color_boxes"):
+        score.append("--match-color-boxes")
     if config.get("vbench_omit_undefined_color"):
         score.append("--omit-undefined-color")
     if model.name in CLIP_ON_MLU:

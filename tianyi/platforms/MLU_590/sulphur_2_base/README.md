@@ -21,10 +21,10 @@ bash tianyi/platforms/MLU_590/sulphur_2_base/run.sh \
 
 ## Evaluation
 
+[VBench](../../../../evaluation/vbench_t2v/README.md) uses 15 prompts with first-stage seeds 42–56
+and averages 16 dimensions. As on A100, the background judge encodes one frame at
+a time. The color judge pairs each caption with the label of its detection box.
+
 ```bash
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model sulphur_2_base
 ```
-
-[VBench](../../../../evaluation/vbench_t2v/README.md) uses 15 prompts and first-stage
-seeds 42–56. The mean across 16 dimensions was **0.638533** on MLU590 and
-**0.651859** on A100.

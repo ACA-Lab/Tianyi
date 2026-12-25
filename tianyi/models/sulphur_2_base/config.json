@@ -39,5 +39,7 @@
     "--cpu-vae"
   ],
   "vbench_metric": "vbench_macro_mean_16",
-  "vbench_decoded_frames": 241
+  "vbench_decoded_frames": 241,
+  "vbench_background_frame_batch": 1,
+  "vbench_match_color_boxes": true
 }
