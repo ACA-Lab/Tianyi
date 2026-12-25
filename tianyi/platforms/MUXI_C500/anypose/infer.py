@@ -9,7 +9,7 @@ from diffusers.pipelines.qwenimage import pipeline_qwenimage_edit_plus
 from tianyi.models.anypose import infer
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_edit_lora import edit_rgb_pair
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 if __name__ == "__main__":
     with patch.object(pipeline_qwenimage_edit_plus, "randn_tensor", initial_noise):
