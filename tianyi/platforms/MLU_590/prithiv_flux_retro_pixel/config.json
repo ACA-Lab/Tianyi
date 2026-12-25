@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "prithivMLmods/Retro-Pixel-Flux-LoRA",
     "revision": "fd15150d154c9cf2ab68ce30dca7ee6c05729578",
