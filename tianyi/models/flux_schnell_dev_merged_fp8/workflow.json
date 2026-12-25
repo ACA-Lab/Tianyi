@@ -53,7 +53,7 @@
         0
       ],
       "seed": 42,
-      "steps": 28,
+      "steps": 4,
       "cfg": 1.0,
       "sampler_name": "euler",
       "scheduler": "simple",
