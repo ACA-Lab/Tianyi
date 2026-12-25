@@ -22,6 +22,7 @@ bash tianyi/platforms/MLU_590/chroma_unlocked_v50_q8_0/run.sh \
 
 [GenEval](../../../../evaluation/geneval/README.md) generates one image for
 each of the first 100 prompts with seeds 42–141. The MLU scores the images.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model chroma_unlocked_v50_q8_0
