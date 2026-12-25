@@ -2160,3 +2160,14 @@ all 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model stepvideo_t2v
 ```
+
+### Wan2.1-Fun-14B-Control on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/wan21_fun_14b_control/README.md)
+to prepare the shared image and noise table. The evaluator uses 15 text
+prompts without control videos, seeds 42–56 and 49 frames per clip at 16 fps.
+It reports the mean of the 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_14b_control
+```
