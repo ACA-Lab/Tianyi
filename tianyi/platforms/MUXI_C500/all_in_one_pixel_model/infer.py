@@ -8,7 +8,7 @@ from torch.nn import functional as F
 
 from tianyi.models import stable_diffusion
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import (
+from tianyi.platforms.MUXI_C500.clip_norm import (
     clip_layer_norm,
     widen_residual,
 )
