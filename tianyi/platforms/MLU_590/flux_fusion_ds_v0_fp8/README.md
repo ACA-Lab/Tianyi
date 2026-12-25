@@ -20,6 +20,7 @@ bash tianyi/platforms/MLU_590/flux_fusion_ds_v0_fp8/run.sh \
 
 [GenEval](../../../../evaluation/geneval/README.md) scores one image for
 each of the first 100 prompts, using seeds 42–141.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model flux_fusion_ds_v0_fp8
