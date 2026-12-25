@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "multimodalart/product-design",
     "revision": "020c805db2cce8dff8d3698a034f85664ffc57fe",
