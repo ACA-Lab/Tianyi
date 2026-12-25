@@ -15,7 +15,7 @@ from huggingface_hub import snapshot_download
 from transformers import CLIPImageProcessor, XLMRobertaTokenizer
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     model = Path(
         snapshot_download(
@@ -46,4 +46,4 @@ def load_pipeline(config):
         ),
         safety_checker=safety_checker,
         feature_extractor=feature_extractor,
-    ).to("cuda:0")
+    ).to(device)

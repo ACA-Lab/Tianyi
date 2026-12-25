@@ -20,11 +20,12 @@
     "vae/diffusion_pytorch_model.bin"
   ],
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "height": 512,
     "width": 512,
     "num_inference_steps": 25,
     "guidance_scale": 7.5
   },
-  "safety_checker": true
+  "safety_checker": true,
+  "geneval_device": "cpu"
 }
