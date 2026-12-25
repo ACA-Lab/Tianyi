@@ -152,13 +152,16 @@ def draw_fp16_latents(shape, *, generator, device, dtype):
     return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)
 
 
-def initial_noise(shape, *, generator, device, dtype):
+def initial_noise(shape, *, generator, device, dtype, positive_zero=False):
     import torch
     from diffusers.utils.torch_utils import randn_tensor
 
     # Advance the MLU generator once before replacing the draw with A100 noise.
     native = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
     noise, _ = normal_noise(generator.initial_seed(), native.numel())
+    if positive_zero:
+        # CUDA adds the zero mean before rounding to BF16.
+        noise += 0.0
     return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
 
 
