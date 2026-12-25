@@ -7,7 +7,7 @@ import torch
 
 from tianyi.models.wai_illustrious_v80 import infer
 from tianyi.platforms.MUXI_C500.chem_punk.infer import conv3x3
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import clip_layer_norm
+from tianyi.platforms.MUXI_C500.clip_norm import clip_layer_norm
 
 
 def spatial_convolutions(unet):
