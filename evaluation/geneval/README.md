@@ -1722,7 +1722,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model bizgen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
@@ -2495,6 +2494,17 @@ CLIP layer. The empty negative prompt uses the default layer.
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_f222_elysium
 ~~~
+
+### Gf_style on C500
+
+[Gf_style](../../tianyi/platforms/MUXI_C500/gf_style/README.md) uses DDIM with
+guidance 7 and a second pass at strength 0.7. The C500 detector scores the
+first 100 prompts with seeds 42–141. GenEval averages the single-object
+and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
+```
 
 ### Gf_style2
 
