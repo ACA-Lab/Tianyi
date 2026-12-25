@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "sWizad/pokemon-trainer-sprites-pixelart-flux",
     "revision": "e48ccabd7d42a7903ddaf867d6359f12420fa33f",
