@@ -1,20 +1,18 @@
-"""Generate images with RainierMix."""
+"""Generate images with RainierMix V2.5."""
 
 from pathlib import Path
 
 import torch
 from diffusers import DDIMScheduler
 
-from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
+from tianyi.models.stable_diffusion import load_sd15_single_file
 from tianyi.models.text_to_image import run_cli
 
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config, device="cuda:0"):
-    pipe = load_sd_pipeline(config, device=device, upcast_vae=True)
-    pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config, clip_sample=False)
-    return pipe
+def load_pipeline(config):
+    return load_sd15_single_file(config, scheduler_class=DDIMScheduler, upcast_vae=True)
 
 
 def main():
