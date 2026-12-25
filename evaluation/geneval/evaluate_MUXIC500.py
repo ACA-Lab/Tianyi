@@ -1071,6 +1071,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "flux_eric_cat",
         "alt_diffusion",
         "srpo_refine_fp8",
         "sketchstyle_cutesexyrobutts",

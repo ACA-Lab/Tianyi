@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "ginipick/flux-lora-eric-cat",
+    "revision": "c82cfae7839396f698cbb6c9937af3c447b90f62",
+    "filename": "flux-lora-eric-cat.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  },
+  "prompt_prefix": "eric cat style, "
+}

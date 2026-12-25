@@ -1418,6 +1418,14 @@ Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/whitebox_cartooni
 and choose the command for your model. GenEval downloads the Mask2Former
 and OpenCLIP weights on first use.
 
+[Eric Cat](../../tianyi/platforms/MUXI_C500/flux_eric_cat/README.md) uses
+BF16 FLUX.1-dev with 28 steps and guidance 3.5. The model adds its trigger
+during inference. Both generation and detection run on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_eric_cat
+```
+
 These models generate images on C500 and run the detector on the host CPU.
 
 ```sh
@@ -1502,7 +1510,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_cinestill
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_dedistilled_mix_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_dev_abliterated
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_eric_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_monochrome_manga
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
