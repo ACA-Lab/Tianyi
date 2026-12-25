@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "openfree/pepe",
     "revision": "1fd59fefe05048d3ab24f18391683e27a0e53590",
