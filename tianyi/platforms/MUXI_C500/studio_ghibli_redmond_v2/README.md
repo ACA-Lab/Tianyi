@@ -1,16 +1,25 @@
-# StudioGhibli.Redmond V2
+# StudioGhibli.Redmond V2 on MetaX C500
 
-StudioGhibli.Redmond V2 is an SDXL LoRA for animated illustrations. C500 and A100 apply it at scale 1.0 to the same FP16 SDXL base. Both generate 512 × 512 images in 20 Euler steps with guidance 5.0 and a seeded device generator. [Published adapter](https://huggingface.co/artificialguybr/StudioGhibli.Redmond-V2/tree/303da5a04027e0a1095fcf088bed56d2c0e7314f) · [Base model](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0/files?Revision=3bc892782d6062ef9e880390ee8b2d5d69273f38)
+[StudioGhibli.Redmond V2](https://huggingface.co/artificialguybr/StudioGhibli.Redmond-V2)
+is a LoRA for animated illustrations. It runs on [SDXL Base 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)
+in FP16 at scale 1.0. The runner adds the trigger words and uses a CPU
+generator for 20 Euler steps at 512 × 512 with guidance 5.
 
-Build the shared C500 image and select the assigned render node. The launcher downloads the base model and adapter. [C500 setup](../whitebox_cartoonizer/README.md)
+## Inference
 
-```bash
+Follow the [C500 setup](../README.md#setup) and run from the repository
+root. The first run downloads the weights listed in [config.json](config.json).
+
+```sh
 bash tianyi/platforms/MUXI_C500/studio_ghibli_redmond_v2/run.sh \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+  --prompt 'a small red train beside a lake' --seed 42 --output /outputs/train.png
 ```
 
-GenEval uses the first 100 prompts with seeds 42 through 141. C500 and A100 both scored **0.61875** with 71/80 single-object and 7/20 two-object prompts correct. [Evaluation protocol](../../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
+[GenEval](../../../../evaluation/geneval/README.md) generates and scores
+one image for each of the first 100 prompts using seeds 42–141.
+
+```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model studio_ghibli_redmond_v2
 ```
