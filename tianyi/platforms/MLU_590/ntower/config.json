@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "seawolf2357/ntower",
     "revision": "286feaf49a72bb784f3c5889aa56439aff248474",
