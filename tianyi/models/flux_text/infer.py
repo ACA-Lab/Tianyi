@@ -48,6 +48,8 @@ def output_size(width, height):
 
 
 def load_pipeline(config):
+    # Glyph and mask encoding draw from the default VAE stream, twice per edit.
+    torch.manual_seed(42)
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
