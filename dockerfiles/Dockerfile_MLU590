@@ -7980,3 +7980,24 @@ RUN --mount=type=bind,source=wan-dancer-inference.patch,target=/tmp/wan-dancer.p
     && ln -s /opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 "$root/bin/ffmpeg" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 loguru==0.7.3 pandas==3.0.1 python-dateutil==2.9.0.post0
+
+ARG ANIDOC_REVISION=77e0696cea9df7bb1cd2c254ba21639d3a6ab8f8
+RUN --mount=type=bind,source=anidoc_MLU590.patch,target=/tmp/anidoc.patch \
+    --mount=type=bind,source=anidoc_MLU590.cpp,target=/tmp/sampling.cpp \
+    root=/opt/tianyi/anidoc \
+    && source="AniDoc-$ANIDOC_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yihao-meng/AniDoc/tar.gz/$ANIDOC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/license.txt" "$source/utils.py" \
+            "$source/models_diffusers" "$source/pipelines" "$source/scripts_infer" "$source/lineart_extractor" \
+            "$source/LightGlue/lightglue" "$source/LightGlue/LICENSE" "$source/cotracker/__init__.py" \
+            "$source/cotracker/predictor.py" "$source/cotracker/models" "$source/cotracker/utils" \
+    && g++ -std=c++17 -O3 -mfma -mf16c -ffp-contract=off -fopenmp -shared -fPIC \
+        /tmp/sampling.cpp -o "$root/sampling.so" \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/anidoc.patch \
+    && { printf 'import warnings\nimport torch\n'; \
+        sed -n '/^def sample_trajectories_with_ref(/,/^    return pred_tracks_sampled, pred_visibility_sampled, coords0_sampled/p' "$root/cotracker/predictor.py"; \
+    } > "$root/select_trajectory.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.24.0 torch-dct==0.1.6 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0

@@ -6036,6 +6036,16 @@ case "${1:-}" in
             -e PYTHONPATH="$comfy:/opt/tianyi/ecomid:/opt/tianyi/comfy-ltx:/opt/tianyi/hi3d/deps:/opt/tianyi/facexlib:/opt/tianyi/liveportrait/deps:/workspace")
         shift
         ;;
+    --anidoc)
+        anidoc=/opt/tianyi/anidoc
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e MPLBACKEND=Agg
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TIANYI_ANIDOC_SOURCE="$anidoc"
+            -e PYTHONPATH="$anidoc:$anidoc/deps:/opt/tianyi/vidxtend/deps:/workspace")
+        shift
+        ;;
     --vidxtend)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

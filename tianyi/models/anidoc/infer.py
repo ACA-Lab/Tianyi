@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
 from huggingface_hub import snapshot_download
 from torch.hub import download_url_to_file, get_dir
 
@@ -80,6 +81,8 @@ def main():
         cwd = Path.cwd()
         os.chdir(work)
         try:
+            # The author samples matching points with NumPy before seeding Torch.
+            np.random.seed(args.seed)
             runpy.run_path(str(entry), run_name="__main__")
         finally:
             os.chdir(cwd)
