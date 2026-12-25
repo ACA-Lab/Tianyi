@@ -1,6 +1,6 @@
 # RainierMix on A100
 
-[RainierMix](https://huggingface.co/Hemlok/RainierMix/tree/46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9) is a Stable Diffusion 1.5 checkpoint. It uses the penultimate CLIP layer (`clip_skip=1`), 50 DDIM steps and guidance 7.5. The UNet and text encoder run in FP16 and the VAE decodes in FP32.
+[RainierMix](https://huggingface.co/Hemlok/RainierMix/tree/46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9) is a Stable Diffusion 1.5 checkpoint. The runner loads the corrected V2.5 file from `Modified-Model/V2.5/RainierMix-V2.5.safetensors`. It uses the penultimate CLIP layer (`clip_skip=1`), 50 DDIM steps and guidance 7.5. The UNet and text encoder run in FP16 and the VAE decodes in FP32.
 
 ## Inference
 
