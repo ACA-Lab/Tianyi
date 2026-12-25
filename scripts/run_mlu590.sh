@@ -6288,7 +6288,7 @@ case "${1:-}" in
         runtime+=(-e PYTHONPATH="$deps:/workspace")
         shift
         ;;
-    --lumina-mgpt|--cosmos-predict2-14b)
+    --lumina-mgpt|--cosmos-predict2-14b|--wan-dancer)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
             echo "MLU_CARDS must contain two distinct card indices" >&2
@@ -6303,7 +6303,20 @@ case "${1:-}" in
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
-        if [ "$1" = --cosmos-predict2-14b ]; then
+        if [ "$1" = --wan-dancer ]; then
+            dancer=/opt/tianyi/wan-dancer
+            # Keep the shared two-stage driver and replace its CUDA worker inside this container.
+            runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+                -v "$root/tianyi/platforms/MLU_590/wan_dancer/infer.py:$workspace/tianyi/models/wan_dancer/generate.py:ro"
+                -e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES= -e FAST=0
+                -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+                -e IMAGEIO_FFMPEG_EXE="$dancer/bin/ffmpeg"
+                -e WAN_DANCER_AUDIO=/hf-cache/tianyi/wan-dancer/KPopDance_5s.wav
+                -e TOKENIZERS_PARALLELISM=false -e NUMBA_CACHE_DIR=/tmp/numba
+                -e PYTHONPATH="$dancer:$dancer/deps:/opt/tianyi/bernini-mlx:/opt/tianyi/humo/deps:/workspace"
+                -e PATH="$dancer/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+        elif [ "$1" = --cosmos-predict2-14b ]; then
             runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
                 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
         else

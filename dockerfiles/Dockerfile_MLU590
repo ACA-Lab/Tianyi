@@ -7966,3 +7966,17 @@ RUN root=/opt/tianyi/deci-v2 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.21.4 \
     && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download as cached_download, hf_hub_download/' \
         "$root/diffusers/utils/dynamic_modules_utils.py"
+
+ARG WAN_DANCER_REVISION=e6c87a94ec733230dac15b924c015f6e6501e618
+RUN --mount=type=bind,source=wan-dancer-inference.patch,target=/tmp/wan-dancer.patch \
+    --mount=type=bind,source=wan-dancer_MLU590.patch,target=/tmp/wan-dancer-mlu.patch \
+    root=/opt/tianyi/wan-dancer && source="Wan-Dancer-$WAN_DANCER_REVISION" \
+    && mkdir -p "$root/bin" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan-Dancer/tar.gz/$WAN_DANCER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+            "$source/gen_video/gen_video_global.py" "$source/gen_video/gen_video_local.py" \
+    && patch --fuzz=0 -l -d "$root" -p1 < /tmp/wan-dancer.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/wan-dancer-mlu.patch \
+    && ln -s /opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 "$root/bin/ffmpeg" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 loguru==0.7.3 pandas==3.0.1 python-dateutil==2.9.0.post0

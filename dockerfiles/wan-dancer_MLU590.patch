@@ -1,0 +1,159 @@
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -29 +29 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
++from tianyi.platforms.MLU_590.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -32 +32 @@
+-from yunchang import LongContextAttention
++from tianyi.platforms.MLU_590.wan_dancer.parallel import LongContextAttention
+@@ -84,0 +85,2 @@
++    original_device = position.device
++    position = position.cpu()
+@@ -88 +90 @@
+-    return x.to(position.dtype)
++    return x.to(position.dtype).to(original_device)
+@@ -110 +112 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -113 +115 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x.dtype).to(x.device)
+@@ -131 +133 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -140 +142 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x.dtype).to(x.device)
+@@ -227 +229 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -582 +584 @@
+-                        device='cuda',
++                        device='cpu',
+@@ -675 +677 @@
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -14,2 +14 @@
+-import xfuser
+-from xfuser.core.distributed import get_sp_group
++from tianyi.platforms.MLU_590.wan_dancer.parallel import get_sp_group
+@@ -36 +35 @@
+-        device="cuda", torch_dtype=torch.float16,
++        device="mlu", torch_dtype=torch.float16,
+@@ -124 +123 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -149 +148 @@
+-        return torch.cuda.mem_get_info(self.device)[1] / (1024 ** 3)
++        return torch.mlu.mem_get_info(self.device)[1] / (1024 ** 3)
+@@ -241 +240 @@
+-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16, tokenizer_path=None, height_division_factor=16, width_division_factor=16, shift=5):
++    def __init__(self, device="mlu", torch_dtype=torch.bfloat16, tokenizer_path=None, height_division_factor=16, width_division_factor=16, shift=5):
+@@ -453,2 +452,2 @@
+-        from xfuser.core.distributed import initialize_model_parallel, init_distributed_environment
+-        dist.init_process_group(backend="nccl", init_method="env://")
++        from tianyi.platforms.MLU_590.wan_dancer.parallel import initialize_model_parallel, init_distributed_environment
++        dist.init_process_group(backend="cncl", init_method="env://")
+@@ -467 +466 @@
+-        local_rank = dist.get_rank() % torch.cuda.device_count()
++        local_rank = dist.get_rank() % torch.mlu.device_count()
+@@ -469 +468 @@
+-        torch.cuda.set_device(local_rank)
++        torch.mlu.set_device(local_rank)
+@@ -473 +472 @@
+-        from xfuser.core.distributed import get_sequence_parallel_world_size
++        from tianyi.platforms.MLU_590.wan_dancer.parallel import get_sequence_parallel_world_size
+@@ -485 +484 @@
+-        device: Union[str, torch.device] = "cuda",
++        device: Union[str, torch.device] = "mlu",
+@@ -1353 +1352 @@
+-    from xfuser.core.distributed import (get_sequence_parallel_rank,
++    from tianyi.platforms.MLU_590.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -1428 +1427 @@
+-        from xfuser.core.distributed import (get_sequence_parallel_rank,
++        from tianyi.platforms.MLU_590.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -1483 +1482 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+@@ -1509 +1508 @@
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+--- a/diffsynth/distributed/xdit_context_parallel.py
++++ b/diffsynth/distributed/xdit_context_parallel.py
+@@ -4 +4 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
++from tianyi.platforms.MLU_590.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -8 +8 @@
+-from yunchang import LongContextAttention
++from tianyi.platforms.MLU_590.wan_dancer.parallel import LongContextAttention, rotate
+@@ -10,0 +11,2 @@
++    original_device = position.device
++    position = position.cpu()
+@@ -14 +16 @@
+-    return x.to(position.dtype)
++    return x.to(position.dtype).to(original_device)
+@@ -28,15 +29,0 @@
+-def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    s_per_rank = x.shape[1]
+-
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-
+-    sp_size = get_sequence_parallel_world_size()
+-    sp_rank = get_sequence_parallel_rank()
+-    freqs = pad_freqs(freqs, s_per_rank * sp_size)
+-    freqs_rank = freqs[(sp_rank * s_per_rank):((sp_rank + 1) * s_per_rank), :, :]
+-
+-    x_out = torch.view_as_real(x_out * freqs_rank).flatten(2)
+-    return x_out.to(x.dtype)
+-
+@@ -53 +40 @@
+-    from xfuser.core.distributed import (get_sequence_parallel_rank,
++    from tianyi.platforms.MLU_590.wan_dancer.parallel import (get_sequence_parallel_rank,
+@@ -89 +76 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+@@ -135,2 +122,2 @@
+-    q = rope_apply(q, freqs, self.num_heads)
+-    k = rope_apply(k, freqs, self.num_heads)
++    q = rotate(q, freqs, self.num_heads)
++    k = rotate(k, freqs, self.num_heads)
+@@ -155 +142 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/diffsynth/vram_management/layers.py
++++ b/diffsynth/vram_management/layers.py
+@@ -16 +16 @@
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
++        gpu_mem_state = torch.mlu.mem_get_info(self.computation_device)
+--- a/gen_video/gen_video_global.py
++++ b/gen_video/gen_video_global.py
+@@ -148 +148 @@
+-        device="cuda",
++        device="mlu",
+@@ -348 +348 @@
+-        dtype=torch.bfloat16, device="cuda"
++        dtype=torch.bfloat16, device="mlu"
+@@ -404 +404 @@
+-    dist.barrier(device_ids=[dist.get_rank()])
++    dist.barrier()
+--- a/gen_video/gen_video_local.py
++++ b/gen_video/gen_video_local.py
+@@ -341 +341 @@
+-    dist.barrier(device_ids=[dist.get_rank()])
++    dist.barrier()
+@@ -361 +361 @@
+-        device="cuda",
++        device="mlu",
+@@ -394 +394 @@
+-    music_feature = torch.from_numpy(music_feature).to(dtype=torch.bfloat16, device='cuda')
++    music_feature = torch.from_numpy(music_feature).to(dtype=torch.bfloat16, device='mlu')
+@@ -460 +460 @@
+-    dist.barrier(device_ids=[dist.get_rank()])
++    dist.barrier()
+@@ -465 +465 @@
+-    dist.barrier(device_ids=[dist.get_rank()])
++    dist.barrier()

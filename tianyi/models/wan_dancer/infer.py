@@ -1,6 +1,7 @@
 """Generate a music-conditioned dance video with Wan-Dancer's two stages."""
 
 import json
+import os
 import subprocess
 import sys
 import wave
@@ -19,6 +20,8 @@ def main():
     model_dir = Path(__file__).resolve().parent
     config_path = model_dir / "config.json"
     config = json.loads(config_path.read_text())
+    if track := os.environ.get("WAN_DANCER_AUDIO"):
+        config["music"]["url"] = Path(track).as_uri()
     for index, request in enumerate(requests):
         request["index"] = index
         for field in ("image", "output"):
