@@ -12,7 +12,7 @@ from diffusers.pipelines.flux import pipeline_flux
 
 from tianyi.models.openfree_flux_morgenstern import infer
 from tianyi.models.text_to_image import generate_image
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 project = ctypes.CDLL("/opt/tianyi/morgenstern-t5.so").project
 project.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int] * 3
