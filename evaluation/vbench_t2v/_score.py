@@ -92,6 +92,7 @@ def main():
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", default="cuda")
     parser.add_argument("--metric-name", default="vbench_macro_mean_16")
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--fixtures", type=Path)
@@ -145,7 +146,9 @@ def main():
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
         judge = VBench(
-            torch.device("cuda") if dim in GRIT else "cuda", str(info), str(dest)
+            torch.device(args.device) if dim in GRIT else args.device,
+            str(info),
+            str(dest),
         )
         try:
             judge.evaluate(

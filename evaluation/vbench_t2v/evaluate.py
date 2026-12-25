@@ -52,13 +52,16 @@ def evaluate_variant(
         "custom_input": "_custom_score",
         "stratified_plus_all_clips": "_assigned_score",
     }.get(options.get("vbench_mode"), "_score")
+    cpu = options.get("vbench_device") == "cpu"
     cmd = [
         ROOT / "scripts/run_a100.sh",
-        "a100-cu117-vbench",
+        "a100-cu117-vbench-cpu" if cpu else "a100-cu117-vbench",
         "python",
         "-m",
         f"evaluation.vbench_t2v.{score_module}",
     ]
+    if cpu:
+        cmd.extend(["--device", "cpu"])
     if sample_count != 15:
         cmd.extend(["--fixtures", f"/workspace/evaluation/vbench_t2v/{fixture_file}"])
     if dimensions := options.get("vbench_assigned_dimensions"):
