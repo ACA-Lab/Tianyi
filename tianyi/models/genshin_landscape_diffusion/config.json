@@ -22,11 +22,13 @@
     "requires_safety_checker": false,
     "use_safetensors": false
   },
+  "prompt_prefix": "ggenshin landscape, ",
   "sampling": {
     "generator_device": "cpu",
     "width": 512,
     "height": 512,
     "num_inference_steps": 50,
     "guidance_scale": 7.5
-  }
+  },
+  "geneval_device": "cpu"
 }
