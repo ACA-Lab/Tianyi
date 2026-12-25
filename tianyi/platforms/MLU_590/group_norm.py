@@ -120,3 +120,20 @@ def use_fp32_group_norm(model):
     for module in model.modules():
         if isinstance(module, torch.nn.GroupNorm) and module.affine:
             module.forward = partial(fp32_group_norm, module)
+
+
+def layer_norm_as_group(layer, value):
+    # Normalize each row as one group so CNNL stores its statistics in FP16.
+    (channels,) = layer.normalized_shape
+    rows = value.contiguous().view(-1, channels, 1, 1)
+    output, _, _ = torch.native_group_norm(
+        rows, layer.weight, layer.bias, rows.size(0), channels, 1, 1, layer.eps
+    )
+    return output.view_as(value)
+
+
+def use_fp16_layer_norm(*models):
+    for model in models:
+        for layer in model.modules():
+            if type(layer) is torch.nn.LayerNorm:
+                layer.forward = partial(layer_norm_as_group, layer)

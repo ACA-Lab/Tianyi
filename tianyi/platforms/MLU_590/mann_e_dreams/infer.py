@@ -19,10 +19,13 @@ def load_mlu_pipeline(config):
         sys.modules[module] = None
 
     from tianyi.models.stable_diffusion_xl import load_pipeline
+    from tianyi.platforms.MLU_590.group_norm import use_fp16_layer_norm
     from tianyi.platforms.MLU_590.precision import set_precision
 
     set_precision()
-    return load_pipeline(config, device="mlu:0")
+    pipe = load_pipeline(config, device="mlu:0")
+    use_fp16_layer_norm(pipe.unet, pipe.text_encoder, pipe.text_encoder_2)
+    return pipe
 
 
 if __name__ == "__main__":
