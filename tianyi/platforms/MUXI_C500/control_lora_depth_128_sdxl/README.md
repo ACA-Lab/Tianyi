@@ -7,11 +7,12 @@ estimates depth in FP32 and produces a 512 × 512 map on the selected card.
 
 ## Inference
 
-Build the [shared image](../whitebox_cartoonizer/README.md#inference), set
+Build the [shared image](../README.md#setup), set
 `MUXI_RENDER_DEVICE` to the assigned card and put a photo in
 `outputs/reference.jpg`. The first run downloads the three
 [model components](../../../models/control_lora_depth_128_sdxl/config.json)
-from Hugging Face.
+from Hugging Face. Place the [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference)
+in `outputs/a100-trig.npz` for the 29 Euler ancestral noise draws.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/control_lora_depth_128_sdxl/run.sh \
@@ -26,12 +27,19 @@ CFG 8 and the negative prompt `black and white`.
 
 ## Evaluation
 
-Run [GenEval](../../../../evaluation/geneval/README.md) with the 553 matched
-COCO references and seeds 42–594. Each platform computes its own depth maps.
+Run [GenEval](../../../../evaluation/geneval/README.md) on the first 100
+COCO references with seeds 42–141. Prepare the depth maps on A100 once.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model control_lora_depth_128_sdxl --full
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m evaluation.geneval.prepare_midas_MUXIC500
 ```
 
-Results go to `outputs/control_lora_depth_128_sdxl/geneval553_muxic500/`.
+Share `$HF_HOME/tianyi/midas-dpt` with the C500 host and run the evaluation.
+For a photo outside the cache, inference estimates depth on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model control_lora_depth_128_sdxl
+```
+
+Results go to `outputs/control_lora_depth_128_sdxl/geneval100_muxic500/`.
 Use `--score-only` with the same command to rescore those images.
