@@ -1410,6 +1410,14 @@ uses the 15 original prompts and CPU seeds 42–56. VBench checks 61 frames per 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_diffusers
 ```
 
+[Helios-Distilled on C500](../../tianyi/platforms/MUXI_C500/helios_distilled/README.md)
+generates 15 clips of 33 frames. Seeds 42–56 control CPU latents and device noise
+between pyramid stages. VBench averages the 16 dimension scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model helios_distilled
+```
+
 [Helios-Mid on C500](../../tianyi/platforms/MUXI_C500/helios_mid/README.md)
 generates 15 clips using the three-stage schedule and CPU seeds 42–56. VBench checks 33 frames per clip and averages all 16 dimensions on CPU.
 
