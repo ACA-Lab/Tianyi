@@ -70,6 +70,8 @@ def evaluate_variant(
         cmd.extend(["--metric-name", metric])
     if frames := options.get("vbench_decoded_frames"):
         cmd.extend(["--expected-frames", str(frames)])
+    if options.get("vbench_match_color_boxes"):
+        cmd.append("--match-color-boxes")
     if options.get("vbench_omit_undefined_color"):
         cmd.append("--omit-undefined-color")
     if options.get("vbench_background_frame_batch") == 1:

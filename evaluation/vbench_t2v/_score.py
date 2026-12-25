@@ -68,6 +68,21 @@ def annotations(fixtures, full_info):
     return groups
 
 
+def color_detections(model, frames):
+    import torch
+
+    predictions = []
+    with torch.no_grad():
+        for frame in frames:
+            if torch.is_tensor(frame):
+                frame = frame.numpy()
+            detections = model.run_caption_tensor(frame)[0]
+            # Each caption carries the object labels for all boxes in the frame.
+            pairs = [[det[0], det[2][i]] for i, det in enumerate(detections)]
+            predictions.append(pairs or [["", ""]])
+    return predictions
+
+
 def framewise_background():
     import torch
     from vbench import background_consistency as module
@@ -95,6 +110,7 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--metric-name", default="vbench_macro_mean_16")
     parser.add_argument("--expected-frames", type=int)
+    parser.add_argument("--match-color-boxes", action="store_true")
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--omit-undefined-color", action="store_true")
@@ -117,6 +133,10 @@ def main():
     import vbench
     from vbench import VBench
 
+    if args.match_color_boxes:
+        from vbench import color
+
+        color.get_dect_from_grit = color_detections
     if args.framewise_background:
         framewise_background()
     full_info = json.loads(

@@ -29,6 +29,7 @@
       "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
     }
   ],
+  "custom_nodes": "sulphur_2_base/custom_nodes",
   "server_args": [
     "--disable-cuda-malloc",
     "--async-offload",
@@ -38,5 +39,7 @@
     "--cpu-vae"
   ],
   "vbench_metric": "vbench_macro_mean_16",
-  "vbench_decoded_frames": 241
+  "vbench_decoded_frames": 241,
+  "vbench_background_frame_batch": 1,
+  "vbench_match_color_boxes": true
 }
