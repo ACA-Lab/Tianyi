@@ -21,6 +21,7 @@ bash tianyi/platforms/MLU_590/deci_diffusion_v2/run.sh \
 [GenEval](../../../../evaluation/geneval) uses the first 100 prompts with seeds
 42–141. Both platforms draw initial noise on the CPU and keep the black
 images returned by the model's safety checker.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model deci_diffusion_v2
