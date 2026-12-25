@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "Datou1111/shou_xin",
     "filename": "shou_xin.safetensors",
