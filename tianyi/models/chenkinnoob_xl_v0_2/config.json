@@ -15,5 +15,9 @@
     "width": 1024,
     "num_inference_steps": 28,
     "guidance_scale": 5.5
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
   }
 }
