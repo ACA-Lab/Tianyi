@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "dataautogpt3/FLUX-AestheticAnime",
     "revision": "ba98f43cf0059dc67ce2b1a7e718458bd74b9513",
