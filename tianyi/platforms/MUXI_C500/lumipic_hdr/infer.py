@@ -8,7 +8,7 @@ from diffusers.pipelines.flux2 import pipeline_flux2_klein
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.lumipic_hdr import infer
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 if __name__ == "__main__":
     lora.is_bnb_available = lambda: False
