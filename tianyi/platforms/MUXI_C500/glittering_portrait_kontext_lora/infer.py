@@ -7,7 +7,7 @@ from diffusers.pipelines.flux import pipeline_flux_kontext
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import edit, load_pipeline
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 CONFIG = (
     Path(__file__).resolve().parents[3]
