@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "lora": {
     "repo_id": "nerijs/animation2k-flux",
     "revision": "f6e499a1b99a962979e043a26b086640d0961189",
