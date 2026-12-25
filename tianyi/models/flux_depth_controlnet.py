@@ -9,9 +9,10 @@ from tianyi.models.flux_controlnet import load_pipeline as load_controlnet_pipel
 from tianyi.models.midas_depth import MidasDepth
 
 
-def load_pipeline(config, controlnet):
+def load_pipeline(config, controlnet, **depth_options):
     torch.set_num_threads(4)
-    return load_controlnet_pipeline(controlnet), MidasDepth(config["depth_estimator"])
+    pipe = load_controlnet_pipeline(controlnet)
+    return pipe, MidasDepth(config["depth_estimator"], **depth_options)
 
 
 @torch.inference_mode()
