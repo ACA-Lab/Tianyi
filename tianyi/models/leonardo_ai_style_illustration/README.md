@@ -1,10 +1,30 @@
-# Leonardo AI Style Illustration
+# Leonardo AI Style Illustration on A100
 
-The A100 run applied Leonardo AI Style Illustration to SDXL Base 1.0 at the default LoRA scale. It used 512 × 512 output, FP16, Euler sampling, 50 steps, guidance 7.5 and a CPU noise generator. [Adapter](https://huggingface.co/goofyai/Leonardo_Ai_Style_Illustration/tree/685526be6948e03ccf2c74c18504db467e22c0c3)
+[Leonardo AI Style Illustration](https://huggingface.co/goofyai/Leonardo_Ai_Style_Illustration/blob/685526be6948e03ccf2c74c18504db467e22c0c3/README.md) adds a vector illustration style to SDXL.
+The first run downloads SDXL 1.0 from ModelScope and the LoRA from Hugging Face.
+The LoRA strength is 1, within the author’s recommended range of 0.7 to 1.
+The [shared preset](config.json) adds `leonardo style` to each prompt.
+
+## Inference
+
+Run from the repository root with the [A100 image](../../../dockerfiles/README.md).
 
 ```sh
-bash tianyi/models/leonardo_ai_style_illustration/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/leonardo_ai_style_illustration/bench.png
+bash tianyi/models/leonardo_ai_style_illustration/run.sh \
+    --prompt 'a lighthouse beside a winding road' --seed 42 \
+    --output /outputs/leonardo_ai_style_illustration/sample.png
+```
+
+The two text encoders and the U-Net run in FP16. The VAE decodes in FP32.
+Both platforms use 512 × 512 images, 50 Euler steps, guidance 7.5 and the same
+CPU generator for initial noise.
+
+## Evaluation
+
+```sh
 python3 evaluation/geneval/evaluate.py --model leonardo_ai_style_illustration
 ```
 
-GenEval accepted 67/80 single-object images and 4/20 two-object images. The category mean was **0.51875**. [Evaluation](../../../evaluation/geneval)
+The [GenEval subset](../../../evaluation/geneval/README.md) contains 80 single-object
+and 20 two-object prompts. The evaluator generates one image per prompt with
+seeds 42–141 and averages the two category scores.
