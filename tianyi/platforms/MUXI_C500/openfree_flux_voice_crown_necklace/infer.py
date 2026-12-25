@@ -6,9 +6,19 @@ from unittest.mock import patch
 
 import peft.tuners.lora.model as lora
 from diffusers.pipelines.flux import pipeline_flux
+from torch.nn import functional as F
 
 from tianyi.models.openfree_flux_voice_crown_necklace import infer
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise, t5_output
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
+
+
+def t5_output(layer, x):
+    # Round the running sum to BF16 after each group of T5 channels.
+    total = 0
+    for start, end in ((0, 3456), (3456, 6912), (6912, 10240)):
+        part = F.linear(x[..., start:end].float(), layer.weight[:, start:end].float())
+        total = (total + part).bfloat16().float()
+    return total.bfloat16()
 
 
 def load_pipeline(config):
