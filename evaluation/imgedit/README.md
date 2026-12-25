@@ -27,6 +27,7 @@ in the model README to reproduce the reported comparison.
 
 ```sh
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model stablesr_turbo
 ```
 
 Run the same benchmark for the fixed-style AnimeBackgroundGAN models.

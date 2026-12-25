@@ -13,8 +13,14 @@ bash tianyi/platforms/MUXI_C500/stablesr_turbo/run.sh \
 
 ## Evaluation
 
-The [4× portrait benchmark](../../../../evaluation/portrait_sr/README.md#stablesr-turbo) downloads 96 Wikimedia Commons portraits. It reduces each 512 × 512 crop to 128 × 128 and measures full-frame RGB PSNR and SSIM after restoration. Use the portrait benchmark on both platforms for a paired comparison.
+The [ImgEdit benchmark](../../../../evaluation/imgedit/README.md#muxi-c500)
+uses the same 50 images and seeds 42–91 as A100. StableSR receives only the
+image and seed. The Judge scores each restored image against the original
+editing instruction.
 
 ```bash
-python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model stablesr_turbo
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model stablesr_turbo
 ```
+
+For PSNR and SSIM on 96 portrait crops, see the separate
+[4× portrait benchmark](../../../../evaluation/portrait_sr/README.md#stablesr-turbo).

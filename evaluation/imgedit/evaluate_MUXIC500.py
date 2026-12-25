@@ -33,6 +33,7 @@ def glm_requests(output):
 def main(
     models=(
         "whitebox_cartoonizer",
+        "stablesr_turbo",
         "nvidia_harmonizer",
         "deepgen_image_edit",
         "sd15_diffusers_img2img",
@@ -786,6 +787,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "stablesr_turbo": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "glm_image_edit": "/opt/tianyi/imgedit-judge",
             "benjamin_paine_sd15_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "varedit": "/opt/tianyi/imgedit-judge",
