@@ -2968,8 +2968,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_flux_tarot
 ### FLUX Fusion DS v0 FP8 on C500
 
 The [C500 inference script](../../tianyi/platforms/MUXI_C500/flux_fusion_ds_v0_fp8/README.md)
-uses the A100 settings of 28 steps at 1024 × 1024 and CPU seeds 42–141
-for the first 100 GenEval prompts.
+uses eight FlowMatch Euler steps at 1536 × 1536 with guidance 3.5.
+Generate one image per prompt with CPU seeds 42–141 and score the first 100 images.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_fusion_ds_v0_fp8
