@@ -1,8 +1,8 @@
 # Tianyi
 
-Tianyi is an open-source project to adapt more than 2,000 AI models to different GPU platforms and verify that the ports meet their model quality targets. We adapt inference runtimes and operators for NVIDIA A100, MetaX C500, and Cambricon MLU590, package the dependencies in Docker, and evaluate outputs using documented datasets, settings, and metrics.
+Tianyi adapts image, video and 3D generation models for NVIDIA A100, MetaX C500 and Cambricon MLU590. The catalog covers 2,000 models. Each entry links the inference code to its benchmark.
 
-Developers can build on the device-specific code and reproduce the benchmarks to verify model quality before deployment. The A100 catalog records the published scores. The C500 and MLU590 branches document their available ports and evaluation results.
+Use the [parameter workbook](doc/model-parameters.xlsx) or [CSV](doc/model-parameters.csv) to compare inference settings, evaluation samples and code across the three platforms. The [A100 catalog](docs/a100/model-catalog.csv) records the original benchmark results.
 
 [Quick Start](#quick-start) · [Evaluation](#evaluation) · [Supported Models](#supported-model-ecosystem) · [Contributing](#contributing)
 
@@ -103,15 +103,15 @@ To rescore the existing images in that directory, add `--score-only`. The [ImgEd
 [HiDream-I1-Dev](tianyi/models/hidream_i1_dev/README.md) ·
 [Z-Image Turbo](tianyi/models/z_image_turbo/README.md) ·
 [InstructIR](tianyi/models/instructir/README.md) ·
-[Real-ESRGAN General x4v3](tianyi/models/realesrgan_general_x4v3_pytorch/README.md)
+[Qualcomm Real-ESRGAN General x4v3](tianyi/models/qai_realesrgan_general_x4v3/README.md)
 
 ### 🎬 Video
 
 [Wan2.1 I2V](tianyi/models/wan21_lightx2v_i2v_14b/README.md) ·
-[Wan2.2 I2V INT8](tianyi/models/wan22_i2v_int8_w8a8/README.md) ·
+[Wan2.2 I2V A14B Q6_K](tianyi/models/wan22_i2v_a14b_q6_k/README.md) ·
 [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md) ·
-[HunyuanVideo 1.5 I2V](tianyi/models/hunyuan_video15_720p_i2v/README.md) ·
-[CogVideoX-Fun 5B InP](tianyi/models/cogvideox_fun_5b_inp/README.md) ·
+[HunyuanVideo 1.5 I2V 720p Q4_K_S](tianyi/models/hunyuan_video15_720p_i2v_q4_k_s/README.md) ·
+[CogVideoX-Fun V1.5 5B InP](tianyi/models/cogvideox_fun_v15_5b_inp/README.md) ·
 [AnimateDiff-Lightning](tianyi/models/animatediff_lightning_8step/README.md) ·
 [VACE Wan2.1](tianyi/models/vace_wan21_1_3b_preview/README.md) ·
 [SeedVR2 7B](tianyi/models/seedvr2_7b/README.md)
@@ -126,7 +126,7 @@ To rescore the existing images in that directory, add `--score-only`. The [ImgEd
 [VGGT-1B](tianyi/models/vggt_1b/README.md) ·
 [MVSplat](tianyi/models/mvsplat/README.md)
 
-Find the inference and evaluation entry points, benchmark protocols, and archived scores in the [full A100 model catalog](docs/a100/model-catalog.csv).
+The [A100 catalog](docs/a100/model-catalog.csv) links each archived result to the corresponding model and evaluation entry points.
 
 | Platform | Setup and model examples |
 | --- | --- |
