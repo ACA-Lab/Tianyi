@@ -3767,8 +3767,11 @@ Both platforms used BF16, 768 × 768 images, four steps, guidance 1.0 and
 device seeds 42–141. The same CPU detector scored all 80 single-object and
 20 two-object prompts correct on both platforms, giving each a score of 1.0.
 
-[Namsan Tower LoRA on C500](../../tianyi/platforms/MUXI_C500/ntower/README.md)
-uses 100 original prompts and device seeds 42–141. The CPU evaluator scores 80 single-object and 20 two-object prompts and gives both groups equal weight.
+### Namsan Tower on MetaX C500
+
+[Namsan Tower](../../tianyi/platforms/MUXI_C500/ntower/README.md)
+uses the first 100 prompts with CPU seeds 42–141. Generate 512 × 512 images
+in 20 steps with guidance 3.5 and score them on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ntower

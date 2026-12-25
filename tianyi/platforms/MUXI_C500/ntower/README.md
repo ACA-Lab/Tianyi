@@ -1,19 +1,25 @@
-# Namsan Tower LoRA on MetaX C500
+# Namsan Tower on MetaX C500
 
-The [Namsan Tower LoRA](https://huggingface.co/seawolf2357/ntower) adapts FLUX.1-dev for views of Seoul's Namsan Tower. The [A100 settings](../../../models/ntower/config.json) use BF16 with CPU offload, 20 denoising steps, guidance 3.5 and a maximum sequence length of 256.
+[Namsan Tower](https://huggingface.co/seawolf2357/ntower/tree/286feaf49a72bb784f3c5889aa56439aff248474) is a LoRA for FLUX.1-dev that adds the Seoul landmark to a scene. The runner appends `namsan tower` to each prompt.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the LoRA from Hugging Face and [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
+Follow the [C500 setup](../README.md#setup). The first run downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the adapter from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ntower/run.sh \
-  --prompt "namsan tower over Seoul at dusk" --seed 42 --output /outputs/seoul.png
+  --prompt 'a traveler by a stone bridge' --seed 42 --output /outputs/traveler.png
 ```
+
+The BF16 pipeline uses 20 FlowMatch Euler steps at 512 × 512, guidance 3.5,
+a 256-token limit and a CPU generator.
 
 ## Evaluation
 
-[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts without adding the trigger phrase. It generates one 512 × 512 image per prompt with device seeds 42–141 and averages the single-object and two-object accuracies.
+[GenEval](../../../../evaluation/geneval/README.md) runs the first 100 prompts
+with seeds 42–141 and scores the images on CPU.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ntower
