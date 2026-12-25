@@ -1,51 +1,25 @@
-"""Generate logos with the Shakker FLUX.1-dev LoRA on MetaX C500."""
+"""Generate images with the Shakker FLUX Logo Design LoRA on MetaX C500."""
 
-from functools import partial
 from pathlib import Path
+from unittest.mock import patch
 
-import torch
-import torch.nn.functional as F
+from diffusers.models.transformers import transformer_flux
 
-from tianyi.models import flux_lora_fp16
-from tianyi.models.text_to_image import run_cli
-
-CONFIG = (
-    Path(__file__).resolve().parents[3] / "models/shakker_flux_logo_design/config.json"
-)
+from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.platforms.MUXI_C500.shakker_flux_antiblur.infer import load_pipeline
+from tianyi.platforms.MUXI_C500.shuttle_3_diffusion.infer import joint_attention
 
 
-def t5_projection(layer, x):
-    # The FP16 running sum is rounded after each 1,024-channel product.
-    total = 0
-    with torch.autocast("cuda", enabled=False):
-        for start in range(0, x.shape[-1], 1024):
-            part = slice(start, start + 1024)
-            product = F.linear(x[..., part].float(), layer.weight[:, part].float())
-            total = (total + product).half().float()
-    return total.half()
-
-
-def decoder_norm(layer, x):
-    # The final decoder variance can exceed the FP16 range.
-    with torch.autocast("cuda", enabled=False):
-        groups = x.float().reshape(x.shape[0], layer.num_groups, -1)
-        variance, mean = torch.var_mean(groups, dim=2, correction=0, keepdim=True)
-        normalized = (groups - mean) * torch.rsqrt(variance + layer.eps)
-        scale = layer.weight.float()[None, :, None, None]
-        bias = layer.bias.float()[None, :, None, None]
-        return (normalized.reshape_as(x) * scale + bias).to(x.dtype)
-
-
-def load_pipeline(config):
-    pipe = flux_lora_fp16.load_pipeline(config)
-    for block in pipe.text_encoder_2.encoder.block:
-        mlp = block.layer[1].DenseReluDense
-        for layer in (mlp.wi_0, mlp.wi_1):
-            layer.forward = partial(t5_projection, layer)
-    norm = pipe.vae.decoder.conv_norm_out
-    norm.forward = partial(decoder_norm, norm)
-    return pipe
+def generate(pipe, prompt, **sampling):
+    prompt = f"wablogo, logo, Minimalist, {prompt}"
+    return generate_image(pipe, prompt, **sampling)
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, CONFIG, __doc__)
+    with patch.object(transformer_flux, "dispatch_attention_fn", joint_attention):
+        run_cli(
+            load_pipeline,
+            Path(__file__).with_name("config.json"),
+            __doc__,
+            generate=generate,
+        )

@@ -3715,10 +3715,12 @@ mean category accuracy of **0.63125**.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen_prior
 ```
 
-[Shakker FLUX Logo Design](../../tianyi/platforms/MUXI_C500/shakker_flux_logo_design/README.md)
-uses the CPU detector for 100 C500 images. Both platforms accepted 74/80
-single-object and 14/20 two-object images. The mean of the two category
-accuracies was **0.8125**.
+### Shakker Logo Design on C500
+
+The [Logo Design runner](../../tianyi/platforms/MUXI_C500/shakker_flux_logo_design/README.md)
+adds the author’s logo prefix to the first 100 prompts and uses CPU seeds
+42–141. GenEval scores the 1024 × 1024 images on CPU against the original
+object descriptions.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_logo_design
