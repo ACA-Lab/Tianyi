@@ -20,13 +20,10 @@ def load_pipeline(config):
             **config["checkpoint"], allow_patterns=config["component_files"]
         )
     )
-    sampling = config["sampling"]
-    size = (sampling["width"], sampling["height"])
     with Image.open(snapshot / config["control_image"]) as source:
-        image = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
-    thresholds = config["canny_thresholds"]
-    edges = cv2.Canny(np.asarray(image), *thresholds)
-    condition = Image.fromarray(np.repeat(edges[:, :, None], 3, axis=2))
+        image = np.asarray(source.convert("RGB"))
+    edges = cv2.Canny(image, *config["canny_thresholds"])
+    condition = Image.fromarray(edges).convert("RGB")
     pipe = StableDiffusionControlNetPipeline.from_pretrained(
         snapshot,
         torch_dtype=torch.float16,

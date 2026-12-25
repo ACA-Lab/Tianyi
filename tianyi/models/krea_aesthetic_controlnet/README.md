@@ -1,6 +1,6 @@
 # KREA Aesthetic ControlNet
 
-KREA Aesthetic ControlNet guides image generation with a fixed edge map. The runner resizes KREA's released logo photograph to 768 × 768 and applies Canny thresholds of 100 and 200. It runs the released SD2.1 ControlNet in FP16 with 20 Euler ancestral steps, guidance scale 4 and conditioning scale 1. [Model release](https://huggingface.co/krea/aesthetic-controlnet/tree/ed3b66ba613da7d04ac0f86eb1f313564ba68d70) · [Generation settings](config.json)
+KREA Aesthetic ControlNet guides image generation with a fixed edge map. The runner applies Canny thresholds of 100 and 200 to the original 1024 × 1024 `krea.jpg`. ControlNet resizes the edge map to 768 × 768. It runs the released SD2.1 ControlNet in FP16 with 20 Euler ancestral steps, guidance scale 4 and conditioning scale 1. [Model release](https://huggingface.co/krea/aesthetic-controlnet/tree/ed3b66ba613da7d04ac0f86eb1f313564ba68d70) · [Generation settings](config.json)
 
 ## Inference
 
