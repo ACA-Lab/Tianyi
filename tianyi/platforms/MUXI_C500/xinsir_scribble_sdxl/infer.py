@@ -9,7 +9,7 @@ import torch
 from torch.nn import functional as F
 
 from tianyi.models.xinsir_scribble_sdxl import infer
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import clip_layer_norm
+from tianyi.platforms.MUXI_C500.clip_norm import clip_layer_norm
 from tianyi.platforms.MUXI_C500.scaled_linear import ScheduleAlphas
 
 
