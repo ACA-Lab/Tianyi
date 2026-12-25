@@ -1,10 +1,20 @@
 # SDXL StickerSheet
 
-The A100 run applied SDXL StickerSheet to SDXL Base 1.0 at the default LoRA scale. It used 512 × 512 output, FP16, Euler sampling, 50 steps, guidance 7.5 and a CPU noise generator. [Adapter](https://huggingface.co/Norod78/SDXL-StickerSheet-Lora/tree/18cb1c4cb7bc007ec6b6935dab27280f2e401b8a)
+[SDXL StickerSheet](https://huggingface.co/Norod78/SDXL-StickerSheet-Lora/tree/18cb1c4cb7bc007ec6b6935dab27280f2e401b8a) turns a text description into a sheet of illustrated stickers. It uses SDXL Base 1.0 with 50 Euler steps, guidance 7.5 and 512 × 512 output. The runner appends `StickerSheet` to each prompt. The seed sets the initial noise on CPU. The A100 runs the diffusion pipeline in FP16.
 
-```sh
-bash tianyi/models/sdxl_sticker_sheet/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/sdxl_sticker_sheet/bench.png
-python3 evaluation/geneval/evaluate.py --model sdxl_sticker_sheet
+## Inference
+
+Run from the repository root. The first run downloads the pinned base and adapter from Hugging Face.
+
+```bash
+bash tianyi/models/sdxl_sticker_sheet/run.sh --prompt 'a cheerful orange cat' --seed 42 --output /outputs/sdxl_sticker_sheet/sample.png
 ```
 
-GenEval accepted 39/80 single-object images and 4/20 two-object images. The category mean was **0.34375**. [Evaluation](../../../evaluation/geneval)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval) uses the first 100 prompts with
+seeds 42–141. The detector runs on CPU.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model sdxl_sticker_sheet
+```
