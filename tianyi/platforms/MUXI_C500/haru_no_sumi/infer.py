@@ -7,16 +7,24 @@ from unittest.mock import patch
 import torch
 from diffusers import PNDMScheduler
 from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion
+from diffusers.utils.torch_utils import randn_tensor
 from torch.nn import functional as F
 
 from tianyi.models.haru_no_sumi import infer
-from tianyi.platforms.MUXI_C500.alt_diffusion_m9.infer import draw_noise
 from tianyi.platforms.MUXI_C500.kipaki_egyptian_scifi.infer import (
     conv3x3,
     layer_norm,
     spatial_layers,
 )
+from tianyi.platforms.MUXI_C500.pyramid_flow_sd3.noise import normal
 from tianyi.platforms.MUXI_C500.van_gogh_diffusion.infer import attention, group_norm
+
+
+def draw_noise(shape, *, generator, device, dtype):
+    # Advance the C500 generator and use A100 rounding for the initial PNDM noise.
+    noise = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
+    values = normal(generator.initial_seed(), noise.numel(), positive_zero=True)
+    return noise.copy_(torch.from_numpy(values).view_as(noise))
 
 
 def spatial_conv(layer, x):
