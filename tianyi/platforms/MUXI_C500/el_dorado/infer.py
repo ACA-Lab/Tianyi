@@ -7,11 +7,21 @@ import torch
 from torch.nn import functional as F
 
 from tianyi.models.el_dorado import infer
-from tianyi.platforms.MUXI_C500.ldm_text2im_large_256.infer import group_norm
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import (
+from tianyi.platforms.MUXI_C500.clip_norm import (
     clip_layer_norm,
     widen_residual,
 )
+
+
+def group_norm(layer, x):
+    groups = layer.num_groups
+    values = x.float().reshape(len(x), groups, x.size(1) // groups, -1)
+    mean = values.mean((2, 3), keepdim=True).half().float()
+    variance = values.var((2, 3), correction=0, keepdim=True)
+    inv_std = (variance + layer.eps).rsqrt().half().float()
+    scale = inv_std * layer.weight.float().view(1, groups, -1, 1)
+    bias = layer.bias.float().view(1, groups, -1, 1) - scale * mean
+    return torch.addcmul(bias, values, scale).half().view_as(x)
 
 
 def conv3x3(layer, channels_first, x):
