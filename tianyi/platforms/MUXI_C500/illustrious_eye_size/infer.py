@@ -8,8 +8,8 @@ from huggingface_hub import hf_hub_download
 
 from tianyi.models.illustrious_eye_size import infer
 from tianyi.models.stable_diffusion_xl import load_pipeline as load_sdxl
+from tianyi.platforms.MUXI_C500.clip_norm import clip_layer_norm
 from tianyi.platforms.MUXI_C500.illustrious_eye_size.convolution import split_bias
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import clip_layer_norm
 from tianyi.platforms.MUXI_C500.xinsir_scribble_sdxl.infer import group_norm
 
 
