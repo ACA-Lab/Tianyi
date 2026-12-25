@@ -1508,7 +1508,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_anime_v52
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxs_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdvn_flux_dev_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seek_art_mega
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pola_photo_flux
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model postercraft_v1_rl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_infinity
@@ -6009,4 +6008,14 @@ generates one 1024 × 1024 image for each of the first 100 prompts. It uses
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
+```
+
+### Shou Xin on MetaX C500
+
+[Shou Xin](../../tianyi/platforms/MUXI_C500/shou_xin/README.md) adds the
+pencil sketch trigger automatically. Generate one 512 × 512 image for each
+of the first 100 prompts with CPU seeds 42–141, 20 steps and guidance 3.5.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
 ```

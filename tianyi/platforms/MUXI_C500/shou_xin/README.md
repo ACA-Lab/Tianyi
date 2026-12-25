@@ -1,19 +1,27 @@
 # Shou Xin on MetaX C500
 
-Shou Xin is a FLUX.1-dev LoRA for text-to-image generation. C500 shares the A100 settings and loader, with BF16, model CPU offload, 512 × 512 output, 20 steps, guidance 3.5, and the adapter's default strength of 1.0. [Shou Xin adapter](https://huggingface.co/Datou1111/shou_xin/tree/5b6bd7c1f0f3dc4beb60cacf2068c4cdb7ed6310) · [FLUX.1-dev weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+[Shou Xin](https://huggingface.co/Datou1111/shou_xin) is a FLUX.1-dev LoRA
+for pencil sketches. The runner adds the trigger `shou_xin, pencil sketch,`
+to each prompt.
 
 ## Inference
 
-Build the shared C500 image, select a render node, and accept the Hugging Face access terms. Run `hf auth login` on the host or set `HF_TOKEN` to a token that can read the adapter. The inference entry point downloads the base and adapter. [C500 setup](../whitebox_cartoonizer/README.md) · [Model access](https://huggingface.co/Datou1111/shou_xin)
+Follow the [C500 setup](../README.md#setup). The first run downloads
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the adapter from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/shou_xin/run.sh \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+  --prompt 'a sparrow perched on a branch' --seed 42 --output /outputs/shou_xin.png
 ```
+
+The BF16 pipeline uses 20 steps at 512 × 512, guidance 3.5, a 256-token
+limit and a CPU generator.
 
 ## Evaluation
 
-The same 100 GenEval prompts produced mean category accuracies of **0.85625** on C500 and **0.84375** on A100. Both runners use the same seeds and draw the initial latents on their own GPUs. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) scores one image for each
+of the first 100 prompts with seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
