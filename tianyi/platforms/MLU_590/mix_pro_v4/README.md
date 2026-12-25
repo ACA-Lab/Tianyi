@@ -18,6 +18,7 @@ bash tianyi/platforms/MLU_590/mix_pro_v4/run.sh --prompt 'a seaside town at suns
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval) uses the first 100 prompts and seeds 42–141.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model mix_pro_v4
