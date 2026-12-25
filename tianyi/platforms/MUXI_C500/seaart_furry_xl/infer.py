@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from tianyi.models.seaart_furry_xl import infer
-from tianyi.platforms.MUXI_C500.pattern_diffusion.infer import (
+from tianyi.platforms.MUXI_C500.clip_norm import (
     clip_layer_norm,
     widen_residual,
 )
