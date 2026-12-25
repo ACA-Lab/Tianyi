@@ -1,14 +1,10 @@
-# Animix on MetaX C500
+# AniMix on MetaX C500
 
-Animix is a Stable Diffusion 1.5 checkpoint for anime-style illustrations.
-C500 uses the A100 loader with the same checkpoint and CLIP files.
-Both use FP16, 512 × 512 output, 20 PNDM steps, and guidance 7.5.
-[Animix checkpoint](https://huggingface.co/OedoSoldier/animix/tree/f6ced700cf89d8f1e61906b6c10089a0985ac9c4) · [CLIP files](https://huggingface.co/unsloth/FLUX.1-schnell/tree/9df3faa7ae3b6ddf0b2b69bb78616372897cc65c)
-
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+[AniMix](https://huggingface.co/OedoSoldier/animix) is a Stable Diffusion 1.5 checkpoint for anime-style illustrations. The preset uses the OrangeMix VAE and the EasyNegative and badhandv4 embeddings.
 
 ## Inference
+
+Follow the [C500 setup](../README.md#setup). The first run downloads the checkpoint, VAE, embeddings and SD 1.5 configuration from Hugging Face.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/animix/run.sh \
@@ -16,11 +12,11 @@ bash tianyi/platforms/MUXI_C500/animix/run.sh \
   --output /outputs/animix/cherry_trees.png
 ```
 
+The FP16 pipeline generates a 576 × 768 image with 20 DPM++ 2M Karras steps, guidance 7 and CLIP skip 1.
+
 ## Evaluation
 
-Run the same 100 GenEval prompts and seeds as A100.
-Both platforms scored **0.73750**.
-[GenEval dataset and results](../../../../evaluation/geneval/README.md)
+Run the first 100 [GenEval prompts](../../../../evaluation/geneval/README.md) with CPU seeds 42–141. The detector runs on C500 and reports the mean of the single-object and two-object accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animix

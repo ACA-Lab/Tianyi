@@ -1303,8 +1303,10 @@ MergeStove 2.5D uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mergestove_2_5d
 ~~~
 
-Animix uses the same 100 prompts and GPU seeds as A100.
-[Animix inference](../../tianyi/platforms/MUXI_C500/animix/README.md)
+AniMix uses the first 100 GenEval prompts and CPU seeds 42–141.
+Generate 576 × 768 images with 20 DPM++ 2M Karras steps, guidance 7
+and CLIP skip 1. The detector runs on C500.
+[AniMix inference](../../tianyi/platforms/MUXI_C500/animix/README.md)
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animix
