@@ -1699,6 +1699,10 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_full_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_fast_q4_k_m
 ```
 
+[SDXL Yarn Art Style on C500](../../tianyi/platforms/MUXI_C500/sdxl_yarn_art_style/README.md)
+adds the style suffix and negative prompt during generation. GenEval scores
+the original 100 prompts on CPU with seeds 42–141.
+
 These models use C500 for both generation and scoring. Keep the card
 available when running `--score-only`.
 
