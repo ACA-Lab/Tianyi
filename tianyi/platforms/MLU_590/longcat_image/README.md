@@ -19,6 +19,7 @@ bash tianyi/platforms/MLU_590/longcat_image/run.sh --prompt 'a wooden bench unde
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts and
 seeds 42–141. Scoring uses the original prompts.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model longcat_image

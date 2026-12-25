@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "checkpoint": {
     "repo_id": "meituan-longcat/LongCat-Image",
     "revision": "d2ea50b79a930074c37b9b97ce45e3b2ea8cf4d8"
