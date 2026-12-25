@@ -2816,13 +2816,12 @@ reports the mean of the two category accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
 ```
 
-### FLUX Coloring Book by prithivMLmods on C500
+### FLUX Coloring Book on C500
 
-The [Coloring Book runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_coloring_book/README.md)
-uses the first 100 GenEval prompts without adding the trigger phrase. The CPU
-scorer averages single-object and two-object accuracy. For a matched A100 run,
-use the same [1024 × 1024 configuration](../../tianyi/platforms/MUXI_C500/prithiv_flux_coloring_book/config.json)
-on both cards. The original A100 configuration uses 512 × 512.
+The [FLUX Coloring Book runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_coloring_book/README.md)
+adds `Coloring Book,` to the first 100 GenEval prompts and uses CPU seeds 42–141.
+It generates 1024 × 1024 images in 28 steps with guidance 3.5. The CPU scorer
+reports the mean of the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_coloring_book
