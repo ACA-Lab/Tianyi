@@ -137,12 +137,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model jasper_flux_controlnet_d
 ```
 
 [SDXL PiDiNet Sketch Adapter](../../tianyi/platforms/MUXI_C500/t2i_adapter_pidinet_sdxl/README.md)
-extracts edges from each [COCO val2014 reference](coco_val2014_553.jsonl)
-before sampling. Run all 553 prompts with the command below or omit
-`--full` for the first 100.
+extracts PiDiNet edges on CPU for the first 100 [COCO references](coco_val2014.jsonl).
+SDXL uses 20 Euler steps, guidance 5, adapter strength 0.8 and CPU seeds
+42–141. GenEval averages the two category accuracies.
 
 ```sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_pidinet_sdxl --full
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_pidinet_sdxl
 ```
 
 For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-pidinet`.
