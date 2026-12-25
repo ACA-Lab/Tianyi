@@ -5451,10 +5451,8 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ecomid_sdxl
 ### fofr SDXL Emoji on MetaX C500
 
 [fofr SDXL Emoji](../../tianyi/platforms/MUXI_C500/fofr_sdxl_emoji/README.md)
-replaces the opening `a photo of` with `A <s0><s1> emoji of` for generation.
-The CPU detector uses the original GenEval metadata. C500 passed 72 of 80
-single-object prompts and 7 of 20 two-object prompts. The two rates have
-equal weight in the overall score of **0.625**.
+uses the first 100 GenEval prompts with seeds 42–141 and LoRA scale 0.8.
+The CPU detector scores the generated images against the original metadata.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_sdxl_emoji
