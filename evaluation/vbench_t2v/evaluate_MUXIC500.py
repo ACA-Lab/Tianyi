@@ -183,6 +183,7 @@ FRAMES = {
     "skyreels_v1_hunyuan_t2v": 97,
     "skyreels_v2_df_1_3b_540p_native": 129,
     "spectro_2b": 33,
+    "sulphur_2_base": 241,
     "sulphur_2_distill_mlx_q4": 49,
     "sulphur_2_distilled_fp8": 65,
     "sulphur_2_q4_k_m": 241,
@@ -348,6 +349,7 @@ METRICS = {
     "sana_video_2b_480p": "vbench_macro_mean_16",
     "scaled_ltxv_fp16": "VBench16D macro mean (97 frames, 1/5 sample per prompt proxy)",
     "spectro_2b": "vbench_t2v_macro_mean_16_15prompt_proxy",
+    "sulphur_2_base": "vbench_macro_mean_16",
     "sulphur_2_distill_mlx_q4": "vbench_macro_mean_16_proxy_49f_1of5",
     "text2video_zero_avatar": "vbench_macro_mean_16",
     "text2video_zero_anime": "vbench_macro_mean_16",
@@ -550,6 +552,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "show_1_sr1",
         "show_1_sr2",
         "spectro_2b",
+        "sulphur_2_base",
         "sulphur_2_distill_mlx_q4",
         "temporal_diff",
         "text2video_zero_anime",
@@ -649,6 +652,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "scrappy_pixar_toon",
             "stepvideo_t2v",
             "ltx23_soft_enhance",
+            "sulphur_2_base",
             "sulphur_2_distilled_fp8",
         }:
             for line in (output / "requests.jsonl").read_text().splitlines():
@@ -771,6 +775,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--framewise-background"] if framewise_background else []),
+            *(["--match-color-boxes"] if model == "sulphur_2_base" else []),
             *(["--exclude-color"] if model == "echoshot" else []),
             *(["--grit-device", "cpu"] if model == "nava" else []),
             *(
