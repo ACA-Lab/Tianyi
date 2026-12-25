@@ -1,23 +1,37 @@
-"""Generate images with the SDXL StickerSheet LoRA on MetaX C500."""
+"""Generate sheets of stickers with the SDXL StickerSheet LoRA on MetaX C500."""
 
-from diffusers.utils import import_utils as diffusers_imports
-from transformers import utils as transformers_utils
-from transformers.utils import import_utils as transformers_imports
+from functools import partial
+from pathlib import Path
+
+import torch
+
+from tianyi.models import diffusion_lora
+from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.platforms.MUXI_C500.studio_ghibli_redmond_v2.infer import (
+    convolution,
+    group_norm,
+)
 
 
-def flash_attention_available():
-    return False
+def load_pipeline(config):
+    pipe = diffusion_lora.load_pipeline(config)
+    for layer in pipe.unet.modules():
+        if isinstance(layer, torch.nn.GroupNorm):
+            eps = torch.tensor(layer.eps, dtype=torch.float16).item()
+            layer.forward = partial(group_norm, layer, eps)
+        elif isinstance(layer, torch.nn.Conv2d) and layer.bias is not None:
+            layer.forward = partial(convolution, layer)
+    return pipe
 
 
-def main():
-    # The validated FP16 runtime uses native PyTorch attention.
-    diffusers_imports._flash_attn_available = False
-    transformers_utils.is_flash_attn_2_available = flash_attention_available
-    transformers_imports.is_flash_attn_2_available = flash_attention_available
-    from tianyi.models.sdxl_sticker_sheet.infer import main as generate
-
-    generate()
+def generate(pipe, prompt, *, prompt_suffix, **sampling):
+    return generate_image(pipe, prompt + prompt_suffix, **sampling)
 
 
 if __name__ == "__main__":
-    main()
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+        generate=generate,
+    )

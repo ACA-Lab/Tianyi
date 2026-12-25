@@ -183,7 +183,7 @@ See the [COCO terms](https://cocodataset.org/dataset/termsofuse.htm) for photo l
 
 [coco]: https://cocodataset.org/#download
 
-SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500. [StickerSheet inference](../../tianyi/platforms/MUXI_C500/sdxl_sticker_sheet/README.md)
+SDXL StickerSheet appends the style suffix during generation. GenEval scores the first 100 original prompts on CPU. [StickerSheet inference](../../tianyi/platforms/MUXI_C500/sdxl_sticker_sheet/README.md)
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_sticker_sheet
