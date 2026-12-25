@@ -6,34 +6,20 @@ import torch
 import torch.nn.functional as F
 
 _ops = ctypes.CDLL("/opt/tianyi/stable-point-aware-3d/dinov2.so")
-_ops.project.argtypes = [ctypes.c_int] * 3 + [ctypes.c_void_p] * 3
-_ops.project.restype = None
 _ops.resize.argtypes = [ctypes.c_void_p] * 2 + [ctypes.c_int] * 3 + [ctypes.c_float]
 _ops.resize.restype = None
 
 
-def _pack(tensor):
-    return F.pad(tensor.permute(0, 2, 3, 1), (0, 5)).flatten(1)
-
-
 def project(image, conv):
-    if image.shape != (1, 3, 512, 512) or conv.weight.shape != (1024, 3, 14, 14):
-        raise ValueError("Expected a single 512px image and the DINOv2-L/14 projection")
-    pixels = image.detach().cpu().bfloat16().float()
-    patches = F.unfold(pixels, 14, stride=14)[0].T.reshape(-1, 3, 14, 14)
-    x = _pack(patches).contiguous()
-    weight = _pack(conv.weight.detach().cpu().bfloat16().float()).T.contiguous()
-    output = torch.empty((len(x), conv.out_channels), dtype=torch.float32, device="cpu")
-    _ops.project(
-        x.shape[1],
-        output.shape[1],
-        len(x),
-        x.data_ptr(),
-        weight.data_ptr(),
-        output.data_ptr(),
-    )
-    bias = conv.bias.detach().cpu().bfloat16()
-    return (output.bfloat16() + bias).unsqueeze(0).to(image.device)
+    # DINOv2 uses the 36 complete 14-pixel patches on each axis.
+    pixels = image[:, :, :504, :504].bfloat16().reshape(1, 3, 36, 14, 36, 14)
+    patches = pixels.permute(0, 2, 4, 3, 5, 1).contiguous()
+    kernel = conv.weight.bfloat16().permute(0, 2, 3, 1).contiguous()
+    # Match the eight-lane RGB layout and round the dot product before bias.
+    patches = F.pad(patches, (0, 5)).reshape(36 * 36, -1)
+    weight = F.pad(kernel, (0, 5)).flatten(1)
+    output = torch.mm(patches, weight.t())
+    return (output + conv.bias.bfloat16()).unsqueeze(0)
 
 
 def resize(position):

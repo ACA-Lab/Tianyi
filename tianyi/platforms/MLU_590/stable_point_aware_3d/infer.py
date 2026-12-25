@@ -12,34 +12,6 @@ from PIL import Image
 from spar3d.system import SPAR3D
 
 
-def _fp32_norm(forward):
-    def normalize(x):
-        if x.dtype != torch.bfloat16:
-            return forward(x)
-        with torch.autocast("mlu", enabled=False):
-            return forward(x.float())
-
-    return normalize
-
-
-def _align_norms(model, incompatible_keys):
-    # Low-memory mode recreates these blocks at each stage of reconstruction.
-    blocks = {
-        "pdiff_image_tokenizer",
-        "image_tokenizer",
-        "pdiff_backbone",
-        "backbone",
-        "point_embedder",
-    }
-    for name, layer in model.named_modules():
-        if name.split(".", 1)[0] not in blocks:
-            continue
-        if isinstance(
-            layer, (torch.nn.LayerNorm, torch.nn.GroupNorm)
-        ) and "forward" not in vars(layer):
-            layer.forward = _fp32_norm(layer.forward)
-
-
 def load_model():
     path = files("tianyi.models.stable_point_aware_3d") / "config.json"
     config = json.loads(path.read_text())
@@ -50,7 +22,6 @@ def load_model():
         low_vram_mode=True,
         image_encoder=snapshot_download(**config["image_encoder"]),
     )
-    model.register_load_state_dict_post_hook(_align_norms)
     return model.to("mlu").eval()
 
 

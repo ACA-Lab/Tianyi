@@ -1,8 +1,18 @@
 --- a/spar3d/models/diffusion/gaussian_diffusion.py
 +++ b/spar3d/models/diffusion/gaussian_diffusion.py
-@@ -174 +174 @@
+@@ -32,0 +33 @@
++from tianyi.platforms.MLU_590.stable_point_aware_3d.noise import PointNoise
+@@ -174 +175 @@
 -    if get_device() == "mps":
 +    if get_device() in ("mps", "mlu"):
+@@ -196,0 +198 @@
++        self.point_noise = PointNoise()
+@@ -413 +415 @@
+-            img = th.randn(*shape, device=device)
++            img = self.point_noise(shape, device)
+@@ -478 +480 @@
+-        noise = th.randn_like(x)
++        noise = th.empty_like(x).copy_(self.point_noise(x.shape, x.device))
 --- a/spar3d/models/image_estimator/clip_based_estimator.py
 +++ b/spar3d/models/image_estimator/clip_based_estimator.py
 @@ -50,2 +50,4 @@
@@ -86,14 +96,14 @@
 @@ -29,2 +29,4 @@
 -            uv, face_indices.to(torch.int32), bake_resolution
 -        )
-+            uv.detach().float().cpu().contiguous(),
++            uv.detach().cpu().contiguous(),
 +            face_indices.to(torch.int32).cpu().contiguous(),
 +            bake_resolution
 +        ).to(uv.device)
 @@ -63,2 +65,4 @@
 -            attr, face_indices.to(torch.int32), rast
 -        )
-+            attr.detach().float().cpu().contiguous(),
++            attr.detach().cpu().contiguous(),
 +            face_indices.to(torch.int32).cpu().contiguous(),
-+            rast.detach().float().cpu().contiguous()
++            rast.detach().cpu().contiguous()
 +        ).to(attr.device)

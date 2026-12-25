@@ -6,7 +6,9 @@
 
 Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) on an x86 host with AVX2 and FMA. Grant your Hugging Face account access to the model and set `HF_TOKEN`. The first run downloads the checkpoint, DINOv2-L and the CLIP weights used by AlphaCLIP.
 
-Place a cutout with an alpha channel at `outputs/input.png`. The model uses BF16 autocast and loads each stage on the MLU as needed. DINOv2 patch projection, position interpolation and texture rasterization run on the CPU.
+Place a cutout with an alpha channel at `outputs/input.png`. The model uses BF16 autocast and loads each stage on the MLU as needed. DINOv2 projects patches on the MLU. Position interpolation and texture rasterization run on the CPU.
+
+For point diffusion, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host. The table is shared across models.
 
 ```sh
 bash tianyi/platforms/MLU_590/stable_point_aware_3d/run.sh \
@@ -19,4 +21,4 @@ bash tianyi/platforms/MLU_590/stable_point_aware_3d/run.sh \
 python3 evaluation/gso_spar3d/evaluate_MLU590.py --model stable_point_aware_3d
 ```
 
-The [GSO test](../../../../evaluation/gso_spar3d/) uses one view of TABLEWARE_SET and its registered scan. It samples 20,000 points per mesh and reports symmetric Chamfer-L1 after rigid alignment in `outputs/gso_spar3d/metrics.json`. Generation has no fixed seed, so the mesh can vary between runs.
+The [GSO test](../../../../evaluation/gso_spar3d/) uses one view of TABLEWARE_SET and its registered scan. It samples 20,000 points per mesh with seed 42 and reports symmetric Chamfer-L1 after rigid alignment in `outputs/gso_spar3d/metrics.json`. Only scoring fixes the seed. Each run generates a new point cloud from the device’s random seed, so the mesh and score can vary.
