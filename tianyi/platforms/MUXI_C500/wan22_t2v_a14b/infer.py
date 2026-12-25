@@ -59,6 +59,6 @@ class WanVideo:
 if __name__ == "__main__":
     infer.run_cli(
         WanVideo,
-        Path(infer.__file__).with_name("config.json"),
+        Path(__file__).with_name("config.json"),
         save_video=infer.write_rounded_video,
     )

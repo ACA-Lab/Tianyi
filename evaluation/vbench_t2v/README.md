@@ -1988,8 +1988,9 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model arcane_jinx_ltx
 
 Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan22_t2v_a14b/README.md#inference)
 to build the shared image with the patch projection kernel. The evaluator
-generates 15 clips of 81 frames with CPU seeds 42–56 and averages 16
-VBench dimension scores on CPU.
+generates 15 clips of 81 frames with CPU seeds 42–56. The 40 UniPC steps
+use guidance 4 for high noise and 3 for low noise. VBench averages the 16
+dimension scores on CPU.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b

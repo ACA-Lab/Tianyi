@@ -2,7 +2,7 @@
 
 [Wan2.2 T2V A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers)
 generates videos from text using separate high-noise and low-noise denoisers.
-The [A100 configuration](../../../models/wan22_t2v_a14b/config.json) uses
+The [configuration](config.json) uses
 TorchAO INT8 weights in groups of 128, BF16 computation and an FP32 VAE.
 Each clip has 81 frames at 1280 × 720 and 16 fps.
 
@@ -22,7 +22,8 @@ bash tianyi/platforms/MUXI_C500/wan22_t2v_a14b/run.sh \
 ## Evaluation
 
 [VBench](../../../../evaluation/vbench_t2v/README.md) generates 15 clips with
-CPU seeds 42–56, 40 UniPC steps and guidance 4 for both denoisers.
+CPU seeds 42–56, 40 UniPC steps, guidance 4 for the high-noise denoiser
+and guidance 3 for the low-noise denoiser.
 The CPU evaluator averages the 16 dimension scores.
 
 ```sh
