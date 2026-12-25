@@ -11,7 +11,7 @@ from torch.nn.functional import scaled_dot_product_attention
 
 from tianyi.models.instantx_sd35_large_ip_adapter import infer
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500.openfree_flux_pepe.infer import initial_noise
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 
 def attention(query, key, value, attn_mask=None, *args, **kwargs):
