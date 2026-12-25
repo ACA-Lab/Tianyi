@@ -1,10 +1,11 @@
 # Pattern Diffusion on MetaX C500
 
 [Pattern Diffusion](https://huggingface.co/Arrexel/pattern-diffusion/tree/89dbf0d25ec8621d880bfa07edf8275cb1e176d6)
-generates 512 × 512 patterns from text. It uses the [A100 FP16 pipeline](../../../models/pattern_diffusion/config.json)
-with 50 DDIM steps, guidance 7.5 and a CPU generator. C500 uses math attention
-in the UNet and accumulates CLIP residuals in FP32. Each CLIP LayerNorm takes
-FP16 inputs, computes in FP32 and returns FP16.
+generates seamless 1024 × 1024 textures from text. The FP16 pipeline uses
+50 DDPM steps, guidance 7.5 and a CPU generator. It rolls the latents by
+64 pixels along both axes for the first 40 steps, then switches the UNet
+and VAE to circular padding after step 41. The C500 launcher enables
+deterministic convolution and matrix multiplication.
 
 ## Inference
 
@@ -20,8 +21,8 @@ tianyi/platforms/MUXI_C500/pattern_diffusion/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) scores the first 100 prompts
-with seeds 42–141. Both platforms scored 0.05625 across the two categories.
-Four images received different judgments.
+with seeds 42–141. The CPU detector gives a mean category accuracy of
+0.19375 on both C500 and A100.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pattern_diffusion

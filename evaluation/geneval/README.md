@@ -4044,9 +4044,10 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 \
 ```
 
 [Pattern Diffusion on C500](../../tianyi/platforms/MUXI_C500/pattern_diffusion/README.md)
-generates one image per prompt with 50 DDIM steps and guidance 7.5.
-The CPU detector scored 9/80 single-object prompts and 0/20 two-object prompts.
-The mean category accuracy was 0.05625 on both C500 and A100.
+generates one 1024 × 1024 image per prompt using 50 DDPM steps and
+guidance 7.5. For the first 100 prompts (seeds 42–141), the CPU detector
+counted 27/80 single-object and 1/20 two-object prompts as correct on each
+platform. A100 and C500 both scored 0.19375. Two judgments differed.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pattern_diffusion
