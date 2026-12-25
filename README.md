@@ -2,7 +2,7 @@
 
 Tianyi adapts image, video and 3D generation models for NVIDIA A100, MetaX C500 and Cambricon MLU590. The catalog covers 2,000 models. Each entry links the inference code to its benchmark.
 
-Use the [parameter workbook](doc/model-parameters.xlsx) or [CSV](doc/model-parameters.csv) to compare inference settings, evaluation samples and code across the three platforms. The [A100 catalog](docs/a100/model-catalog.csv) records the original benchmark results.
+Use the [parameter workbook](docs/model-parameters.xlsx) or [CSV](docs/model-parameters.csv) to compare inference settings, evaluation samples and code across the three platforms. The [A100 catalog](docs/a100/model-catalog.csv) records the original benchmark results.
 
 [Quick Start](#quick-start) · [Evaluation](#evaluation) · [Supported Models](#supported-model-ecosystem) · [Contributing](#contributing)
 

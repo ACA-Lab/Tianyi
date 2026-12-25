@@ -120,7 +120,7 @@ The [protocol inventory](benchmark-index.csv) covers 314 evaluation entries for 
 
 ## Benchmark index
 
-Find each of the 2,000 models in the [parameter workbook](../doc/model-parameters.xlsx). The index below links each protocol to its data, launcher and scoring code. A fixture file can contain metadata or repeated requests. Its length alone does not establish the number of independent examples.
+Find each of the 2,000 models in the [parameter workbook](../docs/model-parameters.xlsx). The index below links each protocol to its data, launcher and scoring code. A fixture file can contain metadata or repeated requests. Its length alone does not establish the number of independent examples.
 
 
 <details>
