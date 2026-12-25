@@ -1,12 +1,19 @@
-# FLUX.1 Schnell–Dev merged FP8
+# FLUX.1 Schnell–Dev merged FP8 on A100
 
-Generate 1024 × 1024 images on one A100 with ComfyUI 0.18.5, 28 Euler steps and the simple schedule. The single checkpoint supplies the transformer, both text encoders and the VAE. The benchmark used 28 steps and sampler CFG 1 with an empty negative prompt. [Checkpoint](https://huggingface.co/drbaph/FLUX.1-schnell-dev-merged-fp8-4step/tree/c8e85d809dfa7132b4e8ec66ec4dda41a32e3077) · [Workflow](workflow.json)
+[FLUX.1 Schnell–Dev merged FP8](https://huggingface.co/drbaph/FLUX.1-schnell-dev-merged-fp8-4step/tree/c8e85d809dfa7132b4e8ec66ec4dda41a32e3077) combines FLUX.1 Schnell and Dev in one checkpoint. It includes the text encoders and VAE. The shared ComfyUI workflow runs 4 Euler steps at 1024 × 1024 with the simple schedule and CFG 1.
+
+## Inference
+
+The launcher downloads the FP8 checkpoint from Hugging Face.
 
 ```sh
-bash tianyi/models/flux_schnell_dev_merged_fp8/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_schnell_dev_merged_fp8/bench.png
+bash tianyi/models/flux_schnell_dev_merged_fp8/run.sh \
+    --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_schnell_dev_merged_fp8/bench.png
 ```
 
-GenEval accepted 79/80 single-object images and 17/20 two-object images across 100 prompts. Mean category accuracy was **0.91875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts with seeds 42–141. The score averages accuracy on 80 single-object prompts and 20 two-object prompts.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flux_schnell_dev_merged_fp8
