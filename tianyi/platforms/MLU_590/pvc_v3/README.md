@@ -14,6 +14,7 @@ bash tianyi/platforms/MLU_590/pvc_v3/run.sh --prompt 'a blue bird on a branch' -
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts and seeds 42–141.
 Both platforms draw the initial noise on CPU and use an empty negative prompt.
+The detector allows TF32 for convolutions only, matching the A100 scorer.
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model pvc_v3
