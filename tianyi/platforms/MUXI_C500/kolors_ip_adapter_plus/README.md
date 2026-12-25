@@ -16,7 +16,7 @@ mkdir -p outputs
 curl -fL https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg -o outputs/test_ip.jpg
 bash tianyi/platforms/MUXI_C500/kolors_ip_adapter_plus/run.sh \
   --image /outputs/test_ip.jpg --prompt 'A portrait in a garden.' \
-  --seed 42 --output /outputs/portrait.png
+  --seed 66 --output /outputs/portrait.png
 ```
 
 The [author's example](https://github.com/Kwai-Kolors/Kolors/blob/038818d244ed103056abd10f429729a26af4d239/ipadapter/sample_ipadapter_plus.py)
@@ -27,7 +27,8 @@ a seeded CPU generator and FP16 inference with FP32 VAE decoding.
 ## Evaluation
 
 [GenEval](../../../../evaluation/kolors_ip_adapter_geneval/README.md)
-measures prompt adherence using the same portrait for all 553 prompts.
+measures prompt adherence using the same portrait for all 553 prompts
+with seeds 42–594.
 
 ```sh
 python3 -m evaluation.kolors_ip_adapter_geneval.evaluate_MUXIC500
