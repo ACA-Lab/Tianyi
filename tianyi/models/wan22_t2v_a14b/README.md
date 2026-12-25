@@ -12,7 +12,7 @@ bash tianyi/models/wan22_t2v_a14b/run.sh --prompt 'a person swimming in ocean' -
 
 ## VBench
 
-Generate 15 H.264 clips at 16 fps and report the mean over the [16 VBench dimensions](../../../evaluation/vbench_t2v/README.md).
+The exporter rounds each pixel to the nearest byte and writes H.264 at 16 fps with quality 8. VBench scores 15 clips and reports the mean over the [16 VBench dimensions](../../../evaluation/vbench_t2v/README.md).
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model wan22_t2v_a14b
