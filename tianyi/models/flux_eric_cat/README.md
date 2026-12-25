@@ -1,12 +1,25 @@
-# FLUX Eric Cat LoRA
+# Eric Cat on A100
 
-Apply the Eric Cat LoRA to FLUX.1-dev on one A100. The archived settings used FP16 on the GPU with FP32 VAE decoding, 1024 × 1024 pixels, 28 steps and a 512-token T5 limit. Guidance was 3.5 with a CPU generator. [Adapter](https://huggingface.co/ginipick/flux-lora-eric-cat/tree/c82cfae7839396f698cbb6c9937af3c447b90f62) · [Sampling settings](config.json)
+[Eric Cat](https://huggingface.co/ginipick/flux-lora-eric-cat/tree/c82cfae7839396f698cbb6c9937af3c447b90f62)
+is a FLUX.1-dev adapter for illustrations in the Eric Cat style. This [preset](config.json)
+adds `eric cat style` to the start of each prompt.
+
+## Inference
+
+Build the [A100 image](../../../dockerfiles/README.md) and run from the repository root.
+The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
+from ModelScope and the LoRA from Hugging Face. Both platforms use BF16,
+28 FlowMatch Euler steps and guidance 3.5 at 1024 × 1024.
 
 ```sh
-bash tianyi/models/flux_eric_cat/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_eric_cat/bench.png
+bash tianyi/models/flux_eric_cat/run.sh \
+    --prompt 'a cat sleeping on a windowsill' --seed 42 --output /outputs/flux_eric_cat.png
 ```
 
-GenEval accepted 77/80 single-object images and 17/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.90625**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141.
+The model receives the same trigger for every prompt. Scoring uses the original object labels.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flux_eric_cat

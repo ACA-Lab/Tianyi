@@ -1,4 +1,5 @@
 {
+  "base": "flux_1_dev",
   "lora": {
     "repo_id": "ginipick/flux-lora-eric-cat",
     "revision": "c82cfae7839396f698cbb6c9937af3c447b90f62",
@@ -14,21 +15,5 @@
     "max_sequence_length": 512,
     "negative_prompt": ""
   },
-  "upcast_vae": true,
-  "scheduler": {
-    "num_train_timesteps": 1000,
-    "shift": 3.0,
-    "use_dynamic_shifting": true,
-    "base_shift": 0.5,
-    "max_shift": 1.15,
-    "base_image_seq_len": 256,
-    "max_image_seq_len": 4096,
-    "invert_sigmas": false,
-    "shift_terminal": null,
-    "use_karras_sigmas": false,
-    "use_exponential_sigmas": false,
-    "use_beta_sigmas": false,
-    "time_shift_type": "exponential",
-    "stochastic_sampling": false
-  }
+  "prompt_prefix": "eric cat style, "
 }
