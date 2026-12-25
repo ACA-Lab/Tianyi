@@ -1,4 +1,5 @@
 {
+  "geneval_disable_matmul_tf32": true,
   "checkpoint": {
     "repo_id": "shuttleai/shuttle-3-diffusion",
     "revision": "7b614c4766aa486b7a1af9234cfce94255b1623b",
