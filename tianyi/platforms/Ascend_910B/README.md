@@ -57,6 +57,7 @@
 ## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [Ghibli Diffusion](ghibli_diffusion/)
 - [Nilaier Waifu Diffusers](nilaier_waifu_diffusers/)
 - [Pony Diffusion v2](pony_diffusion_v2/)
 - [Pony Diffusion v4](pony_diffusion_v4/)
