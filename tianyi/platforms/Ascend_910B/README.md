@@ -118,3 +118,4 @@
 - [SD Anime Futuristic Armor](sd_anime_futuristic_armor/)
 - [RPG v4](rpg_v4/)
 - [Kukicha](kukicha/)
+- [Blue Pencil v9b](blue_pencil_v9b/)
