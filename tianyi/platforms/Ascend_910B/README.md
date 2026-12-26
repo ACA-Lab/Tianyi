@@ -218,3 +218,4 @@
 ## R3GAN
 
 - [FFHQ 256](r3gan_ffhq256/)
+- [FFHQ 64](r3gan_ffhq64/)
