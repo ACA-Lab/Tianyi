@@ -29,3 +29,18 @@ The C500 run uses the same ten QR bitmaps, prompt and seeds as A100.
 Q01 is the development sample. On Q02–Q10 both platforms recovered **0/9**
 URLs directly and **6/9** after the fixed preprocessing above. The per-image
 results are in `outputs/qrcode_controlnet_sd15/qr_art_muxic500/metrics.json`.
+
+## SD 2.1 on MetaX C500
+
+Run the [SD 2.1 ControlNet](../../tianyi/platforms/MUXI_C500/qrcode_controlnet_sd21/README.md)
+benchmark from the repository root.
+
+```sh
+python3 evaluation/qr_art/evaluate_MUXIC500.py --model qrcode_controlnet_sd21
+```
+
+The benchmark generates 100 QR codes with seeds 42–141. Each code serves
+as both the source image and the ControlNet condition. OpenCV reads each
+768 × 768 output directly. The exact-match rate is the fraction of all 100
+images that decode to the original URL. See
+`outputs/qrcode_controlnet_sd21/qr_art_muxic500/metrics.json` for each result.

@@ -66,7 +66,7 @@ mkdir -p "$outputs" "$cache"
 exec docker run --rm --shm-size "${TIANYI_MUXI_SHM_SIZE:-8g}" "${runtime[@]}" \
     --volume "$root:/workspace:ro" --workdir /workspace \
     --volume "$outputs:/outputs" --volume "$cache:/hf" --env HF_HOME=/hf --env HF_ENDPOINT --env HF_TOKEN --env HF_HUB_OFFLINE \
-    --env DISABLE_PYTORCH_USE_FLASHATTN \
+    --env DISABLE_PYTORCH_USE_FLASHATTN --env MCDNN_USE_DETERMINISTIC_ALGO \
     --env PYTORCH_ENABLE_SAME_RAND_A100 --env MACA_MPS_MODE --env PYTORCH_CONFIG_STREAM_POOLS \
     --env TORCH_HOME=/hf/torch --env "OMP_NUM_THREADS=${TIANYI_MUXI_OMP_NUM_THREADS:-4}" \
     --entrypoint "$entrypoint" "$image" "$@"
