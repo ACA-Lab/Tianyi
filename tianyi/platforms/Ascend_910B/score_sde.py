@@ -117,11 +117,16 @@ def generate(pipe, config, args):
     low = scheduler.get_adjacent_sigma(indices, scheduler.timesteps)
     scales = torch.stack((scheduler.sigmas, high, low), dim=1).to(model.device)
     step = partial(denoise, model, scheduler.config.snr)
-    graph = None
+    graphs = {}
+    batch = config["batch_size"]
     size = model.config.sample_size
     with static_filters(model):
-        for i in range(args.count):
-            generators = [torch.Generator().manual_seed(args.seed + i)]
+        for start in range(0, args.count, batch):
+            positions = range(start, min(start + batch, args.count))
+            count = len(positions)
+            generators = [
+                torch.Generator().manual_seed(args.seed + i) for i in positions
+            ]
             initial = noise(generators, size)
             if config["component_layout"] == "subfolders":
                 image = initial.to(model.device) * scheduler.init_noise_sigma
@@ -131,19 +136,22 @@ def generate(pipe, config, args):
                 sigma, upper, lower = scales[index].unbind()
                 inputs = (
                     image,
-                    sigma.expand(1).contiguous(),
+                    sigma.expand(count).contiguous(),
                     upper.view(1, 1, 1, 1),
                     lower.view(1, 1, 1, 1),
                     noise(generators, size).to(model.device, non_blocking=True),
                     noise(generators, size).to(model.device, non_blocking=True),
                 )
-                if graph is None:
-                    graph = DenoisingGraph(step, inputs)
-                image, mean = graph(*inputs)
+                if count not in graphs:
+                    graphs[count] = DenoisingGraph(step, inputs)
+                image, mean = graphs[count](*inputs)
             if not torch.isfinite(mean).all().item():
-                raise ValueError(f"Non-finite image for seed {args.seed + i}")
+                raise ValueError(
+                    f"Non-finite batch starting at seed {args.seed + start}"
+                )
             pixels = mean.clamp(0, 1).cpu().permute(0, 2, 3, 1).numpy()
-            pipe.numpy_to_pil(pixels)[0].save(args.output_dir / f"{i:04d}.png")
+            for i, result in zip(positions, pipe.numpy_to_pil(pixels)):
+                result.save(args.output_dir / f"{i:04d}.png")
 
 
 def main(name):

@@ -205,3 +205,4 @@
 - [NCSN++ FFHQ 256](ncsnpp_ffhq_256/)
 - [Score SDE VE CelebA-HQ Mask](scoresdeve_ema_celeba_hq_mask64/)
 - [Score SDE VE CelebA](scoresdeve_ema_celeba64/)
+- [Score SDE VE Shapes3D](scoresdeve_ema_shapes3d64/)
