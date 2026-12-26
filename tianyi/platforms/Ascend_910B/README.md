@@ -167,6 +167,7 @@
 - [Diffusion-DPO SD1.5](dpo_sd15_text2image_v1/)
 - [Miorine Rembran LoRA](ikuseiso_miorine_lora/)
 - [Waifu Diffusion v1.3](waifu_diffusion_v1_3/)
+- [El Zipang](el_zipang/)
 
 ## FLUX.1 LoRAs
 
