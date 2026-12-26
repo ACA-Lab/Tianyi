@@ -105,3 +105,13 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && mkdir /opt/ComfyUI && tar xzf /tmp/comfy.tar.gz -C /opt/ComfyUI --strip-components=1 \
     && rm /tmp/comfy.tar.gz
 RUN python -m pip install --no-cache-dir --no-deps torchsde==0.2.6 av==17.1.0
+
+RUN python -m pip install --no-cache-dir gdown==5.2.0 omegaconf==2.3.0 PyMCubes==0.1.6 trimesh==4.4.9
+COPY openlrm-inference.patch ascend910b/openlrm.patch /tmp/
+ARG OPENLRM_REV=3108b6902d27912e1dcdce76970eab51436f5b21
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/3DTopia/OpenLRM/tar.gz/$OPENLRM_REV', '/tmp/lrm.tar.gz')" \
+    && echo '18806d8465f0f9b1d8284d49a68acd769fdee6c18a77b3ac14532422035cff6c  /tmp/lrm.tar.gz' | sha256sum -c - \
+    && mkdir /opt/OpenLRM && tar xzf /tmp/lrm.tar.gz -C /opt/OpenLRM --strip-components=1 \
+    && patch -d /opt/OpenLRM -p1 < /tmp/openlrm-inference.patch \
+    && patch -d /opt/OpenLRM -p1 < /tmp/openlrm.patch \
+    && rm /tmp/lrm.tar.gz /tmp/openlrm*.patch

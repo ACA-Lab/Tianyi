@@ -1,0 +1,10 @@
+--- a/openlrm/models/encoders/dino_wrapper.py
++++ b/openlrm/models/encoders/dino_wrapper.py
+@@ -42 +42 @@
+-        inputs = self.processor(images=image, return_tensors="pt", do_rescale=False, do_resize=False).to(self.model.device)
++        inputs = self.processor(images=image.cpu(), return_tensors="pt", do_rescale=False, do_resize=False).to(self.model.device)
+--- a/openlrm/models/rendering/utils/renderer.py
++++ b/openlrm/models/rendering/utils/renderer.py
+@@ -57 +57 @@
+-    inv_planes = torch.linalg.inv(planes).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
++    inv_planes = planes.transpose(-1,-2).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
