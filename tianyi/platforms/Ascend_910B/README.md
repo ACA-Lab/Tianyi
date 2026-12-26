@@ -510,3 +510,4 @@
 ## Lumina 2
 
 - [Neta Lumina v1.0](neta_lumina_v1/)
+- [NetaYume v3.5 Pretrained](netayume_v35/)
