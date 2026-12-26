@@ -276,6 +276,7 @@
 - [Apple SDXL Base](apple_sdxl_base_cuda/)
 - [BandW Manga](bandw_manga/)
 - [StickersRedmond](stickers_redmond/)
+- [SSD-1B Anime v2](ssd_1b_anime_v2/)
 
 ## CryptoGAN
 
