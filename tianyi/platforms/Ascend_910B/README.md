@@ -170,6 +170,7 @@
 - [FLUX The Point LoRA](the_point_flux/)
 - [CoMPaSS FLUX.1](compass_flux_1/)
 - [Half Illustration](half_illustration/)
+- [Cozy Book 800](cozy_book_800/)
 
 ## CryptoGAN
 
