@@ -63,7 +63,7 @@ def luma_ssim(a, b):
     )
 
 
-def main():
+def main(*, model_package=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
@@ -73,7 +73,8 @@ def main():
         "a100": "tianyi.models",
         "muxic500": "tianyi.platforms.MUXI_C500",
     }
-    infer = import_module(f"{models[args.platform]}.{args.model}.infer")
+    package = model_package or models[args.platform]
+    infer = import_module(f"{package}.{args.model}.infer")
     torch.set_num_threads(4)
     model = infer.load_model()
     scale = model.scale
