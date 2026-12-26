@@ -46,9 +46,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["emu35_vision_tokenizer"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--device", choices=["cuda", "npu"], default="cuda")
     args = parser.parse_args()
+    if args.device == "npu":
+        from tianyi.platforms.Ascend_910B.device import use_fp32
+
+        use_fp32()
     torch.set_num_threads(4)
-    model = load_model()
+    model = load_model(args.device)
     indices = json.loads(Path(__file__).with_name("indices.json").read_text())
     scores = []
     with (

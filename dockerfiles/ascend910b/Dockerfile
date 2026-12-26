@@ -603,3 +603,13 @@ RUN . /tmp/ip-adapter.env \
     && tar xzf /tmp/ip-adapter.tgz -C /opt/tianyi/ip-adapter --strip-components=1 \
         "IP-Adapter-$IP_ADAPTER_REVISION/ip_adapter" "IP-Adapter-$IP_ADAPTER_REVISION/LICENSE" \
     && rm /tmp/ip-adapter.tgz /tmp/ip-adapter.env
+
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/emu35/emu35 && cd /opt/tianyi/emu35/emu35 \
+    && url="https://huggingface.co/BAAI/Emu3.5-VisionTokenizer/resolve/$EMU35_VQ_REVISION" \
+    && for file in configuration_emu3p5visionvq.py modeling_emu3p5visionvq.py; do \
+        python -c "from urllib.request import urlretrieve; urlretrieve('$url/$file', '$file')" || exit 1; \
+    done \
+    && echo 'e70ed20e2bac63448cc5b665d27a5783ba07e20d0569e0aa3c466a3edb6e55e0  configuration_emu3p5visionvq.py' | sha256sum -c - \
+    && echo 'defa797e94651c95169d2506cb638708a0a43dce23232551df3503100f0a46c5  modeling_emu3p5visionvq.py' | sha256sum -c - \
+    && cp /usr/share/common-licenses/Apache-2.0 LICENSE
