@@ -9,11 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/ddpm_iris_256")
-    )
+    directory = "ddpm_iris_256_ascend910b" if ascend else "ddpm_iris_256"
+    models = "platforms/Ascend_910B" if ascend else "models"
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs") / directory)
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -21,7 +21,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     subprocess.run(
         [
-            ROOT / "tianyi/models/ddpm_iris_256/run.sh",
+            ROOT / "tianyi" / models / "ddpm_iris_256/run.sh",
             "--seed",
             "42",
             "--count",
@@ -32,8 +32,10 @@ def main():
         env=env,
         check=True,
     )
-    subprocess.run(
-        [
+    if ascend:
+        command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
+    else:
+        command = [
             ROOT / "scripts/run_a100.sh",
             "a100-cu124-py310",
             "env",
@@ -41,9 +43,9 @@ def main():
             "OMP_NUM_THREADS=8",
             "OPENBLAS_NUM_THREADS=8",
             "python3",
-            "-m",
-            "evaluation.idr0160._score",
-        ],
+        ]
+    subprocess.run(
+        [*command, "-m", "evaluation.idr0160._score"],
         env=env,
         check=True,
     )

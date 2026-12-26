@@ -171,3 +171,4 @@
 - [google/ddpm-ema-church-256](google_ddpm_ema_church/)
 - [Diffusion Aurora 256](diffusion_aurora_256/)
 - [Bored Apes DDPM 128](ddpm_bored_apes_128/)
+- [DDPM Iris 256](ddpm_iris_256/)
