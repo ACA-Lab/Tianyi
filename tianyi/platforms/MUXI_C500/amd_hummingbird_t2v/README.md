@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/amd_hummingbird_t2v/run.sh \
     --output /outputs/sailboat.mp4
 ```
 
-The video is written to `outputs/sailboat.mp4`. C500 uses FP32 checkpoint weights with FP16 autocast and computes the OpenCLIP text context on the CPU.
+The video is written to `outputs/sailboat.mp4`. The video model and the OpenCLIP text encoder run in FP16 on the C500.
 
 ## Evaluation
 
@@ -21,4 +21,4 @@ The video is written to `outputs/sailboat.mp4`. C500 uses FP32 checkpoint weight
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model amd_hummingbird_t2v
 ```
 
-The [VBench evaluation](../../../../evaluation/vbench_t2v/README.md) generates 15 clips with seeds 42 through 56. The CPU scorer checks all 26 frames of each clip and reports the mean of the 16 VBench dimensions.
+The [VBench evaluation](../../../../evaluation/vbench_t2v/README.md) generates 15 clips with seeds 42 through 56. VBench checks all 26 frames per clip and reports the mean of 16 dimensions. The C500 scores aesthetic quality, appearance style and background consistency. The other 13 dimensions run on the CPU.

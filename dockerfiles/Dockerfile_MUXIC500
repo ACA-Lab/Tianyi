@@ -3467,10 +3467,10 @@ cp -a /build-context/matrix-game-3-a100.patch /build-context/matrix-game-3-muxic
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/pytorch/vision/v0.21.0/torchvision/io/video.py" \
         -o "$root/torchvision_video.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        open-clip-torch==2.24.0 timm==0.9.16 pytorch-lightning==2.2.4 torchmetrics==1.4.3 \
+        open-clip-torch==2.24.0 timm==1.0.12 pytorch-lightning==2.2.4 torchmetrics==1.4.3 \
         lightning-utilities==0.11.8 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         kornia==0.7.4 kornia-rs==0.1.14 ftfy==6.3.1 wcwidth==0.2.13 \
-        av==13.1.0 opencv-python-headless==4.11.0.86 \
+        av==17.1.0 opencv-python-headless==4.11.0.86 \
     && rm /tmp/hummingbird.tgz ) &&
 ( root=/opt/tianyi/videocrafter2 \
     && mkdir -p "$root" \

@@ -10,6 +10,7 @@ from evaluation.vbench_i2v._judge_assets import REPO, REVISION, VBENCH_FILES, li
 from evaluation.vbench_i2v._score import decode_all_frames
 
 GRIT = {"object_class", "multiple_objects", "color", "spatial_relationship"}
+CLIP = {"appearance_style", "aesthetic_quality", "background_consistency"}
 VIDEO_TEXT_FILES = (
     "ViCLIP/ViClip-InternVid-10M-FLT.pth",
     "ViCLIP/bpe_simple_vocab_16e6.txt.gz",
@@ -117,6 +118,7 @@ def main(*, configure=None):
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--omit-undefined-color", action="store_true")
     parser.add_argument("--exclude-color", action="store_true")
+    parser.add_argument("--clip-on-cuda", action="store_true")
     parser.add_argument("--dynamic-degree-dir", type=Path)
     args = parser.parse_args()
     output = Path("/outputs")
@@ -173,9 +175,9 @@ def main(*, configure=None):
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
-        device = args.device
+        device = "cpu" if args.clip_on_cuda and dim not in CLIP else args.device
         if dim in GRIT:
-            device = torch.device(args.grit_device or args.device)
+            device = torch.device(args.grit_device or device)
         elif dim == "scene" and args.scene_device:
             device = args.scene_device
         judge = VBench(device, str(info), str(dest))

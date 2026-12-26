@@ -417,7 +417,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         "animegen_t2v",
         "skyreels_v2_df_1_3b_540p_native",
         "aidealab_videojp",
-        "amd_hummingbird_t2v",
         "alice_t2v_14b_moe",
         "animatediff_lightning_8step",
         "animatediff_lora_pan_left",
@@ -599,6 +598,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         or (model in METRICS and model != "wan22_t2v_a14b")
         or model
         in {
+            "amd_hummingbird_t2v",
             "calcuis_wan21_t2v_q4_k_m",
             "remade_animal_documentary",
             "remade_cyberpunk",
@@ -774,6 +774,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "--expected-frames",
             str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
+            *(["--clip-on-cuda"] if model == "amd_hummingbird_t2v" else []),
             *(["--framewise-background"] if framewise_background else []),
             *(["--match-color-boxes"] if model == "sulphur_2_base" else []),
             *(["--omit-undefined-color"] if model == "echoshot" else []),
