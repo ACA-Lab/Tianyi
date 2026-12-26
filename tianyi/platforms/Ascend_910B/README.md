@@ -162,6 +162,7 @@
 - [Azzy](azzy/)
 - [Waifu Diffusion 1.5 Beta 2](wd_1_5_beta2/)
 - [Uncanny Valley](uncanny_valley/)
+- [Grapefruit v3.1](grapefruit_v3_1/)
 
 ## FLUX.1 LoRAs
 
