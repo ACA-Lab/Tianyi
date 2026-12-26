@@ -317,3 +317,21 @@ RUN root=/opt/tianyi/triposr \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/triposr-inference.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" trimesh==4.5.3 \
     && rm /tmp/triposr-inference.patch /tmp/tsr.tgz
+
+COPY model-sources.env sana-c500-imports.patch ascend910b/sana.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/sana && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION', '/tmp/sana.tgz'); urlretrieve('https://codeload.github.com/open-mmlab/mmcv/tar.gz/$SANA_MMCV_REVISION', '/tmp/mmcv.tgz')" \
+    && tar -xzf /tmp/sana.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/diffusion' '*/sana/tools' '*/configs/sana_config' '*/scripts/inference.py' '*/tools/download.py' \
+    && touch "$root/scripts/__init__.py" "$root/tools/__init__.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sana-c500-imports.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sana.patch \
+    && sed -i '/^__version__\|^from diffusion.scheduler.dpm_solver import DPMS/!d' "$root/diffusion/__init__.py" \
+    && truncate -s 0 "$root/diffusion/data/__init__.py" "$root/diffusion/data/datasets/__init__.py" \
+    && tar -xzf /tmp/mmcv.tgz -C "$root" --strip-components=1 "mmcv-$SANA_MMCV_REVISION/mmcv" \
+    && tar -xOzf /tmp/mmcv.tgz "mmcv-$SANA_MMCV_REVISION/LICENSE" > "$root/mmcv/LICENSE" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        pyrallis==0.3.1 typing-inspect==0.9.0 mypy-extensions==1.1.0 termcolor==2.5.0 \
+        yapf==0.43.0 platformdirs==4.3.8 tomli==2.4.1 pytz==2025.2 \
+    && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch /tmp/sana.patch

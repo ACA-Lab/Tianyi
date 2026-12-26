@@ -1,0 +1,32 @@
+--- a/scripts/inference.py
++++ b/scripts/inference.py
+@@ -17,2 +17,3 @@
+ import json
++import math
+ import os
+@@ -37,2 +38,2 @@
+-from diffusion import DPMS, FlowEuler, SASolverSampler
++from diffusion import DPMS
+ from diffusion.data.datasets.utils import (
+@@ -146,10 +147,5 @@
+             n = len(prompts)
+-            z = torch.randn(
+-                n,
+-                config.vae.vae_latent_dim,
+-                latent_size,
+-                latent_size,
+-                device=device,
+-                generator=generator,
+-            )
++            from tianyi.platforms.Ascend_910B.noise import normal_noise
++            shape = (n, config.vae.vae_latent_dim, latent_size, latent_size)
++            z = torch.from_numpy(normal_noise(args.seed, math.prod(shape))).reshape(shape).to(device)
+             model_kwargs = dict(data_info={"img_hw": hw, "aspect_ratio": ar}, mask=emb_masks)
+@@ -218,4 +214,5 @@
+         samples = vae_decode(config.vae.vae_type, vae, samples)
+-        torch.cuda.empty_cache()
++        if not torch.isfinite(samples).all():
++            raise ValueError("SANA produced non-finite pixels")
+-
++
+         os.umask(0o000)

@@ -11,7 +11,7 @@ from tianyi.models.native_gemma_diffusion import load_gemma, write_requests
 from tianyi.models.video_diffusion import read_requests
 
 
-def run(config_path, description):
+def run(config_path, description, *, device="cuda"):
     requests = read_requests(description)
     settings = json.loads(config_path.read_text())
     yaml = Path(source.__file__).resolve().parents[1] / settings["model_config"]
@@ -23,19 +23,22 @@ def run(config_path, description):
     config.cfg_scale = settings["guidance"]
     source.latent_size = config.image_size // config.vae.vae_downsample_rate
     source.set_env(settings["load_seed"], source.latent_size)
-    source.device = "cuda"
+    source.device = device
     source.vae_dtype = source.get_weight_dtype(config.vae.weight_dtype)
     source.vae = source.get_vae(
-        config.vae.vae_type, snapshot_download(**settings["vae"]), "cuda"
+        config.vae.vae_type, snapshot_download(**settings["vae"]), device
     ).to(source.vae_dtype)
     source.tokenizer, source.text_encoder, source.null_caption_embs = load_gemma(
-        settings["text_encoder"], "", config.text_encoder.model_max_length
+        settings["text_encoder"],
+        "",
+        config.text_encoder.model_max_length,
+        device=device,
     )
     model = source.build_model(
         config.model.model,
         use_fp32_attention=config.model.get("fp32_attention", False),
         **source.model_init_config(config, latent_size=source.latent_size),
-    ).to("cuda")
+    ).to(device)
     state = source.find_model(hf_hub_download(**settings["checkpoint"]))["state_dict"]
     state.pop("pos_embed", None)
     model.load_state_dict(state, strict=False)
