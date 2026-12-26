@@ -124,3 +124,9 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && mkdir /opt/aim && tar xzf /tmp/aim.tgz -C /opt/aim --strip-components=1 \
         --wildcards '*/models/stage1/vq_model.py' '*/LICENSE' \
     && rm /tmp/aim.tgz
+
+ARG COMFY_018_REV=7782171a272bca4bfb8586a5bb801c5c04b5ee6a
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY_018_REV', '/tmp/comfy.tar.gz')" \
+    && echo '0ab9180469c2e97790e38ff63a97fadf7bdf1d560c6c1c97ea4c4322fcd103cc  /tmp/comfy.tar.gz' | sha256sum -c - \
+    && mkdir /opt/comfy018 && tar xzf /tmp/comfy.tar.gz -C /opt/comfy018 --strip-components=1 \
+    && rm /tmp/comfy.tar.gz
