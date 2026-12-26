@@ -30,7 +30,7 @@ def rgb_metrics(target, output):
     return psnr, float(ssim)
 
 
-def main():
+def main(model_package=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
@@ -40,7 +40,8 @@ def main():
         "a100": "tianyi.models",
         "muxic500": "tianyi.platforms.MUXI_C500",
     }
-    infer = import_module(f"{models[args.platform]}.{args.model}.infer")
+    package = model_package or models[args.platform]
+    infer = import_module(f"{package}.{args.model}.infer")
     model_dir = Path(__file__).resolve().parents[2] / "tianyi" / "models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
     torch.set_num_threads(4)

@@ -335,3 +335,7 @@
 - [OpenLRM Large](openlrm_obj_large/)
 - [OpenLRM Mix-Large](openlrm_mix_large/)
 - [OpenLRM Small](openlrm_obj_small/)
+
+## Super-resolution
+
+- [ClearRealityV1](clearreality_v1/)
