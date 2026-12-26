@@ -57,3 +57,4 @@
 - [Pony Diffusion](pony_diffusion/)
 - [Pony Diffusion v2](pony_diffusion_v2/)
 - [Pony Diffusion v4](pony_diffusion_v4/)
+- [isoCities](iso_cities/)
