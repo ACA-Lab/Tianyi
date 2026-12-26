@@ -345,3 +345,13 @@ RUN root=/opt/tianyi/projected-gan \
     && rm /tmp/projected.tgz
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/fid \
         torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/genforce && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/genforce/genforce/tar.gz/$GENFORCE_COMMIT', '/tmp/genforce.tgz')" \
+    && tar xzf /tmp/genforce.tgz -C "$root" --strip-components=1 \
+        "genforce-$GENFORCE_COMMIT/models/stylegan_generator.py" "genforce-$GENFORCE_COMMIT/models/sync_op.py" \
+        "genforce-$GENFORCE_COMMIT/LICENSE" \
+    && touch "$root/models/__init__.py" \
+    && rm /tmp/genforce.tgz /tmp/model-sources.env
