@@ -52,7 +52,7 @@ def initial_noise(seed, height=512, width=512, *, channels=4, scale=8, dtype=Non
     return torch.from_numpy(noise).to(dtype or torch.float16).reshape(shape)
 
 
-def normal_block(seed, shape, counter):
+def normal_block(seed, shape, counter, *, fused_angle=False):
     # A100 launches at most 108 SMs with 2048 threads per SM.
     size = int(np.prod(shape))
     threads = min(256 * ((size + 255) // 256), 108 * 2048)
@@ -62,9 +62,13 @@ def normal_block(seed, shape, counter):
 
     def pair(a, b):
         u = (a.astype(np.float32) + np.float32(0.5)) * np.float32(2**-32)
-        angle = (b.astype(np.float32) + np.float32(0.5)) * np.float32(
-            2 * np.pi * 2**-32
-        )
+        turn = np.float32(2 * np.pi * 2**-32)
+        word = b.astype(np.float32)
+        if fused_angle:
+            # Round only after the multiply-add, as in the LTX ancestral sampler.
+            angle = ((word.astype(np.float64) + 0.5) * float(turn)).astype(np.float32)
+        else:
+            angle = (word + np.float32(0.5)) * turn
         radius = np.sqrt(-2 * np.log(u))
         return radius * np.sin(angle), radius * np.cos(angle)
 

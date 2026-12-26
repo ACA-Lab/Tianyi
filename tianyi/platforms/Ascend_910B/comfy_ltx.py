@@ -16,17 +16,43 @@ from tianyi.models.comfy_video import (
 from tianyi.platforms.Ascend_910B.comfy_klein import configure_nodes, render_frames
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.noise import normal_block
+
+
+def ancestral_sampler(x, seed):
+    counter = 0
+    block = 4 * 108 * 2048
+
+    def draw(sigma, sigma_next):
+        nonlocal counter
+        noise = torch.empty(x.numel(), dtype=torch.float32, device="cpu")
+        for part in noise.split(block):
+            values = normal_block(seed, part.shape, counter, fused_angle=True)
+            part.copy_(torch.from_numpy(values))
+            counter += 1
+        return noise.reshape(x.shape).to(x)
+
+    return draw
 
 
 def video_nodes(work, config):
     lookup = configure_nodes(work, config)
     import comfy.float
+    import comfy.k_diffusion.sampling as sampling
     from comfy_extras import nodes_lt, nodes_lt_audio, nodes_video
     from ltx_video.quantization import stochastic_rounding_fp8
     from ltx_video.tiled_vae_decode import LTXVTiledVAEDecode
 
     from tianyi.models.ltx19_nodes.distill import CompleteLTX19BDistill
 
+    default_sampler = sampling.default_noise_sampler
+
+    def sampler(x, seed=None):
+        if x.device.type == "npu" and seed is not None:
+            return ancestral_sampler(x, seed)
+        return default_sampler(x, seed=seed)
+
+    sampling.default_noise_sampler = sampler
     native = comfy.float._ck_stochastic_rounding_fp8
 
     def rounded(value, rng, dtype):
