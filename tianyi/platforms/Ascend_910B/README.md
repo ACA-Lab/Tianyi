@@ -190,6 +190,7 @@
 - [FLUX Dev2Pro](flux_dev2pro/)
 - [FLUX Dev2Pro Single](flux_dev2pro_single/)
 - [FLUX.1 Krea Dev](flux_1_krea_dev/)
+- [FLUX.1 Schnell](flux_1_schnell/)
 
 ## Stable Diffusion XL
 
