@@ -164,6 +164,7 @@
 - [Uncanny Valley](uncanny_valley/)
 - [Grapefruit v3.1](grapefruit_v3_1/)
 - [AnyPastel](any_pastel/)
+- [Diffusion-DPO SD1.5](dpo_sd15_text2image_v1/)
 
 ## FLUX.1 LoRAs
 

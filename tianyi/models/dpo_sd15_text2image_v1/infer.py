@@ -9,14 +9,16 @@ from tianyi.models.stable_diffusion import load_single_file
 from tianyi.models.text_to_image import download_component, run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     directory = download_component(
         config["unet"], "unet", ["config.json", "diffusion_pytorch_model.safetensors"]
     )
     unet = UNet2DConditionModel.from_pretrained(
         directory, torch_dtype=torch.float16, local_files_only=True
     )
-    return load_single_file(config, scheduler_class=PNDMScheduler, unet=unet)
+    return load_single_file(
+        config, device=device, scheduler_class=PNDMScheduler, unet=unet
+    )
 
 
 if __name__ == "__main__":
