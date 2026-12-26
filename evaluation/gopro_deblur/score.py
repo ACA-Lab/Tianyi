@@ -24,12 +24,16 @@ def center_crop(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
+    parser.add_argument(
+        "--platform", choices=("a100", "muxic500", "ascend910b"), default="a100"
+    )
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    package = (
-        "tianyi.platforms.MUXI_C500" if args.platform == "muxic500" else "tianyi.models"
-    )
+    package = {
+        "a100": "tianyi.models",
+        "muxic500": "tianyi.platforms.MUXI_C500",
+        "ascend910b": "tianyi.platforms.Ascend_910B",
+    }[args.platform]
     infer = import_module(f"{package}.{args.model}.infer")
     model = infer.load_model()
     scores = []
