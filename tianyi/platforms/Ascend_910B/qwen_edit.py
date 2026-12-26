@@ -4,9 +4,11 @@ import json
 from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
+from types import MethodType
 
 import torch
 from diffusers import QwenImageEditPlusPipeline
+from diffusers.models.normalization import RMSNorm
 from diffusers.models.transformers import transformer_qwenimage as qwen
 
 from tianyi.models.image_to_image import read_requests, run_cli
@@ -103,7 +105,19 @@ class StagedEditPipeline(QwenImageEditPlusPipeline):
                 raise RuntimeError("Unused Qwen prompt embeddings")
 
 
-def main(name, edit=edit_contained, *, lightning=False, staged=False):
+def rms_norm(layer, hidden_states):
+    # Preserve the eager BF16 rounding point before the learned scale.
+    variance = hidden_states.float().square().mean(-1, keepdim=True)
+    output = hidden_states * torch.rsqrt(variance + layer.eps)
+    if layer.weight is None:
+        return output.to(hidden_states.dtype)
+    if layer.weight.dtype in (torch.float16, torch.bfloat16):
+        output = output.to(layer.weight.dtype)
+    output = output * layer.weight
+    return output if layer.bias is None else output + layer.bias
+
+
+def main(name, edit=edit_contained, *, lightning=False, staged=False, eager_rms=False):
     use_fp32()
     config_path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
 
@@ -118,7 +132,13 @@ def main(name, edit=edit_contained, *, lightning=False, staged=False):
             _load_adapter(pipe, LIGHTNING, "lightning_v11")
             names.append("lightning_v11")
             weights.append(1.0)
-        pipe.set_adapters(names, adapter_weights=weights)
+        if lightning or "adapter_weight" in config:
+            pipe.set_adapters(names, adapter_weights=weights)
+        if eager_rms:
+            for module in (pipe.vae, pipe.transformer):
+                for layer in module.modules():
+                    if isinstance(layer, RMSNorm):
+                        layer.forward = MethodType(rms_norm, layer)
         if not staged:
             pipe.enable_model_cpu_offload(device="npu:0")
         return pipe

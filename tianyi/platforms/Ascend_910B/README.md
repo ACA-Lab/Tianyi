@@ -405,3 +405,4 @@
 - [Qwen Image Edit 2509 White to Scene](qwen_edit_white_to_scene/)
 - [Qwen Edit 2509 Photo to Anime](qwen_edit_photo_to_anime/)
 - [Edit-R1 Qwen Image Edit 2509](edit_r1_qwen_2509/)
+- [FlyMyAI Qwen Edit 2509 InScene](qwen_edit_inscene_2509/)

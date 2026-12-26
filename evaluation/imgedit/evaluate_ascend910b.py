@@ -2,5 +2,9 @@
 
 from evaluation.imgedit.evaluate import main
 
+JUDGE_451 = {
+    "qwen_edit_inscene_2509",
+}
+
 if __name__ == "__main__":
-    main(ascend=True)
+    main(ascend=True, judge_451=JUDGE_451)

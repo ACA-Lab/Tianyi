@@ -15,6 +15,7 @@ def main(
     dataset_profile="a100-cu124-py310-cpu",
     *,
     ascend=False,
+    judge_451=(),
 ):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -92,6 +93,8 @@ def main(
         )
     if args.generate_only:
         return
+    if ascend and args.model in judge_451:
+        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd15"
     subprocess.run(
         [
             *score,

@@ -86,6 +86,12 @@ def judge(
     cpu_judge = device_map == "cpu"
     npu_judge = device_map == "npu:0"
     if npu_judge:
+        import transformers
+
+        if transformers.__version__ == "4.51.3":
+            from . import _ascend451
+
+            _ascend451.install()
         torch.npu.set_device(0)
         device_map = {"": "npu:0"}
     processor_options = (
