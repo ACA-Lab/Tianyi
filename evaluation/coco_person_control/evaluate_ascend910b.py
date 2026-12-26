@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK = "evaluation.coco_person_control._benchmark"
-MODELS = ["diffusers_depth_sdxl"]
+MODELS = ["diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"]
 
 
 def main():
