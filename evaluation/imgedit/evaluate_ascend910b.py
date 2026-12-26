@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "overlay_kontext_lora",
     "instantx_qwen_controlnet_inpaint",
     "fluffy_kontext_lora",
     "bullerwins_kontext_gguf",
