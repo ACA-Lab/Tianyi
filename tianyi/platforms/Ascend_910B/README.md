@@ -199,6 +199,7 @@
 - [Animagine XL 3.0](animagine_xl_3_0/)
 - [Animagine XL 3.1](animagine_xl_3_1/)
 - [Animagine XL 4.0](animagine_xl_4_0/)
+- [CyberRealistic XL](cyberrealistic_xl/)
 
 ## CryptoGAN
 
