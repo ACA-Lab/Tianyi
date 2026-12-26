@@ -74,6 +74,8 @@ def evaluate_variant(
         cmd.append("--match-color-boxes")
     if options.get("vbench_omit_undefined_color"):
         cmd.append("--omit-undefined-color")
+    if options.get("vbench_clip_on_cuda"):
+        cmd.append("--clip-on-cuda")
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")
     subprocess.run(

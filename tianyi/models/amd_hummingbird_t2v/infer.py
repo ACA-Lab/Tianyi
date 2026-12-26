@@ -33,7 +33,7 @@ def load_model(revision):
         linear_start=config.params.linear_start, linear_end=config.params.linear_end
     )
     return T2VTurboVC2Pipeline(model, scheduler, config).to(
-        torch_device="cuda", torch_dtype=torch.float16
+        device="cuda", dtype=torch.float16
     )
 
 
@@ -73,6 +73,7 @@ def main():
         if args.requests
         else [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
     )
+    torch.set_num_threads(8)
     pipeline = load_model(json.loads(CONFIG.read_text())["revision"])
     for request in requests:
         save_video(
