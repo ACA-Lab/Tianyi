@@ -44,6 +44,5 @@
   },
   "adapter_name": "camera_motion",
   "adapter_scale": 1.0,
-  "vbench_i2v_expected_frames": 81,
-  "vbench_i2v_score_device": "cpu"
+  "resize_condition_image": true
 }

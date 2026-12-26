@@ -275,6 +275,7 @@ def main():
         "aisha_wan22_wideview",
         "allegro_ti2v",
         "animatelcm_i2v",
+        "cogvideox_camera_motion",
         "ati",
         "i2vgen_xl",
         "joyvasa",

@@ -162,7 +162,7 @@ has 121 frames at 24 fps. The CPU scorer averages ten VBench-I2V dimensions.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_i2v_14b_720p_native
 ```
 
-CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with bicubic conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
+CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with Lanczos conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cogvideox_camera_motion
