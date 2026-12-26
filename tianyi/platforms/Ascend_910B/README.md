@@ -394,6 +394,10 @@
 
 ## Super-resolution
 
+- [AnimeSharp 4×](animesharp_x4/)
+- [AnimeSharp V4 2×](animesharp_v4_x2/)
+- [Nomos8k DAT 4×](nomos8k_dat_x4/)
+- [RealWebPhoto v4 DAT2 4×](realwebphoto_dat2_x4/)
 - [ClearRealityV1](clearreality_v1/)
 - [UltraSharp](ultrasharp/)
 - [UltraSharpV2](ultrasharp_v2/)
@@ -454,6 +458,7 @@
 
 ## Qwen Image Edit
 
+- [Anything2Real Alpha](qwen_edit_anything_to_real/)
 - [InstantX Qwen ControlNet Inpainting](instantx_qwen_controlnet_inpaint/)
 - [InstantX Qwen ControlNet Union](instantx_qwen_controlnet_union/)
 - [Qwen Edit 2509 Multiple Angles](qwen_edit_multiple_angles/)
@@ -507,6 +512,7 @@
 
 ## FLUX.1 Kontext
 
+- [Overlay Kontext LoRA](overlay_kontext_lora/)
 - [Fluffy Kontext LoRA](fluffy_kontext_lora/)
 - [Bullerwins FLUX.1 Kontext Q4_K_M](bullerwins_kontext_gguf/)
 - [FLUX.1 Kontext Dev FP8](flux1_kontext_dev_fp8/)
@@ -615,3 +621,30 @@
 ## Video prediction
 
 - [commaVQ GPT-2 Medium](commavq_gpt2m/)
+
+## SDXL image editing
+
+- [Dreamer SDXL ControlNet](dreamer_sdxl_controlnet_inpaint/)
+- [EcomXL ControlNet](ecomxl_controlnet_inpaint/)
+- [IP-Adapter-Instruct](ip_adapter_instruct/)
+- [SDXL 1.0 Inpainting 0.1](sdxl_inpainting_0_1/)
+- [SDXL InstructPix2Pix 768](sdxl_instructpix2pix_768/)
+
+## FLUX.1 inpainting
+
+- [Alimama FLUX ControlNet Inpainting](alimama_flux_controlnet_inpainting/)
+- [FLUX.1 Fill Dev](flux1_fill_dev/)
+
+## Image restoration
+
+- [MIRNet](keras_mirnet/)
+- [Zero-DCE](keras_zero_dce/)
+- [LaMa ONNX](lama_onnx/)
+
+## Cartoonization
+
+- [White-box Cartoonizer](whitebox_cartoonizer/)
+
+## Trajectory prediction
+
+- [ZipMo Sparse](zipmo_sparse/)
