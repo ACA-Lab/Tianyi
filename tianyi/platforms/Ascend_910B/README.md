@@ -342,3 +342,4 @@
 - [UltraSharp](ultrasharp/)
 - [UltraSharpV2](ultrasharp_v2/)
 - [Qualcomm Real-ESRGAN General x4v3](qai_realesrgan_general_x4v3/)
+- [Qualcomm Real-ESRGAN x4plus](qai_realesrgan_x4plus/)
