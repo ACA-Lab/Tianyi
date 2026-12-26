@@ -531,6 +531,7 @@
 - [LTX 2.3 Audio Reactive v2](fal_ltx_audio_reactive/)
 - [LTX-2 Camera Control Jib Down](ltx2_camera_jib_down/)
 - [LTX-2 Camera Control Static](ltx2_camera_static/)
+- [LTX 2.3 CRT Animation](ltx23_crt_animation/)
 
 ## Wan2.1-Fun
 
