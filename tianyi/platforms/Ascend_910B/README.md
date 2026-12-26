@@ -215,6 +215,7 @@
 
 ## FLUX.1 checkpoints
 
+- [FLUX.1 Depth [dev]](flux_1_depth_dev/)
 - [FLUX.1 Canny [dev]](flux_1_canny_dev/)
 - [FLUX.1-dev Abliterated](flux_1_dev_abliterated/)
 - [FLUX Dev2Pro](flux_dev2pro/)

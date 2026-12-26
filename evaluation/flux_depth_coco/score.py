@@ -7,7 +7,6 @@ from statistics import mean
 
 import numpy as np
 from huggingface_hub import snapshot_download
-from image_gen_aux import DepthPreprocessor
 from PIL import Image
 
 from evaluation.coco_control.depth import spearman
@@ -19,6 +18,8 @@ REVISION = "27ccb0920352c0c37b3a96441873c8d37bd52fb6"
 
 
 def load_depth():
+    from image_gen_aux import DepthPreprocessor
+
     checkpoint = snapshot_download(
         MODEL, revision=REVISION, allow_patterns=["config.json", "model.safetensors"]
     )
@@ -31,7 +32,7 @@ def depth_array(depth):
     return np.asarray(depth.convert("L"), dtype=np.float32) / 255
 
 
-def main():
+def main(loader=load_pipeline, depth_loader=load_depth):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["flux_1_depth_dev"])
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -42,8 +43,8 @@ def main():
         / "tianyi/models/flux_1_depth_dev/config.json"
     )
     config = json.loads(config_path.read_text())
-    processor = load_depth()
-    pipeline = load_pipeline(config)
+    processor = depth_loader()
+    pipeline = loader(config)
     rows = []
     for fixture, source in prepare(output):
         stem = f"coco_val_{fixture['image_id']:012d}"
