@@ -114,3 +114,4 @@
 - [Hitokomoru Diffusion](hitokomoru_diffusion/)
 - [Furry Diffusion](furry_diffusion/)
 - [AbsoluteReality](absolute_reality/)
+- [Lowpoly World](lowpoly_world/)
