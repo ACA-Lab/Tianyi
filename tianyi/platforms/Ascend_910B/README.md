@@ -97,3 +97,4 @@
 - [Shiba Dog](shiba_dog/)
 - [Cinematic Diffusion](cinematic_diffusion/)
 - [Anything v4.5](anything_v4_5/)
+- [Stable Diffusion v1.2](stable_diffusion_v1_2/)
