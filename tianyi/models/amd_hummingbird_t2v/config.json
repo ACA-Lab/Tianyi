@@ -1,4 +1,5 @@
 {
   "revision": "0d4146cb16dba6275d60e797644cdea761eee63e",
-  "vbench_decoded_frames": 26
+  "vbench_decoded_frames": 26,
+  "vbench_background_frame_batch": 1
 }
