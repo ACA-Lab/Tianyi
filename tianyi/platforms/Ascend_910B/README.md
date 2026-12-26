@@ -183,6 +183,7 @@
 
 - [Archfey Anime](archfey_anime/)
 - [SDXL Little Tinies](sdxl_little_tinies/)
+- [Midsommar Cartoon](midsommar_cartoon/)
 
 ## CryptoGAN
 
