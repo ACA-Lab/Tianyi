@@ -148,3 +148,4 @@
 - [google/ddpm-cifar10-32](google_ddpm_cifar10/)
 - [Pixel-Art JRPG Background Generator](pixel_art_jrpg_background/)
 - [Modern Architecture 32](modern_architecture_32/)
+- [SD Class Pokémon 64](sd_class_pokemon_64/)
