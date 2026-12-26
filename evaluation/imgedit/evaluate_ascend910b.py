@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "bullerwins_kontext_gguf",
     "flux1_kontext_dev_fp8",
     "fuse_it_kontext_lora",
     "realism_detailer_kontext_lora",

@@ -36,7 +36,7 @@ def sampler_noise():
         yield
 
 
-def load_gguf(graph):
+def load_gguf(graph, *, folder="diffusion_models"):
     import comfy.sd
     import folder_paths
     import nodes
@@ -44,7 +44,7 @@ def load_gguf(graph):
     from gguf_nodes.loader import gguf_sd_loader
 
     name = graph["1"]["inputs"]["unet_name"]
-    path = folder_paths.get_full_path_or_raise("diffusion_models", name)
+    path = folder_paths.get_full_path_or_raise(folder, name)
     state, extra = gguf_sd_loader(path)
     # Expand quantized weights on CPU before transferring the model to the NPU.
     for key, tensor in state.items():
