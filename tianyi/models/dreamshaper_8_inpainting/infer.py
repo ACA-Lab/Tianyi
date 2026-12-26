@@ -10,14 +10,14 @@ from tianyi.models.full_frame_inpainting import edit_full_frame
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     return StableDiffusionInpaintPipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
         torch_dtype=torch.float16,
         safety_checker=None,
         requires_safety_checker=False,
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":
