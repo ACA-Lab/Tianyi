@@ -94,6 +94,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends patch \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein039 \
         diffusers==0.39.0 peft==0.21.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein0370 diffusers==0.37.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/peft017 peft==0.17.1
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/comfy \
         comfy-kitchen==0.2.37 comfy-aimdo==0.5.6 gguf==0.13.0 kornia==0.8.2 kornia-rs==0.2.0 \

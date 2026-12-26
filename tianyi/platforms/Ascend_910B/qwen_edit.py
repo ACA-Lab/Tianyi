@@ -7,7 +7,11 @@ from pathlib import Path
 from types import MethodType
 
 import torch
-from diffusers import QwenImageEditPipeline, QwenImageEditPlusPipeline
+from diffusers import (
+    FlowMatchEulerDiscreteScheduler,
+    QwenImageEditPipeline,
+    QwenImageEditPlusPipeline,
+)
 from diffusers.models.normalization import RMSNorm
 from diffusers.models.transformers import transformer_qwenimage as qwen
 
@@ -147,6 +151,10 @@ def main(
         if base == EDIT:
             pipeline = StagedOriginalPipeline if staged else QwenImageEditPipeline
         pipe = _load_base(pipeline, base)
+        if "scheduler" in config:
+            pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(
+                config["scheduler"]
+            )
         adapter = config.get("adapter_name", adapter_name)
         _load_adapter(pipe, config["lora"], adapter)
         names = [adapter]
@@ -155,7 +163,7 @@ def main(
             _load_adapter(pipe, LIGHTNING, "lightning_v11")
             names.append("lightning_v11")
             weights.append(1.0)
-        if lightning or "adapter_weight" in config:
+        if lightning or "adapter_weight" in config or adapter_name:
             pipe.set_adapters(names, adapter_weights=weights)
         if eager_rms:
             for module in (pipe.vae, pipe.transformer):

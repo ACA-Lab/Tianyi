@@ -413,3 +413,4 @@
 - [FlyMyAI Qwen Edit InScene](qwen_edit_inscene/)
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
+- [Qwen Image Edit 2511 Lightning 4-step BF16](qwen_edit_2511_lightning_4step/)
