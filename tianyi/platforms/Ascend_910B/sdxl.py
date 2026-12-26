@@ -1,0 +1,64 @@
+"""Generate SDXL images on Ascend 910B."""
+
+from contextlib import ExitStack
+from importlib import import_module
+from pathlib import Path
+from types import MethodType
+
+import torch
+from diffusers.models.activations import GEGLU
+
+from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
+from tianyi.platforms.Ascend_910B.ddpm_noise import Philox
+from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+def geglu(layer, hidden_states, *args, **kwargs):
+    # The fused NPU kernel approximates GELU. Evaluate the gate in FP32.
+    value, gate = layer.proj(hidden_states).chunk(2, dim=-1)
+    z = gate.float()
+    activation = 0.5 * z * (1 + torch.erf(z * 0.7071067811865476))
+    return value * activation.to(gate.dtype)
+
+
+def main(name, loader):
+    use_fp32()
+    torch.set_num_threads(4)
+    config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    worker = None
+
+    def load_pipeline(config):
+        pipe = loader(config, device="npu:0")
+        for layer in pipe.unet.modules():
+            if isinstance(layer, GEGLU):
+                layer.forward = MethodType(geglu, layer)
+        return pipe
+
+    @torch.inference_mode()
+    def generate(pipe, prompt, *, seed, generator_device, **sampling):
+        nonlocal worker
+        scale = pipe.vae_scale_factor
+        shape = (1, 4, sampling["height"] // scale, sampling["width"] // scale)
+        if generator_device == "cpu":
+            if worker is None:
+                worker = stack.enter_context(start_generator())
+            latents = cpu_noise(worker, seed, shape, torch.float16).to("npu:0")
+
+            def draw(shape, *, device, dtype, **kwargs):
+                return cpu_noise(worker, None, shape, dtype).to(device)
+        else:
+            # KDPM2 can draw twice per step in addition to the initial latent.
+            draw = Philox(seed, 1 + 2 * sampling["num_inference_steps"]).draw
+            latents = draw(shape, device="npu:0", dtype=torch.float16)
+
+        scheduler = import_module(type(pipe.scheduler).__module__)
+        original = scheduler.randn_tensor
+        scheduler.randn_tensor = draw
+        try:
+            return pipe(prompt=prompt, latents=latents, **sampling).images[0]
+        finally:
+            scheduler.randn_tensor = original
+
+    with ExitStack() as stack:
+        run_cli(load_pipeline, config, __doc__, generate=generate)

@@ -36,9 +36,11 @@ def start_generator():
 
 def main():
     torch.set_num_threads(1)
+    generator = torch.Generator("cpu")
     for line in sys.stdin:
         seed, dtype, count = line.split()
-        generator = torch.Generator("cpu").manual_seed(int(seed))
+        if seed != "None":
+            generator.manual_seed(int(seed))
         noise = torch.randn(
             int(count), generator=generator, dtype=getattr(torch, dtype)
         )

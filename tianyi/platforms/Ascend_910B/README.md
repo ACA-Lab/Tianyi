@@ -179,6 +179,10 @@
 - [FLUX Seamless Texture LoRA](flux_seamless_texture/)
 - [FLUX White Background LoRA](flux_white_background/)
 
+## Stable Diffusion XL
+
+- [Archfey Anime](archfey_anime/)
+
 ## CryptoGAN
 
 - [CryptoGAN](crypto_gan/)
