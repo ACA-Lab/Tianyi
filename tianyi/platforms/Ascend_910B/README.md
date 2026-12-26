@@ -152,6 +152,7 @@
 - [Ekmix Diffusion](ekmix_diffusion/)
 - [AniReal](anireal/)
 - [2.5D Toonimies](toonimies_2_5d/)
+- [Anything v3.0 (Linaqruf)](linaqruf_anything_v3_0/)
 
 ## CryptoGAN
 
