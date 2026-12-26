@@ -91,3 +91,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends patch \
         diffusers==0.40.0 peft==0.21.0 transformers==4.51.3 tokenizers==0.21.4 \
     && patch -d /opt/kleinkv -p1 < /tmp/diffusers040-hub-cache.patch \
     && rm /tmp/diffusers040-hub-cache.patch
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein039 \
+        diffusers==0.39.0 peft==0.21.0
