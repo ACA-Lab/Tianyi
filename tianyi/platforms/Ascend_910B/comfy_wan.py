@@ -6,9 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import imageio_ffmpeg
 import torch
 
-from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.comfy_video import encode_ffv1, prepare_workspace
 from tianyi.models.ltxv_webp import encode_webp
 from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
@@ -223,4 +224,24 @@ def text_to_video(name, *, npu_solver=False):
         sampler="8",
         npu_solver=npu_solver,
         output="11",
+    )
+
+
+def save_lossless(webp, target, fps):
+    encode_ffv1([webp], target, fps=fps, ffmpeg=imageio_ffmpeg.get_ffmpeg_exe())
+
+
+def animate_with_lora(name, condition=start_image):
+    generate(
+        name,
+        read_requests(
+            "Animate a reference image with Wan2.1 and a LoRA.", image_conditioned=True
+        ),
+        condition,
+        save_lossless,
+        prompt="5",
+        negative="6",
+        shift="8",
+        sampler="10",
+        output="12",
     )
