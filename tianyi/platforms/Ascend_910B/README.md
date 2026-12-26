@@ -41,3 +41,4 @@
 - [lllyasviel/sd-controlnet-mlsd](sd_controlnet_mlsd_coco25/)
 - [lllyasviel/sd-controlnet-scribble](sd_controlnet_scribble_coco25/)
 - [ControlNet 1.1 SD 1.5 Segmentation](controlnet_sd15_seg_coco25/)
+- [SD ControlNet Segmentation](sd_controlnet_seg_coco25/)
