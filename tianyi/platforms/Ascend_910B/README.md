@@ -134,6 +134,7 @@
 - [Texture Diffusion](texture_diffusion/)
 - [Evt V3](evt_v3/)
 - [AnyLoRA](lykon_anylora/)
+- [Hitokomoru Diffusion v2](hitokomoru_diffusion_v2/)
 
 ## CryptoGAN
 

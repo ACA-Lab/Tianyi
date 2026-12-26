@@ -28,12 +28,14 @@ def normal_noise(seed, count):
     return radius * np.sin(angle)
 
 
-def initial_noise(seed):
+def initial_noise(seed, height=512, width=512):
     import torch
 
+    shape = (1, 4, height // 8, width // 8)
+
     # SD 1.5 rounds the uniform draws to FP32 before the Box-Muller transform.
-    x, y = philox_pair(seed, 4 * 64 * 64)
+    x, y = philox_pair(seed, int(np.prod(shape)))
     u = (x + np.float32(0.5)) * np.float32(2**-32)
     angle = (y + np.float32(0.5)) * np.float32(2 * np.pi * 2**-32)
     noise = np.sqrt(-2 * np.log(u)) * np.sin(angle)
-    return torch.from_numpy(noise.astype(np.float16)).reshape(1, 4, 64, 64)
+    return torch.from_numpy(noise.astype(np.float16)).reshape(shape)

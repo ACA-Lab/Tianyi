@@ -1,4 +1,4 @@
-"""Generate 512 × 512 images with Stable Diffusion 1.x on Ascend 910B."""
+"""Generate images with Stable Diffusion on Ascend 910B."""
 
 import os
 import subprocess
@@ -51,7 +51,7 @@ def main(name, loader=load_pipeline):
                 worker = stack.enter_context(start_generator())
             latents = cpu_noise(worker, seed)
         else:
-            latents = initial_noise(seed)
+            latents = initial_noise(seed, sampling["height"], sampling["width"])
         return pipe(prompt=prompt, latents=latents.to("npu:0"), **sampling).images[0]
 
     with ExitStack() as stack:
