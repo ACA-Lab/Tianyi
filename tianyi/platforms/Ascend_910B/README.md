@@ -37,3 +37,4 @@
 - [lllyasviel/control_v11p_sd15_mlsd](controlnet_sd15_mlsd_coco25/)
 - [lllyasviel/control_v11p_sd15_scribble](controlnet_sd15_scribble_coco25/)
 - [lllyasviel/control_v11p_sd15_softedge](controlnet_sd15_softedge_coco25/)
+- [lllyasviel/sd-controlnet-hed](sd_controlnet_hed_coco25/)
