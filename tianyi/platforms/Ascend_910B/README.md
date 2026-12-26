@@ -159,6 +159,7 @@
 - [Stable Diffusion v1.4 Original](sd_v1_4_original/)
 - [Vishu the Cat](vishu_the_cat/)
 - [Apple SD 2 Base](apple_sd2_base_cuda/)
+- [Azzy](azzy/)
 
 ## FLUX.1 LoRAs
 
