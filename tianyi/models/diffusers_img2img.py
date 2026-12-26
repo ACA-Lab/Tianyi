@@ -17,9 +17,9 @@ def load_pipeline(config):
     ).to("cuda:0")
 
 
-def edit_resized(pipe, request, sampling, *, size):
+def edit_resized(pipe, request, sampling, *, size, generator_device="cuda:0"):
     image = load_image(str(request["image"])).resize(size)
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 @torch.inference_mode()

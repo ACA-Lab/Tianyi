@@ -375,6 +375,10 @@
 - [AnimeBackgroundGAN Miyazaki](anime_background_gan_miyazaki/)
 - [AnimeBackgroundGAN Shinkai](anime_background_gan_shinkai/)
 
+## SD 1.5 image editing
+
+- [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
+
 ## InstructPix2Pix
 
 - [Instruction-Tuning SD Cartoonizer](instruct_cartoonizer/)
