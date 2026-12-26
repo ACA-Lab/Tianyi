@@ -690,3 +690,7 @@
 ## Image watermarking
 
 - [Watermark Anything](watermark_anything/)
+
+## DALL-E Mini
+
+- [DALL-E Mini](dalle_mini/)

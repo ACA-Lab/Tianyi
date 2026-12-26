@@ -272,10 +272,10 @@ def load_weights(model, path):
         if isinstance(module, nn.Conv2d):
             weight = params["kernel"].transpose(3, 2, 0, 1)
         elif isinstance(module, nn.GroupNorm):
-            weight = params["scale"]
+            weight = params["scale"].reshape(-1)
         else:
             weight = params["embedding"]["embedding"]
         state[f"{name}.weight"] = torch.from_numpy(weight.copy())
         if not isinstance(module, nn.Embedding):
-            state[f"{name}.bias"] = torch.from_numpy(params["bias"].copy())
+            state[f"{name}.bias"] = torch.from_numpy(params["bias"].reshape(-1).copy())
     model.load_state_dict(state)

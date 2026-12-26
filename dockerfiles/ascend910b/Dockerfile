@@ -582,3 +582,15 @@ RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
     && rm /tmp/lightningdit.tgz
 
 RUN python -m pip install --no-cache-dir --no-deps msgpack==1.1.1
+
+COPY dalle-jax-api.patch /tmp/dalle-jax-api.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/dalle && mkdir -p "$root" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        jax==0.6.2 jaxlib==0.6.2 opt_einsum==3.4.0 emoji==2.14.1 Unidecode==1.4.0 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/borisdayma/dalle-mini/tar.gz/$DALLE_MINI_REVISION', '/tmp/dalle.tgz')" \
+    && tar -xzf /tmp/dalle.tgz -C "$root" --strip-components=2 "dalle-mini-$DALLE_MINI_REVISION/src/dalle_mini" \
+    && tar -xOzf /tmp/dalle.tgz "dalle-mini-$DALLE_MINI_REVISION/LICENSE" > "$root/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dalle-jax-api.patch \
+    && mv "$root/dalle_mini/model/text.py" "$root/dalle_text.py" \
+    && rm -r "$root/dalle_mini" /tmp/dalle.tgz /tmp/dalle-jax-api.patch
