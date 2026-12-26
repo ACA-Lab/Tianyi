@@ -460,3 +460,4 @@
 - [PixArt-Sigma SDXL-VAE T5](pixart_sigma_sdxlvae_t5/)
 - [PixArt-Sigma 900M](pixart_sigma_900m/)
 - [Drawatoon v1](drawatoon_v1/)
+- [PixArt-LCM-XL/2 1024 MS on A100](pixart_lcm_xl_2_1024_ms/)
