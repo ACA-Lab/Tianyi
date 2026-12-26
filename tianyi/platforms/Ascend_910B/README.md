@@ -125,3 +125,4 @@
 - [Photon v1](photon_v1/)
 - [Foto Assisted Diffusion v0](foto_assisted_diffusion_v0/)
 - [Poison](poison/)
+- [Counterfeit v3.0](counterfeit_v3_0/)
