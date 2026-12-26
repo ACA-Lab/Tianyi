@@ -169,6 +169,7 @@
 - [Softpasty FLUX Dev](softpasty_flux_dev/)
 - [FLUX The Point LoRA](the_point_flux/)
 - [CoMPaSS FLUX.1](compass_flux_1/)
+- [Half Illustration](half_illustration/)
 
 ## CryptoGAN
 
