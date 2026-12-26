@@ -334,3 +334,4 @@
 - [OpenLRM Base](openlrm_obj_base/)
 - [OpenLRM Large](openlrm_obj_large/)
 - [OpenLRM Mix-Large](openlrm_mix_large/)
+- [OpenLRM Small](openlrm_obj_small/)

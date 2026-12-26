@@ -14,6 +14,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "openlrm_obj_small",
             "openlrm_mix_large",
             "openlrm_obj_large",
             "openlrm_obj_base",
