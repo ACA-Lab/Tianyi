@@ -48,3 +48,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/cpu26 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
 RUN python -m pip install --no-cache-dir lmdb==1.6.2
 COPY --from=philox /tmp/philox.so /opt/philox.so
+
+# The original SD 1.4 checkpoint stores a Lightning ModelCheckpoint callback.
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/lightning19 \
+        pytorch-lightning==1.9.5 lightning-utilities==0.15.2 torchmetrics==0.6.0 setuptools==79.0.1
