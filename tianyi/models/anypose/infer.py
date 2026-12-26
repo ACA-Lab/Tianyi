@@ -25,7 +25,7 @@ def pose_state(path):
     }
 
 
-def load_pipeline(config):
+def create_pipeline(config, pipeline_class):
     torch.set_num_threads(4)
     transformer = QwenImageTransformer2DModel.from_pretrained(
         **EDIT_2511,
@@ -33,7 +33,7 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         low_cpu_mem_usage=True,
     )
-    pipe = QwenImageEditPlusPipeline.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         **EDIT_2511, transformer=transformer, torch_dtype=torch.bfloat16
     )
     source = config["pose_adapters"]
@@ -51,6 +51,12 @@ def load_pipeline(config):
     pipe.set_adapters(
         [*source["files"], "lightning"], adapter_weights=config["adapter_weights"]
     )
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = create_pipeline(config, QwenImageEditPlusPipeline)
+    transformer = pipe.transformer
     devices = infer_auto_device_map(
         transformer,
         max_memory={0: "18GiB", 1: "24GiB"},

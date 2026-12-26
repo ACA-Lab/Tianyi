@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sys
+import tarfile
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -18,11 +19,38 @@ from evaluation.zip_members import download_member
 ROOT = Path(__file__).parent
 
 
+def download_poses(names, inputs):
+    revision = POSES.split("/images/")[0].rsplit("/", 1)[1]
+    url = f"https://codeload.github.com/wquguru/shisei/tar.gz/{revision}"
+    paths = {
+        f"shisei-{revision}/images/clay/w900/{name}": inputs / name for name in names
+    }
+    with (
+        urlopen(url) as response,
+        tarfile.open(fileobj=response, mode="r|gz") as archive,
+    ):
+        for member in archive:
+            if member.name in paths:
+                with archive.extractfile(member) as source:
+                    paths.pop(member.name).write_bytes(source.read())
+                if not paths:
+                    return
+    raise FileNotFoundError(f"Missing Shisei poses {list(paths)}")
+
+
 def pairs(count, inputs):
     inputs.mkdir(parents=True, exist_ok=True)
     poses = json.loads((MATCHING_POSE / "poses.json").read_text())
     substitutions = json.loads((ROOT / "viton_substitutions.json").read_text())
     members = json.loads((VITON / "members.json").read_text())
+    download_poses(
+        [
+            pose
+            for i, pose in enumerate(poses[:count], 1)
+            if str(i) not in substitutions
+        ],
+        inputs,
+    )
     with requests.Session() as session:
         for index, ((name, _), pose) in enumerate(
             zip(portrait_pairs()[:count], poses[:count], strict=True), 1
@@ -36,8 +64,6 @@ def pairs(count, inputs):
                 )
             else:
                 reference = inputs / pose
-                with urlopen(POSES + pose) as response:
-                    reference.write_bytes(response.read())
             yield index, face, reference
 
 
