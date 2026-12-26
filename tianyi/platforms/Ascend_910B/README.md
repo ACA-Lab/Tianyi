@@ -345,3 +345,4 @@
 - [Qualcomm Real-ESRGAN x4plus](qai_realesrgan_x4plus/)
 - [Swin2SR Classical 2×](swin2sr_classical_x2/)
 - [Swin2SR Lightweight 2×](swin2sr_lightweight_x2/)
+- [Swin2SR Realworld 4× BSRGAN-PSNR](swin2sr_realworld_x4/)
