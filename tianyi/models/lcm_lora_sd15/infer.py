@@ -13,7 +13,7 @@ from tianyi.models.lcm_img2img import edit
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base = download_files(**config["checkpoint"])
     architecture = snapshot_download(
         **config["pipeline_config"],
@@ -40,7 +40,7 @@ def load_pipeline(config):
         safety_checker=None,
         feature_extractor=None,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
     lora = config["lora"]
     pipe.load_lora_weights(

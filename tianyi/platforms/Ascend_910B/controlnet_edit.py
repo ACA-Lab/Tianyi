@@ -1,16 +1,12 @@
 """Run SD 1.5 ControlNet edits with the benchmark's PyTorch 2.6 CPU generator."""
 
-from contextlib import ExitStack
 from functools import partial
-from importlib import import_module
 from pathlib import Path
-from unittest.mock import patch
-
-from diffusers.models.autoencoders import vae
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.sd15_edit import sampling_noise
 
 
 def run_edit(pipe, request, sampling, *, worker, edit):
@@ -22,14 +18,7 @@ def run_edit(pipe, request, sampling, *, worker, edit):
         seed = None
         return tensor.to(device)
 
-    with ExitStack() as stack:
-        for module in (
-            vae,
-            import_module(type(pipe).__module__),
-            import_module(type(pipe.scheduler).__module__),
-        ):
-            if hasattr(module, "randn_tensor"):
-                stack.enter_context(patch.object(module, "randn_tensor", draw))
+    with sampling_noise(pipe, draw):
         edit(pipe, request, sampling)
 
 
