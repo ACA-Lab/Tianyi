@@ -387,3 +387,4 @@
 ## AuraFlow
 
 - [AuraFlow v0.2](aura_flow_v0_2/)
+- [AuraFlow v0.3](aura_flow_v0_3/)
