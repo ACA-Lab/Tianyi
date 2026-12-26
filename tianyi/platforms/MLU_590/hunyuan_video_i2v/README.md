@@ -4,12 +4,15 @@ Tencent's image-to-video sampler animates a reference image using LLaVA-Llama-3 
 
 ## Inference
 
-Place the reference image at `outputs/input.jpg`. The sampler uses BF16 denoising with native MLU FlashAttention and an FP16 VAE. Sequential CPU offload moves model weights to the MLU for each forward pass. With a square reference, the 720p stability workflow generates 960 × 960 video.
+The sampler uses BF16 denoising with native MLU FlashAttention and an FP16 VAE. Sequential CPU offload moves model weights to the MLU for each forward pass. With a square reference, the 720p stability workflow generates 960 × 960 video.
+
+Example input · [bear.jpg](../../../models/hunyuan_video_i2v/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/hunyuan_video_i2v/run.sh \
-  --image /outputs/input.jpg --prompt 'A bear fishing in a stream' --seed 42 \
-  --output /outputs/hunyuan_video_i2v/sample.mp4
+  --image /workspace/tianyi/models/hunyuan_video_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
+  --seed 42 --output /outputs/hunyuan_video_i2v/sample.mp4
 ```
 
 ## Evaluation

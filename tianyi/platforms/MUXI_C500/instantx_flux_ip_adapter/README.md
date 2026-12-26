@@ -11,12 +11,13 @@ Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads
 [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from
 ModelScope and the adapter and SigLIP from Hugging Face.
-Save the [mosaic](https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/resolve/e44c6d889c951cac03ac806991e8d46c9ce1ddba/assets/images/2.png)
-or your own reference image as `outputs/reference.png`.
+
+Example input · [bench.jpg](../../../models/instantx_flux_ip_adapter/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/instantx_flux_ip_adapter/run.sh \
-  --image /outputs/reference.png --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/instantx_flux_ip_adapter/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

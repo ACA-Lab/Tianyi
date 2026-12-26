@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a photo at `outputs/reference.jpg`. The first run downloads FLUX.1-dev from ModelScope and the ControlNet and HED weights from Hugging Face. For new photographs the MLU extracts the edges before sampling.
+The first run downloads FLUX.1-dev from ModelScope and the ControlNet and HED weights from Hugging Face. For new photographs the MLU extracts the edges before sampling.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_hed_v3/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/xlabs_flux_controlnet_hed_v3/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_hed_v3/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation

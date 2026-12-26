@@ -13,14 +13,15 @@ and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher
 downloads [LTX-2.3 22B dev](https://huggingface.co/Lightricks/LTX-2.3),
 both LoRAs and the [Gemma text encoder](https://huggingface.co/Comfy-Org/ltx-2).
 
-Place 33 consecutive 576 × 320 frames from a 24 fps clip in
-`outputs/blurred/`, named `000.png` through `032.png`. Run from the
+Run from the
 repository root to write `outputs/deblurred.mp4`.
+
+Example input · [blurred-frames](../../../models/ltx23_deblur/blurred-frames/)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_deblur/run.sh \
-  --guides /outputs/blurred \
-  --prompt "Remove spatial defocus while preserving the shot and motion." \
+  --guides /workspace/tianyi/models/ltx23_deblur/blurred-frames \
+  --prompt 'Remove spatial defocus while preserving the shot and motion.' \
   --output /outputs/deblurred.mp4
 ```
 

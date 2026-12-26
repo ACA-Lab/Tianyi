@@ -4,10 +4,15 @@
 
 ## Inference
 
-Place a JPEG in `outputs/`. The script downloads the checkpoint, base model and Gemma encoder, then writes a 65-frame MP4 at 576 × 576 and 24 fps.
+The script downloads the checkpoint, base model and Gemma encoder, then writes a 65-frame MP4 at 576 × 576 and 24 fps.
+
+Example input · [bear.jpg](../../../models/ltx23_10eros_int8_convrot/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/ltx23_10eros_int8_convrot/run.sh --image /outputs/input.jpg --prompt 'A bear fishing in a stream' --seed 42 --output /outputs/10eros.mp4
+bash tianyi/platforms/MLU_590/ltx23_10eros_int8_convrot/run.sh \
+  --image /workspace/tianyi/models/ltx23_10eros_int8_convrot/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
+  --seed 42 --output /outputs/10eros.mp4
 ```
 
 ## Evaluation

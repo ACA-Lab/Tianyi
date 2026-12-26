@@ -4,12 +4,15 @@
 
 ## Edit an image
 
-Place the source in `outputs/source.jpg`. The shared ComfyUI graph resizes it to one megapixel and uses the resulting dimensions for four Euler steps at CFG 1. Sampling runs in BF16 on MLU590. The CPU computes the Qwen rotary frequency powers and the FP64 phase for FLUX.2.
+The shared ComfyUI graph resizes it to one megapixel and uses the resulting dimensions for four Euler steps at CFG 1. Sampling runs in BF16 on MLU590. The CPU computes the Qwen rotary frequency powers and the FP64 phase for FLUX.2.
+
+Example input · [castle.jpg](../../../models/flux2_klein_9b_fp8_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_9b_fp8_edit/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn the scene into a clay sculpture.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/flux2_klein_9b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## ImgEdit

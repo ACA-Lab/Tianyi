@@ -4,19 +4,13 @@
 
 ## Inference
 
-Place a 512 × 512 portrait and a 25-frame driver clip of the same size in `outputs/`. Keep the face visible throughout the clip. The shared MLU590 image downloads the [weights](https://huggingface.co/MyNiuuu/MOFA-Video-Hybrid/tree/dd58387ab6eb1d050871f23426a953a8161e8c27) on first use. Each request uses seed 42 and 25 Euler steps.
+Keep the face visible throughout the clip. The shared MLU590 image downloads the [weights](https://huggingface.co/MyNiuuu/MOFA-Video-Hybrid/tree/dd58387ab6eb1d050871f23426a953a8161e8c27) on first use. Each request uses seed 42 and 25 Euler steps.
+
+Example inputs · [sample-request.json](../../../models/mofa_video_hybrid/sample-request.json) · [portrait.jpg](../../../models/mofa_video_hybrid/portrait.jpg) · [portrait-first-25.mp4](../../../models/mofa_video_hybrid/portrait-first-25.mp4)
 
 ```sh
-cat > outputs/requests.json <<'JSON'
-[
-  {
-    "image": "/outputs/portrait.png",
-    "driver": "/outputs/driver.mp4",
-    "output": "/outputs/portrait.mp4"
-  }
-]
-JSON
-bash tianyi/platforms/MLU_590/mofa_video_hybrid/run.sh --requests /outputs/requests.json
+bash tianyi/platforms/MLU_590/mofa_video_hybrid/run.sh \
+  --requests /workspace/tianyi/models/mofa_video_hybrid/sample-request.json
 ```
 
 ## Evaluation

@@ -7,15 +7,17 @@ at 25 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Put your portrait
-and speech recording in the input directory. The first run downloads
+and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads
 [FlashHead Lite](https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B)
 and [Wav2Vec2](https://huggingface.co/facebook/wav2vec2-base-960h).
 
+Example inputs · [portrait.jpg](../../../models/soulx_flashhead/portrait.jpg) · [sample-speech.wav](../../../models/soulx_flashhead/sample-speech.wav)
+
 ~~~sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/soulx_flashhead/run.sh \
-  --image /assets/portrait.png --audio /assets/speech.wav \
-  --seed 42 --output /outputs/talking.mp4
+bash tianyi/platforms/MUXI_C500/soulx_flashhead/run.sh \
+  --image /workspace/tianyi/models/soulx_flashhead/portrait.jpg \
+  --audio /workspace/tianyi/models/soulx_flashhead/sample-speech.wav --seed 42 \
+  --output /outputs/talking.mp4
 ~~~
 
 ## Evaluation

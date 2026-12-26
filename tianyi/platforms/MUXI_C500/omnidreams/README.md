@@ -13,16 +13,16 @@ set `MUXI_RENDER_DEVICE` to the assigned render node and provide `HF_TOKEN`
 with access to the model and [Cosmos Reason1](https://huggingface.co/nvidia/Cosmos-Reason1-7B).
 The runner downloads the weights on first use.
 
-Set `TIANYI_ASSET_DIR` to a folder containing `initial_rgb.png` and
-`condition/condition_000.png` through `condition/condition_028.png`.
 The output contains 29 frames at 1280 × 704 and 30 fps.
 
+Example inputs · [driving-initial.jpg](../../../models/omnidreams/driving-initial.jpg) · [driving-condition](../../../models/omnidreams/driving-condition/)
+
 ```sh
-TIANYI_ASSET_DIR="$PWD/outputs/omnidreams/cmht15/inputs/00" \
-  bash tianyi/platforms/MUXI_C500/omnidreams/run.sh \
-    --image /assets/initial_rgb.png --condition /assets/condition \
-    --prompt "Driving scene from a front-facing car camera." \
-    --seed 42 --output /outputs/driving.mp4
+bash tianyi/platforms/MUXI_C500/omnidreams/run.sh \
+  --image /workspace/tianyi/models/omnidreams/driving-initial.jpg \
+  --condition /workspace/tianyi/models/omnidreams/driving-condition \
+  --prompt 'Driving scene from a front-facing car camera.' \
+  --seed 42 --output /outputs/driving.mp4
 ```
 
 ## Evaluation

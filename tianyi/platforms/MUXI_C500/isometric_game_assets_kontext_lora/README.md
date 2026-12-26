@@ -6,9 +6,12 @@ Isometric Game Assets turns a reference into a 2D illustration of an isometric g
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/isometric_game_assets_kontext_lora/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/isometric_game_assets_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "Keep the original colors and silhouette" \
+bash tianyi/platforms/MUXI_C500/isometric_game_assets_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/isometric_game_assets_kontext_lora/castle.jpg \
+  --prompt 'An isometric model of the castle.' \
   --seed 42 --output /outputs/edited.png
 ```
 

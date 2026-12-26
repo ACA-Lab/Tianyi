@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save the reference as `outputs/source.jpg` and prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. Diffusers downloads the BF16 weights from Hugging Face. The model runs on one MLU590 and moves idle components to CPU memory. Qwen3 accumulates masked attention in FP32.
+Prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. Diffusers downloads the BF16 weights from Hugging Face. The model runs on one MLU590 and moves idle components to CPU memory. Qwen3 accumulates masked attention in FP32.
+
+Example input · [castle.jpg](../../../models/flux2_klein_4b_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/flux2_klein_4b_edit/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the season to winter.' \
-    --seed 42 --output /outputs/flux2_klein_4b_edit/winter.png
+  --image /workspace/tianyi/models/flux2_klein_4b_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/flux2_klein_4b_edit/winter.png
 ```
 
 ## Evaluation

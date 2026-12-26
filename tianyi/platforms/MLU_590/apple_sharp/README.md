@@ -6,8 +6,11 @@ Gaussian splat PLY file in the author's coordinate system.
 
 ## Inference
 
+Example input · [castle.jpg](../../../models/apple_sharp/castle.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/apple_sharp/run.sh --image /outputs/relief.jpg --output /outputs/relief.ply
+bash tianyi/platforms/MLU_590/apple_sharp/run.sh \
+  --image /workspace/tianyi/models/apple_sharp/castle.jpg --output /outputs/relief.ply
 ```
 
 ## Evaluation

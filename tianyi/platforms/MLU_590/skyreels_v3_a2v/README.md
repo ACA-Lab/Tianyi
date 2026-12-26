@@ -4,11 +4,15 @@ SkyReels V3 A2V animates a still portrait from a speech recording and a text pro
 
 ## Inference
 
-```bash
-bash tianyi/platforms/MLU_590/skyreels_v3_a2v/run.sh --image /outputs/portrait.png --audio /outputs/speech.wav --prompt "A man is giving a speech." --seed 42 --output /outputs/skyreels.mp4
-```
+Example inputs · [portrait.jpg](../../../models/skyreels_v3_a2v/portrait.jpg) · [sample-speech.wav](../../../models/skyreels_v3_a2v/sample-speech.wav)
 
-Put the input files in the host output directory mounted by the MLU launcher as `/outputs`.
+```bash
+bash tianyi/platforms/MLU_590/skyreels_v3_a2v/run.sh \
+  --image /workspace/tianyi/models/skyreels_v3_a2v/portrait.jpg \
+  --audio /workspace/tianyi/models/skyreels_v3_a2v/sample-speech.wav \
+  --prompt 'A person is giving a speech.' \
+  --seed 42 --output /outputs/skyreels.mp4
+```
 
 ## Evaluation
 

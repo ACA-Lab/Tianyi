@@ -11,14 +11,16 @@ and downloads the [BF16 GGUF](https://huggingface.co/calcuis/ltxv0.9.7-gguf),
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) from the
-repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node and
-place a reference photo at `outputs/bear.jpg`.
+repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [bear.jpg](../../../models/calcuis_ltxv_097_distilled_bf16/bear.jpg)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/calcuis_ltxv_097_distilled_bf16/run.sh \
-    --image /outputs/bear.jpg --prompt 'A bear wades through shallow water' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/calcuis_ltxv_097_distilled_bf16/bear.jpg \
+  --prompt 'A bear in the water' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

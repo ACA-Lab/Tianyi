@@ -4,10 +4,13 @@ Watermark Anything embeds a 32-bit message in an image. C500 uses the same FP32 
 
 ## Inference
 
-Build the shared C500 image, select a render node and place the input image in the mounted output directory. The inference entry point downloads the checkpoint from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image, select a render node. The inference entry point downloads the checkpoint from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [castle.jpg](../../../models/watermark_anything/castle.jpg)
 
 ```sh
-bash tianyi/platforms/MUXI_C500/watermark_anything/run.sh --image /outputs/photo.jpg \
+bash tianyi/platforms/MUXI_C500/watermark_anything/run.sh \
+  --image /workspace/tianyi/models/watermark_anything/castle.jpg \
   --message 01010101010101010101010101010101 --output /outputs/marked.png
 ```
 

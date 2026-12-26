@@ -7,13 +7,17 @@ It predicts a 3D point and confidence for each pixel in both 224 × 224 views.
 ## Inference
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the assigned render
-node. Put two images of the same scene in `outputs/`. The first run downloads
+node. The first run downloads
 the [Align3R weights](https://huggingface.co/cyun9286/Align3R_DepthPro_ViTLarge_BaseDecoder_512_dpt)
 and the Depth Pro checkpoint.
 
+Example inputs · [kitchen-00.jpg](../../../models/align3r_depthpro/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/align3r_depthpro/kitchen-08.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/align3r_depthpro/run.sh \
-  --first /outputs/first.png --second /outputs/second.png --output /outputs/points.npz
+  --first /workspace/tianyi/models/align3r_depthpro/kitchen-00.jpg \
+  --second /workspace/tianyi/models/align3r_depthpro/kitchen-08.jpg \
+  --output /outputs/points.npz
 ```
 
 The archive contains `points` and `confidence` arrays in input order.

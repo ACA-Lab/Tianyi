@@ -8,9 +8,12 @@ preprocessing, camera distance, and mesh decoder as A100.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 card's render node.
 
+Example input · [mug.png](../../../models/triplanegaussian/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/triplanegaussian/run.sh \
-  --image /assets/front.png --seed 42 --output-dir /outputs
+bash tianyi/platforms/MUXI_C500/triplanegaussian/run.sh \
+  --image /workspace/tianyi/models/triplanegaussian/mug.png --seed 42 \
+  --output-dir /outputs
 ```
 
 Evaluation reconstructs ten registered Google Scanned Objects and reports

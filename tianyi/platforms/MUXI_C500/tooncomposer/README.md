@@ -11,13 +11,16 @@ downloads the [480p checkpoint](https://huggingface.co/TencentARC/ToonComposer)
 and [Wan2.1 I2V base](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P)
 from Hugging Face.
 
-Place a first frame and a sketch in `outputs/`. Frame indices start at zero.
+Frame indices start at zero.
 This example puts the sketch halfway through a 33-frame clip.
+
+Example inputs · [avatar.png](../../../models/tooncomposer/avatar.png) · [avatar-line-end.png](../../../models/tooncomposer/avatar-line-end.png)
 
 ```bash
 bash tianyi/platforms/MUXI_C500/tooncomposer/run.sh \
-  --image /outputs/start.png --sketch 16 /outputs/sketch.png \
-  --prompt "A paper lantern rises above the garden." \
+  --image /workspace/tianyi/models/tooncomposer/avatar.png \
+  --sketch 16 /workspace/tianyi/models/tooncomposer/avatar-line-end.png \
+  --prompt 'A cartoon character waves.' \
   --seed 42 --output-dir /outputs/lantern
 ```
 

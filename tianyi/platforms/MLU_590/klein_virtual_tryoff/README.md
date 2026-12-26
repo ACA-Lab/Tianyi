@@ -4,13 +4,16 @@
 
 ## Inference
 
-Put the photo in `outputs/input.jpg`. The pipeline adds `TRYOFF` to your instruction and fuses the LoRA at strength 1. It runs 28 steps in BF16 with guidance 5 and saves a 768 × 1024 image.
+The pipeline adds `TRYOFF` to your instruction and fuses the LoRA at strength 1. It runs 28 steps in BF16 with guidance 5 and saves a 768 × 1024 image.
 
 The initial noise uses the shared A100 sine and cosine tables. On a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
 
+Example input · [mannequin.png](../../../models/klein_virtual_tryoff/mannequin.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/klein_virtual_tryoff/run.sh \
-  --image /outputs/input.jpg --prompt "Show the jacket on a white background." \
+  --image /workspace/tianyi/models/klein_virtual_tryoff/mannequin.png \
+  --prompt 'Show the yellow shirt on a plain white background.' \
   --seed 42 --output /outputs/jacket.png
 ```
 

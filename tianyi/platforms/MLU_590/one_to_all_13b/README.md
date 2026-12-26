@@ -4,10 +4,13 @@
 
 ## Inference
 
-Put the author’s four control files in `outputs/controls` at the repository root. They are `pose.mp4`, `image_input.png`, `pose_input.png` and `mask_input.png`.
+The control files are `pose.mp4`, `image_input.png`, `pose_input.png` and `mask_input.png`.
+
+Example input · [pose-control](../../../models/one_to_all_13b/pose-control/)
 
 ```sh
-bash tianyi/platforms/MLU_590/one_to_all_13b/run.sh --control-dir /outputs/controls
+bash tianyi/platforms/MLU_590/one_to_all_13b/run.sh \
+  --control-dir /workspace/tianyi/models/one_to_all_13b/pose-control
 ```
 
 The MLU runs the three networks in BF16. Rotary embeddings use complex128 on CPU. The runner saves individual PNG frames and a side-by-side video under `outputs/generated`.

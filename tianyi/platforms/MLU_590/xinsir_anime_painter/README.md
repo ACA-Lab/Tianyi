@@ -4,11 +4,12 @@
 
 ## Inference
 
-Put the drawing in `inputs/scribble.png` at the repository root.
+Example input · [avatar-line.png](../../../models/xinsir_anime_painter/avatar-line.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/xinsir_anime_painter/run.sh \
-  --image inputs/scribble.png --prompt 'an anime girl in a flower garden' \
+  --image /workspace/tianyi/models/xinsir_anime_painter/avatar-line.png \
+  --prompt 'A cheerful cartoon character waves' \
   --seed 42 --output /outputs/anime-painter.png
 ```
 

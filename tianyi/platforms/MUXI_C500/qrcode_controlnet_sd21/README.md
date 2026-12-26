@@ -9,12 +9,15 @@ in FP16 with CPU offload.
 ## Inference
 
 Build the [shared C500 image](../README.md#setup)
-and select a card. Put `qr.png` in the input directory. The first run downloads
+and select a card. The first run downloads
 ControlNet from Hugging Face and the base model from ModelScope.
 
+Example input · [qr.png](../../../models/qrcode_controlnet_sd21/qr.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qrcode_controlnet_sd21/run.sh \
-  --image /assets/qr.png --prompt 'a billboard in NYC with a qrcode' \
+bash tianyi/platforms/MUXI_C500/qrcode_controlnet_sd21/run.sh \
+  --image /workspace/tianyi/models/qrcode_controlnet_sd21/qr.png \
+  --prompt 'a billboard in NYC with a qrcode' \
   --seed 42 --output /outputs/qr-art.png
 ```
 

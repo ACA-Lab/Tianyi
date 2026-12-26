@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put both images in `outputs/`. Pass the photograph first and the material sample second. The [shared configuration](../../../models/qwen_2509_material_transfer/config.json) sets the adapter weight to 1, true CFG to 4 and the sampling step count to 40.
+Pass the photograph first and the material sample second. The [shared configuration](../../../models/qwen_2509_material_transfer/config.json) sets the adapter weight to 1, true CFG to 4 and the sampling step count to 40.
+
+Example inputs · [mug.png](../../../models/qwen_2509_material_transfer/mug.png) · [bench.jpg](../../../models/qwen_2509_material_transfer/bench.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_2509_material_transfer/run.sh \
-  --image /outputs/chair.jpg /outputs/linen.jpg \
-  --prompt "change materials of image1 to match the reference in image2. change the material of the chair to linen" \
+  --image /workspace/tianyi/models/qwen_2509_material_transfer/mug.png \
+          /workspace/tianyi/models/qwen_2509_material_transfer/bench.jpg \
+  --prompt 'Change the material of the mug to the wood of the bench in image 2.' \
   --seed 42 --output /outputs/linen-chair.png
 ```
 

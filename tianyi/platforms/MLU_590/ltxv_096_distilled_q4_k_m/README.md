@@ -6,8 +6,13 @@
 
 Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once for the seven LCM noise draws. The launcher downloads the [GGUF model, FP16 T5 and BF16 VAE](../../../models/ltxv_096_distilled_q4_k_m/config.json) from Hugging Face. It writes a 97-frame H.264 clip at 1216 × 704 and 24 fps.
 
+Example input · [bear.jpg](../../../models/ltxv_096_distilled_q4_k_m/bear.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/ltxv_096_distilled_q4_k_m/run.sh --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/ltxv_096_distilled_q4_k_m/bear.mp4
+bash tianyi/platforms/MLU_590/ltxv_096_distilled_q4_k_m/run.sh \
+  --image /workspace/tianyi/models/ltxv_096_distilled_q4_k_m/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltxv_096_distilled_q4_k_m/bear.mp4
 ```
 
 ## Evaluation

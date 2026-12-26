@@ -10,9 +10,12 @@ RMSNorm in FP32 and casts its output once to BF16.
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 The launcher downloads the pinned checkpoint from Hugging Face.
 
+Example input · [input.jpg](../../../models/nvidia_harmonizer/input.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/nvidia_harmonizer/run.sh \
-  --image /outputs/input.png --output /outputs/harmonized.png
+  --image /workspace/tianyi/models/nvidia_harmonizer/input.jpg \
+  --output /outputs/harmonized.png
 ```
 
 ImgEdit downloads the 50 test images. The editing instruction is used by the

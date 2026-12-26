@@ -6,26 +6,15 @@
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md). If the shared cache is empty, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and copy `$HF_HOME/tianyi/a100-sincos` to the same cache location on the MLU host.
 
-Place the portrait and audio in `outputs/` and save this example as `outputs/requests.json`.
-
-~~~json
-{
-  "speaker": {
-    "prompt": "The speaker faces the camera and speaks calmly.",
-    "image": "/outputs/portrait.png",
-    "audio": "/outputs/speech.wav",
-    "num_clip": 1
-  }
-}
-~~~
+Example inputs · [sample-request.json](../../../models/live_avatar/sample-request.json) · [portrait.jpg](../../../models/live_avatar/portrait.jpg) · [sample-speech.wav](../../../models/live_avatar/sample-speech.wav)
 
 ~~~sh
 MLU_CARDS=0,1,2,3 tianyi/platforms/MLU_590/live_avatar/run.sh \
-  --requests /outputs/requests.json --output-dir /outputs/live_avatar
+  --requests /workspace/tianyi/models/live_avatar/sample-request.json \
+  --output-dir /outputs/live_avatar
 ~~~
 
-The example writes `outputs/live_avatar/speaker.mp4`. Each chunk uses 48 frames and four Euler steps.
-
+The example writes `outputs/live_avatar/sample.mp4`. Each chunk uses 48 frames and four Euler steps.
 ## StreamEval
 
 ~~~sh

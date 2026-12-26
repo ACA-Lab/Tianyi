@@ -6,9 +6,12 @@ RefControl Canny edits a reference image while preserving its edges. The runner 
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card. Accept the base model terms on Hugging Face and provide `HF_TOKEN` with read access. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/klein_refcontrol_canny/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_refcontrol_canny/run.sh \
-  --image /assets/input.jpg --prompt "Restyle the building as a watercolor illustration" \
+bash tianyi/platforms/MUXI_C500/klein_refcontrol_canny/run.sh \
+  --image /workspace/tianyi/models/klein_refcontrol_canny/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

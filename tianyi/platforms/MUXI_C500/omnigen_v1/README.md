@@ -8,14 +8,15 @@ on first use.
 
 ## Edit one image
 
-From the repository root, set `MUXI_RENDER_DEVICE` to the allocated card's
-render node and place `photo.jpg` in the directory mounted as `/assets`.
+From the repository root and set `MUXI_RENDER_DEVICE` to the allocated card's render node.
+
+Example input · [castle.jpg](../../../models/omnigen_v1/castle.jpg)
 
 ```sh
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
-export TIANYI_ASSET_DIR=/path/to/photos
 bash tianyi/platforms/MUXI_C500/omnigen_v1/run.sh \
-  --image /assets/photo.jpg --prompt "Turn this photo into a watercolor." \
+  --image /workspace/tianyi/models/omnigen_v1/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

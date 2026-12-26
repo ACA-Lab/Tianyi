@@ -4,12 +4,15 @@ This FLUX.1 Kontext LoRA exaggerates head size in an existing image. It uses the
 
 ## Inference
 
-Place `portrait.jpg` in `$PWD/outputs`. The runner adds the adapter's trigger phrase to the prompt.
+The runner adds the adapter's trigger phrase to the prompt.
+
+Example input · [portrait.jpg](../../../models/kontext_big_head_lora/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/kontext_big_head_lora/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Keep the clothing and background.' \
-    --seed 42 --output /outputs/big-head.png
+  --image /workspace/tianyi/models/kontext_big_head_lora/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
+  --seed 42 --output /outputs/big-head.png
 ```
 
 ## Evaluation

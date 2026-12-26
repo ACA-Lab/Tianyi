@@ -4,9 +4,13 @@ FireRed 1.1 edits an RGB image from a text instruction. Quanto quantizes the tex
 
 Use the shared `tianyi:mlu590-comfyui` image.
 
+Example input · [castle.jpg](../../../models/firered_image_edit_1_1/castle.jpg)
+
 ```sh
-tianyi/platforms/MLU_590/firered_image_edit_1_1/run.sh --image /outputs/source.jpg \
-  --prompt "Transfer the image into a hand-sculpted claymation style." --output /outputs/edited.png
+tianyi/platforms/MLU_590/firered_image_edit_1_1/run.sh \
+  --image /workspace/tianyi/models/firered_image_edit_1_1/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --output /outputs/edited.png
 ```
 
 ```sh

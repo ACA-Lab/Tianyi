@@ -16,12 +16,15 @@ If the shared cache lacks `$HF_HOME/tianyi/a100-ernie/positive.bin`, run the
 [table builder](../ernie_image_q4_k_m/tables.py) once on an A100 with PyTorch
 2.6.0+cu124 and share that file with the MLU host.
 
-Save the masked RGBA image as `outputs/object.png`. The first run downloads
+The first run downloads
 the TRELLIS weights from Hugging Face and DINOv2 weights from Meta.
+
+Example input · [mug.png](../../../models/trellis_image_large/mug.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/trellis_image_large/run.sh \
-    --image /outputs/object.png --seed 42 --output /outputs/mesh.ply
+  --image /workspace/tianyi/models/trellis_image_large/mug.png --seed 42 \
+  --output /outputs/mesh.ply
 ```
 
 ## Evaluation

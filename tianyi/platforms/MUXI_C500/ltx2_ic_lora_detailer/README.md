@@ -5,11 +5,13 @@ audio track. It applies the Detailer adapter to the LTX-2 19B FP8 checkpoint
 at strength 1.0 and generates 33 frames at 576 × 320 and 24 fps. The shared
 workflow uses 50 Euler steps, CFG 4, BF16 sampling and FP32 CPU VAE decoding.
 
-With the shared C500 image and an allocated render node, place a reference
-image in `outputs/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [bear.jpg](../../../models/ltx2_ic_lora_detailer/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx2_ic_lora_detailer/run.sh --image /outputs/bear.jpg \
+tianyi/platforms/MUXI_C500/ltx2_ic_lora_detailer/run.sh \
+  --image /workspace/tianyi/models/ltx2_ic_lora_detailer/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx2_ic_lora_detailer/sample.mp4
 ```

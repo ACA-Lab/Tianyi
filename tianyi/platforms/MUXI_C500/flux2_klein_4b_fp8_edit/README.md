@@ -6,9 +6,12 @@ This FLUX.2 Klein release edits a reference image from a text instruction. It st
 
 Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE` to your card's render node.
 
+Example input · [castle.jpg](../../../models/flux2_klein_4b_fp8_edit/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_4b_fp8_edit/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/flux2_klein_4b_fp8_edit/run.sh \
+  --image /workspace/tianyi/models/flux2_klein_4b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

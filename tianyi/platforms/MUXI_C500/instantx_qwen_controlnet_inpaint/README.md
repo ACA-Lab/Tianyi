@@ -6,9 +6,12 @@ InstantX applies text-directed edits with a Qwen Image ControlNet. The ImgEdit r
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/instantx_qwen_controlnet_inpaint/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_inpaint/run.sh \
-  --image /assets/input.jpg --prompt "Change the car to a yellow taxi" \
+bash tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_inpaint/run.sh \
+  --image /workspace/tianyi/models/instantx_qwen_controlnet_inpaint/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/edited.png
 ```
 

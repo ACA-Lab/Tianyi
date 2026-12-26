@@ -4,9 +4,12 @@ CraftsMan reconstructs an OBJ mesh from one image. The launcher downloads the pu
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [mug.png](../../../models/craftsman/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/craftsman/run.sh \
-  --image /outputs/input.png --output /outputs/craftsman.obj --seed 417
+  --image /workspace/tianyi/models/craftsman/mug.png --output /outputs/craftsman.obj \
+  --seed 417
 ```
 
 The [GSO evaluation](../../../../evaluation/gso_craftsman/README.md) reconstructs 30 objects and reports squared Chamfer distance for the 27 objects with qualified reference alignment.

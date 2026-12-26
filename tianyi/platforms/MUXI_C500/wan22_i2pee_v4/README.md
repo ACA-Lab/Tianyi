@@ -8,11 +8,13 @@ steps, switches experts at step 20, and outputs 81 frames at 480 × 832 and
 Run from the repository root with the shared C500 image and an allocated
 render node.
 
+Example input · [bear.jpg](../../../models/wan22_i2pee_v4/bear.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/wan22_i2pee_v4/run.sh \
-  --image /outputs/bear.png \
-  --prompt 'A brown bear stands in a river.' --seed 42 \
-  --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/wan22_i2pee_v4/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 The launcher downloads the pinned weights on first use.

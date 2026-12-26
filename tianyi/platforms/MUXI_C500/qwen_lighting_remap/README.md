@@ -9,15 +9,14 @@ The first run downloads the adapter, checkpoint, text encoder and VAE.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Save your photo
-as `outputs/room.jpg`. The rectangle uses inclusive left, top, right and
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The rectangle uses inclusive left, top, right and
 bottom coordinates in the original image.
 
+Example inputs · [kitchen-00.jpg](../../../models/qwen_lighting_remap/kitchen-00.jpg) · [sample-request.jsonl](../../../models/qwen_lighting_remap/sample-request.jsonl)
+
 ```sh
-cat > outputs/lighting.jsonl <<'EOF'
-{"image":"/outputs/room.jpg","color":"#ffd080","rectangle":[24,24,207,207],"prompt":"Light the room from the top left.","seed":42,"output":"/outputs/relit.png"}
-EOF
-bash tianyi/platforms/MUXI_C500/qwen_lighting_remap/run.sh --requests /outputs/lighting.jsonl
+bash tianyi/platforms/MUXI_C500/qwen_lighting_remap/run.sh \
+  --requests /workspace/tianyi/models/qwen_lighting_remap/sample-request.jsonl
 ```
 
 The model removes the rectangle as it edits the image. The workflow uses

@@ -7,12 +7,14 @@ interpolation and uses four Euler steps, CFG 1 and CPU-seeded noise.
 The checkpoints download from pinned Hugging Face revisions.
 [Unsloth checkpoint](https://huggingface.co/unsloth/FLUX.2-klein-9B-GGUF/tree/fde8634245fe6b749a221c25b34672b5b8fbd079)
 
-Run from the repository root with the shared MLU590 image and put a
-reference image under `outputs`.
+Run from the repository root with the shared MLU590 image.
+
+Example input · [castle.jpg](../../../models/unsloth_flux2_klein_9b_gguf/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/unsloth_flux2_klein_9b_gguf/run.sh \
-  --image /outputs/input.jpg --prompt "Make this look like watercolor." \
+  --image /workspace/tianyi/models/unsloth_flux2_klein_9b_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

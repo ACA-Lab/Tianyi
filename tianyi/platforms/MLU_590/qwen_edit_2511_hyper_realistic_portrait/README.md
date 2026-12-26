@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a photo in `outputs/face.jpg`. The [A100 preprocessing code](../../../models/qwen_edit_2511_hyper_realistic_portrait/infer.py) resizes it to 512 × 512 RGB and adds `Transform into a hyper-realistic face portrait` before your instruction. Both platforms use LoRA weight 1, 16 steps and true CFG 4.
+The [A100 preprocessing code](../../../models/qwen_edit_2511_hyper_realistic_portrait/infer.py) resizes it to 512 × 512 RGB and adds `Transform into a hyper-realistic face portrait` before your instruction. Both platforms use LoRA weight 1, 16 steps and true CFG 4.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_2511_hyper_realistic_portrait/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_hyper_realistic_portrait/run.sh \
-    --image /outputs/face.jpg --prompt 'Keep the glasses and the red scarf.' \
-    --seed 42 --output /outputs/portrait.png
+  --image /workspace/tianyi/models/qwen_edit_2511_hyper_realistic_portrait/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
+  --seed 42 --output /outputs/portrait.png
 ```
 
 ## Evaluation

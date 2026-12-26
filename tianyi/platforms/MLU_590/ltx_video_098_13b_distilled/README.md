@@ -4,10 +4,13 @@ LTX-Video animates a reference image with a text prompt. It uses the same two-st
 
 ## Inference
 
-Place `reference.jpg` in the repository’s `outputs/` directory.
+Example input · [bear.jpg](../../../models/ltx_video_098_13b_distilled/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/ltx_video_098_13b_distilled/run.sh --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/sample.mp4
+bash tianyi/platforms/MLU_590/ltx_video_098_13b_distilled/run.sh \
+  --image /workspace/tianyi/models/ltx_video_098_13b_distilled/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/sample.mp4
 ```
 
 ## Evaluation

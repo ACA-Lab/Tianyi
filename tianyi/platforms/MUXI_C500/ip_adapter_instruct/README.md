@@ -12,9 +12,12 @@ Build the [C500 image](../whitebox_cartoonizer/README.md) and set
 downloads the [adapter][adapter], [SDXL base][base] and [CLIP image encoder][clip]
 from Hugging Face.
 
+Example input · [room.jpg](../../../models/ip_adapter_instruct/room.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/ip_adapter_instruct/run.sh \
-  --image /assets/room.jpg --prompt 'Change the wall color to blue.' \
+bash tianyi/platforms/MUXI_C500/ip_adapter_instruct/run.sh \
+  --image /workspace/tianyi/models/ip_adapter_instruct/room.jpg \
+  --prompt 'Change the wall color to blue' \
   --seed 42 --output /outputs/ip_adapter_instruct/room.png
 ```
 

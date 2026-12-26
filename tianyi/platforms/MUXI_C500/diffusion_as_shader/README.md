@@ -8,14 +8,16 @@ guidance 6. [Author implementation](https://github.com/IGL-HKUST/DiffusionAsShad
 
 ## Inference
 
-Build the shared C500 image and select the allocated render node. Put an
-input image in `outputs`. The launcher downloads the pinned Diffusion-As-Shader
+Build the shared C500 image and select the allocated render node. The launcher downloads the pinned Diffusion-As-Shader
 and MoGe checkpoints on first use.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/diffusion_as_shader/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/diffusion_as_shader/run.sh \
-  --image /outputs/source.png --prompt 'A brown bear catches a fish' \
+  --image /workspace/tianyi/models/diffusion_as_shader/bear.jpg \
+  --prompt 'A brown bear catches a fish' \
   --seed 42 --output /outputs/result.mp4
 ```
 

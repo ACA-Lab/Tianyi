@@ -4,12 +4,13 @@ LCM SDXL edits a photo using the distilled [LCM UNet](https://huggingface.co/lat
 
 ## Inference
 
-Save the photo as `outputs/source.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/lcm_sdxl/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/lcm_sdxl/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn the photo into a clay sculpture' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/lcm_sdxl/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 The runner resizes the full image to 1024 × 1024 with Lanczos. It requests 4 LCM steps with guidance 1.5 and strength 0.5.

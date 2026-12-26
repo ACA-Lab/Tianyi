@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put the source image in `outputs/input.jpg`. The launcher downloads the FP8 model, Qwen3 text encoder and FLUX.2 VAE from Hugging Face. Sign in with access to the model before the first run.
+The launcher downloads the FP8 model, Qwen3 text encoder and FLUX.2 VAE from Hugging Face. Sign in with access to the model before the first run.
+
+Example input · [castle.jpg](../../../models/flux2_klein_kv_9b_fp8_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_kv_9b_fp8_edit/run.sh \
-    --image /outputs/input.jpg --prompt "Turn the photo into a pencil drawing" \
-    --seed 42 --output /outputs/sketch.png
+  --image /workspace/tianyi/models/flux2_klein_kv_9b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/sketch.png
 ```
 
 ## Evaluation

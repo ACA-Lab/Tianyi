@@ -6,12 +6,14 @@ The workflow writes 53 frames at 832 × 480 and 16 fps. It uses the FP8 checkpoi
 with FP16 denoising and a BF16 VAE. [Published checkpoint](https://huggingface.co/QuantStack/Wan2.1_T2V_14B_FusionX_VACE/tree/600d23880cccace571c9f8d03bb884c3066890ea)
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated card's
-render node. Put the reference image in the launcher output directory. The
+render node. The
 launcher downloads the weights on first use.
+
+Example input · [bear.jpg](../../../models/wan21_fusionx_vace_fp8/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_fusionx_vace_fp8/run.sh \
-  --image /outputs/reference.jpg \
+  --image /workspace/tianyi/models/wan21_fusionx_vace_fp8/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/fusionx-vace.mp4
 ```

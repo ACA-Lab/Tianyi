@@ -12,22 +12,12 @@ and set `MUXI_RENDER_DEVICE` to your assigned card. The first run downloads
 the checkpoints from Hugging Face. For the initial noise, reuse the
 [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
 
-Put a 512 × 512 portrait and a 25-frame driver clip in `outputs/`.
-Save the following as `outputs/requests.json` using the container paths.
-
-```json
-[
-  {
-    "image": "/outputs/first_frame.png",
-    "driver": "/outputs/driver.mp4",
-    "output": "/outputs/video.mp4"
-  }
-]
-```
+Example inputs · [sample-request.json](../../../models/mofa_video_hybrid/sample-request.json) · [portrait.jpg](../../../models/mofa_video_hybrid/portrait.jpg) · [portrait-first-25.mp4](../../../models/mofa_video_hybrid/portrait-first-25.mp4)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
-bash tianyi/platforms/MUXI_C500/mofa_video_hybrid/run.sh --requests /outputs/requests.json
+bash tianyi/platforms/MUXI_C500/mofa_video_hybrid/run.sh \
+  --requests /workspace/tianyi/models/mofa_video_hybrid/sample-request.json
 ```
 
 ## Evaluation

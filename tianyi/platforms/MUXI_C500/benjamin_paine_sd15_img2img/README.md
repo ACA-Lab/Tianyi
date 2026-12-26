@@ -10,11 +10,14 @@ the VAE and diffusion noise.
 
 Request access on Hugging Face and set `HF_TOKEN` for the approved account.
 Follow the [C500 setup](../README.md#setup) and the [one-time A100 table export](../pyramid_flow_sd3/README.md#inference).
-Place `a100-trig.npz` and the input image in `outputs/`.
+Place `a100-trig.npz` in `outputs/`.
+
+Example input · [castle.jpg](../../../models/benjamin_paine_sd15_img2img/castle.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/benjamin_paine_sd15_img2img/run.sh \
-  --image /outputs/landscape.jpg --prompt 'Paint this landscape in watercolor.' \
+  --image /workspace/tianyi/models/benjamin_paine_sd15_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

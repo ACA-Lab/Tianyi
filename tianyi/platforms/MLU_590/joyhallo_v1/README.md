@@ -4,13 +4,17 @@
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MLU590) and put a portrait and recording in `outputs/`. The first run downloads the [checkpoint](https://huggingface.co/jdh-algo/JoyHallo-v1) and its audio and face models from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MLU590). The first run downloads the [checkpoint](https://huggingface.co/jdh-algo/JoyHallo-v1) and its audio and face models from Hugging Face.
 
 The seed-42 noise stream uses the shared A100 tables. If the cache is empty, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and copy `$HF_HOME/tianyi/a100-sincos` to the same location on the MLU host.
 
+Example inputs · [portrait.jpg](../../../models/joyhallo_v1/portrait.jpg) · [mandarin-speech.wav](../../../models/joyhallo_v1/mandarin-speech.wav)
+
 ```bash
 bash tianyi/platforms/MLU_590/joyhallo_v1/run.sh \
-  --image /outputs/portrait.jpg --audio /outputs/speech.wav --output /outputs/talking.mp4
+  --image /workspace/tianyi/models/joyhallo_v1/portrait.jpg \
+  --audio /workspace/tianyi/models/joyhallo_v1/mandarin-speech.wav \
+  --output /outputs/talking.mp4
 ```
 
 ## Evaluation

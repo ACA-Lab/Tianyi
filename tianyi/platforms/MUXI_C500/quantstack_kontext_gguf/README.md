@@ -4,9 +4,12 @@ FLUX.1 Kontext edits a reference image from a text instruction. This Q4_K_M chec
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE`, and set `HF_TOKEN` for a Hugging Face account with access to the [FLUX VAE](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev).
 
+Example input · [castle.jpg](../../../models/quantstack_kontext_gguf/castle.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/quantstack_kontext_gguf/run.sh \
-  --image /outputs/source.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --image /workspace/tianyi/models/quantstack_kontext_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

@@ -4,11 +4,14 @@ This editor follows a text instruction to change a photograph. The [shared loade
 
 ## Inference
 
-Place a photo in `outputs/`. The runner resizes it to 512 × 512 and takes 40 steps with true CFG 4 and guidance scale 1. A CPU generator supplies the initial noise on both platforms.
+The runner resizes it to 512 × 512 and takes 40 steps with true CFG 4 and guidance scale 1. A CPU generator supplies the initial noise on both platforms.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit_2511_fp8/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_image_edit_2511_fp8/run.sh \
-  --image /outputs/source.jpg --prompt "Turn the picture into a clay sculpture." \
+  --image /workspace/tianyi/models/qwen_image_edit_2511_fp8/castle.jpg \
+  --prompt 'Turn the picture into a clay sculpture.' \
   --seed 42 --output /outputs/edited.png
 ```
 

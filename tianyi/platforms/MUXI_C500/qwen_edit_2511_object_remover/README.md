@@ -6,12 +6,15 @@ This adapter removes an object named in the instruction and reconstructs the exp
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
+The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 and the [adapter](https://huggingface.co/prithivMLmods/Qwen-Image-Edit-2511-Object-Remover) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_edit_2511_object_remover/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_object_remover/run.sh \
-  --image /outputs/input.jpg --prompt 'Remove the toy car from the table.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_object_remover/castle.jpg \
+  --prompt 'Remove the tallest tower from the castle.' \
   --seed 42 --output /outputs/result.png
 ```
 

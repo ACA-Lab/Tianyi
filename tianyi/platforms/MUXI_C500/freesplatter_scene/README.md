@@ -10,9 +10,13 @@ convolution runs in FP32.
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
 and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
 
+Example inputs · [kitchen-00.jpg](../../../models/freesplatter_scene/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/freesplatter_scene/kitchen-08.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/freesplatter_scene/run.sh \
-  --images /outputs/view0.jpg /outputs/view4.jpg --output /outputs/poses.npz
+  --images /workspace/tianyi/models/freesplatter_scene/kitchen-00.jpg \
+           /workspace/tianyi/models/freesplatter_scene/kitchen-08.jpg \
+  --output /outputs/poses.npz
 ```
 
 [CO3D evaluation](../../../../evaluation/co3d_freesplatter/README.md) uses

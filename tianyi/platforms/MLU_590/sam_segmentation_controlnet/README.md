@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a 512 × 512 RGB map with a distinct color for each region as `outputs/regions.png`. Run from the repository root. The result is saved to `outputs/sample.png`.
+Run from the repository root. The result is saved to `outputs/sample.png`.
+
+Example input · [mug-regions.png](../../../models/sam_segmentation_controlnet/mug-regions.png)
 
 ```bash
 tianyi/platforms/MLU_590/sam_segmentation_controlnet/run.sh \
-    --image /outputs/regions.png --prompt "a photo of a bench" \
-    --seed 42 --output /outputs/sample.png
+  --image /workspace/tianyi/models/sam_segmentation_controlnet/mug-regions.png \
+  --prompt 'A ceramic mug on a plain background' \
+  --seed 42 --output /outputs/sample.png
 ```
 
 ## Evaluation

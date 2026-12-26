@@ -4,11 +4,14 @@ ThisPerson is a Qwen Image Edit 2509 LoRA for retaining a person's identity whil
 
 ## Inference
 
-Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render node, and put the source image in your input directory. The launcher downloads the base model and adapter from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the base model and adapter from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [portrait.jpg](../../../models/qwen_edit_thisperson/portrait.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_thisperson/run.sh \
-  --image /assets/portrait.jpg --prompt 'Change the background to a garden' \
+bash tianyi/platforms/MUXI_C500/qwen_edit_thisperson/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_thisperson/portrait.jpg \
+  --prompt 'Change the background to a garden.' \
   --seed 42 --output /outputs/edited.png
 ```
 

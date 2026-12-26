@@ -4,12 +4,15 @@
 
 ## Inference
 
-Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and save a reference image as `outputs/source.jpg`. The first run downloads the [checkpoint](https://huggingface.co/robbyant/lingbot-world-base-cam/tree/6fc824ffc338d64c97c77e2eb8c0f4cfc24d82bd). To match the A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the [checkpoint](https://huggingface.co/robbyant/lingbot-world-base-cam/tree/6fc824ffc338d64c97c77e2eb8c0f4cfc24d82bd). To match the A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+
+Example input · [source.jpg](../../../models/lingbot_world_base_cam/source.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/lingbot_world_base_cam/run.sh \
-    --image /outputs/source.jpg --prompt "Rain falls on a quiet street" \
-    --seed 42 --output /outputs/lingbot.mp4
+  --image /workspace/tianyi/models/lingbot_world_base_cam/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/lingbot.mp4
 ```
 
 The 70-step UniPC sampler uses shift 10 and guidance 5 for both denoisers. The output keeps the input aspect ratio and plays 161 frames at 16 fps.

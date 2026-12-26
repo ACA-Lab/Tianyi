@@ -7,18 +7,18 @@ for generation and three more after 2× spatial upscaling. The graph requests
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and save the input
-as `outputs/reference.jpg`. The first run downloads
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads
 [LTX-2.3 22B Dev](https://huggingface.co/Lightricks/LTX-2.3/blob/c1521179de480464f366a98a9d9b2acc4cc097b9/ltx-2.3-22b-dev.safetensors)
 and the [LoRA, upscaler and text encoder](../../../models/ltx23_runexx_workflows/config.json)
 from Hugging Face.
 
+Example input · [bear.jpg](../../../models/ltx23_runexx_workflows/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MUXI_C500/ltx23_runexx_workflows/run.sh \
-    --image /outputs/reference.jpg \
-    --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/ltx23_runexx_workflows/sample.mp4
+  --image /workspace/tianyi/models/ltx23_runexx_workflows/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltx23_runexx_workflows/sample.mp4
 ```
 
 ## Evaluation

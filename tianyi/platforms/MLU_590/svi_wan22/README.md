@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place the input image at `outputs/source.jpg` and run from the repository root. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [source.jpg](../../../models/svi_wan22/source.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/svi_wan22/run.sh --image /outputs/source.jpg \
-  --prompt 'A small bird looks from side to side' --seed 42 --output /outputs/svi.mp4
+bash tianyi/platforms/MLU_590/svi_wan22/run.sh \
+  --image /workspace/tianyi/models/svi_wan22/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/svi.mp4
 ```
 
 One MLU590 runs 50 BF16 denoising steps at CFG 5. The CPU holds inactive weights and computes the double-precision positional embeddings. The output is an 81-frame clip at 832 × 480 and 15 fps.

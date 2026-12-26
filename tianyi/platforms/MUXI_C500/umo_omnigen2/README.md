@@ -6,9 +6,12 @@ UMO adapts OmniGen2 to edit a photo from a text instruction. The runner loads th
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/umo_omnigen2/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/umo_omnigen2/run.sh \
-  --image /assets/input.jpg --prompt "Change the blue jacket to red" \
+bash tianyi/platforms/MUXI_C500/umo_omnigen2/run.sh \
+  --image /workspace/tianyi/models/umo_omnigen2/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

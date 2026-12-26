@@ -6,9 +6,12 @@ Mannequin edits clothing photos for product displays. Both platforms use the sam
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [portrait.jpg](../../../models/flux2_klein_9b_mannequin/portrait.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_9b_mannequin/run.sh \
-  --image /assets/input.jpg --prompt "Show the garment on a mannequin with a plain background" \
+bash tianyi/platforms/MUXI_C500/flux2_klein_9b_mannequin/run.sh \
+  --image /workspace/tianyi/models/flux2_klein_9b_mannequin/portrait.jpg \
+  --prompt 'Change the background to a garden.' \
   --seed 42 --output /outputs/edited.png
 ```
 

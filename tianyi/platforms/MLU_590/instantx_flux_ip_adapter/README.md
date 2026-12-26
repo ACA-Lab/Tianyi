@@ -6,11 +6,12 @@
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and copy `tianyi/a100-sincos` into the MLU host's `HF_HOME`. The loader fetches [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the adapter and SigLIP weights from Hugging Face.
 
-Save a style image as `outputs/reference.png` and run from the repository root.
+Example input · [bench.jpg](../../../models/instantx_flux_ip_adapter/bench.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/instantx_flux_ip_adapter/run.sh \
-  --image /outputs/reference.png --prompt "a photo of a bench" \
+  --image /workspace/tianyi/models/instantx_flux_ip_adapter/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

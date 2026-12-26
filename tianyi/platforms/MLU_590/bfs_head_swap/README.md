@@ -8,12 +8,11 @@ at CFG 1. The launcher downloads the pinned weights.
 
 Pass the base image first and the reference head second.
 
-```json
-{"image":["/outputs/base.png","/outputs/reference.png"],"prompt":"head_swap: replace the head in Picture 1 with the head in Picture 2.","seed":42,"output":"/outputs/edited.png"}
-```
+Example inputs · [sample-request.jsonl](../../../models/bfs_head_swap/sample-request.jsonl) · [full-person.jpg](../../../models/bfs_head_swap/full-person.jpg) · [portrait.jpg](../../../models/bfs_head_swap/portrait.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/bfs_head_swap/run.sh --requests /outputs/requests.jsonl
+bash tianyi/platforms/MLU_590/bfs_head_swap/run.sh \
+  --requests /workspace/tianyi/models/bfs_head_swap/sample-request.jsonl
 ```
 
 The evaluator downloads 50 synthetic Syn-Vis pairs and scores the two inputs

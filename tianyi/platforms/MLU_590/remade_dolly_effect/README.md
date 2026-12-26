@@ -4,12 +4,12 @@ Dolly Effect is a Wan2.1 I2V 14B LoRA that moves the camera toward or away from 
 
 ## Inference
 
-From the repository root, put a reference image at `outputs/remade_dolly_effect/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_dolly_effect/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_dolly_effect/run.sh \
-  --image /outputs/remade_dolly_effect/reference.jpg \
-  --prompt 'a slow camera push toward a lantern on a wooden table' \
+  --image /workspace/tianyi/models/remade_dolly_effect/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_dolly_effect/sample.mp4
 ```
 

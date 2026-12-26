@@ -4,11 +4,14 @@ Anything2Real turns stylized images into photographic edits. The [A100 runner](.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the assigned render node and place the source image in `outputs/`. The runner downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and [Anything2Real](https://huggingface.co/lrzjason/Anything2Real) from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The runner downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and [Anything2Real](https://huggingface.co/lrzjason/Anything2Real) from Hugging Face.
+
+Example input · [avatar.png](../../../models/qwen_edit_anything2real/avatar.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_anything2real/run.sh \
-  --image /outputs/sketch.png --prompt "Turn the sketch into a photograph." \
+  --image /workspace/tianyi/models/qwen_edit_anything2real/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --seed 42 --output /outputs/photo.png
 ```
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. Place the source photo in the directory mounted at `/outputs`. The first run downloads the model from Hugging Face.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the model from Hugging Face.
+
+Example input · [castle.jpg](../../../models/deepgen_image_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/deepgen_image_edit/run.sh \
-    --image /outputs/photo.png --prompt 'Turn this photo into a watercolor.' \
-    --seed 42 --output /outputs/watercolor.png
+  --image /workspace/tianyi/models/deepgen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/watercolor.png
 ```
 
 ## ImgEdit

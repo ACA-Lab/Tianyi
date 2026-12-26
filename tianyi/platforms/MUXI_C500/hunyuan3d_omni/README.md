@@ -8,9 +8,12 @@ evaluation uses seed 42, 12 Euler steps, guidance 4.5, and octree resolution 256
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 card's render node. Give the three box dimensions relative to the longest side.
 
+Example input · [input.png](../../../models/hunyuan3d_omni/input.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hunyuan3d_omni/run.sh \
-  --image /assets/front.png --bbox 0.95 0.95 1 --output /outputs/mesh.glb
+bash tianyi/platforms/MUXI_C500/hunyuan3d_omni/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_omni/input.png \
+  --bbox 0.95 0.95 1 --output /outputs/mesh.glb
 ```
 
 The evaluation uses the reference mesh extents as the box condition and

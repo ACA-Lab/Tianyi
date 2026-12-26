@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place the source image in `outputs/toys.jpg`. The [A100 entry](../../../models/qwen_edit_2511_object_remover/infer.py) reads the original RGB image and passes your prompt unchanged. Both platforms use 24 steps, true CFG 4 and LoRA weight 1 to produce a 768 × 768 image.
+The [A100 entry](../../../models/qwen_edit_2511_object_remover/infer.py) reads the original RGB image and passes your prompt unchanged. Both platforms use 24 steps, true CFG 4 and LoRA weight 1 to produce a 768 × 768 image.
+
+Example input · [castle.jpg](../../../models/qwen_edit_2511_object_remover/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_object_remover/run.sh \
-    --image /outputs/toys.jpg --prompt 'Remove the red toy car and its driver.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_edit_2511_object_remover/castle.jpg \
+  --prompt 'Remove the tallest tower from the castle.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

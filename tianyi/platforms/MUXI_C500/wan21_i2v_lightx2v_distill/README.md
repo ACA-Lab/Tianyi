@@ -11,14 +11,16 @@ for BF16 inference, block offload, guidance 1, shift 5 and LoRA strength 1.
 Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) from the
 repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node. Copy the
 [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) to
-`outputs/a100-trig.npz` for the initial noise. Save the input image as
-`outputs/reference.jpg`. The first run downloads both checkpoints
+`outputs/a100-trig.npz` for the initial noise. The first run downloads both checkpoints
 from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan21_i2v_lightx2v_distill/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_i2v_lightx2v_distill/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/wan21_i2v_lightx2v_distill/sample.mp4
+  --image /workspace/tianyi/models/wan21_i2v_lightx2v_distill/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan21_i2v_lightx2v_distill/sample.mp4
 ```
 
 ## Evaluation

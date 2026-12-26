@@ -4,11 +4,14 @@ This Q4_K_M release of Qwen-Image-Edit-2511 edits an image from a text instructi
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md), set `MUXI_RENDER_DEVICE` and put the source image in `outputs/`.
+Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE`.
+
+Example input · [castle.jpg](../../../models/unsloth_qwen_image_edit_2511_gguf/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/unsloth_qwen_image_edit_2511_gguf/run.sh \
-  --image /outputs/input.jpg --prompt "Change the lighting to sunset." \
+  --image /workspace/tianyi/models/unsloth_qwen_image_edit_2511_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

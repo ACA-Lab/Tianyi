@@ -4,11 +4,14 @@ The [relative-depth LoRA](https://huggingface.co/nomadoor/flux-2-klein-9B-schema
 
 ## Inference
 
-Accept the [base model license](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B), set `HF_TOKEN` and put the input in `outputs/`. The [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) downloads both pinned revisions from Hugging Face.
+Accept the [base model license](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B), set `HF_TOKEN`. The [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) downloads both pinned revisions from Hugging Face.
+
+Example input · [castle.jpg](../../../models/klein_schematic_depth/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/klein_schematic_depth/run.sh \
-  --image /outputs/input.jpg --prompt "Transfer the image into a hand-sculpted claymation style." \
+  --image /workspace/tianyi/models/klein_schematic_depth/castle.jpg \
+  --prompt 'Show the depth of the castle and its surroundings.' \
   --seed 42 --output /outputs/edit.png
 ```
 

@@ -6,9 +6,12 @@ Extract Clothes V2 isolates clothing from a reference image for product-style ed
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [mannequin.png](../../../models/extract_clothes_v2_kontext_lora/mannequin.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/extract_clothes_v2_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "Extract only the coat on a white background" \
+bash tianyi/platforms/MUXI_C500/extract_clothes_v2_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/extract_clothes_v2_kontext_lora/mannequin.png \
+  --prompt 'Show the yellow shirt on a plain white background.' \
   --seed 42 --output /outputs/edited.png
 ```
 

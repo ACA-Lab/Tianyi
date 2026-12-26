@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 configuration](../../../models/wan21_native_vace_1_3b/config.json).
+
+Example input · [bear.jpg](../../../models/wan21_native_vace_1_3b/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan21_native_vace_1_3b/run.sh \
-  --image /outputs/reference.jpg --prompt 'A bear catches a fish in a river.' \
+  --image /workspace/tianyi/models/wan21_native_vace_1_3b/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/wan21_native_vace_1_3b/sample.mp4
 ```
 

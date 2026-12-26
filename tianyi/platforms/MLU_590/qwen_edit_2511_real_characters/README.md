@@ -4,12 +4,12 @@ This LoRA turns stylized characters into realistic photographs. The runner loads
 
 Use the shared MLU590 image. [Build instructions](../../../../dockerfiles/README.md#mlu590-images)
 
-Put the source in `outputs`.
+Example input · [avatar.png](../../../models/qwen_edit_2511_real_characters/avatar.png)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_2511_real_characters/run.sh \
-  --image /outputs/character.png \
-  --prompt "Keep the pose and turn the outfit into real fabric." \
+  --image /workspace/tianyi/models/qwen_edit_2511_real_characters/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --output /outputs/photograph.png
 ```
 

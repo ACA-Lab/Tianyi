@@ -4,11 +4,12 @@ ControlNet Union ProMax guides SDXL with a depth map. The MLU entry uses the sam
 
 ## Inference
 
-Place a relative-depth image at `outputs/depth.jpg`.
+Example input · [room-depth-control.png](../../../models/controlnet_union_promax/room-depth-control.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/controlnet_union_promax/run.sh \
-  --image /outputs/depth.jpg --prompt 'A quiet stairway in a stone building' \
+  --image /workspace/tianyi/models/controlnet_union_promax/room-depth-control.png \
+  --prompt 'A sunlit room with oak floors.' \
   --output /outputs/union
 ```
 

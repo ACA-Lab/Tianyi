@@ -11,12 +11,13 @@ The [author's example](https://github.com/Kwai-Kolors/Kolors/tree/038818d244ed10
 uses a portrait, an adapter scale of 0.5 and 50 Euler steps at 1024 × 1024
 with guidance 5. The VAE decodes in FP32 to avoid overflow.
 
+Example input · [portrait.jpg](../../../models/kolors_ip_adapter_plus/portrait.jpg)
+
 ```sh
-mkdir -p outputs
-curl -fL https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg -o outputs/test_ip.jpg
 bash tianyi/platforms/MLU_590/kolors_ip_adapter_plus_author/run.sh \
-    --image /outputs/test_ip.jpg --prompt '穿着黑色T恤衫，上面中文绿色大字写着“可图”' \
-    --seed 66 --output /outputs/kolors.png
+  --image /workspace/tianyi/models/kolors_ip_adapter_plus/portrait.jpg \
+  --prompt '穿着黑色T恤衫，上面中文绿色大字写着“可图”' \
+  --seed 66 --output /outputs/kolors.png
 ```
 
 ## Evaluation

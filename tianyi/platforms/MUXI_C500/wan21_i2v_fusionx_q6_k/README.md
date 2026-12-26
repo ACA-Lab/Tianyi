@@ -9,14 +9,16 @@ It produces 121 frames at 1024 × 576 and 24 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to your allocated render node. Place the image
-in `outputs/` and run from the repository root. The launcher downloads the
+and set `MUXI_RENDER_DEVICE` to your allocated render node. The launcher downloads the
 GGUF model and the [Wan text encoder and VAE](https://huggingface.co/Comfy-Org/Wan-2.1)
 from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan21_i2v_fusionx_q6_k/bear.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/wan21_i2v_fusionx_q6_k/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan21_i2v_fusionx_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21_i2v_fusionx_q6_k/sample.mp4
 ```
 

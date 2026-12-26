@@ -4,11 +4,13 @@
 
 ## Inference
 
-Put the reference photo at `outputs/reference.jpg`.
+Example input · [bench.jpg](../../../models/shakker_flux_union_canny/bench.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/shakker_flux_union_canny/run.sh --image /outputs/reference.jpg \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/shakker_flux_union_canny/run.sh \
+  --image /workspace/tianyi/models/shakker_flux_union_canny/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation

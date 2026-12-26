@@ -4,11 +4,15 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and place the input image in `outputs/`. The first run downloads the [checkpoint](https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast/tree/5c33dd40b213598c418fd25bff30fdbd23fd38a7). The BF16 model runs on five cards. The CPU handles the double-precision time and rotary embeddings and the flow-to-sample conversion.
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the [checkpoint](https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast/tree/5c33dd40b213598c418fd25bff30fdbd23fd38a7). The BF16 model runs on five cards. The CPU handles the double-precision time and rotary embeddings and the flow-to-sample conversion.
+
+Example input · [source.jpg](../../../models/lingbot_world_v2_causal_fast/source.jpg)
 
 ```bash
 MLU_CARDS=0,1,2,3,4 bash tianyi/platforms/MLU_590/lingbot_world_v2_causal_fast/run.sh \
-  --image /outputs/source.jpg --prompt "A quiet street at dusk" --seed 42 --output /outputs/lingbot-v2.mp4
+  --image /workspace/tianyi/models/lingbot_world_v2_causal_fast/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/lingbot-v2.mp4
 ```
 
 ## Evaluation

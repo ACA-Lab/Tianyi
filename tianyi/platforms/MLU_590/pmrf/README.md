@@ -6,8 +6,12 @@
 
 Use a 512 × 512 portrait. To match the initial noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
 
+Example input · [degraded.png](../../../models/pmrf/degraded.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/pmrf/run.sh --image /outputs/degraded.png --seed 42 --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/pmrf/run.sh \
+  --image /workspace/tianyi/models/pmrf/degraded.png --seed 42 \
+  --output /outputs/restored.png
 ```
 
 ## Evaluation

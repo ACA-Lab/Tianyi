@@ -4,10 +4,15 @@ The [LightX2V rank-64 adapter](https://huggingface.co/lightx2v/Wan2.1-I2V-14B-48
 
 ## Inference
 
-Build the [shared A100 tables](../chronoedit_14b/README.md#inference) once for the initial noise. The first run downloads both checkpoints from Hugging Face. Put the input image in `outputs`. The MLU processes one transformer block at a time while the host holds the other weights.
+Build the [shared A100 tables](../chronoedit_14b/README.md#inference) once for the initial noise. The first run downloads both checkpoints from Hugging Face. The MLU processes one transformer block at a time while the host holds the other weights.
+
+Example input · [bear.jpg](../../../models/wan21_i2v_lightx2v_distill/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/wan21_i2v_lightx2v_distill/run.sh --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/wan21_i2v_lightx2v_distill/bear.mp4
+bash tianyi/platforms/MLU_590/wan21_i2v_lightx2v_distill/run.sh \
+  --image /workspace/tianyi/models/wan21_i2v_lightx2v_distill/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan21_i2v_lightx2v_distill/bear.mp4
 ```
 
 ## Evaluation

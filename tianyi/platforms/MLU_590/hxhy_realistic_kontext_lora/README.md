@@ -4,13 +4,13 @@ HXHY is a FLUX.1 Kontext LoRA for turning illustrations into realistic images. T
 
 ## Inference
 
-Place `comparison.png` in `$PWD/outputs` with the illustration in the left panel.
+Example input · [sailboat-panels.png](../../../models/hxhy_realistic_kontext_lora/sailboat-panels.png)
 
 ```bash
 tianyi/platforms/MLU_590/hxhy_realistic_kontext_lora/run.sh \
-    --image /outputs/comparison.png \
-    --prompt 'Convert to hxhy_real style. Keep the original pose and clothing.' \
-    --seed 42 --output /outputs/realistic.png
+  --image /workspace/tianyi/models/hxhy_realistic_kontext_lora/sailboat-panels.png \
+  --prompt 'A photograph of a small sailboat on a mountain lake.' \
+  --seed 42 --output /outputs/realistic.png
 ```
 
 ## Evaluation

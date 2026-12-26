@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save the first frame as `outputs/bear.jpg`. The launcher downloads the checkpoint from Hugging Face. One MLU590 runs the model in BF16, with inactive components kept in host memory.
+The launcher downloads the checkpoint from Hugging Face. One MLU590 runs the model in BF16, with inactive components kept in host memory.
+
+Example input · [bear.jpg](../../../models/wan21_fun_14b_inp/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_fun_14b_inp/run.sh \
-  --image /outputs/bear.jpg --prompt 'a bear catching a fish' \
+  --image /workspace/tianyi/models/wan21_fun_14b_inp/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

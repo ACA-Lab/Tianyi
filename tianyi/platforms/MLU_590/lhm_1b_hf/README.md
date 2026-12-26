@@ -6,10 +6,11 @@ LHM 从单张全身照重建 40,000 个高斯点，输出 PLY。MLU590 使用官
 LHM_SOURCE="${HF_HOME:-$HOME/.cache/huggingface}/tianyi/lhm/LHM" bash scripts/prepare_lhm.sh
 ```
 
-将输入放在 `outputs/person.png`。
+Example input · [full-person.jpg](../../../models/lhm_1b_hf/full-person.jpg)
 
 ```bash
-tianyi/platforms/MLU_590/lhm_1b_hf/run.sh --image /outputs/person.png \
+tianyi/platforms/MLU_590/lhm_1b_hf/run.sh \
+  --image /workspace/tianyi/models/lhm_1b_hf/full-person.jpg \
   --output /outputs/lhm_1b_hf.ply --seed 42
 ```
 

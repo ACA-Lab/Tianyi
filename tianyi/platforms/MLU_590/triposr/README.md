@@ -10,8 +10,12 @@ use volume resolution 128 and run marching cubes on the CPU.
 Pass an RGBA image with the foreground isolated, or an RGB image that
 already has its background removed or composited.
 
+Example input · [mug.png](../../../models/triposr/mug.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/triposr/run.sh --image /outputs/object.png --output /outputs/object.obj --seed 42
+bash tianyi/platforms/MLU_590/triposr/run.sh \
+  --image /workspace/tianyi/models/triposr/mug.png --output /outputs/object.obj \
+  --seed 42
 ```
 
 ## Evaluation

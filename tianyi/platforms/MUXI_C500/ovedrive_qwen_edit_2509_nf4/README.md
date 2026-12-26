@@ -6,13 +6,15 @@ transformer and Qwen2.5-VL encoder from nested NF4 on CPU, then runs
 the BF16 layers on C500 with model CPU offload.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Place `input.jpg`
-in the mounted output directory. The first run downloads the checkpoint
+and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads the checkpoint
 from Hugging Face.
+
+Example input · [castle.jpg](../../../models/ovedrive_qwen_edit_2509_nf4/castle.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/ovedrive_qwen_edit_2509_nf4/run.sh \
-  --image /outputs/input.jpg --prompt "Transfer the image into a hand-sculpted claymation style." \
+  --image /workspace/tianyi/models/ovedrive_qwen_edit_2509_nf4/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

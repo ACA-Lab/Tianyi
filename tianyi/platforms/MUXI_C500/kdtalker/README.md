@@ -8,12 +8,14 @@ The upstream code is licensed for research under CC BY-NC 4.0.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Place the
-portrait and audio in `outputs/`.
+and set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example inputs · [portrait.jpg](../../../models/kdtalker/portrait.jpg) · [sample-speech.wav](../../../models/kdtalker/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kdtalker/run.sh \
-  --portrait /outputs/portrait.png --audio /outputs/driving.wav \
+  --portrait /workspace/tianyi/models/kdtalker/portrait.jpg \
+  --audio /workspace/tianyi/models/kdtalker/sample-speech.wav \
   --output /outputs/generated.mp4
 ```
 

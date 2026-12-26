@@ -7,14 +7,16 @@ workflow runs on C500 and A100 and outputs 17 frames at 896 × 512 and 24 fps.
 
 ## Inference
 
-Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render
-node and place a reference image at `outputs/input.jpg`. The launcher
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher
 downloads the base model, Canny LoRA and T5 encoder from Hugging Face.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/ltx097_canny_control/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx097_canny_control/run.sh \
-  --image /outputs/input.jpg --prompt 'A slow pan across a misty forest' \
+  --image /workspace/tianyi/models/ltx097_canny_control/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/canny.mp4
 ```
 

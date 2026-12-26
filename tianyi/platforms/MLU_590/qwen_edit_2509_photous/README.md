@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and place a photo at `outputs/portrait.jpg`. Run from the repository root. The first run downloads [Qwen Image Edit 2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) and the adapter from Hugging Face.
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository root. The first run downloads [Qwen Image Edit 2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) and the adapter from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_2509_photous/portrait.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_2509_photous/run.sh \
-  --image /outputs/portrait.jpg --prompt 'Give the portrait a claymation style.' \
+  --image /workspace/tianyi/models/qwen_edit_2509_photous/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
   --seed 42 --output /outputs/photous.png
 ```
 

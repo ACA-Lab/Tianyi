@@ -4,11 +4,12 @@ This ControlNet generates a 768 × 576 image from a caption and a relative depth
 
 ## Inference
 
-Place an RGB depth map in `outputs/` with nearer objects shown brighter.
+Example input · [room-depth-control.png](../../../models/diffusers_depth_sdxl/room-depth-control.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/diffusers_depth_sdxl/run.sh \
-  --image /outputs/depth.png --prompt "A cyclist riding along a path" \
+  --image /workspace/tianyi/models/diffusers_depth_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

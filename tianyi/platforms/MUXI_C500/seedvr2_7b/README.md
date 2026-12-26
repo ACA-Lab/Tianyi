@@ -12,13 +12,15 @@ Build the [shared image](../whitebox_cartoonizer/README.md#inference) and set
 [author’s code and text embeddings](https://github.com/ByteDance-Seed/SeedVR).
 The first run downloads the transformer and VAE from Hugging Face.
 
-Place RGB frames in `outputs/input/` as numbered PNGs in playback order.
 The runner reads five frames at a time and keeps the first prediction for
 each overlapping frame.
 
+Example input · [road-frames](../../../models/seedvr2_7b/road-frames/)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/seedvr2_7b/run.sh \
-  --frames /outputs/input --output-dir /outputs/restored --seed 42
+  --frames /workspace/tianyi/models/seedvr2_7b/road-frames \
+  --output-dir /outputs/restored --seed 42
 ```
 
 ## Evaluation

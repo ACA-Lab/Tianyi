@@ -4,12 +4,13 @@ This FLUX.1 Kontext adapter uses a character reference and a pose drawing. The r
 
 ## Inference
 
-Place `character.jpg` in `$PWD/outputs`.
+Example input · [avatar.png](../../../models/refcontrol_pose_kontext_lora/avatar.png)
 
 ```bash
 tianyi/platforms/MLU_590/refcontrol_pose_kontext_lora/run.sh \
-    --image /outputs/character.jpg --prompt 'Place the character in the reference pose.' \
-    --seed 42 --output /outputs/posed.png
+  --image /workspace/tianyi/models/refcontrol_pose_kontext_lora/avatar.png \
+  --prompt 'Place this character in the reference pose.' \
+  --seed 42 --output /outputs/posed.png
 ```
 
 ## Evaluation

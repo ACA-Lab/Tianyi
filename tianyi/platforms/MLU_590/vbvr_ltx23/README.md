@@ -4,10 +4,15 @@
 
 ## Inference
 
-Build the shared MLU590 image with Cambricon FlashAttention 2. Put the input image in `outputs/bear.jpg`. The first run downloads LTX 2.3 and Gemma 3 from ModelScope and the LoRA from Hugging Face. The [author's pipeline](https://github.com/Video-Reason/VBVR-Wan2.2/tree/14883ca418249c2d36e48c9f7935b93a87df047a) runs 40 steps in BF16 and writes 33 frames at 576 × 320 with audio at 16 fps.
+Build the shared MLU590 image with Cambricon FlashAttention 2. The first run downloads LTX 2.3 and Gemma 3 from ModelScope and the LoRA from Hugging Face. The [author's pipeline](https://github.com/Video-Reason/VBVR-Wan2.2/tree/14883ca418249c2d36e48c9f7935b93a87df047a) runs 40 steps in BF16 and writes 33 frames at 576 × 320 with audio at 16 fps.
+
+Example input · [bear.jpg](../../../models/vbvr_ltx23/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/vbvr_ltx23/run.sh --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/vbvr-ltx23.mp4
+bash tianyi/platforms/MLU_590/vbvr_ltx23/run.sh \
+  --image /workspace/tianyi/models/vbvr_ltx23/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/vbvr-ltx23.mp4
 ```
 
 ## Evaluation

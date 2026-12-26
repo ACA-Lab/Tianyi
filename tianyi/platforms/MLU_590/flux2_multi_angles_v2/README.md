@@ -4,13 +4,16 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`. Accept the FLUX.2-dev license on Hugging Face and export `HF_TOKEN` before running.
+Accept the FLUX.2-dev license on Hugging Face and export `HF_TOKEN` before running.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example input · [mug.png](../../../models/flux2_multi_angles_v2/mug.png)
 
 ```bash
 tianyi/platforms/MLU_590/flux2_multi_angles_v2/run.sh \
-  --image /outputs/input.jpg \
-  --prompt 'Move the camera to the left for a side view.' --seed 42 --output /outputs/flux2_multi_angles_v2/edit.png
+  --image /workspace/tianyi/models/flux2_multi_angles_v2/mug.png \
+  --prompt 'Show the mug from the left.' \
+  --seed 42 --output /outputs/flux2_multi_angles_v2/edit.png
 ```
 
 ## ImgEdit evaluation

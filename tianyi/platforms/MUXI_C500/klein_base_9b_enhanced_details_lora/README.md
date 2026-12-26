@@ -4,11 +4,14 @@ The [Enhanced Details LoRA](https://huggingface.co/dx8152/Flux2-Klein-9B-Enhance
 
 ## Inference
 
-Accept the [base model terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B) and set `HF_TOKEN`. The [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) downloads both weights on first use. With a source photo in `outputs/input.jpg`, run from the repository root.
+Accept the [base model terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B) and set `HF_TOKEN`. The [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) downloads both weights on first use.
+
+Example input · [castle.jpg](../../../models/klein_base_9b_enhanced_details_lora/castle.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/klein_base_9b_enhanced_details_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the wallpaper to a blue floral pattern.' \
+  --image /workspace/tianyi/models/klein_base_9b_enhanced_details_lora/castle.jpg \
+  --prompt 'Sharpen the outlines of the towers.' \
   --seed 42 --output /outputs/result.png
 ```
 

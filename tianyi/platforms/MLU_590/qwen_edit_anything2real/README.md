@@ -4,13 +4,15 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example input · [avatar.png](../../../models/qwen_edit_anything2real/avatar.png)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_anything2real/run.sh \
-  --image /outputs/input.jpg \
-  --prompt 'Render this illustration as a photograph in natural light.' --seed 42 --output /outputs/qwen_edit_anything2real/edit.png
+  --image /workspace/tianyi/models/qwen_edit_anything2real/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
+  --seed 42 --output /outputs/qwen_edit_anything2real/edit.png
 ```
 
 ## ImgEdit evaluation

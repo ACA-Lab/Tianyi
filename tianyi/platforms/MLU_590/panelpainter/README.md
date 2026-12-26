@@ -6,10 +6,13 @@ Lightning adapter. The ComfyUI graph scales the source to a 1536-pixel longest
 edge, then samples with four Euler steps, CFG 1, and CPU-seeded noise. The
 launcher downloads the pinned weights to the shared Hugging Face cache.
 
+Example input · [castle.jpg](../../../models/panelpainter/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/panelpainter/run.sh \
-    --image /outputs/input.jpg --prompt "Turn this scene into a painted comic panel." \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/panelpainter/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 The [ImgEdit evaluator](../../../../evaluation/imgedit/README.md) prepares the

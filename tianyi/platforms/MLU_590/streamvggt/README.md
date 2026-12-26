@@ -9,8 +9,13 @@ calculation on the CPU. [Checkpoint](https://huggingface.co/lch01/StreamVGGT/tre
 
 Supply the views in sequence order.
 
+Example inputs · [kitchen-00.jpg](../../../models/streamvggt/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/streamvggt/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/streamvggt/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/depth.npz
+bash tianyi/platforms/MLU_590/streamvggt/run.sh \
+  --images /workspace/tianyi/models/streamvggt/kitchen-00.jpg \
+           /workspace/tianyi/models/streamvggt/kitchen-08.jpg \
+  --output /outputs/depth.npz
 ```
 
 ## Evaluation

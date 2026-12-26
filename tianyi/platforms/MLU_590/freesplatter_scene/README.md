@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place two photos of the same scene in `outputs/`. Each view is center-cropped to a square and resized to 512 × 512. The output contains two camera-to-world matrices, focal lengths and the seed.
+Each view is center-cropped to a square and resized to 512 × 512. The output contains two camera-to-world matrices, focal lengths and the seed.
+
+Example inputs · [kitchen-00.jpg](../../../models/freesplatter_scene/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/freesplatter_scene/kitchen-08.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/freesplatter_scene/run.sh \
-  --images /outputs/view0.jpg /outputs/view4.jpg --output /outputs/poses.npz
+  --images /workspace/tianyi/models/freesplatter_scene/kitchen-00.jpg \
+           /workspace/tianyi/models/freesplatter_scene/kitchen-08.jpg \
+  --output /outputs/poses.npz
 ```
 
 ## Evaluation

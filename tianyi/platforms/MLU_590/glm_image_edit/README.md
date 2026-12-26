@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the source in `outputs/`. The launcher downloads the checkpoint from Hugging Face. The [shared settings](../../../models/glm_image_edit/config.json) use 50 steps, guidance 1.5 and a 1024 × 1056 output.
+The launcher downloads the checkpoint from Hugging Face. The [shared settings](../../../models/glm_image_edit/config.json) use 50 steps, guidance 1.5 and a 1024 × 1056 output.
+
+Example input · [castle.jpg](../../../models/glm_image_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/glm_image_edit/run.sh \
-  --image /outputs/reference.jpg --prompt "Replace the background with an underground station." \
+  --image /workspace/tianyi/models/glm_image_edit/castle.jpg \
+  --prompt 'Replace the background with an underground station.' \
   --seed 42 --output /outputs/edited.png
 ```
 

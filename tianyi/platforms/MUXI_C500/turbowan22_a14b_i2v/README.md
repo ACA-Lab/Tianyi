@@ -7,13 +7,15 @@ uses four ODE steps and sparse linear attention with a top-k ratio of 0.1.
 The adaptive 720p setting preserves the image aspect ratio.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Put `input.jpg`
-in the mounted output directory. The first run downloads both experts
+and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads both experts
 and the [Wan VAE, UMT5 encoder and tokenizer](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B).
+
+Example input · [bear.jpg](../../../models/turbowan22_a14b_i2v/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/turbowan22_a14b_i2v/run.sh \
-  --image /outputs/input.jpg --prompt 'A bear fishing in a stream' \
+  --image /workspace/tianyi/models/turbowan22_a14b_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
   --seed 42 --output /outputs/turbowan.mp4
 ```
 

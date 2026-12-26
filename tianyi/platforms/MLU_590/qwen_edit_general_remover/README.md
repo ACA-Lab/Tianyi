@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a photo in `outputs/` and name the object to remove. The example saves the edited image to `outputs/street.png`.
+The example saves the edited image to `outputs/edited.png`.
+
+Example input · [castle.jpg](../../../models/qwen_edit_general_remover/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_general_remover/run.sh \
-    --image /outputs/photo.jpg --prompt "Remove the red car from the street." \
-    --seed 42 --output /outputs/street.png
+  --image /workspace/tianyi/models/qwen_edit_general_remover/castle.jpg \
+  --prompt 'Remove the tallest tower from the castle.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 The [A100 workflow](../../../models/qwen_edit_general_remover/config.json) resizes the input to 512 × 512 and applies the adapter at weight 1.0. It uses 50 steps and true CFG 4.

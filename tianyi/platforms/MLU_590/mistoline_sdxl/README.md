@@ -4,11 +4,13 @@
 
 ## Inference
 
-Put a reference photo at `outputs/reference.jpg`.
+Example input · [bench.jpg](../../../models/mistoline_sdxl/bench.jpg)
 
 ```bash
-tianyi/platforms/MLU_590/mistoline_sdxl/run.sh --image /outputs/reference.jpg \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+tianyi/platforms/MLU_590/mistoline_sdxl/run.sh \
+  --image /workspace/tianyi/models/mistoline_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@ Next Scene is a Qwen Image Edit 2509 adapter for generating a new shot from an i
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [kitchen-00.jpg](../../../models/qwen_edit_next_scene/kitchen-00.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_next_scene/run.sh \
-  --image /assets/input.jpg --prompt "Show the same scene from a lower camera angle" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_next_scene/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_next_scene/kitchen-00.jpg \
+  --prompt 'Add two people preparing breakfast together in the kitchen.' \
   --seed 42 --output /outputs/next_scene.png
 ```
 

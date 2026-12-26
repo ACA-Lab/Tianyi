@@ -6,9 +6,12 @@ ESPCN upscales grayscale images by 3×. The C500 and A100 launchers load the sam
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [portrait-gray-128.png](../../../models/keras_espcn/portrait-gray-128.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/keras_espcn/run.sh \
-  --image /assets/input.png --output /outputs/upscaled.png
+bash tianyi/platforms/MUXI_C500/keras_espcn/run.sh \
+  --image /workspace/tianyi/models/keras_espcn/portrait-gray-128.png \
+  --output /outputs/upscaled.png
 ```
 
 ## Evaluation

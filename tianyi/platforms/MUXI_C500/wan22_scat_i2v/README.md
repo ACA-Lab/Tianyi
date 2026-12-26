@@ -7,12 +7,13 @@ UniPC steps, guidance 5 and flow shift 4. Each clip has nine frames at
 
 Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the
 allocated render node. The first run downloads the [Wan base model][base]
-and both [LoRAs][adapters] from Hugging Face. Place a reference image at
-`outputs/reference.jpg` and run from the repository root.
+and both [LoRAs][adapters] from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan22_scat_i2v/bear.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/wan22_scat_i2v/run.sh \
-  --image /outputs/reference.jpg \
+  --image /workspace/tianyi/models/wan22_scat_i2v/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```

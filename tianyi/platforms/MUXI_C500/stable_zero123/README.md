@@ -10,12 +10,15 @@ uses the Stability AI Non-Commercial Research Community License.
 ## Inference
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the assigned
-render node. Place the object image at `outputs/input.png`. This example
+render node. This example
 changes the azimuth by 90 degrees and writes a 256 × 256 image.
+
+Example input · [mug.png](../../../models/stable_zero123/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/stable_zero123/run.sh \
-  --image /outputs/input.png --azimuth 90 --output /outputs/stable_zero123.png
+  --image /workspace/tianyi/models/stable_zero123/mug.png \
+  --azimuth 90 --output /outputs/stable_zero123.png
 ```
 
 ## Evaluation

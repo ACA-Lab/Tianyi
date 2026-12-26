@@ -7,15 +7,19 @@ bicubic interpolation and use 20 DDIM steps with guidance 7.5.
 
 ## Inference
 
-Place `bear.jpg` in `outputs/` and run from the repository root with the
-[MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The runner downloads
+The runner downloads
 the checkpoint from Hugging Face and moves each component to MLU590 for FP16
 inference. The CPU generator supplies the initial noise.
 
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [bear.jpg](../../../models/i2vgen_xl/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/i2vgen_xl/run.sh \
-    --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/i2vgen_xl/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

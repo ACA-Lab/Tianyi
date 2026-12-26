@@ -4,10 +4,13 @@
 
 ## Inference
 
-Save an RGBA image with a transparent background as `outputs/avatar.png`. Run from the repository root with the shared MLU590 image.
+Run from the repository root with the shared MLU590 image.
+
+Example input · [avatar.png](../../../models/stdgen/avatar.png)
 
 ```bash
-tianyi/platforms/MLU_590/stdgen/run.sh --image /outputs/avatar.png --seed 43
+tianyi/platforms/MLU_590/stdgen/run.sh \
+  --image /workspace/tianyi/models/stdgen/avatar.png --seed 43
 ```
 
 The first run downloads [StdGEN weights](https://huggingface.co/hyz317/StdGEN) and the [DINO configuration](https://huggingface.co/facebook/dino-vitb16) from Hugging Face and SAM weights from Meta. The mesh is saved to `outputs/stdgen/character.glb`.

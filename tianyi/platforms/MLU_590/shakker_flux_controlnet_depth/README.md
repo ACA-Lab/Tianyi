@@ -10,12 +10,15 @@ Build the [noise tables](../chronoedit_14b/README.md#inference) once on A100 and
 python3 -m scripts.build_mlu590_sincos
 ```
 
-Place a photo at `outputs/bench.jpg`. The launcher downloads FLUX.1-dev from ModelScope and the ControlNet and MiDaS weights from Hugging Face.
+The launcher downloads FLUX.1-dev from ModelScope and the ControlNet and MiDaS weights from Hugging Face.
+
+Example input · [bench.jpg](../../../models/shakker_flux_controlnet_depth/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/shakker_flux_controlnet_depth/run.sh \
-    --image /outputs/bench.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/shakker_flux_controlnet_depth/bench.png
+  --image /workspace/tianyi/models/shakker_flux_controlnet_depth/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/shakker_flux_controlnet_depth/bench.png
 ```
 
 ## Evaluation

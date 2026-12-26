@@ -2,11 +2,14 @@
 
 Wan 2.2 Bernini animates a reference image with two scaled FP8 experts. The C500 launcher shares the A100 workflow. The high-noise and low-noise experts each run ten Euler steps with the simple schedule, guidance 5 and shift 5. [Published weights](https://huggingface.co/Abiray/Wan22_Bernini_FP8_Scaled/tree/ef77428bf5797b98f72224f30b511d455e148830)
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE` and place the reference image in your output directory. The launcher downloads the weights and writes 17 frames at 320 × 320 and 8 fps.
+Use the shared C500 image and set `MUXI_RENDER_DEVICE`. The launcher downloads the weights and writes 17 frames at 320 × 320 and 8 fps.
+
+Example input · [bear.jpg](../../../models/wan22_bernini_fp8/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_bernini_fp8/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear wades through a river' \
+  --image /workspace/tianyi/models/wan22_bernini_fp8/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bernini.mp4
 ```
 

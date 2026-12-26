@@ -6,9 +6,12 @@
 
 Prepare the [shared A100 sine and cosine tables](../chronoedit_14b/README.md#inference) once. The VAE and sampler use consecutive noise draws from the same seed. The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the two conditioning models from Hugging Face.
 
+Example input · [bench.jpg](../../../models/jasper_flux_controlnet_depth/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/jasper_flux_controlnet_depth/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/jasper_flux_controlnet_depth/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

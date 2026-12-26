@@ -4,11 +4,12 @@ Object Adder is a LoRA for inserting objects into an existing image from a text 
 
 ## Inference
 
-Put a source image in `outputs/source.png` and run from the repository root.
+Example input · [bench.jpg](../../../models/qwen_edit_2511_object_adder/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_object_adder/run.sh \
-  --image /outputs/source.png --prompt 'Add a red umbrella beside the chair.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_object_adder/bench.jpg \
+  --prompt 'Add a red umbrella beside the bench.' \
   --seed 42 --output /outputs/objects.png
 ```
 

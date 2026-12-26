@@ -6,9 +6,12 @@ Stability AI's MSE-finetuned autoencoder reconstructs an RGB image from the post
 
 With the shared MLU590 image, place the input image in the output mount and run from the repository root. The launcher downloads the pinned VAE from Hugging Face.
 
+Example input · [castle.jpg](../../../models/sd_vae_ft_mse/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/sd_vae_ft_mse/run.sh \
-  --image /outputs/input.png --output /outputs/reconstructed.png
+  --image /workspace/tianyi/models/sd_vae_ft_mse/castle.jpg \
+  --output /outputs/reconstructed.png
 ```
 
 ## Evaluation

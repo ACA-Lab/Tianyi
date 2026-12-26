@@ -6,12 +6,15 @@ The portrait adapter converts a face illustration into a photographic portrait.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
+The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 and the [adapter](https://huggingface.co/prithivMLmods/Qwen-Image-Edit-2511-Hyper-Realistic-Portrait) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_2511_hyper_realistic_portrait/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_hyper_realistic_portrait/run.sh \
-  --image /outputs/input.jpg --prompt 'Keep the same expression and hair color.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_hyper_realistic_portrait/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
   --seed 42 --output /outputs/result.png
 ```
 

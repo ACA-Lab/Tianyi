@@ -6,9 +6,12 @@ Virtual Tryoff extracts clothing from a reference image. The BF16 Klein Base 9B 
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [mannequin.png](../../../models/klein_virtual_tryoff/mannequin.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_virtual_tryoff/run.sh \
-  --image /assets/input.jpg --prompt "Extract the jacket on a white background" \
+bash tianyi/platforms/MUXI_C500/klein_virtual_tryoff/run.sh \
+  --image /workspace/tianyi/models/klein_virtual_tryoff/mannequin.png \
+  --prompt 'Show the yellow shirt on a plain white background.' \
   --seed 42 --output /outputs/edited.png
 ```
 

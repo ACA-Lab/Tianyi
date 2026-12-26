@@ -6,9 +6,13 @@
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Supply a shuffled RGB image as the condition. The first run downloads ControlNet from Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
 
+Example input · [bench.jpg](../../../models/controlnet_sd15_shuffle_coco25/bench.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_shuffle_coco25/run.sh \
-  --image /assets/shuffled.png --prompt "A harbor at sunset" --seed 42 --output /outputs/harbor.png
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_shuffle_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_shuffle_coco25/bench.jpg \
+  --prompt 'An oil painting of a park bench.' \
+  --seed 42 --output /outputs/harbor.png
 ```
 
 ## Evaluation

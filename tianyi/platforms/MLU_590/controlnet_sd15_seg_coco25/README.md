@@ -5,12 +5,17 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save a segmentation map colored with the [ADE20K palette](../../../../evaluation/coco_control/ade20k_palette.json) as `outputs/segmentation.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+For your own maps, use the [ADE20K palette](../../../../evaluation/coco_control/ade20k_palette.json).
+
+Example input · [mug-regions.png](../../../models/controlnet_sd15_seg_coco25/mug-regions.png)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_sd15_seg_coco25/run.sh \
-  --image /outputs/segmentation.png --prompt "a park with benches and a row of trees" \
+  --image /workspace/tianyi/models/controlnet_sd15_seg_coco25/mug-regions.png \
+  --prompt 'A ceramic mug on a wooden table.' \
   --seed 42 --output /outputs/controlnet_sd15_seg_coco25/sample.png
 ```
 

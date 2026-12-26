@@ -7,12 +7,14 @@ decoding, and runs 20 res_multistep steps with Karras scheduling and guidance
 [Checkpoint](https://huggingface.co/calcuis/cosmos/tree/810eab47a39a26b0c2fdd4c737024f4682b8e9ec)
 · [Workflow](../../../models/cosmos_7b_video2world_fp8/workflow.json)
 
-[Build the shared image](../README.md#setup) from the repository root and put the reference
-image in the output directory. The launcher downloads the pinned weights.
+[Build the shared image](../README.md#setup) from the repository root. The launcher downloads the pinned weights.
+
+Example input · [bear.jpg](../../../models/cosmos_7b_video2world_fp8/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/cosmos_7b_video2world_fp8/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/cosmos_7b_video2world_fp8/bear.jpg \
+  --prompt 'A bear in the water' \
   --seed 42 --output /outputs/cosmos-video.mp4
 ```
 

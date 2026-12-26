@@ -14,9 +14,13 @@ downloads ControlNet from Hugging Face and the
 and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope.
 
+Example input · [room-lines.png](../../../models/sd_controlnet_mlsd_coco25/room-lines.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd_controlnet_mlsd_coco25/run.sh \
-  --image /assets/lines.png --prompt "A room with a window" --seed 42 --output /outputs/room.png
+bash tianyi/platforms/MUXI_C500/sd_controlnet_mlsd_coco25/run.sh \
+  --image /workspace/tianyi/models/sd_controlnet_mlsd_coco25/room-lines.png \
+  --prompt 'A sunlit room with a sofa below a window.' \
+  --seed 42 --output /outputs/room.png
 ```
 
 ## Evaluation

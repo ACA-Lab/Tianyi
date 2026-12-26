@@ -4,11 +4,14 @@ InstructPix2Pix edits a source image using a text instruction. The C500 launcher
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/radames_instruct_pix2pix/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/radames_instruct_pix2pix/run.sh \
-  --image /assets/input.jpg --prompt "Make it look like a pencil drawing" \
+bash tianyi/platforms/MUXI_C500/radames_instruct_pix2pix/run.sh \
+  --image /workspace/tianyi/models/radames_instruct_pix2pix/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

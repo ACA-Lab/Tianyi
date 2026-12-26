@@ -5,13 +5,15 @@ workflow uses the BF16 LTX-2.3 22B checkpoint, dynamic LoRA at 0.6 and the
 Face ID LoRA at 1.0. It generates 121 frames with audio at 768 × 768 and
 24 fps using the eight-step schedule.
 
-With the shared C500 image and an allocated render node, put the reference
-portrait in `outputs/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [portrait.jpg](../../../models/ltx_best_face_id/portrait.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx_best_face_id/run.sh --image /outputs/reference.png \
-  --prompt 'A woman walking through a garden' --seed 107 \
-  --output /outputs/ltx_best_face_id/sample.mp4
+tianyi/platforms/MUXI_C500/ltx_best_face_id/run.sh \
+  --image /workspace/tianyi/models/ltx_best_face_id/portrait.jpg \
+  --prompt 'A woman walking through a garden' \
+  --seed 107 --output /outputs/ltx_best_face_id/sample.mp4
 ```
 
 The launcher downloads the published checkpoints.

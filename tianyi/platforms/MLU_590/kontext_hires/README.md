@@ -7,10 +7,13 @@ in BF16 with 20 steps and guidance 3.5.
 
 ## Inference
 
+Example input · [castle.jpg](../../../models/kontext_hires/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/kontext_hires/run.sh \
-    --image /workspace/input.png --prompt "Refine the fabric texture" \
-    --seed 42 --output /outputs/refined.png
+  --image /workspace/tianyi/models/kontext_hires/castle.jpg \
+  --prompt 'Recover fine details in the brickwork.' \
+  --seed 42 --output /outputs/refined.png
 ```
 
 ## Evaluation

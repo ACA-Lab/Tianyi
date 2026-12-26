@@ -9,13 +9,15 @@ pose on the right. The first run downloads the base model and the LoRA.
 ## Inference
 
 Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Put the photo and
-the [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
+and set `MUXI_RENDER_DEVICE` to the assigned render node. Put the [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
+
+Example input · [avatar.png](../../../models/refcontrol_pose_kontext_lora/avatar.png)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/refcontrol_pose_kontext_lora/run.sh \
-  --image /outputs/portrait.jpg --prompt "Raise the right arm to match the pose" \
+  --image /workspace/tianyi/models/refcontrol_pose_kontext_lora/avatar.png \
+  --prompt 'Place this character in the reference pose.' \
   --seed 42 --output /outputs/pose.png
 ```
 

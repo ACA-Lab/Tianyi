@@ -6,12 +6,15 @@ Object Remover v2 uses a red highlight to locate the object to erase.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
+The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 and the [adapter](https://huggingface.co/prithivMLmods/QIE-2511-Object-Remover-v2) from Hugging Face.
+
+Example input · [marked-sign.png](../../../models/qwen_edit_object_remover_v2/marked-sign.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_object_remover_v2/run.sh \
-  --image /outputs/input.jpg --prompt 'Fill the gap with the surrounding paving stones.' \
+  --image /workspace/tianyi/models/qwen_edit_object_remover_v2/marked-sign.png \
+  --prompt 'Remove the marked sign and keep the bench.' \
   --seed 42 --output /outputs/result.png
 ```
 

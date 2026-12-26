@@ -11,9 +11,12 @@ The workflow uses 20 steps at guidance 6. It writes a 720 × 720 video with
 57 frames at 24 fps. The MLU uses flash attention for the HunyuanVideo
 transformer and disables TF32 for matrix multiplications and convolutions.
 
+Example input · [bear.jpg](../../../models/hunyuan_video_i2v_q4_1/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/hunyuan_video_i2v_q4_1/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/hunyuan_video_i2v_q4_1/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/hunyuan_video_i2v_q4_1/sample.mp4
 ```
 

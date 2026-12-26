@@ -8,14 +8,16 @@ extracts the surface at resolution 512 without remeshing.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to your render node. Save a foreground image
-with a transparent background as `outputs/input.png`. The first run downloads
+and set `MUXI_RENDER_DEVICE` to your render node. The first run downloads
 [Direct3D-S2](https://huggingface.co/wushuang98/Direct3D-S2) from Hugging Face
 and the DINOv2 register checkpoint from Meta.
 
+Example input · [mug.png](../../../models/direct3d_s2/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/direct3d_s2/run.sh \
-  --image /outputs/input.png --output /outputs/mesh.ply --seed 42
+  --image /workspace/tianyi/models/direct3d_s2/mug.png --output /outputs/mesh.ply \
+  --seed 42
 ```
 
 ## Evaluation

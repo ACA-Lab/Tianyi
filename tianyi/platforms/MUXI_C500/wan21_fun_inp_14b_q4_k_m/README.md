@@ -6,14 +6,16 @@ uses 30 UniPC steps, CFG 5 and shift 5. It produces 49 frames at 832 × 480
 and saves the clip at 16 fps.
 
 Build the [C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned card's render node. Save your image as
-`outputs/reference.jpg`. The launcher downloads the
+`MUXI_RENDER_DEVICE` to the assigned card's render node. The launcher downloads the
 [Q4_K_M model](https://huggingface.co/city96/Wan2.1-Fun-14B-InP-gguf) and
 [UMT5 and VAE weights](https://huggingface.co/Comfy-Org/Wan-2.1) on first use.
 
+Example input · [reference.jpg](../../../models/wan21_fun_inp_14b_q4_k_m/reference.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/wan21_fun_inp_14b_q4_k_m/run.sh \
-  --image /outputs/reference.jpg --prompt 'A person swimming in the ocean' \
+  --image /workspace/tianyi/models/wan21_fun_inp_14b_q4_k_m/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/swimmer.mp4
 ```
 

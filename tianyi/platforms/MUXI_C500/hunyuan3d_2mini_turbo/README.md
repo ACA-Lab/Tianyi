@@ -7,9 +7,12 @@ five steps, and an octree resolution of 380.
 
 Build the shared C500 image and select a render node with `MUXI_RENDER_DEVICE`.
 
+Example input · [mug.png](../../../models/hunyuan3d_2mini_turbo/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hunyuan3d_2mini_turbo/run.sh \
-  --image /assets/object.png --output /outputs/object.glb
+bash tianyi/platforms/MUXI_C500/hunyuan3d_2mini_turbo/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_2mini_turbo/mug.png \
+  --output /outputs/object.glb
 ```
 
 The HY3D-Bench evaluation reconstructs the selected test object from its front

@@ -6,9 +6,12 @@ Diffree adds an object described by a text instruction and predicts a mask for b
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/diffree/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/diffree/run.sh \
-  --image /assets/input.jpg --prompt "Add a stop sign at the corner" \
+bash tianyi/platforms/MUXI_C500/diffree/run.sh \
+  --image /workspace/tianyi/models/diffree/castle.jpg \
+  --prompt 'add a stop sign' \
   --seed 42 --output /outputs/edited.png
 ```
 

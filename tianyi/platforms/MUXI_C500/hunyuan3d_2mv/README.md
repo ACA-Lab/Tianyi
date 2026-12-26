@@ -8,10 +8,13 @@ seed 42, 30 steps, octree resolution 380, and 20,000 queries per chunk.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated card's
 render node.
 
+Example inputs · [mug-back.png](../../../models/hunyuan3d_2mv/mug-back.png) · [mug-left.png](../../../models/hunyuan3d_2mv/mug-left.png) · [mug.png](../../../models/hunyuan3d_2mv/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hunyuan3d_2mv/run.sh \
-  --front /assets/front.png --left /assets/left.png --back /assets/back.png \
-  --output /outputs/mesh.glb
+bash tianyi/platforms/MUXI_C500/hunyuan3d_2mv/run.sh \
+  --front /workspace/tianyi/models/hunyuan3d_2mv/mug.png \
+  --left /workspace/tianyi/models/hunyuan3d_2mv/mug-left.png \
+  --back /workspace/tianyi/models/hunyuan3d_2mv/mug-back.png --output /outputs/mesh.glb
 ```
 
 Evaluation uses three views of one HY3D-Bench test object and reports

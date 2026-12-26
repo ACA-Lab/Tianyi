@@ -7,15 +7,18 @@ SVRM reconstructs a mesh with vertex colors. Both models run in FP16.
 
 ## Inference
 
-Place the image in `outputs/input.png`. The first run fetches the pinned
+The first run fetches the pinned
 checkpoint from Hugging Face and U2NET from the rembg release. Use the
 shared `$HF_HOME/tianyi/a100-sincos` cache for multiview noise. On a new
 installation, run `python3 -m scripts.build_mlu590_sincos` once on an A100
 with CUDA 12.4 and copy the resulting directory to the MLU host.
 
+Example input · [mug.png](../../../models/hunyuan3d_1/mug.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/hunyuan3d_1/run.sh --image /outputs/input.png \
-    --output-dir /outputs/hunyuan3d1 --seed 42
+bash tianyi/platforms/MLU_590/hunyuan3d_1/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_1/mug.png --output-dir /outputs/hunyuan3d1 \
+  --seed 42
 ```
 
 Open `outputs/hunyuan3d1/mesh_vertex_colors.obj` to inspect the mesh.

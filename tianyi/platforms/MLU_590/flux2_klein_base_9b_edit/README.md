@@ -4,12 +4,15 @@
 
 ## Inference
 
-Sign in to Hugging Face with access to the model. The launcher downloads the pinned revision. Place the input at `outputs/input.jpg`.
+Sign in to Hugging Face with access to the model. The launcher downloads the pinned revision.
+
+Example input · [castle.jpg](../../../models/flux2_klein_base_9b_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_base_9b_edit/run.sh \
-    --image /outputs/input.jpg --prompt "Change the sky to a sunset" \
-    --seed 42 --output /outputs/sunset.png
+  --image /workspace/tianyi/models/flux2_klein_base_9b_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/sunset.png
 ```
 
 ## Evaluation

@@ -8,10 +8,13 @@ steps per chunk.
 Run from the repository root with the shared C500 image and an allocated
 render node.
 
+Example input · [source.jpg](../../../models/lingbot_world_v2_comfy/source.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/lingbot_world_v2_comfy/run.sh \
-  --image /outputs/street.jpg --prompt 'A quiet street at dusk.' --seed 42 \
-  --output /outputs/lingbot-world-v2.mp4
+  --image /workspace/tianyi/models/lingbot_world_v2_comfy/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/lingbot-world-v2.mp4
 ```
 
 The launcher downloads the pinned weights on first use.

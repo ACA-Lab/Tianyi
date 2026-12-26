@@ -14,11 +14,13 @@ root. The first run downloads the base and LoRA. For a new cache, run
 `$HF_HOME/tianyi/a100-sincos` to the same location on the MLU host.
 These tables keep the VAE and sampler noise aligned with the A100.
 
-Place the input in `outputs/input.jpg`.
+Example input · [castle.jpg](../../../models/lcm_lora_sdxl/castle.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/lcm_lora_sdxl/run.sh --image /outputs/input.jpg \
-    --prompt 'Paint the scene in watercolor.' --seed 42 --output /outputs/edited.png
+bash tianyi/platforms/MLU_590/lcm_lora_sdxl/run.sh \
+  --image /workspace/tianyi/models/lcm_lora_sdxl/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

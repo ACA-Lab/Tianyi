@@ -6,12 +6,14 @@ with BF16 FSDP across three C500 cards. It takes eight UniPC steps at CFG 3.5
 and generates 17 frames at 16 fps.
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICES` to three allocated
-render nodes in one MXLink group, separated by commas. Put the reference
-image in `outputs/` and run from the repository root.
+render nodes in one MXLink group, separated by commas.
+
+Example input · [bear.jpg](../../../models/storymem/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/storymem/run.sh --image /outputs/bear.jpg \
-  --prompt 'a brown bear in the water with a fish in its mouth' \
+tianyi/platforms/MUXI_C500/storymem/run.sh \
+  --image /workspace/tianyi/models/storymem/bear.jpg \
+  --prompt 'a bear catches a fish' \
   --seed 42 --output /outputs/storymem/sample.mp4
 ```
 

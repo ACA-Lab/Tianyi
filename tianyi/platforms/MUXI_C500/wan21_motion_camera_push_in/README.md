@@ -13,9 +13,12 @@ set `MUXI_RENDER_DEVICE` to your C500 render node. The runner downloads
 [all six model files](../../../models/wan21_motion_camera_push_in/config.json) from Hugging Face
 and adds `Push-in camera, ` to the prompt.
 
+Example input · [bear.jpg](../../../models/wan21_motion_camera_push_in/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs tianyi/platforms/MUXI_C500/wan21_motion_camera_push_in/run.sh \
-  --image /assets/reference.jpg --prompt "a bear in the water" \
+tianyi/platforms/MUXI_C500/wan21_motion_camera_push_in/run.sh \
+  --image /workspace/tianyi/models/wan21_motion_camera_push_in/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

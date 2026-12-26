@@ -4,14 +4,11 @@ StoryMaker generates a portrait from a reference face, clothing mask and text pr
 
 ## Inference
 
-Place the reference and mask under `outputs/`. Each line of `outputs/requests.jsonl` has this format.
-
-```json
-{"image":"/outputs/face.png","mask":"/outputs/mask.png","prompt":"A portrait in daylight.","seed":42,"output":"/outputs/portrait.png"}
-```
+Example inputs · [sample-request.jsonl](../../../models/storymaker/sample-request.jsonl) · [portrait.jpg](../../../models/storymaker/portrait.jpg) · [spacesuit-mask.png](../../../models/storymaker/spacesuit-mask.png)
 
 ```bash
-MLU_CARD=0 tianyi/platforms/MLU_590/storymaker/run.sh --requests /outputs/requests.jsonl
+MLU_CARD=0 tianyi/platforms/MLU_590/storymaker/run.sh \
+  --requests /workspace/tianyi/models/storymaker/sample-request.jsonl
 ```
 
 The default is 960 × 1280, FP16 and 25 UniPC steps. InsightFace extracts the reference face on CPU.

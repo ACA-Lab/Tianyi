@@ -4,10 +4,13 @@
 
 ## Inference
 
+Example input · [person.jpg](../../../models/wan21_humo_17b_q4_k_s/person.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/wan21_humo_17b_q4_k_s/run.sh \
-    --image /outputs/person.jpg --prompt 'A person walking down the street' \
-    --seed 42 --output /outputs/walk.mp4
+  --image /workspace/tianyi/models/wan21_humo_17b_q4_k_s/person.jpg \
+  --prompt 'A person looks toward the camera.' \
+  --seed 42 --output /outputs/walk.mp4
 ```
 
 The shared graph runs 50 Euler steps with the simple schedule, CFG 7 and shift 5. It writes 33 frames at 832 × 480 and 25 fps.

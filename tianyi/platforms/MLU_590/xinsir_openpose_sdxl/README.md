@@ -4,9 +4,13 @@ This SDXL ControlNet uses a pose map and a text prompt to generate an image. The
 
 ## Inference
 
+Example input · [pose.png](../../../models/xinsir_openpose_sdxl/pose.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/xinsir_openpose_sdxl/run.sh --image /outputs/pose.png \
-    --prompt "A cyclist riding along a path" --seed 42 --output /outputs/cyclist.png
+bash tianyi/platforms/MLU_590/xinsir_openpose_sdxl/run.sh \
+  --image /workspace/tianyi/models/xinsir_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
+  --seed 42 --output /outputs/cyclist.png
 ```
 
 The FP16 pipeline uses the same 768 × 576 output size, 20 DPM-Solver steps, guidance 7.5 and ControlNet scale 1 as A100.

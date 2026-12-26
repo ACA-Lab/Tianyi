@@ -4,12 +4,12 @@ Remade Electrify is a Wan2.1 I2V 14B LoRA that adds a stylized electricity effec
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_electrify/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_electrify/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_electrify/run.sh \
-  --image /outputs/remade_electrify/reference.jpg \
-  --prompt 'e13c7r1c electricity effect, a glowing arc traces the outline of a toy robot' \
+  --image /workspace/tianyi/models/remade_electrify/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_electrify/sample.mp4
 ```
 

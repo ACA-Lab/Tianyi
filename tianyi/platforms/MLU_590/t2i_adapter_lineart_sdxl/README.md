@@ -5,9 +5,13 @@ the [TencentARC adapter](https://huggingface.co/TencentARC/t2i-adapter-lineart-s
 and the [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0).
 It uses 30 Euler ancestral steps, guidance 7.5 and adapter strength 0.8.
 
+Example input · [lineart.png](../../../models/t2i_adapter_lineart_sdxl/lineart.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/t2i_adapter_lineart_sdxl/run.sh --image inputs/lineart.png \
-    --prompt "a photo of two giraffes" --seed 42 --output /outputs/lineart.png
+bash tianyi/platforms/MLU_590/t2i_adapter_lineart_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_lineart_sdxl/lineart.png \
+  --prompt 'A wooden bench in a park' \
+  --seed 42 --output /outputs/lineart.png
 ```
 
 ```sh

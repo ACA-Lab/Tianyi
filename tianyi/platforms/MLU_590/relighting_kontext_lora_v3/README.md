@@ -4,12 +4,13 @@ This FLUX.1 Kontext adapter changes the lighting in an existing image. The runne
 
 ## Inference
 
-Place `portrait.jpg` in `$PWD/outputs`.
+Example input · [portrait.jpg](../../../models/relighting_kontext_lora_v3/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/relighting_kontext_lora_v3/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Relight the image with soft window light.' \
-    --seed 42 --output /outputs/relit.png
+  --image /workspace/tianyi/models/relighting_kontext_lora_v3/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
+  --seed 42 --output /outputs/relit.png
 ```
 
 ## Evaluation

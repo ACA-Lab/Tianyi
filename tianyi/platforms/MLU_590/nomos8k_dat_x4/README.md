@@ -4,11 +4,14 @@ Nomos8k DAT is a dual aggregation transformer trained for 4× photo restoration.
 
 ## Inference
 
-Put the input image in `outputs/` and run from the repository root with the shared MLU590 image. The weights download from Hugging Face on the first run.
+The weights download from Hugging Face on the first run.
+
+Example input · [bench-128.png](../../../models/nomos8k_dat_x4/bench-128.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/nomos8k_dat_x4/run.sh \
-  --image /outputs/input.png --output /outputs/nomos8k_dat_x4/restored.png
+  --image /workspace/tianyi/models/nomos8k_dat_x4/bench-128.png \
+  --output /outputs/nomos8k_dat_x4/restored.png
 ```
 
 ## Evaluation

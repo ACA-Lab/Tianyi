@@ -2,10 +2,12 @@
 
 UltraSharp is an ESRGAN upscaler for RGB images. Spandrel loads the [4× checkpoint](https://huggingface.co/Kim2091/UltraSharp/tree/920fe218c211f831b43cb30327f203e2b59f5dab) for full-frame FP32 inference in the shared MLU590 image.
 
-Put the low-resolution image in `outputs/low.png`.
+Example input · [portrait.jpg](../../../models/ultrasharp/portrait.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/ultrasharp/run.sh --image /outputs/low.png --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/ultrasharp/run.sh \
+  --image /workspace/tianyi/models/ultrasharp/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 ```sh

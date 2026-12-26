@@ -9,9 +9,12 @@ Hugging Face and ModelScope.
 
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 
+Example input · [bench-blurred.png](../../../models/instantir/bench-blurred.png)
+
 ```bash
 tianyi/platforms/MLU_590/instantir/run.sh \
-  --image /outputs/degraded.jpg --prompt "Restore the fine details." \
+  --image /workspace/tianyi/models/instantir/bench-blurred.png \
+  --prompt 'Restore the photo and recover natural details.' \
   --seed 42 --output /outputs/restored.png
 ```
 

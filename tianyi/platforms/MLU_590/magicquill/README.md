@@ -4,13 +4,16 @@
 
 ## Inference
 
-Save the photo as `outputs/input.jpg` and a grayscale mask as `outputs/mask.png`.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example inputs · [castle-mask.png](../../../models/magicquill/castle-mask.png) · [castle.jpg](../../../models/magicquill/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/magicquill/run.sh \
-  --image /outputs/input.jpg --mask /outputs/mask.png \
-  --prompt 'Add a red umbrella.' --seed 42 --output /outputs/magicquill/edit.png
+  --image /workspace/tianyi/models/magicquill/castle.jpg \
+  --mask /workspace/tianyi/models/magicquill/castle-mask.png \
+  --prompt 'Add a red umbrella' \
+  --seed 42 --output /outputs/magicquill/edit.png
 ```
 
 ## ImgEdit evaluation

@@ -6,13 +6,15 @@ checkpoint][base]. The shared A100 workflow uses 30 Euler steps with the
 simple schedule, guidance 6 and shift 5. It writes 33 frames at 480 × 320
 and 8 fps.
 
-Build the [shared C500 image][image], set `MUXI_RENDER_DEVICE` and place a
-reference image at `outputs/reference.jpg`. The launcher downloads the
+Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE`. The launcher downloads the
 checkpoint, encoder weights and LoRA from Hugging Face.
+
+Example input · [bear.jpg](../../../models/remade_360_orbit/bear.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/remade_360_orbit/run.sh \
-  --image /outputs/reference.jpg --prompt '0rb4it camera circles the subject' \
+  --image /workspace/tianyi/models/remade_360_orbit/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/orbit.mp4
 ```
 

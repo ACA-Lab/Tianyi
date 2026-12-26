@@ -4,12 +4,15 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and put an image in `outputs/source.png`. The first run downloads [Diffusion-As-Shader](https://huggingface.co/EXCAI/Diffusion-As-Shader) and [MoGe](https://huggingface.co/Ruicheng/moge-vitl) from Hugging Face.
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads [Diffusion-As-Shader](https://huggingface.co/EXCAI/Diffusion-As-Shader) and [MoGe](https://huggingface.co/Ruicheng/moge-vitl) from Hugging Face.
+
+Example input · [bear.jpg](../../../models/diffusion_as_shader/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/diffusion_as_shader/run.sh \
-    --image /outputs/source.png --prompt 'A brown bear catches a fish' \
-    --seed 42 --output /outputs/result.mp4
+  --image /workspace/tianyi/models/diffusion_as_shader/bear.jpg \
+  --prompt 'A brown bear catches a fish' \
+  --seed 42 --output /outputs/result.mp4
 ```
 
 The BF16 pipeline runs 50 DPM steps with dynamic guidance 6.0. It writes 49 frames at 720 × 480 and 8 fps to `outputs/result.mp4`.

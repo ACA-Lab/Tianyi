@@ -6,9 +6,12 @@ HXHY uses an image reference for photorealistic edits. The runner selects the le
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [sailboat-panels.png](../../../models/hxhy_realistic_kontext_lora/sailboat-panels.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/hxhy_realistic_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "Render the subject as a realistic portrait" \
+bash tianyi/platforms/MUXI_C500/hxhy_realistic_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/hxhy_realistic_kontext_lora/sailboat-panels.png \
+  --prompt 'A photograph of a small sailboat on a mountain lake.' \
   --seed 42 --output /outputs/edited.png
 ```
 

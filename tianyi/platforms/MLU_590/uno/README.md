@@ -6,10 +6,13 @@ UNO uses a [rank-512 adapter](https://huggingface.co/bytedance-research/UNO/tree
 
 Run from the repository root with the shared MLU590 image. The launcher fetches weights from Hugging Face and ModelScope. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
 
+Example input · [bench.jpg](../../../models/uno/bench.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/uno/run.sh \
-    --image /outputs/reference.png --prompt "a photo of a bench" \
-    --seed 42 --output /outputs/uno.png
+  --image /workspace/tianyi/models/uno/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/uno.png
 ```
 
 ## GenEval

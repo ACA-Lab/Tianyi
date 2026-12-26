@@ -4,12 +4,12 @@ Remade Arc Shot is a Wan2.1 I2V 14B LoRA that moves the camera around the subjec
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_arc_shot/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_arc_shot/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_arc_shot/run.sh \
-  --image /outputs/remade_arc_shot/reference.jpg \
-  --prompt '34Ar2c, the camera arcs around a sculpture in a sunlit courtyard' \
+  --image /workspace/tianyi/models/remade_arc_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_arc_shot/sample.mp4
 ```
 

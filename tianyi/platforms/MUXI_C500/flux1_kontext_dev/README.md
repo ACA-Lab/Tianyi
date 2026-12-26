@@ -6,9 +6,12 @@ FLUX.1 Kontext Dev edits a reference image from a text instruction. The shared B
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/flux1_kontext_dev/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux1_kontext_dev/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/flux1_kontext_dev/run.sh \
+  --image /workspace/tianyi/models/flux1_kontext_dev/castle.jpg \
+  --prompt 'Add a small wooden chair' \
   --seed 42 --output /outputs/edited.png
 ```
 

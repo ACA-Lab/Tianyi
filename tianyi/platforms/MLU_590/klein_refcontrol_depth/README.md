@@ -11,9 +11,12 @@ Hugging Face. Set `HF_TOKEN` after accepting the base model license.
 
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 
+Example input · [castle.jpg](../../../models/klein_refcontrol_depth/castle.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/klein_refcontrol_depth/run.sh \
-  --image /outputs/input.jpg --prompt "refcontrol, render the scene as a clay model." \
+  --image /workspace/tianyi/models/klein_refcontrol_depth/castle.jpg \
+  --prompt 'refcontrol, render the castle as a clay model.' \
   --seed 42 --output /outputs/edit.png
 ```
 

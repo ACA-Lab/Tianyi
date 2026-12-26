@@ -4,11 +4,15 @@
 
 ## Inference
 
-Save two views as `outputs/first.png` and `outputs/second.png`. The archive `outputs/depths.npz` contains one depth map per view, named `depth_0` and `depth_1` in input order.
+The archive `outputs/depths.npz` contains one depth map per view, named `depth_0` and `depth_1` in input order.
+
+Example inputs · [kitchen-00.jpg](../../../models/omnivggt/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/omnivggt/kitchen-08.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/omnivggt/run.sh \
-    --images /outputs/first.png /outputs/second.png --output /outputs/depths.npz
+  --images /workspace/tianyi/models/omnivggt/kitchen-00.jpg \
+           /workspace/tianyi/models/omnivggt/kitchen-08.jpg \
+  --output /outputs/depths.npz
 ```
 
 ## Evaluation

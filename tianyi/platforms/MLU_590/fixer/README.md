@@ -4,8 +4,11 @@ Fixer removes reconstruction artifacts from rendered RGB images. It runs one BF1
 
 Use the shared `tianyi:mlu590-comfyui` image.
 
+Example input · [render.jpg](../../../models/fixer/render.jpg)
+
 ```sh
-tianyi/platforms/MLU_590/fixer/run.sh --image /outputs/render.png --output /outputs/fixed.png
+tianyi/platforms/MLU_590/fixer/run.sh \
+  --image /workspace/tianyi/models/fixer/render.jpg --output /outputs/fixed.png
 ```
 
 ```sh

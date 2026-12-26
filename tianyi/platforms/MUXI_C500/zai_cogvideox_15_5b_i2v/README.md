@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and put the original image in `outputs/bear.jpg`. The first run downloads the checkpoint. The output has 81 frames at 1360 × 768 and 8 fps.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the checkpoint. The output has 81 frames at 1360 × 768 and 8 fps.
+
+Example input · [bear.jpg](../../../models/zai_cogvideox_15_5b_i2v/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/zai_cogvideox_15_5b_i2v/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/zai_cogvideox_15_5b_i2v/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

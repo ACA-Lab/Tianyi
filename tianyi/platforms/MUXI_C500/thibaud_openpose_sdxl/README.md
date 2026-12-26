@@ -2,11 +2,14 @@
 
 This ControlNet generates a 1024 × 1024 SDXL image from a pose map and a text prompt. It uses FP16, 25 denoising steps, guidance 5 and ControlNet strength 1. The launcher downloads the ControlNet and SDXL base weights. [OpenPose ControlNet][weights] · [SDXL base][sdxl]
 
-Build the [shared C500 image][image], set `MUXI_RENDER_DEVICE` and place the pose map under `outputs`.
+Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE`.
+
+Example input · [pose.png](../../../models/thibaud_openpose_sdxl/pose.png)
 
 ~~~sh
 tianyi/platforms/MUXI_C500/thibaud_openpose_sdxl/run.sh \
-  --image /outputs/pose.png --prompt 'full-body photo of one person' \
+  --image /workspace/tianyi/models/thibaud_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
   --seed 42 --output /outputs/person.png
 ~~~
 

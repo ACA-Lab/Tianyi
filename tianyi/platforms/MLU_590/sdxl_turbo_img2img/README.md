@@ -4,12 +4,13 @@
 
 ## Inference
 
-Save the source photo as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/sdxl_turbo_img2img/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/sdxl_turbo_img2img/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/turbo.png
+  --image /workspace/tianyi/models/sdxl_turbo_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/turbo.png
 ```
 
 The runner resizes the photo to 512 × 512 and uses the Euler ancestral scheduler. With two requested steps and strength 0.5, the pipeline performs one denoising update. Guidance is 0.

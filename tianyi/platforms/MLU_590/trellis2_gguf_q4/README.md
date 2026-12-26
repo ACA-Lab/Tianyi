@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) with the Cambricon development tools. The first run downloads the Q4 files from Hugging Face. Save an RGB image as `example.png` in the repository root, then run
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) with the Cambricon development tools. The first run downloads the Q4 files from Hugging Face.
+
+Example input · [mug.png](../../../models/trellis2_gguf_q4/mug.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/trellis2_gguf_q4/run.sh \
-    --image /workspace/example.png --output /outputs/trellis2.glb --seed 42
+  --image /workspace/tianyi/models/trellis2_gguf_q4/mug.png \
+  --output /outputs/trellis2.glb --seed 42
 ```
 
 ## Evaluation

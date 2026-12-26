@@ -10,9 +10,12 @@ resolution of 504.
 Run with an image under the repository. The output is a NumPy depth map in
 metres.
 
+Example input · [castle.jpg](../../../models/da3_nested_giant_large/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/da3_nested_giant_large/run.sh \
-  --image /workspace/input.png --output /outputs/depth.npy
+  --image /workspace/tianyi/models/da3_nested_giant_large/castle.jpg \
+  --output /outputs/depth.npy
 ```
 
 ## Evaluation

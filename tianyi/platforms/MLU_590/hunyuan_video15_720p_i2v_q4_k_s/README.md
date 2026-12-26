@@ -7,13 +7,16 @@ transformer, SigLIP, two text encoders and the VAE from the
 
 ## Inference
 
-Place the input image in the outputs directory. The [A100 workflow](../../../models/hunyuan_video15_720p_i2v_q4_k_s/workflow.json)
+The [A100 workflow](../../../models/hunyuan_video15_720p_i2v_q4_k_s/workflow.json)
 uses 20 Euler steps, the simple scheduler, CFG 6 and shift 7. On MLU590 the
 transformer uses flash attention. The output contains 121 frames at 1280 × 720 and 24 fps.
 
+Example input · [bear.jpg](../../../models/hunyuan_video15_720p_i2v_q4_k_s/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/hunyuan_video15_720p_i2v_q4_k_s/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/hunyuan_video15_720p_i2v_q4_k_s/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/hunyuan.mp4
 ```
 

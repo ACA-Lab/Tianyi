@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save an RGB pose map as `outputs/pose.png`. The runner reads the joint markers and connecting lines directly from the image.
+The runner reads the joint markers and connecting lines directly from the image.
+
+Example input · [pose.png](../../../models/controlnet_sd15_openpose_coco25/pose.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/controlnet_sd15_openpose_coco25/run.sh \
-  --image /outputs/pose.png --prompt 'a dancer on stage' --seed 42 \
-  --output /outputs/dancer.png
+  --image /workspace/tianyi/models/controlnet_sd15_openpose_coco25/pose.png \
+  --prompt 'A dancer on stage.' \
+  --seed 42 --output /outputs/dancer.png
 ```
 
 ## Evaluation

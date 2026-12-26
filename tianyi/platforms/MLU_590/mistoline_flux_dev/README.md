@@ -6,10 +6,13 @@
 
 Accept the [FLUX.1-dev license](https://huggingface.co/black-forest-labs/FLUX.1-dev) and set `HF_TOKEN`. Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run retrieves the [weights](../../../models/mistoline_flux_dev/config.json) from Hugging Face. The [A100 workflow](../../../models/mistoline_flux_dev/workflow.json) uses 20 steps, guidance 3.5 and control strength 0.5.
 
+Example input · [bench.jpg](../../../models/mistoline_flux_dev/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/mistoline_flux_dev/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/mistoline_flux_dev/bench.png
+  --image /workspace/tianyi/models/mistoline_flux_dev/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/mistoline_flux_dev/bench.png
 ```
 
 ## Evaluation

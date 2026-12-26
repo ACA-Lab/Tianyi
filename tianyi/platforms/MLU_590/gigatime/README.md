@@ -10,12 +10,13 @@ Build the shared image from the repository root. Request access to the
 `HF_TOKEN` using a Hugging Face account with access. The inference script
 downloads the pinned weights on its first run.
 
+Example input · [synthetic-he-patch.png](../../../models/gigatime/synthetic-he-patch.png)
+
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles
-mkdir -p outputs
-cp /path/to/he.png outputs/he.png
 bash tianyi/platforms/MLU_590/gigatime/run.sh \
-  --image /outputs/he.png --output-dir /outputs/gigatime
+  --image /workspace/tianyi/models/gigatime/synthetic-he-patch.png \
+  --output-dir /outputs/gigatime
 ```
 
 Run the 50-patch evaluation from the repository root.

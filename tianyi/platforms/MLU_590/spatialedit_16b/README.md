@@ -4,11 +4,14 @@ SpatialEdit edits camera angles and object viewpoints from an image and instruct
 
 ## Inference
 
-Put the source image in `outputs/source.jpg` and select two cards with `MLU_CARDS`.
+Select two cards with `MLU_CARDS`.
+
+Example input · [mug.png](../../../models/spatialedit_16b/mug.png)
 
 ```sh
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/spatialedit_16b/run.sh \
-  --image /outputs/source.jpg --prompt 'Rotate the object to show its front left side.' \
+  --image /workspace/tianyi/models/spatialedit_16b/mug.png \
+  --prompt 'Rotate the object to show its front left side.' \
   --seed 42 --output /outputs/edit.png
 ```
 

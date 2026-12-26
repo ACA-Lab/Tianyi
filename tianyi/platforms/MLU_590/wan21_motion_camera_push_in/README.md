@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 workflow](../../../models/wan21_motion_camera_push_in/workflow.json).
+
+Example input · [bear.jpg](../../../models/wan21_motion_camera_push_in/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan21_motion_camera_push_in/run.sh \
-  --image /outputs/reference.jpg --prompt 'The camera closes in on a lighthouse in the fog.' \
+  --image /workspace/tianyi/models/wan21_motion_camera_push_in/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/wan21_motion_camera_push_in/sample.mp4
 ```
 

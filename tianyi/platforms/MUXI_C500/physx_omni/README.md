@@ -7,15 +7,17 @@ accumulates their contributions in input order.
 
 ## Inference
 
-Follow the [C500 setup](../whitebox_cartoonizer/README.md#inference) and place
-a photo of an isolated object on a white background in `outputs/input.png`.
+Follow the [C500 setup](../whitebox_cartoonizer/README.md#inference).
 The shared pipeline downloads [PhysX-Omni](https://huggingface.co/ACERobotics/PhysX-Omni),
 the [Qwen processor](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) and
 [TRELLIS](https://huggingface.co/microsoft/TRELLIS-image-large) on first use.
 
+Example input · [mug.png](../../../models/physx_omni/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/physx_omni/run.sh \
-  --image /outputs/input.png --output /outputs/physx_omni/combined.ply
+  --image /workspace/tianyi/models/physx_omni/mug.png \
+  --output /outputs/physx_omni/combined.ply
 ```
 
 The output directory contains the part descriptions, individual meshes and

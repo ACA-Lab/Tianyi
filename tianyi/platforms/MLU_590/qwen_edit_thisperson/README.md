@@ -6,9 +6,12 @@ ThisPerson is a LoRA for Qwen Image Edit 2509. It edits a reference image from a
 
 The runner resizes the RGB input to 512 × 512 and takes 12 BF16 denoising steps with true CFG 4. Sequential CPU offload transfers weights to the MLU as each layer runs. The CPU generator provides the initial noise.
 
+Example input · [portrait.jpg](../../../models/qwen_edit_thisperson/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_thisperson/run.sh \
-  --image /outputs/portrait.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --image /workspace/tianyi/models/qwen_edit_thisperson/portrait.jpg \
+  --prompt 'Change the background to a garden.' \
   --seed 42 --output /outputs/qwen_edit_thisperson/portrait.png
 ```
 

@@ -12,10 +12,13 @@ python3 tianyi/platforms/MLU_590/wan13b_causvid_musubi/tables.py
 python3 tianyi/platforms/MLU_590/kohaku_xl_epsilon/tables.py
 ```
 
-Use the [A100 manifest](../../../models/steadydancer_14b/README.md) format. Save the JSON array as `outputs/samples.json` and use paths under `/outputs` inside it. Each pose directory contains `0000.jpg` through `0080.jpg`.
+Use the [A100 manifest](../../../models/steadydancer_14b/README.md) format. Each pose directory contains `0000.jpg` through `0080.jpg`.
+
+Example inputs · [sample-poses.json](../../../models/steadydancer_14b/sample-poses.json) · [full-person.jpg](../../../models/steadydancer_14b/full-person.jpg) · [pose-jpg](../../../models/steadydancer_14b/pose-jpg/) · [pose-negative](../../../models/steadydancer_14b/pose-negative/)
 
 ```bash
-bash tianyi/platforms/MLU_590/steadydancer_14b/run.sh /outputs/samples.json
+bash tianyi/platforms/MLU_590/steadydancer_14b/run.sh \
+  /workspace/tianyi/models/steadydancer_14b/sample-poses.json
 ```
 
 An 832 × 480 input produces 81 frames at 832 × 464 and 16 fps. The sampler uses 40 UniPC steps, shift 3, text guidance 5 and pose guidance 1.

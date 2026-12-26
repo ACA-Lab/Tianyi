@@ -7,14 +7,16 @@ and the [Qwen3-VL processor](https://modelscope.cn/models/Qwen/Qwen3-VL-4B-Instr
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and place the source photo in
-`outputs/input.jpg`. Accept the Krea 2 Turbo terms on Hugging Face and set
+Follow the [C500 setup](../README.md#setup). Accept the Krea 2 Turbo terms on Hugging Face and set
 `HF_TOKEN` to a read token for that account. The launcher downloads the
 base model and LoRA from Hugging Face and the processor from ModelScope.
 
+Example input · [portrait.jpg](../../../models/krea2_reid/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/krea2_reid/run.sh \
-  --image /outputs/input.jpg --prompt 'Keep the same person and change the background to a garden.' \
+  --image /workspace/tianyi/models/krea2_reid/portrait.jpg \
+  --prompt 'Give the subject a blue jacket.' \
   --seed 42 --output /outputs/result.png
 ```
 

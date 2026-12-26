@@ -4,11 +4,15 @@ MASt3R estimates the rotation and translation direction from the first camera to
 
 ## Inference
 
-Place the two images under `outputs/`. The launcher processes both image orders at size 512 and writes one pose record to `outputs/pose.jsonl`.
+The launcher processes both image orders at size 512 and writes one pose record to `outputs/pose.jsonl`.
+
+Example inputs · [kitchen-00.jpg](../../../models/mast3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/mast3r/kitchen-08.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/mast3r/run.sh \
-  --images /outputs/first.jpg /outputs/second.jpg --output /outputs/pose.jsonl
+  --images /workspace/tianyi/models/mast3r/kitchen-00.jpg \
+           /workspace/tianyi/models/mast3r/kitchen-08.jpg \
+  --output /outputs/pose.jsonl
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@ The [ChronoEdit Upscaler](https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, select your card's render node and place a photo in `outputs/room.jpg`.
+[Build the shared image](../README.md#setup) from the repository root, select your card's render node.
+
+Example input · [bench-128.png](../../../models/chronoedit_14b_upscaler/bench-128.png)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/chronoedit_14b_upscaler/run.sh \
-  --image /outputs/room.jpg --prompt "Paint the walls pale green." \
+  --image /workspace/tianyi/models/chronoedit_14b_upscaler/bench-128.png \
+  --prompt 'Sharpen the details of the wooden bench.' \
   --seed 42 --output /outputs/upscaled.png
 ~~~
 

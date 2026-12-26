@@ -8,14 +8,16 @@ in BF16. C500 uses Triton to compute the INT4 projections in groups of 64.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to one assigned render node. Put your source image in
-`outputs/source.jpg`. The first run downloads both checkpoints and uses the
+`MUXI_RENDER_DEVICE` to one assigned render node. The first run downloads both checkpoints and uses the
 [A100 settings](../../../models/nunchaku_qwen_image_edit_2509/config.json)
 of 40 steps, true CFG 4 and a single space as the negative prompt.
 
+Example input · [castle.jpg](../../../models/nunchaku_qwen_image_edit_2509/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/nunchaku_qwen_image_edit_2509/run.sh \
-  --image /outputs/source.jpg --prompt 'Make the scene look like claymation.' \
+  --image /workspace/tianyi/models/nunchaku_qwen_image_edit_2509/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/clay.png
 ```
 

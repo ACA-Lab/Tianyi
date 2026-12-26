@@ -11,11 +11,14 @@ eight Euler steps at guidance 1.0.
 ## Inference
 
 Follow the [C500 setup](../README.md#setup) to build the image and select your card.
-Put `source.jpg` in your input directory. The first run downloads the three checkpoints from Hugging Face.
+The first run downloads the three checkpoints from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_edit_2509_workflow/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_2509_workflow/run.sh \
-  --image /assets/source.jpg --prompt "Render this scene as a watercolor" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_2509_workflow/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_2509_workflow/castle.jpg \
+  --prompt 'Render this scene as a watercolor.' \
   --seed 42 --output /outputs/edited.png
 ```
 

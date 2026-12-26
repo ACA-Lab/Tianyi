@@ -7,14 +7,18 @@ components stay in host memory.
 
 ## Inference
 
-Place an image at `outputs/input.jpg` and run from the repository root with
-the [MLU590 image](../../../../dockerfiles/README.md).
 The launcher downloads the [causal checkpoint](https://huggingface.co/lightx2v/Qwen-Image-Edit-Causal)
 and the [Qwen Image Edit 2511 tokenizer](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/tree/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9/tokenizer).
 
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md).
+
+Example input · [castle.jpg](../../../models/qwen_image_edit_causal/castle.jpg)
+
 ```bash
-bash tianyi/platforms/MLU_590/qwen_image_edit_causal/run.sh --image /outputs/input.jpg \
-    --prompt 'Turn the scene into a clay animation set.' --seed 42 --output /outputs/edited.png
+bash tianyi/platforms/MLU_590/qwen_image_edit_causal/run.sh \
+  --image /workspace/tianyi/models/qwen_image_edit_causal/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

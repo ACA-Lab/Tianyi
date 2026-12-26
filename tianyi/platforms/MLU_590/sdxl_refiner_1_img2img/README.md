@@ -9,12 +9,13 @@ resolution and full attention context.
 The launcher downloads the pinned FP16 files to the shared Hugging Face
 cache. [Model weights](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/tree/5d4cfe854c9a9a87939ff3653551c2b3c99a4356)
 
-Put `input.jpg` in the mounted output directory.
+Example input · [castle.jpg](../../../models/sdxl_refiner_1_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/sdxl_refiner_1_img2img/run.sh \
-    --image /outputs/input.jpg --prompt "Refine the textures and keep the composition." \
-    --seed 42 --output /outputs/refined.png
+  --image /workspace/tianyi/models/sdxl_refiner_1_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/refined.png
 ```
 
 The ImgEdit evaluator prepares 50 inputs and scores the outputs using the

@@ -10,12 +10,14 @@ includes the INT8 loader and LTXVideo nodes. The launcher downloads the
 [10Eros weights](https://huggingface.co/CornLogic/10EROS_1.4_Int8_ConvRot/tree/58411c00a3a589ed49434d871f2078b0dd9e9ac3),
 [LTX-2.3 base checkpoint](https://huggingface.co/Lightricks/LTX-2.3/tree/7caa482d5cd10a2eae6b34cb48f093ebc45a263e)
 and [Gemma text encoder](https://huggingface.co/Comfy-Org/ltx-2/tree/ccde4ba417d7900669fd56dd292a883cee11ff37/split_files/text_encoders)
-from Hugging Face. Set `MUXI_RENDER_DEVICE` to the allocated card's render
-node and put the reference image in `outputs/reference.jpg`.
+from Hugging Face. Set `MUXI_RENDER_DEVICE` to the allocated card's render node.
+
+Example input · [bear.jpg](../../../models/ltx23_10eros_int8_convrot/bear.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/ltx23_10eros_int8_convrot/run.sh \
-  --image /outputs/reference.jpg --prompt 'A bear fishing in a stream' \
+  --image /workspace/tianyi/models/ltx23_10eros_int8_convrot/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
   --seed 42 --output /outputs/10eros.mp4
 ```
 

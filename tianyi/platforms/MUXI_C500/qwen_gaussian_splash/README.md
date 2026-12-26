@@ -4,10 +4,13 @@ The Sharp adapter repairs a damaged view of a scene using a second photograph. T
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE`. Pass the damaged image first and the reference image second.
 
+Example inputs · [kitchen-08.jpg](../../../models/qwen_gaussian_splash/kitchen-08.jpg) · [kitchen-00.jpg](../../../models/qwen_gaussian_splash/kitchen-00.jpg)
+
 ~~~sh
 tianyi/platforms/MUXI_C500/qwen_gaussian_splash/run.sh \
-  --image /outputs/damaged.png /outputs/reference.png \
-  --prompt '高斯泼溅,参考图2的场景图，修复图1的场景图透视并修复空白区域' \
+  --image /workspace/tianyi/models/qwen_gaussian_splash/kitchen-08.jpg \
+          /workspace/tianyi/models/qwen_gaussian_splash/kitchen-00.jpg \
+  --prompt '高斯泼溅，参考图2的场景图，修复图1的场景图透视并修复空白区域。' \
   --seed 42 --output /outputs/restored.png
 ~~~
 

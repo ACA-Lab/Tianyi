@@ -4,10 +4,13 @@ ABot-World generates an action-conditioned video from a reference image and a te
 
 ## Inference
 
-Place the reference image under `outputs/` in the repository root.
+Example input · [path.jpg](../../../models/abot_world_0_5b_lf/path.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/abot_world_0_5b_lf/run.sh --image /outputs/reference.png --prompt 'A camera moves forward along a forest path' --seed 42 --output /outputs/abot.mp4
+bash tianyi/platforms/MLU_590/abot_world_0_5b_lf/run.sh \
+  --image /workspace/tianyi/models/abot_world_0_5b_lf/path.jpg \
+  --prompt 'A stone castle above a rocky hillside' \
+  --seed 42 --output /outputs/abot.mp4
 ```
 
 ## Evaluation

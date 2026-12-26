@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put the image in `outputs/bear.jpg`. The first run downloads the weights from Hugging Face. The initial noise uses the [shared A100 tables](../chronoedit_14b/README.md#inference). T5, the transformer and the VAE run in BF16 on one MLU590. Inactive components move to host memory between stages.
+The first run downloads the weights from Hugging Face. The initial noise uses the [shared A100 tables](../chronoedit_14b/README.md#inference). T5, the transformer and the VAE run in BF16 on one MLU590. Inactive components move to host memory between stages.
+
+Example input · [bear.jpg](../../../models/cogvideox_fun_2b_inp/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/cogvideox_fun_2b_inp/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/cogvideox_fun_2b_inp/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/cogvideox_fun_2b_inp/sample.mp4
 ```
 

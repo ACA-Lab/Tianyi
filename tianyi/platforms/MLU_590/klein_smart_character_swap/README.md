@@ -4,12 +4,15 @@ The Smart Character Swap adapter transfers the identity from a reference face to
 
 ## Inference
 
-Run from the repository root. Accept access to the base model on Hugging Face and set `HF_TOKEN` before the first download. Put both photos in `outputs/` and pass the face crop first and the target scene second.
+Run from the repository root. Accept access to the base model on Hugging Face and set `HF_TOKEN` before the first download.
+
+Example inputs · [avatar.png](../../../models/klein_smart_character_swap/avatar.png) · [mannequin.png](../../../models/klein_smart_character_swap/mannequin.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_smart_character_swap/run.sh \
-  --image /outputs/face.png /outputs/scene.png \
-  --prompt 'Replace the face in image 2 with the identity from image 1. Preserve hair, clothing, pose, lighting and background.' \
+  --image /workspace/tianyi/models/klein_smart_character_swap/avatar.png \
+          /workspace/tianyi/models/klein_smart_character_swap/mannequin.png \
+  --prompt 'Replace the face in the second image with the face from the first image.' \
   --seed 42 --output /outputs/swap.png
 ```
 

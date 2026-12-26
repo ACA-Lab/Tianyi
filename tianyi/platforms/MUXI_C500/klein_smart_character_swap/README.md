@@ -6,10 +6,13 @@ Smart Character Swap takes a face crop and a target photograph, in that order. I
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) and set `HF_TOKEN` to a token with access to [Klein Base 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B). The first run downloads the base and the [Smart Character Swap adapter](https://huggingface.co/nhathoangfoto/Flux.2-Klein-9B-SmartCharacterSwap).
 
+Example inputs · [avatar.png](../../../models/klein_smart_character_swap/avatar.png) · [mannequin.png](../../../models/klein_smart_character_swap/mannequin.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_smart_character_swap/run.sh \
-  --image /assets/face.png /assets/scene.jpg \
-  --prompt "jhuangswap, replace the face and identity of the person in image 2 with the person in image 1; preserve the hair, clothing, pose, lighting and background of image 2. Photorealistic portrait." \
+bash tianyi/platforms/MUXI_C500/klein_smart_character_swap/run.sh \
+  --image /workspace/tianyi/models/klein_smart_character_swap/avatar.png \
+          /workspace/tianyi/models/klein_smart_character_swap/mannequin.png \
+  --prompt 'Replace the face in the second image with the face from the first image.' \
   --seed 42 --output /outputs/swap.png
 ```
 

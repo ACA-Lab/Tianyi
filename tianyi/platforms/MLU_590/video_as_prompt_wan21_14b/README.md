@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save the input image as `outputs/bear.jpg` and run from the repository root. The first run downloads the [weights](https://huggingface.co/ByteDance/Video-As-Prompt-Wan2.1-14B/tree/f0d6ab4750283dc87befcb8d69f2c487c53305df) from Hugging Face and the reference clip from the author's repository.
+The first run downloads the [weights](https://huggingface.co/ByteDance/Video-As-Prompt-Wan2.1-14B/tree/f0d6ab4750283dc87befcb8d69f2c487c53305df) from Hugging Face and the reference clip from the author's repository.
+
+Example input · [bear.jpg](../../../models/video_as_prompt_wan21_14b/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/video_as_prompt_wan21_14b/run.sh \
-    --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/video_as_prompt_wan21_14b/bear.mp4
+  --image /workspace/tianyi/models/video_as_prompt_wan21_14b/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/video_as_prompt_wan21_14b/bear.mp4
 ```
 
 One MLU590 runs the denoiser one transformer block at a time, with weights streamed from host memory. The CPU computes the complex128 rotations and solves the small UniPC systems. The 50-step sampler uses guidance 5 and produces 49 frames at 832 × 480 and 16 fps.

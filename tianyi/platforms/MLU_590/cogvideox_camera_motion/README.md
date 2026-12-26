@@ -8,17 +8,21 @@ uses LoRA scale 1, 50 DDIM steps and guidance 6. Each clip has 81 frames at
 
 ## Inference
 
-Place `car.jpg` in `outputs/` and run from the repository root with the
-[MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The runner downloads
+The runner downloads
 [CogVideoX1.5-5B-I2V](https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V/tree/46c90528707aebbe69066390b4fe7e7d24c9c2a4)
 and the LoRA from Hugging Face. It resizes the image with Lanczos and moves
 layers to MLU590 as needed for BF16 inference. The CPU prepares the rotary
 embeddings and supplies the seeded noise.
 
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [bear.jpg](../../../models/cogvideox_camera_motion/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/cogvideox_camera_motion/run.sh \
-    --image /outputs/car.jpg --prompt 'Camera is moving to the left. A red car on a winding road.' \
-    --seed 42 --output /outputs/car.mp4
+  --image /workspace/tianyi/models/cogvideox_camera_motion/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/car.mp4
 ```
 
 ## Evaluation

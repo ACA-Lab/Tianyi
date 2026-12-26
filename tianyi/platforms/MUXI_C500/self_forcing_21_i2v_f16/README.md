@@ -10,14 +10,16 @@ and the [UMT5 encoder and VAE](https://www.modelscope.cn/models/Comfy-Org/Wan_2.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) from the
-repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node and
-place a reference photo at `outputs/bear.jpg`.
+repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [bear.jpg](../../../models/self_forcing_21_i2v_f16/bear.jpg)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/self_forcing_21_i2v_f16/run.sh \
-    --image /outputs/bear.jpg --prompt 'A bear wades through shallow water' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/self_forcing_21_i2v_f16/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

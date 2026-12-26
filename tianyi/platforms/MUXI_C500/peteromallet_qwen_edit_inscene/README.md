@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and save your input as `outputs/photo.jpg`. The launcher downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) and the adapter weights from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) and the adapter weights from Hugging Face.
+
+Example input · [kitchen-00.jpg](../../../models/peteromallet_qwen_edit_inscene/kitchen-00.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/peteromallet_qwen_edit_inscene/run.sh \
-  --image /outputs/photo.jpg --prompt "Place the subject in a sunlit garden." \
+  --image /workspace/tianyi/models/peteromallet_qwen_edit_inscene/kitchen-00.jpg \
+  --prompt 'Show the kitchen from a closer angle.' \
   --seed 42 --output /outputs/peteromallet_qwen_edit_inscene.png
 ```
 

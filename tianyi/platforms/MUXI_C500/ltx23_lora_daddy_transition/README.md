@@ -6,13 +6,16 @@ decodes video and audio on the CPU. It produces 33 frames at 576 × 320
 and 24 fps.
 
 Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the
-allocated render node. Place a reference image in `outputs/reference.png`.
+allocated render node.
 The first run downloads the model, [text encoder][encoder] and [LoRA][lora]
 from Hugging Face.
 
+Example input · [bear.jpg](../../../models/ltx23_lora_daddy_transition/bear.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/ltx23_lora_daddy_transition/run.sh \
-  --image /outputs/reference.png --prompt 'A bear turns its head toward the river bank.' \
+  --image /workspace/tianyi/models/ltx23_lora_daddy_transition/bear.jpg \
+  --prompt 'A bear turns its head toward the river bank.' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

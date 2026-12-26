@@ -4,11 +4,12 @@
 
 ## Inference
 
-Place the source image at `outputs/input.jpg`. The shared container mounts this directory at `/outputs`.
+Example input · [kitchen-00.jpg](../../../models/qwen_edit_next_scene/kitchen-00.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_next_scene/run.sh \
-  --image /outputs/input.jpg --prompt "Next Scene: The train pulls into the station." \
+  --image /workspace/tianyi/models/qwen_edit_next_scene/kitchen-00.jpg \
+  --prompt 'Add two people preparing breakfast together in the kitchen.' \
   --seed 42 --output /outputs/next.png
 ```
 

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root. The first run downloads `hosoda_mamoru.pth` from Hugging Face.
+The first run downloads `hosoda_mamoru.pth` from Hugging Face.
+
+Example input · [castle.jpg](../../../models/anime_background_gan_hosoda/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/anime_background_gan_hosoda/run.sh \
-    --image /outputs/photo.jpg --output /outputs/hosoda.png
+  --image /workspace/tianyi/models/anime_background_gan_hosoda/castle.jpg \
+  --output /outputs/hosoda.png
 ```
 
 The MLU590 runs the same FP32 generator as [A100](../../../models/anime_background_gan_hosoda/README.md). Images wider or taller than 1,280 pixels are resized with Lanczos, preserving the aspect ratio.

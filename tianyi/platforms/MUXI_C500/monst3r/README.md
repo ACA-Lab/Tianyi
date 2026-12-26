@@ -7,9 +7,12 @@ processing and CroCo's PyTorch RoPE.
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example inputs · [kitchen-00.jpg](../../../models/monst3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/monst3r/kitchen-08.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/monst3r/run.sh \
-  --first /assets/first.png --second /assets/second.png --output /outputs/points.npz
+bash tianyi/platforms/MUXI_C500/monst3r/run.sh \
+  --first /workspace/tianyi/models/monst3r/kitchen-00.jpg \
+  --second /workspace/tianyi/models/monst3r/kitchen-08.jpg --output /outputs/points.npz
 ```
 
 The evaluation passes the same NYUv2 image twice and scores the first point map

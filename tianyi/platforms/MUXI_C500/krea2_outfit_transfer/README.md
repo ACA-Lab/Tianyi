@@ -11,13 +11,16 @@ C500 processes attention heads in four groups to reduce peak memory.
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
 set `MUXI_RENDER_DEVICE` to the assigned render node and export an `HF_TOKEN`
 with access to [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo).
-Place both photos in `outputs/` and run from the repository root.
+
 The launcher downloads the weights and processor on first use.
+
+Example inputs · [avatar-person.jpg](../../../models/krea2_outfit_transfer/avatar-person.jpg) · [example-shirt.png](../../../models/krea2_outfit_transfer/example-shirt.png)
 
 ```bash
 tianyi/platforms/MUXI_C500/krea2_outfit_transfer/run.sh \
-  --image /outputs/person.jpg /outputs/garment.jpg \
-  --prompt 'A full-body fashion photograph of the person in the first reference wearing the outfit from the second reference. transfer the outfit' \
+  --image /workspace/tianyi/models/krea2_outfit_transfer/avatar-person.jpg \
+          /workspace/tianyi/models/krea2_outfit_transfer/example-shirt.png \
+  --prompt 'Dress the person in the reference shirt.' \
   --seed 42 --output /outputs/tryon.png
 ```
 

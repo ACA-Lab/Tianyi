@@ -7,15 +7,17 @@ pins the checkpoint, HunyuanVideo-I2V VAE, LLaVA and CLIP on Hugging Face.
 
 ## Inference
 
-Place an image at `outputs/bear.jpg`. One MLU590 runs the denoising and decoding
+One MLU590 runs the denoising and decoding
 steps. Sequential offload keeps inactive layers in host memory. The sampler
 uses 50 Euler steps, flow shift 7 and guidance 6. It drops the first four of
 49 frames. The runner saves the RGB crop at 576 × 320 and 24 fps.
 
+Example input · [bear.jpg](../../../models/hunyuanworld_voyager/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/hunyuanworld_voyager/run.sh \
-  --image /outputs/bear.jpg --seed 42 \
-  --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/hunyuanworld_voyager/bear.jpg --seed 42 \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --output /outputs/voyager.mp4
 ```
 

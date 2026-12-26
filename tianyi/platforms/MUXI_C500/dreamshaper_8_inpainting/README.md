@@ -11,9 +11,12 @@ Set `MUXI_RENDER_DEVICE` to the allocated card's render node. The shared
 from Hugging Face on the first run. Use the [A100 settings](../../../models/dreamshaper_8_inpainting/config.json)
 with a source image and an editing prompt.
 
+Example input · [castle.jpg](../../../models/dreamshaper_8_inpainting/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/dreamshaper_8_inpainting/run.sh \
-  --image /assets/input.jpg --prompt 'An illustrated forest with a winding path.' \
+bash tianyi/platforms/MUXI_C500/dreamshaper_8_inpainting/run.sh \
+  --image /workspace/tianyi/models/dreamshaper_8_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/dreamshaper_8_inpainting/edited.png
 ```
 

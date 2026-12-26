@@ -10,12 +10,15 @@ For a new cache, run this once on A100 and share `$HF_HOME/tianyi/a100-sincos` w
 python3 -m scripts.build_mlu590_sincos
 ```
 
-Save your photo as `outputs/photo.jpg` in the repository root. The default cards are 0–3. Set `MLU_CARDS` to four card indices in ascending order if you need a different set.
+The default cards are 0–3. Set `MLU_CARDS` to four card indices in ascending order if you need a different set.
+
+Example input · [castle.jpg](../../../models/joyai_image_edit_native/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/joyai_image_edit_native/run.sh \
-    --image /outputs/photo.jpg --prompt "Turn the photo into a pencil sketch." \
-    --seed 42 --output /outputs/sketch.png
+  --image /workspace/tianyi/models/joyai_image_edit_native/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/sketch.png
 ```
 
 ## Evaluation

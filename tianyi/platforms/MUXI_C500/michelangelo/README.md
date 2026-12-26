@@ -4,11 +4,14 @@ Michelangelo reconstructs a 3D mesh from a single image. C500 and A100 use the s
 
 ## Inference
 
-Build the shared C500 image and select a render node. Put the input image in the mounted asset directory. The launcher downloads the pinned model and CLIP weights on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [Model weights](https://huggingface.co/Maikou/Michelangelo/tree/8a69a699a63f6876b2948b2d771f136bb7d5c066) · [CLIP weights](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
+Build the shared C500 image and select a render node. The launcher downloads the pinned model and CLIP weights on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [Model weights](https://huggingface.co/Maikou/Michelangelo/tree/8a69a699a63f6876b2948b2d771f136bb7d5c066) · [CLIP weights](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
+
+Example input · [mug.png](../../../models/michelangelo/mug.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/michelangelo/run.sh \
-  --image /assets/input.png --seed 42 --output /outputs/mesh.ply
+bash tianyi/platforms/MUXI_C500/michelangelo/run.sh \
+  --image /workspace/tianyi/models/michelangelo/mug.png --seed 42 \
+  --output /outputs/mesh.ply
 ```
 
 ## Evaluation

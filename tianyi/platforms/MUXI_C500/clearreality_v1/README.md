@@ -4,9 +4,12 @@ ClearRealityV1 is a SPAN model that upscales RGB images by 4×. Both platforms l
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [portrait.jpg](../../../models/clearreality_v1/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/clearreality_v1/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/clearreality_v1/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 The [Commons portrait benchmark](../../../../evaluation/commons_portraits/README.md) reconstructs 96 portraits from bicubic inputs and scores full-frame RGB PSNR and SSIM. Mean PSNR was 28.0254 dB on C500 and 28.0253 dB on A100.

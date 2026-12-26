@@ -4,11 +4,14 @@ Flat Log Color uses a Qwen Image Edit 2509 adapter to create a low-contrast, des
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/qwen_edit_flat_log_color/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_flat_log_color/run.sh \
-  --image /assets/input.jpg --prompt "Preserve details in the bright sky" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_flat_log_color/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_flat_log_color/castle.jpg \
+  --prompt 'Enhance the colors and preserve the highlights.' \
   --seed 42 --output /outputs/edit.png
 ```
 

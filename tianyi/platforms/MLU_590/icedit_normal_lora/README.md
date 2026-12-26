@@ -8,15 +8,16 @@ runs with BF16 FLUX.1 Fill on one MLU590.
 ## Inference
 
 Accept the [FLUX.1 Fill license](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
-and sign in to Hugging Face before the first download. Build the
-[shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and place a photo in `outputs/`. The launcher uses the A100 settings of
+and sign in to Hugging Face before the first download. Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The launcher uses the A100 settings of
 28 steps and guidance 50. Each component moves to the MLU for its part of the edit.
+
+Example input · [castle.jpg](../../../models/icedit_normal_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/icedit_normal_lora/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the jacket to green.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/icedit_normal_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

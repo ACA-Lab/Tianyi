@@ -4,11 +4,14 @@ This Wan2.1 LoRA animates a portrait to reveal a robotic face. The C500 workflow
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, choose the render node for your card and put a photo in `outputs/portrait.jpg`.
+[Build the shared image](../README.md#setup) from the repository root, choose the render node for your card.
+
+Example input · [bear.jpg](../../../models/remade_robot_face_reveal/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/remade_robot_face_reveal/run.sh \
-  --image /outputs/portrait.jpg --prompt 'A woman reveals a robotic face.' \
+  --image /workspace/tianyi/models/remade_robot_face_reveal/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/reveal.mp4
 ```
 

@@ -2,8 +2,12 @@
 
 UltraSharpV2 is a DAT upscaler for RGB images. Spandrel loads the [4× checkpoint](https://huggingface.co/Kim2091/UltraSharpV2/tree/2d1db39ff692c111da92112d49f833e4ad7035ae) for full-frame FP32 inference in the shared MLU590 image.
 
+Example input · [portrait.jpg](../../../models/ultrasharp_v2/portrait.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/ultrasharp_v2/run.sh --image /outputs/low.png --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/ultrasharp_v2/run.sh \
+  --image /workspace/tianyi/models/ultrasharp_v2/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 ```sh

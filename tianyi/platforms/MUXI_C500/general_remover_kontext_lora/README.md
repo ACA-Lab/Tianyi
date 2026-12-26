@@ -6,12 +6,15 @@ General Remover erases a named object and fills in the background from the surro
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/starsfriday/Kontext-Remover-General-LoRA) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/general_remover_kontext_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/general_remover_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Remove the parked bicycle from the wall.' \
+  --image /workspace/tianyi/models/general_remover_kontext_lora/castle.jpg \
+  --prompt 'Remove the tallest tower from the castle.' \
   --seed 42 --output /outputs/result.png
 ```
 

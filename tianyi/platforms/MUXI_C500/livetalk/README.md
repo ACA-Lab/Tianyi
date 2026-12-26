@@ -5,14 +5,17 @@ prompt. The shared A100 and C500 route uses BF16 and four denoising steps per
 causal block. It writes an 81-frame 512 × 512 MP4 at 16 fps.
 
 Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated card's render node. Put the
-image and WAV file in `outputs/`. The launcher loads the pinned
+and set `MUXI_RENDER_DEVICE` to the allocated card's render node. The launcher loads the pinned
 [LiveTalk weights](https://huggingface.co/GAIR/LiveTalk-1.3B-V0.1/tree/be14ffdf356e73e328db88595ccf62e7e1374b74),
 Wan2.1 and Wav2Vec2 files from Hugging Face.
 
+Example inputs · [portrait.jpg](../../../models/livetalk/portrait.jpg) · [sample-speech.wav](../../../models/livetalk/sample-speech.wav)
+
 ```bash
-tianyi/platforms/MUXI_C500/livetalk/run.sh --image /outputs/reference.png \
-  --audio /outputs/speech.wav --prompt "A person speaks to the camera" \
+tianyi/platforms/MUXI_C500/livetalk/run.sh \
+  --image /workspace/tianyi/models/livetalk/portrait.jpg \
+  --audio /workspace/tianyi/models/livetalk/sample-speech.wav \
+  --prompt 'A person speaks to the camera' \
   --seed 42 --output /outputs/livetalk.mp4
 ```
 

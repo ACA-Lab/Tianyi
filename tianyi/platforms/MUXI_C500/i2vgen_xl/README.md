@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place a source image at `outputs/bear.jpg`. The first run downloads the model from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the model from Hugging Face.
+
+Example input · [bear.jpg](../../../models/i2vgen_xl/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/i2vgen_xl/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/i2vgen_xl/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

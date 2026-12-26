@@ -4,10 +4,13 @@ The Audio Reactive LoRA animates a reference image in time with a fixed audio cl
 
 ## Inference
 
-Place the reference image under `outputs/` in the repository root.
+Example input · [bear.jpg](../../../models/ltx_audio_reactive/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/ltx_audio_reactive/run.sh --image /outputs/reference.jpg --prompt 'A dancer moves across a stage' --seed 42 --output /outputs/ltx-audio.mp4
+bash tianyi/platforms/MLU_590/ltx_audio_reactive/run.sh \
+  --image /workspace/tianyi/models/ltx_audio_reactive/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltx-audio.mp4
 ```
 
 ## Evaluation

@@ -4,10 +4,13 @@
 
 ## Inference
 
-Pass a JSON list of jobs. Each job needs an `image`, an `output` MP4 path and `controls` with 13 rows each for `keyboard` and `mouse`. The keyboard columns are forward, back, left, right, jump and attack. Mouse rows hold vertical and horizontal offsets. Paths under `/outputs` refer to the host output directory.
+Pass a JSON list of jobs. Each job needs an `image`, an `output` MP4 path and `controls` with one row per frame for `keyboard` and `mouse`. The example uses 17 frames. The keyboard columns are forward, back, left, right, jump and attack. Mouse rows hold vertical and horizontal offsets. Paths under `/outputs` refer to the host output directory.
+
+Example inputs · [sample-jobs.json](../../../models/matrix_game/sample-jobs.json) · [road.jpg](../../../models/matrix_game/road.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/matrix_game/run.sh --jobs /outputs/jobs.json
+bash tianyi/platforms/MLU_590/matrix_game/run.sh \
+  --jobs /workspace/tianyi/models/matrix_game/sample-jobs.json
 ```
 
 Each clip is 832 × 480 at 16 fps. The sampler uses 30 reverse Euler steps, shift 15, CFG 6 and embedded guidance 4.5. The initial noise uses seed 42 by default. The VAE samples separately, so frames can vary between runs.

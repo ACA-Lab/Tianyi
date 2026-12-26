@@ -2,12 +2,15 @@
 
 The LTX-2.3 Colorizer adds color to grayscale video while preserving the scene and motion. It takes a grayscale MP4 with an audio track and its first frame as a PNG. Add a silent track for footage without audio. The C500 launcher uses the same workflow and Hugging Face checkpoints as A100. [Colorizer weights][weights]
 
-Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the allocated render node. Put both inputs in the repository's `outputs` directory.
+Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example inputs · [avatar-gray-motion.mp4](../../../models/ltx23_colorizer/avatar-gray-motion.mp4) · [avatar.png](../../../models/ltx23_colorizer/avatar.png)
 
 ~~~sh
 tianyi/platforms/MUXI_C500/ltx23_colorizer/run.sh \
-  --video /outputs/grayscale.mp4 --first-frame /outputs/frame.png \
-  --seed 42 --output /outputs/colorized.mp4
+  --video /workspace/tianyi/models/ltx23_colorizer/avatar-gray-motion.mp4 \
+  --first-frame /workspace/tianyi/models/ltx23_colorizer/avatar.png --seed 42 \
+  --output /outputs/colorized.mp4
 ~~~
 
 The [DAVIS evaluation][evaluation] generates 100 grayscale clips of 17 frames each and computes RGB PSNR, SSIM and temporal color consistency on the resulting clips.

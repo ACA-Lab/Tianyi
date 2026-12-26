@@ -4,11 +4,14 @@
 
 ## Inference
 
-Run from the repository root with a reference image in `outputs/`. The first run downloads the [video checkpoint](https://huggingface.co/Kijai/WanVideo_comfy/tree/8260d429d19fd7a72304cad059160b95d843913f/Bindweave) and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) from Hugging Face and the Wan components from ModelScope.
+The first run downloads the [video checkpoint](https://huggingface.co/Kijai/WanVideo_comfy/tree/8260d429d19fd7a72304cad059160b95d843913f/Bindweave) and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) from Hugging Face and the Wan components from ModelScope.
+
+Example input · [kitchen-00.jpg](../../../models/bindweave/kitchen-00.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/bindweave/run.sh \
-  --image /outputs/source.jpg --prompt 'A red toy car rolls forward' \
+  --image /workspace/tianyi/models/bindweave/kitchen-00.jpg \
+  --prompt 'A yellow toy bulldozer rolls forward' \
   --seed 42 --output /outputs/bindweave.mp4
 ```
 

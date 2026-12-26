@@ -8,14 +8,16 @@ It uses eight Euler ancestral steps at guidance 1.
 
 ## Inference
 
-From the repository root, set `MUXI_RENDER_DEVICE` to the assigned render
-node and place a reference image at `outputs/bear.jpg`.
+From the repository root and set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [bear.jpg](../../../models/ltxv_097_distilled_q4_k_m/bear.jpg)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/ltxv_097_distilled_q4_k_m/run.sh \
-    --image /outputs/bear.jpg --prompt "A brown bear in the water" \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/ltxv_097_distilled_q4_k_m/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

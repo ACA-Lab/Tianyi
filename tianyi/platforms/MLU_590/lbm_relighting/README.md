@@ -5,11 +5,12 @@ uses the background of a composite image to relight its foreground. It accepts
 an image and runs one BF16 sampling step at the author's aspect bucket. The
 runner downloads the checkpoint and its pinned SDXL VAE and scheduler.
 
-Put the composite image in the directory mounted as `/outputs`.
+Example input · [composite.jpg](../../../models/lbm_relighting/composite.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/lbm_relighting/run.sh \
-  --image /outputs/composite.jpg --seed 42 --output /outputs/relit.png
+  --image /workspace/tianyi/models/lbm_relighting/composite.jpg --seed 42 \
+  --output /outputs/relit.png
 ```
 
 ImgEdit runs on 50 original images. The Judge receives the edit instruction

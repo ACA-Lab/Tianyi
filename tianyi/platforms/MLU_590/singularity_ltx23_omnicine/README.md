@@ -7,15 +7,19 @@ Eight Euler ancestral CFG++ steps at CFG 1 produce 33 frames at 512 × 896 and 2
 
 ## Inference
 
-Place `reference.jpg` in `outputs/` and run from the repository root with the
-[MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The runner downloads
+The runner downloads
 the checkpoint, LoRA and Gemma encoder from Hugging Face. It unloads the denoiser
 before decoding the video in tiles on MLU590.
 
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [bear.jpg](../../../models/singularity_ltx23_omnicine/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/singularity_ltx23_omnicine/run.sh \
-    --image /outputs/reference.jpg --prompt 'a bear in the water' --seed 42 \
-    --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/singularity_ltx23_omnicine/bear.jpg \
+  --prompt 'a bear in the water' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

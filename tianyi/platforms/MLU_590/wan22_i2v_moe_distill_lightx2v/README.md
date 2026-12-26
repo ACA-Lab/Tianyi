@@ -6,10 +6,13 @@
 
 Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once per cache. The first run downloads both experts, the text encoder, tokenizer and VAE from Hugging Face. The MLU processes one transformer block at a time in BF16 and keeps the VAE on the card.
 
+Example input · [bear.jpg](../../../models/wan22_i2v_moe_distill_lightx2v/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/wan22_i2v_moe_distill_lightx2v/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/wan22_i2v_moe_distill_lightx2v/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

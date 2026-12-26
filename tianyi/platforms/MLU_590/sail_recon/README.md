@@ -6,8 +6,13 @@ the author's key-value cache and BF16 autocast, with FP32 pose decoding.
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/sail_recon/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/sail_recon/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/sail_recon/run.sh --images /outputs/view1.jpg /outputs/view2.jpg --output /outputs/poses.npz
+bash tianyi/platforms/MLU_590/sail_recon/run.sh \
+  --images /workspace/tianyi/models/sail_recon/kitchen-00.jpg \
+           /workspace/tianyi/models/sail_recon/kitchen-08.jpg \
+  --output /outputs/poses.npz
 ```
 
 The saved NPZ contains the predicted poses in input order.

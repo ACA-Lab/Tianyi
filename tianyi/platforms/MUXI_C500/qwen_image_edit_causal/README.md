@@ -7,12 +7,15 @@ uses block-causal attention to edit a photo in four sampling steps.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the [causal weights](https://huggingface.co/lightx2v/Qwen-Image-Edit-Causal)
+The first run downloads the [causal weights](https://huggingface.co/lightx2v/Qwen-Image-Edit-Causal)
 and the [tokenizer](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit_causal/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_image_edit_causal/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the wooden tabletop to white marble.' \
+  --image /workspace/tianyi/models/qwen_image_edit_causal/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

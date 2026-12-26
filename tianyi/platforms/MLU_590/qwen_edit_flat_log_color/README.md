@@ -2,11 +2,12 @@
 
 The Flat Log Color LoRA lowers contrast and saturation to leave room for color grading. The launcher downloads the pinned Qwen Image Edit 2509 base and LoRA from Hugging Face. It resizes the RGB input to 512 × 512 and adds the author's `flatcolor` instruction before running the 12-step edit at true CFG 4. [Model card](https://huggingface.co/tlennon-ie/QwenEdit2509-FlatLogColor)
 
-Put the source image in `outputs` and run from the repository root with the shared MLU590 image.
+Example input · [castle.jpg](../../../models/qwen_edit_flat_log_color/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_flat_log_color/run.sh \
-  --image /outputs/input.jpg --prompt "Keep the original composition." \
+  --image /workspace/tianyi/models/qwen_edit_flat_log_color/castle.jpg \
+  --prompt 'Enhance the colors and preserve the highlights.' \
   --output /outputs/flat.png
 ```
 

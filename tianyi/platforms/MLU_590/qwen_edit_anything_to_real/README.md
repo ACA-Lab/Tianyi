@@ -4,11 +4,12 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`. The launcher maps `outputs/` to `/outputs` in the container.
+Example input · [avatar.png](../../../models/qwen_edit_anything_to_real/avatar.png)
 
 ~~~sh
 tianyi/platforms/MLU_590/qwen_edit_anything_to_real/run.sh \
-  --image /outputs/input.jpg --prompt "Make this look like a photograph" \
+  --image /workspace/tianyi/models/qwen_edit_anything_to_real/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --seed 42 --output /outputs/edit.png
 ~~~
 

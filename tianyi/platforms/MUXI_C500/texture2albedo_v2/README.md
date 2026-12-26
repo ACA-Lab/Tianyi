@@ -6,9 +6,12 @@ Texture2Albedo v2 edits a texture to show its base color without lighting or ref
 
 Build the shared image, set `MUXI_RENDER_DEVICE` to your C500 render node, and provide `HF_TOKEN` with read access to the model. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [warm-studio.jpg](../../../models/texture2albedo_v2/warm-studio.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/texture2albedo_v2/run.sh \
-  --image /assets/input.jpg --prompt "Remove shading and reflections while preserving the material colors" \
+bash tianyi/platforms/MUXI_C500/texture2albedo_v2/run.sh \
+  --image /workspace/tianyi/models/texture2albedo_v2/warm-studio.jpg \
+  --prompt 'Remove shadows and recover the surface colors.' \
   --seed 42 --output /outputs/albedo.png
 ```
 

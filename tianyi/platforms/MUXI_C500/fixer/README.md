@@ -11,9 +11,12 @@ Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card.
 The model downloads its checkpoints on first use.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [render.jpg](../../../models/fixer/render.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/fixer/run.sh \
-  --image /outputs/render.png --seed 42 --output /outputs/fixed.png
+  --image /workspace/tianyi/models/fixer/render.jpg --seed 42 \
+  --output /outputs/fixed.png
 ```
 
 ## Evaluation

@@ -13,9 +13,12 @@ to put `a100-trig.npz` and `ctm/` in `outputs/`. Inference uses the first
 table for the VAE and diffusion noise. The launcher downloads the weights
 from Hugging Face.
 
+Example input · [castle.jpg](../../../models/eimis_anime_diffusion_img2img/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/eimis_anime_diffusion_img2img/run.sh \
-  --image /outputs/landscape.jpg --prompt 'Turn this landscape into an anime illustration.' \
+  --image /workspace/tianyi/models/eimis_anime_diffusion_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/anime.png
 ```
 

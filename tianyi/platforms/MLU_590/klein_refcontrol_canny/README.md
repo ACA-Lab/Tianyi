@@ -7,12 +7,12 @@ before the RGB image. It uses the author's `refcontrol` trigger, BF16,
 Hugging Face revisions. Accept the base model license and pass `HF_TOKEN`.
 [Author model card](https://huggingface.co/thedeoxen/refcontrol-FLUX.2-klein-9B-reference-canny-lora)
 
-Put the reference image in `outputs` and run from the repository root with
-the shared MLU590 image.
+Example input · [castle.jpg](../../../models/klein_refcontrol_canny/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/klein_refcontrol_canny/run.sh \
-  --image /outputs/input.jpg --prompt "Change the background to a rainy street." \
+  --image /workspace/tianyi/models/klein_refcontrol_canny/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

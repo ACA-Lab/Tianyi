@@ -11,9 +11,12 @@ Set `MUXI_RENDER_DEVICE` to the allocated card's render node. The shared
 `tianyi:muxic500` image downloads the FP16 [ControlNet v2][control] and
 [SDXL base][base] weights from Hugging Face on the first run.
 
+Example input · [castle.jpg](../../../models/dreamer_sdxl_controlnet_inpaint/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/run.sh \
-  --image /assets/input.jpg --prompt 'Make the scene look like a watercolor.' \
+bash tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/run.sh \
+  --image /workspace/tianyi/models/dreamer_sdxl_controlnet_inpaint/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/dreamer_sdxl_controlnet_inpaint/edit.png
 ```
 

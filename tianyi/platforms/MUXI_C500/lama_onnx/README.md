@@ -4,12 +4,14 @@ LaMa repairs a masked region in a 512×512 image. The launcher downloads the FP3
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and put the crop and mask in the same input directory.
+Follow the [C500 setup](../README.md#setup).
+
+Example inputs · [crop.png](../../../models/lama_onnx/crop.png) · [mask.png](../../../models/lama_onnx/mask.png)
 
 ```sh
-export TIANYI_ASSET_DIR=/path/to/inputs
 bash tianyi/platforms/MUXI_C500/lama_onnx/run.sh \
-  --image /assets/crop.png --mask /assets/mask.png --output /outputs/repaired.png
+  --image /workspace/tianyi/models/lama_onnx/crop.png \
+  --mask /workspace/tianyi/models/lama_onnx/mask.png --output /outputs/repaired.png
 ```
 
 ## Evaluation

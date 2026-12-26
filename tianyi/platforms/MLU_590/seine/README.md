@@ -4,14 +4,18 @@
 prompt. The first frame conditions the other 15 frames. The FP16 sampler runs
 250 DDPM steps with guidance 8 and saves a 560 × 240 video at 8 fps.
 
-Put an image at `outputs/input.jpg` and run from the repository root with the
-[shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 The first run downloads [SEINE](https://huggingface.co/Vchitect/SEINE)
 and [Stable Diffusion 1.4](https://huggingface.co/CompVis/stable-diffusion-v1-4).
 
+Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [bear.jpg](../../../models/seine/bear.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/seine/run.sh --image /outputs/input.jpg \
-    --prompt "A bear walks through shallow water" --seed 42 --output /outputs/generated.mp4
+bash tianyi/platforms/MLU_590/seine/run.sh \
+  --image /workspace/tianyi/models/seine/bear.jpg \
+  --prompt 'A bear walks through shallow water' \
+  --seed 42 --output /outputs/generated.mp4
 ```
 
 [VBench-I2V](../../../../evaluation/vbench_i2v/README.md) downloads the 15

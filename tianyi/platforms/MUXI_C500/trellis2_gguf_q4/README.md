@@ -8,12 +8,15 @@ It shares the [A100 runner](../../../models/trellis2_gguf_q4/infer.py),
 ## Inference
 
 Set `MUXI_RENDER_DEVICE` to the assigned render node and use the shared C500
-image. Put the input image at `outputs/input.png`. The first run downloads
+image. The first run downloads
 the [Q4 weights](https://huggingface.co/ilintar/trellis2-gguf/tree/a57397bd3d351599d9729fc144b3f87c3f87d65b/q4).
+
+Example input · [mug.png](../../../models/trellis2_gguf_q4/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/trellis2_gguf_q4/run.sh \
-  --image /outputs/input.png --output /outputs/trellis2_q4.glb
+  --image /workspace/tianyi/models/trellis2_gguf_q4/mug.png \
+  --output /outputs/trellis2_q4.glb
 ```
 
 ## Evaluation

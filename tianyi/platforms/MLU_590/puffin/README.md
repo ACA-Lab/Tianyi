@@ -7,10 +7,11 @@ RADIO and Qwen files from Hugging Face.
 
 ## Inference
 
-Save the source photo as `outputs/source.jpg` in the repository root.
+Example input · [castle.jpg](../../../models/puffin/castle.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/puffin/run.sh --image /outputs/source.jpg --output /outputs/camera.json
+bash tianyi/platforms/MLU_590/puffin/run.sh \
+  --image /workspace/tianyi/models/puffin/castle.jpg --output /outputs/camera.json
 ```
 
 ## Evaluation

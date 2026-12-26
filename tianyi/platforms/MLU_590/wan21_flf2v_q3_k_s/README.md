@@ -9,14 +9,16 @@ and shift 5. The result is a 49-frame portrait clip at 720 × 1280 and 16 fps.
 ## Inference
 
 Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Save a reference image as `outputs/reference.jpg` and run from the repository
-root. The first run downloads the [GGUF checkpoint, UMT5 and Wan VAE](../../../models/wan21_flf2v_q3_k_s/config.json)
+The first run downloads the [GGUF checkpoint, UMT5 and Wan VAE](../../../models/wan21_flf2v_q3_k_s/config.json)
 from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan21_flf2v_q3_k_s/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan21_flf2v_q3_k_s/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/flf2v.mp4
+  --image /workspace/tianyi/models/wan21_flf2v_q3_k_s/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/flf2v.mp4
 ```
 
 ## Evaluation

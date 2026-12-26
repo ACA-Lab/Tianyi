@@ -2,8 +2,13 @@
 
 VIBE uses a Sana editing transformer and a Qwen3-VL text encoder. The BF16 pipeline uses 20 denoising steps, text guidance 4.5 and image guidance 1.2, and returns the edited image at the source resolution. [Checkpoint](https://huggingface.co/iitolstykh/VIBE-Image-Edit/tree/d670fc5220d9806dd95e3d27508aaa66e7415c45)
 
+Example input · [castle.jpg](../../../models/vibe_image_edit/castle.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/vibe_image_edit/run.sh --image /outputs/input.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' --seed 42 --output /outputs/output.png
+bash tianyi/platforms/MLU_590/vibe_image_edit/run.sh \
+  --image /workspace/tianyi/models/vibe_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/output.png
 ```
 
 ```sh

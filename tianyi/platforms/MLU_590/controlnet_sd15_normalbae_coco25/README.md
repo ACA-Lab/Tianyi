@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save an RGB surface normal map from NormalBae as `outputs/normalbae.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 30 UniPC steps and CFG 7.
+
+Example input · [mug-normals.png](../../../models/controlnet_sd15_normalbae_coco25/mug-normals.png)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_sd15_normalbae_coco25/run.sh \
-  --image /outputs/normalbae.png --prompt "a glazed ceramic vase on a wooden table" \
+  --image /workspace/tianyi/models/controlnet_sd15_normalbae_coco25/mug-normals.png \
+  --prompt 'A blue ceramic mug.' \
   --seed 42 --output /outputs/controlnet_sd15_normalbae_coco25/sample.png
 ```
 

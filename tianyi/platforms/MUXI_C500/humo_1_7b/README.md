@@ -5,14 +5,16 @@ text-image-audio pipeline generates 97 frames at 832 × 480 and 25 fps with
 50 UniPC steps and text, image, and audio guidance of 7, 4, and 7.5.
 [Published model](https://huggingface.co/bytedance-research/HuMo/tree/3a4a1610d399a5cbb932d54dc229944029803ff7)
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE`, and place the image and
-audio in the mounted output directory. Omit `--audio` to use the author's
+Use the shared C500 image and set `MUXI_RENDER_DEVICE`. Omit `--audio` to use the author's
 demo clip.
+
+Example input · [input.jpg](../../../models/humo_1_7b/input.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/humo_1_7b/run.sh \
-  --image /outputs/portrait.jpg --audio /outputs/speech.wav \
-  --prompt 'A person speaks to the camera' --seed 42 --output /outputs/humo.mp4
+  --image /workspace/tianyi/models/humo_1_7b/input.jpg \
+  --prompt 'A person looks toward the camera.' \
+  --seed 42 --output /outputs/humo.mp4
 ```
 
 The VBench-I2V evaluator runs the same 15 image and prompt pairs as A100,

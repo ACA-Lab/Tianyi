@@ -4,12 +4,15 @@ Wan2.2 S2V animates a portrait from a speech clip and a text prompt. The shared 
 
 ## Inference
 
-From the repository root, place `portrait.png` and `speech.wav` in `outputs/`. The MLU runner uses two weight offload streams and the native fused kernel for long Wan self-attention.
+The MLU runner uses two weight offload streams and the native fused kernel for long Wan self-attention.
+
+Example inputs · [portrait.jpg](../../../models/wan22_s2v_14b_q6_k/portrait.jpg) · [sample-speech.wav](../../../models/wan22_s2v_14b_q6_k/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan22_s2v_14b_q6_k/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --seed 42 --output /outputs/portrait.mp4
+  --image /workspace/tianyi/models/wan22_s2v_14b_q6_k/portrait.jpg \
+  --audio /workspace/tianyi/models/wan22_s2v_14b_q6_k/sample-speech.wav --seed 42 \
+  --output /outputs/portrait.mp4
 ```
 
 ## Evaluation

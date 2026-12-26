@@ -8,14 +8,16 @@ and 25 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Place a photo
-in `outputs/person.jpg`. The launcher downloads the GGUF model, text
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the GGUF model, text
 encoder and VAE from Hugging Face.
+
+Example input · [person.jpg](../../../models/wan21_humo_17b_q4_k_s/person.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_humo_17b_q4_k_s/run.sh \
-    --image /outputs/person.jpg --prompt "A person walking down the street" \
-    --seed 42 --output /outputs/clip.mp4
+  --image /workspace/tianyi/models/wan21_humo_17b_q4_k_s/person.jpg \
+  --prompt 'A person looks toward the camera.' \
+  --seed 42 --output /outputs/clip.mp4
 ```
 
 ## Evaluation

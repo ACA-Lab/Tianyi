@@ -6,11 +6,12 @@ edit an input image from a text prompt. Inference resizes the image to
 strength 0.75 and guidance 7.5. The runner loads the published safety
 checker with the rest of the pipeline.
 
-Put the input image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/sd15_diffusers_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/sd15_official_img2img/run.sh \
-  --image /outputs/input.jpg --prompt "Paint this scene in watercolor" \
+  --image /workspace/tianyi/models/sd15_diffusers_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

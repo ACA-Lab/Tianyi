@@ -4,9 +4,12 @@ Real-ESRGAN upscales a 128 × 128 RGB patch to 512 × 512. C500 runs Qualcomm's 
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [portrait-128.png](../../../models/qai_realesrgan_general_x4v3/portrait-128.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/qai_realesrgan_general_x4v3/run.sh \
-  --image /outputs/input128.png --output /outputs/upscaled.png
+  --image /workspace/tianyi/models/qai_realesrgan_general_x4v3/portrait-128.png \
+  --output /outputs/upscaled.png
 ```
 
 The [Wikimedia Commons evaluation](../../../../evaluation/commons_portraits/README.md) reconstructs 96 downsampled portraits and reports full-frame RGB PSNR and SSIM.

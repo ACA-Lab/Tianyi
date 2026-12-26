@@ -9,10 +9,13 @@ A100. [Weights and sampling settings](../../../models/qwen_edit_white_to_scene/R
 The input is resized to fit within 768 × 768, preserving its aspect ratio.
 The model renders at 768 × 768 with true CFG 1.
 
+Example input · [mug.png](../../../models/qwen_edit_white_to_scene/mug.png)
+
 ```sh
 MLU_CARD=0 tianyi/platforms/MLU_590/qwen_edit_white_to_scene/run.sh \
-    --image /outputs/input.jpg --prompt 'Place the product on a wooden desk beside a window.' \
-    --seed 42 --output /outputs/scene.png
+  --image /workspace/tianyi/models/qwen_edit_white_to_scene/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
+  --seed 42 --output /outputs/scene.png
 ```
 
 The evaluation uses the 50 ImgEdit fixtures and the slow Judge processor.

@@ -10,9 +10,12 @@ The launcher downloads the pinned checkpoints from Hugging Face. Set
 
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 
+Example input · [bear.jpg](../../../models/ltx23_cinemagraph_lora/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/ltx23_cinemagraph_lora/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx23_cinemagraph_lora/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/clip.mp4
 ```
 

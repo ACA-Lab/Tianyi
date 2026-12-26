@@ -11,9 +11,12 @@ Use the shared [C500 image](../whitebox_cartoonizer/README.md) and set
 fetches [ControlNet][control] and the [pipeline configuration][config] from
 Hugging Face and the [SD 1.5 EMA checkpoint][base] from ModelScope.
 
+Example input · [castle.jpg](../../../models/controlnet_sd15_instructpix2pix/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_instructpix2pix/run.sh \
-  --image /assets/input.jpg --prompt 'Turn the photo into a claymation scene.' \
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_instructpix2pix/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_instructpix2pix/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/controlnet_sd15_instructpix2pix/edit.png
 ```
 

@@ -7,12 +7,15 @@ six directional prompts. Both launchers use the published sanity-testing checkpo
 [Checkpoint](https://huggingface.co/KevinHuang/DreamCube/tree/c322e6db838567ac2fc6586d25c7fd381e7f1885)
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node.
-Supply front-view radial depth as a float32 EXR in meters. Put one prompt per
-line in front, right, back, left, up and down order.
+Supply front-view radial depth as a float32 EXR in meters.
+
+Example inputs · [room-rgb.jpg](../../../models/dreamcube/room-rgb.jpg) · [room-radial.exr](../../../models/dreamcube/room-radial.exr) · [room-prompts.txt](../../../models/dreamcube/room-prompts.txt)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/dreamcube/run.sh \
-  --front /assets/front.jpg --depth /assets/radial.exr --prompts /assets/prompts.txt \
+bash tianyi/platforms/MUXI_C500/dreamcube/run.sh \
+  --front /workspace/tianyi/models/dreamcube/room-rgb.jpg \
+  --depth /workspace/tianyi/models/dreamcube/room-radial.exr \
+  --prompts /workspace/tianyi/models/dreamcube/room-prompts.txt \
   --output /outputs/cubemap.npz
 ```
 

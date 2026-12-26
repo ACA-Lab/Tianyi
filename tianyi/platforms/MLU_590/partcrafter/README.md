@@ -7,11 +7,13 @@ use 1,024 tokens per part, 50 steps, guidance 7 and seed 2239.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and
-[noise tables](../chronoedit_14b/README.md#inference). Save the input as
-`outputs/front.png`. The first run downloads the weights from Hugging Face.
+[noise tables](../chronoedit_14b/README.md#inference). The first run downloads the weights from Hugging Face.
+
+Example input · [mug.png](../../../models/partcrafter/mug.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/partcrafter/run.sh --image /outputs/front.png --output /outputs/object.obj
+bash tianyi/platforms/MLU_590/partcrafter/run.sh \
+  --image /workspace/tianyi/models/partcrafter/mug.png --output /outputs/object.obj
 ```
 
 The combined mesh is saved as `outputs/object.obj` and the three parts in `outputs/object_parts/`.

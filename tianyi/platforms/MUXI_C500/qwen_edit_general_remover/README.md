@@ -4,11 +4,14 @@ General Remover uses a Qwen Image Edit adapter to remove objects described in a 
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/qwen_edit_general_remover/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_general_remover/run.sh \
-  --image /assets/input.jpg --prompt "Remove the trash can by the door" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_general_remover/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_general_remover/castle.jpg \
+  --prompt 'Remove the tallest tower from the castle.' \
   --seed 42 --output /outputs/edit.png
 ```
 

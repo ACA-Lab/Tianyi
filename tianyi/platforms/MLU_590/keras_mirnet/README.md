@@ -8,8 +8,12 @@ TensorFlow nearest-neighbor resize.
 
 ## Inference
 
+Example input · [night-cabin.png](../../../models/keras_mirnet/night-cabin.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/keras_mirnet/run.sh --image /outputs/low.png --output /outputs/enhanced.png
+bash tianyi/platforms/MLU_590/keras_mirnet/run.sh \
+  --image /workspace/tianyi/models/keras_mirnet/night-cabin.png \
+  --output /outputs/enhanced.png
 ```
 
 ## Evaluation

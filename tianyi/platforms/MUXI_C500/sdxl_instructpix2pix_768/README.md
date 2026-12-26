@@ -12,9 +12,12 @@ and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run
 downloads [the checkpoint](https://huggingface.co/diffusers/sdxl-instructpix2pix-768/tree/06653d47f8d22f2c2205a5884d6a24c5e76d2ca7)
 from Hugging Face.
 
+Example input · [castle.jpg](../../../models/sdxl_instructpix2pix_768/castle.jpg)
+
 ```bash
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sdxl_instructpix2pix_768/run.sh \
-  --image /assets/input.jpg --prompt 'Turn the photo into a watercolor painting.' \
+bash tianyi/platforms/MUXI_C500/sdxl_instructpix2pix_768/run.sh \
+  --image /workspace/tianyi/models/sdxl_instructpix2pix_768/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/sdxl_instructpix2pix_768/edit.png
 ```
 

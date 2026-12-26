@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place the image and a mask of the same size in `outputs/`. The first run downloads the [checkpoint](https://huggingface.co/VAST-AI/MIDI-3D) from Hugging Face. Inference uses BF16, 50 rectified flow steps and guidance 7.
+The first run downloads the [checkpoint](https://huggingface.co/VAST-AI/MIDI-3D) from Hugging Face. Inference uses BF16, 50 rectified flow steps and guidance 7.
+
+Example inputs · [mug-instances.png](../../../models/midi_3d/mug-instances.png) · [mug.png](../../../models/midi_3d/mug.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/midi_3d/run.sh \
-    --image /outputs/input.png --mask /outputs/mask.png --seed 44 --output /outputs/scene.glb
+  --image /workspace/tianyi/models/midi_3d/mug.png \
+  --mask /workspace/tianyi/models/midi_3d/mug-instances.png --seed 44 \
+  --output /outputs/scene.glb
 ```
 
 ## Evaluation

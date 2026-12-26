@@ -4,14 +4,17 @@
 a 3D point cloud from one image. This entry uses SAM-H to segment the object
 and Point-E to convert the predicted cloud into a PLY mesh.
 
-Build the shared image and place an input image in `outputs/input.png`.
+Build the shared image.
 The first run downloads the pinned TGS and DINO checkpoints and the
 segmentation and SDF weights.
+
+Example input · [mug.png](../../../models/triplanegaussian/mug.png)
 
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles
 bash tianyi/platforms/MLU_590/triplanegaussian/run.sh \
-  --image /outputs/input.png --output-dir /outputs/triplanegaussian
+  --image /workspace/tianyi/models/triplanegaussian/mug.png \
+  --output-dir /outputs/triplanegaussian
 ```
 
 ```bash

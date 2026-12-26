@@ -8,13 +8,18 @@ motion LoRA, and SparseCtrl weights as A100. The FP16 pipeline generates a
 
 Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
 and set `MUXI_RENDER_DEVICE` to the allocated render
-node. Place three contour PNGs in the mounted output directory. The launcher
+node. The launcher
 downloads the pinned weights on first use.
+
+Example inputs · [avatar-line.png](../../../models/animatediff_sparsectrl_scribble/avatar-line.png) · [avatar-line-mid.png](../../../models/animatediff_sparsectrl_scribble/avatar-line-mid.png) · [avatar-line-end.png](../../../models/animatediff_sparsectrl_scribble/avatar-line-end.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/animatediff_sparsectrl_scribble/run.sh \
-  --scribbles /outputs/start.png /outputs/middle.png /outputs/end.png \
-  --prompt 'A cyclist rides along a mountain trail.' --seed 42 --output /outputs/ride.mp4
+  --scribbles /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line.png \
+              /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line-mid.png \
+              /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line-end.png \
+  --prompt 'A cartoon character waves.' \
+  --seed 42 --output /outputs/ride.mp4
 ```
 
 The DAVIS evaluation rebuilds the contours from public masks and compares the

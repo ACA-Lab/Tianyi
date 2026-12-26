@@ -12,9 +12,12 @@ the [UNet export](https://huggingface.co/stabilityai/stable-video-diffusion-img2
 from Hugging Face and the [framework components](https://modelscope.cn/models/stabilityai/stable-video-diffusion-img2vid-xt-1-1)
 from ModelScope.
 
+Example input · [bench.jpg](../../../models/stable_video_diffusion_xt_tensorrt/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/stable_video_diffusion_xt_tensorrt/run.sh \
-  --image /outputs/source.jpg --seed 42 --output /outputs/svd.mp4
+  --image /workspace/tianyi/models/stable_video_diffusion_xt_tensorrt/bench.jpg \
+  --seed 42 --output /outputs/svd.mp4
 ```
 
 The [A100 configuration](../../../models/stable_video_diffusion_xt_tensorrt/config.json)

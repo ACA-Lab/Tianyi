@@ -8,11 +8,14 @@ the RGB source to a 512 × 512 square before sampling.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/nextstep_1_large_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/nextstep_1_large_edit/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the season to winter.' \
+  --image /workspace/tianyi/models/nextstep_1_large_edit/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
   --seed 42 --output /outputs/result.png
 ```
 

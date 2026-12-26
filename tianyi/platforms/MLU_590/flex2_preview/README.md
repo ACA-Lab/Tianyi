@@ -8,14 +8,17 @@ RMBG runs on the CPU. Flex.2 runs on the MLU in BF16.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Put `castle.jpg` in the repository’s `outputs` directory.
+
 The [A100 inpainting workflow](../../../models/flex2_preview_inpaint/workflow.json)
 uses 50 Euler steps at 1024 × 1024, guidance 3.5 and sampler CFG 1.
 
+Example input · [castle.jpg](../../../models/flex2_preview_inpaint/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/flex2_preview/run.sh \
-    --image /outputs/castle.jpg \
-    --prompt 'Transfer the image into a claymation style.' --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/flex2_preview_inpaint/castle.jpg \
+  --prompt 'Transfer the image into a claymation style.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

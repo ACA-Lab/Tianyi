@@ -6,12 +6,15 @@ Photo Restore uses a FLUX.1 Kontext adapter to repair scratches and restore colo
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/prithivMLmods/Photo-Restore-i2i) from Hugging Face.
+
+Example input · [bench-blurred.png](../../../models/photo_restore_kontext/bench-blurred.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/photo_restore_kontext/run.sh \
-  --image /outputs/input.jpg --prompt 'Restore the faded colors of this street scene and remove scratches.' \
+  --image /workspace/tianyi/models/photo_restore_kontext/bench-blurred.png \
+  --prompt 'Restore sharp edges and fine details on the bench.' \
   --seed 42 --output /outputs/result.png
 ```
 

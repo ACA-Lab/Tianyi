@@ -4,12 +4,15 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. Place a photo at `outputs/source.jpg`. The first run downloads the [publisher checkpoint](https://huggingface.co/UCSC-VLAA/gpt-image-edit-training/tree/9d4db443c838b0d0fa9e2c61ecc5efa99112a99a) from Hugging Face and [Kontext components](../../../models/kontext_dev/base.json) from ModelScope. Sampling uses 28 steps and guidance 3.5.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the [publisher checkpoint](https://huggingface.co/UCSC-VLAA/gpt-image-edit-training/tree/9d4db443c838b0d0fa9e2c61ecc5efa99112a99a) from Hugging Face and [Kontext components](../../../models/kontext_dev/base.json) from ModelScope. Sampling uses 28 steps and guidance 3.5.
+
+Example input · [source.jpg](../../../models/gpt_image_edit/source.jpg)
 
 ```sh
 MLU_CARDS=0,1,2 bash tianyi/platforms/MLU_590/gpt_image_edit/run.sh \
-    --image /outputs/source.jpg --prompt "Change the umbrella to yellow." \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/gpt_image_edit/source.jpg \
+  --prompt 'Make the sky golden and keep the castle unchanged.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

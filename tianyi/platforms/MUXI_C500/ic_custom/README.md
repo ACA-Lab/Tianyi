@@ -10,9 +10,12 @@ The launcher downloads the checkpoints on first use.
 [Author code](https://github.com/TencentARC/IC-Custom/tree/660fd76463651420633c822ac117df0c9d55a31a) ·
 [IC-Custom weights](https://huggingface.co/TencentARC/IC-Custom/tree/bdf818a39c045bfedacf8d12d97d99a291860ee8)
 
+Example input · [mug.png](../../../models/ic_custom/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ic_custom/run.sh \
-  --image /outputs/reference.jpg --prompt 'Place the object on a wooden table in a sunny room.' \
+  --image /workspace/tianyi/models/ic_custom/mug.png \
+  --prompt 'Place the object on a wooden table in a sunny room.' \
   --seed 42 --output /outputs/custom.png
 ```
 

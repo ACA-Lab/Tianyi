@@ -6,9 +6,12 @@ AuraSR v2 upscales RGB images by 4× using overlapping tiles. It uses the same F
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bench-128.png](../../../models/aura_sr_v2/bench-128.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/aura_sr_v2/run.sh \
-  --image /assets/portrait.png --seed 42 --output /outputs/aura_sr.png
+bash tianyi/platforms/MUXI_C500/aura_sr_v2/run.sh \
+  --image /workspace/tianyi/models/aura_sr_v2/bench-128.png --seed 42 \
+  --output /outputs/aura_sr.png
 ```
 
 ## Evaluation

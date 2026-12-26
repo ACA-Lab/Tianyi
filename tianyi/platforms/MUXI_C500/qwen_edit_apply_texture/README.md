@@ -6,13 +6,14 @@ with adapter weight 1, BF16 inference and sequential CPU offload.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the assigned render node and place a source photo
-in `outputs/castle.jpg`. The first run downloads the base model and adapter.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads the base model and adapter.
+
+Example input · [castle.jpg](../../../models/qwen_edit_apply_texture/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_apply_texture/run.sh \
-  --image /outputs/castle.jpg --prompt 'Apply crochet texture to the castle tower' \
+  --image /workspace/tianyi/models/qwen_edit_apply_texture/castle.jpg \
+  --prompt 'Apply crochet texture to the castle tower' \
   --seed 42 --output /outputs/texture.png
 ```
 

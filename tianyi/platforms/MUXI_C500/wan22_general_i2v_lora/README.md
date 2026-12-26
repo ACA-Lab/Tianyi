@@ -14,9 +14,12 @@ Build the shared C500 image and select the allocated render node. The first
 run downloads the base model and adapters.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/wan22_general_i2v_lora/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_general_i2v_lora/run.sh \
-  --image /outputs/bear.jpg --prompt 'A brown bear catches a fish' \
+  --image /workspace/tianyi/models/wan22_general_i2v_lora/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

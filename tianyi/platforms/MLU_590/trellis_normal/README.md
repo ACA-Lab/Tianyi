@@ -7,11 +7,15 @@ The MLU pipeline uses FlashAttention for dense and sparse layers.
 
 ## Inference
 
-Save the input as `outputs/normal.png`. The first run downloads the Stable-X
+The first run downloads the Stable-X
 checkpoint and Meta's DINOv2 encoder weights.
 
+Example input · [mug-normals.png](../../../models/trellis_normal/mug-normals.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/trellis_normal/run.sh --image /outputs/normal.png --seed 42 --output /outputs/mesh.ply
+bash tianyi/platforms/MLU_590/trellis_normal/run.sh \
+  --image /workspace/tianyi/models/trellis_normal/mug-normals.png --seed 42 \
+  --output /outputs/mesh.ply
 ```
 
 ## Evaluation

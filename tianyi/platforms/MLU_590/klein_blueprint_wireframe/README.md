@@ -6,11 +6,12 @@ edits an RGB reference image with FLUX.2 Klein 9B. It uses the LoRA at scale
 the [base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/tree/92196c8e11f7b6cf2b7493e037d8c5345c559216)
 and export `HF_TOKEN` to download it.
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/klein_blueprint_wireframe/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_blueprint_wireframe/run.sh \
-  --image /outputs/input.jpg --prompt "dvr_wf_style, render this scene as a blueprint" \
+  --image /workspace/tianyi/models/klein_blueprint_wireframe/castle.jpg \
+  --prompt 'dvr_wf_style, render this building as a blueprint.' \
   --seed 42 --output /outputs/blueprint.png
 ```
 

@@ -4,11 +4,15 @@ This ControlNet guides Stable Diffusion 1.5 with a Canny edge map and a caption.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Put a white-on-black edge map in your input directory. The loader downloads ControlNet from Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The loader downloads ControlNet from Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
+
+Example input · [canny.png](../../../models/controlnet_v11p_sd15_canny/canny.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_v11p_sd15_canny/run.sh \
-  --image /assets/edges.png --prompt "A stone bridge over a river" --seed 42 --output /outputs/bridge.png
+bash tianyi/platforms/MUXI_C500/controlnet_v11p_sd15_canny/run.sh \
+  --image /workspace/tianyi/models/controlnet_v11p_sd15_canny/canny.png \
+  --prompt 'A wooden bench in a sunny park.' \
+  --seed 42 --output /outputs/bridge.png
 ```
 
 ## Evaluation

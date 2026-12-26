@@ -17,12 +17,14 @@ bash scripts/run_a100.sh a100-cu124 python3 -m tianyi.platforms.MUXI_C500.pyrami
 ```
 
 Copy `outputs/a100-trig.npz` to the C500 host's `outputs/` directory.
-Place the input image there as `input.png` with a transparent background.
+
+Example input · [mug.png](../../../models/hunyuan3d_21_shape/mug.png)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/hunyuan3d_21_shape/run.sh \
-  --image /outputs/input.png --output /outputs/shape.glb
+  --image /workspace/tianyi/models/hunyuan3d_21_shape/mug.png \
+  --output /outputs/shape.glb
 ```
 
 ## Evaluation

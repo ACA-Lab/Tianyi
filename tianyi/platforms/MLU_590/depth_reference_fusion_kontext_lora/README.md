@@ -7,16 +7,19 @@ CUDA Philox.
 
 ## Inference
 
-Place a source image at `outputs/photo.png`. Run from the repository root
+Run from the repository root
 to fetch [Kontext dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 and the [LoRA](https://huggingface.co/thedeoxen/FLUX.1-Kontext-dev-reference-depth-fusion-LORA/tree/aae28c900c9b1566a944253f054990b5fbb1e64f).
 The [A100 configuration](../../../models/depth_reference_fusion_kontext_lora/config.json)
 uses 28 steps, guidance 2.5 and automatic resizing up to 1,048,576 pixels.
 
+Example input · [castle.jpg](../../../models/depth_reference_fusion_kontext_lora/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/depth_reference_fusion_kontext_lora/run.sh \
-    --image /outputs/photo.png --prompt 'Change the scene to a winter morning.' \
-    --seed 42 --output /outputs/depth_reference_fusion_kontext_lora/winter.png
+  --image /workspace/tianyi/models/depth_reference_fusion_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/depth_reference_fusion_kontext_lora/winter.png
 ```
 
 ## Evaluation

@@ -6,13 +6,14 @@ and the [two Seko V1 LoRAs](https://huggingface.co/lightx2v/Wan2.2-Lightning/tre
 Both platforms use BF16, guidance 1, shift 5 and the same 720p pixel budget.
 Each clip contains 81 frames at 16 fps.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and place the
-reference image in `outputs/reference.jpg`. Run from the repository root.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root.
+
+Example input · [bear.jpg](../../../models/wan22_i2v_seko_v1/bear.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/wan22_i2v_seko_v1/run.sh \
-  --image /outputs/reference.jpg --prompt 'A brown bear catches a fish' \
+  --image /workspace/tianyi/models/wan22_i2v_seko_v1/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/seko-v1.mp4
 ```
 

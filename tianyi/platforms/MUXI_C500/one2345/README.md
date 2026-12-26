@@ -4,11 +4,12 @@
 
 ## Inference
 
-Place the photo at `inputs/object.png` and run the shared C500 image from the repository root.
+Example input · [mug.png](../../../models/one2345/mug.png)
 
 ~~~sh
-TIANYI_ASSET_DIR="$PWD/inputs" bash tianyi/platforms/MUXI_C500/one2345/run.sh \
-  --image /assets/object.png --seed 42 --output-dir /outputs/one2345
+bash tianyi/platforms/MUXI_C500/one2345/run.sh \
+  --image /workspace/tianyi/models/one2345/mug.png --seed 42 \
+  --output-dir /outputs/one2345
 ~~~
 
 Zero123-XL generates eight principal views in 75 DDIM steps and 32 auxiliary views in 50 steps. Both stages use guidance 3. SparseNeuS exports `outputs/one2345/mesh.ply` at grid resolution 128.

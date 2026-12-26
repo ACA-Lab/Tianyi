@@ -7,14 +7,15 @@ loads the transformer, text encoder and VAE in BF16.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place the source photo
-in `outputs/room.jpg`. The runner resizes the source to 768 × 512 with
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The runner resizes the source to 768 × 512 with
 Lanczos and saves the final frame.
+
+Example input · [castle.jpg](../../../models/chronoedit_14b/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/chronoedit_14b/run.sh \
-  --image /outputs/room.jpg --prompt "Paint the walls pale green." \
+  --image /workspace/tianyi/models/chronoedit_14b/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

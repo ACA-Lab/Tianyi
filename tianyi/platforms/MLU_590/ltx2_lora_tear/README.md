@@ -10,13 +10,16 @@ produce 65 frames at 512 × 512 and 24 fps.
 ## Inference
 
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Place a reference image at `outputs/cube.jpg`. The runner downloads the weights
+The runner downloads the weights
 from Hugging Face. The denoiser runs on MLU590 in BF16 and the VAE runs on CPU.
+
+Example input · [bear.jpg](../../../models/ltx2_lora_tear/bear.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/ltx2_lora_tear/run.sh \
-    --image /outputs/cube.jpg --prompt 'TEAR A rubber cube stretches and gets torn' \
-    --seed 42 --output /outputs/tear.mp4
+  --image /workspace/tianyi/models/ltx2_lora_tear/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/tear.mp4
 ```
 
 ## Evaluation

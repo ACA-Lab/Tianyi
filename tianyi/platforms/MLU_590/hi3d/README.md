@@ -7,13 +7,16 @@ frames at 1024 × 1024. Each stage uses 25 Euler EDM steps.
 
 ## Inference
 
-Save the input as `outputs/object.png`. Set `--elevation` to the camera
+Set `--elevation` to the camera
 elevation in degrees. The first run downloads the two stages and their
 encoders from [Hugging Face](https://huggingface.co/hbyang/Hi3D) and
 [U2NET](https://github.com/danielgatis/rembg/releases/tag/v0.0.0) from rembg.
 
+Example input · [mug.png](../../../models/hi3d/mug.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/hi3d/run.sh --image /outputs/object.png \
+bash tianyi/platforms/MLU_590/hi3d/run.sh \
+  --image /workspace/tianyi/models/hi3d/mug.png \
   --elevation 5 --seed 42 --output-dir /outputs/hi3d
 ```
 

@@ -6,11 +6,12 @@ ancestral CFG++ steps and guidance 4. It uses the same denoiser, text
 encoder and VAEs as A100, with E4M3 denoiser weights and BF16 compute.
 [Publisher weights](https://huggingface.co/vantagewithai/LTX2.3-10Eros-Split/tree/965b63224a8e2797a51db756a85ea1d48c8f2fa9)
 
-From the repository root, place the reference image in `outputs`.
+Example input · [bear.jpg](../../../models/ltx_10eros_v1_split/bear.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/ltx_10eros_v1_split/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water' \
+  --image /workspace/tianyi/models/ltx_10eros_v1_split/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/sample.mp4
 ```
 

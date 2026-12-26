@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put an image at `outputs/reference.jpg` and run from the repository root. The [shared image](../../../../dockerfiles/README.md#mlu590-images) downloads the FP8 base model and LoRA from Hugging Face. One card caches up to 32 GiB of unpacked FP16 weights during each clip.
+The [shared image](../../../../dockerfiles/README.md#mlu590-images) downloads the FP8 base model and LoRA from Hugging Face. One card caches up to 32 GiB of unpacked FP16 weights during each clip.
+
+Example input · [bear.jpg](../../../models/remade_deflate/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_deflate/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/remade_deflate/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/deflate.mp4
 ```
 

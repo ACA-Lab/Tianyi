@@ -4,13 +4,14 @@ The [Skin LoRA](https://huggingface.co/tlennon-ie/qwen-edit-skin) enhances skin 
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photo in
-`outputs/person.jpg`. The first run downloads the base weights and adapter.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the base weights and adapter.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_skin/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_skin/run.sh \
-  --image /outputs/person.jpg --prompt 'Keep the lighting soft.' \
+  --image /workspace/tianyi/models/qwen_edit_skin/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
   --seed 42 --output /outputs/result.png
 ```
 

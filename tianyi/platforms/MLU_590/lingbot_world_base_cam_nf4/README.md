@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place the input image in `outputs/source.jpg` and run from the repository root. The first run downloads the packed weights and model code from Hugging Face.
+The first run downloads the packed weights and model code from Hugging Face.
+
+Example input · [bear.jpg](../../../models/lingbot_world_base_cam_nf4/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/lingbot_world_base_cam_nf4/run.sh \
-    --image /outputs/source.jpg --prompt "A bear stands in shallow water" \
-    --output /outputs/result.mp4
+  --image /workspace/tianyi/models/lingbot_world_base_cam_nf4/bear.jpg \
+  --prompt 'A bear stands in shallow water' \
+  --output /outputs/result.mp4
 ```
 
 The clip has 81 frames at 16 fps. The sampler uses 40 UniPC steps, guidance 5 and shift 5. The frame size follows the input aspect ratio within the 480 × 832 pixel budget.

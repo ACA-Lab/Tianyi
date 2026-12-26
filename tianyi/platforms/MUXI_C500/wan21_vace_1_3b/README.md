@@ -8,11 +8,13 @@ as the last. It downloads the checkpoint and example video on first use.
 ## Inference
 
 [Build the shared image and select a card](../README.md#setup).
-Save a reference image as `outputs/bear.jpg` and run from the repository root.
+
+Example input · [bear.jpg](../../../models/wan21_vace_1_3b/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_vace_1_3b/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan21_vace_1_3b/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21_vace_1_3b/sample.mp4
 ```
 

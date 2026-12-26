@@ -11,9 +11,13 @@ HED edge map. The first run downloads ControlNet from Hugging Face,
 then [Stable Diffusion 1.5](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
 and the [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
 
+Example input · [soft-edges.png](../../../models/sd_controlnet_hed_coco25/soft-edges.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd_controlnet_hed_coco25/run.sh \
-  --image /assets/hed.png --prompt "A sailboat near the coast" --seed 42 --output /outputs/hed.png
+bash tianyi/platforms/MUXI_C500/sd_controlnet_hed_coco25/run.sh \
+  --image /workspace/tianyi/models/sd_controlnet_hed_coco25/soft-edges.png \
+  --prompt 'A wooden bench in a sunny park.' \
+  --seed 42 --output /outputs/hed.png
 ```
 
 ## Evaluation

@@ -10,11 +10,14 @@ The launcher enables MACA’s A100-compatible random number generator for infere
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICE` to your assigned render node. The first run downloads the
-weights from Hugging Face. Place `start.jpg` in the directory mounted at `/assets`.
+weights from Hugging Face.
+
+Example input · [start.jpg](../../../models/hunyuan_gamecraft/start.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hunyuan_gamecraft/run.sh \
-  --image /assets/start.jpg --prompt "A quiet museum gallery" \
+bash tianyi/platforms/MUXI_C500/hunyuan_gamecraft/run.sh \
+  --image /workspace/tianyi/models/hunyuan_gamecraft/start.jpg \
+  --prompt 'A kitchen interior' \
   --action left --seed 42 --output /outputs/gallery.mp4
 ```
 

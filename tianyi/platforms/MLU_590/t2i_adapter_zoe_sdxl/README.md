@@ -6,9 +6,13 @@ The [Zoe Depth adapter](https://huggingface.co/TencentARC/t2i-adapter-depth-zoe-
 
 Run from the repository root. The adapter uses FP16, 20 Euler steps, guidance 5.0 and adapter scale 0.8 at 512 × 512.
 
+Example input · [room-depth-control.png](../../../models/t2i_adapter_zoe_sdxl/room-depth-control.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/t2i_adapter_zoe_sdxl/run.sh --image inputs/depth.png \
-    --prompt 'a still life with a glass bottle and a bowl' --seed 42 --output /outputs/scene.png
+bash tianyi/platforms/MLU_590/t2i_adapter_zoe_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_zoe_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
+  --seed 42 --output /outputs/scene.png
 ```
 
 ## Evaluation

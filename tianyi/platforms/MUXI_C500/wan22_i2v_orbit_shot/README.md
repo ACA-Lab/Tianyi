@@ -7,13 +7,14 @@ to the high- and low-noise experts of
 at strength 1. The launcher uses the shared C500 Docker image and downloads
 both checkpoints from Hugging Face on the first run.
 
-Set `MUXI_RENDER_DEVICE` to the allocated render node and place the reference
-image at `outputs/bear.jpg`. Run from the repository root.
+Set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root.
+
+Example input · [bear.jpg](../../../models/wan22_i2v_orbit_shot/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_i2v_orbit_shot/run.sh \
-  --image /outputs/bear.jpg \
-  --prompt 'orbit around a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan22_i2v_orbit_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/orbit-shot.mp4
 ```
 

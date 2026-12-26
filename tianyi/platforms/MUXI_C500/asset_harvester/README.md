@@ -9,16 +9,20 @@ keeping all keys and values available to each query.
 ## Inference
 
 Build the [shared C500 image](../whitebox_cartoonizer/README.md) and select a
-card. Put the object folders and `sample_paths.json` under `outputs/av_objects`
-using [NVIDIA's input format](https://github.com/NVIDIA/asset-harvester/tree/fc581868172b284ca50a1fa70825e73769791713/data_samples/rectified_AV_objects).
+card.
 The first run downloads [Asset Harvester](https://huggingface.co/nvidia/asset-harvester)
 and [C-RADIO](https://huggingface.co/nvidia/C-RADIO) from Hugging Face and
 the [VAE](https://modelscope.cn/models/mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers)
 from ModelScope. The launcher defaults to 30 steps and seed 42 on both platforms.
 
+The example follows [NVIDIA's input format](https://github.com/NVIDIA/asset-harvester/tree/fc581868172b284ca50a1fa70825e73769791713/data_samples/rectified_AV_objects).
+
+Example input · [av-example](../../../models/asset_harvester/av-example/)
+
 ```sh
 TIANYI_OUTPUT_DIR="$PWD/outputs" bash tianyi/platforms/MUXI_C500/asset_harvester/run.sh \
-  --data-root /outputs/av_objects --output-dir /outputs/asset_harvester
+  --data-root /workspace/tianyi/models/asset_harvester/av-example \
+  --output-dir /outputs/asset_harvester
 ```
 
 ## Evaluation

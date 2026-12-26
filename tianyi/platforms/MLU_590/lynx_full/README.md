@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place a portrait at `outputs/portrait.jpg`. Run from the repository root. The launcher downloads model and face recognition weights on the first run.
+Run from the repository root. The launcher downloads model and face recognition weights on the first run.
+
+Example inputs · [sample-request.jsonl](../../../models/lynx_full/sample-request.jsonl) · [portrait.jpg](../../../models/lynx_full/portrait.jpg)
 
 ```bash
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/lynx_full/run.sh \
-  --image /outputs/portrait.jpg --prompt 'A person turns to the camera and smiles' \
-  --seed 42 --output /outputs/lynx.mp4
+  --requests /workspace/tianyi/models/lynx_full/sample-request.jsonl
 ```
 
 The two cards share the transformer. For one MLU590, set `MLU_CARDS=0` to keep inactive blocks in host memory. Both modes use 20 steps and generate 17 frames at 832 × 480 and 16 fps.

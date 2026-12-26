@@ -6,11 +6,15 @@
 
 Use the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and [shared noise tables](../chronoedit_14b/README.md#inference). The first run downloads [CogVideoX](https://huggingface.co/zai-org/CogVideoX-5b-I2V) and the [FlexiAct checkpoints](https://huggingface.co/shiyi0408/FlexiAct) from Hugging Face. Both platforms use the [same revisions and sampling settings](../../../models/flexiact/config.json).
 
-Place the input photo in `outputs/source.jpg`. The prompt describes the subject, and the action checkpoint controls its motion.
+The prompt describes the subject, and the action checkpoint controls its motion.
+
+Example input · [kitchen-00.jpg](../../../models/flexiact/kitchen-00.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/flexiact/run.sh --image /outputs/source.jpg \
-    --prompt 'A red toy car on a table' --seed 42 --output /outputs/rotate.mp4
+bash tianyi/platforms/MLU_590/flexiact/run.sh \
+  --image /workspace/tianyi/models/flexiact/kitchen-00.jpg \
+  --prompt 'A yellow toy bulldozer on a table' \
+  --seed 42 --output /outputs/rotate.mp4
 ```
 
 ## Evaluation

@@ -6,9 +6,13 @@ FASHN VTON dresses a person in a garment from a flat-lay reference. Both platfor
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [avatar-person.jpg](../../../models/fashn_vton_15/avatar-person.jpg) · [example-shirt.png](../../../models/fashn_vton_15/example-shirt.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/fashn_vton_15/run.sh \
-  --image /assets/person.jpg /assets/garment.jpg --seed 42 --output /outputs/tryon.png
+bash tianyi/platforms/MUXI_C500/fashn_vton_15/run.sh \
+  --image /workspace/tianyi/models/fashn_vton_15/avatar-person.jpg \
+          /workspace/tianyi/models/fashn_vton_15/example-shirt.png \
+  --seed 42 --output /outputs/tryon.png
 ```
 
 ## Evaluation

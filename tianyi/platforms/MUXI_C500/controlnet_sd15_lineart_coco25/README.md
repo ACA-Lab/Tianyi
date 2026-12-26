@@ -6,9 +6,13 @@
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Supply a line drawing as the condition. The first run downloads ControlNet from Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
 
+Example input · [drawing.png](../../../models/controlnet_sd15_lineart_coco25/drawing.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_coco25/run.sh \
-  --image /assets/lineart.png --prompt "A lighthouse on a cliff" --seed 42 --output /outputs/lighthouse.png
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_lineart_coco25/drawing.png \
+  --prompt 'A wooden bench in a park in autumn.' \
+  --seed 42 --output /outputs/lighthouse.png
 ```
 
 ## Evaluation

@@ -12,12 +12,15 @@ For a new cache, build the math tables once on A100 and share `$HF_HOME/tianyi/a
 python3 tianyi/platforms/MLU_590/ernie_image_q4_k_m/tables.py
 ```
 
-Save the photo as `outputs/photo.jpg` in the repository root. Keep the prompt short. The encoder accepts up to 128 tokens including the panorama instructions and chat template.
+Keep the prompt short. The encoder accepts up to 128 tokens including the panorama instructions and chat template.
+
+Example input · [kitchen-00.jpg](../../../models/klein_360_erp_outpaint/kitchen-00.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_360_erp_outpaint/run.sh \
-    --image /outputs/photo.jpg --prompt "Extend the beach along the horizon." \
-    --seed 42 --output /outputs/panorama.png
+  --image /workspace/tianyi/models/klein_360_erp_outpaint/kitchen-00.jpg \
+  --prompt 'Extend the kitchen to either side.' \
+  --seed 42 --output /outputs/panorama.png
 ```
 
 ## Evaluation

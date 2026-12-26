@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place the input at `outputs/input.jpg`. The [shared recipe](../../../models/chronoedit_14b_upscaler/config.json) downloads ChronoEdit 14B and the LoRA from Hugging Face. It fuses the adapter at scale 1 and runs 50 UniPC steps with guidance 5.
+The [shared recipe](../../../models/chronoedit_14b_upscaler/config.json) downloads ChronoEdit 14B and the LoRA from Hugging Face. It fuses the adapter at scale 1 and runs 50 UniPC steps with guidance 5.
+
+Example input · [bench-128.png](../../../models/chronoedit_14b_upscaler/bench-128.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/chronoedit_14b_upscaler/run.sh \
-    --image /outputs/input.jpg --prompt "Sharpen the details in the brickwork" \
-    --seed 42 --output /outputs/upscaled.png
+  --image /workspace/tianyi/models/chronoedit_14b_upscaler/bench-128.png \
+  --prompt 'Sharpen the details of the wooden bench.' \
+  --seed 42 --output /outputs/upscaled.png
 ```
 
 ## Evaluation

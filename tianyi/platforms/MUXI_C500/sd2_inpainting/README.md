@@ -4,11 +4,14 @@ Stable Diffusion 2 fills a masked region using a text instruction. This launcher
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/sd2_inpainting/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd2_inpainting/run.sh \
-  --image /assets/input.jpg --prompt "A hillside village in the snow" \
+bash tianyi/platforms/MUXI_C500/sd2_inpainting/run.sh \
+  --image /workspace/tianyi/models/sd2_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/edit.png
 ```
 

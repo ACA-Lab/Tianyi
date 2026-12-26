@@ -4,11 +4,14 @@ UltraShape refines a coarse mesh using a matching RGBA image. Both platforms use
 
 ## Inference
 
-Build the shared C500 image and select a render node. Put the RGBA image and coarse mesh in the host's `outputs` directory. The first run downloads the model and DINOv2 weights. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and select a render node. The first run downloads the model and DINOv2 weights. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example inputs · [cube.glb](../../../models/ultrashape/cube.glb) · [cube-view-0.png](../../../models/ultrashape/cube-view-0.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ultrashape/run.sh \
-  --image /outputs/view.png --coarse /outputs/coarse.glb --output /outputs/refined.glb
+  --image /workspace/tianyi/models/ultrashape/cube-view-0.png \
+  --coarse /workspace/tianyi/models/ultrashape/cube.glb --output /outputs/refined.glb
 ```
 
 ## Evaluation

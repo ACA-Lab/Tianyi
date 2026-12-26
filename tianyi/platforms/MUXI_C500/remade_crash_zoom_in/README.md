@@ -11,9 +11,12 @@ Run from the repository root with the shared C500 image. The launcher
 downloads the pinned model weights and uses the image's FFmpeg to encode
 the generated frames.
 
+Example input · [bear.jpg](../../../models/remade_crash_zoom_in/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/remade_crash_zoom_in/run.sh \
-  --image /assets/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+bash tianyi/platforms/MUXI_C500/remade_crash_zoom_in/run.sh \
+  --image /workspace/tianyi/models/remade_crash_zoom_in/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/crash-zoom.mp4
 ```
 

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and place a photo in `outputs/`. The first run downloads both GGUF files from Hugging Face. The launcher uses a 4,096-token context, at least 1,024 image tokens and greedy decoding with a 512-token limit.
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads both GGUF files from Hugging Face. The launcher uses a 4,096-token context, at least 1,024 image tokens and greedy decoding with a 512-token limit.
+
+Example input · [castle.jpg](../../../models/qwen3_vl_8b_thinking_max_gguf/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen3_vl_8b_thinking_max_gguf/run.sh \
-  --image /outputs/source.jpg --output /outputs/caption.txt
+  --image /workspace/tianyi/models/qwen3_vl_8b_thinking_max_gguf/castle.jpg \
+  --output /outputs/caption.txt
 ```
 
 ## Evaluation

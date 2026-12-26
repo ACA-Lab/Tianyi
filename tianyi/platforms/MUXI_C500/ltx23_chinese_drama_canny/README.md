@@ -9,13 +9,14 @@ strength 0.5. The output has 89 frames at 1280 × 544 and 25 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Place 89 ordered
-1280 × 544 Canny PNGs in `outputs/guides/` and run from the repository root.
+and set `MUXI_RENDER_DEVICE` to the allocated render node.
 The first run downloads the weights from Hugging Face.
+
+Example input · [89 edge maps](../../../models/ltx23_chinese_drama_canny/guides/)
 
 ```sh
 tianyi/platforms/MUXI_C500/ltx23_chinese_drama_canny/run.sh \
-  --guides /outputs/guides --seed 42 \
+  --guides /workspace/tianyi/models/ltx23_chinese_drama_canny/guides --seed 42 \
   --prompt 'A man walks along a stone courtyard in natural light.' \
   --output /outputs/drama.mp4
 ```

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put the source photo in `outputs/`. The BF16 workflow uses eight Euler steps, the simple schedule, CFG 1 and shift 3. For large images, MLU590 splits attention queries into smaller blocks while keeping the full image in view.
+The BF16 workflow uses eight Euler steps, the simple schedule, CFG 1 and shift 3. For large images, MLU590 splits attention queries into smaller blocks while keeping the full image in view.
+
+Example input · [castle.jpg](../../../models/qwen_edit_2509_workflow/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2509_workflow/run.sh \
-  --image /outputs/source.jpg --prompt "Render this scene as a watercolor." \
+  --image /workspace/tianyi/models/qwen_edit_2509_workflow/castle.jpg \
+  --prompt 'Render this scene as a watercolor.' \
   --seed 42 --output /outputs/edited.png
 ```
 

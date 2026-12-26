@@ -6,10 +6,13 @@ MatchingPose edits a portrait to follow the pose of a mannequin. The BF16 pipeli
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [portrait.jpg](../../../models/nhathoang_klein_9b_matching_pose/portrait.jpg) · [mannequin.png](../../../models/nhathoang_klein_9b_matching_pose/mannequin.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/nhathoang_klein_9b_matching_pose/run.sh \
-  --image /assets/portrait.png /assets/mannequin.webp \
-  --prompt "matchingpose9b, make the person in the first reference match the mannequin pose in the second reference, studio lighting" \
+bash tianyi/platforms/MUXI_C500/nhathoang_klein_9b_matching_pose/run.sh \
+  --image /workspace/tianyi/models/nhathoang_klein_9b_matching_pose/portrait.jpg \
+          /workspace/tianyi/models/nhathoang_klein_9b_matching_pose/mannequin.png \
+  --prompt 'matchingpose9b, match the pose of the mannequin in the second image.' \
   --seed 42 --output /outputs/posed.png
 ```
 

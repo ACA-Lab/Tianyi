@@ -4,12 +4,12 @@ Robot Face Reveal is a Wan2.1 I2V 14B LoRA that adds a robot face reveal effect.
 
 ## Inference
 
-From the repository root, put a reference image at `outputs/remade_robot_face_reveal/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_robot_face_reveal/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_robot_face_reveal/run.sh \
-  --image /outputs/remade_robot_face_reveal/reference.jpg \
-  --prompt 'a toy robot tilts its head to reveal a silver face' \
+  --image /workspace/tianyi/models/remade_robot_face_reveal/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_robot_face_reveal/sample.mp4
 ```
 

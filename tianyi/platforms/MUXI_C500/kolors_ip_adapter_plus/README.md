@@ -11,11 +11,12 @@ Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
 and set `MUXI_RENDER_DEVICE` to your card's render node. From the
 repository root, try the author's example portrait.
 
+Example input · [portrait.jpg](../../../models/kolors_ip_adapter_plus/portrait.jpg)
+
 ```sh
-mkdir -p outputs
-curl -fL https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg -o outputs/test_ip.jpg
 bash tianyi/platforms/MUXI_C500/kolors_ip_adapter_plus/run.sh \
-  --image /outputs/test_ip.jpg --prompt 'A portrait in a garden.' \
+  --image /workspace/tianyi/models/kolors_ip_adapter_plus/portrait.jpg \
+  --prompt '穿着黑色T恤衫，上面中文绿色大字写着“可图”' \
   --seed 66 --output /outputs/portrait.png
 ```
 

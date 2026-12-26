@@ -4,10 +4,15 @@
 
 ## Inference
 
-Place your image at `outputs/reference.jpg` and run from the repository root. The first run downloads the [pinned weights](../../../models/skyreels_v2_i2v_540p_q3_k_s/config.json) from Hugging Face.
+The first run downloads the [pinned weights](../../../models/skyreels_v2_i2v_540p_q3_k_s/config.json) from Hugging Face.
+
+Example input · [reference.jpg](../../../models/skyreels_v2_i2v_540p_q3_k_s/reference.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/skyreels_v2_i2v_540p_q3_k_s/run.sh --image /outputs/reference.jpg --prompt "a person swimming in ocean" --seed 42 --output /outputs/skyreels_v2_i2v_540p_q3_k_s/video.mp4
+bash tianyi/platforms/MLU_590/skyreels_v2_i2v_540p_q3_k_s/run.sh \
+  --image /workspace/tianyi/models/skyreels_v2_i2v_540p_q3_k_s/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/skyreels_v2_i2v_540p_q3_k_s/video.mp4
 ```
 
 The 42 Euler steps use CFG 5 and shift 3. The output is an 832 × 480 MP4 with 49 frames at 24 fps.

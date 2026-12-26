@@ -11,12 +11,13 @@ VGGSfM falls back to the prior camera estimate before calling COLMAP again.
 ## Inference
 
 [Build the shared image](../README.md#setup) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Put the input photos in
-`outputs/scene/images/`. Run from the repository root.
+`MUXI_RENDER_DEVICE` to the assigned render node. Run from the repository root.
+
+Example input · [scene](../../../models/vggsfm/scene/)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vggsfm/run.sh \
-  --scene /outputs/scene --output-dir /outputs/vggsfm
+  --scene /workspace/tianyi/models/vggsfm/scene --output-dir /outputs/vggsfm
 ```
 
 The COLMAP reconstruction is in `outputs/vggsfm/sparse/`.

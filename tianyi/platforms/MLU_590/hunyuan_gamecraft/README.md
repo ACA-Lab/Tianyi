@@ -4,10 +4,15 @@
 
 ## Inference
 
-Run from the repository root with the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). Put a starting image at `outputs/start.jpg`. The first run downloads the checkpoint from Hugging Face. The noise generator reads the [shared A100 tables](../../../../scripts/build_mlu590_sincos.py) in `HF_HOME/tianyi/a100-sincos`.
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The first run downloads the checkpoint from Hugging Face. The noise generator reads the [shared A100 tables](../../../../scripts/build_mlu590_sincos.py) in `HF_HOME/tianyi/a100-sincos`.
+
+Example input · [start.jpg](../../../models/hunyuan_gamecraft/start.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/hunyuan_gamecraft/run.sh --image /outputs/start.jpg --prompt "A kitchen interior" --action left --seed 42 --output /outputs/gamecraft.mp4
+bash tianyi/platforms/MLU_590/hunyuan_gamecraft/run.sh \
+  --image /workspace/tianyi/models/hunyuan_gamecraft/start.jpg \
+  --prompt 'A kitchen interior' \
+  --action left --seed 42 --output /outputs/gamecraft.mp4
 ```
 
 Use `W`, `A`, `S` or `D` to move and `left`, `right`, `up` or `down` to turn the camera by 30 degrees.

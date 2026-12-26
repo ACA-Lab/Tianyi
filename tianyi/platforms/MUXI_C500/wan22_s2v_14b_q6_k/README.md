@@ -6,14 +6,15 @@ silent video of 77 frames at 832 × 480 and 16 fps.
 [Model weights](https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/tree/f3e3bb574e18741431bc6ba84892f06286c29328) ·
 [Workflow](../../../models/wan22_s2v_14b_q6_k/workflow.json)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-portrait and speech clip in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example inputs · [portrait.jpg](../../../models/wan22_s2v_14b_q6_k/portrait.jpg) · [sample-speech.wav](../../../models/wan22_s2v_14b_q6_k/sample-speech.wav)
 
 ```sh
 tianyi/platforms/MUXI_C500/wan22_s2v_14b_q6_k/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --seed 42 --output /outputs/portrait.mp4
+  --image /workspace/tianyi/models/wan22_s2v_14b_q6_k/portrait.jpg \
+  --audio /workspace/tianyi/models/wan22_s2v_14b_q6_k/sample-speech.wav --seed 42 \
+  --output /outputs/portrait.mp4
 ```
 
 [SyncNet evaluation](../../../../evaluation/wan_s2v_syncnet/README.md)

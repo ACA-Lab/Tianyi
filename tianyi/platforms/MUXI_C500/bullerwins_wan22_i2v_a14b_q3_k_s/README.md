@@ -6,13 +6,15 @@ per expert, the simple schedule, and guidance 5. The output is an 81-frame
 portrait clip at 480 × 832 and 16 fps.
 [Quantized checkpoints](https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/tree/c95ab6c210a60ff915aa3f7cb0fa07300b0b2f36) · [Workflow](../../../models/bullerwins_wan22_i2v_a14b_q3_k_s/workflow.json)
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render
-node, and place the reference image in the mounted output directory. The
+Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The
 launcher downloads the experts, text encoder, and VAE on first use.
+
+Example input · [bear.jpg](../../../models/bullerwins_wan22_i2v_a14b_q3_k_s/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/bullerwins_wan22_i2v_a14b_q3_k_s/run.sh \
-  --image /outputs/reference.jpg --prompt 'A bear in the water' \
+  --image /workspace/tianyi/models/bullerwins_wan22_i2v_a14b_q3_k_s/bear.jpg \
+  --prompt 'A bear in the water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

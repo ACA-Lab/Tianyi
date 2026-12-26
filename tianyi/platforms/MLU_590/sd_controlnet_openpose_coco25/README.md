@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save an RGB pose map as `outputs/pose.png`. The launcher downloads ControlNet from Hugging Face and the base model and text encoder from ModelScope. It uses the shared [A100 noise tables](../../../../scripts/build_mlu590_sincos.py) for the initial latents. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME`.
+The launcher downloads ControlNet from Hugging Face and the base model and text encoder from ModelScope. It uses the shared [A100 noise tables](../../../../scripts/build_mlu590_sincos.py) for the initial latents. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME`.
+
+Example input · [pose.png](../../../models/sd_controlnet_openpose_coco25/pose.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/sd_controlnet_openpose_coco25/run.sh \
-  --image /outputs/pose.png --prompt 'a dancer on stage' --seed 42 \
-  --output /outputs/dancer.png
+  --image /workspace/tianyi/models/sd_controlnet_openpose_coco25/pose.png \
+  --prompt 'A dancer on stage.' \
+  --seed 42 --output /outputs/dancer.png
 ```
 
 ## Evaluation

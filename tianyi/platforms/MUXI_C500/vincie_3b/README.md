@@ -16,9 +16,12 @@ block run on a host CPU with AVX-512. Follow the
 rotary embeddings. The launcher downloads the
 [weights](https://huggingface.co/ByteDance-Seed/VINCIE-3B/tree/1ebf63de1f0eefbe4555efe34a730fd3ade3d56c).
 
+Example input · [castle.jpg](../../../models/vincie_3b/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/vincie_3b/run.sh \
-  --image /outputs/source.jpg --prompt 'Turn this photo into a clay sculpture.' \
+  --image /workspace/tianyi/models/vincie_3b/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/clay.png
 ```
 

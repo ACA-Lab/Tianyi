@@ -6,11 +6,12 @@ downloads the pinned base and adapter from Hugging Face. It fits the input
 within 512 × 512 and increases contrast before running the BF16 pipeline
 with 20 steps and true CFG 4.
 
-Put the input image in the directory mounted as `/outputs`.
+Example input · [portrait.jpg](../../../models/qwen_edit_light_restoration/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_light_restoration/run.sh \
-  --image /outputs/input.jpg --prompt "Soften the shadows and light the scene evenly" \
+  --image /workspace/tianyi/models/qwen_edit_light_restoration/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
   --seed 42 --output /outputs/relit.png
 ```
 

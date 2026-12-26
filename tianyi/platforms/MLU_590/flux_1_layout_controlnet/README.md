@@ -4,9 +4,13 @@ This ControlNet generates RGB images from semantic layouts and text. The launche
 
 ## Inference
 
+Example input · [room-layout.png](../../../models/flux_1_layout_controlnet/room-layout.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/flux_1_layout_controlnet/run.sh --layout /outputs/layout.jpg \
-    --prompt 'A modern furnished living room.' --seed 42 --output /outputs/living_room.png
+bash tianyi/platforms/MLU_590/flux_1_layout_controlnet/run.sh \
+  --layout /workspace/tianyi/models/flux_1_layout_controlnet/room-layout.png \
+  --prompt 'A modern furnished living room.' \
+  --seed 42 --output /outputs/living_room.png
 ```
 
 The BF16 pipeline generates on MLU590 with sequential CPU offload. The archived settings use 512 × 512, eight steps, guidance 7 and ControlNet strength 0.7.

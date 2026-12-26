@@ -4,12 +4,13 @@ This [SD 1.5 inpainting checkpoint](https://modelscope.cn/models/benjamin-paine/
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/benjamin_paine_sd15_inpainting/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/benjamin_paine_sd15_inpainting/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/inpaint.png
+  --image /workspace/tianyi/models/benjamin_paine_sd15_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/inpaint.png
 ```
 
 The first run downloads the Diffusers files from ModelScope. The pipeline resizes the photo to 512 × 512 and uses 25 DDIM steps with strength 1.0 and guidance 7.5.

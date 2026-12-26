@@ -14,11 +14,13 @@ the base model and LoRA. For a new cache, run
 `python3 -m scripts.build_mlu590_sincos` once on an A100 and copy
 `$HF_HOME/tianyi/a100-sincos` to the MLU cache for matching initial noise.
 
-Place the image in `outputs/input.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/kontext_jpeg_compression_fix/castle.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/kontext_jpeg_compression_fix/run.sh --image /outputs/input.jpg \
-    --prompt 'Preserve the lettering on the sign.' --seed 42 --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/kontext_jpeg_compression_fix/run.sh \
+  --image /workspace/tianyi/models/kontext_jpeg_compression_fix/castle.jpg \
+  --prompt 'Recover fine details in the brickwork.' \
+  --seed 42 --output /outputs/restored.png
 ```
 
 ## Evaluation

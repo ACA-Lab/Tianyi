@@ -6,12 +6,14 @@ sampling, and BF16 VAE decoding. It exports a 720 × 1280 MP4 with 49 frames
 at 16 fps. [Checkpoint](https://huggingface.co/city96/Wan2.1-FLF2V-14B-720P-gguf/tree/0fef557a0a13cbe66000526d2161436e693de93a)
 · [Workflow](../../../models/wan21_flf2v_q3_k_s/workflow.json)
 
-[Build the shared image](../README.md#setup) from the repository root and put the reference
-image in the output directory. The launcher downloads the pinned weights.
+[Build the shared image](../README.md#setup) from the repository root. The launcher downloads the pinned weights.
+
+Example input · [bear.jpg](../../../models/wan21_flf2v_q3_k_s/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_flf2v_q3_k_s/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan21_flf2v_q3_k_s/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21-flf2v.mp4
 ```
 

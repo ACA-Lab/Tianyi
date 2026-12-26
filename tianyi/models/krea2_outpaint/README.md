@@ -7,7 +7,7 @@ Example input · [kitchen-00.jpg](kitchen-00.jpg)
 ```sh
 bash tianyi/models/krea2_outpaint/run.sh \
   --image /workspace/tianyi/models/krea2_outpaint/kitchen-00.jpg \
-  --prompt 'Extend the kitchen to either side.' \
+  --prompt 'Extend the kitchen to the right.' \
   --seed 42 --output /outputs/edited.png
 ```
 

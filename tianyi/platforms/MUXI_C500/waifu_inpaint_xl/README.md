@@ -6,9 +6,12 @@ Waifu-Inpaint-XL edits an image using an SDXL inpainting pipeline. The runner pa
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Accept the model terms on Hugging Face and provide `HF_TOKEN` with read access. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/waifu_inpaint_xl/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/waifu_inpaint_xl/run.sh \
-  --image /assets/input.jpg --prompt "Add cherry blossoms around the window" \
+bash tianyi/platforms/MUXI_C500/waifu_inpaint_xl/run.sh \
+  --image /workspace/tianyi/models/waifu_inpaint_xl/castle.jpg \
+  --prompt 'Give the castle an anime background style.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -9,14 +9,17 @@ It runs 25 FP16 steps at 512 × 512 with PyTorch attention on one C500.
 Build the shared image from the repository root and set `MUXI_RENDER_DEVICE`
 to the assigned card’s render node.
 
-Place the reference image in `outputs/reference.png`. For your own motion,
+For your own motion,
 replace `--author-poses` with `--poses /outputs/poses` and supply numbered
 `frame_0.png`, `frame_1.png`, … pose maps.
+
+Example input · [avatar.png](../../../models/stable_animator/avatar.png)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/stable_animator/run.sh \
-    --image /outputs/reference.png --author-poses --output /outputs/animation.mp4
+  --image /workspace/tianyi/models/stable_animator/avatar.png --author-poses \
+  --output /outputs/animation.mp4
 ```
 
 ## Evaluation

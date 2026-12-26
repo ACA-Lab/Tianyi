@@ -7,15 +7,17 @@ image and prompt together before sampling with Wan2.1.
 
 ## Inference
 
-Follow the [single-card setup](../README.md#setup) and put a reference image
-in `outputs/source.jpg`. The first run downloads the
+Follow the [single-card setup](../README.md#setup). The first run downloads the
 [FP16 checkpoint](https://huggingface.co/Kijai/WanVideo_comfy/blob/8260d429d19fd7a72304cad059160b95d843913f/Bindweave/Wan2_1-I2V-14B-Bindweave_fp16.safetensors)
 and Qwen weights from Hugging Face, and the Wan encoders and VAE from ModelScope.
 
+Example input · [kitchen-00.jpg](../../../models/bindweave/kitchen-00.jpg)
+
 ```bash
 bash tianyi/platforms/MUXI_C500/bindweave/run.sh \
-    --image /outputs/source.jpg --prompt 'A red toy car rolls forward' \
-    --seed 42 --output /outputs/video.mp4
+  --image /workspace/tianyi/models/bindweave/kitchen-00.jpg \
+  --prompt 'A yellow toy bulldozer rolls forward' \
+  --seed 42 --output /outputs/video.mp4
 ```
 
 The shared A100 workflow generates 81 frames at 832 × 480 and 16 fps using

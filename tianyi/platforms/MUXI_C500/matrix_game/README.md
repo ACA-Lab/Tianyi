@@ -4,15 +4,16 @@
 
 ## Inference
 
-From the repository root, [build the shared image](../README.md#setup) and select the render node for your card. The first command after setup downloads the 15 starting images and creates an example job list.
+From the repository root, [build the shared image](../README.md#setup) and select the render node for your card.
+
+Example inputs · [sample-jobs.json](../../../models/matrix_game/sample-jobs.json) · [road.jpg](../../../models/matrix_game/road.jpg)
 
 ~~~sh
-bash scripts/run_muxic500.sh --cpu -m evaluation.matrix_game_idm.evaluate \
-  --prepare --work-dir /outputs/matrix-game
-bash tianyi/platforms/MUXI_C500/matrix_game/run.sh --jobs /outputs/matrix-game/jobs.json
+bash tianyi/platforms/MUXI_C500/matrix_game/run.sh \
+  --jobs /workspace/tianyi/models/matrix_game/sample-jobs.json
 ~~~
 
-Each job gives the image and output paths inside the container, a seed and one pair of control rows per frame. Keyboard columns are forward, back, left, right, jump and attack. Mouse columns are vertical and horizontal offsets. Use 4n + 1 frames. The example writes 13-frame MP4 files to `outputs/matrix-game/generated` at 832 × 480 and 16 fps.
+Each job gives the image and output paths inside the container, a seed and one pair of control rows per frame. Keyboard columns are forward, back, left, right, jump and attack. Mouse columns are vertical and horizontal offsets. Use 4n + 1 frames. The sample job writes a 17-frame clip to `outputs/matrix-game.mp4` at 832 × 480 and 16 fps.
 
 ## Evaluation
 

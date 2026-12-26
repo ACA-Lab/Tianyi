@@ -12,9 +12,12 @@ Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
 set `HF_TOKEN` and select the assigned render node with `MUXI_RENDER_DEVICE`.
 The runner downloads the weights on first use.
 
+Example input · [bench.jpg](../../../models/cosmos_predict2_2b_i2v/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/cosmos_predict2_2b_i2v/run.sh \
-  --image /outputs/reference.jpg --prompt "Camera slowly moves left." \
+  --image /workspace/tianyi/models/cosmos_predict2_2b_i2v/bench.jpg \
+  --prompt 'Camera slowly moves left.' \
   --seed 42 --output /outputs/cosmos.mp4
 ```
 

@@ -6,10 +6,13 @@
 
 Use the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and the [shared noise tables](../chronoedit_14b/README.md#inference). Request access to [FLUX.1 Fill](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev) and [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev) before the first run. The [A100 configuration](../../../models/ic_custom/config.json) pins the Hugging Face weights and the CLIP files on ModelScope.
 
+Example input · [mug.png](../../../models/ic_custom/mug.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/ic_custom/run.sh --image /outputs/reference.jpg \
-    --prompt "Place the object on a wooden table in a sunny room." \
-    --seed 42 --output /outputs/custom.png
+bash tianyi/platforms/MLU_590/ic_custom/run.sh \
+  --image /workspace/tianyi/models/ic_custom/mug.png \
+  --prompt 'Place the object on a wooden table in a sunny room.' \
+  --seed 42 --output /outputs/custom.png
 ```
 
 ## Evaluation

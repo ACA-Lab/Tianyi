@@ -9,13 +9,15 @@ decoding. It generates 33 frames at 576 × 320 and 24 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to your allocated render node. Place 33 RGB pose
-maps in `outputs/poses/`, named `000.png` through `032.png`. Run from the
+and set `MUXI_RENDER_DEVICE` to your allocated render node. Run from the
 repository root. The first run downloads the weights from Hugging Face.
+
+Example input · [pose-guides](../../../models/ltx097_pose_control/pose-guides/)
 
 ```sh
 tianyi/platforms/MUXI_C500/ltx097_pose_control/run.sh \
-  --poses /outputs/poses --prompt 'A dancer twirls in a public plaza.' \
+  --poses /workspace/tianyi/models/ltx097_pose_control/pose-guides \
+  --prompt 'A dancer raises both arms in a public plaza.' \
   --seed 1121 --output /outputs/dance.mp4
 ```
 

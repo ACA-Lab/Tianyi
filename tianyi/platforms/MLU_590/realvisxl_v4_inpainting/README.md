@@ -6,10 +6,13 @@
 
 Run from the repository root in the shared MLU590 image. Diffusers downloads the FP16 weights from Hugging Face. The two VAE samples and the diffusion noise use the [shared A100 tables](../chronoedit_14b/README.md#inference).
 
+Example input · [castle.jpg](../../../models/realvisxl_v4_inpainting/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/realvisxl_v4_inpainting/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn the scene into a clay sculpture.' \
-    --seed 42 --output /outputs/realvisxl_v4_inpainting/clay.png
+  --image /workspace/tianyi/models/realvisxl_v4_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/realvisxl_v4_inpainting/clay.png
 ```
 
 ## Evaluation

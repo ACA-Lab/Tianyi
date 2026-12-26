@@ -6,9 +6,12 @@ Fluffy Kontext gives objects in a reference image a soft, furry texture. It uses
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [avatar.png](../../../models/fluffy_kontext_lora/avatar.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/fluffy_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "keep the original shape and colors" \
+bash tianyi/platforms/MUXI_C500/fluffy_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/fluffy_kontext_lora/avatar.png \
+  --prompt 'Turn the character into a plush toy.' \
   --seed 42 --output /outputs/edited.png
 ```
 

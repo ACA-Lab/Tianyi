@@ -4,10 +4,15 @@
 
 ## Inference
 
-Place the reference image in the mounted output directory. The first run downloads both checkpoints from Hugging Face. The MLU runs the denoiser in BF16 for 10 steps with guidance 3.0. The output has 49 frames at 256 × 256 and 25 fps.
+The first run downloads both checkpoints from Hugging Face. The MLU runs the denoiser in BF16 for 10 steps with guidance 3.0. The output has 49 frames at 256 × 256 and 25 fps.
+
+Example input · [bear.jpg](../../../models/pusa_v1/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/pusa_v1/run.sh --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --seed 42 --output /outputs/pusa.mp4
+bash tianyi/platforms/MLU_590/pusa_v1/run.sh \
+  --image /workspace/tianyi/models/pusa_v1/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/pusa.mp4
 ```
 
 ## Evaluation

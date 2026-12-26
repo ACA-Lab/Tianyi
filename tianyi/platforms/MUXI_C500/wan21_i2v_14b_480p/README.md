@@ -9,13 +9,16 @@ frames.
 ## Inference
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) for one card.
-Save your image as `outputs/bear.jpg`. The first run downloads the checkpoint
+The first run downloads the checkpoint
 specified in the [A100 configuration](../../../models/wan21_i2v_14b_480p/config.json).
 The pipeline uses 50 UniPC steps, guidance 5 and a CPU generator.
 
+Example input · [bear.jpg](../../../models/wan21_i2v_14b_480p/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_i2v_14b_480p/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan21_i2v_14b_480p/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

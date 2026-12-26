@@ -9,12 +9,15 @@ and the [FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix).
 ## Inference
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared
-image and select a card. Put a MiDaS depth map in the input directory.
+image and select a card.
 The first run downloads the weights from Hugging Face.
 
+Example input · [room-depth-control.png](../../../models/diffusers_depth_sdxl/room-depth-control.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/diffusers_depth_sdxl/run.sh \
-  --image /assets/depth.png --prompt 'A cyclist riding along a path' \
+bash tianyi/platforms/MUXI_C500/diffusers_depth_sdxl/run.sh \
+  --image /workspace/tianyi/models/diffusers_depth_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

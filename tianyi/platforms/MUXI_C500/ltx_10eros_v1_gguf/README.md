@@ -7,12 +7,14 @@ guidance 4. The shared workflow writes 33 frames at 576 × 320 and 24 fps.
 · [LTX components](https://huggingface.co/vantagewithai/LTX-2.3-Split/tree/19b5cb852323093735bfe1081a037cdf0ccea71e)
 
 [Build the shared image](../README.md#setup) from the repository root and set the render node for
-your C500. Place the input image in the host output directory
-(`$PWD/outputs` by default). The launcher downloads the published weights.
+your C500. The launcher downloads the published weights.
+
+Example input · [bear.jpg](../../../models/ltx_10eros_v1_gguf/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx_10eros_v1_gguf/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/ltx_10eros_v1_gguf/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/10eros.mp4
 ```
 

@@ -6,10 +6,13 @@
 
 Use the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and [shared noise tables](../chronoedit_14b/README.md#inference). The first run downloads the [seven pinned files](../../../models/sulphur_2_base_gguf_i2v/config.json) from Hugging Face. On MLU the attention layer restores the quantized queries and keys to FP16 before computing attention.
 
+Example input · [bear.jpg](../../../models/sulphur_2_base_gguf_i2v/bear.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/sulphur_2_base_gguf_i2v/run.sh --image /outputs/input.jpg \
-    --prompt 'A bear fishing in a stream' --seed 42 \
-    --output /outputs/sulphur_2_base_gguf_i2v/sample.mp4
+bash tianyi/platforms/MLU_590/sulphur_2_base_gguf_i2v/run.sh \
+  --image /workspace/tianyi/models/sulphur_2_base_gguf_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
+  --seed 42 --output /outputs/sulphur_2_base_gguf_i2v/sample.mp4
 ```
 
 ## Evaluation

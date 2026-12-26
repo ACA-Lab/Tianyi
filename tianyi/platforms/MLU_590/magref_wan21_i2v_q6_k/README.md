@@ -9,15 +9,17 @@ shift 8.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and place the input at `outputs/reference.jpg`. Run from the repository root.
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository root.
 The first run downloads the Q6_K checkpoint, LoRA and encoders from Hugging
 Face. The output is a 17-frame MP4 at 832 × 480 and 16 fps.
 
+Example input · [bear.jpg](../../../models/magref_wan21_i2v_q6_k/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/magref_wan21_i2v_q6_k/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/magref_wan21_i2v_q6_k/sample.mp4
+  --image /workspace/tianyi/models/magref_wan21_i2v_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/magref_wan21_i2v_q6_k/sample.mp4
 ```
 
 ## Evaluation

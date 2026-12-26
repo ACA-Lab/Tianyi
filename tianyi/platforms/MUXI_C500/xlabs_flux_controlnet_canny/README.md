@@ -8,13 +8,16 @@ describes what to draw and the edges preserve the layout of the scene.
 
 Follow the [C500 setup](../README.md#setup) and copy the shared
 [A100 noise table](../pyramid_flow_sd3/README.md#inference) to
-`outputs/a100-trig.npz`. Save a photo as `outputs/reference.jpg`.
+`outputs/a100-trig.npz`.
 The runner downloads the base model from ModelScope and the ControlNet
 weights from Hugging Face.
 
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_canny/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_canny/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_canny/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

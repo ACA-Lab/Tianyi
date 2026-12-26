@@ -8,14 +8,16 @@ Both checkpoints download from Hugging Face on first use.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Put the edge map in
-`outputs/edges.png`. The [A100 pipeline](../../../models/diffusers_canny_sdxl/infer.py)
+`MUXI_RENDER_DEVICE` to the assigned render node. The [A100 pipeline](../../../models/diffusers_canny_sdxl/infer.py)
 runs in FP16 with 20 DPM-Solver multistep iterations, guidance 7.5 and control
 strength 1. It writes a 768 × 576 PNG.
 
+Example input · [edges.png](../../../models/diffusers_canny_sdxl/edges.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/diffusers_canny_sdxl/run.sh \
-  --image /outputs/edges.png --prompt "A cyclist riding along a path" \
+  --image /workspace/tianyi/models/diffusers_canny_sdxl/edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

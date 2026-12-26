@@ -4,12 +4,15 @@
 
 ## Inference
 
-Use the [shared image](../../../../dockerfiles/Dockerfile_MLU590) and the [A100 sine and cosine tables](../../../../scripts/build_mlu590_sincos.py) in the shared Hugging Face cache. The first run downloads the [model and pose detectors](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/tree/cb93a225fbaf1ca100f54e79da8f994995b689b3). Put both inputs under `outputs/`.
+Use the [shared image](../../../../dockerfiles/Dockerfile_MLU590) and the [A100 sine and cosine tables](../../../../scripts/build_mlu590_sincos.py) in the shared Hugging Face cache. The first run downloads the [model and pose detectors](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/tree/cb93a225fbaf1ca100f54e79da8f994995b689b3).
+
+Example inputs · [full-person.jpg](../../../models/wan22_animate/full-person.jpg) · [full-person-motion.mp4](../../../models/wan22_animate/full-person-motion.mp4)
 
 ```sh
 MLU_CARDS=0,1,2,3 bash tianyi/platforms/MLU_590/wan22_animate/run.sh \
-    --image /outputs/reference.png --driver /outputs/driving.mp4 \
-    --output /outputs/animated.mp4
+  --image /workspace/tianyi/models/wan22_animate/full-person.jpg \
+  --driver /workspace/tianyi/models/wan22_animate/full-person-motion.mp4 \
+  --output /outputs/animated.mp4
 ```
 
 ## Evaluation

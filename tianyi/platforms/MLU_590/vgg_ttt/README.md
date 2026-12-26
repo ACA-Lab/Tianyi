@@ -6,8 +6,13 @@ uses the author's checkpoint, BF16 autocast and one test-time update.
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/vgg_ttt/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/vgg_ttt/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/vgg_ttt/run.sh --images /outputs/view1.png /outputs/view2.png --output /outputs/scene.npz
+bash tianyi/platforms/MLU_590/vgg_ttt/run.sh \
+  --images /workspace/tianyi/models/vgg_ttt/kitchen-00.jpg \
+           /workspace/tianyi/models/vgg_ttt/kitchen-08.jpg \
+  --output /outputs/scene.npz
 ```
 
 ## Evaluation

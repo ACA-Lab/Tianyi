@@ -5,13 +5,14 @@ length. C500 and A100 use the same FP32 model and
 [Apple SHARP weights](https://huggingface.co/apple/Sharp/tree/50753d96c1f7ad0bae4184ddfb6aa98bca975f29).
 The command writes the scene as a PLY.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and place the image
-in `outputs/input.png`. From the repository root, run
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. From the repository root, run
+
+Example input · [castle.jpg](../../../models/sharp_coreml_cuda/castle.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/sharp_coreml_cuda/run.sh \
-  --image /outputs/input.png --focal-pixels 1446.165 --output /outputs/scene.ply
+  --image /workspace/tianyi/models/sharp_coreml_cuda/castle.jpg \
+  --focal-pixels 1446.165 --output /outputs/scene.ply
 ```
 
 The [DTU evaluation](../../../../evaluation/sharp_dtu/README.md) uses a

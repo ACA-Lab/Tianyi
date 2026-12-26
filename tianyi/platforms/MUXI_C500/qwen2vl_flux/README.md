@@ -6,9 +6,12 @@ Qwen2VL-Flux uses an image and a text instruction to generate a variation. It us
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your C500 render node. Use an `HF_TOKEN` with read access to the model repository. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/qwen2vl_flux/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen2vl_flux/run.sh \
-  --image /assets/input.jpg --prompt "Render the scene in clay animation style" \
+bash tianyi/platforms/MUXI_C500/qwen2vl_flux/run.sh \
+  --image /workspace/tianyi/models/qwen2vl_flux/castle.jpg \
+  --prompt 'Render the scene in claymation style.' \
   --seed 42 --output /outputs/edited.png
 ```
 

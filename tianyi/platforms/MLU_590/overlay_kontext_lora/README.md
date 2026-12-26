@@ -7,16 +7,18 @@ use 20 FlowMatch Euler steps and guidance 3.5.
 
 ## Inference
 
-Save a photo as `outputs/photo.png` and run from the repository root.
 The first run downloads the [BF16 base](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/files?Revision=5c690de7673c75afa6fa81d0f5f198216f088d33)
 and the [Overlay weights](https://huggingface.co/ilkerzgi/Overlay-Kontext-Dev-LoRA/tree/5007cf5829cea5cad8ab4922633e320c1c2f0500).
 Components move to the MLU as needed. The CPU approximates the initial
 CUDA Philox noise.
 
+Example input · [mug.png](../../../models/overlay_kontext_lora/mug.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/overlay_kontext_lora/run.sh \
-    --image /outputs/photo.png --prompt 'on a wooden desk by the window' \
-    --seed 42 --output /outputs/overlay_kontext_lora/desk.png
+  --image /workspace/tianyi/models/overlay_kontext_lora/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
+  --seed 42 --output /outputs/overlay_kontext_lora/desk.png
 ```
 
 ## Evaluation

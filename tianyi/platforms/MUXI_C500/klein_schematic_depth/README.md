@@ -11,12 +11,14 @@ The pipeline receives the original RGB image and returns a 512 × 512 image.
 
 Follow the [C500 setup](../README.md#setup) for one card. Accept the
 [Klein Base 9B terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B)
-and set `HF_TOKEN` to download the model. Put the input in `outputs/`
-and run from the repository root.
+and set `HF_TOKEN` to download the model.
+
+Example input · [castle.jpg](../../../models/klein_schematic_depth/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_schematic_depth/run.sh \
-  --image /outputs/street.jpg --prompt "Generate a relative depth map." \
+  --image /workspace/tianyi/models/klein_schematic_depth/castle.jpg \
+  --prompt 'Show the depth of the castle and its surroundings.' \
   --seed 42 --output /outputs/depth.png
 ```
 

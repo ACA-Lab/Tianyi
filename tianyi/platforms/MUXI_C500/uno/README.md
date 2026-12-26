@@ -8,16 +8,18 @@ with the rank-512 adapter and CPU offload.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to your card's render node. Save a photo of a
-bench as `outputs/reference.jpg`. The first run downloads the
+and set `MUXI_RENDER_DEVICE` to your card's render node. The first run downloads the
 [UNO adapter](https://huggingface.co/bytedance-research/UNO),
 [T5](https://huggingface.co/google/t5-v1_1-xxl),
 [CLIP](https://huggingface.co/openai/clip-vit-large-patch14) and
 [FLUX.1-dev weights](https://modelscope.cn/models/AI-ModelScope/FLUX.1-dev).
 
+Example input · [bench.jpg](../../../models/uno/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/uno/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/uno/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

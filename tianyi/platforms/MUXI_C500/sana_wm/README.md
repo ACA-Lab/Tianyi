@@ -8,15 +8,17 @@ in FP8 and produces eight frames at 1280 × 704 and 16 fps.
 
 ## Inference
 
-Use the [shared C500 image](../whitebox_cartoonizer/README.md) and put
-`source.jpg` in `outputs/`. The launcher downloads
+Use the [shared C500 image](../whitebox_cartoonizer/README.md). The launcher downloads
 [SANA-WM and its refiner](https://huggingface.co/Efficient-Large-Model/SANA-WM_bidirectional)
 from Hugging Face and [Gemma 2](https://modelscope.cn/models/LLM-Research/gemma-2-2b-it)
 from ModelScope. Gemma 2 encodes the prompt on CPU in BF16.
 
+Example input · [source.jpg](../../../models/sana_wm/source.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/sana_wm/run.sh \
-  --image /outputs/source.jpg --prompt 'The camera moves past a parked car' \
+  --image /workspace/tianyi/models/sana_wm/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/sana-wm.mp4
 ```
 

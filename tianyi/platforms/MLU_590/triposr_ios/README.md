@@ -7,10 +7,11 @@ and scaled to [0, 1]. The extractor uses a 64³ density grid and its 75th percen
 
 ## Inference
 
-Save the object image as `outputs/object.png` in the repository root.
+Example input · [mug.png](../../../models/triposr_ios/mug.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/triposr_ios/run.sh --image /outputs/object.png --output /outputs/mesh.ply
+bash tianyi/platforms/MLU_590/triposr_ios/run.sh \
+  --image /workspace/tianyi/models/triposr_ios/mug.png --output /outputs/mesh.ply
 ```
 
 ## Evaluation

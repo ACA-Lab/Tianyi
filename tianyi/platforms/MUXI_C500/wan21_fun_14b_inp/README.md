@@ -8,12 +8,14 @@ Hugging Face and uses the [A100 configuration](../../../models/wan21_fun_14b_inp
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Save the first
-frame as `outputs/first-frame.jpg`.
+and set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [bear.jpg](../../../models/wan21_fun_14b_inp/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_fun_14b_inp/run.sh \
-  --image /outputs/first-frame.jpg --prompt "a bear catching a fish" \
+  --image /workspace/tianyi/models/wan21_fun_14b_inp/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/sample.mp4
 ```
 

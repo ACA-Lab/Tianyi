@@ -4,12 +4,15 @@ Kolors FaceID Plus generates a portrait from a reference face and a text prompt.
 
 ## Inference
 
-Put `reference.png` under `outputs/` and run from the repository root. The launcher downloads the pinned Kolors base, FaceID Plus adapter, CLIP encoder, and InsightFace weights from Hugging Face.
+The launcher downloads the pinned Kolors base, FaceID Plus adapter, CLIP encoder, and InsightFace weights from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/kolors_faceid_plus/portrait.jpg)
 
 ```bash
 MLU_CARD=0 bash tianyi/platforms/MLU_590/kolors_faceid_plus/run.sh \
-    --image /outputs/reference.png --prompt "Portrait in daylight" \
-    --output /outputs/portrait.png
+  --image /workspace/tianyi/models/kolors_faceid_plus/portrait.jpg \
+  --prompt 'Portrait in daylight' \
+  --output /outputs/portrait.png
 ```
 
 ## Evaluation

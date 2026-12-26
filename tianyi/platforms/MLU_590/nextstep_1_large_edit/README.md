@@ -6,17 +6,18 @@ then generates the edited image as a sequence of continuous visual tokens.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and place
-the source at `outputs/reference.jpg`. The first run downloads the checkpoint
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the checkpoint
 from Hugging Face. The runner center-crops the source to the closest supported
 aspect ratio and adds the image token to the prompt. It generates a 512 × 512
 image in 50 sampling steps using BF16.
 
+Example input · [castle.jpg](../../../models/nextstep_1_large_edit/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/nextstep_1_large_edit/run.sh \
-    --image /outputs/reference.jpg \
-    --prompt 'Transfer the image into a hand-sculpted claymation style.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/nextstep_1_large_edit/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## ImgEdit

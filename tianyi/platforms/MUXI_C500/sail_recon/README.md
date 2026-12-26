@@ -12,9 +12,12 @@ Build the shared C500 image, select the allocated render node and pass the
 images in viewing order. The first run downloads the checkpoint.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [kitchen-00.jpg](../../../models/sail_recon/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/sail_recon/kitchen-08.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/sail_recon/run.sh \
-  --images /outputs/views/00.jpg /outputs/views/01.jpg \
+  --images /workspace/tianyi/models/sail_recon/kitchen-00.jpg \
+           /workspace/tianyi/models/sail_recon/kitchen-08.jpg \
   --output /outputs/poses.npz
 ```
 

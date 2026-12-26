@@ -7,12 +7,13 @@ Set `HF_TOKEN` for the first download and `MUXI_RENDER_DEVICE` for the allocated
 
 ## Generate an image
 
-Place `reference.jpg` in `outputs/` and run from the repository root.
+Example input · [bench.jpg](../../../models/sd35_large_canny/bench.jpg)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/sd35_large_canny/run.sh \
-  --image /outputs/reference.jpg --prompt "a photo of a bench" \
+  --image /workspace/tianyi/models/sd35_large_canny/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

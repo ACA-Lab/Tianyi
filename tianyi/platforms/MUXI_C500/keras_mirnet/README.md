@@ -7,14 +7,16 @@ to load the published TensorFlow SavedModel and process RGB pixels in FP32.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Place a dark
-photograph in `outputs/` and run from the repository root. The first run
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run
 downloads the [SavedModel](https://huggingface.co/keras-io/lowlight-enhance-mirnet)
 from Hugging Face.
 
+Example input · [night-cabin.png](../../../models/keras_mirnet/night-cabin.png)
+
 ```sh
 tianyi/platforms/MUXI_C500/keras_mirnet/run.sh \
-  --image /outputs/dark.jpg --output /outputs/enhanced.png
+  --image /workspace/tianyi/models/keras_mirnet/night-cabin.png \
+  --output /outputs/enhanced.png
 ```
 
 ## Evaluation

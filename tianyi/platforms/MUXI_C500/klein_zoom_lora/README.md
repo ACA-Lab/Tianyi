@@ -4,11 +4,14 @@ The [Zoom adapter](https://huggingface.co/fal/flux-2-klein-4B-zoom-lora) zooms i
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and put a marked photo in `outputs/photo.jpg`. The first run downloads [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and the adapter from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and the adapter from Hugging Face.
+
+Example input · [marked-sign.png](../../../models/klein_zoom_lora/marked-sign.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_zoom_lora/run.sh \
-  --image /outputs/photo.jpg --prompt "Show a close-up of the flower." \
+  --image /workspace/tianyi/models/klein_zoom_lora/marked-sign.png \
+  --prompt 'Zoom in on the red sign.' \
   --seed 42 --output /outputs/klein_zoom_lora.png
 ```
 

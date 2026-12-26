@@ -6,13 +6,16 @@ Kandinsky 2.1 uses a text-conditioned prior and an image decoder to edit a sourc
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the
+The first run downloads the
 [Kandinsky prior](https://huggingface.co/kandinsky-community/kandinsky-2-1-prior/tree/b726af62d69111bbf62b5d71bb9d90d9867fbce4) and
 [decoder](https://huggingface.co/kandinsky-community/kandinsky-2-1/tree/04b366659663bf60deacb96fd3e38f1cb39a3be4) from Hugging Face.
 
+Example input · [castle.jpg](../../../models/kandinsky_2_1_img2img/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/kandinsky_2_1_img2img/run.sh \
-  --image /outputs/input.jpg --prompt 'Turn this scene into an oil painting.' \
+  --image /workspace/tianyi/models/kandinsky_2_1_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

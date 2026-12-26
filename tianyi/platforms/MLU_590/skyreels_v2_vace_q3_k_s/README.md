@@ -7,15 +7,17 @@ is an H.264 MP4 with 49 frames at 832 × 480 and 16 fps.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and put the reference image in `outputs/reference.jpg`. Run from the repository
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository
 root. The first run downloads the [Q3_K_S weights](https://huggingface.co/QuantStack/SkyReels-V2-T2V-14B-720P-VACE-GGUF/tree/48b23f98a5cafb33660862e127e736f7b99372a7),
 UMT5 and the Wan VAE from Hugging Face.
 
+Example input · [bear.jpg](../../../models/skyreels_v2_vace_q3_k_s/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/skyreels_v2_vace_q3_k_s/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/skyreels_v2_vace_q3_k_s/sample.mp4
+  --image /workspace/tianyi/models/skyreels_v2_vace_q3_k_s/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/skyreels_v2_vace_q3_k_s/sample.mp4
 ```
 
 ## Evaluation

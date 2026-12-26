@@ -15,9 +15,12 @@ and the [InStyle adapter](https://huggingface.co/peteromallet/Qwen-Image-Edit-In
 Choose a source at least 2015 pixels wide and 1570 pixels tall to fill the crop.
 The runner adds the style instruction to your prompt.
 
+Example input · [flux-clay.jpg](../../../models/qwen_edit_instyle/flux-clay.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_instyle/run.sh \
-  --image /assets/style.jpg --prompt 'a mountain lake at dawn' \
+bash tianyi/platforms/MUXI_C500/qwen_edit_instyle/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_instyle/flux-clay.jpg \
+  --prompt 'A small fishing boat at sunrise.' \
   --seed 42 --output /outputs/qwen_edit_instyle/lake.png
 ```
 

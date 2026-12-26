@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 workflow](../../../models/ltxv_097_distilled_q4_k_m/workflow.json).
+
+Example input · [bear.jpg](../../../models/ltxv_097_distilled_q4_k_m/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/ltxv_097_distilled_q4_k_m/run.sh \
-  --image /outputs/reference.jpg --prompt 'A hummingbird hovers beside a flower.' \
+  --image /workspace/tianyi/models/ltxv_097_distilled_q4_k_m/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltxv_097_distilled_q4_k_m/sample.mp4
 ```
 

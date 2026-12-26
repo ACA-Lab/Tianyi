@@ -4,10 +4,15 @@
 
 ## Inference
 
-Save an input image as `outputs/reference.jpg`. On the first run, the [author's pipeline](https://github.com/SkyworkAI/SkyReels-V1/tree/cb0ceaa2bef25772ba3096d740922f596b660c17) loads the checkpoints from Hugging Face. Two MLU590 cards process the guidance branches in parallel. TorchAO stores the linear weights in FP8 and computes in BF16.
+On the first run, the [author's pipeline](https://github.com/SkyworkAI/SkyReels-V1/tree/cb0ceaa2bef25772ba3096d740922f596b660c17) loads the checkpoints from Hugging Face. Two MLU590 cards process the guidance branches in parallel. TorchAO stores the linear weights in FP8 and computes in BF16.
+
+Example input · [reference.jpg](../../../models/skyreels_v1_hunyuan_i2v/reference.jpg)
 
 ```bash
-MLU_CARD=0 MLU_CARD2=1 bash tianyi/platforms/MLU_590/skyreels_v1_hunyuan_i2v/run.sh --image /outputs/reference.jpg --prompt "a person swimming in ocean" --seed 42 --output /outputs/skyreels_v1_hunyuan_i2v.mp4
+MLU_CARD=0 MLU_CARD2=1 bash tianyi/platforms/MLU_590/skyreels_v1_hunyuan_i2v/run.sh \
+  --image /workspace/tianyi/models/skyreels_v1_hunyuan_i2v/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/skyreels_v1_hunyuan_i2v.mp4
 ```
 
 ## Evaluation

@@ -10,8 +10,13 @@ camera poses to an NPZ file. [Checkpoint](https://huggingface.co/Junyi42/LoGeR/t
 Pass the frames in order. The MLU590 entry uses the same window, overlap and
 BF16 autocast settings as the A100 preset.
 
+Example inputs · [kitchen-00.jpg](../../../models/loger/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/loger/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/loger/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/geometry.npz
+bash tianyi/platforms/MLU_590/loger/run.sh \
+  --images /workspace/tianyi/models/loger/kitchen-00.jpg \
+           /workspace/tianyi/models/loger/kitchen-08.jpg \
+  --output /outputs/geometry.npz
 ```
 
 ## Evaluation

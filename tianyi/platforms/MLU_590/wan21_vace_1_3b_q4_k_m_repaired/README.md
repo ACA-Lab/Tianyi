@@ -4,12 +4,14 @@ Wan2.1 VACE animates a reference image from a text prompt. The first run downloa
 
 ## Inference
 
-From the repository root, put a reference image at `outputs/wan21_vace_1_3b_q4_k_m_repaired/reference.jpg`. The graph runs 20 UniPC steps with guidance 5 and encodes the resulting 53 frames at 832 × 480 and 16 fps.
+The graph runs 20 UniPC steps with guidance 5 and encodes the resulting 53 frames at 832 × 480 and 16 fps.
+
+Example input · [bear.jpg](../../../models/wan21_vace_1_3b_q4_k_m_repaired/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_vace_1_3b_q4_k_m_repaired/run.sh \
-  --image /outputs/wan21_vace_1_3b_q4_k_m_repaired/reference.jpg \
-  --prompt 'A brown bear walks through a stream.' \
+  --image /workspace/tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/wan21_vace_1_3b_q4_k_m_repaired/sample.mp4
 ```
 

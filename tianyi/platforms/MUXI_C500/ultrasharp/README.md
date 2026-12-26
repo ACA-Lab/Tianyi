@@ -4,9 +4,12 @@ UltraSharp is an ESRGAN model for 4× RGB image super-resolution. Both platforms
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [portrait.jpg](../../../models/ultrasharp/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ultrasharp/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/ultrasharp/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 The [Commons portrait benchmark](../../../../evaluation/commons_portraits/README.md) uses 96 bicubic inputs and scores full-frame RGB PSNR and SSIM. Mean PSNR was 27.2273 dB on C500 and 27.2247 dB on A100.

@@ -1,12 +1,16 @@
 # PhotoMaker V2 on MLU590
 
-PhotoMaker V2 generates a portrait from a prompt and a reference face. It uses FP16 SDXL with the V2 adapter and a buffalo_l face embedding. Put the `img` trigger after the person noun in the prompt. [Author code](https://github.com/TencentARC/PhotoMaker/tree/060b4fcb10b76a4554edf565d6106b7e36c968f0) · [Adapter weights](https://huggingface.co/TencentARC/PhotoMaker-V2/tree/f5a1e5155dc02166253fa7e29d13519f5ba22eac)
+PhotoMaker V2 generates a portrait from a prompt and a reference face. It uses FP16 SDXL with the V2 adapter and a buffalo_l face embedding. [Author code](https://github.com/TencentARC/PhotoMaker/tree/060b4fcb10b76a4554edf565d6106b7e36c968f0) · [Adapter weights](https://huggingface.co/TencentARC/PhotoMaker-V2/tree/f5a1e5155dc02166253fa7e29d13519f5ba22eac)
 
-Place the reference photo in `outputs/` before running inference. The shared MLU590 image downloads the pinned SDXL base from ModelScope and the adapter and face weights from Hugging Face.
+The shared MLU590 image downloads the pinned SDXL base from ModelScope and the adapter and face weights from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/photomaker_v2/portrait.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/photomaker_v2/run.sh --image /outputs/reference.jpg \
-    --prompt 'a portrait photo of a person img in a garden' --output /outputs/portrait.png
+bash tianyi/platforms/MLU_590/photomaker_v2/run.sh \
+  --image /workspace/tianyi/models/photomaker_v2/portrait.jpg \
+  --prompt 'a portrait photo of a person img in a garden' \
+  --output /outputs/portrait.png
 ```
 
 ```bash

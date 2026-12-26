@@ -4,10 +4,15 @@
 
 ## Inference
 
-Place a reference image at `outputs/reference.jpg`. The first run downloads the [same weights as A100](../../../models/allegro_ti2v/config.json) from Hugging Face. Layers run on the MLU, with inactive weights kept in host memory.
+The first run downloads the [same weights as A100](../../../models/allegro_ti2v/config.json) from Hugging Face. Layers run on the MLU, with inactive weights kept in host memory.
+
+Example input · [bear.jpg](../../../models/allegro_ti2v/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/allegro_ti2v/run.sh --image /outputs/reference.jpg --prompt 'a brown bear in the water' --seed 42 --output /outputs/allegro_ti2v/bear.mp4
+bash tianyi/platforms/MLU_590/allegro_ti2v/run.sh \
+  --image /workspace/tianyi/models/allegro_ti2v/bear.jpg \
+  --prompt 'a brown bear in the water' \
+  --seed 42 --output /outputs/allegro_ti2v/bear.mp4
 ```
 
 ## Evaluation

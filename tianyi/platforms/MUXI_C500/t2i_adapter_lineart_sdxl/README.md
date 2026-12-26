@@ -15,9 +15,12 @@ Supply a 512 × 512 line map. The [A100 pipeline](../../../models/t2i_adapter_li
 uses FP16 weights, 30 Euler ancestral steps, guidance 7.5 and adapter scale
 0.8 throughout sampling. SDXL keeps its default VAE upcasting for decoding.
 
+Example input · [lineart.png](../../../models/t2i_adapter_lineart_sdxl/lineart.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/t2i_adapter_lineart_sdxl/run.sh \
-  --image /assets/lineart.png --prompt "Two giraffes in a room with people looking at them." \
+bash tianyi/platforms/MUXI_C500/t2i_adapter_lineart_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_lineart_sdxl/lineart.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/lineart.png
 ```
 

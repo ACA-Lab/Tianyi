@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place `8k + 1` PNG or JPEG frames (for example, 33) in `outputs/frames/`. The loader sorts filenames alphabetically. Use zero-padded numbers and dimensions divisible by 32. The command writes numbered PNGs to `outputs/upscaled/`.
+The loader sorts filenames alphabetically. Use zero-padded numbers and dimensions divisible by 32. The command writes numbered PNGs to `outputs/upscaled/`.
+
+Example input · [upscale-small](../../../models/ltxv_spatial_upscaler/upscale-small/)
 
 ```bash
 tianyi/platforms/MLU_590/ltxv_spatial_upscaler/run.sh \
-    --input-dir /outputs/frames --output-dir /outputs/upscaled --seed 42
+  --input-dir /workspace/tianyi/models/ltxv_spatial_upscaler/upscale-small \
+  --output-dir /outputs/upscaled --seed 42
 ```
 
 ## Evaluation

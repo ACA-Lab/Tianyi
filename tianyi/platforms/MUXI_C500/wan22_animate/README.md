@@ -8,7 +8,7 @@ and encodes the prompt on the CPU.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) from
 the repository root. Set `MUXI_RENDER_DEVICE` to the assigned render node.
-Put your reference image and driving video in `outputs/`. The launcher
+The launcher
 downloads the [Wan2.2 Animate weights](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/tree/cb93a225fbaf1ca100f54e79da8f994995b689b3)
 and extracts pose and face tracks with ONNX Runtime.
 
@@ -16,9 +16,12 @@ and extracts pose and face tracks with ONNX Runtime.
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
+Example inputs · [full-person.jpg](../../../models/wan22_animate/full-person.jpg) · [full-person-motion.mp4](../../../models/wan22_animate/full-person-motion.mp4)
+
 ```bash
 tianyi/platforms/MUXI_C500/wan22_animate/run.sh \
-  --image /outputs/reference.png --driver /outputs/driving.mp4 \
+  --image /workspace/tianyi/models/wan22_animate/full-person.jpg \
+  --driver /workspace/tianyi/models/wan22_animate/full-person-motion.mp4 \
   --output /outputs/animated.mp4
 ```
 

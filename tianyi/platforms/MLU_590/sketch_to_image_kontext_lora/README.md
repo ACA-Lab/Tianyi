@@ -5,10 +5,13 @@ The runner adds the author's sketch-to-image trigger to the description and
 uses 512 × 512 inputs, 28 FlowMatch Euler steps, and guidance 3.5.
 [Model card](https://huggingface.co/gokaygokay/Sketch-to-Image-Kontext-Dev-LoRA)
 
+Example input · [drawing.png](../../../models/sketch_to_image_kontext_lora/drawing.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/sketch_to_image_kontext_lora/run.sh \
-    --image sketch.png --prompt 'A living room with oak furniture.' \
-    --seed 42 --output /outputs/living-room.png
+  --image /workspace/tianyi/models/sketch_to_image_kontext_lora/drawing.png \
+  --prompt 'A wooden bench in a park in autumn.' \
+  --seed 42 --output /outputs/living-room.png
 ```
 
 The evaluator uses the same 50 ImgEdit inputs and instructions as A100.

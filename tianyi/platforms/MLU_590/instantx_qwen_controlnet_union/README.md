@@ -8,10 +8,13 @@ Qwen-Image files from ModelScope.
 
 ## Inference
 
-Save the Canny edge map as `outputs/canny.png` in the repository root.
+Example input · [canny.png](../../../models/instantx_qwen_controlnet_union/canny.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/instantx_qwen_controlnet_union/run.sh --image /outputs/canny.png --prompt "a photo of two giraffes" --seed 42 --output /outputs/union.png
+bash tianyi/platforms/MLU_590/instantx_qwen_controlnet_union/run.sh \
+  --image /workspace/tianyi/models/instantx_qwen_controlnet_union/canny.png \
+  --prompt 'A wooden bench in a park' \
+  --seed 42 --output /outputs/union.png
 ```
 
 ## Evaluation

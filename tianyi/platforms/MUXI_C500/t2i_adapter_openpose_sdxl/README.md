@@ -10,12 +10,14 @@ after the projection.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Save a 512 × 512 RGB pose
-map as `inputs/pose.png`. The launcher downloads the base model and adapter.
+`MUXI_RENDER_DEVICE` to the assigned render node. The launcher downloads the base model and adapter.
+
+Example input · [pose.png](../../../models/t2i_adapter_openpose_sdxl/pose.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/t2i_adapter_openpose_sdxl/run.sh \
-  --image inputs/pose.png --prompt 'full-body photo of one person' \
+  --image /workspace/tianyi/models/t2i_adapter_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
   --seed 42 --output /outputs/pose.png
 ```
 

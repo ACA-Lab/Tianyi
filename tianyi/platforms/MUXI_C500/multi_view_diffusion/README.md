@@ -9,9 +9,13 @@ also samples from the VAE posterior using the process RNG.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 node.
 
+Example input · [object.png](../../../models/multi_view_diffusion/object.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/multi_view_diffusion/run.sh \
-  --image /assets/object.png --prompt 'Dragon armor, 3D asset' --seed 42
+bash tianyi/platforms/MUXI_C500/multi_view_diffusion/run.sh \
+  --image /workspace/tianyi/models/multi_view_diffusion/object.png \
+  --prompt 'A ceramic mug' \
+  --seed 42
 ```
 
 The evaluation uses two published ImageDream examples. It scores each generated

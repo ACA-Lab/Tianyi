@@ -10,11 +10,14 @@ ControlNet strength 0.8.
 ## Inference
 
 [Build the shared C500 image and select a card](../README.md#setup).
-Place the input photo in `outputs/`. The first run downloads both models from Hugging Face.
+The first run downloads both models from Hugging Face.
+
+Example input · [bench.jpg](../../../models/xinsir_scribble_sdxl/bench.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/xinsir_scribble_sdxl/run.sh \
-  --image /outputs/reference.jpg --prompt "a photo of a bench" \
+  --image /workspace/tianyi/models/xinsir_scribble_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

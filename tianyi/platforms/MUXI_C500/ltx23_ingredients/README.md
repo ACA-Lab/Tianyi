@@ -8,15 +8,16 @@ It generates 121 frames at 960 × 544 and 24 fps in eight steps with CFG 1.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and save the reference sheet at
-`outputs/reference.jpg`. Accept the Ingredients LoRA terms on Hugging Face
+Follow the [C500 setup](../README.md#setup). Accept the Ingredients LoRA terms on Hugging Face
 and set `HF_TOKEN` to a read token for that account. The first run downloads
 the [weights](../../../models/ltx23_ingredients/config.json).
 
+Example input · [reference.jpg](../../../models/ltx23_ingredients/reference.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_ingredients/run.sh \
-  --image /outputs/reference.jpg --seed 1107 \
-  --prompt "A wide shot of the hiker walking beside the yak." \
+  --image /workspace/tianyi/models/ltx23_ingredients/reference.jpg --seed 1107 \
+  --prompt 'A wide shot of a brown bear holding a fish in a river.' \
   --output /outputs/ingredients.mp4
 ```
 

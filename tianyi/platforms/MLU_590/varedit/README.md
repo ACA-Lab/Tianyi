@@ -7,10 +7,13 @@ checkpoint, T5 encoder, and Infinity VAE from Hugging Face.
 [Weights](https://huggingface.co/HiDream-ai/VAREdit/tree/290181d9b28d6f98ea47afa9cde6b78c48f8145a)
 · [Author code](https://github.com/HiDream-ai/VAREdit/tree/31c9868853577c8640a8a348ae3f9d5e1b27d9b7)
 
+Example input · [input.jpg](../../../models/varedit/input.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/varedit/run.sh \
-    --image /outputs/input.jpg --prompt "Add glasses." --seed 42 \
-    --output /outputs/edit.png
+  --image /workspace/tianyi/models/varedit/input.jpg \
+  --prompt 'Add a red scarf' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 The ImgEdit evaluator prepares the same 50 source images and prompts as

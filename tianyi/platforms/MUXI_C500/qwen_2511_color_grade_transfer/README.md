@@ -11,13 +11,15 @@ have weight 1. The true CFG scale is 1.
 
 [Build the shared image](../whitebox_cartoonizer/README.md#inference) and
 set `MUXI_RENDER_DEVICE` to your assigned card. Weights download from Hugging
-Face on first use. Place both images in `outputs/` and pass the content
-image first.
+Face on first use.
+
+Example inputs · [castle.jpg](../../../models/qwen_2511_color_grade_transfer/castle.jpg) · [warm-studio.jpg](../../../models/qwen_2511_color_grade_transfer/warm-studio.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_2511_color_grade_transfer/run.sh \
-  --image /outputs/content.png /outputs/reference.png \
-  --prompt "Transfer ONLY the color grading from Image 2 onto Image 1" \
+  --image /workspace/tianyi/models/qwen_2511_color_grade_transfer/castle.jpg \
+          /workspace/tianyi/models/qwen_2511_color_grade_transfer/warm-studio.jpg \
+  --prompt 'Transfer only the color grading from image 2 to image 1.' \
   --seed 42 --output /outputs/graded.png
 ```
 

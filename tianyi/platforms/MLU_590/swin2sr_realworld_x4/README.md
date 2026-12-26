@@ -2,10 +2,12 @@
 
 Swin2SR restores low-resolution RGB images at four times their original size. This checkpoint was trained with BSRGAN degradations and runs in FP32 on MLU590. The shared image downloads the [same checkpoint as A100](https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr/tree/bb13f02e45e88d00b6c202b3fbe6a181af144606).
 
-Put the low-resolution image in `outputs/low.png` to restore it.
+Example input · [bench-128.png](../../../models/swin2sr_realworld_x4/bench-128.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/swin2sr_realworld_x4/run.sh --image /outputs/low.png --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/swin2sr_realworld_x4/run.sh \
+  --image /workspace/tianyi/models/swin2sr_realworld_x4/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 ```sh

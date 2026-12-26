@@ -6,10 +6,13 @@
 
 Run from the repository root with a 512 × 512 pose image. The pipeline uses FP16, 24 UniPC steps and guidance 7.5.
 
+Example input · [synthetic-hand-condition.png](../../../models/controlnet_hands/synthetic-hand-condition.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/controlnet_hands/run.sh \
-    --image /workspace/pose.png --prompt 'A person holding up a right-hand peace sign' \
-    --seed 42 --output /outputs/hand.png
+  --image /workspace/tianyi/models/controlnet_hands/synthetic-hand-condition.png \
+  --prompt 'A person holding up a right-hand peace sign' \
+  --seed 42 --output /outputs/hand.png
 ```
 
 ## Evaluation

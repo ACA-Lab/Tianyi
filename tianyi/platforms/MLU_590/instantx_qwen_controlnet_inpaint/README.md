@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a photo as `outputs/source.jpg`. The [shared runner](../../../models/instantx_qwen_controlnet_inpaint/infer.py) produces a 512 × 512 image in 30 steps with true CFG 4 and ControlNet strength 1. The BF16 weights stay on one MLU590. The MLU image uses `torch.where` to apply the mask across all three color channels.
+The [shared runner](../../../models/instantx_qwen_controlnet_inpaint/infer.py) produces a 512 × 512 image in 30 steps with true CFG 4 and ControlNet strength 1. The BF16 weights stay on one MLU590. The MLU image uses `torch.where` to apply the mask across all three color channels.
+
+Example input · [castle.jpg](../../../models/instantx_qwen_controlnet_inpaint/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/instantx_qwen_controlnet_inpaint/run.sh \
-  --image /outputs/source.jpg --prompt "Paint the street in warm sunset colors." \
+  --image /workspace/tianyi/models/instantx_qwen_controlnet_inpaint/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/edited.png
 ```
 

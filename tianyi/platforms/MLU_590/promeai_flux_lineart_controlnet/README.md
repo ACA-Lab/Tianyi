@@ -4,9 +4,13 @@
 
 ## Inference
 
+Example input · [lineart.png](../../../models/promeai_flux_lineart_controlnet/lineart.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/promeai_flux_lineart_controlnet/run.sh --image inputs/lineart.png \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/promeai_flux_lineart_controlnet/run.sh \
+  --image /workspace/tianyi/models/promeai_flux_lineart_controlnet/lineart.png \
+  --prompt 'A wooden bench in a park' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 The sampler keeps the condition dimensions and uses BF16, 28 steps, guidance 3.5 and ControlNet scale 0.6.

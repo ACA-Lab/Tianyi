@@ -6,11 +6,14 @@ The [Real Characters adapter](https://huggingface.co/WarmBloodAban/Flux2_Klein_A
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. Accept the [FLUX.2 Klein 9B terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) and sign in to Hugging Face before the first run.
+Accept the [FLUX.2 Klein 9B terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) and sign in to Hugging Face before the first run.
+
+Example input · [avatar.png](../../../models/klein_real_characters/avatar.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_real_characters/run.sh \
-  --image /outputs/input.jpg --prompt 'Make this character look like a studio portrait with soft daylight.' \
+  --image /workspace/tianyi/models/klein_real_characters/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --seed 42 --output /outputs/result.png
 ```
 

@@ -4,12 +4,13 @@ The [Lightning LoRA](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightn
 
 ## Inference
 
-Save the source photo as `outputs/input.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/qwen_edit_2511_lightning_4step/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_2511_lightning_4step/run.sh \
-    --image /outputs/input.jpg --prompt 'Make the sky blue' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_edit_2511_lightning_4step/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 The adapter weight and true CFG scale are both 1.0. The CPU generates the initial noise and holds idle layers. The MLU runs the active layers in BF16.

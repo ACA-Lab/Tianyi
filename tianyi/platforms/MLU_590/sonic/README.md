@@ -4,11 +4,15 @@ Sonic animates a portrait from speech. It uses Whisper for audio features, SVD-X
 
 ## Inference
 
-Place a front-facing portrait and a speech recording in `outputs/`. The first run downloads [Sonic](https://huggingface.co/LeonJoe13/Sonic), [SVD-XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) and [Whisper tiny](https://huggingface.co/openai/whisper-tiny). The default run uses 25 denoising steps and writes an MP4 with audio at 25 fps.
+The first run downloads [Sonic](https://huggingface.co/LeonJoe13/Sonic), [SVD-XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) and [Whisper tiny](https://huggingface.co/openai/whisper-tiny). The default run uses 25 denoising steps and writes an MP4 with audio at 25 fps.
+
+Example inputs · [portrait.jpg](../../../models/sonic/portrait.jpg) · [sample-speech.wav](../../../models/sonic/sample-speech.wav)
 
 ```sh
-bash tianyi/platforms/MLU_590/sonic/run.sh --image /outputs/portrait.jpg \
-    --audio /outputs/speech.wav --seed 42 --output /outputs/sonic.mp4
+bash tianyi/platforms/MLU_590/sonic/run.sh \
+  --image /workspace/tianyi/models/sonic/portrait.jpg \
+  --audio /workspace/tianyi/models/sonic/sample-speech.wav --seed 42 \
+  --output /outputs/sonic.mp4
 ```
 
 ## Evaluation

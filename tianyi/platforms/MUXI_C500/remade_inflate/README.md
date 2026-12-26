@@ -7,13 +7,14 @@ steps, the simple schedule, guidance 6 and shift 5.
 [Adapter weights](https://huggingface.co/Remade-AI/Inflate/tree/18bfff8b5b38af3ebb25d00c2a1b4fdee89eb4e4) ·
 [Base weights](https://huggingface.co/Comfy-Org/Wan-2.1/tree/123acf1cc74bccbb9bfff8ac1ee72edc08c2341d)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/remade_inflate/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/remade_inflate/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/remade_inflate/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/inflate.mp4
 ```
 

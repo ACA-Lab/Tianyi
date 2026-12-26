@@ -7,15 +7,17 @@ use FP16, 30 Euler ancestral steps, guidance 7.5 and control strength 1 at
 
 ## Inference
 
-[Set up the shared C500 image](../whitebox_cartoonizer/README.md) and place
-a grayscale map with light edges on a dark background in your input directory.
+[Set up the shared C500 image](../whitebox_cartoonizer/README.md).
 The first run downloads the ControlNet from Hugging Face and
 [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 from ModelScope.
 
+Example input · [soft-edges.png](../../../models/sdxl_dexined_controlnet/soft-edges.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sdxl_dexined_controlnet/run.sh \
-  --image /assets/edges.png --prompt "a dog sitting in a car" \
+bash tianyi/platforms/MUXI_C500/sdxl_dexined_controlnet/run.sh \
+  --image /workspace/tianyi/models/sdxl_dexined_controlnet/soft-edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/dog.png
 ```
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a line map with white lines on a black background as `outputs/lines.png`. Run from the repository root. The first run downloads the weights.
+Run from the repository root. The first run downloads the weights.
+
+Example input · [room-lines.png](../../../models/controlnet_sd15_mlsd_coco25/room-lines.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/controlnet_sd15_mlsd_coco25/run.sh \
-    --image /outputs/lines.png --prompt "a sunlit room with oak floors" \
-    --seed 42 --output /outputs/room.png
+  --image /workspace/tianyi/models/controlnet_sd15_mlsd_coco25/room-lines.png \
+  --prompt 'A sunlit room with a sofa below a window.' \
+  --seed 42 --output /outputs/room.png
 ```
 
 The model uses 20 UniPC steps, CFG 7 and 512 × 512 output. The MLU sampler follows CUDA's initial noise layout for the same seed.

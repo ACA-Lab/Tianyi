@@ -4,11 +4,14 @@ LTX-Video 0.9.7 Depth animates a still image using estimated depth as the visual
 
 ## Inference
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE` to your allocated render node and place the source image in the output directory. The launcher downloads the weights from Hugging Face and writes a 17-frame video at 896 × 512 and 24 fps.
+Use the shared C500 image and set `MUXI_RENDER_DEVICE` to your allocated render node. The launcher downloads the weights from Hugging Face and writes a 17-frame video at 896 × 512 and 24 fps.
+
+Example input · [bear.jpg](../../../models/ltx097_depth_control/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx097_depth_control/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/ltx097_depth_control/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx-depth.mp4
 ```
 

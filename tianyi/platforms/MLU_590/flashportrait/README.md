@@ -8,15 +8,19 @@ and shard the transformer and text encoder with FSDP.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Place a portrait and a 49-frame clip under `outputs/`. The first run downloads
+The first run downloads
 [FlashPortrait](https://huggingface.co/FrancisRing/FlashPortrait) and the
 [Wan2.1 I2V 720P base](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P)
 from the same revisions as the [A100 runner](../../../models/flashportrait/infer.py).
 
+Example inputs · [portrait.jpg](../../../models/flashportrait/portrait.jpg) · [portrait-motion.mp4](../../../models/flashportrait/portrait-motion.mp4)
+
 ```bash
 MLU_CARD=0 MLU_CARD2=1 bash tianyi/platforms/MLU_590/flashportrait/run.sh \
-    --reference /outputs/reference.png --driving /outputs/driving.mp4 \
-    --prompt "The girl is singing" --output /outputs/generated.mp4
+  --reference /workspace/tianyi/models/flashportrait/portrait.jpg \
+  --driving /workspace/tianyi/models/flashportrait/portrait-motion.mp4 \
+  --prompt 'A portrait with gentle camera movement' \
+  --output /outputs/generated.mp4
 ```
 
 The BF16 pipeline uses 30 denoising steps and seed 42. The author workflow

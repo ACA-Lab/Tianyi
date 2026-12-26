@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the shared C500 image and select one render node. Place an image in `outputs/source.jpg`. The first run downloads the [native checkpoint](https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast/tree/5c33dd40b213598c418fd25bff30fdbd23fd38a7).
+Build the shared C500 image and select one render node. The first run downloads the [native checkpoint](https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast/tree/5c33dd40b213598c418fd25bff30fdbd23fd38a7).
+
+Example input · [source.jpg](../../../models/lingbot_world_v2_causal_fast/source.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/lingbot_world_v2_causal_fast/run.sh \
-  --image /outputs/source.jpg --prompt 'A quiet street at dusk' \
+  --image /workspace/tianyi/models/lingbot_world_v2_causal_fast/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/lingbot-v2.mp4
 ```
 

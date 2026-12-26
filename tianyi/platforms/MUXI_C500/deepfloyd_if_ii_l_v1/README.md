@@ -6,9 +6,12 @@ Stage II uses a text prompt to upscale a 64 × 64 RGB image to 256 × 256. Both 
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [portrait-64.png](../../../models/deepfloyd_if_ii_l_v1/portrait-64.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/deepfloyd_if_ii_l_v1/run.sh \
-  --image /assets/portrait64.png --prompt "a portrait photograph of a person" \
+bash tianyi/platforms/MUXI_C500/deepfloyd_if_ii_l_v1/run.sh \
+  --image /workspace/tianyi/models/deepfloyd_if_ii_l_v1/portrait-64.png \
+  --prompt 'a portrait photograph of a person' \
   --seed 42 --output /outputs/portrait.png
 ```
 

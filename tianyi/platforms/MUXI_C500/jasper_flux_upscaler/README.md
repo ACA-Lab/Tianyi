@@ -12,9 +12,12 @@ the [ControlNet](https://huggingface.co/jasperai/Flux.1-dev-Controlnet-Upscaler/
 and [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev/tree/45d95c497444bbaebe766e1528792fc9158c0c3a).
 Set `HF_TOKEN` to a Hugging Face token with access to FLUX.1-dev.
 
+Example input · [portrait.jpg](../../../models/jasper_flux_upscaler/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/jasper_flux_upscaler/run.sh \
-  --image /outputs/input.png --output /outputs/upscaled.png
+  --image /workspace/tianyi/models/jasper_flux_upscaler/portrait.jpg \
+  --output /outputs/upscaled.png
 ```
 
 ## Evaluation

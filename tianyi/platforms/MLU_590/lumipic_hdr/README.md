@@ -7,13 +7,15 @@ Both platforms use BF16, 25 steps and guidance 3.0.
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root.
 The first run downloads both checkpoints. Keep the instruction as written.
+
+Example input · [castle.jpg](../../../models/lumipic_hdr/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/lumipic_hdr/run.sh \
-    --image /outputs/photo.jpg --prompt 'Convert this image to HDR' \
-    --seed 42 --output /outputs/lumipic_hdr/photo.png
+  --image /workspace/tianyi/models/lumipic_hdr/castle.jpg \
+  --prompt 'Enhance the colors and preserve the highlights.' \
+  --seed 42 --output /outputs/lumipic_hdr/photo.png
 ```
 
 The [author's decoder](https://github.com/oumad/LumiPic/tree/e5f2083940dd7f3d10ec2442890f9e28c5be3a9d)

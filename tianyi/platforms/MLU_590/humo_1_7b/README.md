@@ -6,10 +6,13 @@
 
 Use the [A100 settings](../../../models/humo_1_7b/config.json) and checkpoints from Hugging Face. Run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host. HuMo uses the tables to reproduce the initial noise for each seed.
 
+Example input · [input.jpg](../../../models/humo_1_7b/input.jpg)
+
 ```bash
-bash tianyi/platforms/MLU_590/humo_1_7b/run.sh --image /outputs/input.png \
-    --prompt "A person speaks to the camera" --audio /outputs/speech.wav \
-    --seed 42 --output /outputs/generated.mp4
+bash tianyi/platforms/MLU_590/humo_1_7b/run.sh \
+  --image /workspace/tianyi/models/humo_1_7b/input.jpg \
+  --prompt 'A person looks toward the camera.' \
+  --seed 42 --output /outputs/generated.mp4
 ```
 
 ## VBench I2V

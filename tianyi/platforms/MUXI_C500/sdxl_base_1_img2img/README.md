@@ -6,9 +6,12 @@ SDXL Base edits a source image using a text prompt. The FP16 pipeline resizes th
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/sdxl_base_1_img2img/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sdxl_base_1_img2img/run.sh \
-  --image /assets/input.jpg --prompt "Turn the scene into a watercolor illustration" \
+bash tianyi/platforms/MUXI_C500/sdxl_base_1_img2img/run.sh \
+  --image /workspace/tianyi/models/sdxl_base_1_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -12,11 +12,12 @@ The launcher downloads the [pinned weights](config.json) from Hugging Face.
 For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100
 and copy `tianyi/a100-sincos` into the MLU host's `HF_HOME`.
 
-Place the reference image at `outputs/bear.jpg` in the repository.
+Example input · [bear.jpg](../../../models/ltx23_lora_daddy_transition/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/ltx23_lora_daddy_transition/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx23_lora_daddy_transition/bear.jpg \
+  --prompt 'A bear turns its head toward the river bank.' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

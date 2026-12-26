@@ -6,12 +6,15 @@ The [Sun Direction LoRA](https://huggingface.co/eric-venti-seeds/Sun-Direction-L
 
 [Build the shared image](../whitebox_cartoonizer/README.md#inference) and [select a C500](../README.md#setup). Accept the [FLUX.2 Klein 9B terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) and sign in to Hugging Face. The first run downloads the weights.
 
-Pass the scene first and the lighting sphere second. To use the author's sphere, run the [dataset preparation step](../../../../evaluation/polyhaven_sun/README.md#metax-c500) and copy `sphere.png` into the folder with your photo.
+Pass the scene first and the lighting sphere second. To use the author's sphere, run the [dataset preparation step](../../../../evaluation/polyhaven_sun/README.md#metax-c500).
+
+Example inputs · [castle.jpg](../../../models/klein_sun_direction/castle.jpg) · [light-sphere.png](../../../models/klein_sun_direction/light-sphere.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_sun_direction/run.sh \
-  --image /assets/scene.png /assets/sphere.png \
-  --prompt "Match the sun direction and lighting shown in the reference sphere while preserving the scene." \
+bash tianyi/platforms/MUXI_C500/klein_sun_direction/run.sh \
+  --image /workspace/tianyi/models/klein_sun_direction/castle.jpg \
+          /workspace/tianyi/models/klein_sun_direction/light-sphere.png \
+  --prompt 'Match the lighting direction shown on the sphere.' \
   --seed 42 --output /outputs/relit.png
 ```
 

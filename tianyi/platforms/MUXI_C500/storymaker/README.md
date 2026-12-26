@@ -8,19 +8,15 @@ guidance 7.5 and 960 × 1280 images.
 
 ## Inference
 
-Build the shared C500 image and select the allocated render node. Put the
-reference face, mask and request file in `outputs`. The launcher fetches
+Build the shared C500 image and select the allocated render node. The launcher fetches
 the pinned weights on first use.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
-```json
-{"image":"/outputs/reference.png","mask":"/outputs/mask.png","prompt":"A portrait in daylight.","seed":42,"output":"/outputs/portrait.png"}
-```
-
-Save the line as `outputs/requests.jsonl` and run the launcher.
+Example inputs · [sample-request.jsonl](../../../models/storymaker/sample-request.jsonl) · [portrait.jpg](../../../models/storymaker/portrait.jpg) · [spacesuit-mask.png](../../../models/storymaker/spacesuit-mask.png)
 
 ```sh
-bash tianyi/platforms/MUXI_C500/storymaker/run.sh --requests /outputs/requests.jsonl
+bash tianyi/platforms/MUXI_C500/storymaker/run.sh \
+  --requests /workspace/tianyi/models/storymaker/sample-request.jsonl
 ```
 
 ## Evaluation

@@ -9,14 +9,16 @@ with 40 UniPC steps, shift 3 and guidance 5. The output is 896 × 512 or
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Place `ref.jpg`
-and `rendered.mp4` in `outputs/condition/`. The first run downloads
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads
 [the checkpoint](https://huggingface.co/zai-org/SCAIL-Preview) and caches
 the converted weights.
 
+Example input · [scail-example](../../../models/scail_preview/scail-example/)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/scail_preview/run.sh \
-  --condition /outputs/condition --prompt 'A person performs a dance' \
+  --condition /workspace/tianyi/models/scail_preview/scail-example \
+  --prompt 'A person performs a dance' \
   --seed 42 --output /outputs/dance.mp4
 ```
 

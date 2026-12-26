@@ -9,14 +9,16 @@ The transformer uses BF16 computation, FP8 weights and CPU offload.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to your render node. Put a portrait and a
-1.8-second speech clip in `outputs/`.
+and set `MUXI_RENDER_DEVICE` to your render node.
+
+Example inputs · [portrait.jpg](../../../models/skyreels_v3_a2v/portrait.jpg) · [sample-speech.wav](../../../models/skyreels_v3_a2v/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/skyreels_v3_a2v/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --prompt "A person speaks to the camera." --seed 42 \
-  --output /outputs/speaker.mp4
+  --image /workspace/tianyi/models/skyreels_v3_a2v/portrait.jpg \
+  --audio /workspace/tianyi/models/skyreels_v3_a2v/sample-speech.wav \
+  --prompt 'A person is giving a speech.' \
+  --seed 42 --output /outputs/speaker.mp4
 ```
 
 The model runs four steps with shift 11 and text and audio guidance 1.

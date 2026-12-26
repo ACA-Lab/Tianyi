@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the input in `outputs/source.jpg`. The command writes 20 PNGs at 128 × 128 to `outputs/turntable/`.
+The command writes 20 PNGs at 128 × 128 to `outputs/turntable/`.
+
+Example input · [mug.png](../../../models/shap_e_img2img/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/shap_e_img2img/run.sh \
-  --image /outputs/source.jpg --seed 42 --output /outputs/turntable
+  --image /workspace/tianyi/models/shap_e_img2img/mug.png --seed 42 \
+  --output /outputs/turntable
 ```
 
 ## Evaluation

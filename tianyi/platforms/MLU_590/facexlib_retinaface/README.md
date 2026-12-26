@@ -2,9 +2,12 @@
 
 RetinaFace detects faces and writes pixel-coordinate boxes and confidence scores. The runner downloads the pinned [ResNet50 checkpoint](https://huggingface.co/leonelhs/facexlib/tree/d3ad6bbf8333a8f4286c9cdd71b12dc7cd66fd8a) from Hugging Face. It uses FP32, a confidence threshold of 0.02 and an NMS threshold of 0.4.
 
+Example input · [group.jpg](../../../models/facexlib_retinaface/group.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/facexlib_retinaface/run.sh \
-    --image /outputs/group.jpg --output /outputs/faces.json
+  --image /workspace/tianyi/models/facexlib_retinaface/group.jpg \
+  --output /outputs/faces.json
 ```
 
 ```sh

@@ -8,9 +8,13 @@ The initial noise uses the shared A100 sine table. For an empty cache, run `pyth
 
 From the repository root, pass a skeleton image and a prompt. The sampler uses 20 steps at 512 × 512, guidance 4 and ControlNet weight 0.9. Classifier-free guidance starts at the third step with scale 4.
 
+Example input · [pose.png](../../../models/raulc_flux_openpose/pose.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/raulc_flux_openpose/run.sh --image inputs/pose.png \
-    --prompt 'full-body photo of one person' --seed 42 --output /outputs/pose.png
+bash tianyi/platforms/MLU_590/raulc_flux_openpose/run.sh \
+  --image /workspace/tianyi/models/raulc_flux_openpose/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
+  --seed 42 --output /outputs/pose.png
 ```
 
 ## Evaluation

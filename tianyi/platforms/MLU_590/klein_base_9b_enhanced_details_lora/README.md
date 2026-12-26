@@ -7,11 +7,12 @@ components move from CPU memory to the MLU card as they are used.
 The runner downloads the pinned base checkpoint from [ModelScope](https://modelscope.cn/models/black-forest-labs/FLUX.2-klein-base-9B/files?Revision=7f8ed8ad7bf5edb595bd778bc91f3fb377134f8e)
 and the adapter from Hugging Face.
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/klein_base_9b_enhanced_details_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_base_9b_enhanced_details_lora/run.sh \
-  --image /outputs/input.jpg --prompt "Sharpen the contours of the building" \
+  --image /workspace/tianyi/models/klein_base_9b_enhanced_details_lora/castle.jpg \
+  --prompt 'Sharpen the outlines of the towers.' \
   --seed 42 --output /outputs/edit.png
 ```
 

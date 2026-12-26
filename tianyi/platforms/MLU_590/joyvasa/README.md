@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put the portrait and recording in `outputs/`. For a pet portrait, change `--animation-mode human` to `--animation-mode animal`.
+For a pet portrait, change `--animation-mode human` to `--animation-mode animal`.
+
+Example inputs · [portrait.jpg](../../../models/joyvasa/portrait.jpg) · [sample-speech.wav](../../../models/joyvasa/sample-speech.wav)
 
 ```bash
 bash tianyi/platforms/MLU_590/joyvasa/run.sh \
-  --image /outputs/reference.png --audio /outputs/speech.wav --animation-mode human \
-  --seed 42 --output /outputs/avatar.mp4
+  --image /workspace/tianyi/models/joyvasa/portrait.jpg \
+  --audio /workspace/tianyi/models/joyvasa/sample-speech.wav \
+  --animation-mode human --seed 42 --output /outputs/avatar.mp4
 ```
 
 ## Evaluation

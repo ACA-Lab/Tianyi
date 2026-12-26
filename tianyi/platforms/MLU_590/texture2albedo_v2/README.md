@@ -7,12 +7,14 @@ base. The editor follows the author's custom-prompt route. It works at
 1024 × 1024 with four steps and guidance 1, then restores the source size.
 
 The launcher downloads the pinned weights to the shared Hugging Face cache.
-Put `input.jpg` in the mounted output directory before running the editor.
+
+Example input · [warm-studio.jpg](../../../models/texture2albedo_v2/warm-studio.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/texture2albedo_v2/run.sh \
-    --image /outputs/input.jpg --prompt "Remove lighting and shadows to recover the surface colors." \
-    --seed 42 --output /outputs/albedo.png
+  --image /workspace/tianyi/models/texture2albedo_v2/warm-studio.jpg \
+  --prompt 'Remove shadows and recover the surface colors.' \
+  --seed 42 --output /outputs/albedo.png
 ```
 
 The [ImgEdit evaluator](../../../../evaluation/imgedit/README.md) prepares and

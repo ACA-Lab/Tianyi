@@ -6,9 +6,12 @@ Stable Video Diffusion XT animates a still image. The C500 launcher uses the A10
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned checkpoint from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/stable_video_diffusion_xt/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/stable_video_diffusion_xt/run.sh \
-  --image /assets/input.jpg --seed 42 --output /outputs/animation.mp4
+bash tianyi/platforms/MUXI_C500/stable_video_diffusion_xt/run.sh \
+  --image /workspace/tianyi/models/stable_video_diffusion_xt/bear.jpg --seed 42 \
+  --output /outputs/animation.mp4
 ```
 
 ## Evaluation

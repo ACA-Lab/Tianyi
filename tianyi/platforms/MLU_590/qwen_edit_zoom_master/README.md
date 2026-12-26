@@ -5,11 +5,15 @@ The [A100 entry](../../../models/qwen_edit_zoom_master/infer.py) resizes the RGB
 
 ## Inference
 
-Mark the region in red and save the image as `outputs/marked.png`. Run from the repository root. The launcher downloads both sets of weights from Hugging Face.
+Mark the region to enlarge in red. Run from the repository root. The launcher downloads both sets of weights from Hugging Face.
+
+Example input · [marked-sign.png](../../../models/qwen_edit_zoom_master/marked-sign.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_zoom_master/run.sh \
-    --image /outputs/marked.png --prompt 'Keep the texture of the stone.' --seed 42 --output /outputs/zoom.png
+  --image /workspace/tianyi/models/qwen_edit_zoom_master/marked-sign.png \
+  --prompt 'Show a close-up of the sign.' \
+  --seed 42 --output /outputs/zoom.png
 ```
 
 ## ImgEdit

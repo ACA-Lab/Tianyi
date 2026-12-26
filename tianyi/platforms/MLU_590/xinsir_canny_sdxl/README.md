@@ -4,11 +4,14 @@ This ControlNet conditions SDXL on a caption and Canny edges. The shared pipelin
 
 ## Inference
 
-Run from the repository root with the shared MLU590 image. Put the edge map in the output mount.
+Run from the repository root with the shared MLU590 image.
+
+Example input · [edges.png](../../../models/xinsir_canny_sdxl/edges.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/xinsir_canny_sdxl/run.sh \
-  --image /outputs/edges.png --prompt "A cyclist riding along a path" \
+  --image /workspace/tianyi/models/xinsir_canny_sdxl/edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

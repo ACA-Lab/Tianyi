@@ -6,9 +6,12 @@ This Real-ESRGAN export upscales a 128 × 128 RGB patch to 512 × 512. C500 runs
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bench-128.png](../../../models/qai_realesrgan_x4plus/bench-128.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qai_realesrgan_x4plus/run.sh \
-  --image /assets/input128.png --output /outputs/x4plus.png
+bash tianyi/platforms/MUXI_C500/qai_realesrgan_x4plus/run.sh \
+  --image /workspace/tianyi/models/qai_realesrgan_x4plus/bench-128.png \
+  --output /outputs/x4plus.png
 ```
 
 ## Evaluation

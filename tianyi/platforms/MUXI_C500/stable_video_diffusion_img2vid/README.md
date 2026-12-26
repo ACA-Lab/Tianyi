@@ -6,9 +6,12 @@ Stable Video Diffusion animates a still image into a short video. The C500 launc
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned Diffusers components from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/stable_video_diffusion_img2vid/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/stable_video_diffusion_img2vid/run.sh \
-  --image /assets/input.jpg --seed 42 --output /outputs/animation.mp4
+bash tianyi/platforms/MUXI_C500/stable_video_diffusion_img2vid/run.sh \
+  --image /workspace/tianyi/models/stable_video_diffusion_img2vid/bear.jpg --seed 42 \
+  --output /outputs/animation.mp4
 ```
 
 ## Evaluation

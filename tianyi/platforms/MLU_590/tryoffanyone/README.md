@@ -6,12 +6,15 @@
 
 Use the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The first run downloads the [attention weights](https://huggingface.co/ixarchakos/tryOffAnyone), SD 1.5 inpainting model, VAE and RMBG from Hugging Face. The revisions are pinned in [infer.py](infer.py).
 
-Put the photo and mask in `outputs/`. Use a mask aligned pixel for pixel with the photo.
+Use a mask aligned pixel for pixel with the photo.
+
+Example inputs · [avatar.png](../../../models/tryoffanyone/avatar.png) · [avatar-garment-mask.png](../../../models/tryoffanyone/avatar-garment-mask.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/tryoffanyone/run.sh \
-    --image /outputs/person.jpg --mask /outputs/mask.jpg \
-    --seed 42 --output /outputs/garment.png
+  --image /workspace/tianyi/models/tryoffanyone/avatar.png \
+  --mask /workspace/tianyi/models/tryoffanyone/avatar-garment-mask.png --seed 42 \
+  --output /outputs/garment.png
 ```
 
 ## Evaluation

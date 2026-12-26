@@ -6,13 +6,15 @@ It changes the viewpoint or action in a photo while keeping the scene recognizab
 
 ## Inference
 
-[Build the shared image](../README.md#setup), select one C500 and place a photo
-in `outputs/input.jpg`. The first run downloads the base model and LoRA from
+[Build the shared image](../README.md#setup), select one C500. The first run downloads the base model and LoRA from
 Hugging Face.
+
+Example input · [mug.png](../../../models/qwen_edit_inscene/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_inscene/run.sh \
-  --image /outputs/input.jpg --prompt 'Show the same scene from above.' \
+  --image /workspace/tianyi/models/qwen_edit_inscene/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
   --seed 42 --output /outputs/edited.png
 ```
 

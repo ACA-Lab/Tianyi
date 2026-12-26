@@ -4,12 +4,13 @@ This FLUX.1 Kontext LoRA turns a source image into a hand-painted animation-styl
 
 ## Inference
 
-Place `portrait.jpg` in `$PWD/outputs`.
+Example input · [portrait.jpg](../../../models/ghibli_kontext_lora/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/ghibli_kontext_lora/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Turn this portrait into a hand-painted animation still.' \
-    --seed 42 --output /outputs/ghibli.png
+  --image /workspace/tianyi/models/ghibli_kontext_lora/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
+  --seed 42 --output /outputs/ghibli.png
 ```
 
 ## Evaluation

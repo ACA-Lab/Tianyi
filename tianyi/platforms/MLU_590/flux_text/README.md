@@ -6,12 +6,17 @@
 
 Accept the [FLUX.1 Fill dev](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev) license and set `HF_TOKEN`. Prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) once. The launcher downloads the [author code](https://github.com/AMAP-ML/FluxText/tree/d406544eed05a4a705693ff8e50b02382879fc79) and uses the same [weights and sampling settings](../../../models/flux_text/config.json) as A100.
 
-Place the three images under `outputs/`. The model selects the resolution from the source dimensions and runs 28 BF16 steps with guidance 3.5.
+The model selects the resolution from the source dimensions and runs 28 BF16 steps with guidance 3.5.
+
+Example inputs · [report-glyph.png](../../../models/flux_text/report-glyph.png) · [report-mask.png](../../../models/flux_text/report-mask.png) · [report-canvas.png](../../../models/flux_text/report-canvas.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/flux_text/run.sh \
-    --image outputs/glyph.png outputs/mask.png outputs/source.png \
-    --prompt 'A document with the title "Annual report"' --output outputs/filled.png
+  --image /workspace/tianyi/models/flux_text/report-glyph.png \
+          /workspace/tianyi/models/flux_text/report-mask.png \
+          /workspace/tianyi/models/flux_text/report-canvas.png \
+  --prompt 'A document with the title "Annual report"' \
+  --output outputs/filled.png
 ```
 
 ## Evaluation

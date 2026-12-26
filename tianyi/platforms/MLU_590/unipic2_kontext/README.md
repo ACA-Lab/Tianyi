@@ -5,14 +5,16 @@ an image using a text instruction. The runner downloads the fixed Hugging Face
 checkpoint and resizes the long edge to 512 pixels. It uses BF16, 50 FlowMatch
 Euler steps, and guidance 3.5, as on A100.
 
-Build the shared MLU590 image and run inference from the repository root. Put
-the input image under `outputs` so the container can read it at `/outputs`.
+Build the shared MLU590 image and run inference from the repository root.
+
+Example input · [castle.jpg](../../../models/unipic2_kontext/castle.jpg)
 
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/unipic2_kontext/run.sh \
-    --image /outputs/input.jpg --prompt 'Make the sky cloudy.' \
-    --seed 42 --output /outputs/unipic2.png
+  --image /workspace/tianyi/models/unipic2_kontext/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/unipic2.png
 ```
 
 The ImgEdit evaluator downloads the benchmark inputs and scores the 50 edits

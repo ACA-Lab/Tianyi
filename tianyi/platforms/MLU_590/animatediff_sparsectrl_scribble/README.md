@@ -8,10 +8,15 @@ Realistic Vision 5.1, the v3 motion adapter and motion LoRA. It uses FP16,
 
 ## Inference
 
+Example inputs · [avatar-line.png](../../../models/animatediff_sparsectrl_scribble/avatar-line.png) · [avatar-line-mid.png](../../../models/animatediff_sparsectrl_scribble/avatar-line-mid.png) · [avatar-line-end.png](../../../models/animatediff_sparsectrl_scribble/avatar-line-end.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/animatediff_sparsectrl_scribble/run.sh \
-    --scribbles /workspace/first.png /workspace/middle.png /workspace/last.png \
-    --prompt "A cyclist rides along a mountain trail." --output /outputs/cyclist.mp4
+  --scribbles /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line.png \
+              /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line-mid.png \
+              /workspace/tianyi/models/animatediff_sparsectrl_scribble/avatar-line-end.png \
+  --prompt 'A cartoon character waves.' \
+  --output /outputs/cyclist.mp4
 ```
 
 ## Evaluation

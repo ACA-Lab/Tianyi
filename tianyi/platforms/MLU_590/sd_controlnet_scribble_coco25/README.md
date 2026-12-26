@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save a sketch with white strokes on black as `outputs/scribble.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+Example input · [sailboat.png](../../../models/sd_controlnet_scribble_coco25/sailboat.png)
 
 ```bash
 tianyi/platforms/MLU_590/sd_controlnet_scribble_coco25/run.sh \
-  --image /outputs/scribble.png --prompt "a blue sailboat on a calm sea" \
+  --image /workspace/tianyi/models/sd_controlnet_scribble_coco25/sailboat.png \
+  --prompt 'A blue sailboat on a calm sea.' \
   --seed 42 --output /outputs/sd_controlnet_scribble_coco25/sample.png
 ```
 

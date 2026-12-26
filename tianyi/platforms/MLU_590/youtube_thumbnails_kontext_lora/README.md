@@ -5,10 +5,13 @@ The runner uses the archived LoRA strength of 0.45 and crops RGB inputs to
 768 × 512. Generation uses 20 FlowMatch Euler steps and guidance 3.5.
 [Model card](https://huggingface.co/fal/Youtube-Thumbnails-Kontext-Dev-LoRA)
 
+Example input · [castle.jpg](../../../models/youtube_thumbnails_kontext_lora/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/youtube_thumbnails_kontext_lora/run.sh \
-    --image scene.png --prompt 'Add bold white lettering at the top.' \
-    --seed 42 --output /outputs/thumbnail.png
+  --image /workspace/tianyi/models/youtube_thumbnails_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/thumbnail.png
 ```
 
 ImgEdit uses the same 50 fixtures and instructions as the A100 benchmark.

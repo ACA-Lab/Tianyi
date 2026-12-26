@@ -12,9 +12,12 @@ On C500 the last two VAE encoder GroupNorm layers compute statistics on the CPU 
 [Build the shared image](../README.md#setup) from the repository root. Set `MUXI_RENDER_DEVICE` to the assigned card's render node.
 The launcher downloads the checkpoint, [text encoders](https://huggingface.co/comfyanonymous/flux_text_encoders) and [VAE](https://modelscope.cn/models/AI-ModelScope/FLUX.1-dev) using the [A100 revisions](../../../models/flex2_preview_inpaint/config.json).
 
+Example input · [castle.jpg](../../../models/flex2_preview_inpaint/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flex2_preview_inpaint/run.sh \
-  --image /assets/input.jpg --prompt 'Transfer the image into a claymation style.' \
+bash tianyi/platforms/MUXI_C500/flex2_preview_inpaint/run.sh \
+  --image /workspace/tianyi/models/flex2_preview_inpaint/castle.jpg \
+  --prompt 'Transfer the image into a claymation style.' \
   --seed 42 --output /outputs/flex2_preview_inpaint/edited.png
 ```
 

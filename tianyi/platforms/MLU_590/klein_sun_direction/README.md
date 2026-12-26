@@ -10,10 +10,13 @@ weights from Hugging Face. Set `HF_TOKEN` after accepting the base model license
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 Pass the scene first and the light sphere second.
 
+Example inputs · [castle.jpg](../../../models/klein_sun_direction/castle.jpg) · [light-sphere.png](../../../models/klein_sun_direction/light-sphere.png)
+
 ```bash
 tianyi/platforms/MLU_590/klein_sun_direction/run.sh \
-  --image /outputs/scene.png /outputs/sphere.png \
-  --prompt "Match the sun direction and lighting shown in the reference sphere while preserving the scene." \
+  --image /workspace/tianyi/models/klein_sun_direction/castle.jpg \
+          /workspace/tianyi/models/klein_sun_direction/light-sphere.png \
+  --prompt 'Match the lighting direction shown on the sphere.' \
   --seed 42 --output /outputs/relit.png
 ```
 

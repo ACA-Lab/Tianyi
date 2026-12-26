@@ -4,12 +4,13 @@ This [LTX-2.3 adapter](https://huggingface.co/SyFeee/ltx2.3-chinese-drama-iclora
 
 ## Inference
 
-Place the guide PNGs under `outputs/guides/`.
+Example input · [89 edge maps](../../../models/ltx23_chinese_drama_canny/guides/)
 
 ```bash
-tianyi/platforms/MLU_590/ltx23_chinese_drama_canny/run.sh --guides /outputs/guides \
-    --prompt "A man walks along a stone courtyard in natural light." \
-    --seed 42 --output /outputs/drama.mp4
+tianyi/platforms/MLU_590/ltx23_chinese_drama_canny/run.sh \
+  --guides /workspace/tianyi/models/ltx23_chinese_drama_canny/guides \
+  --prompt 'A man walks along a stone courtyard in natural light.' \
+  --seed 42 --output /outputs/drama.mp4
 ```
 
 ## Evaluation

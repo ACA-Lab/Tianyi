@@ -4,11 +4,14 @@ Ultra-Realistic Portrait is a LoRA for applying photorealistic portrait edits to
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md), set `MUXI_RENDER_DEVICE` and put the source image in `outputs/`.
+Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE`.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_2511_ultra_realistic_portrait/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_ultra_realistic_portrait/run.sh \
-  --image /outputs/portrait.jpg --prompt "Add soft studio lighting." \
+  --image /workspace/tianyi/models/qwen_edit_2511_ultra_realistic_portrait/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
   --seed 42 --output /outputs/edited.png
 ```
 

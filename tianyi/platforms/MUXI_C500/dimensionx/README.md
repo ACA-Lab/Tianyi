@@ -8,13 +8,14 @@ adapter at scale 1/256 and generates the video in BF16 with dynamic CFG.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photo at
-`outputs/input.jpg`. The runner downloads both checkpoints from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The runner downloads both checkpoints from Hugging Face.
+
+Example input · [input.png](../../../models/dimensionx/input.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/dimensionx/run.sh \
-  --image /outputs/input.jpg --prompt "A coffee martini being prepared" \
+  --image /workspace/tianyi/models/dimensionx/input.png \
+  --prompt 'The camera orbits a ceramic mug.' \
   --seed 42 --output /outputs/orbit.mp4
 ```
 

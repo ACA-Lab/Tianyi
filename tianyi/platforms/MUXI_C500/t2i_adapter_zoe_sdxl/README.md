@@ -4,11 +4,14 @@ The [TencentARC adapter](https://huggingface.co/TencentARC/t2i-adapter-depth-zoe
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. Place `depth.png` and the [A100 rounding table](../pyramid_flow_sd3/README.md#inference) `a100-trig.npz` in `outputs/`. The launcher downloads the model weights on first use.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. Place the [A100 rounding table](../pyramid_flow_sd3/README.md#inference) `a100-trig.npz` in `outputs/`. The launcher downloads the model weights on first use.
+
+Example input · [room-depth-control.png](../../../models/t2i_adapter_zoe_sdxl/room-depth-control.png)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/t2i_adapter_zoe_sdxl/run.sh \
-  --image /assets/depth.png --prompt 'a still life with a glass bottle and a bowl' \
+  --image /workspace/tianyi/models/t2i_adapter_zoe_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/scene.png
 ~~~
 

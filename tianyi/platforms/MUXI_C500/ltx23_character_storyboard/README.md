@@ -13,13 +13,16 @@ and set `MUXI_RENDER_DEVICE` to the assigned render node. Copy the
 [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) to
 `outputs/a100-trig.npz` for the seven noise draws during sampling.
 
-Save a reference image as `outputs/bear.jpg`. The first run downloads the
+The first run downloads the
 LoRA, distilled checkpoint and [Gemma encoder](https://huggingface.co/Comfy-Org/ltx-2)
 from Hugging Face.
 
+Example input · [bear.jpg](../../../models/ltx23_character_storyboard/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_character_storyboard/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/ltx23_character_storyboard/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx23_character_storyboard/sample.mp4
 ```
 

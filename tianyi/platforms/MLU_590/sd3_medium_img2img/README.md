@@ -4,11 +4,14 @@
 
 ## Inference
 
-Prepare the [shared A100 noise tables](../chronoedit_14b/README.md#inference) once. Place a photo in `outputs/`. Both platforms resize it to 1024 × 1024, use guidance 7.5 and start at strength 0.95. That leaves 48 denoising steps on the 50-step schedule.
+Prepare the [shared A100 noise tables](../chronoedit_14b/README.md#inference) once. Both platforms resize it to 1024 × 1024, use guidance 7.5 and start at strength 0.95. That leaves 48 denoising steps on the 50-step schedule.
+
+Example input · [castle.jpg](../../../models/sd3_medium_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/sd3_medium_img2img/run.sh \
-  --image /outputs/source.jpg --prompt "Change the sky to a summer sunset." \
+  --image /workspace/tianyi/models/sd3_medium_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

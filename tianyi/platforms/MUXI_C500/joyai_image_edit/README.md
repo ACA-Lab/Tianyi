@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and save a source image as `outputs/photo.jpg`. The first run downloads the weights from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/joyai_image_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/joyai_image_edit/run.sh \
-  --image /outputs/photo.jpg --prompt "Change the sky to a sunset." \
+  --image /workspace/tianyi/models/joyai_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/joyai_edit.png
 ```
 

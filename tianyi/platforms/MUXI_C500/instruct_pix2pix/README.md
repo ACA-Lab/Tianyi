@@ -6,12 +6,15 @@ InstructPix2Pix edits a source image from a written instruction without a mask.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the
+The first run downloads the
 [InstructPix2Pix checkpoint](https://huggingface.co/timbrooks/instruct-pix2pix/tree/31519b5cb02a7fd89b906d88731cd4d6a7bbf88d) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/instruct_pix2pix/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/instruct_pix2pix/run.sh \
-  --image /outputs/input.jpg --prompt 'Turn the summer landscape into a snowy winter scene.' \
+  --image /workspace/tianyi/models/instruct_pix2pix/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

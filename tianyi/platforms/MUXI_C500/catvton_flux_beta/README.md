@@ -6,9 +6,13 @@ CATVTON-FLUX beta puts a reference garment on a person using an agnostic mask to
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Accept the FLUX.1 Fill terms on Hugging Face and provide `HF_TOKEN` with read access. Pass the person, mask and garment in that order. The model uses a fixed prompt. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [avatar-person.jpg](../../../models/catvton_flux_beta/avatar-person.jpg) · [avatar-garment-mask.png](../../../models/catvton_flux_beta/avatar-garment-mask.png) · [example-shirt.png](../../../models/catvton_flux_beta/example-shirt.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/catvton_flux_beta/run.sh \
-  --image /assets/person.jpg /assets/mask.png /assets/garment.jpg \
+bash tianyi/platforms/MUXI_C500/catvton_flux_beta/run.sh \
+  --image /workspace/tianyi/models/catvton_flux_beta/avatar-person.jpg \
+          /workspace/tianyi/models/catvton_flux_beta/avatar-garment-mask.png \
+          /workspace/tianyi/models/catvton_flux_beta/example-shirt.png \
   --seed 42 --output /outputs/tryon.png
 ```
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put `start.png` and `sketch.png` in `outputs/`. Sketch indices start at zero. This example places a sketch halfway through a 33-frame clip.
+Sketch indices start at zero. This example places a sketch halfway through a 33-frame clip.
+
+Example inputs · [avatar.png](../../../models/tooncomposer/avatar.png) · [avatar-line-end.png](../../../models/tooncomposer/avatar-line-end.png)
 
 ~~~sh
 tianyi/platforms/MLU_590/tooncomposer/run.sh \
-  --image /outputs/start.png --sketch 16 /outputs/sketch.png \
-  --prompt "A girl and a silver-haired boy plant a huge flower. Anime. High quality." \
+  --image /workspace/tianyi/models/tooncomposer/avatar.png \
+  --sketch 16 /workspace/tianyi/models/tooncomposer/avatar-line-end.png \
+  --prompt 'A cartoon character waves.' \
   --output-dir /outputs/tooncomposer
 ~~~
 

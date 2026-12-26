@@ -7,16 +7,17 @@ estimates depth in FP32 and produces a 512 × 512 map on the selected card.
 
 ## Inference
 
-Build the [shared image](../README.md#setup), set
-`MUXI_RENDER_DEVICE` to the assigned card and put a photo in
-`outputs/reference.jpg`. The first run downloads the three
+Build the [shared image](../README.md#setup) and set `MUXI_RENDER_DEVICE` to the assigned card. The first run downloads the three
 [model components](../../../models/control_lora_depth_128_sdxl/config.json)
 from Hugging Face. Place the [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference)
 in `outputs/a100-trig.npz` for the 29 Euler ancestral noise draws.
 
+Example input · [bench.jpg](../../../models/control_lora_depth_128_sdxl/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/control_lora_depth_128_sdxl/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/control_lora_depth_128_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/control_lora_depth_128_sdxl/bench.png
 ```
 

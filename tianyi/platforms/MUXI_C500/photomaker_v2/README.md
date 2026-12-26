@@ -17,16 +17,19 @@ bash scripts/run_a100.sh a100-cu124 python3 -m tianyi.platforms.MUXI_C500.photom
 ```
 
 [Build the shared C500 image and select a card](../README.md#setup).
-Place your reference photo at `outputs/reference.jpg`. Put `img` after the
-person noun in the prompt. The first run downloads
+The first run downloads
 [SDXL Base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0),
 [PhotoMaker V2](https://huggingface.co/TencentARC/PhotoMaker-V2) and
 [buffalo_l](https://huggingface.co/vladmandic/insightface-faceanalysis).
 
+Example input · [portrait.jpg](../../../models/photomaker_v2/portrait.jpg)
+
 ```bash
 export TIANYI_ASSET_DIR="$PWD/outputs"
-bash tianyi/platforms/MUXI_C500/photomaker_v2/run.sh --image /outputs/reference.jpg \
-    --prompt 'a portrait photo of a person img in a garden' --output /outputs/portrait.png
+bash tianyi/platforms/MUXI_C500/photomaker_v2/run.sh \
+  --image /workspace/tianyi/models/photomaker_v2/portrait.jpg \
+  --prompt 'a portrait photo of a person img in a garden' \
+  --output /outputs/portrait.png
 ```
 
 ## Evaluation

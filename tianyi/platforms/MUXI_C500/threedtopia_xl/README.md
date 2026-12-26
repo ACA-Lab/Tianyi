@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Save a photo or an RGBA cutout as `outputs/item.png`. The first run downloads [3DTopia-XL](https://huggingface.co/3DTopia/3DTopia-XL) and the [DINOv2 encoder](https://github.com/facebookresearch/dinov2).
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [3DTopia-XL](https://huggingface.co/3DTopia/3DTopia-XL) and the [DINOv2 encoder](https://github.com/facebookresearch/dinov2).
+
+Example input · [mug.png](../../../models/threedtopia_xl/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/threedtopia_xl/run.sh \
-  --image /outputs/item.png --seed 42 --output /outputs/item.glb
+  --image /workspace/tianyi/models/threedtopia_xl/mug.png --seed 42 \
+  --output /outputs/item.glb
 ```
 
 ## Evaluation

@@ -4,12 +4,15 @@ This image-editing model uses the FireRed 1.1 Q4_K_M checkpoint with the Qwen Im
 
 ## Inference
 
-Place a source image in `outputs/`. The shared MLU590 image downloads the pinned weights on the first run.
+The shared MLU590 image downloads the pinned weights on the first run.
+
+Example input · [castle.jpg](../../../models/firered_image_edit_1_1_gguf/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/firered_image_edit_1_1_gguf/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the shirt to emerald green.' \
-    --output /outputs/firered.png
+  --image /workspace/tianyi/models/firered_image_edit_1_1_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --output /outputs/firered.png
 ```
 
 ## Evaluation

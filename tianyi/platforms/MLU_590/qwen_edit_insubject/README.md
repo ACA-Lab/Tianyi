@@ -5,11 +5,12 @@ subject's appearance. The Diffusers workflow uses Qwen Image Edit in
 BF16 with a 512 × 512 center crop, 50 steps, and true CFG 4.
 [Base weights](https://huggingface.co/Qwen/Qwen-Image-Edit/tree/ac7f9318f633fc4b5778c59367c8128225f1e3de) · [LoRA](https://huggingface.co/peteromallet/Qwen-Image-Edit-InSubject/tree/3d5f8a91cc7b0eaf8eee3648afd58e683b53d117)
 
-Place the reference image in `outputs` and run from the repository root.
+Example input · [mannequin.png](../../../models/qwen_edit_insubject/mannequin.png)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_insubject/run.sh \
-  --image /outputs/input.jpg --prompt 'Make the person wave in the same scene' \
+  --image /workspace/tianyi/models/qwen_edit_insubject/mannequin.png \
+  --prompt 'Make the subject wave.' \
   --seed 42 --output /outputs/edit.png
 ```
 

@@ -7,13 +7,14 @@ schedule, shift 1, CFG 1 and VACE strength 1. It generates 49 frames at
 [Model weights](https://huggingface.co/QuantStack/Wan2.1_T2V_14B_FusionX_VACE-GGUF/tree/ed59e6d6299b5483b99bd4f2352b030f473ff09d) ·
 [Workflow](../../../models/wan21_fusionx_vace_q6_k/workflow.json)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/wan21_fusionx_vace_q6_k/bear.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/wan21_fusionx_vace_q6_k/run.sh \
-  --image /outputs/subject.jpg --prompt 'a bear catching a fish' \
+  --image /workspace/tianyi/models/wan21_fusionx_vace_q6_k/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/vace.mp4
 ```
 

@@ -9,16 +9,17 @@ with BF16 weights, SDPA, guidance 1 and shift 5.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Place the
-[shared math tables](../ctm_lsun_bedroom/README.md#inference) in `outputs/`
-and save the input as `outputs/reference.jpg`. The first run downloads the
+and set `MUXI_RENDER_DEVICE` to the assigned render node. Place the [shared math tables](../ctm_lsun_bedroom/README.md#inference) in `outputs/`. The first run downloads the
 [Wan2.2 base components](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B)
 and both experts from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan22_i2v_moe_distill_lightx2v/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_i2v_moe_distill_lightx2v/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/wan22_i2v_moe_distill_lightx2v/sample.mp4
+  --image /workspace/tianyi/models/wan22_i2v_moe_distill_lightx2v/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan22_i2v_moe_distill_lightx2v/sample.mp4
 ```
 
 ## Evaluation

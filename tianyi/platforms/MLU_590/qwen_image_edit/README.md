@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place an image in `outputs/`. The container reads and writes that directory as `/outputs`.
+The container reads and writes that directory as `/outputs`.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_image_edit/run.sh \
-    --image /outputs/photo.jpg --prompt "Give the photo a claymation style." \
-    --seed 42 --output /outputs/clay.png
+  --image /workspace/tianyi/models/qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/clay.png
 ```
 
 The [A100 settings](../../../models/qwen_image_edit/config.json) use 50 steps and true CFG 4. The pipeline chooses the output dimensions from the input image.

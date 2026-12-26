@@ -4,11 +4,12 @@ The author's ControlNet edits an RGB image using a mask. This benchmark entry us
 
 ## Inference
 
-Put an image at `outputs/source.png` and run from the repository root.
+Example input · [castle.jpg](../../../models/alimama_flux_controlnet_inpainting/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/alimama_flux_controlnet_inpainting/run.sh \
-  --image /outputs/source.png --prompt 'Restyle this image as a watercolor painting.' \
+  --image /workspace/tianyi/models/alimama_flux_controlnet_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/inpaint.png
 ```
 

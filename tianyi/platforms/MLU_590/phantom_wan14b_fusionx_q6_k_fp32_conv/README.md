@@ -6,9 +6,12 @@
 
 The first run downloads the Q6_K checkpoint, UMT5 encoder and Wan VAE from the [pinned repositories](../../../models/phantom_wan14b_fusionx_q6_k/config.json). TF32 is disabled for matrix multiplication and convolution. UniPC solves its small FP32 coefficient systems on the CPU.
 
+Example input · [bear.jpg](../../../models/phantom_wan14b_fusionx_q6_k/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/phantom_wan14b_fusionx_q6_k_fp32_conv/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/phantom_wan14b_fusionx_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/phantom.mp4
 ```
 

@@ -4,10 +4,15 @@
 
 ## Inference
 
-Put two views of the same scene in `outputs/`. The first run downloads the [Align3R checkpoint](https://huggingface.co/cyun9286/Align3R_DepthPro_ViTLarge_BaseDecoder_512_dpt) and Apple's Depth Pro weights.
+The first run downloads the [Align3R checkpoint](https://huggingface.co/cyun9286/Align3R_DepthPro_ViTLarge_BaseDecoder_512_dpt) and Apple's Depth Pro weights.
+
+Example inputs · [kitchen-00.jpg](../../../models/align3r_depthpro/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/align3r_depthpro/kitchen-08.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/align3r_depthpro/run.sh --first /outputs/first.png --second /outputs/second.png --output /outputs/points.npz
+bash tianyi/platforms/MLU_590/align3r_depthpro/run.sh \
+  --first /workspace/tianyi/models/align3r_depthpro/kitchen-00.jpg \
+  --second /workspace/tianyi/models/align3r_depthpro/kitchen-08.jpg \
+  --output /outputs/points.npz
 ```
 
 ## 7-Scenes

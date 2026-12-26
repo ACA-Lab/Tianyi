@@ -9,9 +9,12 @@ of 2.5 and runs with its built-in guidance.
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated card's
 render node. The launcher downloads both checkpoints on first use.
 
+Example input · [Aa.png](../../../models/ref2font_v3/Aa.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/ref2font_v3/run.sh \
-  --image /assets/Aa.png --seed 42 --output /outputs/ref2font-atlas.png
+bash tianyi/platforms/MUXI_C500/ref2font_v3/run.sh \
+  --image /workspace/tianyi/models/ref2font_v3/Aa.png --seed 42 \
+  --output /outputs/ref2font-atlas.png
 ```
 
 The evaluation renders three reference fonts and scores glyph masks in their

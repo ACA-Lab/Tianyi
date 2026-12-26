@@ -6,9 +6,12 @@ InvSR restores an image at 4× resolution in one diffusion step. The first run d
 
 Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to your card's render node. From the repository root, run the default v5 predictor on a local image.
 
+Example input · [bench-128.png](../../../models/invsr/bench-128.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/invsr/run.sh \
-  --image /assets/portrait.png --output /outputs/restored.png --variant v5 --seed 42
+bash tianyi/platforms/MUXI_C500/invsr/run.sh \
+  --image /workspace/tianyi/models/invsr/bench-128.png --output /outputs/restored.png \
+  --variant v5 --seed 42
 ```
 
 The result is saved to `outputs/restored.png`. Use `--variant diftune` to try the second predictor.

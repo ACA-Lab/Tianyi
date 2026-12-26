@@ -6,9 +6,13 @@
 
 Run from the repository root with the shared MLU590 image and [A100 math tables](../chronoedit_14b/README.md#inference). The loader fetches SD 1.5 and CLIP from ModelScope, and the ControlNet weights and pipeline configuration from Hugging Face. The [A100 settings](../../../models/color_canny_controlnet/config.json) use 25 UniPC steps, guidance 7 and control strength 0.8 in FP16. ControlNet and the UNet run on MLU590. The CPU solves the 2 × 2 UniPC coefficient systems.
 
+Example input · [bench.jpg](../../../models/color_canny_controlnet/bench.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/color_canny_controlnet/run.sh --image /outputs/bench.jpg \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/color_canny_controlnet/bench.png
+bash tianyi/platforms/MLU_590/color_canny_controlnet/run.sh \
+  --image /workspace/tianyi/models/color_canny_controlnet/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/color_canny_controlnet/bench.png
 ```
 
 ## Evaluation

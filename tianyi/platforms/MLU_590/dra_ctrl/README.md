@@ -4,13 +4,16 @@
 
 ## Inference
 
-Save a photo as `outputs/source.jpg` and prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. The launcher downloads [HunyuanVideo-I2V](https://huggingface.co/hunyuanvideo-community/HunyuanVideo-I2V/tree/fb9d287ef02fe6d39f2e23df6dcec1294e6c28d2) and the [style-transfer LoRA](https://huggingface.co/Kunbyte/DRA-Ctrl/tree/0accb2409f5ee79d017c5dc9e9799e30a18a047e) from Hugging Face. Both stay on one MLU590 in BF16.
+Prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. The launcher downloads [HunyuanVideo-I2V](https://huggingface.co/hunyuanvideo-community/HunyuanVideo-I2V/tree/fb9d287ef02fe6d39f2e23df6dcec1294e6c28d2) and the [style-transfer LoRA](https://huggingface.co/Kunbyte/DRA-Ctrl/tree/0accb2409f5ee79d017c5dc9e9799e30a18a047e) from Hugging Face. Both stay on one MLU590 in BF16.
+
+Example input · [source.jpg](../../../models/dra_ctrl/source.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/dra_ctrl/run.sh --image /outputs/source.jpg \
-    --source-description 'A stone castle on a rocky hill.' \
-    --prompt 'Render the scene in claymation style.' \
-    --seed 42 --output /outputs/dra_ctrl/edit.png
+bash tianyi/platforms/MLU_590/dra_ctrl/run.sh \
+  --image /workspace/tianyi/models/dra_ctrl/source.jpg \
+  --source-description 'A stone castle on a rocky hill.' \
+  --prompt 'Render the scene in claymation style.' \
+  --seed 42 --output /outputs/dra_ctrl/edit.png
 ```
 
 ## Evaluation

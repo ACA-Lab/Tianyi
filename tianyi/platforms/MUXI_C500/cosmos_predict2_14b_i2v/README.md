@@ -11,11 +11,14 @@ and 16 fps.
 Accept the Hugging Face terms for the model and [Cosmos Guardrail](https://huggingface.co/nvidia/Cosmos-1.0-Guardrail).
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
 `HF_TOKEN` and select the assigned render node with `MUXI_RENDER_DEVICE`.
-Place the input image in `outputs/`. The first run downloads the weights.
+The first run downloads the weights.
+
+Example input · [bench.jpg](../../../models/cosmos_predict2_14b_i2v/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/cosmos_predict2_14b_i2v/run.sh \
-  --image /outputs/reference.jpg --prompt "Camera slowly moves left." \
+  --image /workspace/tianyi/models/cosmos_predict2_14b_i2v/bench.jpg \
+  --prompt 'Camera slowly moves left.' \
   --seed 42 --output /outputs/cosmos.mp4
 ```
 

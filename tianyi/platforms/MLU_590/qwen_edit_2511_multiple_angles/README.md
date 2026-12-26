@@ -5,11 +5,12 @@ changes the viewpoint of an input image. It runs on the BF16 Qwen Image Edit
 2511 pipeline with 20 steps, true CFG 1 and a 768 × 768 output. The runner
 downloads the pinned base and adapter and uses CPU offload for idle modules.
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/qwen_edit_2511_multiple_angles/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_multiple_angles/run.sh \
-  --image /outputs/input.jpg --prompt "Show the subject from the left" \
+  --image /workspace/tianyi/models/qwen_edit_2511_multiple_angles/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/left-view.png
 ```
 

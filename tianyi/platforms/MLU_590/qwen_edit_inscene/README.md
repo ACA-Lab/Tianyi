@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save your photo as `outputs/input.jpg`. The [A100 preprocessing and sampler](../../../models/qwen_edit_inscene/infer.py) keep the aspect ratio and reduce the long edge to at most 768 pixels. The model stays on one MLU590 in BF16 for all 30 steps. True CFG is 4.
+The [A100 preprocessing and sampler](../../../models/qwen_edit_inscene/infer.py) keep the aspect ratio and reduce the long edge to at most 768 pixels. The model stays on one MLU590 in BF16 for all 30 steps. True CFG is 4.
+
+Example input · [mug.png](../../../models/qwen_edit_inscene/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_inscene/run.sh \
-  --image /outputs/input.jpg --prompt "Place the teapot on a wooden table beside a window." \
+  --image /workspace/tianyi/models/qwen_edit_inscene/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
   --seed 42 --output /outputs/teapot.png
 ```
 

@@ -4,11 +4,14 @@ GLM-Image edits an RGB image from a text instruction. The C500 runner uses the [
 
 ## Inference
 
-[Build the shared image and select a C500](../whitebox_cartoonizer/README.md). Put the source photo in `outputs/input.jpg` and run from the repository root.
+[Build the shared image and select a C500](../whitebox_cartoonizer/README.md).
+
+Example input · [castle.jpg](../../../models/glm_image_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/glm_image_edit/run.sh \
-  --image /outputs/input.jpg --prompt "Replace the background with an underground station." \
+  --image /workspace/tianyi/models/glm_image_edit/castle.jpg \
+  --prompt 'Replace the background with an underground station.' \
   --seed 42 --output /outputs/edited.png
 ```
 

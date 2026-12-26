@@ -4,10 +4,14 @@ SeedVR2 3B restores images in one diffusion step using the released video VAE an
 
 ## Inference
 
-Run from the repository root with the shared MLU590 image. Put the input image in the output mount. The VAE and diffusion transformer take turns on the MLU, with the inactive component stored in CPU memory.
+Run from the repository root with the shared MLU590 image. The VAE and diffusion transformer take turns on the MLU, with the inactive component stored in CPU memory.
+
+Example input · [bench-128.png](../../../models/seedvr2_3b/bench-128.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/seedvr2_3b/run.sh --image /outputs/input.png --output /outputs/restored.png --seed 42
+bash tianyi/platforms/MLU_590/seedvr2_3b/run.sh \
+  --image /workspace/tianyi/models/seedvr2_3b/bench-128.png \
+  --output /outputs/restored.png --seed 42
 ```
 
 ## Evaluation

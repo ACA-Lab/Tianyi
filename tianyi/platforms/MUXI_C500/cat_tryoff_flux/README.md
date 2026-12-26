@@ -17,9 +17,13 @@ Pass the person image first and the mask second. The 1152 × 768 result is
 split into two 576 × 768 images. The left half is saved as `garment.png`
 and the right half as `supplemental/garment.png`.
 
+Example inputs · [avatar-person.jpg](../../../models/cat_tryoff_flux/avatar-person.jpg) · [avatar-garment-mask.png](../../../models/cat_tryoff_flux/avatar-garment-mask.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/cat_tryoff_flux/run.sh \
-  --image /assets/person.jpg /assets/mask.png --seed 42 --output /outputs/garment.png
+bash tianyi/platforms/MUXI_C500/cat_tryoff_flux/run.sh \
+  --image /workspace/tianyi/models/cat_tryoff_flux/avatar-person.jpg \
+          /workspace/tianyi/models/cat_tryoff_flux/avatar-garment-mask.png \
+  --seed 42 --output /outputs/garment.png
 ```
 
 ## Evaluation

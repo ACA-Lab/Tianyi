@@ -6,11 +6,12 @@ and LivePortrait renderer run in FP32 on MLU590. The output is a
 25 fps MP4 with the trimmed audio track.
 [Model weights](https://huggingface.co/ChaolongYang/KDTalker/tree/9a944da6028cb344bbc17e720f666e7a6f4209ac)
 
-Put the portrait and recording in `outputs` and run from the repository root.
+Example inputs · [portrait.jpg](../../../models/kdtalker/portrait.jpg) · [sample-speech.wav](../../../models/kdtalker/sample-speech.wav)
 
 ```bash
 tianyi/platforms/MLU_590/kdtalker/run.sh \
-  --portrait /outputs/portrait.png --audio /outputs/driving.wav \
+  --portrait /workspace/tianyi/models/kdtalker/portrait.jpg \
+  --audio /workspace/tianyi/models/kdtalker/sample-speech.wav \
   --output /outputs/kdtalker.mp4
 ```
 

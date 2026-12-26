@@ -5,14 +5,16 @@ cameras and sparse points from a group of overlapping images. This runner
 uses the [official v2 checkpoint](https://huggingface.co/facebook/VGGSfM/tree/643a1eb2069dad9b4cff071960323542477272e3),
 FP16 autocast, DINOv2, ALIKED and PoseLib.
 
-Put the input JPEGs in `outputs/input-scene/images/`. The runner downloads the
+The runner downloads the
 checkpoint and ALIKED weights on first use and writes the reconstruction to
 `outputs/vggsfm/sparse/`.
+
+Example input · [scene](../../../models/vggsfm/scene/)
 
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles
 bash tianyi/platforms/MLU_590/vggsfm/run.sh \
-  --scene /outputs/input-scene --output-dir /outputs/vggsfm
+  --scene /workspace/tianyi/models/vggsfm/scene --output-dir /outputs/vggsfm
 ```
 
 ```bash

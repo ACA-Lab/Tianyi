@@ -11,14 +11,16 @@ Follow the [C500 setup](../README.md#setup) and prepare the shared
 The first run downloads ControlNet and the pipeline configuration from
 Hugging Face and the SD 1.5 and CLIP weights from ModelScope.
 
-Save the [COCO bench photo](https://s3.amazonaws.com/images.cocodataset.org/val2014/COCO_val2014_000000388290.jpg)
-as `outputs/bench.jpg`. The FP16 pipeline uses 25 UniPC steps, guidance 7
+The FP16 pipeline uses 25 UniPC steps, guidance 7
 and ControlNet strength 0.8.
+
+Example input · [bench.jpg](../../../models/color_canny_controlnet/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/color_canny_controlnet/run.sh \
-  --image /outputs/bench.jpg --prompt 'a photo of a bench' --seed 42 \
-  --output /outputs/result.png
+  --image /workspace/tianyi/models/color_canny_controlnet/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/result.png
 ```
 
 ## Evaluation

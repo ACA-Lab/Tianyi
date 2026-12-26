@@ -4,11 +4,14 @@ VACE Preview animates a subject reference image from a text prompt. C500 shares 
 
 ## Inference
 
-Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render node, and place the reference image in the mounted output directory. The launcher downloads the checkpoint to the Hugging Face cache. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the checkpoint to the Hugging Face cache. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [bear.jpg](../../../models/vace_wan21_1_3b_preview/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vace_wan21_1_3b_preview/run.sh \
-  --image /outputs/subject.jpg --prompt 'a brown bear catching a fish' \
+  --image /workspace/tianyi/models/vace_wan21_1_3b_preview/bear.jpg \
+  --prompt 'a brown bear catching a fish' \
   --seed 42 --output /outputs/sample.mp4
 ```
 

@@ -6,12 +6,15 @@
 
 Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the [weights](https://huggingface.co/Wan-AI/Wan-Dancer-14B/tree/85ce88dd8d025459dcf0fe93982d6da8b9002957) from Hugging Face.
 
-Put a portrait at `outputs/source.jpg` and your authorized copy of the five-second benchmark clip at `$HF_HOME/tianyi/wan-dancer/KPopDance_5s.wav`. If `HF_HOME` is unset, use `~/.cache/huggingface`. Run from the repository root with two MLU590 cards.
+If `HF_HOME` is unset, use `~/.cache/huggingface`. Run from the repository root with two MLU590 cards.
+
+Example input · [full-person.jpg](../../../models/wan_dancer/full-person.jpg)
 
 ```bash
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/wan_dancer/run.sh \
-    --image /outputs/source.jpg --prompt "A person turns and raises both arms" \
-    --seed 42 --output /outputs/dance.mp4
+  --image /workspace/tianyi/models/wan_dancer/full-person.jpg \
+  --prompt 'A person turns and raises both arms' \
+  --seed 42 --output /outputs/dance.mp4
 ```
 
 Both stages use the same audio and seed. The final video has 144 frames at 720 × 1280 and 30 fps.

@@ -8,15 +8,17 @@ and 16 fps.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and
-place a reference image at `outputs/reference.jpg`. Run from the repository
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository
 root. The first run downloads the [Q6_K checkpoint](https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF/tree/33c51bb84d4e70ffc0d088aeb6068d40d9446fa3), FP8 UMT5
 text encoder and Wan VAE from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan22_animate_q6_k/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/wan22_animate_q6_k/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/wan22_animate_q6_k.mp4
+  --image /workspace/tianyi/models/wan22_animate_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan22_animate_q6_k.mp4
 ```
 
 ## Evaluation

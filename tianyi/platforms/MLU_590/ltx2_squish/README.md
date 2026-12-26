@@ -4,11 +4,15 @@
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/README.md#mlu590-images) and put the input photo in `outputs/bear.jpg`. The runner downloads [four files](../../../models/ltx2_squish/config.json) from Hugging Face. Euler ancestral CFG++ uses eight steps and CFG 4 to generate 65 frames at 512 × 512 and 24 fps.
+Build the [shared image](../../../../dockerfiles/README.md#mlu590-images). The runner downloads [four files](../../../models/ltx2_squish/config.json) from Hugging Face. Euler ancestral CFG++ uses eight steps and CFG 4 to generate 65 frames at 512 × 512 and 24 fps.
+
+Example input · [bear.jpg](../../../models/ltx2_squish/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/ltx2_squish/run.sh --image /outputs/bear.jpg \
-  --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/ltx2_squish/sample.mp4
+bash tianyi/platforms/MLU_590/ltx2_squish/run.sh \
+  --image /workspace/tianyi/models/ltx2_squish/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltx2_squish/sample.mp4
 ```
 
 ## Evaluation

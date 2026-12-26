@@ -5,14 +5,17 @@ loads the public Wan2.1 base, OmniAvatar adapter, and Wav2Vec2 encoder.
 [Author code](https://github.com/Omni-Avatar/OmniAvatar/tree/1536bf31abaec74364fb7d5883470d5b23ffa7f8)
 · [Weights](https://huggingface.co/OmniAvatar/OmniAvatar-14B/tree/98c30bd8dc922a3f3a36a4b16d7dd3ee957818cc)
 
-Place the portrait and speech audio under the container's output mount.
 Set `MUXI_RENDER_DEVICE` to the allocated C500 render node and run the launcher
 from the repository root.
 
+Example inputs · [portrait.jpg](../../../models/omniavatar_14b/portrait.jpg) · [sample-speech.wav](../../../models/omniavatar_14b/sample-speech.wav)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/omniavatar_14b/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --prompt 'A person speaks to the camera.' --seed 42 --output /outputs/talking.mp4
+  --image /workspace/tianyi/models/omniavatar_14b/portrait.jpg \
+  --audio /workspace/tianyi/models/omniavatar_14b/sample-speech.wav \
+  --prompt 'A person is speaking.' \
+  --seed 42 --output /outputs/talking.mp4
 ```
 
 The launcher uses BF16, 20 denoising steps, and guidance 4.5.

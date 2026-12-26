@@ -7,14 +7,14 @@ strength 0.55. It produces a 768 × 576 image.
 
 ## Inference
 
-Use the [shared C500 image](../whitebox_cartoonizer/README.md) and set
-`MUXI_RENDER_DEVICE` to the allocated card's render node. The first run
-downloads [ControlNet][control], [SDXL][base] and the [FP16 VAE][vae]
-from Hugging Face. Use a reversed grayscale ZoeDepth map as `depth.png`.
+Use the [shared C500 image](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE` to the allocated card's render node. The first run downloads [ControlNet][control], [SDXL][base] and the [FP16 VAE][vae] from Hugging Face. Use a reversed grayscale depth map.
+
+Example input · [room-depth-control.png](../../../models/diffusers_zoe_depth_sdxl/room-depth-control.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/diffusers_zoe_depth_sdxl/run.sh \
-  --image /assets/depth.png --prompt 'A cyclist riding along a path' \
+bash tianyi/platforms/MUXI_C500/diffusers_zoe_depth_sdxl/run.sh \
+  --image /workspace/tianyi/models/diffusers_zoe_depth_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/diffusers_zoe_depth_sdxl/cyclist.png
 ```
 

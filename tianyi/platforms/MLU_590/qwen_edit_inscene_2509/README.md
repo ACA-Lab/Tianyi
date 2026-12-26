@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put the subject photo in `outputs/input.jpg`. The launcher fits it inside 768 × 768 without cropping, then runs 50 steps in BF16 on one MLU590. The [shared settings](../../../models/qwen_edit_inscene_2509/config.json) use true CFG 4 and the adapter's default weight of 1.
+The launcher fits it inside 768 × 768 without cropping, then runs 50 steps in BF16 on one MLU590. The [shared settings](../../../models/qwen_edit_inscene_2509/config.json) use true CFG 4 and the adapter's default weight of 1.
+
+Example input · [mug.png](../../../models/qwen_edit_inscene_2509/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_inscene_2509/run.sh \
-  --image /outputs/input.jpg --prompt "Place the teapot on a wooden table beside a window." \
+  --image /workspace/tianyi/models/qwen_edit_inscene_2509/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
   --seed 42 --output /outputs/teapot.png
 ```
 

@@ -4,10 +4,15 @@
 
 ## Inference
 
-Build the [shared A100 tables](../chronoedit_14b/README.md#inference) once. Put the input image in `outputs`. The launcher downloads the [three checkpoints](../../../models/ltx_10eros/config.json) from Hugging Face. Gemma encodes the prompt on CPU. The MLU runs the BF16 denoiser and both decoders.
+Build the [shared A100 tables](../chronoedit_14b/README.md#inference) once. The launcher downloads the [three checkpoints](../../../models/ltx_10eros/config.json) from Hugging Face. Gemma encodes the prompt on CPU. The MLU runs the BF16 denoiser and both decoders.
+
+Example input · [bear.jpg](../../../models/ltx_10eros/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/ltx_10eros/run.sh --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/ltx_10eros/bear.mp4
+bash tianyi/platforms/MLU_590/ltx_10eros/run.sh \
+  --image /workspace/tianyi/models/ltx_10eros/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltx_10eros/bear.mp4
 ```
 
 ## Evaluation

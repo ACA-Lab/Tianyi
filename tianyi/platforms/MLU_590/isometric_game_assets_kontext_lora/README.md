@@ -4,11 +4,14 @@ The [fal LoRA](https://huggingface.co/fal/3D-Game-Assets-Kontext-Dev-LoRA) turns
 
 ## Inference
 
-Place a photo in `outputs/` and use the shared [A100 math tables](../../../../scripts/build_mlu590_sincos.py) in `$HF_HOME/tianyi/a100-sincos`. The runner adds the adapter's trigger phrase to your prompt, crops the image to 512 × 512 and runs 20 steps with guidance 3.5.
+Use the shared [A100 math tables](../../../../scripts/build_mlu590_sincos.py) in `$HF_HOME/tianyi/a100-sincos`. The runner adds the adapter's trigger phrase to your prompt, crops the image to 512 × 512 and runs 20 steps with guidance 3.5.
+
+Example input · [castle.jpg](../../../models/isometric_game_assets_kontext_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/isometric_game_assets_kontext_lora/run.sh \
-  --image /outputs/cabin.png --prompt 'Keep the red roof and wooden walls.' \
+  --image /workspace/tianyi/models/isometric_game_assets_kontext_lora/castle.jpg \
+  --prompt 'An isometric model of the castle.' \
   --seed 42 --output /outputs/cabin_asset.png
 ```
 

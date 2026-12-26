@@ -8,9 +8,12 @@ in FP32. [Google MAXIM SIDD SavedModel](https://huggingface.co/google/maxim-s3-d
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example input · [bench-noisy.png](../../../models/maxim_s3_sidd/bench-noisy.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/maxim_s3_sidd/run.sh \
-  --image /assets/noisy.jpg --output /outputs/denoised.png
+bash tianyi/platforms/MUXI_C500/maxim_s3_sidd/run.sh \
+  --image /workspace/tianyi/models/maxim_s3_sidd/bench-noisy.png \
+  --output /outputs/denoised.png
 ```
 
 ## Evaluation

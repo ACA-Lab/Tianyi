@@ -8,12 +8,14 @@ from Hugging Face.
 
 ## Inference
 
-Place four RGB images in `outputs/views/images/` and their matching foreground
-masks in `outputs/views/masks/`. Use the same filenames, e.g. `00.png` through
-`03.png`. Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [cube-views](../../../models/lucidfusion/cube-views/)
 
 ```sh
-bash tianyi/platforms/MLU_590/lucidfusion/run.sh --views /outputs/views --seed 42 --output /outputs/pointmaps/00.npz
+bash tianyi/platforms/MLU_590/lucidfusion/run.sh \
+  --views /workspace/tianyi/models/lucidfusion/cube-views --seed 42 \
+  --output /outputs/pointmaps/00.npz
 ```
 
 ## GSO-10 pose evaluation

@@ -9,12 +9,14 @@ from Hugging Face.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and put a photo at
-`outputs/reference.jpg`. Run from the repository root.
+Follow the [C500 setup](../README.md#setup). Run from the repository root.
+
+Example input · [bench.jpg](../../../models/t2i_adapter_pidinet_sdxl/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/t2i_adapter_pidinet_sdxl/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/t2i_adapter_pidinet_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/t2i_adapter_pidinet_sdxl/bench.png
 ```
 

@@ -6,10 +6,13 @@
 
 Run from the repository root with the shared MLU590 image and [A100 noise tables](../chronoedit_14b/README.md#inference). The first run downloads the [pinned checkpoint, Gemma encoder and LoRA](../../../models/ltx23_character_storyboard/config.json) from Hugging Face. The adapter keeps LoRA strength 1 and uses FP32 for the reference encoder’s 3 × 3 × 3 convolutions.
 
+Example input · [bear.jpg](../../../models/ltx23_character_storyboard/bear.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/ltx23_character_storyboard/run.sh --image /outputs/bear.jpg \
-    --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 \
-    --output /outputs/ltx23_character_storyboard/bear.mp4
+bash tianyi/platforms/MLU_590/ltx23_character_storyboard/run.sh \
+  --image /workspace/tianyi/models/ltx23_character_storyboard/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/ltx23_character_storyboard/bear.mp4
 ```
 
 ## Evaluation

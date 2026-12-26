@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place the photo at `outputs/reference.jpg`. The first run downloads the adapter and CLIP vision encoder from Hugging Face and the [FLUX weights](../../../models/xlabs_controlnet/base.json) from ModelScope. For a new cache, build the [shared noise tables](../chronoedit_14b/README.md#inference) once on an A100.
+The first run downloads the adapter and CLIP vision encoder from Hugging Face and the [FLUX weights](../../../models/xlabs_controlnet/base.json) from ModelScope. For a new cache, build the [shared noise tables](../chronoedit_14b/README.md#inference) once on an A100.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_ip_adapter/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/xlabs_flux_ip_adapter/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/xlabs_flux_ip_adapter/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_ip_adapter/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/xlabs_flux_ip_adapter/bench.png
 ```
 
 The MLU runs the BF16 transformer with CPU offload. The CLIP text encoder processes attention weights in blocks of 64 keys and accumulates the weighted values in FP32.

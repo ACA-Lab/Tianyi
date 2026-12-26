@@ -7,15 +7,18 @@ runner uses the [A100 pipeline](../../../models/instantir/infer.py) with
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and save a degraded image as
-`outputs/input.jpg`. The first run downloads [InstantIR](https://huggingface.co/InstantX/InstantIR)
+Follow the [C500 setup](../README.md#setup). The first run downloads [InstantIR](https://huggingface.co/InstantX/InstantIR)
 and [DINOv2](https://huggingface.co/facebook/dinov2-large) from Hugging Face
 and [SDXL](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 from ModelScope.
 
+Example input · [bench-blurred.png](../../../models/instantir/bench-blurred.png)
+
 ```sh
-bash tianyi/platforms/MUXI_C500/instantir/run.sh --image /outputs/input.jpg \
-  --prompt "Restore the photo and recover natural details." --output /outputs/restored.png
+bash tianyi/platforms/MUXI_C500/instantir/run.sh \
+  --image /workspace/tianyi/models/instantir/bench-blurred.png \
+  --prompt 'Restore the photo and recover natural details.' \
+  --output /outputs/restored.png
 ```
 
 ## Evaluation

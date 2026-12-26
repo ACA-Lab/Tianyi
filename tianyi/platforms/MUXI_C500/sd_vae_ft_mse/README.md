@@ -5,13 +5,14 @@ latent representation. The C500 launcher uses the same
 [VAE weights](https://huggingface.co/stabilityai/sd-vae-ft-mse/tree/31f26fdeee1355a5c34592e401dd41e45d25a493)
 as A100 and decodes the posterior mode in FP32.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and place an RGB image
-at `outputs/input.png`. Run from the repository root.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root.
+
+Example input · [castle.jpg](../../../models/sd_vae_ft_mse/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sd_vae_ft_mse/run.sh \
-  --image /outputs/input.png --output /outputs/sd_vae_ft_mse/reconstruction.png
+  --image /workspace/tianyi/models/sd_vae_ft_mse/castle.jpg \
+  --output /outputs/sd_vae_ft_mse/reconstruction.png
 ```
 
 The [DIV2K evaluator](../../../../evaluation/div2k_vae/README.md) downloads

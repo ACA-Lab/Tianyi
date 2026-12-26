@@ -8,13 +8,16 @@ and video diffusion in FP16.
 ## Inference
 
 Build the [shared C500 image](../README.md#setup) and select a card.
-Put the drawing and driving clip in the same input directory.
+
 The first run downloads [AniDoc](https://huggingface.co/Yhmeng1106/anidoc)
 and its [supporting weights](../../../models/anidoc/checkpoints.json).
 
+Example inputs · [avatar.png](../../../models/anidoc/avatar.png) · [avatar-line-motion.mp4](../../../models/anidoc/avatar-line-motion.mp4)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/anidoc/run.sh \
-  --reference /assets/drawing.png --control /assets/sketch.mp4 \
+bash tianyi/platforms/MUXI_C500/anidoc/run.sh \
+  --reference /workspace/tianyi/models/anidoc/avatar.png \
+  --control /workspace/tianyi/models/anidoc/avatar-line-motion.mp4 \
   --output-dir /outputs/anidoc --seed 42
 ```
 

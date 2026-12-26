@@ -2,8 +2,14 @@
 
 AnyLight applies the lighting from the second image to the subject in the first. It runs Qwen-Image-Edit-2511 in BF16 with the AnyLight and eight-step Lightning adapters. The first image sets the aspect ratio, with 1,080 pixels on the short side.
 
+Example inputs · [material-preview.jpg](../../../models/anylight/material-preview.jpg) · [warm-studio.jpg](../../../models/anylight/warm-studio.jpg)
+
 ```bash
-bash tianyi/platforms/MLU_590/anylight/run.sh --image /outputs/preview.png /outputs/lighting.png --prompt 'Apply the lighting from image 2 to image 1.' --seed 42 --output /outputs/edited.png
+bash tianyi/platforms/MLU_590/anylight/run.sh \
+  --image /workspace/tianyi/models/anylight/material-preview.jpg \
+          /workspace/tianyi/models/anylight/warm-studio.jpg \
+  --prompt 'Apply the lighting from image 2 to image 1.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ```bash

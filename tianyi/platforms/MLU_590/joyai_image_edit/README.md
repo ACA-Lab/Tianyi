@@ -9,10 +9,13 @@ snapshot. It samples in BF16 with 40 FlowMatch Euler steps and guidance 4.
 
 Diffusers moves each model component to the card for its forward pass.
 
+Example input · [castle.jpg](../../../models/joyai_image_edit/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/joyai_image_edit/run.sh \
-    --image /outputs/source.jpg --prompt 'Remove the crane.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/joyai_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

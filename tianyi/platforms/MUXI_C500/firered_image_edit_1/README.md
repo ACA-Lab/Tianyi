@@ -6,9 +6,12 @@ FireRed follows text instructions to edit a source image. It loads the original 
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/firered_image_edit_1/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/firered_image_edit_1/run.sh \
-  --image /assets/input.jpg --prompt "Turn the photo into a clay animation still" \
+bash tianyi/platforms/MUXI_C500/firered_image_edit_1/run.sh \
+  --image /workspace/tianyi/models/firered_image_edit_1/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

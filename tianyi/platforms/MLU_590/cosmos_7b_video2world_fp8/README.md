@@ -4,10 +4,15 @@ Cosmos animates a still image from a text prompt. The [ComfyUI workflow](../../.
 
 ## Inference
 
-Place the input image in `outputs/`. The first run downloads the three checkpoints. The output contains 49 frames at 704 × 704 and 24 fps.
+The first run downloads the three checkpoints. The output contains 49 frames at 704 × 704 and 24 fps.
+
+Example input · [bear.jpg](../../../models/cosmos_7b_video2world_fp8/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/cosmos_7b_video2world_fp8/run.sh --image /outputs/reference.jpg --prompt 'A bear in the water' --seed 42 --output /outputs/cosmos_7b_video2world_fp8/bear.mp4
+bash tianyi/platforms/MLU_590/cosmos_7b_video2world_fp8/run.sh \
+  --image /workspace/tianyi/models/cosmos_7b_video2world_fp8/bear.jpg \
+  --prompt 'A bear in the water' \
+  --seed 42 --output /outputs/cosmos_7b_video2world_fp8/bear.mp4
 ```
 
 ## Evaluation

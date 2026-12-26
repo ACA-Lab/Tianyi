@@ -4,12 +4,15 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the [GGUF model, projector and LoRA](https://huggingface.co/rafacost/DreamOmni2-7.6B-GGUF/tree/4e2a53811edad29226f307572e2bcf0b497c1625) and the [Kontext weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33). Save the source photo as `outputs/input.jpg`.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the [GGUF model, projector and LoRA](https://huggingface.co/rafacost/DreamOmni2-7.6B-GGUF/tree/4e2a53811edad29226f307572e2bcf0b497c1625) and the [Kontext weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33).
+
+Example input · [input.png](../../../models/dreamomni2_gguf/input.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/dreamomni2_gguf/run.sh \
-    --image /outputs/input.jpg --prompt 'Change the mug to light blue' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/dreamomni2_gguf/input.png \
+  --prompt 'Change the mug to light blue' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

@@ -4,11 +4,12 @@ This port uses depth mode 1 of the six-mode Xinsir ControlNet Union to generate 
 
 ## Inference
 
-Place an RGB depth map in `outputs/`.
+Example input · [room-depth-control.png](../../../models/xinsir_union_sdxl/room-depth-control.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/xinsir_union_sdxl/run.sh \
-  --image /outputs/depth.png --prompt "A cyclist riding along a path" \
+  --image /workspace/tianyi/models/xinsir_union_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

@@ -4,12 +4,16 @@
 
 ## Inference
 
-Place the portrait and audio under `outputs/`. The first run downloads the [LiveTalk, Wan 2.1 and Wav2Vec2 checkpoints](../../../models/livetalk/config.json) from Hugging Face. Use `--author-audio` in place of `--audio` to try the five-second example from the authors.
+The first run downloads the [LiveTalk, Wan 2.1 and Wav2Vec2 checkpoints](../../../models/livetalk/config.json) from Hugging Face. Use `--author-audio` in place of `--audio` to try the five-second example from the authors.
+
+Example inputs · [portrait.jpg](../../../models/livetalk/portrait.jpg) · [sample-speech.wav](../../../models/livetalk/sample-speech.wav)
 
 ```bash
-bash tianyi/platforms/MLU_590/livetalk/run.sh --image /outputs/reference.png \
-    --audio /outputs/speech.wav --prompt 'A person speaks to the camera' \
-    --output /outputs/avatar.mp4
+bash tianyi/platforms/MLU_590/livetalk/run.sh \
+  --image /workspace/tianyi/models/livetalk/portrait.jpg \
+  --audio /workspace/tianyi/models/livetalk/sample-speech.wav \
+  --prompt 'A person speaks to the camera' \
+  --output /outputs/avatar.mp4
 ```
 
 ## Evaluation

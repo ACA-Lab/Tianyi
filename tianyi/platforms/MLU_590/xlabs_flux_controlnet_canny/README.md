@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put a photo in `outputs/reference.jpg` and prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. The launcher downloads ControlNet from Hugging Face and the [FLUX.1-dev components](../../../models/xlabs_controlnet/base.json) from ModelScope.
+Prepare the [shared A100 tables](../chronoedit_14b/README.md#inference) for the initial noise. The launcher downloads ControlNet from Hugging Face and the [FLUX.1-dev components](../../../models/xlabs_controlnet/base.json) from ModelScope.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_canny/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/xlabs_flux_controlnet_canny/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/xlabs_flux_controlnet_canny/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_canny/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/xlabs_flux_controlnet_canny/bench.png
 ```
 
 ## Evaluation

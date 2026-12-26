@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a photo in `outputs/`. The launcher downloads the BF16 checkpoint from Hugging Face and moves each component onto one MLU590 when needed. Both text and image guidance are 1.0 in the [shared configuration](../../../models/boogu_image_01_edit_turbo/config.json).
+The launcher downloads the BF16 checkpoint from Hugging Face and moves each component onto one MLU590 when needed. Both text and image guidance are 1.0 in the [shared configuration](../../../models/boogu_image_01_edit_turbo/config.json).
+
+Example input · [castle.jpg](../../../models/boogu_image_01_edit_turbo/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/boogu_image_01_edit_turbo/run.sh \
-  --image /outputs/reference.jpg --prompt "Turn this image into a watercolor painting." \
+  --image /workspace/tianyi/models/boogu_image_01_edit_turbo/castle.jpg \
+  --prompt 'Turn this image into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

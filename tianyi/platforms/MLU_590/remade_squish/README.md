@@ -4,12 +4,12 @@ Squish is a Wan2.1 I2V 14B LoRA that adds a squash effect to the subject. The sh
 
 ## Inference
 
-From the repository root, put a reference image at `outputs/remade_squish/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_squish/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_squish/run.sh \
-  --image /outputs/remade_squish/reference.jpg \
-  --prompt 'a soft clay figure gently squashes flat on a table' \
+  --image /workspace/tianyi/models/remade_squish/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_squish/sample.mp4
 ```
 

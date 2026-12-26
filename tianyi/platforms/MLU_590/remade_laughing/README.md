@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a portrait in `outputs/person.jpg`. The [A100 workflow](../../../models/remade_laughing/workflow.json) and the MLU590 runner use 30 DPM++ steps, CFG 6 and shift 5. Both produce 33 frames at 480 × 480 and 16 fps. The author’s original graph uses 81 frames at 720 × 720.
+The [A100 workflow](../../../models/remade_laughing/workflow.json) and the MLU590 runner use 30 DPM++ steps, CFG 6 and shift 5. Both produce 33 frames at 480 × 480 and 16 fps. The author’s original graph uses 81 frames at 720 × 720.
+
+Example input · [portrait.jpg](../../../models/remade_laughing/portrait.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/remade_laughing/run.sh \
-  --image /outputs/person.jpg --prompt "The person starts laughing and leans back." \
+  --image /workspace/tianyi/models/remade_laughing/portrait.jpg \
+  --prompt 'A person smiles and starts laughing.' \
   --seed 42 --output /outputs/laughing.mp4
 ```
 

@@ -12,9 +12,11 @@ and set `MUXI_RENDER_DEVICE` to the assigned card's render node. The
 control directory contains `pose.mp4`, `image_input.png`,
 `pose_input.png` and `mask_input.png`.
 
+Example input · [pose-control](../../../models/one_to_all_14b/pose-control/)
+
 ```sh
 tianyi/platforms/MUXI_C500/one_to_all_14b/run.sh \
-  --control-dir /outputs/controls/example --seed 42 \
+  --control-dir /workspace/tianyi/models/one_to_all_14b/pose-control --seed 42 \
   --output-dir /outputs/generated
 ```
 

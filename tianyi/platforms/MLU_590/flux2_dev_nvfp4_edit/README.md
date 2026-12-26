@@ -7,15 +7,17 @@ On large images, MLU590 processes attention in blocks of 256 queries.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and save
-the source image as `outputs/street.png`. Run from the repository root. The
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository root. The
 launcher fetches the model and the [FP8 Mistral encoder and VAE](https://huggingface.co/Comfy-Org/flux2-dev/tree/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7)
 from Hugging Face. For gated files, accept the model terms and set `HF_TOKEN`.
 
+Example input · [castle.jpg](../../../models/flux2_dev_nvfp4_edit/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/flux2_dev_nvfp4_edit/run.sh \
-    --image /outputs/street.png --prompt "Turn the parked car blue." \
-    --seed 42 --output /outputs/blue-car.png
+  --image /workspace/tianyi/models/flux2_dev_nvfp4_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/blue-car.png
 ```
 
 ## Evaluation

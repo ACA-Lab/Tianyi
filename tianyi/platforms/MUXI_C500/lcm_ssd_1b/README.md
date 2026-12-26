@@ -12,9 +12,12 @@ four LCM steps, strength 0.5 and guidance 1.0.
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example input · [castle.jpg](../../../models/lcm_ssd_1b/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/lcm_ssd_1b/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a pencil sketch" \
+bash tianyi/platforms/MUXI_C500/lcm_ssd_1b/run.sh \
+  --image /workspace/tianyi/models/lcm_ssd_1b/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

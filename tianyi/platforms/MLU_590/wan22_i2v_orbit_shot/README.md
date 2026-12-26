@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 configuration](../../../models/wan22_i2v_orbit_shot/config.json).
+
+Example input · [bear.jpg](../../../models/wan22_i2v_orbit_shot/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan22_i2v_orbit_shot/run.sh \
-  --image /outputs/reference.jpg --prompt 'The camera circles a bronze statue in a garden.' \
+  --image /workspace/tianyi/models/wan22_i2v_orbit_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan22_i2v_orbit_shot/sample.mp4
 ```
 

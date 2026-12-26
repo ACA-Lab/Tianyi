@@ -7,13 +7,15 @@ and 24 fps. [Published checkpoint and upscaler](https://huggingface.co/Lightrick
 
 ## Inference
 
-Build the shared C500 image, set `MUXI_RENDER_DEVICE`, and put the
-reference JPEG under the host output directory. The launcher downloads
+Build the shared C500 image and set `MUXI_RENDER_DEVICE`. The launcher downloads
 the model weights on first use. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [bear.jpg](../../../models/ltx_video_098_13b_distilled/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx_video_098_13b_distilled/run.sh \
-  --image /outputs/reference.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx_video_098_13b_distilled/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx098.mp4
 ```
 

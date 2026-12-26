@@ -11,13 +11,15 @@ AVX-512DQ and FMA. The CPU handles the control image and selected FLUX
 projections. CLIP accumulates residuals in FP32.
 
 Reuse the [A100 rounding tables](../ctm_lsun_bedroom/README.md#inference)
-for noise and layer normalization. Place `a100-trig.npz` and `ctm/rsqrt.raw`
-under `outputs/` alongside `reference.jpg`. The runner downloads FLUX.1-dev
+for noise and layer normalization. Place `a100-trig.npz` and `ctm/rsqrt.raw` under `outputs/`. The runner downloads FLUX.1-dev
 from ModelScope and the Canny v2 weights from Hugging Face.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_canny_v2/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_canny_v2/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_canny_v2/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

@@ -6,9 +6,12 @@ FLUX.2 Klein 9B NVFP4 edits a reference image from a text instruction. The share
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. Accept the checkpoint terms on Hugging Face and set `HF_TOKEN` before the first run. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/flux2_klein_9b_nvfp4_edit/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_9b_nvfp4_edit/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/flux2_klein_9b_nvfp4_edit/run.sh \
+  --image /workspace/tianyi/models/flux2_klein_9b_nvfp4_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

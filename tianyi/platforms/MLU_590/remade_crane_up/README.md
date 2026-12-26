@@ -4,12 +4,12 @@ Remade Crane Up is a Wan2.1 I2V 14B LoRA that animates an upward camera move fro
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_crane_up/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_crane_up/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_crane_up/run.sh \
-  --image /outputs/remade_crane_up/reference.jpg \
-  --prompt 'cr4n3 crane up effect, the camera rises above a garden courtyard' \
+  --image /workspace/tianyi/models/remade_crane_up/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_crane_up/sample.mp4
 ```
 

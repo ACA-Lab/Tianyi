@@ -4,11 +4,13 @@
 
 ## Inference
 
-Save the source image under `outputs`.
+Example input · [castle.jpg](../../../models/flux1_kontext_dev_fp8/castle.jpg)
 
 ```bash
-tianyi/platforms/MLU_590/flux1_kontext_dev_fp8/run.sh --image /outputs/source.jpg \
-    --prompt "Turn the scene into a clay model." --seed 42 --output /outputs/edit.png
+tianyi/platforms/MLU_590/flux1_kontext_dev_fp8/run.sh \
+  --image /workspace/tianyi/models/flux1_kontext_dev_fp8/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 ## Evaluation

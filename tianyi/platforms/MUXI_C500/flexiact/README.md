@@ -6,11 +6,14 @@ C500 enables antialiasing when resizing the input. It computes masked attention 
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root and select the assigned card. Put a source image in `outputs/source.jpg`. The launcher downloads the weights on first use.
+[Build the shared image](../README.md#setup) from the repository root and select the assigned card. The launcher downloads the weights on first use.
+
+Example input · [kitchen-00.jpg](../../../models/flexiact/kitchen-00.jpg)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/flexiact/run.sh \
-  --image /outputs/source.jpg --prompt 'A red toy car on a table' \
+  --image /workspace/tianyi/models/flexiact/kitchen-00.jpg \
+  --prompt 'A yellow toy bulldozer on a table' \
   --seed 42 --output /outputs/rotate.mp4
 ~~~
 

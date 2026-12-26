@@ -6,11 +6,15 @@ author's image preprocessing. [Checkpoint](https://huggingface.co/yslan/STream3R
 
 ## Inference
 
-Pass all frames in order. The model processes them in a single causal
-forward pass and writes the depth and geometry to an NPZ file.
+Pass all frames in order. The model processes the frames in a single causal forward pass and writes the depth and geometry to an NPZ file.
+
+Example inputs · [kitchen-00.jpg](../../../models/stream3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/stream3r/kitchen-08.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/stream3r/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/geometry.npz
+bash tianyi/platforms/MLU_590/stream3r/run.sh \
+  --images /workspace/tianyi/models/stream3r/kitchen-00.jpg \
+           /workspace/tianyi/models/stream3r/kitchen-08.jpg \
+  --output /outputs/geometry.npz
 ```
 
 ## Evaluation

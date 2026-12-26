@@ -6,13 +6,15 @@ produces an 81-frame, 624 × 624 clip at 16 fps.
 
 ## Inference
 
-Run from the repository root with a photo at `outputs/bear.jpg`.
 The first run downloads the [Wan-AI checkpoint](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers/tree/b184e23a8a16b20f108f727c902e769e873ffc73).
+
+Example input · [bear.jpg](../../../models/wan21_i2v_14b_480p/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan21_i2v_14b_480p/run.sh \
-    --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/wan21_i2v_14b_480p/bear.mp4
+  --image /workspace/tianyi/models/wan21_i2v_14b_480p/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan21_i2v_14b_480p/bear.mp4
 ```
 
 Both platforms use [50 UniPC steps and guidance 5](../../../models/wan21_i2v_14b_480p/config.json).

@@ -6,12 +6,15 @@
 
 The control VAE and initial latents use consecutive draws from the same seed. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host. Only the sine and cosine tables are needed.
 
-Place a reference portrait in `outputs/` and run from the repository root. The five face analysis networks run on MLU590. FLUX moves components to the card as needed.
+The five face analysis networks run on MLU590. FLUX moves components to the card as needed.
+
+Example input · [reference.jpg](../../../models/infiniteyou/reference.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/infiniteyou/run.sh \
-    --image /outputs/reference.jpg --prompt "A person in a blue jacket on a sunlit street" \
-    --seed 42 --output /outputs/portrait.png
+  --image /workspace/tianyi/models/infiniteyou/reference.jpg \
+  --prompt 'A person wearing a blue jacket in a sunlit street.' \
+  --seed 42 --output /outputs/portrait.png
 ```
 
 ## Evaluation

@@ -6,10 +6,15 @@ The [pose IC-LoRA](https://huggingface.co/Lightricks/LTX-Video-ICLoRA-pose-13b-0
 
 Generate the shared math tables once on an A100 with `python3 -m scripts.build_mlu590_sincos`. Copy `tianyi/a100-sincos` under the Hugging Face cache on the MLU host, or mount the same cache on both hosts.
 
-Place 33 RGB PNGs in `outputs/poses` in filename order. The launcher uses the existing `tianyi:a100-cu124` image without GPU access for PyTorch 2.6 CPU VAE encoding. The MLU590 image runs BF16 denoising on the card and tiled VAE decoding on CPU. The launcher removes intermediate latents after each run.
+The launcher uses the existing `tianyi:a100-cu124` image without GPU access for PyTorch 2.6 CPU VAE encoding. The MLU590 image runs BF16 denoising on the card and tiled VAE decoding on CPU. The launcher removes intermediate latents after each run.
+
+Example input · [pose-guides](../../../models/ltx097_pose_control/pose-guides/)
 
 ```sh
-bash tianyi/platforms/MLU_590/ltx097_pose_control/run.sh --poses /outputs/poses --prompt "A dancer twirls in a public plaza." --output /outputs/dance.mp4
+bash tianyi/platforms/MLU_590/ltx097_pose_control/run.sh \
+  --poses /workspace/tianyi/models/ltx097_pose_control/pose-guides \
+  --prompt 'A dancer raises both arms in a public plaza.' \
+  --output /outputs/dance.mp4
 ```
 
 ## Evaluation

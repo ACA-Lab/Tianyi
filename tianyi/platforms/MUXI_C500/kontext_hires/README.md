@@ -7,13 +7,14 @@ The pipeline loads the adapter at scale 1 and uses BF16 with CPU offload.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and put a source photo in
-`outputs/input.jpg`. The first run downloads the base model and adapter.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the base model and adapter.
+
+Example input · [castle.jpg](../../../models/kontext_hires/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kontext_hires/run.sh \
-  --image /outputs/input.jpg --prompt 'Add fine detail to the stone wall.' \
+  --image /workspace/tianyi/models/kontext_hires/castle.jpg \
+  --prompt 'Recover fine details in the brickwork.' \
   --seed 42 --output /outputs/edit.png
 ```
 

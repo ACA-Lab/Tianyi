@@ -2,12 +2,12 @@
 
 Each RGB fixture is resized to 512 × 512 before inference. Inference prepends `Zoom into the red highlighted area.` and a space to the instruction. The judge reads the original instruction. Outputs are requested at 512 × 512. The adapter weight is 1. Sampling uses 16 steps and true CFG 4.
 
-Example input · [castle.jpg](castle.jpg)
+Example input · [marked-sign.png](marked-sign.png)
 
 ```sh
 bash tianyi/models/qwen_edit_zoom_master/run.sh \
-  --image /workspace/tianyi/models/qwen_edit_zoom_master/castle.jpg \
-  --prompt 'Turn the castle into a watercolor painting.' \
+  --image /workspace/tianyi/models/qwen_edit_zoom_master/marked-sign.png \
+  --prompt 'Show a close-up of the sign.' \
   --seed 42 --output /outputs/edited.png
 ```
 

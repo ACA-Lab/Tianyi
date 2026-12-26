@@ -6,9 +6,12 @@ Swin2SR Classical reconstructs an RGB image at twice its input width and height.
 
 Build the shared C500 image and select a render node. The launcher downloads the pinned checkpoint from Hugging Face on the first run. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bench-128.png](../../../models/swin2sr_classical_x2/bench-128.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/swin2sr_classical_x2/run.sh \
-  --image /assets/low.png --output /outputs/restored.png
+bash tianyi/platforms/MUXI_C500/swin2sr_classical_x2/run.sh \
+  --image /workspace/tianyi/models/swin2sr_classical_x2/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 ## Evaluation

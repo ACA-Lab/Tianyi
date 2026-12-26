@@ -11,9 +11,12 @@ output projection and VAE in BF16. Generation on C500 uses PyTorch attention.
 and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run
 downloads the model from Hugging Face.
 
+Example input · [castle.jpg](../../../models/firered_image_edit_1_1/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs tianyi/platforms/MUXI_C500/firered_image_edit_1_1/run.sh \
-  --image /assets/input.jpg --prompt "Transfer the image into a hand-sculpted claymation style." \
+tianyi/platforms/MUXI_C500/firered_image_edit_1_1/run.sh \
+  --image /workspace/tianyi/models/firered_image_edit_1_1/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

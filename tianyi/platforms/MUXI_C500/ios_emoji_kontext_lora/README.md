@@ -6,12 +6,15 @@ This LoRA turns the subject of a photo into a rounded, shaded emoji.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/starsfriday/Kontext-Emoji-LoRA) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/ios_emoji_kontext_lora/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ios_emoji_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Keep the orange fur and the white spot on the nose.' \
+  --image /workspace/tianyi/models/ios_emoji_kontext_lora/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
   --seed 42 --output /outputs/result.png
 ```
 

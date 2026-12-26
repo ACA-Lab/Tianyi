@@ -4,12 +4,13 @@ FLUX.1 Fill edits the masked part of a photo. ImgEdit provides a source image an
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/flux1_fill_dev/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux1_fill_dev/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/fill.png
+  --image /workspace/tianyi/models/flux1_fill_dev/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/fill.png
 ```
 
 The first run downloads the [checkpoint and pipeline files](https://modelscope.cn/models/AI-ModelScope/FLUX.1-Fill-dev) from ModelScope. The MLU runs the BF16 pipeline. Idle components move back to host memory between stages.

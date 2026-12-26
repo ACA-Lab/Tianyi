@@ -4,11 +4,15 @@
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images), save a reference image as `outputs/input.jpg` and run from the repository root. The [A100 workflow](../../../models/wan21_lightx2v_720p_step_cfg_distill/) fits the image to 163,840 pixels, then rounds both dimensions down to multiples of 16. It produces nine frames at 8 fps.
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The [A100 workflow](../../../models/wan21_lightx2v_720p_step_cfg_distill/) fits the image to 163,840 pixels, then rounds both dimensions down to multiples of 16. It produces nine frames at 8 fps.
+
+Example input · [bear.jpg](../../../models/wan21_lightx2v_720p_step_cfg_distill/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan21_lightx2v_720p_step_cfg_distill/run.sh \
-    --image /outputs/input.jpg --prompt 'A bear in the water' --seed 42 --output /outputs/bear.mkv
+  --image /workspace/tianyi/models/wan21_lightx2v_720p_step_cfg_distill/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mkv
 ```
 
 ## Evaluation

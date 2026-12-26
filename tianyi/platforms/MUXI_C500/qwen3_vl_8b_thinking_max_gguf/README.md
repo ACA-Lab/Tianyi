@@ -4,11 +4,14 @@ Qwen3-VL generates a caption from an image and a prompt. The runner downloads th
 
 ## Inference
 
-Set `MUXI_RENDER_DEVICE` to your allocated render node and place an image in `outputs/source.jpg`. Run from the repository root.
+Set `MUXI_RENDER_DEVICE` to your allocated render node. Run from the repository root.
+
+Example input · [castle.jpg](../../../models/qwen3_vl_8b_thinking_max_gguf/castle.jpg)
 
 ~~~bash
 bash tianyi/platforms/MUXI_C500/qwen3_vl_8b_thinking_max_gguf/run.sh \
-  --image /outputs/source.jpg --output /outputs/caption.txt
+  --image /workspace/tianyi/models/qwen3_vl_8b_thinking_max_gguf/castle.jpg \
+  --output /outputs/caption.txt
 ~~~
 
 The runner uses greedy decoding, a 4,096-token context and at least 1,024 image tokens. It generates up to 512 tokens and saves the final caption.

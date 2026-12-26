@@ -9,13 +9,16 @@ guidance 3 and eta 1 to produce a 256 × 256 view. The launcher downloads
 ## Inference
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the assigned
-render node. Put the source image in `outputs/input.png`. This example
+render node. This example
 moves the camera 90 degrees in azimuth and keeps its elevation and
 distance unchanged.
 
+Example input · [mug.png](../../../models/zero123/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/zero123/run.sh \
-  --image /outputs/input.png --azimuth 90 --output /outputs/zero123.png
+  --image /workspace/tianyi/models/zero123/mug.png \
+  --azimuth 90 --output /outputs/zero123.png
 ```
 
 ## Evaluation

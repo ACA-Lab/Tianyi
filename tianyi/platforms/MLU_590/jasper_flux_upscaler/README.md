@@ -4,11 +4,14 @@ This model enlarges an RGB image by 4× using a bicubic condition and the FLUX.1
 
 ## Inference
 
-Place the image in `outputs/`. The prompt is empty unless supplied with `--prompt`.
+The prompt is empty unless supplied with `--prompt`.
+
+Example input · [portrait.jpg](../../../models/jasper_flux_upscaler/portrait.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/jasper_flux_upscaler/run.sh \
-  --image /outputs/input.png --output /outputs/upscaled.png
+  --image /workspace/tianyi/models/jasper_flux_upscaler/portrait.jpg \
+  --output /outputs/upscaled.png
 ```
 
 ## Evaluation

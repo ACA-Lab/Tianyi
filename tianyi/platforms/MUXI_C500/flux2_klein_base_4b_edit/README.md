@@ -6,9 +6,12 @@ FLUX.2 Klein Base 4B edits a reference image from a text instruction. C500 keeps
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/flux2_klein_base_4b_edit/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_base_4b_edit/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/flux2_klein_base_4b_edit/run.sh \
+  --image /workspace/tianyi/models/flux2_klein_base_4b_edit/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
   --seed 42 --output /outputs/edited.png
 ```
 

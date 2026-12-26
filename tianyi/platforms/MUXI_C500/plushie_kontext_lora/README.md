@@ -9,15 +9,17 @@ the output size up to 1,048,576 pixels.
 
 ## Inference
 
-[Build the shared image](../whitebox_cartoonizer/README.md#inference), set
-`MUXI_RENDER_DEVICE` to the allocated card and put a photo in `outputs/cat.jpg`.
+[Build the shared image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to the allocated card.
 The first run downloads the base and adapter. The pipeline adds
 `Convert to plushie style` to the instruction and samples for 28 steps
 at guidance 2.5 with a CPU generator.
 
+Example input · [avatar.png](../../../models/plushie_kontext_lora/avatar.png)
+
 ```sh
 tianyi/platforms/MUXI_C500/plushie_kontext_lora/run.sh \
-  --image /outputs/cat.jpg --prompt "Keep the cat's green eyes." \
+  --image /workspace/tianyi/models/plushie_kontext_lora/avatar.png \
+  --prompt 'Turn the character into a plush toy.' \
   --seed 42 --output /outputs/plushie.png
 ```
 

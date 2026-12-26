@@ -4,13 +4,18 @@
 
 ## Inference
 
-Put the input clip in `outputs/road.mp4`. From the repository root, run the following command with the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
+From the repository root, run the following command with the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
+
+Example inputs · [road.jpg](../../../models/ltx23_iced_insight/road.jpg) · [compressed-road.mp4](../../../models/ltx23_iced_insight/compressed-road.mp4)
 
 ```bash
-bash tianyi/platforms/MLU_590/ltx23_iced_insight/run.sh --video /outputs/road.mp4 \
-    --prompt "Remove compression artifacts and restore fine detail." \
-    --seed 42 --output /outputs/restored.mp4
+bash tianyi/platforms/MLU_590/ltx23_iced_insight/run.sh \
+  --video /workspace/tianyi/models/ltx23_iced_insight/compressed-road.mp4 \
+  --prompt 'Remove compression artifacts and restore fine detail.' \
+  --seed 42 --output /outputs/restored.mp4
 ```
+
+To restore a still image, replace `--video /workspace/tianyi/models/ltx23_iced_insight/compressed-road.mp4` with `--image /workspace/tianyi/models/ltx23_iced_insight/road.jpg`. The runner repeats the image for 17 frames. The runner repeats the frame 17 times.
 
 The first run downloads the [checkpoint and LoRA](https://huggingface.co/joyfox/LTX2.3-ICEdit-Insight), the LTX upscaler and [Gemma](https://modelscope.cn/models/google/gemma-3-12b-it). The output contains 17 frames at 320 × 512 and 24 fps.
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a photo in `outputs/portrait.jpg`. The [A100 entry](../../../models/qwen_edit_studio_delight/infer.py) resizes the RGB image to 512 × 512 and adds the lighting instruction to the prompt. The MLU entry uses the same preprocessing, LoRA weight of 1, 16 steps and true CFG of 4.
+The [A100 entry](../../../models/qwen_edit_studio_delight/infer.py) resizes the RGB image to 512 × 512 and adds the lighting instruction to the prompt. The MLU entry uses the same preprocessing, LoRA weight of 1, 16 steps and true CFG of 4.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_studio_delight/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_studio_delight/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Soften the shadows on the face.' \
-    --seed 42 --output /outputs/delight.png
+  --image /workspace/tianyi/models/qwen_edit_studio_delight/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
+  --seed 42 --output /outputs/delight.png
 ```
 
 ## Evaluation

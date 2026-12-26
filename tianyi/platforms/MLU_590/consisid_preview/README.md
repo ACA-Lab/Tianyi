@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and place a portrait at `outputs/reference.png`. The example uses 50 BF16 steps, guidance 6 and seed 42. It writes 49 frames at 720 × 480 and 8 fps.
+Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The example uses 50 BF16 steps, guidance 6 and seed 42. It writes 49 frames at 720 × 480 and 8 fps.
+
+Example input · [portrait.jpg](../../../models/consisid_preview/portrait.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/consisid_preview/run.sh \
-  --reference /outputs/reference.png --prompt 'The person walks along a sunlit street.' \
+  --reference /workspace/tianyi/models/consisid_preview/portrait.jpg \
+  --prompt 'The person walks along a sunlit street.' \
   --output /outputs/consisid.mp4
 ```
 

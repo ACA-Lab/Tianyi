@@ -6,11 +6,14 @@ This adapter for FLUX.2-dev changes the camera angle of a reference photo. Its 7
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. Accept the [FLUX.2-dev terms](https://huggingface.co/black-forest-labs/FLUX.2-dev) and set `HF_TOKEN` before the first download.
+Accept the [FLUX.2-dev terms](https://huggingface.co/black-forest-labs/FLUX.2-dev) and set `HF_TOKEN` before the first download.
+
+Example input · [mug.png](../../../models/flux2_multi_angles_v2/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux2_multi_angles_v2/run.sh \
-  --image /outputs/input.jpg --prompt 'Show the subject from the left at eye level.' \
+  --image /workspace/tianyi/models/flux2_multi_angles_v2/mug.png \
+  --prompt 'Show the mug from the left.' \
   --seed 42 --output /outputs/result.png
 ```
 

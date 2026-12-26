@@ -4,12 +4,15 @@ This FLUX.1 Kontext adapter creates a different shot within an existing scene. T
 
 ## Inference
 
-Place `scene.jpg` in `$PWD/outputs`. The runner adds the adapter's trigger phrase to the prompt.
+The runner adds the adapter's trigger phrase to the prompt.
+
+Example input · [kitchen-00.jpg](../../../models/inscene_kontext_lora/kitchen-00.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/inscene_kontext_lora/run.sh \
-    --image /outputs/scene.jpg --prompt 'the person by the window from a closer angle' \
-    --seed 42 --output /outputs/shot.png
+  --image /workspace/tianyi/models/inscene_kontext_lora/kitchen-00.jpg \
+  --prompt 'Show the kitchen from a closer angle.' \
+  --seed 42 --output /outputs/shot.png
 ```
 
 ## Evaluation

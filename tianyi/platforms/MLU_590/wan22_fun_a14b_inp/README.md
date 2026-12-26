@@ -7,16 +7,18 @@ rotary embeddings.
 
 ## Inference
 
-From the repository root, place a starting image at `outputs/bear.png`.
 The first run downloads the [checkpoint](https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-InP/tree/2d27b954ae261511085d2c98365729b15d2a235a).
 The [A100 configuration](../../../models/wan22_fun_a14b_inp/config.json) sets
 50 flow-matching steps, guidance 6, shift 5 and a TeaCache threshold of 0.1.
 The output is an 832 × 480 MP4 at 16 fps.
 
+Example input · [bear.jpg](../../../models/wan22_fun_a14b_inp/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/wan22_fun_a14b_inp/run.sh \
-    --image /outputs/bear.png --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/wan22_fun_a14b_inp/bear.jpg \
+  --prompt 'a brown bear in the water' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

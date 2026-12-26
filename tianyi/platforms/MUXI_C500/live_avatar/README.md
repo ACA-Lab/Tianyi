@@ -4,28 +4,19 @@
 
 ## Inference
 
-Use the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and place a portrait and a recording in `outputs/`. Save this example as `outputs/requests.json`.
-
-```json
-{
-  "speaker": {
-    "image": "/outputs/portrait.png",
-    "audio": "/outputs/speech.wav",
-    "prompt": "The speaker raises one hand while talking.",
-    "num_clip": 100
-  }
-}
-```
+Use the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 
 Run from the repository root. The launcher downloads [Wan2.2 S2V](https://huggingface.co/Wan-AI/Wan2.2-S2V-14B) and the [Live-Avatar LoRA](https://huggingface.co/Quark-Vision/Live-Avatar) on first use.
 
+Example inputs · [sample-request.json](../../../models/live_avatar/sample-request.json) · [portrait.jpg](../../../models/live_avatar/portrait.jpg) · [sample-speech.wav](../../../models/live_avatar/sample-speech.wav)
+
 ```sh
 tianyi/platforms/MUXI_C500/live_avatar/run.sh \
-  --requests /outputs/requests.json --output-dir /outputs/live_avatar --seed 42
+  --requests /workspace/tianyi/models/live_avatar/sample-request.json \
+  --output-dir /outputs/live_avatar --seed 42
 ```
 
-The example writes `outputs/live_avatar/speaker.mp4`. Audio length determines how many chunks to generate up to the `num_clip` limit. The sampler uses guidance 0 and a 720 × 400 area request. The source aspect ratio determines the output dimensions.
-
+The example writes `outputs/live_avatar/sample.mp4`. Audio length determines how many chunks to generate up to the `num_clip` limit. The sampler uses guidance 0 and a 720 × 400 area request. The source aspect ratio determines the output dimensions.
 ## Evaluation
 
 ```sh

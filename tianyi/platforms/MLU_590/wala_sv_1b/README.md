@@ -4,11 +4,13 @@
 
 ## Inference
 
-Place the input in `outputs/input.png`. The single-image defaults match A100 with 100 steps, guidance 3 and seed 42.
+The single-image defaults match A100 with 100 steps, guidance 3 and seed 42.
+
+Example input · [mug.png](../../../models/wala_sv_1b/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/wala_sv_1b/run.sh \
-  --image /outputs/input.png --output /outputs/mesh.obj
+  --image /workspace/tianyi/models/wala_sv_1b/mug.png --output /outputs/mesh.obj
 ```
 
 ## Evaluation

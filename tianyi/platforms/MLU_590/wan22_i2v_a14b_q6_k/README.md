@@ -4,12 +4,14 @@ This Wan2.2 variant animates an input image using high- and low-noise Q6_K GGUF 
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/wan22_i2v_a14b_q6_k/reference.jpg`. ComfyUI writes an 832 × 480 MP4 with 81 frames at 16 fps.
+ComfyUI writes an 832 × 480 MP4 with 81 frames at 16 fps.
+
+Example input · [bear.jpg](../../../models/wan22_i2v_a14b_q6_k/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan22_i2v_a14b_q6_k/run.sh \
-  --image /outputs/wan22_i2v_a14b_q6_k/reference.jpg \
-  --prompt 'A brown bear wades through a river.' \
+  --image /workspace/tianyi/models/wan22_i2v_a14b_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan22_i2v_a14b_q6_k/sample.mp4
 ```
 

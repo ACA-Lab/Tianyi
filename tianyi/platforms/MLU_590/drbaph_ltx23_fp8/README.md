@@ -4,12 +4,15 @@
 
 ## Inference
 
-Put the image in `outputs/` and run from the repository root with the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
+Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
+
+Example input · [bear.jpg](../../../models/drbaph_ltx23_fp8/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/drbaph_ltx23_fp8/run.sh \
-    --image /outputs/reference.jpg --prompt "A bear fishing in a river" \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/drbaph_ltx23_fp8/bear.jpg \
+  --prompt 'a bear in the water' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 The launcher downloads the [checkpoint, Gemma encoder, LoRA and upscaler](../../../models/drbaph_ltx23_fp8/config.json) from Hugging Face. It runs the [A100 workflow](../../../models/drbaph_ltx23_fp8/workflow.json) with BF16 denoising on MLU590.

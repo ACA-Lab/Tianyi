@@ -6,11 +6,13 @@ sampling and decodes the image and audio latents in FP32 on the CPU. It
 generates 121 frames at 576 × 320 and 24 fps using eight Euler ancestral CFG++
 steps and CFG 4.
 
-With the shared C500 image and an allocated render node, put the conditioning
-image in `outputs/` and launch inference from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [bear.jpg](../../../models/ltx2_hydraulic_press/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx2_hydraulic_press/run.sh --image /outputs/bear.jpg \
+tianyi/platforms/MUXI_C500/ltx2_hydraulic_press/run.sh \
+  --image /workspace/tianyi/models/ltx2_hydraulic_press/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx2_hydraulic_press/sample.mp4
 ```

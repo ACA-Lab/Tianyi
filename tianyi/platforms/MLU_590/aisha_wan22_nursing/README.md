@@ -4,11 +4,12 @@ This Wan 2.2 image-to-video workflow pairs the Nursing high-noise LoRA with the 
 
 ## Inference
 
-Place a wildlife photo at `outputs/input.jpg` in the repository.
+Example input · [bear.jpg](../../../models/aisha_wan22_nursing/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/aisha_wan22_nursing/run.sh \
-  --image /outputs/input.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/aisha_wan22_nursing/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/nursing.mp4
 ```
 

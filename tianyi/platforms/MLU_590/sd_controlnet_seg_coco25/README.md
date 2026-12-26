@@ -4,12 +4,17 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. Save a segmentation map using the [ADE20K palette](../../../../evaluation/coco_control/ade20k_palette.json) as `outputs/condition.png`. The first run downloads the weights from Hugging Face and ModelScope.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the weights from Hugging Face and ModelScope.
+
+For your own maps, use the [ADE20K palette](../../../../evaluation/coco_control/ade20k_palette.json).
+
+Example input · [mug-regions.png](../../../models/sd_controlnet_seg_coco25/mug-regions.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/sd_controlnet_seg_coco25/run.sh \
-    --image /outputs/condition.png --prompt 'A city street lined with trees' \
-    --seed 42 --output /outputs/street.png
+  --image /workspace/tianyi/models/sd_controlnet_seg_coco25/mug-regions.png \
+  --prompt 'A ceramic mug on a wooden table.' \
+  --seed 42 --output /outputs/street.png
 ```
 
 ## Evaluation

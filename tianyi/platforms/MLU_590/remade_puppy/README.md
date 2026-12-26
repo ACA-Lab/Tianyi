@@ -4,12 +4,12 @@ Remade Puppy is a Wan2.1 I2V 14B LoRA that adds a puppy effect to an image-condi
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_puppy/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_puppy/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_puppy/run.sh \
-  --image /outputs/remade_puppy/reference.jpg \
-  --prompt 'a playful dog looking through an open garden gate' \
+  --image /workspace/tianyi/models/remade_puppy/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_puppy/sample.mp4
 ```
 

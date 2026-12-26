@@ -6,13 +6,16 @@ the three side lengths by the longest side before passing them to `--bbox`.
 
 ## Inference
 
-Save the input as `outputs/input.png`. The first run downloads the Hunyuan3D
+The first run downloads the Hunyuan3D
 checkpoint and [DINOv2-Large](https://huggingface.co/facebook/dinov2-large)
 from Hugging Face. The A100 and MLU590 entries share the same sampling
 configuration with 12 Euler steps, guidance 4.5 and octree resolution 256.
 
+Example input · [input.png](../../../models/hunyuan3d_omni/input.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/hunyuan3d_omni/run.sh --image /outputs/input.png \
+bash tianyi/platforms/MLU_590/hunyuan3d_omni/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_omni/input.png \
   --bbox 0.95 0.95 1.0 --seed 42 --output /outputs/shape.glb
 ```
 

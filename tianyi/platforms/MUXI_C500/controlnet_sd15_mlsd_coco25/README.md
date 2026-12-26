@@ -8,16 +8,19 @@ of 20 UniPC steps, guidance 7 and 512 × 512 pixels.
 
 ## Inference
 
-Follow the [C500 setup](../whitebox_cartoonizer/README.md). Put a black
-512 × 512 image with white line segments in the input directory as `lines.png`.
+Follow the [C500 setup](../whitebox_cartoonizer/README.md).
 The first run downloads ControlNet from Hugging Face and the
 [SD 1.5 checkpoint](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
 and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope.
 
+Example input · [room-lines.png](../../../models/controlnet_sd15_mlsd_coco25/room-lines.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_mlsd_coco25/run.sh \
-  --image /assets/lines.png --prompt "A kitchen with tall windows" --seed 42 --output /outputs/kitchen.png
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_mlsd_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_mlsd_coco25/room-lines.png \
+  --prompt 'A sunlit room with a sofa below a window.' \
+  --seed 42 --output /outputs/kitchen.png
 ```
 
 ## Evaluation

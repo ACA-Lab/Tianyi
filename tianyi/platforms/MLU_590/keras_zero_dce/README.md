@@ -7,8 +7,12 @@ convolution layers and curve updates with FP32 on MLU590.
 
 ## Inference
 
+Example input · [night-cabin.png](../../../models/keras_zero_dce/night-cabin.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/keras_zero_dce/run.sh --image /outputs/low.png --output /outputs/enhanced.png
+bash tianyi/platforms/MLU_590/keras_zero_dce/run.sh \
+  --image /workspace/tianyi/models/keras_zero_dce/night-cabin.png \
+  --output /outputs/enhanced.png
 ```
 
 ## Evaluation

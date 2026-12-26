@@ -7,9 +7,11 @@ sampling steps and hierarchical marching cubes at depths 7 and 8.
 
 ## Inference
 
+Example input · [mug.png](../../../models/triposg/mug.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/triposg/run.sh \
-    --image /workspace/object.png --output /outputs/object.obj
+  --image /workspace/tianyi/models/triposg/mug.png --output /outputs/object.obj
 ```
 
 ## Evaluation

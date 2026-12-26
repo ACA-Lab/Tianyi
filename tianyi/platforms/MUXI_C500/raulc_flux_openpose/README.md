@@ -17,13 +17,15 @@ first two double-stream blocks.
 
 Place the [shared A100 math tables](../ctm_lsun_bedroom/README.md#inference)
 in `outputs/`. The sampler uses `a100-trig.npz` for the initial noise and
-`ctm/ex2.json` and `ctm/ex2.z` for attention. Put your pose map in
-`outputs/pose.png`.
+`ctm/ex2.json` and `ctm/ex2.z` for attention.
+
+Example input · [pose.png](../../../models/raulc_flux_openpose/pose.png)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/raulc_flux_openpose/run.sh \
-  --image /assets/pose.png --prompt 'full-body photo of one person' \
+  --image /workspace/tianyi/models/raulc_flux_openpose/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
   --seed 42 --output /outputs/person.png
 ```
 

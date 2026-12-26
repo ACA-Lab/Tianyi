@@ -4,9 +4,13 @@ Wan2.1 VACE generates a video from a subject reference image and a prompt. Both 
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [bear.jpg](../../../models/wan21_native_vace_1_3b/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_native_vace_1_3b/run.sh \
-  --image /outputs/subject.jpg --prompt 'a bear catching a fish' --seed 42 --output /outputs/sample.mp4
+  --image /workspace/tianyi/models/wan21_native_vace_1_3b/bear.jpg \
+  --prompt 'a bear catching a fish' \
+  --seed 42 --output /outputs/sample.mp4
 ```
 
 The [VBench-I2V benchmark](../../../../evaluation/vbench_i2v/README.md) uses the same 15 reference images, prompts and seeds. The mean across ten dimensions was 0.746620 on C500 and 0.737794 on A100.

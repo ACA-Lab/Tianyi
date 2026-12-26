@@ -2,12 +2,11 @@
 
 Animate a reference image from an RGB driving video. The workflow uses SAM 3.1 to track the subject and build the SCAIL-2 masks. The workflow generates 33 frames at 512 × 896 and 16 FPS in six Euler steps. The runner downloads the [SCAIL-2 Q6_K checkpoint](https://huggingface.co/realrebelai/SCAIL-2_GGUF), SAM 3.1, the Wan 2.1 components and the LightX2V LoRA. ComfyUI applies the compatible LoRA tensors at strength 0.8.
 
-Put a reference image and an RGB driving video under `outputs/`.
+Example inputs · [sample-request.jsonl](../../../models/scail2_q6_k/sample-request.jsonl) · [full-person.jpg](../../../models/scail2_q6_k/full-person.jpg) · [full-person-motion.mp4](../../../models/scail2_q6_k/full-person-motion.mp4)
 
 ```bash
 tianyi/platforms/MLU_590/scail2_q6_k/run.sh \
-  --image /outputs/reference.png --control /outputs/driver.mp4 \
-  --prompt "A person dances" --seed 42 --output /outputs/scail2.mp4
+  --requests /workspace/tianyi/models/scail2_q6_k/sample-request.jsonl
 ```
 
 ```bash

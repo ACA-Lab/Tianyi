@@ -4,12 +4,15 @@ LingBot World generates a video from a reference image and a prompt. It swaps tw
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your card's render node. Follow the [one-time table export](../pyramid_flow_sd3/README.md#inference) to put `a100-trig.npz` in `outputs/` alongside `source.jpg`. The first run downloads the [publisher's code and checkpoints](https://huggingface.co/cahlen/lingbot-world-base-cam-nf4/tree/12a8e992005c076c14e2387d5ae9bb4cf25c05d5).
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your card's render node. Follow the [one-time table export](../pyramid_flow_sd3/README.md#inference) to put `a100-trig.npz` in `outputs/`. The first run downloads the [publisher's code and checkpoints](https://huggingface.co/cahlen/lingbot-world-base-cam-nf4/tree/12a8e992005c076c14e2387d5ae9bb4cf25c05d5).
+
+Example input · [bear.jpg](../../../models/lingbot_world_base_cam_nf4/bear.jpg)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/lingbot_world_base_cam_nf4/run.sh \
-  --image /outputs/source.jpg --prompt 'A bear stands in shallow water.' \
+  --image /workspace/tianyi/models/lingbot_world_base_cam_nf4/bear.jpg \
+  --prompt 'A bear stands in shallow water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

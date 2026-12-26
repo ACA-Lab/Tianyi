@@ -4,11 +4,12 @@ Kolors edits an RGB image from a text instruction. This entry loads the publishe
 
 ## Inference
 
-Put `source.jpg` in the repository’s `outputs` directory.
+Example input · [castle.jpg](../../../models/kolors_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/kolors_img2img/run.sh \
-  --image /outputs/source.jpg --prompt "Render the scene in watercolor." \
+  --image /workspace/tianyi/models/kolors_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

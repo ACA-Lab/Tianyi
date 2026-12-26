@@ -4,11 +4,12 @@ This Wan 2.2 I2V adapter runs on the high-noise expert. The low-noise expert use
 
 ## Inference
 
-Save the first frame at `outputs/input.jpg` in the repository.
+Example input · [bear.jpg](../../../models/aisha_wan22_doggy_style/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/aisha_wan22_doggy_style/run.sh \
-  --image /outputs/input.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/aisha_wan22_doggy_style/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan.mp4
 ```
 

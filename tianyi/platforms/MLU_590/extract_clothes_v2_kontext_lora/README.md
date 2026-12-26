@@ -4,12 +4,13 @@ This FLUX.1 Kontext LoRA isolates a garment on a plain background. Name one garm
 
 ## Inference
 
-Place `outfit.jpg` in `$PWD/outputs`.
+Example input · [mannequin.png](../../../models/extract_clothes_v2_kontext_lora/mannequin.png)
 
 ```bash
 tianyi/platforms/MLU_590/extract_clothes_v2_kontext_lora/run.sh \
-    --image /outputs/outfit.jpg --prompt 'Extract only the shirt on a white background.' \
-    --seed 42 --output /outputs/shirt.png
+  --image /workspace/tianyi/models/extract_clothes_v2_kontext_lora/mannequin.png \
+  --prompt 'Show the yellow shirt on a plain white background.' \
+  --seed 42 --output /outputs/shirt.png
 ```
 
 ## Evaluation

@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save a grayscale relative depth map from Depth Anything V2 as `outputs/depth.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+Example input · [room-depth-control.png](../../../models/sd_controlnet_depth_coco25/room-depth-control.png)
 
 ```bash
 tianyi/platforms/MLU_590/sd_controlnet_depth_coco25/run.sh \
-  --image /outputs/depth.png --prompt "a mountain lake with pine trees in the foreground" \
+  --image /workspace/tianyi/models/sd_controlnet_depth_coco25/room-depth-control.png \
+  --prompt 'A sunlit room with oak floors.' \
   --seed 42 --output /outputs/sd_controlnet_depth_coco25/sample.png
 ```
 

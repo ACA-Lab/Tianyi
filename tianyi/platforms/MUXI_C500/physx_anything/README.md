@@ -7,14 +7,16 @@ using eight structure steps and eight latent steps.
 
 ## Inference
 
-Follow the [C500 setup](../whitebox_cartoonizer/README.md#inference) and place
-a photo of an object on a white background in `outputs/input.png`. The first run
+Follow the [C500 setup](../whitebox_cartoonizer/README.md#inference). The first run
 downloads the model, the [Qwen processor](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)
 and [TRELLIS](https://huggingface.co/microsoft/TRELLIS-image-large) from Hugging Face.
 
+Example input · [mug.png](../../../models/physx_anything/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/physx_anything/run.sh \
-  --image /outputs/input.png --output /outputs/physx_anything/mesh.ply
+  --image /workspace/tianyi/models/physx_anything/mug.png \
+  --output /outputs/physx_anything/mesh.ply
 ```
 
 The object description and part voxel lists are saved alongside the mesh.

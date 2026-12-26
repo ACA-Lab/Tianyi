@@ -13,14 +13,14 @@ images in 30 steps with guidance 3.5 and InfuseNet scale 1.0.
 ModelScope and the [adapter and face detector](https://huggingface.co/ByteDance/InfiniteYou)
 from Hugging Face.
 
+Example input · [reference.jpg](../../../models/infiniteyou/reference.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/infiniteyou/run.sh \
-  --prompt "A person wearing a blue jacket in a sunlit street." \
+  --image /workspace/tianyi/models/infiniteyou/reference.jpg \
+  --prompt 'A person wearing a blue jacket in a sunlit street.' \
   --seed 42 --output /outputs/portrait.png
 ```
-
-The command uses the author's example portrait. To use your own image, put
-it in `outputs/reference.jpg` and add `--image /outputs/reference.jpg`.
 
 ## Evaluation
 

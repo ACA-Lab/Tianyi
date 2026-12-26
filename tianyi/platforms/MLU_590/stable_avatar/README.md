@@ -4,12 +4,16 @@
 
 ## Inference
 
-Place the image and at least 3.4 seconds of speech in `outputs/`. The first run downloads the weights from Hugging Face. The five model components stay on one MLU590. Rotary embeddings use double precision on the CPU.
+The first run downloads the weights from Hugging Face. The five model components stay on one MLU590. Rotary embeddings use double precision on the CPU.
+
+Example inputs · [portrait.jpg](../../../models/stable_avatar/portrait.jpg) · [sample-speech.wav](../../../models/stable_avatar/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MLU_590/stable_avatar/run.sh \
-    --image /outputs/reference.png --audio /outputs/speech.wav \
-    --prompt 'A person speaking to the camera' --output /outputs/avatar.mp4
+  --image /workspace/tianyi/models/stable_avatar/portrait.jpg \
+  --audio /workspace/tianyi/models/stable_avatar/sample-speech.wav \
+  --prompt 'A person speaking to the camera' \
+  --output /outputs/avatar.mp4
 ```
 
 ## Evaluation

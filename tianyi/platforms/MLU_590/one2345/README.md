@@ -4,10 +4,13 @@
 
 ## Inference
 
-Place an RGB photo at `outputs/object.png` in the repository. The first run downloads the [model checkpoints](https://huggingface.co/One-2-3-45/code), CLIP ViT-L/14 and U²-Net.
+The first run downloads the [model checkpoints](https://huggingface.co/One-2-3-45/code), CLIP ViT-L/14 and U²-Net.
+
+Example input · [mug.png](../../../models/one2345/mug.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/one2345/run.sh --image /outputs/object.png
+bash tianyi/platforms/MLU_590/one2345/run.sh \
+  --image /workspace/tianyi/models/one2345/mug.png
 ```
 
 The default seed is 42. Both DDIM stages use guidance 3, with 75 steps for the principal views and 50 for the nearby views. The runner estimates camera elevation from the generated views and writes `outputs/one2345/mesh.ply` at reconstruction resolution 128.

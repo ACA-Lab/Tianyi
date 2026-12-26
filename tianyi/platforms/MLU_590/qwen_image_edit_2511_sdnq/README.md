@@ -2,10 +2,13 @@
 
 This Qwen Image Edit checkpoint uses UINT4 weights and rank-128 HQQ-SVD factors. The original ComfyUI graph uses INT8 matrix multiplication, with an INT32 accumulator on MLU590. The three pinned Hugging Face model files are downloaded on the first run. [Checkpoint](https://huggingface.co/kanttouchthis/Qwen-Image-Edit-2511-ComfyUI-SDNQ/tree/82dd404592f0461cd708e53c0b1b045a71c88d1e)
 
+Example input · [castle.jpg](../../../models/qwen_image_edit_2511_sdnq/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/qwen_image_edit_2511_sdnq/run.sh \
-    --image /outputs/source.jpg --prompt 'Render this scene in claymation style.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_image_edit_2511_sdnq/castle.jpg \
+  --prompt 'Render this scene in claymation style.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ```bash

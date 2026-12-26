@@ -6,10 +6,12 @@ original Stability AI checkpoint and runs the encoder and decoder in FP32.
 
 ## Inference
 
-Put the input under the repository so the container can read it.
+Example input · [castle.jpg](../../../models/sdxl_vae/castle.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/sdxl_vae/run.sh --image /workspace/input.png --output /outputs/reconstruction.png
+bash tianyi/platforms/MLU_590/sdxl_vae/run.sh \
+  --image /workspace/tianyi/models/sdxl_vae/castle.jpg \
+  --output /outputs/reconstruction.png
 ```
 
 ## Evaluation

@@ -5,13 +5,13 @@ adapter uses the [Wan 2.1 14B GGUF checkpoint][weights] and the LightX2V
 distillation LoRA. It generates 33 frames at 480 × 832 and 16 FPS with eight
 DPM++ SDE steps. ComfyUI applies the shape-compatible LoRA tensors.
 
-Put a reference image and a rendered SCAIL pose video under `outputs/`.
 The runner downloads the pinned weights from Hugging Face.
+
+Example inputs · [sample-request.jsonl](../../../models/scail_preview_q4_k_m/sample-request.jsonl) · [full-person.jpg](../../../models/scail_preview_q4_k_m/full-person.jpg) · [dancer-pose.mp4](../../../models/scail_preview_q4_k_m/dancer-pose.mp4)
 
 ```bash
 tianyi/platforms/MLU_590/scail_preview_q4_k_m/run.sh \
-  --image /outputs/reference.png --control /outputs/pose.mp4 \
-  --prompt "A person dances" --seed 42 --output /outputs/scail-preview.mp4
+  --requests /workspace/tianyi/models/scail_preview_q4_k_m/sample-request.jsonl
 ```
 
 The evaluation downloads 15 pinned [X-Dance pairs][dataset] and scores their

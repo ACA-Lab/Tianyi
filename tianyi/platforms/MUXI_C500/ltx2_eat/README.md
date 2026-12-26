@@ -6,11 +6,13 @@ and a distilled LoRA that updates both the denoiser and text projection.
 It generates 65 frames with audio at 512 × 512 and 24 fps using eight
 Euler ancestral CFG++ steps and CFG 4.
 
-With the shared C500 image and an allocated render node, put the conditioning
-image in `outputs/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [bear.jpg](../../../models/ltx2_eat/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx2_eat/run.sh --image /outputs/bear.jpg \
+tianyi/platforms/MUXI_C500/ltx2_eat/run.sh \
+  --image /workspace/tianyi/models/ltx2_eat/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx2_eat/sample.mp4
 ```

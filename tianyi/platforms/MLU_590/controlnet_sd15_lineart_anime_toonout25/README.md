@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a 512 × 512 drawing with white lines on black as `outputs/lines.png`. Run from the repository root. The result is saved to `outputs/sample.png`.
+Run from the repository root. The result is saved to `outputs/sample.png`.
+
+Example input · [avatar-line.png](../../../models/controlnet_sd15_lineart_anime_toonout25/avatar-line.png)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_sd15_lineart_anime_toonout25/run.sh \
-    --image /outputs/lines.png --prompt "anime style illustration of a character" \
-    --seed 42 --output /outputs/sample.png
+  --image /workspace/tianyi/models/controlnet_sd15_lineart_anime_toonout25/avatar-line.png \
+  --prompt 'Anime illustration of a smiling character.' \
+  --seed 42 --output /outputs/sample.png
 ```
 
 ## Evaluation
@@ -20,4 +23,4 @@ The evaluator extracts lines from 15 action and 10 pose images from [ToonOut](ht
 python3 evaluation/toonout_lineart/evaluate_MLU590.py --model controlnet_sd15_lineart_anime_toonout25
 ```
 
-Mean line F1 was 0.7456 on MLU590 and 0.7519 on A100. For a sample input, copy the first map from `outputs/controlnet_sd15_lineart_anime_toonout25/toonout-lineart-mlu590/conditions/000.png` to `outputs/lines.png`.
+Mean line F1 was 0.7456 on MLU590 and 0.7519 on A100.

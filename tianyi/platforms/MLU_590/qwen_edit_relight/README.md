@@ -9,10 +9,13 @@ A100. [Weights and sampling settings](../../../models/qwen_edit_relight/README.m
 The input is resized to fit within 896 × 512, preserving its aspect ratio.
 The model renders at 896 × 512 with true CFG 1.
 
+Example input · [portrait.jpg](../../../models/qwen_edit_relight/portrait.jpg)
+
 ```sh
 MLU_CARD=0 tianyi/platforms/MLU_590/qwen_edit_relight/run.sh \
-    --image /outputs/input.jpg --prompt 'Light the scene with soft morning sunlight.' \
-    --seed 42 --output /outputs/relit.png
+  --image /workspace/tianyi/models/qwen_edit_relight/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
+  --seed 42 --output /outputs/relit.png
 ```
 
 The evaluation uses the 50 ImgEdit fixtures and the slow Judge processor.

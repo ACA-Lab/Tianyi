@@ -8,9 +8,12 @@ Pusa LoRAs. The shared sampling settings use 30 steps, guidance scale 3 and
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
 and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
 
+Example input · [bear.jpg](../../../models/pusa_wan22_v1/bear.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/pusa_wan22_v1/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water' \
+  --image /workspace/tianyi/models/pusa_wan22_v1/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/pusa.mp4
 ```
 

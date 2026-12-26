@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and save your input as `outputs/photo.jpg`. The launcher downloads [Qwen Image Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and the adapter weights from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads [Qwen Image Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and the adapter weights from Hugging Face.
+
+Example input · [avatar.png](../../../models/qwen_edit_2511_real_characters/avatar.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_real_characters/run.sh \
-  --image /outputs/photo.jpg --prompt "Keep the character’s pose and clothing." \
+  --image /workspace/tianyi/models/qwen_edit_2511_real_characters/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --seed 42 --output /outputs/qwen_edit_2511_real_characters.png
 ```
 

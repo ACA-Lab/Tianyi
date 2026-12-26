@@ -4,11 +4,14 @@ CogVideoX-Fun 2B InP uses a reference image as the first frame and generates the
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the assigned render node and save the reference as `outputs/bear.jpg`. The launcher downloads the [published weights](https://huggingface.co/alibaba-pai/CogVideoX-Fun-2b-InP) on first use.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The launcher downloads the [published weights](https://huggingface.co/alibaba-pai/CogVideoX-Fun-2b-InP) on first use.
+
+Example input · [bear.jpg](../../../models/cogvideox_fun_2b_inp/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/cogvideox_fun_2b_inp/run.sh \
-  --image /outputs/bear.jpg --prompt "A brown bear swimming in a river" \
+  --image /workspace/tianyi/models/cogvideox_fun_2b_inp/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

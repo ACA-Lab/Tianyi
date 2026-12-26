@@ -8,11 +8,13 @@ The runner downloads the published weights from Hugging Face.
 ## Inference
 
 Follow the [C500 setup](../README.md#setup) to build the image and select your card.
-Put `source.jpg` in your input directory.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit_2511_sdnq/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_image_edit_2511_sdnq/run.sh \
-  --image /assets/source.jpg --prompt "Render this scene in claymation style" \
+bash tianyi/platforms/MUXI_C500/qwen_image_edit_2511_sdnq/run.sh \
+  --image /workspace/tianyi/models/qwen_image_edit_2511_sdnq/castle.jpg \
+  --prompt 'Render this scene in claymation style.' \
   --seed 42 --output /outputs/edited.png
 ```
 

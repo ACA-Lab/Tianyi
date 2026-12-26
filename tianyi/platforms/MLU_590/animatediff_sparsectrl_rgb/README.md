@@ -6,11 +6,12 @@
 
 The first run downloads the [four pinned components](../../../models/animatediff_sparsectrl_rgb/config.json) from Hugging Face. For a new shared `HF_HOME`, run `python3 -m scripts.build_mlu590_sincos` once on A100 to cache the math tables used for sampling.
 
-Place `bear.jpg` in the repository's `outputs/` directory.
+Example input · [bear.jpg](../../../models/animatediff_sparsectrl_rgb/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/animatediff_sparsectrl_rgb/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/animatediff_sparsectrl_rgb/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

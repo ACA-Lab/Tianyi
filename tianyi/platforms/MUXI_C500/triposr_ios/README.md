@@ -7,14 +7,16 @@ including the 512 × 512 input and 64³ density grid.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and save a photo as
-`outputs/input.png`. On the first run, the launcher downloads the
+Follow the [C500 setup](../README.md#setup). On the first run, the launcher downloads the
 [encoder, decoder and weights](https://huggingface.co/jc-builds/triposr-ios)
 from Hugging Face.
 
+Example input · [mug.png](../../../models/triposr_ios/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/triposr_ios/run.sh \
-  --image /outputs/input.png --output /outputs/triposr_ios/mesh.ply
+  --image /workspace/tianyi/models/triposr_ios/mug.png \
+  --output /outputs/triposr_ios/mesh.ply
 ```
 
 The mesh is saved to `outputs/triposr_ios/mesh.ply`.

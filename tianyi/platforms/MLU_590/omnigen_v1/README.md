@@ -6,13 +6,15 @@ with a BF16 transformer and FP32 VAE.
 
 ## Inference
 
-Save your photo as `outputs/photo.png` and run from the repository root.
 The first run downloads [OmniGen v1 and its VAE](https://huggingface.co/Shitao/OmniGen-v1/tree/58e249c7c7634423c0ba41c34a774af79aa87889).
+
+Example input · [castle.jpg](../../../models/omnigen_v1/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/omnigen_v1/run.sh \
-    --image /outputs/photo.png --prompt 'Turn the photo into a watercolor.' \
-    --seed 42 --output /outputs/omnigen_v1/watercolor.png
+  --image /workspace/tianyi/models/omnigen_v1/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/omnigen_v1/watercolor.png
 ```
 
 Both platforms use [1024 × 1024, 50 steps, text guidance 2.5 and image

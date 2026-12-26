@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place `reference.jpg` in `$PWD/outputs`.
+Example input · [reference.jpg](../../../models/ltx23_ingredients/reference.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/ltx23_ingredients/run.sh \
-    --image /outputs/reference.jpg --prompt 'A hiker walks beside the yak.' \
-    --seed 1107 --output /outputs/ingredients.mp4
+  --image /workspace/tianyi/models/ltx23_ingredients/reference.jpg \
+  --prompt 'A wide shot of a brown bear holding a fish in a river.' \
+  --seed 1107 --output /outputs/ingredients.mp4
 ```
 
 ## Evaluation

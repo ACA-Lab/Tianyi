@@ -7,13 +7,15 @@ then resize the green canvas to 512 × 512. The prompt determines the new image.
 
 ## Inference
 
-Run from the repository root with a source image at `outputs/input.jpg`.
-The launcher downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit/tree/ac7f9318f633fc4b5778c59367c8128225f1e3de)
-and the LoRA from Hugging Face.
+The launcher downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit/tree/ac7f9318f633fc4b5778c59367c8128225f1e3de) and the LoRA from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_green_screen_inpainting/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_green_screen_inpainting/run.sh \
-    --image /outputs/input.jpg --prompt 'A cat wearing sunglasses' --seed 42 --output /outputs/cat.png
+  --image /workspace/tianyi/models/qwen_green_screen_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/cat.png
 ```
 
 ## ImgEdit

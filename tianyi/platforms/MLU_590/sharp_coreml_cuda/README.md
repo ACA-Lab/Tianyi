@@ -5,9 +5,12 @@ It uses the same Apple checkpoint and predictor as the A100 companion and
 writes a PLY file. Supply the focal length in pixels for the input resolution.
 [Apple checkpoint](https://huggingface.co/apple/Sharp/tree/50753d96c1f7ad0bae4184ddfb6aa98bca975f29)
 
+Example input · [castle.jpg](../../../models/sharp_coreml_cuda/castle.jpg)
+
 ```bash
 MLU_CARD=0 tianyi/platforms/MLU_590/sharp_coreml_cuda/run.sh \
-  --image /outputs/source.png --focal-pixels 1446.165 --output /outputs/scene.ply
+  --image /workspace/tianyi/models/sharp_coreml_cuda/castle.jpg \
+  --focal-pixels 1446.165 --output /outputs/scene.ply
 ```
 
 ```bash

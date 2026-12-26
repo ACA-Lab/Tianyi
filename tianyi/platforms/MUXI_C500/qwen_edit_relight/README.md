@@ -4,11 +4,14 @@ Relight changes an image's lighting from a text instruction. It uses the origina
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_relight/portrait.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_relight/run.sh \
-  --image /assets/input.jpg --prompt "Light the scene with warm evening sunlight" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_relight/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_relight/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
   --seed 42 --output /outputs/relit.png
 ```
 

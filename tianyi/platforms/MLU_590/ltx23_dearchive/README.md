@@ -6,9 +6,12 @@ on MLU590. The input is 17 ordered RGB PNG frames at 576 × 320 and the
 output is a 24 fps MP4. The runner downloads the pinned weights from
 Hugging Face.
 
+Example input · [archive-frames](../../../models/ltx23_dearchive/archive-frames/)
+
 ```sh
 bash tianyi/platforms/MLU_590/ltx23_dearchive/run.sh \
-  --frames /outputs/guides --output /outputs/restored.mp4
+  --frames /workspace/tianyi/models/ltx23_dearchive/archive-frames \
+  --output /outputs/restored.mp4
 ```
 
 The evaluator downloads DAVIS 2017, applies the synthetic archival

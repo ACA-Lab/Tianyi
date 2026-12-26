@@ -4,13 +4,13 @@
 
 ## Inference
 
-Place 33 ordered 576 × 320 RGB PNG frames from a 24 fps clip in `$PWD/outputs/guides`.
+Example input · [blurred-frames](../../../models/ltx23_deblur/blurred-frames/)
 
 ```bash
 tianyi/platforms/MLU_590/ltx23_deblur/run.sh \
-    --guides /outputs/guides --seed 1106 \
-    --prompt 'Remove spatial defocus while preserving the shot and motion.' \
-    --output /outputs/deblurred.mp4
+  --guides /workspace/tianyi/models/ltx23_deblur/blurred-frames --seed 1106 \
+  --prompt 'Remove spatial defocus while preserving the shot and motion.' \
+  --output /outputs/deblurred.mp4
 ```
 
 ## Evaluation

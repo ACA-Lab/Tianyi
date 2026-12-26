@@ -8,12 +8,13 @@ weights and depth estimator on first use.
 [ControlNet weights](https://huggingface.co/XLabs-AI/flux-controlnet-depth-v3/tree/d946476a271141641dd66159711a91c154317c70) ·
 [MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas/tree/11eaf7a1cf4bd70740697dbc216f98980c0aeb03)
 
-Put a reference photo in the output directory.
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_depth_v3/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/xlabs_flux_controlnet_depth_v3/run.sh \
-    --image /outputs/reference.jpg --prompt "a photo of a bench" \
-    --seed 42 --output /outputs/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_depth_v3/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 The GenEval entry uses the same 100 prompts and COCO references as the

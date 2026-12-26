@@ -12,9 +12,12 @@ Build the [C500 image](../whitebox_cartoonizer/README.md#inference) and set
 [Puffin Base](https://huggingface.co/KangLiao/Puffin/tree/b56171f03e35a0be50b8d8b09dc4ccd09aa679ec)
 and the RADIO and Qwen configuration files from Hugging Face.
 
+Example input · [castle.jpg](../../../models/puffin/castle.jpg)
+
 ```bash
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/puffin/run.sh \
-  --image /assets/photo.jpg --output /outputs/puffin/camera.json
+bash tianyi/platforms/MUXI_C500/puffin/run.sh \
+  --image /workspace/tianyi/models/puffin/castle.jpg \
+  --output /outputs/puffin/camera.json
 ```
 
 ## Evaluation

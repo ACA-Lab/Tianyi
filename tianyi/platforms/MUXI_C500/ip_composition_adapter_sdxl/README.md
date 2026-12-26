@@ -6,9 +6,7 @@ describes what to draw.
 
 ## Inference
 
-Build the [shared image](../README.md#setup), set
-`MUXI_RENDER_DEVICE` to the assigned card and save a photo as
-`outputs/reference.jpg`. Copy the
+Build the [shared image](../README.md#setup) and set `MUXI_RENDER_DEVICE` to the assigned card. Copy the
 [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) to
 `outputs/a100-trig.npz` to reproduce the initial noise for each seed.
 The first run downloads the adapter and
@@ -16,9 +14,12 @@ The first run downloads the adapter and
 from Hugging Face and [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 from ModelScope.
 
+Example input · [bench.jpg](../../../models/ip_composition_adapter_sdxl/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ip_composition_adapter_sdxl/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/ip_composition_adapter_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/ip_composition_adapter_sdxl/bench.png
 ```
 

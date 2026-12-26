@@ -6,11 +6,12 @@ VAE, Euler ancestral sampling for 30 steps, guidance 7.5 and an adapter
 scale of 0.8. The runner downloads the pinned adapter, SDXL and VAE
 checkpoints from Hugging Face.
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/t2i_adapter_canny_sdxl/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/t2i_adapter_canny_sdxl/run.sh \
-  --image /outputs/input.png --prompt "A watercolor landscape" \
+  --image /workspace/tianyi/models/t2i_adapter_canny_sdxl/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

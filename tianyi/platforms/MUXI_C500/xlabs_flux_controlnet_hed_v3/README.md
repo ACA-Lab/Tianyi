@@ -7,15 +7,16 @@ with 12 steps, guidance 4, true guidance 3 and ControlNet strength 0.8.
 [FLUX.1-dev](https://modelscope.cn/models/AI-ModelScope/FLUX.1-dev) ·
 [HED detector](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory. The launcher downloads
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node. The launcher downloads
 the weights on first use.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_hed_v3/bench.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_hed_v3/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 \
-  --output /outputs/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_hed_v3/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 [GenEval](../../../../evaluation/geneval/README.md) downloads the matched

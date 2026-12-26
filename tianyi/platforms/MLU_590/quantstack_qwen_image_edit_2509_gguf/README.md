@@ -4,11 +4,15 @@
 
 ## Inference
 
-Run from the repository root with an input image in `outputs/`. The launcher downloads the GGUF weights, text encoder and VAE from the [pinned Hugging Face repositories](../../../models/quantstack_qwen_image_edit_2509_gguf/config.json).
+The launcher downloads the GGUF weights, text encoder and VAE from the [pinned Hugging Face repositories](../../../models/quantstack_qwen_image_edit_2509_gguf/config.json).
+
+Example input · [castle.jpg](../../../models/quantstack_qwen_image_edit_2509_gguf/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/quantstack_qwen_image_edit_2509_gguf/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the blue coat to red' --seed 42 --output /outputs/edit.png
+  --image /workspace/tianyi/models/quantstack_qwen_image_edit_2509_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 ## ImgEdit

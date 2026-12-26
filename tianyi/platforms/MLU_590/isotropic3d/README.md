@@ -8,14 +8,15 @@ from Hugging Face.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and place an
-object photo in `outputs/input.png`. The sampler uses the shared A100 sine table.
+Build the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The sampler uses the shared A100 sine table.
 If the cache is empty, run `python3 -m scripts.build_mlu590_sincos` once on an
 A100 and copy `$HF_HOME/tianyi/a100-sincos` to the MLU host under the same cache path.
 
+Example input · [mug.png](../../../models/isotropic3d/mug.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/isotropic3d/run.sh \
-    --image /outputs/input.png --seed 42
+  --image /workspace/tianyi/models/isotropic3d/mug.png --seed 42
 ```
 
 The default run takes 10,000 optimization steps on one MLU and writes

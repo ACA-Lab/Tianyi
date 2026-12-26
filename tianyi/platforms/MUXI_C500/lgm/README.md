@@ -6,13 +6,20 @@ FP16 checkpoint. The C500 image builds the Gaussian rasterizer for MetaX.
 [Model weights](https://huggingface.co/ashawkey/LGM/tree/bc0097d24ffc5efc2e6a216edd579128f85f53ab) ·
 [Rasterizer license](https://github.com/ashawkey/diff-gaussian-rasterization/blob/8829d14f814fccdaf840b7b0f3021a616583c0a1/LICENSE.md)
 
-Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render node
-and put the four images and pose files in the input directory.
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example inputs · [cube-view-0.png](../../../models/lgm/cube-view-0.png) · [cube-camera-0.txt](../../../models/lgm/cube-camera-0.txt) · [cube-view-1.png](../../../models/lgm/cube-view-1.png) · [cube-camera-1.txt](../../../models/lgm/cube-camera-1.txt) · [cube-view-2.png](../../../models/lgm/cube-view-2.png) · [cube-camera-2.txt](../../../models/lgm/cube-camera-2.txt) · [cube-view-3.png](../../../models/lgm/cube-view-3.png) · [cube-camera-3.txt](../../../models/lgm/cube-camera-3.txt)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/lgm/run.sh \
-  --images /assets/view0.png /assets/view1.png /assets/view2.png /assets/view3.png \
-  --poses /assets/pose0.txt /assets/pose1.txt /assets/pose2.txt /assets/pose3.txt \
+bash tianyi/platforms/MUXI_C500/lgm/run.sh \
+  --images /workspace/tianyi/models/lgm/cube-view-0.png \
+           /workspace/tianyi/models/lgm/cube-view-1.png \
+           /workspace/tianyi/models/lgm/cube-view-2.png \
+           /workspace/tianyi/models/lgm/cube-view-3.png \
+  --poses /workspace/tianyi/models/lgm/cube-camera-0.txt \
+          /workspace/tianyi/models/lgm/cube-camera-1.txt \
+          /workspace/tianyi/models/lgm/cube-camera-2.txt \
+          /workspace/tianyi/models/lgm/cube-camera-3.txt \
   --output /outputs/lgm.ply
 ```
 

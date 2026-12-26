@@ -11,14 +11,18 @@ Face cache. Accept the base model terms and authenticate before the first run.
 [Base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3)
 · [Pose adapter](https://huggingface.co/nhathoangfoto/Flux.2-Klein-9B-MatchingPose/tree/ab4fd2aab6c66cac9ad9f8427d5d3bc5a54b51f1)
 
-Put `face.jpg` and `pose.png` in the mounted output directory. Pass the
+Pass the
 portrait first and the mannequin second.
+
+Example inputs · [portrait.jpg](../../../models/nhathoang_klein_9b_matching_pose/portrait.jpg) · [mannequin.png](../../../models/nhathoang_klein_9b_matching_pose/mannequin.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/nhathoang_klein_9b_matching_pose/run.sh \
-    --image /outputs/face.jpg /outputs/pose.png --seed 42 \
-    --prompt "matchingpose9b, make the person in the first reference match the mannequin pose in the second reference, studio lighting" \
-    --output /outputs/result.png
+  --image /workspace/tianyi/models/nhathoang_klein_9b_matching_pose/portrait.jpg \
+          /workspace/tianyi/models/nhathoang_klein_9b_matching_pose/mannequin.png \
+  --seed 42 \
+  --prompt 'matchingpose9b, match the pose of the mannequin in the second image.' \
+  --output /outputs/result.png
 ```
 
 The evaluator downloads 50 Syn-Vis and Shisei pairs and scores the edits

@@ -5,13 +5,14 @@ motion mask and point trajectories. The launcher downloads the MotionPro and
 OpenCLIP weights from Hugging Face. The trajectory JSON contains a
 `traj_key_points` list of tracks in pixel `[x, y]` coordinates.
 
-Place the image, mask and trajectory JSON in `outputs/` and run the shared
-MLU590 image.
+Example inputs · [moving-mug.png](../../../models/motionpro/moving-mug.png) · [moving-mug-mask.png](../../../models/motionpro/moving-mug-mask.png) · [moving-mug-tracks.json](../../../models/motionpro/moving-mug-tracks.json)
 
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles
-bash tianyi/platforms/MLU_590/motionpro/run.sh --image /outputs/input.png \
-  --mask /outputs/mask.png --trajectories /outputs/tracks.json \
+bash tianyi/platforms/MLU_590/motionpro/run.sh \
+  --image /workspace/tianyi/models/motionpro/moving-mug.png \
+  --mask /workspace/tianyi/models/motionpro/moving-mug-mask.png \
+  --trajectories /workspace/tianyi/models/motionpro/moving-mug-tracks.json \
   --output-dir /outputs/motionpro
 ```
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev) and set `HF_TOKEN` before the first download. Place the reference photograph in `outputs/` and run from the repository root.
+Accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev) and set `HF_TOKEN` before the first download.
+
+Example input · [mug.png](../../../models/ominicontrol_subject/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/ominicontrol_subject/run.sh \
-    --image /outputs/object.png --seed 42 --output /outputs/ominicontrol.png \
-    --prompt 'A product photograph of the reference object on a wooden tabletop.'
+  --image /workspace/tianyi/models/ominicontrol_subject/mug.png --seed 42 \
+  --output /outputs/ominicontrol.png \
+  --prompt 'A product photograph of the reference object on a wooden tabletop.'
 ```
 
 The sampler uses BF16, 24 steps at 512 × 512, text guidance 3.5 and image guidance 1.5.

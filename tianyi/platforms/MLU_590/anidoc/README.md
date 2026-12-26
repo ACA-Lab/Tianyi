@@ -6,17 +6,20 @@ in 25 denoising steps and exports an MP4 at 6 fps.
 
 ## Inference
 
-Place the drawing and video under `outputs/`. The first run fetches the
+The first run fetches the
 [checkpoints](../../../models/anidoc/checkpoints.json) for AniDoc, Stable Video
 Diffusion and the tracking models. CoTracker runs on the MLU and selects up to
 ten tracks. The CPU handles trajectory selection, grid interpolation and the
 CLIP softmax. The denoiser runs on MLU590 with FP16 activations and the same
 Euler schedule as A100.
 
+Example inputs · [avatar.png](../../../models/anidoc/avatar.png) · [avatar-line-motion.mp4](../../../models/anidoc/avatar-line-motion.mp4)
+
 ```bash
 bash tianyi/platforms/MLU_590/anidoc/run.sh \
-    --reference /outputs/reference.png --control /outputs/driver.mp4 \
-    --output-dir /outputs/anidoc --seed 42
+  --reference /workspace/tianyi/models/anidoc/avatar.png \
+  --control /workspace/tianyi/models/anidoc/avatar-line-motion.mp4 \
+  --output-dir /outputs/anidoc --seed 42
 ```
 
 ## Evaluation

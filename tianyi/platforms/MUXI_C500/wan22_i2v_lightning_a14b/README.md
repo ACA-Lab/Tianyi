@@ -10,13 +10,15 @@ with a flow shift of 8.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the allocated render node. Place a reference image in
-`outputs/reference.jpg`. The first run downloads the [checkpoint](https://huggingface.co/magespace/Wan2.2-I2V-A14B-Lightning-Diffusers/tree/c50a3127042289c1de9703c9d8df365f24b3a59a)
+`MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the [checkpoint](https://huggingface.co/magespace/Wan2.2-I2V-A14B-Lightning-Diffusers/tree/c50a3127042289c1de9703c9d8df365f24b3a59a)
 from Hugging Face. The output contains 81 frames at 1280 × 720 and 16 fps.
+
+Example input · [bear.jpg](../../../models/wan22_i2v_lightning_a14b/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_i2v_lightning_a14b/run.sh \
-  --image /outputs/reference.jpg --prompt 'A bear swims across a river' \
+  --image /workspace/tianyi/models/wan22_i2v_lightning_a14b/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

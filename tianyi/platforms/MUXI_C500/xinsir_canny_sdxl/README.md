@@ -6,12 +6,14 @@ image downloads the ControlNet and SDXL Base 1.0 weights from Hugging Face.
 
 ## Generate an image
 
-Place the edge map at `outputs/edges.png` and set `MUXI_RENDER_DEVICE` to
-the allocated card's render node. Run from the repository root.
+Set `MUXI_RENDER_DEVICE` to the allocated card's render node. Run from the repository root.
+
+Example input · [edges.png](../../../models/xinsir_canny_sdxl/edges.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/xinsir_canny_sdxl/run.sh \
-  --image /outputs/edges.png --prompt 'A cyclist riding along a path' \
+  --image /workspace/tianyi/models/xinsir_canny_sdxl/edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

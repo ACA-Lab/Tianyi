@@ -9,14 +9,16 @@ and LightX2V adapters. It produces 25 frames at 640 × 640 and 16 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Save the image
-as `outputs/reference.jpg`. On first use, the launcher downloads the
+and set `MUXI_RENDER_DEVICE` to the allocated render node. On first use, the launcher downloads the
 [model files](../../../models/wan22_sprite_animation/config.json) from Hugging Face.
+
+Example input · [avatar-sprite.png](../../../models/wan22_sprite_animation/avatar-sprite.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_sprite_animation/run.sh \
-    --image /outputs/reference.jpg --prompt "A sprite performs a looping animation." \
-    --seed 42 --output /outputs/sprite.mp4
+  --image /workspace/tianyi/models/wan22_sprite_animation/avatar-sprite.png \
+  --prompt 'A sprite performs a looping animation.' \
+  --seed 42 --output /outputs/sprite.mp4
 ```
 
 ## Evaluation

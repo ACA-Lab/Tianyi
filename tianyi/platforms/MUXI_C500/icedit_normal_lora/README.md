@@ -10,11 +10,14 @@ adds each bias after the convolution on C500.
 
 [Build the shared image](../whitebox_cartoonizer/README.md#inference) and set
 `MUXI_RENDER_DEVICE` to your card. Accept the [FLUX.1 Fill terms](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
-and set `HF_TOKEN` for the first download. Place a photo in `outputs/room.jpg`.
+and set `HF_TOKEN` for the first download.
+
+Example input · [castle.jpg](../../../models/icedit_normal_lora/castle.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/icedit_normal_lora/run.sh \
-  --image /outputs/room.jpg --prompt "Make the sofa blue." \
+  --image /workspace/tianyi/models/icedit_normal_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

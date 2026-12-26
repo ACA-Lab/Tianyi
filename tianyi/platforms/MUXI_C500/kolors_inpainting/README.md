@@ -8,14 +8,14 @@ The FP16 pipeline runs VAE encoding and decoding in FP32, as on A100.
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and
-set `MUXI_RENDER_DEVICE` to the allocated card's render node. Run from the
-repository root with `portrait.jpg` in your input directory. The launcher
-downloads the weights on first use.
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to the allocated card's render node. The launcher downloads the weights on first use.
+
+Example input · [castle.jpg](../../../models/kolors_inpainting/castle.jpg)
 
 ```bash
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/kolors_inpainting/run.sh \
-  --image /assets/portrait.jpg --prompt 'Replace the background with a bamboo forest.' \
+bash tianyi/platforms/MUXI_C500/kolors_inpainting/run.sh \
+  --image /workspace/tianyi/models/kolors_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/kolors_inpainting/example.png
 ```
 

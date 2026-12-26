@@ -4,11 +4,14 @@ SV3D_p generates a 21-frame, 576 × 576 orbital video from an RGBA image and a c
 
 ## Inference
 
-Put the RGBA image and camera JSON in `outputs/`. The camera JSON contains 21 azimuths and 21 elevations in degrees.
+The camera JSON contains 21 azimuths and 21 elevations in degrees.
+
+Example inputs · [mug.png](../../../models/sv3d_p/mug.png) · [orbit.json](../../../models/sv3d_p/orbit.json)
 
 ```bash
 bash tianyi/platforms/MLU_590/sv3d_p/run.sh \
-  --image /outputs/input.png --camera /outputs/camera.json --output-dir /outputs/orbit
+  --image /workspace/tianyi/models/sv3d_p/mug.png \
+  --camera /workspace/tianyi/models/sv3d_p/orbit.json --output-dir /outputs/orbit
 ```
 
 The video is saved as `generated.mp4`.

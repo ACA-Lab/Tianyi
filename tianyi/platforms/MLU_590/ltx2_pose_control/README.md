@@ -6,13 +6,14 @@ The runner downloads the FP8 base, Gemma encoder and pose adapter from
 Hugging Face. Sampling runs on one MLU with 50 Euler steps and CFG 4.
 The VAE decodes the 33 frames on CPU, as in the A100 workflow.
 
-Place `guide_000.png` through `guide_032.png` under `outputs/guide`.
 The output is a 576 × 320 video at 24 fps.
+
+Example input · [pose-guides](../../../models/ltx2_pose_control/pose-guides/)
 
 ```sh
 bash tianyi/platforms/MLU_590/ltx2_pose_control/run.sh \
-  --guide-dir /outputs/guide --seed 42 \
-  --prompt "An adult man walks smoothly from left to right" \
+  --guide-dir /workspace/tianyi/models/ltx2_pose_control/pose-guides --seed 42 \
+  --prompt 'A person slowly raises both arms' \
   --output /outputs/generated.mp4
 ```
 

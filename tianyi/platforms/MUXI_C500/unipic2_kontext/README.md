@@ -4,11 +4,14 @@
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, select a card and put a photograph in `outputs/garden.jpg`. The runner downloads the [Skywork checkpoint](https://huggingface.co/Skywork/UniPic2-SD3.5M-Kontext-2B) on first use.
+[Build the shared image](../README.md#setup) from the repository root, select a card. The runner downloads the [Skywork checkpoint](https://huggingface.co/Skywork/UniPic2-SD3.5M-Kontext-2B) on first use.
+
+Example input · [castle.jpg](../../../models/unipic2_kontext/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/unipic2_kontext/run.sh \
-  --image /outputs/garden.jpg --prompt 'Turn this garden into a watercolor painting.' \
+  --image /workspace/tianyi/models/unipic2_kontext/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

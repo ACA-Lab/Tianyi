@@ -10,10 +10,13 @@ in FP16 with 50 steps and guidance 2.5.
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example inputs · [dancer-pose-source.jpg](../../../models/leffa/dancer-pose-source.jpg) · [full-person.jpg](../../../models/leffa/full-person.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/leffa/run.sh \
-  --image /assets/pose.jpg /assets/appearance.jpg --seed 42 \
-  --output /outputs/transfer.png
+bash tianyi/platforms/MUXI_C500/leffa/run.sh \
+  --image /workspace/tianyi/models/leffa/dancer-pose-source.jpg \
+          /workspace/tianyi/models/leffa/full-person.jpg \
+  --seed 42 --output /outputs/transfer.png
 ```
 
 ## Evaluation

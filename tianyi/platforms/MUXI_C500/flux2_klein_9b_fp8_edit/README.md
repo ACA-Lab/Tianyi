@@ -4,11 +4,14 @@ FLUX.2 Klein 9B FP8 edits a reference image from a text instruction. The shared 
 
 ## Inference
 
-Build the shared image, set `MUXI_RENDER_DEVICE` to the allocated C500 render node, and place `input.jpg` in your input directory. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [castle.jpg](../../../models/flux2_klein_9b_fp8_edit/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_klein_9b_fp8_edit/run.sh \
-  --image /assets/input.jpg --prompt "Change the jacket to dark blue" \
+bash tianyi/platforms/MUXI_C500/flux2_klein_9b_fp8_edit/run.sh \
+  --image /workspace/tianyi/models/flux2_klein_9b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/flux2-klein-9b-fp8.png
 ```
 

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and save a source image as `outputs/photo.jpg`. The first run downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) and the LoRA from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [Qwen Image Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) and the LoRA from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_green_screen_inpainting/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_green_screen_inpainting/run.sh \
-  --image /outputs/photo.jpg --prompt "Paint a seaside village in watercolor." \
+  --image /workspace/tianyi/models/qwen_green_screen_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/qwen_green_screen_inpainting.png
 ```
 

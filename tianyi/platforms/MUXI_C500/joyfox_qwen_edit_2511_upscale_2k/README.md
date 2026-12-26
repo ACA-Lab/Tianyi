@@ -7,13 +7,16 @@ from the source aspect ratio.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to your card's render node. Place a photo at `outputs/input.jpg`.
+`MUXI_RENDER_DEVICE` to your card's render node.
 The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 and the [Joyfox adapter](https://huggingface.co/joyfox/Qwen-Image-Edit-2511-Upscale2K) from Hugging Face.
 
+Example input · [bench-128.png](../../../models/joyfox_qwen_edit_2511_upscale_2k/bench-128.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/joyfox_qwen_edit_2511_upscale_2k/run.sh \
-  --image /outputs/input.jpg --prompt 'Restore the detail in the stonework.' \
+  --image /workspace/tianyi/models/joyfox_qwen_edit_2511_upscale_2k/bench-128.png \
+  --prompt 'Sharpen the details of the wooden bench.' \
   --seed 42 --output /outputs/result.png
 ```
 

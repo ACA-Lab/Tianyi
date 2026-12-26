@@ -4,9 +4,13 @@ This [Dion Timmer ControlNet](https://huggingface.co/DionTimmer/controlnet_qrcod
 
 ## Inference
 
+Example input · [qr.png](../../../models/qrcode_controlnet_sd15/qr.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/qrcode_controlnet_sd15/run.sh --image inputs/qr.png \
-    --prompt 'A scannable black and white QR code' --seed 512001 --output /outputs/qr-art.png
+bash tianyi/platforms/MLU_590/qrcode_controlnet_sd15/run.sh \
+  --image /workspace/tianyi/models/qrcode_controlnet_sd15/qr.png \
+  --prompt 'A scannable black and white QR code' \
+  --seed 512001 --output /outputs/qr-art.png
 ```
 
 The sampler uses 100 DDIM steps at 768 × 768, guidance 7.5 and ControlNet scale 4. Model execution runs on the MLU with weights offloaded between stages.

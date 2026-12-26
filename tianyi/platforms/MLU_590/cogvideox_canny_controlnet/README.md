@@ -4,12 +4,15 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Put 49 edge maps named `000.png` through `048.png` in `outputs/canny_frames/` and run from the repository root.
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [canny-frames](../../../models/cogvideox_canny_controlnet/canny-frames/)
 
 ```sh
 bash tianyi/platforms/MLU_590/cogvideox_canny_controlnet/run.sh \
-    --control-frames /outputs/canny_frames --prompt 'People walking through a small street market.' \
-    --seed 42 --output /outputs/cogvideox.mp4
+  --control-frames /workspace/tianyi/models/cogvideox_canny_controlnet/canny-frames \
+  --prompt 'A winding road through hills.' \
+  --seed 42 --output /outputs/cogvideox.mp4
 ```
 
 The BF16 pipeline runs 50 DPM steps with dynamic guidance 6.0 and ControlNet weight 0.8 for the first half of denoising. It writes a 720 × 480 video at 8 fps.

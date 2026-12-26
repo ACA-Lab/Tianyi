@@ -9,9 +9,12 @@ and set `MUXI_RENDER_DEVICES` to the two allocated render nodes, separated
 by a comma. The condition directory contains `ref.png`, `ref_mask.png`,
 `rendered_v2.mp4` and `rendered_mask_v2.mp4`. From the repository root, run
 
+Example input · [scail2-example](../../../models/scail2_sat/scail2-example/)
+
 ```sh
-tianyi/platforms/MUXI_C500/scail2_sat/run.sh --prompt 'A person performs a dance' \
-  --condition /outputs/conditions/xdance-b2-00 --seed 42 \
+tianyi/platforms/MUXI_C500/scail2_sat/run.sh \
+  --prompt 'A person performs a dance' \
+  --condition /workspace/tianyi/models/scail2_sat/scail2-example --seed 42 \
   --output /outputs/dance.mp4
 ```
 

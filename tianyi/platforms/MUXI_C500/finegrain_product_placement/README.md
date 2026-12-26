@@ -6,9 +6,12 @@ Finegrain inserts an RGBA product cutout into an XYXY box in the original scene.
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your C500 render node. The box coordinates are in source-image pixels. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [room.jpg](../../../models/finegrain_product_placement/room.jpg) · [product.png](../../../models/finegrain_product_placement/product.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/finegrain_product_placement/run.sh \
-  --scene /assets/room.jpg --reference /assets/product.png \
+bash tianyi/platforms/MUXI_C500/finegrain_product_placement/run.sh \
+  --scene /workspace/tianyi/models/finegrain_product_placement/room.jpg \
+  --reference /workspace/tianyi/models/finegrain_product_placement/product.png \
   --bbox 40 100 280 440 --seed 42 --output /outputs/placement.png
 ```
 

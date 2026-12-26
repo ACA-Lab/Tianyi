@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a reference image as `outputs/source.jpg`. From the repository root, run the following command with the shared MLU590 image.
+From the repository root, run the following command with the shared MLU590 image.
+
+Example input · [input.jpg](../../../models/mova_360p/input.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/mova_360p/run.sh \
-    --image /outputs/source.jpg --prompt "Waves crash against the rocks." \
-    --seed 42 --output /outputs/waves.mp4
+  --image /workspace/tianyi/models/mova_360p/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/waves.mp4
 ```
 
 The first run downloads [MOVA-360p](https://huggingface.co/OpenMOSS-Team/MOVA-360p) from Hugging Face. The sampler uses 50 steps, guidance 5 and shift 5. The output has 193 frames at 640 × 352, 24 fps and 48 kHz audio.

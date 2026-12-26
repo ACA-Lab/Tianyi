@@ -8,16 +8,17 @@ The pipeline aligns the image dimensions to its grid while preserving the aspect
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md), set
-`MUXI_RENDER_DEVICE` to the card's render node and put a marked photo in
-`outputs/photo.jpg`. The launcher downloads the
+Build the [shared C500 image](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE` to the card's render node. The launcher downloads the
 [base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)
 and adapter from Hugging Face.
 
+Example input · [marked-sign.png](../../../models/klein_object_remove_lora/marked-sign.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_object_remove_lora/run.sh \
-    --image /outputs/photo.jpg --prompt "Remove the marked sign." \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/klein_object_remove_lora/marked-sign.png \
+  --prompt 'Remove the marked sign.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

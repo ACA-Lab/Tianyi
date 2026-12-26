@@ -7,14 +7,16 @@ in scaled FP8. Both platforms generate 33 frames at 480 × 320 and 8 fps
 with 30 Euler steps, the simple schedule, CFG 6 and shift 5.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned card’s render node. Place the
-input image in the mounted output directory. For square images downscaled
+and set `MUXI_RENDER_DEVICE` to the assigned card’s render node. For square images downscaled
 by more than 20×, CLIP Vision uses a CPU bicubic filter with fused FP32
 arithmetic to match CUDA rounding.
 
+Example input · [bear.jpg](../../../models/remade_matrix_shot/bear.jpg)
+
 ```bash
 tianyi/platforms/MUXI_C500/remade_matrix_shot/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear fishing in a river' \
+  --image /workspace/tianyi/models/remade_matrix_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/matrix-shot.mp4
 ```
 

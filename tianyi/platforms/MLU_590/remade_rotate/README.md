@@ -4,12 +4,12 @@ Rotate is a Wan2.1 I2V 14B LoRA that animates a rotation around the subject. The
 
 ## Inference
 
-From the repository root, put a reference image at `outputs/remade_rotate/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_rotate/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_rotate/run.sh \
-  --image /outputs/remade_rotate/reference.jpg \
-  --prompt 'the view rotates around a cup on a table' \
+  --image /workspace/tianyi/models/remade_rotate/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_rotate/sample.mp4
 ```
 

@@ -12,14 +12,17 @@ cards with four denoising steps and true CFG 1.0.
 
 Use the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` and `MUXI_SECOND_RENDER_DEVICE` to the two assigned
-render nodes. Put the two images and the
-[A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
+render nodes. Put the [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
+
+Example inputs · [portrait.jpg](../../../models/anypose/portrait.jpg) · [dancer-pose-source.jpg](../../../models/anypose/dancer-pose-source.jpg)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/anypose/run.sh \
-  --image /outputs/portrait.png /outputs/pose.webp \
-  --prompt "Match the pose in the second image" --seed 42 --output /outputs/anypose.png
+  --image /workspace/tianyi/models/anypose/portrait.jpg \
+          /workspace/tianyi/models/anypose/dancer-pose-source.jpg \
+  --prompt 'Match the pose in the second image.' \
+  --seed 42 --output /outputs/anypose.png
 ```
 
 ## Evaluation

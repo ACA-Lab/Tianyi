@@ -9,11 +9,14 @@ encode the image and instruction.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/step1x_edit_i1258/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/step1x_edit_i1258/run.sh \
-  --image /outputs/input.jpg --prompt 'Replace the wooden table with a marble table.' \
+  --image /workspace/tianyi/models/step1x_edit_i1258/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

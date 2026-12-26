@@ -9,11 +9,14 @@ runs the transformer in BF16 with CPU offload and VAE tiling.
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICE` to your assigned render node. For gated downloads,
 export `HF_TOKEN` with access to the checkpoint and the
-[base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3). Put a photo in `outputs/input.jpg`.
+[base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3).
+
+Example input · [castle.jpg](../../../models/flux2_klein_base_9b_fp8_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux2_klein_base_9b_fp8_edit/run.sh \
-  --image /outputs/input.jpg --prompt 'Turn this photo into a clay sculpture.' \
+  --image /workspace/tianyi/models/flux2_klein_base_9b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

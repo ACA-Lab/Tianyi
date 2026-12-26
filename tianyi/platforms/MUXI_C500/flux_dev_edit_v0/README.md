@@ -6,9 +6,12 @@ FLUX.1-dev Edit v0 edits an RGB reference using a text instruction and a fine-tu
 
 Build the shared image, set `MUXI_RENDER_DEVICE` to the allocated C500 render node, and provide `HF_TOKEN` with read access to the base weights. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/flux_dev_edit_v0/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux_dev_edit_v0/run.sh \
-  --image /assets/input.jpg --prompt "Change the blue jacket to red" \
+bash tianyi/platforms/MUXI_C500/flux_dev_edit_v0/run.sh \
+  --image /workspace/tianyi/models/flux_dev_edit_v0/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

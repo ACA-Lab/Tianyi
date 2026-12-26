@@ -9,15 +9,16 @@ attention in blocks on C500.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photograph in
-`outputs/input.png`. The first run downloads the [2B checkpoint and T5 encoder](https://huggingface.co/HiDream-ai/VAREdit/tree/290181d9b28d6f98ea47afa9cde6b78c48f8145a)
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the [2B checkpoint and T5 encoder](https://huggingface.co/HiDream-ai/VAREdit/tree/290181d9b28d6f98ea47afa9cde6b78c48f8145a)
 and the [Infinity VAE](https://huggingface.co/FoundationVision/Infinity/tree/e7108923249fb3c836ebfbc3f4b4d318d6131293)
 from Hugging Face.
 
+Example input · [input.jpg](../../../models/varedit/input.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/varedit/run.sh \
-  --image /outputs/input.png --prompt "Add a red scarf" \
+  --image /workspace/tianyi/models/varedit/input.jpg \
+  --prompt 'Add a red scarf' \
   --seed 42 --output /outputs/varedit.png
 ```
 

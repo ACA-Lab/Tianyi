@@ -6,8 +6,13 @@ FP32 prediction heads. [Checkpoint](https://huggingface.co/tencent/HunyuanWorld-
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/hunyuanworld_mirror/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/hunyuanworld_mirror/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/hunyuanworld_mirror/run.sh --images /outputs/view1.png /outputs/view2.png --output /outputs/scene.npz
+bash tianyi/platforms/MLU_590/hunyuanworld_mirror/run.sh \
+  --images /workspace/tianyi/models/hunyuanworld_mirror/kitchen-00.jpg \
+           /workspace/tianyi/models/hunyuanworld_mirror/kitchen-08.jpg \
+  --output /outputs/scene.npz
 ```
 
 The NPZ contains per-view geometry, camera parameters and confidence maps.

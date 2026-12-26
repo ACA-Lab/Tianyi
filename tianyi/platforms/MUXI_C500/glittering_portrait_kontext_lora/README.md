@@ -8,15 +8,16 @@ from ModelScope and the LoRA from Hugging Face.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to the allocated render node. Put the source photo
-in `outputs/portrait.jpg`. Reuse the [Pyramid-Flow SD3 lookup table](../pyramid_flow_sd3/README.md#inference)
-or follow those instructions to export `a100-trig.npz` once on A100. Place
-it in `outputs/` on the C500 host.
+set `MUXI_RENDER_DEVICE` to the allocated render node. Reuse the [Pyramid-Flow SD3 lookup table](../pyramid_flow_sd3/README.md#inference)
+or follow those instructions to export `a100-trig.npz` once on A100.
+
+Example input · [portrait.jpg](../../../models/glittering_portrait_kontext_lora/portrait.jpg)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/glittering_portrait_kontext_lora/run.sh \
-  --image /outputs/portrait.jpg --prompt "Add gold sparkles to the hair." \
+  --image /workspace/tianyi/models/glittering_portrait_kontext_lora/portrait.jpg \
+  --prompt 'Add glitter around the eyes.' \
   --seed 42 --output /outputs/edited.png
 ```
 

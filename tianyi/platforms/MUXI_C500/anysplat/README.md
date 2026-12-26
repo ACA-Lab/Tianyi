@@ -2,11 +2,14 @@
 
 AnySplat estimates camera intrinsics and world-to-camera poses from ordered photographs of a scene. This entry point uses the same released checkpoint as A100, with BF16 view aggregation and an FP32 camera head. The [checkpoint] and [author source] are public.
 
-Build the [shared C500 image] and set `MUXI_RENDER_DEVICE` to the allocated render node. Put your JPEGs under `views/` in the output directory and list them in camera order. The launcher downloads the checkpoint from Hugging Face and writes the poses and intrinsics to the specified NPZ file.
+Build the [shared C500 image] and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the checkpoint from Hugging Face and writes the poses and intrinsics to the specified NPZ file.
+
+Example inputs · [kitchen-00.jpg](../../../models/anysplat/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/anysplat/kitchen-08.jpg)
 
 ~~~sh
 tianyi/platforms/MUXI_C500/anysplat/run.sh \
-  --images /outputs/views/01.jpg /outputs/views/02.jpg /outputs/views/03.jpg /outputs/views/04.jpg \
+  --images /workspace/tianyi/models/anysplat/kitchen-00.jpg \
+           /workspace/tianyi/models/anysplat/kitchen-08.jpg \
   --output /outputs/poses.npz
 ~~~
 

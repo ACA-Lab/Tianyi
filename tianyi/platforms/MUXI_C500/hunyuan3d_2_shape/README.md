@@ -8,9 +8,12 @@ pipeline. [Shape weights and license](https://huggingface.co/tencent/Hunyuan3D-2
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 card's render node.
 
+Example input · [mug.png](../../../models/hunyuan3d_2_shape/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hunyuan3d_2_shape/run.sh \
-  --image /assets/input.png --output /outputs/shape.glb
+bash tianyi/platforms/MUXI_C500/hunyuan3d_2_shape/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_2_shape/mug.png \
+  --output /outputs/shape.glb
 ```
 
 The evaluation uses the masked tableware rendering and the original Google

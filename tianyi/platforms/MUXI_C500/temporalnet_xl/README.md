@@ -6,11 +6,15 @@
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [SDXL Base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0) from ModelScope and both ControlNets from Hugging Face.
 
-Place the input video at `outputs/source.mp4`. The [A100 configuration](../../../models/temporalnet_xl/config.json) uses FP16, 20 steps and control scales of 0.6 for TemporalNetXL and 0.7 for Canny. The first source frame initializes the sequence unless you supply `--initial-image`.
+The [A100 configuration](../../../models/temporalnet_xl/config.json) uses FP16, 20 steps and control scales of 0.6 for TemporalNetXL and 0.7 for Canny. The first source frame initializes the sequence unless you supply `--initial-image`.
+
+Example inputs · [road-motion.mp4](../../../models/temporalnet_xl/road-motion.mp4) · [road.jpg](../../../models/temporalnet_xl/road.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/temporalnet_xl/run.sh \
-  --video /outputs/source.mp4 --prompt "A snowy forest in watercolor" \
+  --video /workspace/tianyi/models/temporalnet_xl/road-motion.mp4 \
+  --initial-image /workspace/tianyi/models/temporalnet_xl/road.jpg \
+  --prompt 'A winding road in a brightly colored cyberpunk landscape.' \
   --seed 42 --output /outputs/edited.mp4
 ```
 

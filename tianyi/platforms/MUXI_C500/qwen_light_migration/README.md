@@ -4,12 +4,15 @@ Light Migration transfers lighting and color tone from a reference photo to a so
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `source.png` and `reference.png` in your input directory, and pass the source first.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example inputs · [material-preview.jpg](../../../models/qwen_light_migration/material-preview.jpg) · [warm-studio.jpg](../../../models/qwen_light_migration/warm-studio.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_light_migration/run.sh \
-  --image /assets/source.png /assets/reference.png \
-  --prompt "参考色调，移除图1原有的光照并参考图2的光照和色调对图1重新照明" \
+bash tianyi/platforms/MUXI_C500/qwen_light_migration/run.sh \
+  --image /workspace/tianyi/models/qwen_light_migration/material-preview.jpg \
+          /workspace/tianyi/models/qwen_light_migration/warm-studio.jpg \
+  --prompt '参考图2的色调和光照，对图1的场景重新照明。' \
   --seed 42 --output /outputs/relit.png
 ```
 

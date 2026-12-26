@@ -9,12 +9,15 @@ the VAE run in BF16.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. Accept the [FLUX.1 Fill license](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
+Accept the [FLUX.1 Fill license](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
 and set `HF_TOKEN` for the first download.
+
+Example input · [castle.jpg](../../../models/nunchaku_flux_fill/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/nunchaku_flux_fill/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the cloudy sky to a bright sunset.' \
+  --image /workspace/tianyi/models/nunchaku_flux_fill/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/result.png
 ```
 

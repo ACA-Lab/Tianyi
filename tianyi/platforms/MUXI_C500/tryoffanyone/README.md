@@ -12,12 +12,16 @@ and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher
 downloads the [TryOffAnyone weights](https://huggingface.co/ixarchakos/tryOffAnyone),
 inpainting model, VAE and background segmenter from Hugging Face.
 
-Place the photograph and its matching mask in `outputs/`. Run from the
+Run from the
 repository root to save the extracted garment as `outputs/garment.png`.
+
+Example inputs · [avatar.png](../../../models/tryoffanyone/avatar.png) · [avatar-garment-mask.png](../../../models/tryoffanyone/avatar-garment-mask.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/tryoffanyone/run.sh \
-  --image /outputs/person.jpg --mask /outputs/mask.jpg --output /outputs/garment.png
+  --image /workspace/tianyi/models/tryoffanyone/avatar.png \
+  --mask /workspace/tianyi/models/tryoffanyone/avatar-garment-mask.png \
+  --output /outputs/garment.png
 ```
 
 ## Evaluation

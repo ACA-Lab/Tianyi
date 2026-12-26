@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put the source image in `outputs/`. The shared MLU590 image loads the Q6_K denoiser, Q4_K_S text encoder and Wan 2.1 VAE from [Hugging Face](https://huggingface.co/realrebelai/LingBot_World_V2_ComfyUI/tree/79be5d5f30d63327ac6020ced7f653cdbc301f49). The denoiser runs on one MLU590. Rotary embeddings, timestep embeddings and the flow conversion use the CPU for double precision.
+The shared MLU590 image loads the Q6_K denoiser, Q4_K_S text encoder and Wan 2.1 VAE from [Hugging Face](https://huggingface.co/realrebelai/LingBot_World_V2_ComfyUI/tree/79be5d5f30d63327ac6020ced7f653cdbc301f49). The denoiser runs on one MLU590. Rotary embeddings, timestep embeddings and the flow conversion use the CPU for double precision.
+
+Example input · [source.jpg](../../../models/lingbot_world_v2_comfy/source.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/lingbot_world_v2_comfy/run.sh \
-  --image /outputs/source.jpg --prompt 'A quiet street at dusk' \
+  --image /workspace/tianyi/models/lingbot_world_v2_comfy/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/lingbot-v2.mp4
 ```
 

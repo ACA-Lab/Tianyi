@@ -7,15 +7,17 @@ uses DPM++ SDE with the beta schedule, 8 steps, CFG 1 and shift 2. Each clip has
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and save a reference image as `outputs/reference.jpg`. Run from
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from
 the repository root. The first run downloads the [checkpoint, UMT5 and Wan
 VAE](../../../models/wan21_i2v_fusionx_q6_k/config.json) from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan21_i2v_fusionx_q6_k/bear.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/wan21_i2v_fusionx_q6_k/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/fusionx.mp4
+  --image /workspace/tianyi/models/wan21_i2v_fusionx_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/fusionx.mp4
 ```
 
 ## Evaluation

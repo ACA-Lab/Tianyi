@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a portrait at `outputs/reference.png`. The shared MLU590 image downloads the weights on first use. To match A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with CUDA 12.4 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+The shared MLU590 image downloads the weights on first use. To match A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with CUDA 12.4 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+
+Example input · [portrait.jpg](../../../models/arc2face/portrait.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/arc2face/run.sh --image /outputs/reference.png \
-    --seed 42 --output /outputs/portrait.png
+bash tianyi/platforms/MLU_590/arc2face/run.sh \
+  --image /workspace/tianyi/models/arc2face/portrait.jpg --seed 42 \
+  --output /outputs/portrait.png
 ```
 
 ## Evaluation

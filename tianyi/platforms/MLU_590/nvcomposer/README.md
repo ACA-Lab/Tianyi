@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place two views of the same scene in `outputs/`. The first run downloads the checkpoint from Hugging Face.
+The first run downloads the checkpoint from Hugging Face.
+
+Example inputs · [view_a.jpg](../../../models/nvcomposer/view_a.jpg) · [view_b.jpg](../../../models/nvcomposer/view_b.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/nvcomposer/run.sh \
-    --images /outputs/view_a.jpg /outputs/view_b.jpg --output /outputs/nvcomposer.mp4
+  --images /workspace/tianyi/models/nvcomposer/view_a.jpg \
+           /workspace/tianyi/models/nvcomposer/view_b.jpg \
+  --output /outputs/nvcomposer.mp4
 ```
 
 ## Evaluation

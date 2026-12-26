@@ -11,9 +11,13 @@ Use the shared C500 image from the repository root. The sampler uses four
 Euler steps, the simple schedule, CFG 1 and a CPU seed. The launcher
 downloads the checkpoints and adapters from Hugging Face.
 
+Example input · [castle.jpg](../../../models/panelpainter/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/panelpainter/run.sh \
-  --image /assets/panel.png --prompt 'Color this panel' --seed 42 --output /outputs/panel-color.png
+bash tianyi/platforms/MUXI_C500/panelpainter/run.sh \
+  --image /workspace/tianyi/models/panelpainter/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/panel-color.png
 ```
 
 The evaluator uses the same 50 ImgEdit images, instructions, seeds and

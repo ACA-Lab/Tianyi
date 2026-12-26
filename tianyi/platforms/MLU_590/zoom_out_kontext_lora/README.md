@@ -4,12 +4,13 @@ This FLUX.1 Kontext LoRA extends the scene around an existing image. It fits the
 
 ## Inference
 
-Place `scene.jpg` in `$PWD/outputs`.
+Example input · [castle.jpg](../../../models/zoom_out_kontext_lora/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/zoom_out_kontext_lora/run.sh \
-    --image /outputs/scene.jpg --prompt 'Zoom out to show more of the street. Keep the subject in place.' \
-    --seed 42 --output /outputs/expanded.png
+  --image /workspace/tianyi/models/zoom_out_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/expanded.png
 ```
 
 ## Evaluation

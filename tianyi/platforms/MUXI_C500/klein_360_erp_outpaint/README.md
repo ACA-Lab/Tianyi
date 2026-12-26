@@ -7,14 +7,15 @@ remaining area and joins the left and right edges.
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference),
-set `MUXI_RENDER_DEVICE` to your card's render node and save the photo as
-`outputs/reference.jpg`. The first run downloads the [Klein Base 4B weights](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/tree/a3b4f4849157f664bdbc776fd7453c2783562f4d)
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to your card's render node. The first run downloads the [Klein Base 4B weights](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/tree/a3b4f4849157f664bdbc776fd7453c2783562f4d)
 and the [ERP LoRA](https://huggingface.co/nomadoor/flux-2-klein-4B-360-erp-outpaint-lora/tree/124129f3ebce357c007ffca177d19567246f8bff).
+
+Example input · [kitchen-00.jpg](../../../models/klein_360_erp_outpaint/kitchen-00.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/run.sh \
-  --image /outputs/reference.jpg --prompt 'Keep the afternoon lighting and landscape' \
+  --image /workspace/tianyi/models/klein_360_erp_outpaint/kitchen-00.jpg \
+  --prompt 'Extend the kitchen to either side.' \
   --seed 42 --output /outputs/panorama.png
 ```
 

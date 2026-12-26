@@ -10,9 +10,12 @@ use 42 steps, guidance 5.0, shift 3.0, the Euler sampler, and tiled VAE decoding
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example input · [reference.jpg](../../../models/skyreels_v2_i2v_540p_q3_k_s/reference.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/skyreels_v2_i2v_540p_q3_k_s/run.sh \
-  --image /assets/reference.jpg --prompt "A person swimming in the ocean" \
+bash tianyi/platforms/MUXI_C500/skyreels_v2_i2v_540p_q3_k_s/run.sh \
+  --image /workspace/tianyi/models/skyreels_v2_i2v_540p_q3_k_s/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/skyreels.mp4
 ```
 

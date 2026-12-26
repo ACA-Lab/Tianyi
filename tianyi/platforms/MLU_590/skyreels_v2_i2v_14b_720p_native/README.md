@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the reference image in `outputs/`. The first run downloads the pinned checkpoint and tokenizer from Hugging Face. The CPU holds inactive transformer blocks. One MLU590 runs the active block in BF16 with FlashAttention 2 and decodes frames in FP32.
+The first run downloads the pinned checkpoint and tokenizer from Hugging Face. The CPU holds inactive transformer blocks. One MLU590 runs the active block in BF16 with FlashAttention 2 and decodes frames in FP32.
+
+Example input · [bear.jpg](../../../models/skyreels_v2_i2v_14b_720p_native/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/skyreels_v2_i2v_14b_720p_native/run.sh \
-  --image /outputs/reference.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/skyreels_v2_i2v_14b_720p_native/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

@@ -7,14 +7,16 @@ selects all regions.
 
 ## Inference
 
-Save a room photo as `outputs/room.jpg` and run from the repository root.
 The runner downloads ControlNet, SD 1.5 Inpainting and UperNet from the
 [pinned Hugging Face revisions](../../../models/controlnet_seg_room/config.json).
 
+Example input · [room.jpg](../../../models/controlnet_seg_room/room.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/controlnet_seg_room/run.sh \
-    --image /outputs/room.jpg --prompt 'A living room with blue walls' \
-    --seed 42 --output /outputs/controlnet_seg_room/blue.png
+  --image /workspace/tianyi/models/controlnet_seg_room/room.jpg \
+  --prompt 'A kitchen with blue walls' \
+  --seed 42 --output /outputs/controlnet_seg_room/blue.png
 ```
 
 UperNet builds the 512 × 512 map on CPU. The FP16 diffusion pipeline

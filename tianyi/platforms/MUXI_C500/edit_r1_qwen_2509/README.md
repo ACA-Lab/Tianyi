@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place the source photo in `outputs/photo.jpg`. The first run downloads both models from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads both models from Hugging Face.
+
+Example input · [castle.jpg](../../../models/edit_r1_qwen_2509/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/edit_r1_qwen_2509/run.sh \
-  --image /outputs/photo.jpg --prompt "Change the sky to a sunset." \
+  --image /workspace/tianyi/models/edit_r1_qwen_2509/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit_r1.png
 ```
 

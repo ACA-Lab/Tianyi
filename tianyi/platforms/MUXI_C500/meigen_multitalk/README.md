@@ -4,13 +4,16 @@
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to the allocated render node. Put the portrait and speech recording in one directory and run from the repository root.
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example inputs · [portrait.jpg](../../../models/meigen_multitalk/portrait.jpg) · [sample-speech.wav](../../../models/meigen_multitalk/sample-speech.wav)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/meigen_multitalk/run.sh \
-  --image /assets/portrait.png --audio /assets/speech.wav \
-  --prompt "A person speaking to the camera." --seed 42 \
-  --output /outputs/multitalk.mp4
+bash tianyi/platforms/MUXI_C500/meigen_multitalk/run.sh \
+  --image /workspace/tianyi/models/meigen_multitalk/portrait.jpg \
+  --audio /workspace/tianyi/models/meigen_multitalk/sample-speech.wav \
+  --prompt 'A person speaking to the camera.' \
+  --seed 42 --output /outputs/multitalk.mp4
 ```
 
 The clip in `outputs/multitalk.mp4` uses the first 1.96 seconds of the recording.

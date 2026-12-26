@@ -4,11 +4,12 @@ Book Flatten and Crop is a LoRA for Qwen Image Edit 2509 that straightens photog
 
 ## Inference
 
-Put the input photo at `outputs/book.jpg`.
+Example input · [page.png](../../../models/qwen_edit_book_flatten/page.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_book_flatten/run.sh \
-  --image /outputs/book.jpg --prompt 'Keep the text and page layout.' \
+  --image /workspace/tianyi/models/qwen_edit_book_flatten/page.png \
+  --prompt 'Flatten and crop the page. Preserve the layout.' \
   --seed 42 --output /outputs/book-flat.png
 ```
 

@@ -6,11 +6,14 @@ The [Runware snapshot](https://huggingface.co/Runware/Qwen-Image-Edit) of Qwen I
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/runware_qwen_image_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/runware_qwen_image_edit/run.sh \
-  --image /outputs/input.jpg --prompt 'Replace the painted wall with exposed brick.' \
+  --image /workspace/tianyi/models/runware_qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

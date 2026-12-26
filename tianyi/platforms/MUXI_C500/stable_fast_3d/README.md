@@ -13,12 +13,13 @@ and set `HF_TOKEN` for that account. The launcher downloads the checkpoint
 and [DINOv2 Large](https://huggingface.co/facebook/dinov2-large).
 See the [Community License and attribution](../../../../dockerfiles/stable-fast-3d/).
 
-Place a 512 × 512 RGBA image with a transparent background at
-`outputs/object.png`. The GLB contains vertex normals and a 512-pixel texture.
+The GLB contains vertex normals and a 512-pixel texture.
+
+Example input · [mug.png](../../../models/stable_fast_3d/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/stable_fast_3d/run.sh \
-  --image /outputs/object.png --output /outputs/object.glb
+  --image /workspace/tianyi/models/stable_fast_3d/mug.png --output /outputs/object.glb
 ```
 
 ## Evaluation

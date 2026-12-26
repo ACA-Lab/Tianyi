@@ -10,13 +10,16 @@ Face cache. Accept the base model terms and authenticate before the first run.
 [Base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3)
 · [Try-on adapter](https://huggingface.co/fal/flux-klein-9b-virtual-tryon-lora/tree/8b078b15c6d958ce48892b9ef31b66aa7587d792)
 
-Put the three photos in the mounted output directory before running inference.
+Example inputs · [mannequin.png](../../../models/klein_virtual_tryon/mannequin.png) · [shirt.png](../../../models/klein_virtual_tryon/shirt.png) · [jeans.png](../../../models/klein_virtual_tryon/jeans.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_virtual_tryon/run.sh \
-    --image /outputs/person.jpg /outputs/top.jpg /outputs/bottom.jpg --seed 42 \
-    --prompt "TRYON the top and pants in the second and third references on the person in the first reference. Preserve their identity and pose." \
-    --output /outputs/tryon.png
+  --image /workspace/tianyi/models/klein_virtual_tryon/mannequin.png \
+          /workspace/tianyi/models/klein_virtual_tryon/shirt.png \
+          /workspace/tianyi/models/klein_virtual_tryon/jeans.png \
+  --seed 42 \
+  --prompt 'TRYON the top and pants in the second and third images on the person in the first image.' \
+  --output /outputs/tryon.png
 ```
 
 The evaluator downloads the same 50 unpaired outfits used on A100 and scores

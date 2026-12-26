@@ -10,13 +10,15 @@ Face cache. Accept the base model terms and authenticate before the first run.
 [Base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3)
 · [Colorization adapter](https://huggingface.co/thedeoxen/FLUX.2-klein-9B-manga-colorization-by-reference-LORA/tree/f12718f072b6f3d0067c5bccedc5a479bf518685)
 
-Put the grayscale page and the color reference in the mounted output directory.
+Example inputs · [avatar-line.png](../../../models/klein_manga_colorization/avatar-line.png) · [avatar.png](../../../models/klein_manga_colorization/avatar.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_manga_colorization/run.sh \
-    --image /outputs/page.png /outputs/reference.jpg --seed 42 \
-    --prompt "Colorize the grayscale page using the color reference. Preserve the panels, linework, and characters." \
-    --output /outputs/color.png
+  --image /workspace/tianyi/models/klein_manga_colorization/avatar-line.png \
+          /workspace/tianyi/models/klein_manga_colorization/avatar.png \
+  --seed 42 \
+  --prompt 'Colorize the line drawing using the second image as a color reference.' \
+  --output /outputs/color.png
 ```
 
 Evaluation downloads the 50 Pepper&Carrot pages and uses the A100

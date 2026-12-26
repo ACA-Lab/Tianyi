@@ -11,12 +11,14 @@ nodes in the same XLink group, separated by a comma. For one card with
 CPU offload, set `MUXI_RENDER_DEVICE` instead. The first run downloads the
 model and face detector weights.
 
+Example inputs · [sample-request.jsonl](../../../models/lynx_full/sample-request.jsonl) · [portrait.jpg](../../../models/lynx_full/portrait.jpg)
+
 ```sh
-bash tianyi/platforms/MUXI_C500/lynx_full/run.sh --requests /outputs/requests.jsonl
+bash tianyi/platforms/MUXI_C500/lynx_full/run.sh \
+  --requests /workspace/tianyi/models/lynx_full/sample-request.jsonl
 ```
 
-Each request line supplies `image`, `prompt`, `seed` and `output`. Place the
-reference portraits in the mounted output directory.
+Each request line supplies `image`, `prompt`, `seed` and `output`.
 
 The [Lynx identity evaluation](../../../../evaluation/lynx_identity/README.md)
 uses both allocated C500 cards. It downloads 15 selected VBench-I2V conditions

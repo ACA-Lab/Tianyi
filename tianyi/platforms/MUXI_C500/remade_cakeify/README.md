@@ -9,13 +9,14 @@ in BF16. C500 merges the LoRA on the CPU at strength 1.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to your render node and put a photo in
-`outputs/object.jpg`.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your render node.
+
+Example input · [mug.png](../../../models/remade_cakeify/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/remade_cakeify/run.sh \
-  --image /outputs/object.jpg --prompt "Make the object look like a decorated cake." \
+  --image /workspace/tianyi/models/remade_cakeify/mug.png \
+  --prompt 'Make the object look like a decorated cake.' \
   --seed 42 --output /outputs/cakeify.mp4
 ```
 

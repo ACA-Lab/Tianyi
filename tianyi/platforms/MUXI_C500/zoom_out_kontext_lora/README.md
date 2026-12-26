@@ -6,9 +6,12 @@ Zoom Out extends the scene beyond the edges of a reference image. Both platforms
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/zoom_out_kontext_lora/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/zoom_out_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "Zoom out to show more of the coastline" \
+bash tianyi/platforms/MUXI_C500/zoom_out_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/zoom_out_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -4,12 +4,13 @@ IP-Adapter FaceID generates a portrait from a reference face and a text prompt. 
 
 ## Inference
 
-Place a reference image with one face in `outputs/`, then run from the repository root.
+Example input · [portrait.jpg](../../../models/ip_adapter_faceid/portrait.jpg)
 
 ```bash
 MLU_CARD=0 tianyi/platforms/MLU_590/ip_adapter_faceid/run.sh \
-    --image /outputs/reference.png --prompt "A portrait in a garden in afternoon light" \
-    --seed 42 --output /outputs/portrait.png
+  --image /workspace/tianyi/models/ip_adapter_faceid/portrait.jpg \
+  --prompt 'A portrait in a garden in afternoon light' \
+  --seed 42 --output /outputs/portrait.png
 ```
 
 The model uses a Buffalo-L embedding and generates a 512 × 768 image in 30 DDIM steps with FP16 weights.

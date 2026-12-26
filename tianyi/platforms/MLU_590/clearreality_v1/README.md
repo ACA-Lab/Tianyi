@@ -2,8 +2,12 @@
 
 ClearRealityV1 is an ESRGAN upscaler for photographs. Spandrel loads the [4× checkpoint](https://huggingface.co/Kim2091/ClearRealityV1/tree/6bfd32e08342ad5d8ae5ac2fd6629a72d525c76e) for full-frame FP32 inference in the shared MLU590 image.
 
+Example input · [portrait.jpg](../../../models/clearreality_v1/portrait.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/clearreality_v1/run.sh --image /outputs/low.png --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/clearreality_v1/run.sh \
+  --image /workspace/tianyi/models/clearreality_v1/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 ```sh

@@ -4,9 +4,12 @@ MonST3R predicts dense 3D point maps and confidence from a pair of RGB images. T
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/monst3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/monst3r/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/monst3r/run.sh --first /outputs/first.png \
-    --second /outputs/second.png --output /outputs/points.npz
+bash tianyi/platforms/MLU_590/monst3r/run.sh \
+  --first /workspace/tianyi/models/monst3r/kitchen-00.jpg \
+  --second /workspace/tianyi/models/monst3r/kitchen-08.jpg --output /outputs/points.npz
 ```
 
 The NPZ contains `pts3d` and `confidence` for the first ordered pair returned by MonST3R.

@@ -4,11 +4,12 @@ SargeZT's ControlNet generates a 512 × 512 image from a DexiNed soft-edge map a
 
 ## Inference
 
-Place a soft-edge map in `outputs/`.
+Example input · [soft-edges.png](../../../models/sdxl_dexined_controlnet/soft-edges.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/sdxl_dexined_controlnet/run.sh \
-  --image /outputs/soft-edges.png --prompt "Two giraffes in a room" \
+  --image /workspace/tianyi/models/sdxl_dexined_controlnet/soft-edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/giraffes.png
 ```
 

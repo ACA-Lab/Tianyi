@@ -8,10 +8,13 @@ from Hugging Face and the SD 1.5 base from ModelScope.
 
 ## Inference
 
-Save the brightness map as `outputs/luminance.png` in the repository root.
+Example input · [luminance.png](../../../models/viscose_brightness_controlnet/luminance.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/viscose_brightness_controlnet/run.sh --image /outputs/luminance.png --prompt "a yellow ceramic mug on a wooden table" --seed 42 --output /outputs/mug.png
+bash tianyi/platforms/MLU_590/viscose_brightness_controlnet/run.sh \
+  --image /workspace/tianyi/models/viscose_brightness_controlnet/luminance.png \
+  --prompt 'a yellow ceramic mug on a wooden table' \
+  --seed 42 --output /outputs/mug.png
 ```
 
 ## Evaluation

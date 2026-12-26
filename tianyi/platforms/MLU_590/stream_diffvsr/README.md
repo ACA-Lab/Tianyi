@@ -4,10 +4,11 @@ Stream-DiffVSR upscales a video by 4× using four denoising steps per frame.
 It uses RAFT flow to align information from earlier frames. The launcher downloads
 the [Stream-DiffVSR checkpoint][weights] and torchvision RAFT weights on first use.
 
-Put numbered PNGs for each clip in a separate folder under the input directory.
+Example input · [clips](../../../models/stream_diffvsr/clips/)
 
 ```bash
-bash tianyi/platforms/MLU_590/stream_diffvsr/run.sh --input inputs/clips
+bash tianyi/platforms/MLU_590/stream_diffvsr/run.sh \
+  --input /workspace/tianyi/models/stream_diffvsr/clips
 ```
 
 The evaluation downloads three [SPMCS][spmcs] clips and reports Y-channel PSNR

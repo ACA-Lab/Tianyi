@@ -11,9 +11,12 @@ Build the [C500 image](../whitebox_cartoonizer/README.md) and set
 downloads the [Kolors checkpoint](https://huggingface.co/Kwai-Kolors/Kolors-diffusers/tree/7e091c75199e910a26cd1b51ed52c28de5db3711)
 from Hugging Face.
 
+Example input · [castle.jpg](../../../models/kolors_img2img/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/kolors_img2img/run.sh \
-  --image /assets/garden.jpg --prompt 'Cover the garden in fresh snow.' \
+bash tianyi/platforms/MUXI_C500/kolors_img2img/run.sh \
+  --image /workspace/tianyi/models/kolors_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/kolors_img2img/garden.png
 ```
 

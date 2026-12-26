@@ -13,9 +13,12 @@ Use the shared [C500 image](../whitebox_cartoonizer/README.md) and set
 the [checkpoint](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/tree/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb)
 from Hugging Face.
 
+Example input · [castle.jpg](../../../models/sd15_inpainting/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd15_inpainting/run.sh \
-  --image /assets/input.jpg --prompt 'Paint the landscape in watercolor.' \
+bash tianyi/platforms/MUXI_C500/sd15_inpainting/run.sh \
+  --image /workspace/tianyi/models/sd15_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/sd15_inpainting/edited.png
 ```
 

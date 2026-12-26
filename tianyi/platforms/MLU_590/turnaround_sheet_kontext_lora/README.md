@@ -4,13 +4,15 @@ This FLUX.1 Kontext LoRA generates a sheet of views from a character illustratio
 
 ## Inference
 
-Place `character.png` in `$PWD/outputs`. Use a full-body illustration for the source.
+Use a full-body illustration for the source.
+
+Example input · [avatar.png](../../../models/turnaround_sheet_kontext_lora/avatar.png)
 
 ```bash
 tianyi/platforms/MLU_590/turnaround_sheet_kontext_lora/run.sh \
-    --image /outputs/character.png \
-    --prompt 'Create a turnaround sheet of this character with front, side, and back views.' \
-    --seed 42 --output /outputs/turnaround.png
+  --image /workspace/tianyi/models/turnaround_sheet_kontext_lora/avatar.png \
+  --prompt 'Show front, side and back views of this character.' \
+  --seed 42 --output /outputs/turnaround.png
 ```
 
 ## Evaluation

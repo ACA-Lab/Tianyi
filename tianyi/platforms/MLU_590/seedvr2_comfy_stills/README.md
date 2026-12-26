@@ -4,11 +4,14 @@ SeedVR2 7B restores detail in low-resolution images. This entry uses the standal
 
 ## Inference
 
-Put the input image in `outputs/` and run from the repository root with the shared MLU590 image. The first run downloads both checkpoints. The runner targets a short side of 720 pixels, caps the long side at 1280, and writes PNG files to the output directory.
+The first run downloads both checkpoints. The runner targets a short side of 720 pixels, caps the long side at 1280, and writes PNG files to the output directory.
+
+Example input · [still](../../../models/seedvr2_comfy_stills/still/)
 
 ```sh
 bash tianyi/platforms/MLU_590/seedvr2_comfy_stills/run.sh \
-  --input /outputs/input.png --seed 42 --output-dir /outputs/seedvr2
+  --input /workspace/tianyi/models/seedvr2_comfy_stills/still --seed 42 \
+  --output-dir /outputs/seedvr2
 ```
 
 ## Evaluation

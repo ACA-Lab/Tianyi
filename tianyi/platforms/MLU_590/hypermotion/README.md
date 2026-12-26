@@ -8,13 +8,14 @@ drops the reference frame and saves 32 frames at 16 fps.
 ## Inference
 
 Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-From the repository root, put a reference image and a pose clip in `outputs/`.
+
 The launcher downloads the checkpoint and tokenizer from Hugging Face.
+
+Example inputs · [sample-request.jsonl](../../../models/hypermotion/sample-request.jsonl) · [full-person.jpg](../../../models/hypermotion/full-person.jpg) · [dancer-pose.mp4](../../../models/hypermotion/dancer-pose.mp4)
 
 ```sh
 bash tianyi/platforms/MLU_590/hypermotion/run.sh \
-    --image /outputs/person.png --control /outputs/pose.mp4 \
-    --prompt 'A person waves with one hand.' --seed 42 --output /outputs/wave.mp4
+  --requests /workspace/tianyi/models/hypermotion/sample-request.jsonl
 ```
 
 The transformer stores weights in FP8 and runs on the MLU in BF16.

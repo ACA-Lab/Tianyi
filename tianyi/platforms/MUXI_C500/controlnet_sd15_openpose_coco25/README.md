@@ -7,15 +7,17 @@ sets the output to 512 × 512, with 20 UniPC steps and guidance 7 in FP16.
 
 ## Inference
 
-Use the [shared C500 image](../whitebox_cartoonizer/README.md) and place
-a pose map in your input directory. The first run downloads ControlNet from
+Use the [shared C500 image](../whitebox_cartoonizer/README.md). The first run downloads ControlNet from
 Hugging Face and the [SD 1.5 weights](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
 and [CLIP text encoder](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope.
 
+Example input · [pose.png](../../../models/controlnet_sd15_openpose_coco25/pose.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_openpose_coco25/run.sh \
-  --image /assets/pose.png --prompt "a dancer on a wooden stage" \
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_openpose_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_openpose_coco25/pose.png \
+  --prompt 'A dancer on stage.' \
   --seed 42 --output /outputs/pose.png
 ```
 

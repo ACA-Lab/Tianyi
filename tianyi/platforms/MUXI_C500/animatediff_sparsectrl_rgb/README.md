@@ -9,13 +9,16 @@ contains 16 frames at 384 × 384 and 10 fps.
 ## Inference
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. Put the reference at `outputs/input.jpg`. The launcher downloads
+render node. The launcher downloads
 the base model, SparseCtrl, the motion adapter and the VAE from Hugging Face.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/animatediff_sparsectrl_rgb/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/animatediff_sparsectrl_rgb/run.sh \
-  --image /outputs/input.jpg --prompt 'A slow pan across the shoreline' \
+  --image /workspace/tianyi/models/animatediff_sparsectrl_rgb/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/sparsectrl.mp4
 ```
 

@@ -7,13 +7,17 @@ FP16 UMT5 encoder and Wan2.1 VAE on C500 and A100.
 
 Set `MUXI_RENDER_DEVICE` to the allocated card and use the
 [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500).
-Place the reference image and driving clip in `outputs/`. The launcher
+The launcher
 downloads the pinned weights from Hugging Face.
+
+Example inputs · [full-person.jpg](../../../models/wan22_fun_a14b_control_q6_k/full-person.jpg) · [dancer-pose.mp4](../../../models/wan22_fun_a14b_control_q6_k/dancer-pose.mp4)
 
 ```bash
 tianyi/platforms/MUXI_C500/wan22_fun_a14b_control_q6_k/run.sh \
-  --image /outputs/reference.png --control /outputs/driving.mp4 \
-  --prompt 'A dancer raises both arms' --seed 42 --output /outputs/dancer.mp4
+  --image /workspace/tianyi/models/wan22_fun_a14b_control_q6_k/full-person.jpg \
+  --control /workspace/tianyi/models/wan22_fun_a14b_control_q6_k/dancer-pose.mp4 \
+  --prompt 'An astronaut raises both arms' \
+  --seed 42 --output /outputs/dancer.mp4
 ```
 
 ## Evaluation

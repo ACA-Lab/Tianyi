@@ -6,9 +6,12 @@ InScene generates a new view of the scene in a reference image. The shared BF16 
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [kitchen-00.jpg](../../../models/inscene_kontext_lora/kitchen-00.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/inscene_kontext_lora/run.sh \
-  --image /assets/input.jpg --prompt "the building from a closer vantage point" \
+bash tianyi/platforms/MUXI_C500/inscene_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/inscene_kontext_lora/kitchen-00.jpg \
+  --prompt 'Show the kitchen from a closer angle.' \
   --seed 42 --output /outputs/edited.png
 ```
 

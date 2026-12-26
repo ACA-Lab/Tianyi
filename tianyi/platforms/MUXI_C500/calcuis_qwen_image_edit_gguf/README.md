@@ -4,11 +4,14 @@ This quantized Qwen-Image-Edit model applies text instructions to an input image
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md), set `MUXI_RENDER_DEVICE` and put the source image in `outputs/`.
+Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE`.
+
+Example input · [castle.jpg](../../../models/calcuis_qwen_image_edit_gguf/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/run.sh \
-  --image /outputs/input.jpg --prompt "Change the lighting to sunset." \
+  --image /workspace/tianyi/models/calcuis_qwen_image_edit_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

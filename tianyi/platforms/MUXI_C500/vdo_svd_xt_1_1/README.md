@@ -6,9 +6,12 @@ This Stable Video Diffusion XT 1.1 checkpoint turns a still image into a short v
 
 Build the shared C500 image and select a render node. The launcher downloads the pinned Diffusers checkpoint from Hugging Face on the first run. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/vdo_svd_xt_1_1/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/vdo_svd_xt_1_1/run.sh \
-  --image /assets/input.jpg --seed 42 --output /outputs/animation.mp4
+bash tianyi/platforms/MUXI_C500/vdo_svd_xt_1_1/run.sh \
+  --image /workspace/tianyi/models/vdo_svd_xt_1_1/bear.jpg --seed 42 \
+  --output /outputs/animation.mp4
 ```
 
 ## Evaluation

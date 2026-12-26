@@ -9,9 +9,12 @@ and flow shift 5. [Remade Arc Shot weights](https://huggingface.co/Remade-AI/Arc
 Run from the repository root with the shared C500 image. The launcher
 downloads the pinned model weights and accepts a reference image and prompt.
 
+Example input · [bear.jpg](../../../models/remade_arc_shot/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/remade_arc_shot/run.sh \
-  --image /assets/reference.jpg --prompt 'A camera arcs around the subject' \
+bash tianyi/platforms/MUXI_C500/remade_arc_shot/run.sh \
+  --image /workspace/tianyi/models/remade_arc_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/arc-shot.mp4
 ```
 

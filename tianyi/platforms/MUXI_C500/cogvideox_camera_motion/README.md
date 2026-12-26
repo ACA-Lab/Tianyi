@@ -7,13 +7,15 @@ The BF16 pipeline uses 50 DDIM steps, guidance 6 and adapter scale 1.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and put `car.jpg` in the asset
-directory. The first run downloads both checkpoints from Hugging Face.
+Follow the [C500 setup](../README.md#setup). The first run downloads both checkpoints from Hugging Face.
 Each clip has 81 frames at 8 fps.
 
+Example input · [bear.jpg](../../../models/cogvideox_camera_motion/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/cogvideox_camera_motion/run.sh \
-  --image /assets/car.jpg --prompt 'Camera is moving to the left. A red car on a winding road.' \
+bash tianyi/platforms/MUXI_C500/cogvideox_camera_motion/run.sh \
+  --image /workspace/tianyi/models/cogvideox_camera_motion/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/camera-motion.mp4
 ```
 

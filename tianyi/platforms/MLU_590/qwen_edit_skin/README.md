@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save an RGB portrait as `outputs/portrait.jpg`. The pipeline resizes it to 512 × 512, prepends the author's skin-detail instruction and runs 12 steps with true CFG 4 and LoRA strength 0.8.
+The pipeline resizes it to 512 × 512, prepends the author's skin-detail instruction and runs 12 steps with true CFG 4 and LoRA strength 0.8.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_skin/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_skin/run.sh \
-  --image /outputs/portrait.jpg --prompt "Keep the original lighting and expression" \
+  --image /workspace/tianyi/models/qwen_edit_skin/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
   --seed 42 --output /outputs/portrait.png
 ```
 

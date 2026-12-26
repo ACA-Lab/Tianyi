@@ -6,9 +6,12 @@ Overlay places a composited subject naturally into a scene. Both platforms add `
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [mug.png](../../../models/overlay_kontext_lora/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/overlay_kontext_lora/run.sh \
-  --image /assets/composite.jpg --prompt "Blend the foreground subject with the scene lighting" \
+bash tianyi/platforms/MUXI_C500/overlay_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/overlay_kontext_lora/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
   --seed 42 --output /outputs/edited.png
 ```
 

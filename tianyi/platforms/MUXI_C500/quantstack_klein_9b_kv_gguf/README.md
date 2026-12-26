@@ -7,13 +7,14 @@ CFG 1 and CPU-seeded noise.
 [Model weights](https://huggingface.co/QuantStack/FLUX.2-Klein-9B-KV-GGUF/tree/f4b7b4b0750b7b5cd112f9cc6e386a2ded10061f) ·
 [Text encoder and VAE](https://huggingface.co/Comfy-Org/flux2-klein-9b/tree/1138ce884c8e977cdacacbe779784fec4426bb3f)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [castle.jpg](../../../models/quantstack_klein_9b_kv_gguf/castle.jpg)
 
 ```sh
 tianyi/platforms/MUXI_C500/quantstack_klein_9b_kv_gguf/run.sh \
-  --image /outputs/reference.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --image /workspace/tianyi/models/quantstack_klein_9b_kv_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/claymation.png
 ```
 

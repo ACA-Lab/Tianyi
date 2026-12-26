@@ -8,14 +8,18 @@ It chooses the output size from the source dimensions.
 ## Inference
 
 Follow the [C500 setup](../README.md#setup) with a Hugging Face token that has
-access to FLUX.1 Fill dev. Save the shared [A100 lookup table](../pyramid_flow_sd3/README.md#inference)
-and the inputs in the repository's `outputs` directory. Supply the target glyph in black on white,
+access to FLUX.1 Fill dev. Save the shared [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in the repository's `outputs` directory. Supply the target glyph in black on white,
 the editable-region mask, and the source document in that order.
+
+Example inputs · [report-glyph.png](../../../models/flux_text/report-glyph.png) · [report-mask.png](../../../models/flux_text/report-mask.png) · [report-canvas.png](../../../models/flux_text/report-canvas.png)
 
 ```bash
 bash tianyi/platforms/MUXI_C500/flux_text/run.sh \
-    --image /outputs/glyph.png /outputs/mask.png /outputs/source.png \
-    --prompt 'A document with the title "Annual report"' --output /outputs/filled.png
+  --image /workspace/tianyi/models/flux_text/report-glyph.png \
+          /workspace/tianyi/models/flux_text/report-mask.png \
+          /workspace/tianyi/models/flux_text/report-canvas.png \
+  --prompt 'A document with the title "Annual report"' \
+  --output /outputs/filled.png
 ```
 
 ## Evaluation

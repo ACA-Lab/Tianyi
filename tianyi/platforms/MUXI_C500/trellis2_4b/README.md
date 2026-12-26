@@ -5,13 +5,13 @@ TRELLIS.2 creates a 512³ O-Voxel asset from one image. This entry uses the
 seed 42, and the same 12-step samplers as A100. The NPZ contains the mesh
 and its sparse voxel attributes.
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and place the input
-in `outputs/object.png`. From the repository root, run
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. From the repository root, run
+
+Example input · [mug.png](../../../models/trellis2_4b/mug.png)
 
 ```sh
 tianyi/platforms/MUXI_C500/trellis2_4b/run.sh \
-  --image /outputs/object.png --output /outputs/trellis2.npz
+  --image /workspace/tianyi/models/trellis2_4b/mug.png --output /outputs/trellis2.npz
 ```
 
 ## Evaluation

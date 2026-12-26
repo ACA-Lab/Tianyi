@@ -11,12 +11,15 @@ docker buildx build --builder default --load \
   -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-[Select your assigned GPU](../README.md#setup) and put `input.jpg` in the input directory.
+[Select your assigned GPU](../README.md#setup).
 The first run downloads the SavedModel from Hugging Face.
 
+Example input · [castle.jpg](../../../models/whitebox_cartoonizer/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/whitebox_cartoonizer/run.sh \
-  --image /assets/input.jpg --output /outputs/whitebox.png
+bash tianyi/platforms/MUXI_C500/whitebox_cartoonizer/run.sh \
+  --image /workspace/tianyi/models/whitebox_cartoonizer/castle.jpg \
+  --output /outputs/whitebox.png
 ```
 
 The example writes `whitebox.png` in `TIANYI_OUTPUT_DIR`, which defaults to `outputs/`.

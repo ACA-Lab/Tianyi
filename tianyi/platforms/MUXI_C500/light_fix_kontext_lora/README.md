@@ -6,12 +6,15 @@ Light Fix adjusts the lighting of a pasted subject to match its surroundings.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/gokaygokay/Light-Fix-Kontext-Dev-LoRA) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/light_fix_kontext_lora/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/light_fix_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Match the light on the person to the sunset behind them.' \
+  --image /workspace/tianyi/models/light_fix_kontext_lora/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
   --seed 42 --output /outputs/result.png
 ```
 

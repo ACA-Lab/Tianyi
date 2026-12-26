@@ -8,14 +8,16 @@ decoding, 20 Euler steps and guidance 5 at 768 × 768.
 
 ## Inference
 
-Build the shared C500 image, select the allocated render node and place a
-reference portrait under `outputs`. The launcher downloads the pinned
+Build the shared C500 image, select the allocated render node. The launcher downloads the pinned
 weights the first time it runs.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [portrait.jpg](../../../models/kolors_faceid_plus/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/kolors_faceid_plus/run.sh \
-  --image /outputs/reference.png --prompt 'Portrait in daylight' \
+  --image /workspace/tianyi/models/kolors_faceid_plus/portrait.jpg \
+  --prompt 'Portrait in daylight' \
   --seed 42 --output /outputs/portrait.png
 ```
 

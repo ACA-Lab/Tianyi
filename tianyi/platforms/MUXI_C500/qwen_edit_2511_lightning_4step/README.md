@@ -6,13 +6,16 @@ The BF16 Lightning LoRA lets Qwen Image Edit 2511 follow an editing instruction 
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The runner downloads the
+The runner downloads the
 [Qwen Image Edit 2511 base model](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/tree/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9)
 and the [four-step Lightning LoRA](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/blob/d74eba145674fd7e31b949324e148e21e7118abd/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors) on first use.
 
+Example input · [castle.jpg](../../../models/qwen_edit_2511_lightning_4step/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_lightning_4step/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the curtains to teal and keep the lighting unchanged.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_lightning_4step/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

@@ -4,12 +4,16 @@
 
 ## Inference
 
-Put the portrait and audio in `outputs/`. The [shared loader](../../../models/omniavatar_14b/infer.py) downloads the three checkpoints from Hugging Face. The model runs in BF16 on one MLU590 with 20 steps and guidance 4.5. The CPU handles the double-precision time and rotary embeddings.
+The [shared loader](../../../models/omniavatar_14b/infer.py) downloads the three checkpoints from Hugging Face. The model runs in BF16 on one MLU590 with 20 steps and guidance 4.5. The CPU handles the double-precision time and rotary embeddings.
+
+Example inputs · [portrait.jpg](../../../models/omniavatar_14b/portrait.jpg) · [sample-speech.wav](../../../models/omniavatar_14b/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MLU_590/omniavatar_14b/run.sh \
-    --image /outputs/portrait.png --audio /outputs/speech.wav \
-    --prompt 'A person is speaking.' --seed 42 --output /outputs/talking.mp4
+  --image /workspace/tianyi/models/omniavatar_14b/portrait.jpg \
+  --audio /workspace/tianyi/models/omniavatar_14b/sample-speech.wav \
+  --prompt 'A person is speaking.' \
+  --seed 42 --output /outputs/talking.mp4
 ```
 
 ## Evaluation

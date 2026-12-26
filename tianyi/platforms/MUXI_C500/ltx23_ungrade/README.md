@@ -8,13 +8,15 @@ applies the adapter twice at strength 1 to LTX-2.3 22B dev. It uses
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Put 17 ordered 576 × 320
-RGB PNG files in `outputs/guides/`. The runner downloads the checkpoint,
+`MUXI_RENDER_DEVICE` to the assigned render node. The runner downloads the checkpoint,
 text encoder and adapter from Hugging Face and writes a 24 fps clip.
+
+Example input · [warm-frames](../../../models/ltx23_ungrade/warm-frames/)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_ungrade/run.sh \
-  --frames /outputs/guides --seed 42 --output /outputs/restored.mp4
+  --frames /workspace/tianyi/models/ltx23_ungrade/warm-frames --seed 42 \
+  --output /outputs/restored.mp4
 ```
 
 ## Evaluation

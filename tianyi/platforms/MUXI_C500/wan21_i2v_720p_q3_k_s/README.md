@@ -6,14 +6,15 @@ loads the Q3_K_S checkpoint with ComfyUI-GGUF and samples in FP16.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place an image at
-`outputs/reference.jpg`. The runner downloads the checkpoint, text encoder
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The runner downloads the checkpoint, text encoder
 and VAE from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan21_i2v_720p_q3_k_s/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_i2v_720p_q3_k_s/run.sh \
-  --image /outputs/reference.jpg --prompt "A brown bear fishing in a river" \
+  --image /workspace/tianyi/models/wan21_i2v_720p_q3_k_s/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

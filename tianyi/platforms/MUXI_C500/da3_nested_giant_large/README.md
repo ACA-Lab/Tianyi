@@ -6,9 +6,12 @@ This Depth Anything 3 checkpoint uses nested giant and large networks to estimat
 
 Build the shared C500 image and select a render node. The launcher downloads the pinned checkpoint from Hugging Face and writes a two-dimensional NumPy array. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/da3_nested_giant_large/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/da3_nested_giant_large/run.sh \
-  --image /assets/input.png --output /outputs/depth.npy
+bash tianyi/platforms/MUXI_C500/da3_nested_giant_large/run.sh \
+  --image /workspace/tianyi/models/da3_nested_giant_large/castle.jpg \
+  --output /outputs/depth.npy
 ```
 
 ## Evaluation

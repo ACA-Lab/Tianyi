@@ -6,12 +6,12 @@ OminiControl generates a new scene around an object from a reference image using
 
 Use the shared [C500 image](../../../../dockerfiles/Dockerfile_MUXIC500). Accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev), set `HF_TOKEN` and set `MUXI_RENDER_DEVICE` to the allocated card's render node. The launcher downloads the [pinned base](https://huggingface.co/black-forest-labs/FLUX.1-dev/tree/45d95c497444bbaebe766e1528792fc9158c0c3a) and [subject adapter](https://huggingface.co/Yuanshi/OminiControl) from Hugging Face on first use.
 
-Place `object.png` in the repository's `outputs/` directory and run from the repository root.
+Example input · [mug.png](../../../models/ominicontrol_subject/mug.png)
 
 ```bash
 tianyi/platforms/MUXI_C500/ominicontrol_subject/run.sh \
-  --image /outputs/object.png \
-  --prompt "A product photograph of the reference object on a wooden tabletop." \
+  --image /workspace/tianyi/models/ominicontrol_subject/mug.png \
+  --prompt 'A product photograph of the reference object on a wooden tabletop.' \
   --seed 42 --output /outputs/ominicontrol.png
 ```
 

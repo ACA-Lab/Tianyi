@@ -4,15 +4,13 @@ HairFastGAN transfers hairstyle shape and color to a face using two separate ref
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Save each request as one line in `requests.jsonl`, in face, hairstyle, and hair color order. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
-```json
-{"image":["/assets/face.png","/assets/shape.png","/assets/color.png"],"seed":42,"output":"/outputs/edited.png"}
-```
+Example inputs · [sample-request.jsonl](../../../models/hairfastgan/sample-request.jsonl) · [portrait.jpg](../../../models/hairfastgan/portrait.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/hairfastgan/run.sh \
-  --requests /assets/requests.jsonl
+bash tianyi/platforms/MUXI_C500/hairfastgan/run.sh \
+  --requests /workspace/tianyi/models/hairfastgan/sample-request.jsonl
 ```
 
 Set `"aligned": true` for photos that have already gone through the author's FFHQ alignment.

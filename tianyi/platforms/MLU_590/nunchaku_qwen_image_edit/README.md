@@ -7,15 +7,17 @@ host memory to the MLU for its part of the edit.
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and put a photo at `outputs/source.jpg`. The launcher downloads both pinned
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The launcher downloads both pinned
 snapshots from Hugging Face. It uses 50 steps, true CFG 4 and a single
 space for the negative prompt, as in the A100 preset.
 
+Example input · [castle.jpg](../../../models/nunchaku_qwen_image_edit/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/nunchaku_qwen_image_edit/run.sh \
-    --image /outputs/source.jpg --prompt 'Replace the sky with a sunset.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/nunchaku_qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

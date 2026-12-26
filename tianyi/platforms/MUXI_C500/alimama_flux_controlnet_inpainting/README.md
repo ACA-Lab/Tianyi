@@ -4,11 +4,14 @@ This ControlNet edits a photograph from a text instruction. The A100 and C500 pi
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, set the render node for your card and place a photo in `outputs/input.jpg`.
+[Build the shared image](../README.md#setup) from the repository root, set the render node for your card.
+
+Example input · [castle.jpg](../../../models/alimama_flux_controlnet_inpainting/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/alimama_flux_controlnet_inpainting/run.sh \
-  --image /outputs/input.jpg --prompt 'Turn the photo into a watercolor.' \
+  --image /workspace/tianyi/models/alimama_flux_controlnet_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

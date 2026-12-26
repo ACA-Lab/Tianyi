@@ -6,11 +6,12 @@ recipe as A100. The try-on, pose and human parsing weights come from pinned
 Hugging Face snapshots.
 [Model and inference settings](https://huggingface.co/fashn-ai/fashn-vton-1.5)
 
-From the repository root, put the person and garment images in `outputs`.
+Example inputs · [avatar-person.jpg](../../../models/fashn_vton_15/avatar-person.jpg) · [example-shirt.png](../../../models/fashn_vton_15/example-shirt.png)
 
 ```bash
 tianyi/platforms/MLU_590/fashn_vton_15/run.sh \
-  --image /outputs/person.jpg /outputs/garment.jpg \
+  --image /workspace/tianyi/models/fashn_vton_15/avatar-person.jpg \
+          /workspace/tianyi/models/fashn_vton_15/example-shirt.png \
   --seed 42 --output /outputs/tryon.png
 ```
 

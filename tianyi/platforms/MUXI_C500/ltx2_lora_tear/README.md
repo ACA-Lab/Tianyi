@@ -9,9 +9,12 @@ CFG++ steps and FP32 decoding on the CPU.
 Run from the repository root with the shared C500 image and an allocated
 render node.
 
+Example input · [bear.jpg](../../../models/ltx2_lora_tear/bear.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/ltx2_lora_tear/run.sh \
-  --image /outputs/reference.png --prompt 'A bear stands beside a river.' \
+  --image /workspace/tianyi/models/ltx2_lora_tear/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/tear.mp4
 ```
 

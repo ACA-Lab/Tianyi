@@ -8,11 +8,11 @@ LoRA.
 Run from the repository root with the shared C500 image and an allocated
 render node.
 
+Example inputs · [sample-request.jsonl](../../../models/scail_preview_q4_k_m/sample-request.jsonl) · [full-person.jpg](../../../models/scail_preview_q4_k_m/full-person.jpg) · [dancer-pose.mp4](../../../models/scail_preview_q4_k_m/dancer-pose.mp4)
+
 ```sh
 tianyi/platforms/MUXI_C500/scail_preview_q4_k_m/run.sh \
-  --image /outputs/reference.png --control /outputs/pose.mp4 \
-  --prompt 'A dancer raises both arms and turns to the side.' --seed 42 \
-  --output /outputs/scail-preview.mp4
+  --requests /workspace/tianyi/models/scail_preview_q4_k_m/sample-request.jsonl
 ```
 
 The launcher downloads the pinned checkpoint, Wan 2.1 components, and LoRA

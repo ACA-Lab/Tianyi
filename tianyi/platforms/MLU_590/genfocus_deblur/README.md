@@ -8,12 +8,13 @@ The launcher downloads the pinned base and adapter on first use.
 [deblurNet](https://huggingface.co/nycu-cplab/Genfocus-Model/tree/65b5b024b1a429ee1beef5da31113a1ce53266db) ·
 [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files?Revision=7a2a78fe44f3a51c8ab95f1b6de4de8148def560)
 
-Put an RGB image with width and height divisible by 16 in the output directory.
+Example input · [bench-blurred.png](../../../models/genfocus_deblur/bench-blurred.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/genfocus_deblur/run.sh \
-    --image /outputs/blurred.png --prompt "a sharp photo with everything in focus" \
-    --seed 42 --output /outputs/restored.png
+  --image /workspace/tianyi/models/genfocus_deblur/bench-blurred.png \
+  --prompt 'Restore sharp edges and fine details on the bench.' \
+  --seed 42 --output /outputs/restored.png
 ```
 
 The evaluation derives 50 blurred inputs from Commons photographs. The

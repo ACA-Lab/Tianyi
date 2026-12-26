@@ -8,9 +8,13 @@ Accept the model's terms on Hugging Face and export `HF_TOKEN` before the
 first run.
 [Model weights](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Pixel-Spatial-Upscaler/tree/1c56f36dc45963866dd955a33531416350134318)
 
+Example input · [upsample-frames](../../../models/ltx23_pixel_upscaler/upsample-frames/)
+
 ```sh
-bash tianyi/platforms/MLU_590/ltx23_pixel_upscaler/run.sh --scale 2 \
-  --guides /outputs/frames --output /outputs/upscaled.mp4
+bash tianyi/platforms/MLU_590/ltx23_pixel_upscaler/run.sh \
+  --scale 2 \
+  --guides /workspace/tianyi/models/ltx23_pixel_upscaler/upsample-frames \
+  --output /outputs/upscaled.mp4
 ```
 
 The evaluator downloads DAVIS 2017 and reports RGB PSNR and SSIM for both

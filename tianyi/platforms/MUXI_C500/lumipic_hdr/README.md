@@ -8,14 +8,15 @@ Inference uses BF16, 25 steps and guidance 3 at the input aspect ratio.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned render node. Place a source photo
-and the [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference)
-in `outputs/`. Keep the HDR instruction unchanged.
+and set `MUXI_RENDER_DEVICE` to the assigned render node. Place the [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`. Keep the HDR instruction unchanged.
+
+Example input · [castle.jpg](../../../models/lumipic_hdr/castle.jpg)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/lumipic_hdr/run.sh \
-  --image /outputs/photo.jpg --prompt "Convert this image to HDR" \
+  --image /workspace/tianyi/models/lumipic_hdr/castle.jpg \
+  --prompt 'Enhance the colors and preserve the highlights.' \
   --seed 42 --output /outputs/hdr.png
 ```
 

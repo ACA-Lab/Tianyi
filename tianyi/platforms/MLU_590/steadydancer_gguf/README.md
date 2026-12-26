@@ -4,17 +4,13 @@
 
 ## Inference
 
-Place `reference.png` and `pose.mp4` under `outputs/`. Use a pose clip with at least 81 frames for this example. Save the following line in `outputs/requests.jsonl`.
+The bundled request uses 33 pose frames and writes `outputs/steadydancer_gguf-sample.mp4`.
 
-```json
-{"image":"/outputs/reference.png","pose":"/outputs/pose.mp4","prompt":"A person dancing","frames":81,"seed":42,"output":"/outputs/dance.mp4"}
-```
-
-Run the command from the repository root to write `outputs/dance.mp4`.
+Example inputs · [sample-request.jsonl](../../../models/steadydancer_gguf/sample-request.jsonl) · [full-person.jpg](../../../models/steadydancer_gguf/full-person.jpg) · [dancer-pose.mp4](../../../models/steadydancer_gguf/dancer-pose.mp4)
 
 ```bash
 tianyi/platforms/MLU_590/steadydancer_gguf/run.sh \
-    --requests /outputs/requests.jsonl
+  --requests /workspace/tianyi/models/steadydancer_gguf/sample-request.jsonl
 ```
 
 ## Evaluation

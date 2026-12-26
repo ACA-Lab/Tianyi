@@ -4,15 +4,13 @@ BFS replaces the head in a base image with a head from a second image. The C500 
 
 ## Inference
 
-Build the shared image, set `MUXI_RENDER_DEVICE` to the allocated C500 render node and put the base image first in each JSONL request. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
-```json
-{"image":["/assets/base.png","/assets/reference.png"],"prompt":"head_swap: replace the head in Picture 1 with the head in Picture 2.","seed":42,"output":"/outputs/edited.png"}
-```
+Example inputs · [sample-request.jsonl](../../../models/bfs_head_swap/sample-request.jsonl) · [full-person.jpg](../../../models/bfs_head_swap/full-person.jpg) · [portrait.jpg](../../../models/bfs_head_swap/portrait.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/bfs_head_swap/run.sh \
-  --requests /assets/requests.jsonl
+bash tianyi/platforms/MUXI_C500/bfs_head_swap/run.sh \
+  --requests /workspace/tianyi/models/bfs_head_swap/sample-request.jsonl
 ```
 
 ## Evaluation

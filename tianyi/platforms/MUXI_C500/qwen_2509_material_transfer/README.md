@@ -9,16 +9,18 @@ block in FP32. Its output and feature cache return to BF16.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the allocated render node. Place the source photograph
-and material sample in `outputs/`. The first run downloads the
+`MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the
 [base model](https://huggingface.co/Qwen/Qwen-Image-Edit-2509/tree/d3968ef930e841f4c73640fb8afa3b306a78167e)
 and [material adapter](https://huggingface.co/oumoumad/Qwen-Edit-2509-Material-transfer/tree/e9813ca6c3405ac4605952f09912a5acfec78c9d)
 from Hugging Face.
 
+Example inputs · [mug.png](../../../models/qwen_2509_material_transfer/mug.png) · [bench.jpg](../../../models/qwen_2509_material_transfer/bench.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_2509_material_transfer/run.sh \
-  --image /outputs/chair.jpg /outputs/linen.jpg \
-  --prompt 'Change the chair upholstery in image1 to match the material in image2.' \
+  --image /workspace/tianyi/models/qwen_2509_material_transfer/mug.png \
+          /workspace/tianyi/models/qwen_2509_material_transfer/bench.jpg \
+  --prompt 'Change the material of the mug to the wood of the bench in image 2.' \
   --seed 42 --output /outputs/linen-chair.png
 ```
 

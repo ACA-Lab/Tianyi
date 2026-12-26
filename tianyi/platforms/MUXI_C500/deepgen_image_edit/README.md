@@ -11,9 +11,12 @@ Follow the [C500 setup](../README.md#setup) and put the shared
 [A100 lookup table](../pyramid_flow_sd3/README.md#inference) and your photo
 in `outputs/`. The runner downloads the model from Hugging Face.
 
+Example input · [castle.jpg](../../../models/deepgen_image_edit/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/deepgen_image_edit/run.sh \
-  --image /outputs/road.jpg --prompt 'Add a bicycle beside the road.' \
+  --image /workspace/tianyi/models/deepgen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/bicycle.png
 ```
 

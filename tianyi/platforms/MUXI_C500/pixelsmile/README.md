@@ -6,10 +6,13 @@ PixelSmile edits a portrait's expression using the preview LoRA and Qwen-Image-E
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [portrait.jpg](../../../models/pixelsmile/portrait.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/portraits bash tianyi/platforms/MUXI_C500/pixelsmile/run.sh \
-  --image /assets/portrait.jpg --expression happy --scale 1.0 --seed 42 \
-  --output /outputs/pixelsmile.png
+bash tianyi/platforms/MUXI_C500/pixelsmile/run.sh \
+  --image /workspace/tianyi/models/pixelsmile/portrait.jpg \
+  --expression happy \
+  --scale 1.0 --seed 42 --output /outputs/pixelsmile.png
 ```
 
 ## Evaluation

@@ -6,9 +6,11 @@ Depth Anything 3 Base predicts a relative depth map from a single RGB image. The
 
 Build the shared C500 image and select a render node. The launcher downloads the pinned weights from Hugging Face on the first run. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/da3_base/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/da3_base/run.sh \
-  --image /assets/input.png --output /outputs/depth.npy
+bash tianyi/platforms/MUXI_C500/da3_base/run.sh \
+  --image /workspace/tianyi/models/da3_base/castle.jpg --output /outputs/depth.npy
 ```
 
 ## Evaluation

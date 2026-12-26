@@ -4,14 +4,11 @@ This adapter changes the lighting direction and color using a solid color block 
 
 ## Inference
 
-Put a source image in `outputs/source.png`. Save this request as `outputs/relight.jsonl`, adjusting the color and inclusive rectangle coordinates to suit the image.
-
-```json
-{"image":"/outputs/source.png","prompt":"Add warm light from the upper left.","seed":42,"color":"#ffcc88","rectangle":[16,16,96,96],"output":"/outputs/relight.png"}
-```
+Example inputs · [kitchen-00.jpg](../../../models/qwen_lighting_remap/kitchen-00.jpg) · [sample-request.jsonl](../../../models/qwen_lighting_remap/sample-request.jsonl)
 
 ```sh
-bash tianyi/platforms/MLU_590/qwen_lighting_remap/run.sh --requests /outputs/relight.jsonl
+bash tianyi/platforms/MLU_590/qwen_lighting_remap/run.sh \
+  --requests /workspace/tianyi/models/qwen_lighting_remap/sample-request.jsonl
 ```
 
 ## Evaluation

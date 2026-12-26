@@ -4,12 +4,13 @@ Benjamin Paine’s [SD 1.5 checkpoint](https://huggingface.co/benjamin-paine/sta
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/benjamin_paine_sd15_img2img/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/benjamin_paine_sd15_img2img/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/paine.png
+  --image /workspace/tianyi/models/benjamin_paine_sd15_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/paine.png
 ```
 
 The pipeline resizes the photo to 768 × 512. With strength 0.75 and guidance 7.5, the archived run made 38 PNDM updates from the 50 requested steps. Keep `num_inference_steps` at 50 to reproduce it.

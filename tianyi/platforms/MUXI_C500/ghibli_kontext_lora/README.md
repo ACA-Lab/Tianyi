@@ -6,12 +6,15 @@ This Kontext adapter redraws a source image as a hand-painted illustration.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/Kontext-Style/Ghibli_lora) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/ghibli_kontext_lora/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ghibli_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Draw the hillside village in soft watercolor with a pale blue sky.' \
+  --image /workspace/tianyi/models/ghibli_kontext_lora/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
   --seed 42 --output /outputs/result.png
 ```
 

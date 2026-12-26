@@ -12,12 +12,15 @@ python3 -m scripts.build_mlu590_sincos
 
 For separate caches, copy `tianyi/a100-sincos` from the A100 cache to the same location under the MLU host's `HF_HOME` (default `~/.cache/huggingface`). The MLU server can then run independently. The first run downloads the model from Hugging Face.
 
-Place the source image at `outputs/source.jpg`. The MLU runs the denoiser and VAE in BF16 and the vision encoder in FP32. Inactive components stay in host memory.
+The MLU runs the denoiser and VAE in BF16 and the vision encoder in FP32. Inactive components stay in host memory.
+
+Example input · [castle.jpg](../../../models/chronoedit_14b/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/chronoedit_14b/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn the scene into a clay sculpture.' \
-    --seed 42 --output /outputs/chronoedit_14b/clay.png
+  --image /workspace/tianyi/models/chronoedit_14b/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/chronoedit_14b/clay.png
 ```
 
 ## Evaluation

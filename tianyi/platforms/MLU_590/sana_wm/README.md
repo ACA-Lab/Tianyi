@@ -4,10 +4,13 @@ SANA-WM turns an image and text prompt into a short video along the author's fix
 
 ## Inference
 
-Place `source.jpg` in the repository's `outputs/` directory.
+Example input · [source.jpg](../../../models/sana_wm/source.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/sana_wm/run.sh --image /outputs/source.jpg --prompt 'The camera moves past a parked car' --seed 42 --output /outputs/sana-wm.mp4
+bash tianyi/platforms/MLU_590/sana_wm/run.sh \
+  --image /workspace/tianyi/models/sana_wm/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/sana-wm.mp4
 ```
 
 ## Evaluation

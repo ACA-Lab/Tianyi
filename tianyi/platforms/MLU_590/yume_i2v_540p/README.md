@@ -4,10 +4,15 @@
 
 ## Inference
 
-Save an image as `outputs/reference.jpg`. The first run downloads the [checkpoint](https://huggingface.co/stdstu123/Yume-I2V-540P/tree/4eb626b3f5c92e65f8b173c571b760a9ca7b1020) and writes `outputs/yume-i2v-540p.mp4`. The BF16 transformer fits on one MLU590, so FSDP runs without sharding. The A100 run used six cards. Both runs encode text with T5 on the CPU.
+The first run downloads the [checkpoint](https://huggingface.co/stdstu123/Yume-I2V-540P/tree/4eb626b3f5c92e65f8b173c571b760a9ca7b1020) and writes `outputs/yume-i2v-540p.mp4`. The BF16 transformer fits on one MLU590, so FSDP runs without sharding. The A100 run used six cards. Both runs encode text with T5 on the CPU.
+
+Example input · [input.jpg](../../../models/yume_i2v_540p/input.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/yume_i2v_540p/run.sh --image /outputs/reference.jpg --prompt "A train crosses a bridge" --seed 42
+bash tianyi/platforms/MLU_590/yume_i2v_540p/run.sh \
+  --image /workspace/tianyi/models/yume_i2v_540p/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42
 ```
 
 ## Evaluation

@@ -9,12 +9,13 @@ steps at guidance 3.5.
 
 ## Inference
 
-Place `source.png` in `$PWD/outputs`.
+Example input · [avatar.png](../../../models/kontext_make_person_real/avatar.png)
 
 ```bash
 tianyi/platforms/MLU_590/kontext_make_person_real/run.sh \
-    --image /outputs/source.png --prompt 'Keep the original pose and expression.' \
-    --seed 42 --output /outputs/portrait.png
+  --image /workspace/tianyi/models/kontext_make_person_real/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
+  --seed 42 --output /outputs/portrait.png
 ```
 
 ## Evaluation

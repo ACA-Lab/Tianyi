@@ -13,9 +13,12 @@ The runner loads the [Kontext base](https://modelscope.cn/models/black-forest-la
 from ModelScope and the [adapter](https://huggingface.co/prithivMLmods/Kontext-Watermark-Remover/tree/551779e04e9f40720824b99e70fee253682dc91d)
 from Hugging Face. It prepends the removal instruction to your prompt.
 
+Example input · [castle.jpg](../../../models/watermark_remover_kontext_lora/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/watermark_remover_kontext_lora/run.sh \
-  --image /assets/draft.jpg --prompt 'Keep the sky and clouds intact.' \
+bash tianyi/platforms/MUXI_C500/watermark_remover_kontext_lora/run.sh \
+  --image /workspace/tianyi/models/watermark_remover_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watermark_remover_kontext_lora/edited.png
 ```
 

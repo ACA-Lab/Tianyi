@@ -4,12 +4,15 @@ This FLUX.1 Kontext LoRA turns a source image into an emoji-style illustration. 
 
 ## Inference
 
-Place `portrait.jpg` in `$PWD/outputs`. The runner adds the author's style instruction to the prompt.
+The runner adds the author's style instruction to the prompt.
+
+Example input · [portrait.jpg](../../../models/ios_emoji_kontext_lora/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/ios_emoji_kontext_lora/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Keep the same expression.' \
-    --seed 42 --output /outputs/emoji.png
+  --image /workspace/tianyi/models/ios_emoji_kontext_lora/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
+  --seed 42 --output /outputs/emoji.png
 ```
 
 ## Evaluation

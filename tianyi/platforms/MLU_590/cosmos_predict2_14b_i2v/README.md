@@ -7,14 +7,16 @@ memory to the MLU for BF16 inference.
 
 ## Inference
 
-Accept the model and [Cosmos Guardrail](https://huggingface.co/nvidia/Cosmos-1.0-Guardrail)
-terms, set `HF_TOKEN` and put the image in `outputs/`. The first run downloads
+Accept the model and [Cosmos Guardrail](https://huggingface.co/nvidia/Cosmos-1.0-Guardrail) terms, set `HF_TOKEN`. The first run downloads
 the [pinned weights](config.json). Sampling uses 35 steps and guidance 7.
+
+Example input · [bench.jpg](../../../models/cosmos_predict2_14b_i2v/bench.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/cosmos_predict2_14b_i2v/run.sh \
-    --image /outputs/reference.jpg --prompt 'Camera slowly moves left.' \
-    --seed 42 --output /outputs/cosmos.mp4
+  --image /workspace/tianyi/models/cosmos_predict2_14b_i2v/bench.jpg \
+  --prompt 'Camera slowly moves left.' \
+  --seed 42 --output /outputs/cosmos.mp4
 ```
 
 ## Evaluation

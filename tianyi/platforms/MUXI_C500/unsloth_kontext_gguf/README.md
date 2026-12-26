@@ -6,9 +6,12 @@ FLUX.1 Kontext edits a reference image from a text instruction. C500 uses the A1
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. Accept the FLUX.1 Kontext terms and set `HF_TOKEN` to download the VAE on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [VAE and access terms](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/tree/5b73edc910e96f4bf9588a4708e2b9a6d0755123)
 
+Example input · [castle.jpg](../../../models/unsloth_kontext_gguf/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/unsloth_kontext_gguf/run.sh \
-  --image /assets/input.jpg --prompt "Turn this into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/unsloth_kontext_gguf/run.sh \
+  --image /workspace/tianyi/models/unsloth_kontext_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -4,12 +4,15 @@
 
 ## Inference
 
-Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Put the reference image (`ref.jpg`) and the 65-frame pose video (`rendered.mp4`) in `outputs/dancer/`. The first run downloads and converts the [checkpoint](https://huggingface.co/zai-org/SCAIL-Preview/tree/664b128c041f58c0c9355da72263801752a936ad). To reproduce the A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads and converts the [checkpoint](https://huggingface.co/zai-org/SCAIL-Preview/tree/664b128c041f58c0c9355da72263801752a936ad). To reproduce the A100 noise, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+
+Example input · [scail-example](../../../models/scail_preview/scail-example/)
 
 ```bash
 bash tianyi/platforms/MLU_590/scail_preview/run.sh \
-    --condition /outputs/dancer --prompt "A dancer steps to the left" \
-    --seed 42 --output /outputs/dance.mp4
+  --condition /workspace/tianyi/models/scail_preview/scail-example \
+  --prompt 'A person performs a dance' \
+  --seed 42 --output /outputs/dance.mp4
 ```
 
 The sampler uses 40 UniPC steps, shift 3 and guidance 5. The output plays at 16 fps, at 896 × 512 for landscape references and 512 × 896 for portrait references. Set `MLU_CARDS` to select five cards in ascending order.

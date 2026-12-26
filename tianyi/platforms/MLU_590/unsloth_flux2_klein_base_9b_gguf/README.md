@@ -4,11 +4,14 @@ This workflow edits a reference image with the Q4_K_M FLUX.2 Klein Base 9B denoi
 
 ## Inference
 
-Run from the repository root. The first run downloads the weights from Hugging Face. Place the reference at `outputs/reference.png`. The command writes the edited image to `outputs/klein-edit.png`.
+Run from the repository root. The first run downloads the weights from Hugging Face. The command writes the edited image to `outputs/klein-edit.png`.
+
+Example input · [castle.jpg](../../../models/unsloth_flux2_klein_base_9b_gguf/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/unsloth_flux2_klein_base_9b_gguf/run.sh \
-  --image /outputs/reference.png --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --image /workspace/tianyi/models/unsloth_flux2_klein_base_9b_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/klein-edit.png
 ```
 

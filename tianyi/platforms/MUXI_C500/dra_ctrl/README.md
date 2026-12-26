@@ -10,10 +10,14 @@ and guidance 6 to produce a 512 × 512 image.
 Run from the repository root with the shared C500 image. Give the
 launcher the source image, its description and the requested edit.
 
+Example input · [source.jpg](../../../models/dra_ctrl/source.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/dra_ctrl/run.sh \
-  --image /assets/source.jpg --source-description 'A stone castle on a rocky hill.' \
-  --prompt 'Render the scene in claymation style.' --seed 42 --output /outputs/dra-ctrl.png
+bash tianyi/platforms/MUXI_C500/dra_ctrl/run.sh \
+  --image /workspace/tianyi/models/dra_ctrl/source.jpg \
+  --source-description 'A stone castle on a rocky hill.' \
+  --prompt 'Render the scene in claymation style.' \
+  --seed 42 --output /outputs/dra-ctrl.png
 ```
 
 The evaluator uses the frozen descriptions for the same 50 ImgEdit

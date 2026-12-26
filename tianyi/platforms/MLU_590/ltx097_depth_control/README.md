@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 workflow](../../../models/ltx097_depth_control/workflow.json).
+
+Example input · [bear.jpg](../../../models/ltx097_depth_control/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/ltx097_depth_control/run.sh \
-  --image /outputs/reference.jpg --prompt 'A bear catches a fish in shallow water.' \
+  --image /workspace/tianyi/models/ltx097_depth_control/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/ltx097_depth_control/sample.mp4
 ```
 

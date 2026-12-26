@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a square image at `outputs/bear.jpg`. The model generates 33 frames at 480 × 480 and saves a 16 fps MP4.
+The model generates 33 frames at 480 × 480 and saves a 16 fps MP4.
+
+Example input · [bear.jpg](../../../models/wan22_i2v_arcshot/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan22_i2v_arcshot/run.sh \
-    --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
-    --seed 42 --output /outputs/arcshot.mp4
+  --image /workspace/tianyi/models/wan22_i2v_arcshot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/arcshot.mp4
 ```
 
 ## Evaluation

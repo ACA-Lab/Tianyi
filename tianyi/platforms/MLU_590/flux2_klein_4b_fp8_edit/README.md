@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place the input at `outputs/input.jpg`. The first run downloads the FP8 checkpoint and [Klein 4B pipeline components](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) from Hugging Face.
+The first run downloads the FP8 checkpoint and [Klein 4B pipeline components](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/flux2_klein_4b_fp8_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_4b_fp8_edit/run.sh \
-    --image /outputs/input.jpg --prompt "Turn the scene into a clay model" \
-    --seed 42 --output /outputs/edit.png
+  --image /workspace/tianyi/models/flux2_klein_4b_fp8_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 ## Evaluation

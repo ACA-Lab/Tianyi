@@ -7,16 +7,18 @@ the image aspect ratio, up to 1,048,576 pixels.
 
 ## Inference
 
-Save a photo as `outputs/photo.png` and run from the repository root.
 The first run downloads the [BF16 base](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/files?Revision=5c690de7673c75afa6fa81d0f5f198216f088d33)
 and [Plushie LoRA](https://huggingface.co/fal/Plushie-Kontext-Dev-LoRA/tree/e0fd0c8adcac5e3d1a6b1e6276332fdf31bd2e45).
 Both platforms use a CPU generator and the [same sampling settings](../../../models/plushie_kontext_lora/config.json)
 of 28 FlowMatch Euler steps and guidance 2.5.
 
+Example input · [avatar.png](../../../models/plushie_kontext_lora/avatar.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/plushie_kontext_lora/run.sh \
-    --image /outputs/photo.png --prompt 'Keep the scarf and its colors.' \
-    --seed 42 --output /outputs/plushie_kontext_lora/toy.png
+  --image /workspace/tianyi/models/plushie_kontext_lora/avatar.png \
+  --prompt 'Turn the character into a plush toy.' \
+  --seed 42 --output /outputs/plushie_kontext_lora/toy.png
 ```
 
 ## Evaluation

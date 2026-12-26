@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a photo as `outputs/reference.jpg`. The example generates a 1024 × 1024 image with 30 DEIS steps, the beta schedule and guidance 3.5.
+The example generates a 1024 × 1024 image with 30 DEIS steps, the beta schedule and guidance 3.5.
+
+Example input · [bench.jpg](../../../models/flex_1_alpha_redux/bench.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flex_1_alpha_redux/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/flex-redux.png
+  --image /workspace/tianyi/models/flex_1_alpha_redux/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/flex-redux.png
 ```
 
 ## GenEval

@@ -6,15 +6,17 @@ It uses a sample of the letters `Aa` to draw 71 Latin characters in a 1280 × 12
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and put
-a white-on-black reference at `outputs/Aa.png`. The first run downloads the base
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the base
 model and LoRA. One MLU590 computes each layer in BF16 as its weights move
 from CPU memory. Both platforms use 25 steps and a CPU seed. The distilled
 pipeline ignores the requested guidance scale of 2.5.
 
+Example input · [Aa.png](../../../models/ref2font_v3/Aa.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/ref2font_v3/run.sh \
-    --image /outputs/Aa.png --seed 42 --output /outputs/atlas.png
+  --image /workspace/tianyi/models/ref2font_v3/Aa.png --seed 42 \
+  --output /outputs/atlas.png
 ```
 
 ## Evaluation

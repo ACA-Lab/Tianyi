@@ -4,10 +4,15 @@
 
 ## Inference
 
-Place your image in `outputs/`. The first run downloads FancyVideo, SD 1.5 and CLIP. The VAE decodes 16 latent frames into a 768 × 768 video at 25 fps.
+The first run downloads FancyVideo, SD 1.5 and CLIP. The VAE decodes 16 latent frames into a 768 × 768 video at 25 fps.
+
+Example input · [bear.jpg](../../../models/fancyvideo_i2v/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/fancyvideo_i2v/run.sh --image /outputs/input.jpg --prompt 'A bear fishing in a stream' --seed 42 --output /outputs/fancyvideo_i2v/sample.mp4
+bash tianyi/platforms/MLU_590/fancyvideo_i2v/run.sh \
+  --image /workspace/tianyi/models/fancyvideo_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
+  --seed 42 --output /outputs/fancyvideo_i2v/sample.mp4
 ```
 
 ## Evaluation

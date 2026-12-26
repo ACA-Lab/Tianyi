@@ -9,12 +9,14 @@ with LoRA strength 0.9, 20 Euler steps, the simple schedule and CFG 5.
 
 [Build the shared image and select one card](../README.md#setup).
 Accept the [FLUX.2 Klein Base 9B FP8 terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9b-fp8)
-and set `HF_TOKEN` for the first download. Place a 2048 × 1024 panorama with
-the missing area filled in green at `outputs/reference.png`.
+and set `HF_TOKEN` for the first download.
+
+Example input · [room-panorama-condition.png](../../../models/klein_9b_360_erp_outpaint/room-panorama-condition.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_9b_360_erp_outpaint/run.sh \
-  --image /outputs/reference.png --seed 42 \
+  --image /workspace/tianyi/models/klein_9b_360_erp_outpaint/room-panorama-condition.png \
+  --seed 42 \
   --prompt 'Fill the green spaces according to the image. Outpaint as a seamless 360 equirectangular panorama (2:1). Keep the horizon level. Match left and right edges.' \
   --output /outputs/panorama.png
 ```

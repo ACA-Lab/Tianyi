@@ -4,12 +4,16 @@
 
 ## Inference
 
-Put the image, float32 EXR and prompt file in `outputs/`. Write one prompt per line in front, right, back, left, up, down order. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with CUDA 12.4 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+Write one prompt per line in front, right, back, left, up, down order. For a new cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with CUDA 12.4 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host.
+
+Example inputs · [room-rgb.jpg](../../../models/dreamcube/room-rgb.jpg) · [room-radial.exr](../../../models/dreamcube/room-radial.exr) · [room-prompts.txt](../../../models/dreamcube/room-prompts.txt)
 
 ```sh
 bash tianyi/platforms/MLU_590/dreamcube/run.sh \
-  --front /outputs/front.jpg --depth /outputs/radial.exr \
-  --prompts /outputs/prompts.txt --output /outputs/cubemap.npz
+  --front /workspace/tianyi/models/dreamcube/room-rgb.jpg \
+  --depth /workspace/tianyi/models/dreamcube/room-radial.exr \
+  --prompts /workspace/tianyi/models/dreamcube/room-prompts.txt \
+  --output /outputs/cubemap.npz
 ```
 
 The [shared sampler](../../../models/dreamcube/infer.py) uses 512-pixel faces, 50 DDIM steps, guidance 7.5 and depth scale 0.6. Seed 42 fixes the initial diffusion noise. The VAE samples independently, so repeated runs can differ.

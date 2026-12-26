@@ -8,11 +8,15 @@ steps. Both use FlashAttention on MLU590.
 ## Inference
 
 Accept the model terms on Hugging Face and set `HF_TOKEN` for an account with
-access. Save the image as `outputs/source.png`. The first run downloads the
+access. The first run downloads the
 ManiFold checkpoint and Meta's DINOv2 encoder weights.
 
+Example input · [mug.png](../../../models/manifold/mug.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/manifold/run.sh --image /outputs/source.png --seed 42 --output /outputs/mesh.ply
+bash tianyi/platforms/MLU_590/manifold/run.sh \
+  --image /workspace/tianyi/models/manifold/mug.png --seed 42 \
+  --output /outputs/mesh.ply
 ```
 
 ## Evaluation

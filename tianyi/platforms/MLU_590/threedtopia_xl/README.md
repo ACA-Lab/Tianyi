@@ -5,9 +5,12 @@ checkpoint uses 25 DDIM steps at CFG 6 and exports a PBR GLB through a
 256-resolution marching-cubes grid.
 [Model card](https://huggingface.co/3DTopia/3DTopia-XL)
 
+Example input · [mug.png](../../../models/threedtopia_xl/mug.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/threedtopia_xl/run.sh \
-    --image object.png --seed 42 --output /outputs/object.glb
+  --image /workspace/tianyi/models/threedtopia_xl/mug.png --seed 42 \
+  --output /outputs/object.glb
 ```
 
 The GSO evaluator reconstructs the same five RGB-D fixtures as A100 and scores

@@ -7,13 +7,14 @@ LoRA at strength 1 and generates 49 frames at 832 × 480 and 16 fps using
 [Adapter weights](https://huggingface.co/Remade-AI/Explode/tree/bf9da953b780d86d966e4b67d1084fb252367b4c) ·
 [Base model and VAE](https://huggingface.co/Comfy-Org/Wan-2.1/tree/123acf1cc74bccbb9bfff8ac1ee72edc08c2341d)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/remade_explode/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/remade_explode/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/remade_explode/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/explode.mp4
 ```
 

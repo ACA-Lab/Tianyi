@@ -9,9 +9,12 @@ checkpoint from Hugging Face and the original OpenAI CLIP ViT-L/14 weights.
 Keep the input under the repository so the container can read it.
 Azimuth and elevation are in degrees.
 
+Example input · [mug.png](../../../models/stable_zero123/mug.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/stable_zero123/run.sh \
-  --image /workspace/input.png --azimuth 90 --output /outputs/view.png
+  --image /workspace/tianyi/models/stable_zero123/mug.png \
+  --azimuth 90 --output /outputs/view.png
 ```
 
 ## Evaluation

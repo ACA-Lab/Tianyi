@@ -6,9 +6,13 @@ Ostris pipeline and Style Reference LoRA. The preset uses 512 × 512, eight
 denoising steps, guidance 0, and BF16 with model CPU offload.
 [Base](https://modelscope.cn/models/krea/Krea-2-Turbo/files) · [Adapter](https://huggingface.co/ostris/krea2_turbo_style_reference/tree/269e1e4266b89bbabdc64a4f8cebfa0b7254078a)
 
+Example input · [flux-clay.jpg](../../../models/krea2_style_reference/flux-clay.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/krea2_style_reference/run.sh \
-    --image /outputs/style.png --prompt 'a white yeti reading a book' --output /outputs/yeti.png
+  --image /workspace/tianyi/models/krea2_style_reference/flux-clay.jpg \
+  --prompt 'a white yeti reading a book' \
+  --output /outputs/yeti.png
 ```
 
 GenEval measures prompt adherence on the first 100 prompts with the author's

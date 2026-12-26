@@ -8,12 +8,16 @@ and [DINOv2](https://huggingface.co/facebook/dinov2-large) from Hugging Face.
 
 ## Inference
 
-Place the image and mesh in `outputs/`. The run uses 50 steps and 32,768
+The run uses 50 steps and 32,768
 latents. Seed 42 controls diffusion. The author's surface sampler draws
 points separately, so repeated runs can produce different meshes.
 
+Example inputs · [cube.glb](../../../models/ultrashape/cube.glb) · [cube-view-0.png](../../../models/ultrashape/cube-view-0.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/ultrashape/run.sh --image /outputs/view.png --coarse /outputs/coarse.glb --output /outputs/refined.glb
+bash tianyi/platforms/MLU_590/ultrashape/run.sh \
+  --image /workspace/tianyi/models/ultrashape/cube-view-0.png \
+  --coarse /workspace/tianyi/models/ultrashape/cube.glb --output /outputs/refined.glb
 ```
 
 ## Evaluation

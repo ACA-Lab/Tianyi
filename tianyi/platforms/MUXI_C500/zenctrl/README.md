@@ -6,12 +6,13 @@ base and subject LoRA. Both platforms use BF16, 1024 × 1024 images and
 8 denoising steps. [FLUX.1-schnell base](https://modelscope.cn/models/black-forest-labs/FLUX.1-schnell) · [ZenCtrl weights](https://huggingface.co/fotographerai/zenctrl_tools)
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. Put the reference image in the output directory mounted by
-the launcher.
+render node.
+
+Example input · [mug.png](../../../models/zenctrl/mug.png)
 
 ```sh
 TIANYI_OUTPUT_DIR=outputs/zenctrl bash tianyi/platforms/MUXI_C500/zenctrl/run.sh \
-  --image /outputs/subject.png \
+  --image /workspace/tianyi/models/zenctrl/mug.png \
   --prompt 'A studio photograph of this object on a white background' \
   --seed 42 --output /outputs/generated.png
 ```

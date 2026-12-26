@@ -8,8 +8,13 @@ launcher downloads the author's checkpoint from Hugging Face and runs the
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/slam3r_i2p/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/slam3r_i2p/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/slam3r_i2p/run.sh --first /outputs/first.png --second /outputs/second.png --output /outputs/points.npz
+bash tianyi/platforms/MLU_590/slam3r_i2p/run.sh \
+  --first /workspace/tianyi/models/slam3r_i2p/kitchen-00.jpg \
+  --second /workspace/tianyi/models/slam3r_i2p/kitchen-08.jpg \
+  --output /outputs/points.npz
 ```
 
 ## Evaluation

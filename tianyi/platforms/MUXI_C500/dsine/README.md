@@ -6,9 +6,13 @@ DSINE estimates a surface normal at each pixel from an RGB image and its 3 × 3 
 
 Build the shared C500 image and select a render node. The launcher downloads the checkpoint from Hugging Face and the pinned author code from GitHub. DSINE is made available under licence from Imperial College London. [C500 setup](../whitebox_cartoonizer/README.md) · [Author licence](https://github.com/baegwangbin/DSINE/blob/ef0c2afa32b4dd19cb8ca4567c652802cd92591c/LICENSE)
 
+Example inputs · [room-rgb.jpg](../../../models/dsine/room-rgb.jpg) · [room-camera.npy](../../../models/dsine/room-camera.npy)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/dsine/run.sh \
-  --image /assets/input.png --intrinsics /assets/camera.npy --output /outputs/normals.npy
+bash tianyi/platforms/MUXI_C500/dsine/run.sh \
+  --image /workspace/tianyi/models/dsine/room-rgb.jpg \
+  --intrinsics /workspace/tianyi/models/dsine/room-camera.npy \
+  --output /outputs/normals.npy
 ```
 
 ## Evaluation

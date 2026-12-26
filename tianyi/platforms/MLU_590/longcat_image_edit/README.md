@@ -4,13 +4,15 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example input · [castle.jpg](../../../models/longcat_image_edit/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/longcat_image_edit/run.sh \
-  --image /outputs/input.jpg \
-  --prompt 'Change the color of the coat to dark blue.' --seed 42 --output /outputs/longcat_image_edit/edit.png
+  --image /workspace/tianyi/models/longcat_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/longcat_image_edit/edit.png
 ```
 
 ## ImgEdit evaluation

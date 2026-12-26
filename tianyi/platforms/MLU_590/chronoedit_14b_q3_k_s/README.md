@@ -8,10 +8,13 @@ steps at CFG 4, shift 5 and temporal RoPE scale 7. It saves five frames at
 
 ## Inference
 
+Example input · [reference.png](../../../models/chronoedit_14b_q3_k_s/reference.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/chronoedit_14b_q3_k_s/run.sh \
-    --image /outputs/reference.jpg --prompt 'Add bubbles around the bottle.' \
-    --seed 42 --output /outputs/transition.mp4
+  --image /workspace/tianyi/models/chronoedit_14b_q3_k_s/reference.png \
+  --prompt 'Add bubbles around the mug.' \
+  --seed 42 --output /outputs/transition.mp4
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the first frame in `outputs/bear.jpg`. The sampler runs 50 Euler steps with CFG 4 on one MLU590. The VAE runs on the CPU. The output contains 33 frames at 576 × 320 and 24 fps.
+The sampler runs 50 Euler steps with CFG 4 on one MLU590. The VAE runs on the CPU. The output contains 33 frames at 576 × 320 and 24 fps.
+
+Example input · [bear.jpg](../../../models/ltx2_ic_lora_detailer/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/ltx2_ic_lora_detailer/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx2_ic_lora_detailer/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

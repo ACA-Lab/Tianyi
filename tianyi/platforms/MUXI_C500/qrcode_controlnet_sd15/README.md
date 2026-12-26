@@ -9,12 +9,15 @@ example also takes an initial photograph.
 ## Inference
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared
-image and select a card. Put a square QR code in the input directory.
+image and select a card.
 The first run downloads the weights and model configuration.
 
+Example input · [qr.png](../../../models/qrcode_controlnet_sd15/qr.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qrcode_controlnet_sd15/run.sh \
-  --image /assets/qr.png --prompt 'A scannable black and white QR code' \
+bash tianyi/platforms/MUXI_C500/qrcode_controlnet_sd15/run.sh \
+  --image /workspace/tianyi/models/qrcode_controlnet_sd15/qr.png \
+  --prompt 'A scannable black and white QR code' \
   --seed 512001 --output /outputs/qr-art.png
 ```
 

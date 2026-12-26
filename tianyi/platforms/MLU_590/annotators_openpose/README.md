@@ -4,11 +4,14 @@ The [OpenPose annotator](https://huggingface.co/lllyasviel/Annotators/tree/982e7
 
 ## Inference
 
-Save a photo as `outputs/person.jpg`. The command writes a pose map (`pose.png`) and joint coordinates (`keypoints.json`) to `outputs/pose/`.
+The command writes a pose map (`pose.png`) and joint coordinates (`keypoints.json`) to `outputs/pose/`.
+
+Example input · [person.jpg](../../../models/annotators_openpose/person.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/annotators_openpose/run.sh \
-    --image /outputs/person.jpg --output-dir /outputs/pose
+  --image /workspace/tianyi/models/annotators_openpose/person.jpg \
+  --output-dir /outputs/pose
 ```
 
 ## Evaluation

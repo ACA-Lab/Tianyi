@@ -10,13 +10,14 @@ the simple schedule, CFG 6 and shift 5.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and put
-`reference.jpg` in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/remade_rotate/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/remade_rotate/run.sh \
-  --image /outputs/reference.jpg --prompt 'r0t4tion 360 degrees rotation, a red ceramic vase' \
+  --image /workspace/tianyi/models/remade_rotate/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/rotate.mp4
 ```
 

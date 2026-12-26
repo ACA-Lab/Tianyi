@@ -9,11 +9,14 @@ generated scene along a 32-pixel border.
 
 Follow the [C500 setup](../README.md#setup) for one card. Accept the
 [Krea 2 Turbo license](https://huggingface.co/krea/Krea-2-Turbo) and set
-`HF_TOKEN` for the first download. Place the source in `outputs/photo.jpg`.
+`HF_TOKEN` for the first download.
+
+Example input · [kitchen-00.jpg](../../../models/krea2_outpaint/kitchen-00.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/krea2_outpaint/run.sh \
-  --image /outputs/photo.jpg --prompt "Continue the beach and shoreline to the right" \
+  --image /workspace/tianyi/models/krea2_outpaint/kitchen-00.jpg \
+  --prompt 'Extend the kitchen to the right.' \
   --seed 42 --output /outputs/beach.png
 ```
 

@@ -4,12 +4,13 @@ MIT HAN Lab’s [SVDQuant INT4 checkpoint](https://huggingface.co/mit-han-lab/sv
 
 ## Inference
 
-Save the source photo as `outputs/input.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/mit_svdq_int4_flux_fill/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/mit_svdq_int4_flux_fill/run.sh \
-    --image /outputs/input.jpg --prompt 'Turn it into a watercolor' \
-    --seed 42 --output /outputs/edit.png
+  --image /workspace/tianyi/models/mit_svdq_int4_flux_fill/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 The runner covers the whole photo with a white mask. It generates a 1024 × 1024 image in 20 steps with guidance 30 and a 512-token limit.

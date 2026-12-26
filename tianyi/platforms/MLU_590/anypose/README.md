@@ -4,12 +4,16 @@
 
 ## Inference
 
-Save the portrait as `outputs/portrait.png` and the pose reference as `outputs/pose.png`. Keep the portrait first. Cards 0 and 1 share the transformer blocks. Set `MLU_CARD` and `MLU_CARD2` to select another pair.
+Keep the portrait first. Cards 0 and 1 share the transformer blocks. Set `MLU_CARD` and `MLU_CARD2` to select another pair.
+
+Example inputs · [portrait.jpg](../../../models/anypose/portrait.jpg) · [dancer-pose-source.jpg](../../../models/anypose/dancer-pose-source.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/anypose/run.sh \
-    --image /outputs/portrait.png /outputs/pose.png \
-    --prompt "Match the pose in the second image" --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/anypose/portrait.jpg \
+          /workspace/tianyi/models/anypose/dancer-pose-source.jpg \
+  --prompt 'Match the pose in the second image.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

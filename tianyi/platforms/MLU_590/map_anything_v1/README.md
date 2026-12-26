@@ -4,11 +4,13 @@ The v1 checkpoint reconstructs depth and camera geometry from images of the same
 
 ## Inference
 
-Place the input images in `outputs/`.
+Example inputs · [kitchen-00.jpg](../../../models/map_anything_v1/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/map_anything_v1/kitchen-08.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/map_anything_v1/run.sh \
-  --images /outputs/first.png /outputs/second.png --output /outputs/scene.npz
+  --images /workspace/tianyi/models/map_anything_v1/kitchen-00.jpg \
+           /workspace/tianyi/models/map_anything_v1/kitchen-08.jpg \
+  --output /outputs/scene.npz
 ```
 
 ## Evaluation

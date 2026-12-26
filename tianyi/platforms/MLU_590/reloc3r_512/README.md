@@ -7,8 +7,13 @@ the author's 512-pixel preprocessing. FP32 inference uses TF32 matmul.
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/reloc3r_512/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/reloc3r_512/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/reloc3r_512/run.sh --images /outputs/view1.jpg /outputs/view2.jpg --output /outputs/poses.npz
+bash tianyi/platforms/MLU_590/reloc3r_512/run.sh \
+  --images /workspace/tianyi/models/reloc3r_512/kitchen-00.jpg \
+           /workspace/tianyi/models/reloc3r_512/kitchen-08.jpg \
+  --output /outputs/poses.npz
 ```
 
 ## Evaluation

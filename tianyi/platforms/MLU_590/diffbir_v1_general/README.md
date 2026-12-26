@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a low-resolution image as `outputs/input.png`. A 128 × 128 input produces a 512 × 512 image at `outputs/restored.png`.
+A 128 × 128 input produces a 512 × 512 image at `outputs/restored.png`.
+
+Example input · [portrait.jpg](../../../models/diffbir_v1_general/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/diffbir_v1_general/run.sh \
-    --image /outputs/input.png --seed 42 --output /outputs/restored.png
+  --image /workspace/tianyi/models/diffbir_v1_general/portrait.jpg --seed 42 \
+  --output /outputs/restored.png
 ```
 
 ## Evaluation

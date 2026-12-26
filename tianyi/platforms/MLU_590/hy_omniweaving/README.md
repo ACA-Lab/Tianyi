@@ -8,15 +8,17 @@ and its encoders from Hugging Face and ModelScope. The
 
 ## Inference
 
-Put a reference image at `outputs/source.jpg`. A single MLU590 denoises
+A single MLU590 denoises
 in BF16 for 50 steps with guidance 6. As in the A100 run, the transformer
 loads four blocks at a time from host memory. The VAE decodes 81 frames
 at 16 fps. A square input produces a 640 × 640 video.
 
+Example input · [bench.jpg](../../../models/hy_omniweaving/bench.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/hy_omniweaving/run.sh \
-  --image /outputs/source.jpg --seed 42 \
-  --prompt "The camera slowly moves toward the subject." \
+  --image /workspace/tianyi/models/hy_omniweaving/bench.jpg --seed 42 \
+  --prompt 'The camera slowly moves toward the subject.' \
   --output /outputs/omniweaving.mp4
 ```
 

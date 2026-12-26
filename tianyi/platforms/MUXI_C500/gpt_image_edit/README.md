@@ -8,9 +8,12 @@ the publisher checkpoint from Hugging Face and the matching Kontext components
 from ModelScope. [Author code](https://github.com/wyhlovecpp/GPT-Image-Edit/tree/60eb6c8d37c1b069bb210bfa08085a58496594d2) ·
 [Checkpoint](https://huggingface.co/UCSC-VLAA/gpt-image-edit-training/tree/9d4db443c838b0d0fa9e2c61ecc5efa99112a99a)
 
+Example input · [source.jpg](../../../models/gpt_image_edit/source.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/gpt_image_edit/run.sh \
-  --image /outputs/source.jpg --prompt 'Change the umbrella to yellow.' \
+  --image /workspace/tianyi/models/gpt_image_edit/source.jpg \
+  --prompt 'Make the sky golden and keep the castle unchanged.' \
   --seed 42 --output /outputs/edited.png
 ```
 

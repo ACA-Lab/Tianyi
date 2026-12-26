@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place `source.png` in `$PWD/outputs`.
+Example input · [castle.jpg](../../../models/eimis_anime_diffusion_img2img/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/eimis_anime_diffusion_img2img/run.sh \
-    --image /outputs/source.png --prompt 'An anime illustration of the scene.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/eimis_anime_diffusion_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

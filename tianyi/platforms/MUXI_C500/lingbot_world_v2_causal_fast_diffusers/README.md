@@ -11,11 +11,13 @@ uses four ranks with DiT FSDP and Ulysses. Both platforms follow the first
 
 Use the [shared C500 image](../whitebox_cartoonizer/README.md) and set
 `MUXI_RENDER_DEVICES` to the four allocated render nodes, separated by commas.
-Place the input image in `outputs/source.jpg` and run from the repository root.
+
+Example input · [source.jpg](../../../models/lingbot_world_v2_causal_fast_diffusers/source.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/lingbot_world_v2_causal_fast_diffusers/run.sh \
-  --image /outputs/source.jpg --prompt "A quiet street at dusk" \
+  --image /workspace/tianyi/models/lingbot_world_v2_causal_fast_diffusers/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/lingbot-v2-diffusers.mp4
 ```
 

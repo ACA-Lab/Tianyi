@@ -8,9 +8,12 @@ The launcher runs in FP32 with a 512 × 512 input and a 128³ mesh grid.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 node.
 
+Example input · [mug.png](../../../models/jade_vfusion3d/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/jade_vfusion3d/run.sh \
-  --image /assets/input.png --output /outputs/mesh.obj --seed 42
+bash tianyi/platforms/MUXI_C500/jade_vfusion3d/run.sh \
+  --image /workspace/tianyi/models/jade_vfusion3d/mug.png --output /outputs/mesh.obj \
+  --seed 42
 ```
 
 The evaluation uses five Google Scanned Objects with seeds 42–46. It reports

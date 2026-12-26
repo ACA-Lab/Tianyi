@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the image in `outputs/`. The shared image downloads the FP16 weights from Hugging Face. The [A100 math tables](../../../../scripts/build_mlu590_sincos.py) in `$HF_HOME/tianyi/a100-sincos` reproduce the three noise draws for each seed.
+The shared image downloads the FP16 weights from Hugging Face. The [A100 math tables](../../../../scripts/build_mlu590_sincos.py) in `$HF_HOME/tianyi/a100-sincos` reproduce the three noise draws for each seed.
+
+Example input · [castle.jpg](../../../models/sdxl_inpainting_0_1/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/sdxl_inpainting_0_1/run.sh \
-  --image /outputs/input.png --prompt 'Turn the image into a clay sculpture.' \
+  --image /workspace/tianyi/models/sdxl_inpainting_0_1/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/edited.png
 ```
 

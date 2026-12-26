@@ -7,13 +7,16 @@ with 20 DDIM steps and guidance 5, then exports an OBJ without UVs or textures.
 ## Inference
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the assigned render
-node. Save a character with a transparent background as `outputs/character.png`.
+node.
 On first use the model downloads the [CharacterGen weights](https://huggingface.co/zjpshadow/CharacterGen)
 and [Stable Diffusion 2.1](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-2-1).
 
+Example input · [avatar.png](../../../models/character_gen/avatar.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/character_gen/run.sh \
-  --image /outputs/character.png --output-dir /outputs/character_gen
+  --image /workspace/tianyi/models/character_gen/avatar.png \
+  --output-dir /outputs/character_gen
 ```
 
 The four views are in `outputs/character_gen/views`. The mesh is

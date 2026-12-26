@@ -4,12 +4,15 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. Place a photo at `outputs/reference.jpg`. The first run downloads the adapter and CLIP ViT-L/14 from Hugging Face and the [FLUX weights](../../../models/xlabs_controlnet/base.json) from ModelScope. The MLU runs BF16 inference with CPU offload.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the adapter and CLIP ViT-L/14 from Hugging Face and the [FLUX weights](../../../models/xlabs_controlnet/base.json) from ModelScope. The MLU runs BF16 inference with CPU offload.
+
+Example input · [bench.jpg](../../../models/xlabs_flux_ip_adapter_v2/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/xlabs_flux_ip_adapter_v2/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/xlabs_flux_ip_adapter_v2/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_ip_adapter_v2/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/xlabs_flux_ip_adapter_v2/bench.png
 ```
 
 ## Evaluation

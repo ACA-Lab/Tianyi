@@ -4,12 +4,15 @@
 
 ## Inference
 
-Build the shared image from the repository root, set `MUXI_RENDER_DEVICE` to the allocated card's render node and put an image at `outputs/bear.jpg`. The command writes 25 frames at 1024 × 576 and 7 fps to `outputs/model_hub_svd_xt/bear.mp4`.
+Build the shared image from the repository root and set `MUXI_RENDER_DEVICE` to the allocated card's render node. The command writes 25 frames at 1024 × 576 and 7 fps to `outputs/model_hub_svd_xt/bear.mp4`.
+
+Example input · [bear.jpg](../../../models/model_hub_svd_xt/bear.jpg)
 
 ```bash
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 bash tianyi/platforms/MUXI_C500/model_hub_svd_xt/run.sh \
-    --image /outputs/bear.jpg --seed 42 --output /outputs/model_hub_svd_xt/bear.mp4
+  --image /workspace/tianyi/models/model_hub_svd_xt/bear.jpg --seed 42 \
+  --output /outputs/model_hub_svd_xt/bear.mp4
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@ The model animates a reference image using the [pose clip](https://github.com/ai
 
 ## Inference
 
-Place the reference image in `outputs/reference.jpg`. Run from the repository root. The first run downloads the [weights](https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control) from Hugging Face.
+Run from the repository root. The first run downloads the [weights](https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control) from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan22_fun_a14b_control/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan22_fun_a14b_control/run.sh \
-  --image /outputs/reference.jpg --prompt 'A person dancing on stage' \
+  --image /workspace/tianyi/models/wan22_fun_a14b_control/bear.jpg \
+  --prompt 'a brown bear in the water' \
   --seed 42 --output /outputs/wan22_fun_a14b_control.mp4
 ```
 

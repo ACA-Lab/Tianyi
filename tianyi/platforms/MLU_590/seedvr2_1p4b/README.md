@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a low-resolution image as `outputs/input.png`. A 128 × 128 input produces a 512 × 512 image at `outputs/upscaled.png`.
+A 128 × 128 input produces a 512 × 512 image at `outputs/upscaled.png`.
+
+Example input · [input.png](../../../models/seedvr2_1p4b/input.png)
 
 ```bash
 tianyi/platforms/MLU_590/seedvr2_1p4b/run.sh \
-    --image /outputs/input.png --seed 42 --output /outputs/upscaled.png
+  --image /workspace/tianyi/models/seedvr2_1p4b/input.png --seed 42 \
+  --output /outputs/upscaled.png
 ```
 
 ## Evaluation

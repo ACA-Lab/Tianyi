@@ -8,13 +8,15 @@ adapter in FP16. The sampler uses DDIM, 30 steps, guidance 7.5, adapter scale
 
 ## Inference
 
-Build the shared C500 image and select the allocated render node. Place a
-reference image in `outputs`. The first run downloads the pinned weights.
+Build the shared C500 image and select the allocated render node. The first run downloads the pinned weights.
 [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example input · [portrait.jpg](../../../models/ip_adapter_faceid/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ip_adapter_faceid/run.sh \
-  --image /outputs/reference.png --prompt 'A portrait in a garden' \
+  --image /workspace/tianyi/models/ip_adapter_faceid/portrait.jpg \
+  --prompt 'A portrait in a garden in afternoon light' \
   --seed 42 --output /outputs/portrait.png
 ```
 

@@ -6,9 +6,12 @@ JoyAI Image Edit Plus edits one reference image from a text instruction. The ori
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [castle.jpg](../../../models/joyai_image_edit_plus_comfyui/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/joyai_image_edit_plus_comfyui/run.sh \
-  --image /assets/input.jpg --prompt "Turn the photograph into a pencil drawing" \
+bash tianyi/platforms/MUXI_C500/joyai_image_edit_plus_comfyui/run.sh \
+  --image /workspace/tianyi/models/joyai_image_edit_plus_comfyui/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

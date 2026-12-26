@@ -11,12 +11,14 @@ Build the [shared image](../whitebox_cartoonizer/README.md#inference) and
 set `MUXI_RENDER_DEVICE` to the card's render node. The first run downloads
 the base model and both adapters from Hugging Face.
 
-Place a reference photo in `outputs/bear.jpg`. The runner resizes it to
-288 × 448 and writes 17 frames at 8 fps to `outputs/bear.mp4`.
+The runner resizes the image to 288 × 448 and writes 17 frames at 8 fps to `outputs/bear.mp4`.
+
+Example input · [bear.jpg](../../../models/aisha_wan22_wideview/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/aisha_wan22_wideview/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/aisha_wan22_wideview/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

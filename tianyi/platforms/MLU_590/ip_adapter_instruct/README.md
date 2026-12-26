@@ -4,12 +4,15 @@
 
 ## Inference
 
-Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once and place the input in `outputs/room.jpg`. The first run downloads SDXL, the CLIP image encoder and the adapter from Hugging Face.
+Prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads SDXL, the CLIP image encoder and the adapter from Hugging Face.
+
+Example input · [room.jpg](../../../models/ip_adapter_instruct/room.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/ip_adapter_instruct/run.sh \
-    --image /outputs/room.jpg --prompt "Change the wall color to blue" \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/ip_adapter_instruct/room.jpg \
+  --prompt 'Change the wall color to blue' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

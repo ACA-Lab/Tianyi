@@ -7,14 +7,17 @@ and the prompts in each CSV row describe the interaction.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Put `demo.csv` and its media under `outputs/`, following the
-[author's CSV](https://github.com/luoxyhappy/CoInteract/blob/8858e65e93d68f59c1bbb384720e4ff250b1b978/examples/demos/demos.csv).
-Paths in the CSV are relative to `outputs/`. Each video takes its name from
-the audio file. The first run downloads Wan2.2-S2V, Wav2Vec2 and the
-[CoInteract checkpoint](https://huggingface.co/georgexin/cointeract) from Hugging Face.
+
+Paths in the CSV are relative to `--data-dir`. Each video takes its name from the audio file. The first run downloads Wan2.2-S2V, Wav2Vec2 and the [CoInteract checkpoint](https://huggingface.co/georgexin/cointeract) from Hugging Face.
+
+The sample selects one row from the [author's CSV](https://github.com/luoxyhappy/CoInteract/blob/8858e65e93d68f59c1bbb384720e4ff250b1b978/examples/demos/demos.csv).
+
+Example input · [cointeract-example](../../../models/cointeract/cointeract-example/)
 
 ```bash
-bash tianyi/platforms/MLU_590/cointeract/run.sh --csv /outputs/demo.csv
+bash tianyi/platforms/MLU_590/cointeract/run.sh \
+  --csv /workspace/tianyi/models/cointeract/cointeract-example/demo.csv \
+  --data-dir /workspace/tianyi/models/cointeract/cointeract-example
 ```
 
 The [A100 settings](../../../models/cointeract/config.json) produce one

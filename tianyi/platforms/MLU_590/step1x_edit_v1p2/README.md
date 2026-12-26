@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place `source.jpg` in `$PWD/outputs`. The launcher downloads the pinned checkpoint.
+The launcher downloads the pinned checkpoint.
+
+Example input · [castle.jpg](../../../models/step1x_edit_v1p2/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/step1x_edit_v1p2/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn this into a clay model.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/step1x_edit_v1p2/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

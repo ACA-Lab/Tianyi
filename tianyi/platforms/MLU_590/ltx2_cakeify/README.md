@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a photo in `outputs/` and describe its subject. The [workflow](../../../models/ltx2_cakeify/workflow.json) adds `c4k3 cakeify it` to the prompt. It samples 121 frames at 576 × 320 with eight Euler ancestral CFG++ steps and CFG 4, then writes a 24 fps MP4.
+The [workflow](../../../models/ltx2_cakeify/workflow.json) adds `c4k3 cakeify it` to the prompt. It samples 121 frames at 576 × 320 with eight Euler ancestral CFG++ steps and CFG 4, then writes a 24 fps MP4.
+
+Example input · [bear.jpg](../../../models/ltx2_cakeify/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/ltx2_cakeify/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx2_cakeify/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

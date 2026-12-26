@@ -15,13 +15,14 @@ the MACA builds of tiny-cuda-nn and nerfacc.
 docker build -f dockerfiles/Dockerfile_isotropic3d_MUXIC500 -t tianyi:isotropic3d-muxic500 dockerfiles
 ```
 
-For diffusion noise, reuse the [A100 lookup table](../pyramid_flow_sd3/README.md#inference).
-Place `a100-trig.npz` in `outputs/` and set `MUXI_RENDER_DEVICE` to the assigned
-render node. Run from the repository root with your image at `example.png`.
+For diffusion noise, reuse the [A100 lookup table](../pyramid_flow_sd3/README.md#inference). Set `MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [mug.png](../../../models/isotropic3d/mug.png)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
-bash tianyi/platforms/MUXI_C500/isotropic3d/run.sh --image /workspace/example.png --seed 42
+bash tianyi/platforms/MUXI_C500/isotropic3d/run.sh \
+  --image /workspace/tianyi/models/isotropic3d/mug.png --seed 42
 ```
 
 The default 10,000-step run writes `outputs/isotropic3d/turntable.mp4` and

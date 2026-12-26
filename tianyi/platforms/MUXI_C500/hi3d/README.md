@@ -5,12 +5,13 @@ Hi3D produces a 16-frame orbit from a single image. The first stage generates 51
 ## Inference
 
 [Build the shared image and select a C500](../README.md#setup).
-Place the same object photo used in the [A100 example](../../../models/hi3d/README.md)
-at `outputs/object.png`.
+
+Example input · [mug.png](../../../models/hi3d/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/hi3d/run.sh \
-  --image /outputs/object.png --elevation 5 --seed 42 --output-dir /outputs/hi3d
+  --image /workspace/tianyi/models/hi3d/mug.png \
+  --elevation 5 --seed 42 --output-dir /outputs/hi3d
 ```
 
 The two stages save `first.mp4` and `second.mp4` under `outputs/hi3d/`.

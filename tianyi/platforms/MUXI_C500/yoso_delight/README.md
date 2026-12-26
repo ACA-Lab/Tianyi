@@ -4,15 +4,15 @@ YOSO StableDelight removes lighting from an RGB image to estimate its diffuse co
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Save one line per image in `requests.jsonl`. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
-```json
-{"image":"/assets/input.jpg","seed":42,"output":"/outputs/diffuse.png"}
-```
+Example input · [warm-studio.jpg](../../../models/yoso_delight/warm-studio.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/yoso_delight/run.sh \
-  --requests /assets/requests.jsonl
+bash tianyi/platforms/MUXI_C500/yoso_delight/run.sh \
+  --image /workspace/tianyi/models/yoso_delight/warm-studio.jpg \
+  --prompt 'Remove shadows and recover the surface colors.' \
+  --seed 42 --output /outputs/diffuse.png
 ```
 
 ## Evaluation

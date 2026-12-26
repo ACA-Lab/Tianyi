@@ -8,11 +8,14 @@ It reads the full RGB image and renders a 768 × 768 result.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [bench.jpg](../../../models/qwen_edit_2511_object_adder/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_object_adder/run.sh \
-  --image /outputs/input.jpg --prompt 'Add a red bicycle next to the doorway.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_object_adder/bench.jpg \
+  --prompt 'Add a red umbrella beside the bench.' \
   --seed 42 --output /outputs/result.png
 ```
 

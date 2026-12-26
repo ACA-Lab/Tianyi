@@ -4,12 +4,15 @@
 
 ## Inference
 
-Run from the repository root with a photo in the output directory mounted at `/outputs`. The first run downloads the base model and LoRA from Hugging Face. Both platforms use BF16, LoRA weight 1, 40 steps and true CFG 4.
+The first run downloads the base model and LoRA from Hugging Face. Both platforms use BF16, LoRA weight 1, 40 steps and true CFG 4.
+
+Example input · [mannequin.png](../../../models/qwen_edit_extract_outfit/mannequin.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/qwen_edit_extract_outfit/run.sh \
-    --image /outputs/outfit.jpg --prompt 'Keep the fabric texture and colors.' \
-    --seed 42 --output /outputs/mockup.png
+  --image /workspace/tianyi/models/qwen_edit_extract_outfit/mannequin.png \
+  --prompt 'Show the yellow shirt on a plain white background.' \
+  --seed 42 --output /outputs/mockup.png
 ```
 
 ## Evaluation

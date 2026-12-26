@@ -8,9 +8,12 @@ trigger. Weights come from pinned Hugging Face revisions.
 
 Run from the repository root with the shared MLU590 image.
 
+Example input · [bear.jpg](../../../models/ltx23_bodypositivity/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/ltx23_bodypositivity/run.sh \
-  --image /outputs/reference.jpg --prompt "bodypositivity, a person walking" \
+  --image /workspace/tianyi/models/ltx23_bodypositivity/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/clip.mp4
 ```
 

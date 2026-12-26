@@ -9,14 +9,16 @@ generator. The shorter input side is scaled to 1080 pixels for sampling.
 
 ## Inference
 
-Build the shared C500 image and select the allocated render node. Put the
-two input images in `outputs`, with the Material Preview image first. The
+Build the shared C500 image and select the allocated render node. The
 launcher downloads the base model and both adapters from Hugging Face.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [material-preview.jpg](../../../models/anylight/material-preview.jpg) · [warm-studio.jpg](../../../models/anylight/warm-studio.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/anylight/run.sh \
-  --image /outputs/material_preview.png /outputs/blender_render.png \
+  --image /workspace/tianyi/models/anylight/material-preview.jpg \
+          /workspace/tianyi/models/anylight/warm-studio.jpg \
   --prompt 'Apply the lighting from image 2 to image 1.' \
   --seed 42 --output /outputs/relighting.png
 ```

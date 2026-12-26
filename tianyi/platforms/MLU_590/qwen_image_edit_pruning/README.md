@@ -5,12 +5,12 @@ instruction. The runner downloads the pinned 13B snapshot from Hugging Face
 and uses the same four-step BF16 recipe, true CFG 1 and CPU seed as A100.
 [Model weights and recipe](https://huggingface.co/OPPOer/Qwen-Image-Edit-Pruning/tree/76126935bcf30bb1a31217e186aac6caa3482a0b)
 
-From the repository root, put the reference under `outputs` and run with the
-shared MLU590 image.
+Example input · [castle.jpg](../../../models/qwen_image_edit_pruning/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_image_edit_pruning/run.sh \
-  --image /outputs/reference.jpg --prompt "Turn this photo into a digital illustration" \
+  --image /workspace/tianyi/models/qwen_image_edit_pruning/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

@@ -8,13 +8,13 @@ and 24 fps.
 [Model weights](https://huggingface.co/MochunniaN1/One-to-All-1.3b_2/tree/ca7559df87ca932818f704972b0b738a2e312a37)
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned card's render node. Put
-`pose.mp4`, `image_input.png`, `pose_input.png` and `mask_input.png`
-in a control directory under the mounted output directory.
+and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [pose-control](../../../models/one_to_all_13b/pose-control/)
 
 ```sh
 tianyi/platforms/MUXI_C500/one_to_all_13b/run.sh \
-  --control-dir /outputs/controls/sample_00_bike-packing_00000 \
+  --control-dir /workspace/tianyi/models/one_to_all_13b/pose-control \
   --output-dir /outputs/generated
 ```
 

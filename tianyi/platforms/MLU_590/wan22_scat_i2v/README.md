@@ -4,11 +4,12 @@ This image-to-video workflow applies the two Scat LoRAs to the high-noise and lo
 
 ## Inference
 
-Place a landscape or wildlife image at `outputs/input.jpg` in the repository.
+Example input · [bear.jpg](../../../models/wan22_scat_i2v/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan22_scat_i2v/run.sh \
-  --image /outputs/input.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/wan22_scat_i2v/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan.mp4
 ```
 

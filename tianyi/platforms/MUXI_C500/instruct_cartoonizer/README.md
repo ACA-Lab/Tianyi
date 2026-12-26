@@ -13,9 +13,12 @@ Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared
 image and select one card. From the repository root, run the author's example
 instruction on a photo.
 
+Example input · [castle.jpg](../../../models/instruct_cartoonizer/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/instruct_cartoonizer/run.sh \
-  --image /assets/landscape.jpg --prompt "Cartoonize the following image" \
+bash tianyi/platforms/MUXI_C500/instruct_cartoonizer/run.sh \
+  --image /workspace/tianyi/models/instruct_cartoonizer/castle.jpg \
+  --prompt 'Turn the castle into a cartoon.' \
   --seed 42 --output /outputs/cartoon.png
 ```
 

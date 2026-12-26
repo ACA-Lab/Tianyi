@@ -5,11 +5,13 @@ downloads the pinned [ControlNet checkpoint](https://huggingface.co/thibaud/cont
 and the [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0).
 Inference uses 25 Euler steps, guidance 5, and a CPU generator for the seed.
 
-Put the pose map in the directory mounted as `/outputs`.
+Example input · [pose.png](../../../models/thibaud_openpose_sdxl/pose.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/thibaud_openpose_sdxl/run.sh --image /outputs/input_pose.png \
-    --prompt "full-body photo of one person" --seed 42 --output /outputs/result.png
+bash tianyi/platforms/MLU_590/thibaud_openpose_sdxl/run.sh \
+  --image /workspace/tianyi/models/thibaud_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
+  --seed 42 --output /outputs/result.png
 ```
 
 ```sh

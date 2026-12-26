@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a photo in `outputs/portrait.jpg`. The first run downloads ControlNet and SD 1.5 from Hugging Face and CLIP from ModelScope.
+The first run downloads ControlNet and SD 1.5 from Hugging Face and CLIP from ModelScope.
+
+Example input · [portrait.jpg](../../../models/controlnet_mediapipe_face/portrait.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/controlnet_mediapipe_face/run.sh \
-  --image /outputs/portrait.jpg --prompt 'a portrait in soft light' \
+  --image /workspace/tianyi/models/controlnet_mediapipe_face/portrait.jpg \
+  --prompt 'a portrait in soft light' \
   --seed 42 --output /outputs/face.png
 ```
 

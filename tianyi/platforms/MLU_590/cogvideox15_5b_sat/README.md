@@ -7,14 +7,15 @@ transformer, T5 encoder and VAE from the revision in the
 
 ## Inference
 
-Place an image at `outputs/bear.jpg` and run from the repository root.
 The single-card BF16 sampler uses 50 steps, guidance scale 6 and guidance
 exponent 5. Six latent frames decode to 20 frames at 768 × 768 and 16 fps.
 
+Example input · [reference.jpg](../../../models/cogvideox15_5b_sat/reference.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/cogvideox15_5b_sat/run.sh \
-  --image /outputs/bear.jpg --seed 42 \
-  --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/cogvideox15_5b_sat/reference.jpg --seed 42 \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --output /outputs/cogvideo.mp4
 ```
 

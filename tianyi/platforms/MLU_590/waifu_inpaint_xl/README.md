@@ -4,12 +4,15 @@
 
 ## Inference
 
-Accept the model's Hugging Face access terms and export `HF_TOKEN`. Place `input.jpg` in `$PWD/outputs`.
+Accept the model's Hugging Face access terms and export `HF_TOKEN`.
+
+Example input · [castle.jpg](../../../models/waifu_inpaint_xl/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/waifu_inpaint_xl/run.sh \
-    --image /outputs/input.jpg --prompt 'Give the scene an anime cel look.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/waifu_inpaint_xl/castle.jpg \
+  --prompt 'Give the castle an anime background style.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

@@ -9,15 +9,16 @@ and guidance 5.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to your card's render node and place a photo in
-`outputs/source.jpg`. The runner downloads the [model and LoRA](https://huggingface.co/EasonXiao-888/SpatialEdit-16B),
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your card's render node. The runner downloads the [model and LoRA](https://huggingface.co/EasonXiao-888/SpatialEdit-16B),
 [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
 and [Wan VAE](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) on first use.
 
+Example input · [mug.png](../../../models/spatialedit_16b/mug.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/spatialedit_16b/run.sh \
-  --image /outputs/source.jpg --prompt "Turn the chair to face left." \
+  --image /workspace/tianyi/models/spatialedit_16b/mug.png \
+  --prompt 'Rotate the object to show its front left side.' \
   --seed 42 --output /outputs/edited.png
 ```
 

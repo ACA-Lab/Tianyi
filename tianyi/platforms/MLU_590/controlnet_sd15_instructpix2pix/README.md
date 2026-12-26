@@ -4,13 +4,15 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example input · [castle.jpg](../../../models/controlnet_sd15_instructpix2pix/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_sd15_instructpix2pix/run.sh \
-  --image /outputs/input.jpg \
-  --prompt 'Turn the scene into a clay animation.' --seed 42 --output /outputs/controlnet_sd15_instructpix2pix/edit.png
+  --image /workspace/tianyi/models/controlnet_sd15_instructpix2pix/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/controlnet_sd15_instructpix2pix/edit.png
 ```
 
 ## ImgEdit evaluation

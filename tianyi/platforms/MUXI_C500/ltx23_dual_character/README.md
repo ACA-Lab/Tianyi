@@ -13,12 +13,15 @@ On first use the launcher downloads the
 [Gemma text encoder](https://huggingface.co/Comfy-Org/ltx-2) on first use.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Put a reference
-image in `outputs/reference.jpg` and run from the repository root.
+and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example input · [bear.jpg](../../../models/ltx23_dual_character/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx23_dual_character/run.sh --image /outputs/reference.jpg \
-  --prompt 'a bear in the water' --seed 42 --output /outputs/ltx23_dual_character/sample.mp4
+tianyi/platforms/MUXI_C500/ltx23_dual_character/run.sh \
+  --image /workspace/tianyi/models/ltx23_dual_character/bear.jpg \
+  --prompt 'a bear in the water' \
+  --seed 42 --output /outputs/ltx23_dual_character/sample.mp4
 ```
 
 ## Evaluation

@@ -6,11 +6,14 @@ The [3D Chibi adapter](https://huggingface.co/rsshekhawat/Qwen-Edit-3DChibi-LoRA
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_chibi_style/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_chibi_style/run.sh \
-  --image /outputs/input.jpg --prompt 'Keep the red scarf and the smiling expression.' \
+  --image /workspace/tianyi/models/qwen_edit_chibi_style/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
   --seed 42 --output /outputs/result.png
 ```
 

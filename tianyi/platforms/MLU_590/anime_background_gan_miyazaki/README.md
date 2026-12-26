@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root. The first run downloads `miyazaki_hayao.pth` from Hugging Face.
+The first run downloads `miyazaki_hayao.pth` from Hugging Face.
+
+Example input · [castle.jpg](../../../models/anime_background_gan_miyazaki/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/anime_background_gan_miyazaki/run.sh \
-    --image /outputs/photo.jpg --output /outputs/miyazaki.png
+  --image /workspace/tianyi/models/anime_background_gan_miyazaki/castle.jpg \
+  --output /outputs/miyazaki.png
 ```
 
 The MLU590 runs the same FP32 generator as [A100](../../../models/anime_background_gan_miyazaki/README.md). Images wider or taller than 1,280 pixels are resized with Lanczos, preserving the aspect ratio.

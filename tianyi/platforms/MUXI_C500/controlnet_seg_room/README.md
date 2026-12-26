@@ -4,11 +4,14 @@ This model redecorates a room while following its semantic layout. UperNet label
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root. Set your card's render node and put a photo in `outputs/room.jpg`.
+[Build the shared image](../README.md#setup) from the repository root. Set your card's render node.
+
+Example input · [room.jpg](../../../models/controlnet_seg_room/room.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/controlnet_seg_room/run.sh \
-  --image /outputs/room.jpg --prompt 'A sunlit room with pale oak furniture.' \
+  --image /workspace/tianyi/models/controlnet_seg_room/room.jpg \
+  --prompt 'A kitchen with blue walls' \
   --seed 42 --output /outputs/edited.png
 ```
 

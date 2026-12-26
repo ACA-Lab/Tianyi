@@ -5,12 +5,15 @@ zoom of the input image as video guidance. It generates 17 frames at 576 × 320
 and 24 fps with synchronized audio. Both platforms use eight Euler ancestral
 CFG++ steps, CFG 1, target LoRA strength 1.0 and distilled LoRA strength 0.5.
 
-With the shared C500 image and an allocated render node, place a reference
-image in `outputs/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [bear.jpg](../../../models/ltx23_bodypositivity/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/ltx23_bodypositivity/run.sh --image /outputs/reference.jpg \
-  --prompt 'a bear in the water' --seed 42 --output /outputs/bodypositivity.mp4
+tianyi/platforms/MUXI_C500/ltx23_bodypositivity/run.sh \
+  --image /workspace/tianyi/models/ltx23_bodypositivity/bear.jpg \
+  --prompt 'a bear in the water' \
+  --seed 42 --output /outputs/bodypositivity.mp4
 ```
 
 The launcher downloads the public weights on first use.

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a cropped image of an isolated object in `outputs/input.png`. The input background is kept. The default sampler uses 8 Euler ancestral steps and guidance 4.
+The input background is kept. The default sampler uses 8 Euler ancestral steps and guidance 4.
+
+Example input · [mug.png](../../../models/instantmesh/mug.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/instantmesh/run.sh \
-  --image /outputs/input.png --seed 42 --output /outputs/mesh.obj
+  --image /workspace/tianyi/models/instantmesh/mug.png --seed 42 \
+  --output /outputs/mesh.obj
 ```
 
 ## Evaluation

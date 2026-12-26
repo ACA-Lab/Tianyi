@@ -6,10 +6,18 @@
 
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
 
+Example inputs · [road-00.jpg](../../../models/terra/road-00.jpg) · [road-01.jpg](../../../models/terra/road-01.jpg) · [road-02.jpg](../../../models/terra/road-02.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/terra/run.sh \
-  --command curving_to_left/curving_to_left_moderate --seed 42 --output /outputs/terra.mp4
+  --images /workspace/tianyi/models/terra/road-00.jpg \
+           /workspace/tianyi/models/terra/road-01.jpg \
+           /workspace/tianyi/models/terra/road-02.jpg \
+  --command curving_to_left/curving_to_left_moderate --seed 42 \
+  --output /outputs/terra.mp4
 ```
+
+Omit `--images` to use the author’s three frames with the same trajectory.
 
 Use `--images` with three frame paths and `--trajectories` with a trajectory JSON for your own clip. Sampling uses the A100 Philox thread layout. Rounding can change individual tokens.
 

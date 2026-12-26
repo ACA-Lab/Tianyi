@@ -6,12 +6,13 @@ the second stage samples image tokens for the 256 × 256 VQGAN decoder.
 Both stages run in FP16. The C500 decoder computes two GroupNorm
 operations in FP32 and returns FP16 activations.
 
-With the shared C500 image and an allocated render node, put images in
-class subdirectories under `outputs/input/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [digit](../../../models/digit/digit/)
 
 ```sh
-tianyi/platforms/MUXI_C500/digit/run.sh --input-dir /outputs/input \
-  --output-dir /outputs/generated
+tianyi/platforms/MUXI_C500/digit/run.sh \
+  --input-dir /workspace/tianyi/models/digit/digit --output-dir /outputs/generated
 ```
 
 The launcher downloads both checkpoints, the semantic codebook and the encoder

@@ -7,13 +7,14 @@ Q6_K model with the LightX2V rank-32 LoRA. It generates 17 frames at
 [Model weights](https://huggingface.co/QuantStack/MAGREF_Wan2.1_I2V_14B-GGUF/tree/d65163aa71749c369e0fa675121614ae271de4b9) ·
 [Workflow](../../../models/magref_wan21_i2v_q6_k/workflow.json)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/magref_wan21_i2v_q6_k/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/magref_wan21_i2v_q6_k/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/magref_wan21_i2v_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/magref.mp4
 ```
 

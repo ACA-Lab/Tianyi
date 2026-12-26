@@ -5,12 +5,14 @@ published FancyVideo checkpoint with CV-VAE and ResAdapter v2. The C500
 launcher uses the same 768 × 768 resolution, 61 frames and 25 fps as A100.
 [Published weights](https://huggingface.co/qihoo360/FancyVideo/tree/4b4b3e8f74e06b2dd815c0b17d87018774d789c8)
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE`, and put the reference
-image in the mounted output directory. The launcher downloads the weights.
+Use the shared C500 image and set `MUXI_RENDER_DEVICE`. The launcher downloads the weights.
+
+Example input · [bear.jpg](../../../models/fancyvideo_i2v/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/fancyvideo_i2v/run.sh \
-  --image /outputs/input.jpg --prompt 'A bear fishing in a stream' \
+  --image /workspace/tianyi/models/fancyvideo_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
   --seed 42 --output /outputs/fancyvideo.mp4
 ```
 

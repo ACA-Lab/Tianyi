@@ -13,9 +13,12 @@ and export `HF_TOKEN`. The runner downloads the base and the
 [RefControl adapter](https://huggingface.co/thedeoxen/refcontrol-FLUX.2-klein-9B-reference-pose-lora)
 from Hugging Face.
 
+Example inputs · [skeleton.png](../../../models/klein_refcontrol_pose/skeleton.png) · [portrait.jpg](../../../models/klein_refcontrol_pose/portrait.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_refcontrol_pose/run.sh \
-  --image /assets/skeleton.png /assets/portrait.png \
+bash tianyi/platforms/MUXI_C500/klein_refcontrol_pose/run.sh \
+  --image /workspace/tianyi/models/klein_refcontrol_pose/skeleton.png \
+          /workspace/tianyi/models/klein_refcontrol_pose/portrait.jpg \
   --prompt 'apply pose from image 1 with reference from image 2' \
   --seed 42 --output /outputs/klein_refcontrol_pose/result.png
 ```

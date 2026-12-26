@@ -7,12 +7,14 @@ seed 42. [Author source](https://github.com/huawei-bayerlab/windowseat-reflectio
 
 ## Inference
 
-Put the input images in a folder under the output mount. Choose two cards with
+Choose two cards with
 `MLU_CARD` and `MLU_CARD2`.
+
+Example input · [reflections](../../../models/windowseat/reflections/)
 
 ```sh
 MLU_CARD=0 MLU_CARD2=1 bash tianyi/platforms/MLU_590/windowseat/run.sh \
-    --input /outputs/photos --output /outputs/restored
+  --input /workspace/tianyi/models/windowseat/reflections --output /outputs/restored
 ```
 
 ## Evaluation

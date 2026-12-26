@@ -8,13 +8,14 @@ keeps the negative prompt from the A100 model configuration.
 [Adapter weights](https://huggingface.co/Remade-AI/Muscle/tree/d14dfcb644b12ddacd7d8cd2294572f41d537573) ·
 [Base model and VAE](https://huggingface.co/Comfy-Org/Wan-2.1/tree/123acf1cc74bccbb9bfff8ac1ee72edc08c2341d)
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the assigned card's render node and place the
-reference image in the mounted output directory.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [bear.jpg](../../../models/remade_muscle/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/remade_muscle/run.sh \
-  --image /outputs/reference.jpg --prompt 'a person flexes their arms as their muscles grow' \
+  --image /workspace/tianyi/models/remade_muscle/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_muscle.mp4
 ```
 

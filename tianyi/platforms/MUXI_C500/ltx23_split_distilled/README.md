@@ -8,13 +8,16 @@ workflow as A100, including a BF16 video VAE and an FP32 audio VAE.
 ## Inference
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. Put a reference image at `outputs/input.jpg`. The launcher
+render node. The launcher
 downloads the weights from Hugging Face on first use.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/ltx23_split_distilled/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_split_distilled/run.sh \
-  --image /outputs/input.jpg --prompt 'A river flowing past rocks' \
+  --image /workspace/tianyi/models/ltx23_split_distilled/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/river.mp4
 ```
 

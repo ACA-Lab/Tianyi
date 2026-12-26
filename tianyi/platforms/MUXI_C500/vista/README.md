@@ -6,14 +6,15 @@ offload and 50 Euler EDM steps at 768 × 384 with guidance 2.5.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and save the starting image
-as `outputs/road.jpg`. The first run downloads the
+Follow the [C500 setup](../README.md#setup). The first run downloads the
 [Vista checkpoint](https://huggingface.co/OpenDriveLab/Vista/blob/a92d28c7b3da931ec959d587153dc45fffe570ef/vista.safetensors) and
 [OpenCLIP image encoder](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/blob/1c2b8495b28150b8a4922ee1c8edee224c284c0c/open_clip_pytorch_model.bin) from Hugging Face.
 
+Example input · [road.jpg](../../../models/vista/road.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/vista/run.sh \
-  --image /outputs/road.jpg --seed 42 --output-dir /outputs/vista
+  --image /workspace/tianyi/models/vista/road.jpg --seed 42 --output-dir /outputs/vista
 ```
 
 ## Evaluation

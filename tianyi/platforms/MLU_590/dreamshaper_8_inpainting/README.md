@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a photo as `outputs/source.jpg`. The launcher downloads the checkpoint from Hugging Face. The initial noise and the masked image's VAE sample use the [shared A100 tables](../chronoedit_14b/README.md#inference).
+The launcher downloads the checkpoint from Hugging Face. The initial noise and the masked image's VAE sample use the [shared A100 tables](../chronoedit_14b/README.md#inference).
+
+Example input · [castle.jpg](../../../models/dreamshaper_8_inpainting/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/dreamshaper_8_inpainting/run.sh \
-    --image /outputs/source.jpg --prompt 'A castle carved from ice.' \
-    --seed 42 --output /outputs/dreamshaper_8_inpainting/castle.png
+  --image /workspace/tianyi/models/dreamshaper_8_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/dreamshaper_8_inpainting/castle.png
 ```
 
 ## Evaluation

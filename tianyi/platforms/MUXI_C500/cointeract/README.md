@@ -7,12 +7,15 @@ as A100. The shared demo settings generate 16 frames at 480 × 832 with eight
 steps, guidance 7.0 and seed 0 for the first clip.
 
 Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to the allocated card. Put the CSV and its referenced
-audio and images in `outputs/`. The CSV follows the
+set `MUXI_RENDER_DEVICE` to the allocated card. The CSV follows the
 [author demo format](https://github.com/luoxyhappy/CoInteract/tree/8858e65e93d68f59c1bbb384720e4ff250b1b978/examples/demos).
 
+Example input · [cointeract-example](../../../models/cointeract/cointeract-example/)
+
 ```bash
-tianyi/platforms/MUXI_C500/cointeract/run.sh --csv /outputs/demo.csv
+tianyi/platforms/MUXI_C500/cointeract/run.sh \
+  --csv /workspace/tianyi/models/cointeract/cointeract-example/demo.csv \
+  --data-dir /workspace/tianyi/models/cointeract/cointeract-example
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and save your input as `outputs/photo.jpg`. The launcher downloads [Qwen Image Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and the adapter weights from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads [Qwen Image Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) and the adapter weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_edit_2511_multiple_angles/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_2511_multiple_angles/run.sh \
-  --image /outputs/photo.jpg --prompt "Show the subject from the left side." \
+  --image /workspace/tianyi/models/qwen_edit_2511_multiple_angles/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/qwen_edit_2511_multiple_angles.png
 ```
 

@@ -4,10 +4,13 @@ This Wan2.2 image-to-video workflow animates a character sprite. It loads the au
 
 ## Inference
 
-Put the reference image in the output directory mounted by the launcher as `/outputs`.
+Example input · [avatar-sprite.png](../../../models/wan22_sprite_animation/avatar-sprite.png)
 
 ```bash
-bash tianyi/platforms/MLU_590/wan22_sprite_animation/run.sh --image /outputs/sprite.png --prompt "A side-view sprite swings a sword." --seed 42 --output /outputs/sprite.mp4
+bash tianyi/platforms/MLU_590/wan22_sprite_animation/run.sh \
+  --image /workspace/tianyi/models/wan22_sprite_animation/avatar-sprite.png \
+  --prompt 'A sprite performs a looping animation.' \
+  --seed 42 --output /outputs/sprite.mp4
 ```
 
 ## Evaluation

@@ -4,12 +4,13 @@
 
 ## Inference
 
-Save the input as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/flux2_klein_9b_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_9b_edit/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/klein.png
+  --image /workspace/tianyi/models/flux2_klein_9b_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/klein.png
 ```
 
 The MLU runs the BF16 pipeline and returns idle components to host memory. The [shared settings](../../../models/flux2_klein_9b_edit/config.json) produce a 1024 × 1024 image in four steps with guidance 1.0.

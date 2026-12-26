@@ -9,13 +9,14 @@ and saves it under `outputs/depth/`. The depth weights use the CC BY-NC 4.0 lice
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the allocated render node. Export `HF_TOKEN` with access
-to [FLUX.2 Klein Base 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3)
-and put a photo in `outputs/input.jpg`.
+`MUXI_RENDER_DEVICE` to the allocated render node. Export `HF_TOKEN` with access to [FLUX.2 Klein Base 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3).
+
+Example input · [castle.jpg](../../../models/klein_refcontrol_depth/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/klein_refcontrol_depth/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the lighting to sunset.' \
+  --image /workspace/tianyi/models/klein_refcontrol_depth/castle.jpg \
+  --prompt 'refcontrol, render the castle as a clay model.' \
   --seed 42 --output /outputs/edit.png
 ```
 

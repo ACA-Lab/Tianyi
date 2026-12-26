@@ -9,15 +9,17 @@ steps with CFG 0 and mu 1.15. The C500 launcher runs the
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and put the source photo in
-`outputs/source.jpg`. Accept the Krea 2 Turbo terms on Hugging Face and set
+Follow the [C500 setup](../README.md#setup). Accept the Krea 2 Turbo terms on Hugging Face and set
 `HF_TOKEN` to a read token for that account. The launcher downloads the
 [upstream code](https://github.com/Tanmaypatil123/Krea-2-controlnet)
 and weights on first use.
 
+Example input · [source.jpg](../../../models/krea2_depth_controlnet/source.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/krea2_depth_controlnet/run.sh \
-  --image /outputs/source.jpg --prompt "Render the scene as a hand-painted miniature." \
+  --image /workspace/tianyi/models/krea2_depth_controlnet/source.jpg \
+  --prompt 'Render the scene as a hand-painted miniature.' \
   --seed 42 --output /outputs/edited.png
 ```
 

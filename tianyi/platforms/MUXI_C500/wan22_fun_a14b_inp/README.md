@@ -9,10 +9,13 @@ sampler with 50 steps, guidance 6, TeaCache and VideoX-Fun writer.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 node.
 
+Example input · [bear.jpg](../../../models/wan22_fun_a14b_inp/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/wan22_fun_a14b_inp/run.sh \
-  --image /assets/bear.jpg --prompt 'a brown bear in the water' --seed 42 \
-  --output /outputs/bear.mp4
+bash tianyi/platforms/MUXI_C500/wan22_fun_a14b_inp/run.sh \
+  --image /workspace/tianyi/models/wan22_fun_a14b_inp/bear.jpg \
+  --prompt 'a brown bear in the water' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 The VBench I2V evaluation uses 15 fixed source images and prompts. Background

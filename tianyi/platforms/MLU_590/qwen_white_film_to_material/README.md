@@ -9,10 +9,13 @@ A100. [Weights and sampling settings](../../../models/qwen_white_film_to_materia
 The input is resized to fit within 768 × 768, preserving its aspect ratio.
 The model renders at 768 × 768 with true CFG 1.
 
+Example input · [mug.png](../../../models/qwen_white_film_to_material/mug.png)
+
 ```sh
 MLU_CARD=0 tianyi/platforms/MLU_590/qwen_white_film_to_material/run.sh \
-    --image /outputs/input.jpg --prompt 'Render the object in brushed brass.' \
-    --seed 42 --output /outputs/material.png
+  --image /workspace/tianyi/models/qwen_white_film_to_material/mug.png \
+  --prompt 'Render this mug in brushed brass.' \
+  --seed 42 --output /outputs/material.png
 ```
 
 The evaluation uses the 50 ImgEdit fixtures and the slow Judge processor.

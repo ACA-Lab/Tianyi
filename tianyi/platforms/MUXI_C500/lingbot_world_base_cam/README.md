@@ -9,11 +9,13 @@ with FSDP and Ulysses sequence parallelism across two C500 cards.
 
 Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference).
 Set `MUXI_RENDER_DEVICES` to the two assigned render nodes separated by a comma.
-Place the source image at `outputs/source.jpg`.
+
+Example input · [source.jpg](../../../models/lingbot_world_base_cam/source.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/lingbot_world_base_cam/run.sh \
-  --image /outputs/source.jpg --prompt "Rain falls on a quiet street" \
+  --image /workspace/tianyi/models/lingbot_world_base_cam/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/lingbot.mp4
 ```
 

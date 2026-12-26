@@ -6,11 +6,12 @@ SVD-XT animates a still image into 25 frames at 640 × 384. The A100 demo builds
 
 The launcher downloads the graph from Hugging Face and the [encoder, VAE and scheduler](https://modelscope.cn/models/stabilityai/stable-video-diffusion-img2vid-xt-1-1) from ModelScope. For a new shared `HF_HOME`, run `python3 -m scripts.build_mlu590_sincos` once on an A100 to prepare the noise tables.
 
-Place the input in `outputs/source.jpg` and run from the repository root.
+Example input · [bench.jpg](../../../models/stable_video_diffusion_xt_tensorrt/bench.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/stable_video_diffusion_xt_tensorrt/run.sh \
-    --image /outputs/source.jpg --seed 42 --output /outputs/svd.mp4
+  --image /workspace/tianyi/models/stable_video_diffusion_xt_tensorrt/bench.jpg \
+  --seed 42 --output /outputs/svd.mp4
 ```
 
 Euler sampling takes 25 steps. Guidance increases from 1 to 3 across the frames. The model uses 7 fps for conditioning and saves the MP4 at 10 fps.

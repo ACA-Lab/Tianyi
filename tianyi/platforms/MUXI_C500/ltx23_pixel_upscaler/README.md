@@ -7,12 +7,15 @@ the selected adapter, base checkpoint and Gemma text encoder from Hugging Face.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Put 17 numbered RGB PNGs
-in `outputs/frames`. Use 288 × 160 inputs for ×2 or 160 × 96 for ×4.
+`MUXI_RENDER_DEVICE` to the assigned render node. Use 288 × 160 inputs for ×2 or 160 × 96 for ×4.
+
+Example input · [upsample-frames](../../../models/ltx23_pixel_upscaler/upsample-frames/)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_pixel_upscaler/run.sh \
-  --scale 2 --guides /outputs/frames --seed 42 --output /outputs/upscaled.mp4
+  --scale 2 \
+  --guides /workspace/tianyi/models/ltx23_pixel_upscaler/upsample-frames --seed 42 \
+  --output /outputs/upscaled.mp4
 ```
 
 The [A100 workflow](../../../models/ltx23_pixel_upscaler/workflow.json)

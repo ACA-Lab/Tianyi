@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save a grayscale HED map with bright edges on a dark background as `outputs/hed.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+Example input · [soft-edges.png](../../../models/controlnet_sd15_softedge_coco25/soft-edges.png)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_sd15_softedge_coco25/run.sh \
-  --image /outputs/hed.png --prompt "a portrait of a golden retriever in a garden" \
+  --image /workspace/tianyi/models/controlnet_sd15_softedge_coco25/soft-edges.png \
+  --prompt 'A wooden bench in a sunny park.' \
   --seed 42 --output /outputs/controlnet_sd15_softedge_coco25/sample.png
 ```
 

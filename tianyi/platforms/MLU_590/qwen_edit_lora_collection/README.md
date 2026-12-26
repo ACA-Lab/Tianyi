@@ -6,11 +6,15 @@ The MLU590 runs the BF16 pipeline on one card.
 
 ## Inference
 
-Save an RGB image as `outputs/source.jpg` and run from the repository root. The launcher downloads the base and both adapters from Hugging Face.
+The launcher downloads the base and both adapters from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_edit_lora_collection/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_lora_collection/run.sh \
-    --image /outputs/source.jpg --prompt 'Transform into anime.' --seed 42 --output /outputs/anime.png
+  --image /workspace/tianyi/models/qwen_edit_lora_collection/castle.jpg \
+  --prompt 'Give the castle an anime background style.' \
+  --seed 42 --output /outputs/anime.png
 ```
 
 ## ImgEdit

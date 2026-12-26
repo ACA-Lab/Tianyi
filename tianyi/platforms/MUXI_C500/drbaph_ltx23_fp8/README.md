@@ -4,11 +4,14 @@
 
 ## Inference
 
-Use the shared C500 image and place a photo at `outputs/bear.jpg`. Run from the repository root. The first run downloads the [checkpoint, LoRA, upscaler and text encoder](../../../models/drbaph_ltx23_fp8/config.json) from Hugging Face.
+Use the shared C500 image. Run from the repository root. The first run downloads the [checkpoint, LoRA, upscaler and text encoder](../../../models/drbaph_ltx23_fp8/config.json) from Hugging Face.
+
+Example input · [bear.jpg](../../../models/drbaph_ltx23_fp8/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/drbaph_ltx23_fp8/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/drbaph_ltx23_fp8/bear.jpg \
+  --prompt 'a bear in the water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

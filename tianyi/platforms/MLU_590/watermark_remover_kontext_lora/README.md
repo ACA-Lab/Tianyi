@@ -7,14 +7,17 @@ Kontext adjusts the output to fit a limit of 1,048,576 pixels.
 
 ## Inference
 
-Place an image in `outputs/input.jpg` and run from the repository root.
 The launcher downloads the [base model](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the LoRA from Hugging Face. It adds the author's instruction
 from [config.json](../../../models/watermark_remover_kontext_lora/config.json) to your prompt.
 
+Example input · [castle.jpg](../../../models/watermark_remover_kontext_lora/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/watermark_remover_kontext_lora/run.sh \
-    --image /outputs/input.jpg --prompt 'Keep the grain of the wood.' --seed 42 --output /outputs/wood.png
+  --image /workspace/tianyi/models/watermark_remover_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/wood.png
 ```
 
 ## ImgEdit

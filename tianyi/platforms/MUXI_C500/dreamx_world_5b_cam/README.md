@@ -6,11 +6,14 @@
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the DreamX transformer from Hugging Face and the [Wan 2.2 components](https://modelscope.cn/models/Wan-AI/Wan2.2-TI2V-5B) from ModelScope.
 
-Place the starting image at `outputs/coast.jpg`. The pipeline uses 20 FlowMatch steps and guidance 3.0 to generate 33 frames at 640 × 352 and 16 fps.
+The pipeline uses 20 FlowMatch steps and guidance 3.0 to generate 33 frames at 640 × 352 and 16 fps.
+
+Example input · [source.jpg](../../../models/dreamx_world_5b_cam/source.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/dreamx_world_5b_cam/run.sh \
-  --image /outputs/coast.jpg --prompt "Waves break along a rocky coast" \
+  --image /workspace/tianyi/models/dreamx_world_5b_cam/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/coast.mp4
 ```
 

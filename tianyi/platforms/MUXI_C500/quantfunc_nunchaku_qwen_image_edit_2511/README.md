@@ -8,15 +8,16 @@ processor input on CPU with bicubic antialiasing.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to one assigned render node and save your image as
-`outputs/source.jpg`. The first run downloads both checkpoints. The
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to one assigned render node. The first run downloads both checkpoints. The
 [A100 configuration](../../../models/quantfunc_nunchaku_qwen_image_edit_2511/config.json)
 uses 40 steps, true CFG 4, guidance 1 and a single space as the negative prompt.
 
+Example input · [castle.jpg](../../../models/quantfunc_nunchaku_qwen_image_edit_2511/castle.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/quantfunc_nunchaku_qwen_image_edit_2511/run.sh \
-  --image /outputs/source.jpg --prompt 'Turn the scene into a watercolor painting.' \
+  --image /workspace/tianyi/models/quantfunc_nunchaku_qwen_image_edit_2511/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

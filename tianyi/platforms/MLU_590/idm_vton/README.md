@@ -2,12 +2,18 @@
 
 IDM-VTON transfers a reference garment onto a person using a clothing mask and a DensePose condition. The author pipeline runs on one MLU590 in FP16 at 768 × 1024 with 30 DDPM steps and guidance 2.0. [Author code and license](https://github.com/yisol/IDM-VTON/tree/0d5f3ec2d737487a9bb24e4100936ad254780383) · [Checkpoint](https://huggingface.co/yisol/IDM-VTON/tree/585a32e74aee241cbc0d0cc3ab21392ca58c916a)
 
-Use the shared `tianyi:mlu590-comfyui` image built from `dockerfiles/Dockerfile_MLU590`. Place the person, garment, mask and DensePose files under `outputs/` and pass them in that order.
+Use the shared `tianyi:mlu590-comfyui` image built from `dockerfiles/Dockerfile_MLU590`.
+
+Example inputs · [avatar-person.jpg](../../../models/idm_vton/avatar-person.jpg) · [example-shirt.png](../../../models/idm_vton/example-shirt.png) · [avatar-garment-mask.png](../../../models/idm_vton/avatar-garment-mask.png) · [avatar-densepose.jpg](../../../models/idm_vton/avatar-densepose.jpg)
 
 ```sh
 tianyi/platforms/MLU_590/idm_vton/run.sh \
-  --image /outputs/person.jpg /outputs/shirt.jpg /outputs/mask.png /outputs/densepose.jpg \
-  --prompt "Short Sleeve Round Neck T-shirts" --output /outputs/tryon.png
+  --image /workspace/tianyi/models/idm_vton/avatar-person.jpg \
+          /workspace/tianyi/models/idm_vton/example-shirt.png \
+          /workspace/tianyi/models/idm_vton/avatar-garment-mask.png \
+          /workspace/tianyi/models/idm_vton/avatar-densepose.jpg \
+  --prompt 'Short Sleeve Round Neck T-shirts' \
+  --output /outputs/tryon.png
 ```
 
 ```sh

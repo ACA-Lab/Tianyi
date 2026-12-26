@@ -4,11 +4,14 @@
 
 ## Inference
 
-Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared image and select a card. Place a 512 × 512 normal map at `outputs/normals.png`. The first run downloads the base model from ModelScope and the ControlNet weights from Hugging Face.
+Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared image and select a card. The first run downloads the base model from ModelScope and the ControlNet weights from Hugging Face.
+
+Example input · [normals.png](../../../models/flux_surface_normals_controlnet/normals.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux_surface_normals_controlnet/run.sh \
-  --image /outputs/normals.png --prompt "a photo of two giraffes" \
+  --image /workspace/tianyi/models/flux_surface_normals_controlnet/normals.png \
+  --prompt 'A ceramic mug' \
   --seed 42 --output /outputs/giraffes.png
 ```
 

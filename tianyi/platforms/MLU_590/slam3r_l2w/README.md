@@ -7,10 +7,13 @@ stages run on one MLU590 in FP32 with TF32 matrix multiplication enabled.
 
 ## Inference
 
-Place the two images in `outputs/` and run this command from the repository root.
+Example inputs · [kitchen-00.jpg](../../../models/slam3r_l2w/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/slam3r_l2w/kitchen-08.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/slam3r_l2w/run.sh --first /outputs/first.png --second /outputs/second.png --output /outputs/world.npz
+bash tianyi/platforms/MLU_590/slam3r_l2w/run.sh \
+  --first /workspace/tianyi/models/slam3r_l2w/kitchen-00.jpg \
+  --second /workspace/tianyi/models/slam3r_l2w/kitchen-08.jpg \
+  --output /outputs/world.npz
 ```
 
 The launcher downloads the [Image-to-Points](https://huggingface.co/siyan824/slam3r_i2p/tree/cc168f3855052a207a579cc6f421b110cd75db7e)

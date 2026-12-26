@@ -9,12 +9,16 @@ same CPU provider as the recorded A100 run.
 
 Build the shared image and pass the person, mask and garment in that order.
 
+Example inputs · [avatar.png](../../../models/kontext_tryon/avatar.png) · [example-shirt.png](../../../models/kontext_tryon/example-shirt.png) · [avatar-garment-mask.png](../../../models/kontext_tryon/avatar-garment-mask.png)
+
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/kontext_tryon/run.sh \
-    --image /outputs/person.jpg /outputs/mask.png /outputs/garment.jpg \
-    --prompt "Put the supplied garment onto the person using the provided agnostic mask." \
-    --output /outputs/tryon.png
+  --image /workspace/tianyi/models/kontext_tryon/avatar.png \
+          /workspace/tianyi/models/kontext_tryon/avatar-garment-mask.png \
+          /workspace/tianyi/models/kontext_tryon/example-shirt.png \
+  --prompt 'Put the supplied garment onto the person using the provided agnostic mask.' \
+  --output /outputs/tryon.png
 ```
 
 Evaluation downloads the same 50 unpaired VITON-HD test cases as A100 and runs

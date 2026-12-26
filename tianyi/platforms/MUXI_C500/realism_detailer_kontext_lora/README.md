@@ -6,12 +6,15 @@ The Realism Detailer LoRA brings out skin texture and fine detail in portraits.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/fal/Realism-Detailer-Kontext-Dev-LoRA) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/realism_detailer_kontext_lora/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/realism_detailer_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Bring out the freckles and keep the soft window light.' \
+  --image /workspace/tianyi/models/realism_detailer_kontext_lora/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
   --seed 42 --output /outputs/result.png
 ```
 

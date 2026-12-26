@@ -8,15 +8,17 @@ an 8 fps H.264 video.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and put a reference image at `outputs/reference.jpg`. The runner downloads
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The runner downloads
 the scaled FP8 base and LoRA from Hugging Face. The CPU unpacks FP8 weights
 to FP16. The MLU caches up to 28 GiB of these weights during denoising and
 releases the cache after each clip.
 
+Example input · [bear.jpg](../../../models/remade_crush/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/remade_crush/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/remade_crush/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/crush.mp4
 ```
 

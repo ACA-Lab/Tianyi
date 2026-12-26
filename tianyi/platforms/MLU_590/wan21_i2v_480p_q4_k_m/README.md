@@ -4,12 +4,14 @@ This Wan2.1 release uses a Q4_K_M GGUF checkpoint to animate a reference image w
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/wan21_i2v_480p_q4_k_m/reference.jpg`. The runner generates an 832 × 480 MP4 with 49 frames at 16 fps.
+The runner generates an 832 × 480 MP4 with 49 frames at 16 fps.
+
+Example input · [bear.jpg](../../../models/wan21_i2v_480p_q4_k_m/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_i2v_480p_q4_k_m/run.sh \
-  --image /outputs/wan21_i2v_480p_q4_k_m/reference.jpg \
-  --prompt 'A brown bear walks through a stream.' \
+  --image /workspace/tianyi/models/wan21_i2v_480p_q4_k_m/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21_i2v_480p_q4_k_m/sample.mp4
 ```
 

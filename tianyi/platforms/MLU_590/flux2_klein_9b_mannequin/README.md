@@ -4,11 +4,14 @@ Mannequin is a rank-32 image-editing adapter for FLUX.2 Klein 9B. The workflow u
 
 ## Inference
 
-Run from the repository root. Accept access to the base model on Hugging Face and set `HF_TOKEN` for the download. Place the input at `outputs/reference.png`. The command writes the edit to `outputs/mannequin.png`.
+Run from the repository root. Accept access to the base model on Hugging Face and set `HF_TOKEN` for the download. The command writes the edit to `outputs/mannequin.png`.
+
+Example input · [portrait.jpg](../../../models/flux2_klein_9b_mannequin/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/flux2_klein_9b_mannequin/run.sh \
-  --image /outputs/reference.png --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --image /workspace/tianyi/models/flux2_klein_9b_mannequin/portrait.jpg \
+  --prompt 'Change the background to a garden.' \
   --seed 42 --output /outputs/mannequin.png
 ```
 

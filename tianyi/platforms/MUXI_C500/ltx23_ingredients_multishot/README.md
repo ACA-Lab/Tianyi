@@ -12,15 +12,17 @@ The first Gemma layer uses the A100 reciprocal square root table for the
 positive prompt. Follow the [AiM export instructions](../aim_base/README.md#inference)
 and copy just `aim-rsqrt.npy` to `outputs/` on the C500 host.
 
-Place a reference sheet at `outputs/reference.jpg` and set `MUXI_RENDER_DEVICE`
-to the allocated render node. The runner downloads the [model weights](../../../models/ltx23_ingredients_multishot/config.json)
+Set `MUXI_RENDER_DEVICE` to the allocated render node. The runner downloads the [model weights](../../../models/ltx23_ingredients_multishot/config.json)
 from Hugging Face.
+
+Example input · [reference.jpg](../../../models/ltx23_ingredients_multishot/reference.jpg)
 
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/ltx23_ingredients_multishot/run.sh \
-  --image /outputs/reference.jpg --seed 1154 \
-  --prompt "A close shot of the hiker, then cut to a wide shot of the valley." \
+  --image /workspace/tianyi/models/ltx23_ingredients_multishot/reference.jpg \
+  --seed 1154 \
+  --prompt 'A close-up of a brown bear holding a fish, then cut to a wide shot of the river.' \
   --output /outputs/multishot.mp4
 ```
 

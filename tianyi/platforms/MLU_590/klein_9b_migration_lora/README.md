@@ -7,9 +7,12 @@ adapter weight is 0.8. A single MLU590 loads the BF16 pipeline and renders
 Accept the base model's Hugging Face license before downloading the weights.
 [Base and adapter revisions](../../../models/klein_9b_migration_lora/README.md)
 
+Example input · [castle.jpg](../../../models/klein_9b_migration_lora/castle.jpg)
+
 ```bash
 MLU_CARD=0 tianyi/platforms/MLU_590/klein_9b_migration_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Render the scene as a pencil drawing.' \
+  --image /workspace/tianyi/models/klein_9b_migration_lora/castle.jpg \
+  --prompt 'Turn the castle into a pencil drawing.' \
   --seed 42 --output /outputs/edited.png
 ```
 

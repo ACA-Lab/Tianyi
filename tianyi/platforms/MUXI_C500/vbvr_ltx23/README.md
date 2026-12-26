@@ -5,11 +5,13 @@ using the VBVR LoRA on DiffSynth LTX 2.3. The shared workflow conditions frame
 zero on the image, samples in BF16 for 40 steps at CFG 3, and exports 33 frames
 at 576 × 320 and 16 fps.
 
-With the shared C500 image and an allocated render node, place a reference
-image in `outputs/` and run from the repository root.
+Select a render node and use the shared C500 image.
+
+Example input · [bear.jpg](../../../models/vbvr_ltx23/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/vbvr_ltx23/run.sh --image /outputs/bear.jpg \
+tianyi/platforms/MUXI_C500/vbvr_ltx23/run.sh \
+  --image /workspace/tianyi/models/vbvr_ltx23/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/vbvr-ltx23.mp4
 ```

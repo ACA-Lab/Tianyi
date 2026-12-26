@@ -4,11 +4,12 @@ OmniConsistency uses an image-conditioning adapter on FLUX.1-dev. This entry app
 
 ## Inference
 
-Place a source image in `outputs/reference.png` and run from the repository root.
+Example input · [castle.jpg](../../../models/omniconsistency/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/omniconsistency/run.sh \
-  --image /outputs/reference.png --prompt 'Paint the scene in oils with visible brushstrokes.' \
+  --image /workspace/tianyi/models/omniconsistency/castle.jpg \
+  --prompt 'Paint the scene in oils with visible brushstrokes' \
   --seed 42 --output /outputs/painting.png
 ```
 

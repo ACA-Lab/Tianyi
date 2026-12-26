@@ -12,14 +12,16 @@ and set `HF_TOKEN` for an account with access. The first run downloads the
 base and [LoRA](https://huggingface.co/WarmBloodAban/Flux2_Klein_Anything_to_Real_Characters/tree/5c522b0ff574a0276e20f9d7b62dcf683fbbba1b)
 at the revisions in the [A100 configuration](../../../models/klein_real_characters/config.json).
 
-Place a character illustration at `outputs/character.png` and run from
-the repository root. The pipeline takes the full RGB image and produces
+The pipeline takes the full RGB image and produces
 a 512 × 512 edit.
+
+Example input · [avatar.png](../../../models/klein_real_characters/avatar.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/klein_real_characters/run.sh \
-    --image /outputs/character.png --prompt 'Turn this illustration into a realistic portrait.' \
-    --seed 42 --output /outputs/klein_real_characters/portrait.png
+  --image /workspace/tianyi/models/klein_real_characters/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
+  --seed 42 --output /outputs/klein_real_characters/portrait.png
 ```
 
 ## Evaluation

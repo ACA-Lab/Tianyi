@@ -4,12 +4,15 @@ This Qwen Image Edit 2511 adapter transfers the color grading of a reference ont
 
 ## Inference
 
-Put both images in `outputs/` and run from the repository root with the shared MLU590 image. Pass the content image first and the color reference second. The first run downloads the weights from Hugging Face.
+Pass the content image first and the color reference second. The first run downloads the weights from Hugging Face.
+
+Example inputs · [castle.jpg](../../../models/qwen_2511_color_grade_transfer/castle.jpg) · [warm-studio.jpg](../../../models/qwen_2511_color_grade_transfer/warm-studio.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_2511_color_grade_transfer/run.sh \
-  --image /outputs/content.png /outputs/reference.png \
-  --prompt 'Transfer ONLY the color grading from Image 2 onto Image 1' \
+  --image /workspace/tianyi/models/qwen_2511_color_grade_transfer/castle.jpg \
+          /workspace/tianyi/models/qwen_2511_color_grade_transfer/warm-studio.jpg \
+  --prompt 'Transfer only the color grading from image 2 to image 1.' \
   --seed 42 --output /outputs/qwen_2511_color_grade_transfer/sample.png
 ```
 

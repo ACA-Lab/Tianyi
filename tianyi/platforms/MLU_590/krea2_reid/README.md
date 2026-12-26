@@ -6,12 +6,15 @@ Krea 2 ReID edits a reference image while preserving the subject's identity. The
 
 ## Inference
 
-The runner downloads the pinned weights from ModelScope and Hugging Face. Place the reference image in the output directory, which defaults to `outputs/`.
+The runner downloads the pinned weights from ModelScope and Hugging Face.
+
+Example input · [portrait.jpg](../../../models/krea2_reid/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/krea2_reid/run.sh \
-    --image /outputs/reference.jpg --prompt 'Give the subject a red jacket.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/krea2_reid/portrait.jpg \
+  --prompt 'Give the subject a blue jacket.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

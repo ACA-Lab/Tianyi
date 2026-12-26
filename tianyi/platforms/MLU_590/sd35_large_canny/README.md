@@ -4,10 +4,15 @@
 
 ## Inference
 
-Accept both model licenses on Hugging Face and set `HF_TOKEN`. Place a photo in `outputs/reference.jpg`. The first run downloads the weights and tokenizers.
+Accept both model licenses on Hugging Face and set `HF_TOKEN`. The first run downloads the weights and tokenizers.
+
+Example input · [bench.jpg](../../../models/sd35_large_canny/bench.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/sd35_large_canny/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/sd35_large_canny/run.sh \
+  --image /workspace/tianyi/models/sd35_large_canny/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## GenEval

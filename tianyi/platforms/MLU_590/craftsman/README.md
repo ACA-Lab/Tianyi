@@ -4,10 +4,14 @@
 
 ## Inference
 
-Place the image at `outputs/mug.png`. The first run downloads the [checkpoint and configuration](https://huggingface.co/craftsman3d/craftsman/tree/df4ddf7544cc2e75c5d24cb8605d8e91f0fa4abc) and the CLIP and DINOv2 configuration files from Hugging Face. The OBJ mesh is written to `outputs/mug.obj`.
+The first run downloads the [checkpoint and configuration](https://huggingface.co/craftsman3d/craftsman/tree/df4ddf7544cc2e75c5d24cb8605d8e91f0fa4abc) and the CLIP and DINOv2 configuration files from Hugging Face. The OBJ mesh is written to `outputs/mug.obj`.
+
+Example input · [mug.png](../../../models/craftsman/mug.png)
 
 ```bash
-bash tianyi/platforms/MLU_590/craftsman/run.sh --image /outputs/mug.png --output /outputs/mug.obj --seed 417
+bash tianyi/platforms/MLU_590/craftsman/run.sh \
+  --image /workspace/tianyi/models/craftsman/mug.png --output /outputs/mug.obj \
+  --seed 417
 ```
 
 ## GSO

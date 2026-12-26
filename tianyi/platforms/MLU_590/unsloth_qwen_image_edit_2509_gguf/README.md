@@ -4,11 +4,13 @@
 
 ## Inference
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/unsloth_qwen_image_edit_2509_gguf/castle.jpg)
 
 ```bash
-tianyi/platforms/MLU_590/unsloth_qwen_image_edit_2509_gguf/run.sh --image /outputs/source.jpg \
-    --prompt "Turn the scene into a clay model." --seed 42 --output /outputs/edited.png
+tianyi/platforms/MLU_590/unsloth_qwen_image_edit_2509_gguf/run.sh \
+  --image /workspace/tianyi/models/unsloth_qwen_image_edit_2509_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

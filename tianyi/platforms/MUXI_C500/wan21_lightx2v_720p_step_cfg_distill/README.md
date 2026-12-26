@@ -7,13 +7,15 @@ refers to the base checkpoint. The frozen evaluation uses nine frames
 at 8 fps and a 163,840-pixel area limit.
 [Adapter](https://huggingface.co/lightx2v/Wan2.1-I2V-14B-720P-StepDistill-CfgDistill-Lightx2v/tree/6a9f4d0873db54e8d54912abb473ec983383221b) · [Quantized base](https://huggingface.co/city96/Wan2.1-I2V-14B-720P-gguf/tree/ea36d5421cc5f5c57e50067a432a8b2c16dd0dae)
 
-Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` and place the reference in `outputs/`. The
+Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE`. The
 launcher downloads the pinned weights from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan21_lightx2v_720p_step_cfg_distill/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/wan21_lightx2v_720p_step_cfg_distill/run.sh \
-  --image /outputs/reference.jpg --prompt 'A sea turtle swims over a reef' \
+  --image /workspace/tianyi/models/wan21_lightx2v_720p_step_cfg_distill/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/turtle.mkv
 ```
 

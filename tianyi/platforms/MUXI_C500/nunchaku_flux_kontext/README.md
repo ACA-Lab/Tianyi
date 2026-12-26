@@ -8,12 +8,15 @@ The pipeline chooses the output dimensions from the RGB source image.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads the transformer from Hugging Face
+The first run downloads the transformer from Hugging Face
 and the [Kontext base](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev) from ModelScope.
+
+Example input · [castle.jpg](../../../models/nunchaku_flux_kontext/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/nunchaku_flux_kontext/run.sh \
-  --image /outputs/input.jpg --prompt 'Change the cloudy sky to a bright sunset.' \
+  --image /workspace/tianyi/models/nunchaku_flux_kontext/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

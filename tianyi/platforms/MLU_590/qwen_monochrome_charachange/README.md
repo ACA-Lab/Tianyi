@@ -4,12 +4,15 @@ This Qwen Image Edit adapter replaces the character in a source image using a se
 
 ## Inference
 
-Place `source.png` and `reference.png` in `outputs/`. The launcher downloads the base model and `rch2_004` adapter from Hugging Face and writes a 768 × 768 result to `outputs/replacement.png`.
+The launcher downloads the base model and `rch2_004` adapter from Hugging Face and writes a 768 × 768 result to `outputs/replacement.png`.
+
+Example inputs · [avatar.png](../../../models/qwen_monochrome_charachange/avatar.png) · [mannequin.png](../../../models/qwen_monochrome_charachange/mannequin.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_monochrome_charachange/run.sh \
-  --image /outputs/source.png /outputs/reference.png \
-  --prompt 'Replace the character in the first image with the character in the second.' \
+  --image /workspace/tianyi/models/qwen_monochrome_charachange/avatar.png \
+          /workspace/tianyi/models/qwen_monochrome_charachange/mannequin.png \
+  --prompt 'Replace the character in the first image with the one in the second image.' \
   --seed 42 --output /outputs/replacement.png
 ```
 

@@ -4,18 +4,18 @@
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and run from the repository root. The first command downloads the VBench inputs. Inference downloads the weights pinned in [config.json](../../../models/wan22_general_i2v_lora/config.json) from Hugging Face.
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and run from the repository root. Inference downloads the weights pinned in [config.json](../../../models/wan22_general_i2v_lora/config.json) from Hugging Face.
+
+Example input · [bear.jpg](../../../models/wan22_general_i2v_lora/bear.jpg)
 
 ```bash
-bash scripts/run_mlu590.sh --vbench -m evaluation.vbench_i2v._dataset
 bash tianyi/platforms/MLU_590/wan22_general_i2v_lora/run.sh \
-    --image '/outputs/inputs/a brown bear in the water with a fish in its mouth.jpg' \
-    --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/wan22_general_i2v_lora/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
-The square input gives a 624 × 624 clip with 17 frames at 16 fps. LightX2V fits the image to the 480 × 832 pixel budget and keeps its aspect ratio.
-
+The example generates 17 frames at 16 fps. LightX2V fits the image to the 480 × 832 pixel budget and keeps its aspect ratio.
 ## Evaluation
 
 [VBench I2V](../../../../evaluation/vbench_i2v/README.md#mlu590) uses 15 images and seeds 42–56. Both platforms use the original benchmark prompts without adding the adapter trigger.

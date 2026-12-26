@@ -9,13 +9,14 @@ beta schedule and guidance 3.5.
 ## Inference
 
 Accept the [FLUX.1-dev license](https://huggingface.co/black-forest-labs/FLUX.1-dev)
-and export `HF_TOKEN` with access to the weights. Set `MUXI_RENDER_DEVICE`
-for the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-place a reference photo at `outputs/reference.jpg`.
+and export `HF_TOKEN` with access to the weights. Set `MUXI_RENDER_DEVICE` for the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500).
+
+Example input · [bench.jpg](../../../models/flex_1_alpha_redux/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flex_1_alpha_redux/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/flex_1_alpha_redux/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

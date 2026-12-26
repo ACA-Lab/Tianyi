@@ -6,15 +6,13 @@ with BF16 compute, 40 UniPC steps, guidance 5 and flow shift 5. The same
 pose video drives both conditioning branches at 480 × 832 and 16 fps.
 
 Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the
-allocated render node. Place the reference image and pose video in
-`outputs/`, then save this request as `outputs/request.jsonl`.
+allocated render node.
 
-```json
-{"image":"/outputs/reference.png","pose":"/outputs/pose.mp4","prompt":"A person performs a dance","frames":81,"seed":42,"output":"/outputs/dance.mp4"}
-```
+Example inputs · [sample-request.jsonl](../../../models/steadydancer_gguf/sample-request.jsonl) · [full-person.jpg](../../../models/steadydancer_gguf/full-person.jpg) · [dancer-pose.mp4](../../../models/steadydancer_gguf/dancer-pose.mp4)
 
 ```sh
-tianyi/platforms/MUXI_C500/steadydancer_gguf/run.sh --requests /outputs/request.jsonl
+tianyi/platforms/MUXI_C500/steadydancer_gguf/run.sh \
+  --requests /workspace/tianyi/models/steadydancer_gguf/sample-request.jsonl
 ```
 
 The [X-Dance evaluation][evaluation] uses the same 15 pairs and seeds as

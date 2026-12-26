@@ -13,10 +13,16 @@ from Hugging Face. Supply the person, garment, mask and DensePose images
 in that order. Use a 768 × 1024 garment image and a DensePose image of the
 same size. Describe the garment in the prompt.
 
+Example inputs · [avatar-person.jpg](../../../models/idm_vton/avatar-person.jpg) · [example-shirt.png](../../../models/idm_vton/example-shirt.png) · [avatar-garment-mask.png](../../../models/idm_vton/avatar-garment-mask.png) · [avatar-densepose.jpg](../../../models/idm_vton/avatar-densepose.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/idm_vton/run.sh \
-  --image /assets/person.jpg /assets/shirt.jpg /assets/mask.png /assets/densepose.jpg \
-  --prompt "Short Sleeve Round Neck T-shirts" --seed 42 --output /outputs/tryon.png
+bash tianyi/platforms/MUXI_C500/idm_vton/run.sh \
+  --image /workspace/tianyi/models/idm_vton/avatar-person.jpg \
+          /workspace/tianyi/models/idm_vton/example-shirt.png \
+          /workspace/tianyi/models/idm_vton/avatar-garment-mask.png \
+          /workspace/tianyi/models/idm_vton/avatar-densepose.jpg \
+  --prompt 'Short Sleeve Round Neck T-shirts' \
+  --seed 42 --output /outputs/tryon.png
 ```
 
 The [shared A100 pipeline](../../../models/idm_vton/infer.py) uses FP16

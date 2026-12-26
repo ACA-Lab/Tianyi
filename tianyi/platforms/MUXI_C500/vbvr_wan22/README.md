@@ -7,13 +7,14 @@ and keeps the same 50 UniPC steps and guidance scale of 5.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to one allocated render node and put the image in
-`outputs/`. The first run downloads [VBVR-Wan2.2](https://huggingface.co/Video-Reason/VBVR-Wan2.2).
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to one allocated render node. The first run downloads [VBVR-Wan2.2](https://huggingface.co/Video-Reason/VBVR-Wan2.2).
+
+Example input · [bear.jpg](../../../models/vbvr_wan22/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vbvr_wan22/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/vbvr_wan22/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/vbvr.mp4
 ```
 

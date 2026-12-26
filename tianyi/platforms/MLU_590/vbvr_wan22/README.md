@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place a square input image at `outputs/bear.jpg`. From the repository root, run the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) with the following command. The first run downloads the weights from Hugging Face.
+From the repository root, run the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) with the following command. The first run downloads the weights from Hugging Face.
+
+Example input · [bear.jpg](../../../models/vbvr_wan22/bear.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/vbvr_wan22/run.sh --image /outputs/bear.jpg \
-    --prompt "a brown bear in the water with a fish in its mouth" \
-    --seed 42 --output /outputs/vbvr.mp4
+bash tianyi/platforms/MLU_590/vbvr_wan22/run.sh \
+  --image /workspace/tianyi/models/vbvr_wan22/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/vbvr.mp4
 ```
 
 The pipeline runs 50 UniPC steps at 1024 × 1024 with guidance 5. It moves each model to the MLU when needed. The CPU generates the initial noise and solves the 2 × 2 UniPC coefficient systems in FP32.

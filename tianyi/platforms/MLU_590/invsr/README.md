@@ -4,11 +4,14 @@ InvSR restores images at 4× resolution using a learned noise predictor and Stab
 
 ## Inference
 
-Put the input image in `outputs/` and run from the repository root with the shared MLU590 image. Both checkpoints are downloaded on the first run.
+Both checkpoints are downloaded on the first run.
+
+Example input · [bench-128.png](../../../models/invsr/bench-128.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/invsr/run.sh \
-  --image /outputs/input.png --output /outputs/invsr/restored.png --seed 42
+  --image /workspace/tianyi/models/invsr/bench-128.png \
+  --output /outputs/invsr/restored.png --seed 42
 ```
 
 ## Evaluation

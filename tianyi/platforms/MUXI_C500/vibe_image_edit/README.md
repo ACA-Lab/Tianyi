@@ -4,11 +4,14 @@
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root and select your card. Save a photograph as `outputs/park.jpg`. The first run downloads the [VIBE weights](https://huggingface.co/iitolstykh/VIBE-Image-Edit).
+[Build the shared image](../README.md#setup) from the repository root and select your card. The first run downloads the [VIBE weights](https://huggingface.co/iitolstykh/VIBE-Image-Edit).
+
+Example input · [castle.jpg](../../../models/vibe_image_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/vibe_image_edit/run.sh \
-  --image /outputs/park.jpg --prompt 'Cover the grass with fresh snow.' \
+  --image /workspace/tianyi/models/vibe_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/winter.png
 ```
 

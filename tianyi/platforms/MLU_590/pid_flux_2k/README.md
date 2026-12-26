@@ -4,11 +4,14 @@ NVIDIA's four-step PiD decoder enlarges a low-resolution image by 4× using a ca
 
 ## Inference
 
-Place the images and a JSONL manifest in `outputs/`. Each manifest row lists the image path relative to the manifest and a caption, for example `{"image": "photo.png", "prompt": "A detailed natural photograph."}`.
+Each row gives the image path relative to the manifest and a caption.
+
+Example inputs · [sample-request.jsonl](../../../models/pid_flux_2k/sample-request.jsonl) · [bench-low-res.jpg](../../../models/pid_flux_2k/bench-low-res.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/pid_flux_2k/run.sh \
-  --manifest /outputs/inputs.jsonl --output-dir /outputs/restored
+  --manifest /workspace/tianyi/models/pid_flux_2k/sample-request.jsonl \
+  --output-dir /outputs/restored
 ```
 
 The command prints the directory containing the upscaled PNGs.

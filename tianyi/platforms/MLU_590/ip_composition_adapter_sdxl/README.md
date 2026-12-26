@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place a reference photo in `outputs/reference.jpg`. The launcher downloads SDXL 1.0 from ModelScope and the adapter and [CLIP-H encoder](https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729/models/image_encoder) from Hugging Face.
+The launcher downloads SDXL 1.0 from ModelScope and the adapter and [CLIP-H encoder](https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729/models/image_encoder) from Hugging Face.
+
+Example input · [bench.jpg](../../../models/ip_composition_adapter_sdxl/bench.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/ip_composition_adapter_sdxl/run.sh --image /outputs/reference.jpg \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/ip_composition_adapter_sdxl/run.sh \
+  --image /workspace/tianyi/models/ip_composition_adapter_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation

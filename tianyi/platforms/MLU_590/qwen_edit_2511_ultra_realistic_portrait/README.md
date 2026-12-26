@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save a portrait as `outputs/portrait.jpg`. The [A100 entry](../../../models/qwen_edit_2511_ultra_realistic_portrait/infer.py) resizes the RGB image to 512 × 512 and adds `ultra-realistic portrait` before your instruction. Both platforms use 16 steps and true CFG 4. On MLU590 the VAE adds the bias after each 3D convolution to match A100 rounding.
+The [A100 entry](../../../models/qwen_edit_2511_ultra_realistic_portrait/infer.py) resizes the RGB image to 512 × 512 and adds `ultra-realistic portrait` before your instruction. Both platforms use 16 steps and true CFG 4. On MLU590 the VAE adds the bias after each 3D convolution to match A100 rounding.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_2511_ultra_realistic_portrait/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_ultra_realistic_portrait/run.sh \
-    --image /outputs/portrait.jpg --prompt 'Change the background to a garden.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_edit_2511_ultra_realistic_portrait/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

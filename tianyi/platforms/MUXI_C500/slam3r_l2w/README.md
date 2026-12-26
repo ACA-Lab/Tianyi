@@ -4,10 +4,15 @@ SLAM3R generates local point maps with Image-to-Points, then registers them to t
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place the images in the host's `outputs` directory. The first run downloads both checkpoints from Hugging Face.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads both checkpoints from Hugging Face.
+
+Example inputs · [kitchen-00.jpg](../../../models/slam3r_l2w/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/slam3r_l2w/kitchen-08.jpg)
 
 ```sh
-bash tianyi/platforms/MUXI_C500/slam3r_l2w/run.sh --first /outputs/first.png --second /outputs/second.png --output /outputs/world.npz
+bash tianyi/platforms/MUXI_C500/slam3r_l2w/run.sh \
+  --first /workspace/tianyi/models/slam3r_l2w/kitchen-00.jpg \
+  --second /workspace/tianyi/models/slam3r_l2w/kitchen-08.jpg \
+  --output /outputs/world.npz
 ```
 
 ## Evaluation

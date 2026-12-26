@@ -9,12 +9,14 @@ and image scale 1.
 ## Inference
 
 Use the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to the allocated render node. Place the two photos
-in `outputs/` and pass the person first, followed by the garment.
+set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example inputs · [avatar.png](../../../models/imagdressing/avatar.png) · [example-shirt.png](../../../models/imagdressing/example-shirt.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/imagdressing/run.sh \
-  --image /outputs/person.jpg /outputs/garment.jpg \
+  --image /workspace/tianyi/models/imagdressing/avatar.png \
+          /workspace/tianyi/models/imagdressing/example-shirt.png \
   --seed 42 --output /outputs/dressed.png
 ```
 

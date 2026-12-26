@@ -4,9 +4,12 @@ APISR is an anime super-resolution model. This FP32 export takes a 64 × 64 RGB 
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [bench-64.png](../../../models/apisr_grl_gan_x4_onnx/bench-64.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/apisr_grl_gan_x4_onnx/run.sh \
-  --image /outputs/input64.png --output /outputs/apisr.png
+  --image /workspace/tianyi/models/apisr_grl_gan_x4_onnx/bench-64.png \
+  --output /outputs/apisr.png
 ```
 
 The [Set14 benchmark](../../../../evaluation/set14_center_sr/README.md) evaluates 14 center patches. Mean luminance PSNR was 20.2402 dB on C500 and 20.2405 dB on A100.

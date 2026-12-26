@@ -4,12 +4,14 @@ Fantasy Landscapes is a Wan2.1 LoRA for animating landscapes. The A100 workflow 
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_fantasy_landscapes/landscape.jpg`. The command writes a 384 × 384 MP4 with 9 frames at 8 fps.
+The command writes a 384 × 384 MP4 with 9 frames at 8 fps.
+
+Example input · [landscape.jpg](../../../models/remade_fantasy_landscapes/landscape.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_fantasy_landscapes/run.sh \
-  --image /outputs/remade_fantasy_landscapes/landscape.jpg \
-  --prompt 'A river winds through a valley beneath floating islands.' \
+  --image /workspace/tianyi/models/remade_fantasy_landscapes/landscape.jpg \
+  --prompt 'A castle rises from the clouds as the camera moves forward.' \
   --seed 42 --output /outputs/remade_fantasy_landscapes/sample.mp4
 ```
 

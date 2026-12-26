@@ -19,11 +19,14 @@ bash scripts/run_a100.sh a100-cu124 python3 -m tianyi.platforms.MUXI_C500.consis
 ```
 
 Copy `a100-trig.npz` and `consisid-frequencies.npy` to `outputs/` in the
-C500 checkout. Place a portrait in the same directory as `reference.png`.
+C500 checkout.
+
+Example input · [portrait.jpg](../../../models/consisid_preview/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/consisid_preview/run.sh \
-  --reference /outputs/reference.png --prompt 'A person walking along a sunny street' \
+  --reference /workspace/tianyi/models/consisid_preview/portrait.jpg \
+  --prompt 'The person walks along a sunlit street.' \
   --seed 42 --output /outputs/generated.mp4
 ```
 

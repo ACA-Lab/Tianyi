@@ -9,14 +9,15 @@ before the 30 BF16 denoising steps with guidance 3.5.
 ## Inference
 
 Accept the [Kontext license](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev)
-and set `HF_TOKEN` for the first download. Build the
-[shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and place a photo in `outputs/`.
+and set `HF_TOKEN` for the first download. Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [castle.jpg](../../../models/dreamomni2/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/dreamomni2/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the jacket to green.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/dreamomni2/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

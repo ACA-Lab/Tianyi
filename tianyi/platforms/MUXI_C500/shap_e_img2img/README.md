@@ -2,11 +2,14 @@
 
 Shap-E reconstructs a 3D asset from a reference image. This entry point renders 20 turntable views at 128 × 128 using the published FP16 weights, 64 denoising steps and guidance 3.0. The C500 sampler matches the layout of the A100's seeded initial noise. [Model weights and card][weights]
 
-Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the allocated render node. Place an input image in the output directory.
+Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example input · [mug.png](../../../models/shap_e_img2img/mug.png)
 
 ~~~sh
 tianyi/platforms/MUXI_C500/shap_e_img2img/run.sh \
-  --image /outputs/reference.jpg --seed 42 --output /outputs/shap_e_views
+  --image /workspace/tianyi/models/shap_e_img2img/mug.png --seed 42 \
+  --output /outputs/shap_e_views
 ~~~
 
 The [COCO evaluation][evaluation] measures CLIP R-Precision@1 on 25 validation images and captions.

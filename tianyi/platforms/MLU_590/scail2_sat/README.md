@@ -4,11 +4,14 @@
 
 ## Inference
 
-Run from the repository root with the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). Put the reference image and mask (`ref.png`, `ref_mask.png`) and the driving pose and mask (`rendered_v2.mp4`, `rendered_mask_v2.mp4`) in `outputs/dance/`. The runner downloads the weights from Hugging Face and reads the frame rate from the pose video.
+Run from the repository root with the [MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The runner downloads the weights from Hugging Face and reads the frame rate from the pose video.
+
+Example input · [scail2-example](../../../models/scail2_sat/scail2-example/)
 
 ```bash
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/scail2_sat/run.sh \
-  --condition /outputs/dance --prompt 'A person performs a dance' \
+  --condition /workspace/tianyi/models/scail2_sat/scail2-example \
+  --prompt 'A person performs a dance' \
   --seed 42 --output /outputs/dance.mp4
 ```
 

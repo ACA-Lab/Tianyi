@@ -7,13 +7,15 @@ and a ControlNet scale of 1.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) and put a grayscale image named
-`luminance.png` in the output directory. The first run downloads SD 1.5 from
+Follow the [C500 setup](../README.md#setup). The first run downloads SD 1.5 from
 ModelScope and ControlNet and CLIP from Hugging Face.
+
+Example input · [luminance.png](../../../models/viscose_brightness_controlnet/luminance.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/viscose_brightness_controlnet/run.sh \
-  --image /outputs/luminance.png --prompt 'a yellow ceramic mug' \
+  --image /workspace/tianyi/models/viscose_brightness_controlnet/luminance.png \
+  --prompt 'a yellow ceramic mug on a wooden table' \
   --seed 42 --output /outputs/mug.png
 ```
 

@@ -2,8 +2,12 @@
 
 This compact Swin2SR model doubles the resolution of an RGB image. It uses the published [Lightweight 2× checkpoint](https://huggingface.co/caidas/swin2SR-lightweight-x2-64/tree/07e8e61492ce6daf4f34c651622960faf110c17f) in FP32.
 
+Example input · [bench-128.png](../../../models/swin2sr_lightweight_x2/bench-128.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/swin2sr_lightweight_x2/run.sh --image /outputs/low.png --output /outputs/restored.png
+bash tianyi/platforms/MLU_590/swin2sr_lightweight_x2/run.sh \
+  --image /workspace/tianyi/models/swin2sr_lightweight_x2/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 ```sh

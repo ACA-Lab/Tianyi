@@ -4,12 +4,16 @@ FlashTalk animates a portrait from speech. It streams the audio through Wav2Vec2
 
 ## Inference
 
-Save the portrait and speech as `outputs/portrait.png` and `outputs/speech.wav`. The first run downloads the model and audio encoder from Hugging Face.
+The first run downloads the model and audio encoder from Hugging Face.
+
+Example inputs · [portrait.jpg](../../../models/soulx_flashtalk/portrait.jpg) · [sample-speech.wav](../../../models/soulx_flashtalk/sample-speech.wav)
 
 ```bash
 tianyi/platforms/MLU_590/soulx_flashtalk/run.sh \
-    --image /outputs/portrait.png --audio /outputs/speech.wav \
-    --prompt "A person is talking." --seed 42 --output /outputs/talking.mp4
+  --image /workspace/tianyi/models/soulx_flashtalk/portrait.jpg \
+  --audio /workspace/tianyi/models/soulx_flashtalk/sample-speech.wav \
+  --prompt 'A person is talking.' \
+  --seed 42 --output /outputs/talking.mp4
 ```
 
 ## Evaluation

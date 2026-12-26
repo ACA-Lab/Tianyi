@@ -4,11 +4,14 @@ Use a Canny edge map and a caption to generate a 768 × 576 image. The MLU590 po
 
 ## Inference
 
-Run from the repository root with the shared MLU590 image. Put the edge map in the output mount.
+Run from the repository root with the shared MLU590 image.
+
+Example input · [edges.png](../../../models/diffusers_canny_sdxl/edges.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/diffusers_canny_sdxl/run.sh \
-  --image /outputs/edges.png --prompt "A cyclist riding along a path" \
+  --image /workspace/tianyi/models/diffusers_canny_sdxl/edges.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

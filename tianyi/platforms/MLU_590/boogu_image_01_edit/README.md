@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a photo in `outputs/`. The launcher downloads the BF16 weights and moves each component from host memory to one MLU590 when needed.
+The launcher downloads the BF16 weights and moves each component from host memory to one MLU590 when needed.
+
+Example input · [castle.jpg](../../../models/boogu_image_01_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/boogu_image_01_edit/run.sh \
-  --image /outputs/reference.jpg --prompt "Turn this image into a watercolor painting." \
+  --image /workspace/tianyi/models/boogu_image_01_edit/castle.jpg \
+  --prompt 'Turn this image into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

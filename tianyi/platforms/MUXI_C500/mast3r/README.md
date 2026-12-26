@@ -4,9 +4,13 @@ MASt3R estimates relative camera rotation and translation direction from two ima
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example inputs · [kitchen-00.jpg](../../../models/mast3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/mast3r/kitchen-08.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/mast3r/run.sh \
-  --images /outputs/first.jpg /outputs/second.jpg --output /outputs/pose.jsonl
+  --images /workspace/tianyi/models/mast3r/kitchen-00.jpg \
+           /workspace/tianyi/models/mast3r/kitchen-08.jpg \
+  --output /outputs/pose.jsonl
 ```
 
 The [CO3D evaluation](../../../../evaluation/mast3r_co3d/README.md) scores four held-out view pairs in each of ten scenes and reports pose AUC at 30°.

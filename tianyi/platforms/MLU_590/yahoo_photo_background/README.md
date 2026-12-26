@@ -9,14 +9,17 @@ run on MLU590 in FP32 with 20 UniPC steps, guidance 7.5 and ControlNet scale 1.
 ## Inference
 
 Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Place a photo at `outputs/source.jpg` and run from the repository root.
+
 The first run downloads the mask predictor from GitHub and the inpainting
 weights from Hugging Face.
 
+Example input · [portrait.jpg](../../../models/yahoo_photo_background/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MLU_590/yahoo_photo_background/run.sh \
-    --image /outputs/source.jpg --prompt 'A swan on a lake at sunset.' \
-    --seed 42 --output /outputs/lake.png
+  --image /workspace/tianyi/models/yahoo_photo_background/portrait.jpg \
+  --prompt 'Isolate the person from the background.' \
+  --seed 42 --output /outputs/lake.png
 ```
 
 ## Evaluation

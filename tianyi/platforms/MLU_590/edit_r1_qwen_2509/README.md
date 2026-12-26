@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place a photo at `outputs/input.jpg`. The pipeline takes the original RGB image and the instruction without a prompt prefix. The [A100 settings](../../../models/edit_r1_qwen_2509/config.json) use 40 steps, true CFG 4, guidance 1 and LoRA weight 1.
+The pipeline takes the original RGB image and the instruction without a prompt prefix. The [A100 settings](../../../models/edit_r1_qwen_2509/config.json) use 40 steps, true CFG 4, guidance 1 and LoRA weight 1.
+
+Example input · [castle.jpg](../../../models/edit_r1_qwen_2509/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/edit_r1_qwen_2509/run.sh \
-  --image /outputs/input.jpg --prompt "Turn the photo into a watercolor painting." \
+  --image /workspace/tianyi/models/edit_r1_qwen_2509/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

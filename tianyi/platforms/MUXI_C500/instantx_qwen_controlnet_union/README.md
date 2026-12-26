@@ -17,9 +17,12 @@ resizes it to 512 × 512 using nearest-neighbor interpolation. Both platforms
 use BF16 with sequential CPU offload, 20 steps, true CFG 4 and a ControlNet
 scale of 0.9.
 
+Example input · [canny.png](../../../models/instantx_qwen_controlnet_union/canny.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_union/run.sh \
-  --image /assets/canny.png --prompt "Two giraffes in a room with people looking at them." \
+bash tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_union/run.sh \
+  --image /workspace/tianyi/models/instantx_qwen_controlnet_union/canny.png \
+  --prompt 'A wooden bench in a park' \
   --seed 42 --output /outputs/union.png
 ```
 

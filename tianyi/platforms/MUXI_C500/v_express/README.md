@@ -6,18 +6,16 @@ InsightFace detection.
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup). Put a 512 × 512 portrait,
-a 16 kHz mono PCM-16 WAV file and a PyTorch tensor of three 2D facial
-landmarks per frame in `outputs/`. The launcher fetches the
-[V-Express weights](https://huggingface.co/tk93/V-Express),
-[VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse),
-[audio encoder](https://huggingface.co/facebook/wav2vec2-base-960h) and
-[InsightFace models](https://github.com/deepinsight/insightface/releases/tag/v0.7).
+Follow the [C500 setup](../README.md#setup). The inputs are a portrait, a mono 16 kHz WAV file and three 2D facial landmarks per frame. The launcher fetches the [V-Express weights](https://huggingface.co/tk93/V-Express), [VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse), [audio encoder](https://huggingface.co/facebook/wav2vec2-base-960h) and [InsightFace models](https://github.com/deepinsight/insightface/releases/tag/v0.7).
+
+Example inputs · [portrait.jpg](../../../models/v_express/portrait.jpg) · [sample-speech.wav](../../../models/v_express/sample-speech.wav) · [portrait-keypoints.pth](../../../models/v_express/portrait-keypoints.pth)
 
 ```bash
 tianyi/platforms/MUXI_C500/v_express/run.sh \
-  --image /outputs/reference.jpg --audio /outputs/audio_16k_mono.wav \
-  --keypoints /outputs/kps.pth --seed 42 --output /outputs/portrait.mp4
+  --image /workspace/tianyi/models/v_express/portrait.jpg \
+  --audio /workspace/tianyi/models/v_express/sample-speech.wav \
+  --keypoints /workspace/tianyi/models/v_express/portrait-keypoints.pth --seed 42 \
+  --output /outputs/portrait.mp4
 ```
 
 ## Evaluation

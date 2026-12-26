@@ -15,12 +15,15 @@ The [A100 workflow](../../../models/singularity_ltx23_omnicine/workflow.json) us
 The launcher downloads them on first use.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Put a reference
-image in `outputs/` and run from the repository root.
+and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example input · [bear.jpg](../../../models/singularity_ltx23_omnicine/bear.jpg)
 
 ```sh
-tianyi/platforms/MUXI_C500/singularity_ltx23_omnicine/run.sh --image /outputs/reference.jpg \
-  --prompt 'a bear in the water' --seed 42 --output /outputs/singularity_ltx23_omnicine/sample.mp4
+tianyi/platforms/MUXI_C500/singularity_ltx23_omnicine/run.sh \
+  --image /workspace/tianyi/models/singularity_ltx23_omnicine/bear.jpg \
+  --prompt 'a bear in the water' \
+  --seed 42 --output /outputs/singularity_ltx23_omnicine/sample.mp4
 ```
 
 ## Evaluation

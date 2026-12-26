@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference). Set `MUXI_RENDER_DEVICE` to your allocated card and place the input in `outputs/input.png`.
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference). Set `MUXI_RENDER_DEVICE` to your allocated card.
+
+Example input · [bench-128.png](../../../models/stablesr_turbo/bench-128.png)
 
 ```bash
 bash tianyi/platforms/MUXI_C500/stablesr_turbo/run.sh \
-    --image /outputs/input.png --seed 42 --output /outputs/restored.png
+  --image /workspace/tianyi/models/stablesr_turbo/bench-128.png --seed 42 \
+  --output /outputs/restored.png
 ```
 
 ## Evaluation

@@ -6,9 +6,12 @@ This checkpoint pairs the full FLUX.2 encoder with its small decoder. Both platf
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [input.png](../../../models/flux2_small_decoder/input.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux2_small_decoder/run.sh \
-  --image /assets/portrait.png --output /outputs/reconstructed.png
+bash tianyi/platforms/MUXI_C500/flux2_small_decoder/run.sh \
+  --image /workspace/tianyi/models/flux2_small_decoder/input.png \
+  --output /outputs/reconstructed.png
 ```
 
 ## Evaluation

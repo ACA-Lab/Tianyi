@@ -8,13 +8,15 @@ offload moves each component to MLU590 for its forward pass.
 · [Base weights and license](https://modelscope.cn/models/AI-ModelScope/FLUX.1-Fill-dev)
 
 The launchers download the pinned base weights from ModelScope and the LoRA
-from Hugging Face. Build the shared image from the repository root and put
-the input in `outputs/input.png`.
+from Hugging Face. Build the shared image from the repository root.
+
+Example input · [castle.jpg](../../../models/icedit_moe_lora/castle.jpg)
 
 ```bash
 docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/icedit_moe_lora/run.sh \
-  --image /outputs/input.png --prompt "Make the coat red." \
+  --image /workspace/tianyi/models/icedit_moe_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

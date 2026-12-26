@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place `source.png` in `$PWD/outputs`.
+Example input · [castle.jpg](../../../models/instruct_cartoonizer/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/instruct_cartoonizer/run.sh \
-    --image /outputs/source.png --prompt 'Cartoonize the following image.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/instruct_cartoonizer/castle.jpg \
+  --prompt 'Turn the castle into a cartoon.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

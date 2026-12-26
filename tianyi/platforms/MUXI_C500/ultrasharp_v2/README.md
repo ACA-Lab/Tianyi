@@ -4,9 +4,12 @@ UltraSharpV2 is a DAT model for 4× RGB image super-resolution. Both platforms u
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [portrait.jpg](../../../models/ultrasharp_v2/portrait.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ultrasharp_v2/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/ultrasharp_v2/portrait.jpg \
+  --output /outputs/restored.png
 ```
 
 The [Commons portrait benchmark](../../../../evaluation/commons_portraits/README.md) measures full-frame RGB PSNR and SSIM across 96 bicubic inputs. Mean PSNR was 30.2617 dB on C500 and 30.2613 dB on A100.

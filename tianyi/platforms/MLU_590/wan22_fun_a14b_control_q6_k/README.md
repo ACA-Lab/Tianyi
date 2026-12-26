@@ -4,12 +4,16 @@ Wan2.2 Fun Control uses a driving video, a reference image and a caption to gene
 
 ## Inference
 
-From the repository root, place `reference.png` and `driving.mp4` in `outputs/`. The scored configuration generates 33 frames at 480 × 832 and 16 fps. Self-attention processes RoPE in token tiles and uses the MLU fused kernel with contiguous queries and keys.
+The scored configuration generates 33 frames at 480 × 832 and 16 fps. Self-attention processes RoPE in token tiles and uses the MLU fused kernel with contiguous queries and keys.
+
+Example inputs · [full-person.jpg](../../../models/wan22_fun_a14b_control_q6_k/full-person.jpg) · [dancer-pose.mp4](../../../models/wan22_fun_a14b_control_q6_k/dancer-pose.mp4)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan22_fun_a14b_control_q6_k/run.sh \
-  --image /outputs/reference.png --control /outputs/driving.mp4 \
-  --prompt 'A dancer raises both arms' --seed 42 --output /outputs/dancer.mp4
+  --image /workspace/tianyi/models/wan22_fun_a14b_control_q6_k/full-person.jpg \
+  --control /workspace/tianyi/models/wan22_fun_a14b_control_q6_k/dancer-pose.mp4 \
+  --prompt 'An astronaut raises both arms' \
+  --seed 42 --output /outputs/dancer.mp4
 ```
 
 ## Evaluation

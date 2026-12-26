@@ -13,9 +13,12 @@ the [five checkpoints](../../../models/remade_fantasy_landscapes/config.json)
 from Hugging Face. The sampler uses 12 UniPC steps, guidance 6 and flow shift 3.
 The output contains nine 384 × 384 frames at 8 fps.
 
+Example input · [landscape.jpg](../../../models/remade_fantasy_landscapes/landscape.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/remade_fantasy_landscapes/run.sh \
-  --image /assets/landscape.jpg --prompt "A river winds through a valley beneath floating islands." \
+bash tianyi/platforms/MUXI_C500/remade_fantasy_landscapes/run.sh \
+  --image /workspace/tianyi/models/remade_fantasy_landscapes/landscape.jpg \
+  --prompt 'A castle rises from the clouds as the camera moves forward.' \
   --seed 42 --output /outputs/fantasy.mp4
 ```
 

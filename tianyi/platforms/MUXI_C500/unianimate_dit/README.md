@@ -9,13 +9,16 @@ encoder in FP32 and the video model in BF16. The benchmark uses 81 frames at
 ## Inference
 
 Build the shared C500 image and select the allocated render node. The first
-run downloads the model weights. Place `requests.jsonl` in `outputs`. Each
+run downloads the model weights. Each
 line supplies `image`, `pose`, `prompt`, `negative_prompt`, `seed` and
 `output`. The pose directory must contain `0000.jpg` through `0080.jpg`.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example inputs · [sample-request.jsonl](../../../models/unianimate_dit/sample-request.jsonl) · [full-person.jpg](../../../models/unianimate_dit/full-person.jpg) · [pose-jpg](../../../models/unianimate_dit/pose-jpg/)
+
 ```sh
-bash tianyi/platforms/MUXI_C500/unianimate_dit/run.sh --requests /outputs/requests.jsonl
+bash tianyi/platforms/MUXI_C500/unianimate_dit/run.sh \
+  --requests /workspace/tianyi/models/unianimate_dit/sample-request.jsonl
 ```
 
 ## Evaluation

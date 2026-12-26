@@ -9,12 +9,15 @@ uses red joints and green limbs on a black background.
 ## Inference
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared
-image and select a card. Put a pose map in the input directory. The first run
+image and select a card. The first run
 downloads the weights from Hugging Face.
 
+Example input · [pose.png](../../../models/xinsir_openpose_sdxl/pose.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/xinsir_openpose_sdxl/run.sh \
-  --image /assets/pose.png --prompt 'A cyclist riding along a path' \
+bash tianyi/platforms/MUXI_C500/xinsir_openpose_sdxl/run.sh \
+  --image /workspace/tianyi/models/xinsir_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

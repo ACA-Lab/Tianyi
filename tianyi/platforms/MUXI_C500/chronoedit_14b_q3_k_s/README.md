@@ -8,12 +8,14 @@ scale 7. It keeps five 720 × 720 frames and writes them at 5 fps.
 [Workflow](../../../models/chronoedit_14b_q3_k_s/workflow.json)
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the assigned card's render node. Put a
-reference image in `outputs/reference.jpg`.
+and set `MUXI_RENDER_DEVICE` to the assigned card's render node.
+
+Example input · [reference.png](../../../models/chronoedit_14b_q3_k_s/reference.png)
 
 ```sh
 tianyi/platforms/MUXI_C500/chronoedit_14b_q3_k_s/run.sh \
-  --image /outputs/reference.jpg --prompt 'Add bubbles around the bottle' \
+  --image /workspace/tianyi/models/chronoedit_14b_q3_k_s/reference.png \
+  --prompt 'Add bubbles around the mug.' \
   --seed 42 --output /outputs/transition.mp4
 ```
 

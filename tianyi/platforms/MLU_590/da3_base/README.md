@@ -8,8 +8,11 @@ Face and runs the model with BF16 autocast and a processing resolution of 392.
 
 Run with an image under the repository. The output is a NumPy depth map.
 
+Example input · [castle.jpg](../../../models/da3_base/castle.jpg)
+
 ```bash
-bash tianyi/platforms/MLU_590/da3_base/run.sh --image /workspace/input.png --output /outputs/depth.npy
+bash tianyi/platforms/MLU_590/da3_base/run.sh \
+  --image /workspace/tianyi/models/da3_base/castle.jpg --output /outputs/depth.npy
 ```
 
 ## Evaluation

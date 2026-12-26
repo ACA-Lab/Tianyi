@@ -4,12 +4,15 @@ SkyReels-A1 transfers facial motion from a driving video to a portrait. The [A10
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. Put the portrait and driving video in `outputs/`. The launcher downloads [SkyReels-A1 and its face models](https://huggingface.co/Skywork/SkyReels-A1) on first use.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. The launcher downloads [SkyReels-A1 and its face models](https://huggingface.co/Skywork/SkyReels-A1) on first use.
+
+Example inputs · [portrait.jpg](../../../models/skyreels_a1/portrait.jpg) · [portrait-motion.mp4](../../../models/skyreels_a1/portrait-motion.mp4)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/skyreels_a1/run.sh \
-  --reference /outputs/reference.png --driving-video /outputs/driver.mp4 \
-  --seed 42 --output /outputs/generated.mp4
+  --reference /workspace/tianyi/models/skyreels_a1/portrait.jpg \
+  --driving-video /workspace/tianyi/models/skyreels_a1/portrait-motion.mp4 --seed 42 \
+  --output /outputs/generated.mp4
 ```
 
 ## Evaluation

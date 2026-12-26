@@ -6,15 +6,12 @@ FIBO Edit RMBG removes a photo's background. It uses the author's fixed matte in
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
-Save one line per input in `requests.jsonl` alongside your photos.
-
-```json
-{"image":"/assets/input.jpg","seed":42,"output":"/outputs/foreground.png"}
-```
+Example input · [portrait.jpg](../../../models/fibo_edit_rmbg/portrait.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/fibo_edit_rmbg/run.sh \
-  --requests /assets/requests.jsonl
+bash tianyi/platforms/MUXI_C500/fibo_edit_rmbg/run.sh \
+  --image /workspace/tianyi/models/fibo_edit_rmbg/portrait.jpg --seed 42 \
+  --output /outputs/foreground.png
 ```
 
 ## Evaluation

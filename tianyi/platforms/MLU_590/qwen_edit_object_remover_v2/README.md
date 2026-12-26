@@ -4,12 +4,15 @@
 
 ## Inference
 
-Highlight the object in red and save the image as `outputs/marked.jpg`. The [A100 entry](../../../models/qwen_edit_object_remover_v2/infer.py) reads the original RGB image and adds `Remove the red highlighted object from the scene.` to the start of the prompt. Both platforms use LoRA weight 1, 20 steps and true CFG 4 to produce a 768 × 768 image.
+Highlight the object to remove in red. The [A100 entry](../../../models/qwen_edit_object_remover_v2/infer.py) reads the original RGB image and adds `Remove the red highlighted object from the scene.` to the start of the prompt. Both platforms use LoRA weight 1, 20 steps and true CFG 4 to produce a 768 × 768 image.
+
+Example input · [marked-sign.png](../../../models/qwen_edit_object_remover_v2/marked-sign.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_object_remover_v2/run.sh \
-    --image /outputs/marked.jpg --prompt 'Keep the wooden floor intact.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_edit_object_remover_v2/marked-sign.png \
+  --prompt 'Remove the marked sign and keep the bench.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

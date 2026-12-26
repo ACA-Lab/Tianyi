@@ -11,10 +11,14 @@ encoder on first use.
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
 set `MUXI_RENDER_DEVICE` to your card's render node.
 
+Example inputs · [portrait.jpg](../../../models/soulx_flashtalk/portrait.jpg) · [sample-speech.wav](../../../models/soulx_flashtalk/sample-speech.wav)
+
 ~~~sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/soulx_flashtalk/run.sh \
-  --image /assets/portrait.png --audio /assets/speech.wav \
-  --prompt 'A person is talking.' --seed 42 --output /outputs/talking.mp4
+bash tianyi/platforms/MUXI_C500/soulx_flashtalk/run.sh \
+  --image /workspace/tianyi/models/soulx_flashtalk/portrait.jpg \
+  --audio /workspace/tianyi/models/soulx_flashtalk/sample-speech.wav \
+  --prompt 'A person is talking.' \
+  --seed 42 --output /outputs/talking.mp4
 ~~~
 
 ## Evaluation

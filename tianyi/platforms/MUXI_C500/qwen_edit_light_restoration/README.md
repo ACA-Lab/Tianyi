@@ -6,13 +6,14 @@ with a LoRA scale of 1. The pipeline uses BF16 and sequential CPU offload.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the assigned render node and put a photo in
-`outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads the weights from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_light_restoration/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_light_restoration/run.sh \
-  --image /outputs/input.jpg --prompt 'Restore soft, even lighting across the scene.' \
+  --image /workspace/tianyi/models/qwen_edit_light_restoration/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
   --seed 42 --output /outputs/edit.png
 ```
 

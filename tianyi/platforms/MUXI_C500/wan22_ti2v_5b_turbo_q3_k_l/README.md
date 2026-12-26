@@ -7,12 +7,14 @@ uses four Euler steps with the simple scheduler, guidance 1 and flow shift
 [Checkpoint](https://huggingface.co/hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF/tree/9873ba175b4b204a81f4a43c9644e6c385ee4459)
 · [Workflow](../../../models/wan22_ti2v_5b_turbo_q3_k_l/workflow.json)
 
-[Build the shared image](../README.md#setup) and put the reference image in the output
-directory. The launcher downloads the pinned weights.
+[Build the shared image](../README.md#setup). The launcher downloads the pinned weights.
+
+Example input · [bear.jpg](../../../models/wan22_ti2v_5b_turbo_q3_k_l/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_ti2v_5b_turbo_q3_k_l/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan22_ti2v_5b_turbo_q3_k_l/bear.jpg \
+  --prompt 'A bear in the water' \
   --seed 42 --output /outputs/wan22-ti2v.mp4
 ```
 

@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place the first and last frames in `outputs/`. The shared MLU590 image uses four cards with FSDP and Ulysses. The [A100 settings](../../../models/morphic_frames_to_video/config.json) produce 81 frames at 16 fps with 40 UniPC steps.
+The shared MLU590 image uses four cards with FSDP and Ulysses. The [A100 settings](../../../models/morphic_frames_to_video/config.json) produce 81 frames at 16 fps with 40 UniPC steps.
+
+Example inputs · [avatar.png](../../../models/morphic_frames_to_video/avatar.png) · [avatar-end.png](../../../models/morphic_frames_to_video/avatar-end.png)
 
 ```sh
 MLU_CARDS=0,1,2,3 bash tianyi/platforms/MLU_590/morphic_frames_to_video/run.sh \
-    --start /outputs/first.png --end /outputs/last.png --output /outputs/transition.mp4
+  --start /workspace/tianyi/models/morphic_frames_to_video/avatar.png \
+  --end /workspace/tianyi/models/morphic_frames_to_video/avatar-end.png \
+  --output /outputs/transition.mp4
 ```
 
 ## Kubric interpolation

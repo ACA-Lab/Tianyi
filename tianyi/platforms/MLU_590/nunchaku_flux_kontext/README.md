@@ -8,14 +8,16 @@ from ModelScope.
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and place the source photo in `outputs/`. Kontext resizes the input to a
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Kontext resizes the input to a
 supported aspect ratio. The A100 preset uses 28 steps and guidance 2.5.
+
+Example input · [castle.jpg](../../../models/nunchaku_flux_kontext/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/nunchaku_flux_kontext/run.sh \
-    --image /outputs/source.jpg --prompt 'Turn the photo into a watercolor.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/nunchaku_flux_kontext/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

@@ -4,12 +4,14 @@
 
 ## Inference
 
-Save the reference image as `outputs/reference.jpg` and run from the repository root.
 The runner downloads the pinned weights and uses the [A100 workflow](../../../models/fal_ltx_audio_reactive/workflow.json).
+
+Example input · [bear.jpg](../../../models/fal_ltx_audio_reactive/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/fal_ltx_audio_reactive/run.sh \
-  --image /outputs/reference.jpg --prompt 'A drummer plays under red stage lights.' \
+  --image /workspace/tianyi/models/fal_ltx_audio_reactive/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/fal_ltx_audio_reactive/sample.mp4
 ```
 

@@ -14,9 +14,12 @@ set `MUXI_RENDER_DEVICE` to the allocated card. The first run downloads the
 weights from Hugging Face. The launcher enables MACA's A100-compatible random
 stream for the VAE and the sampler.
 
+Example input · [bear.jpg](../../../models/animatelcm_i2v/bear.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs tianyi/platforms/MUXI_C500/animatelcm_i2v/run.sh \
-  --image /assets/reference.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+tianyi/platforms/MUXI_C500/animatelcm_i2v/run.sh \
+  --image /workspace/tianyi/models/animatelcm_i2v/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/animatelcm.mp4
 ```
 

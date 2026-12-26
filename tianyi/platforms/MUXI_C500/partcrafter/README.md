@@ -8,9 +8,11 @@ hierarchical decoder. [Checkpoint and license](https://huggingface.co/wgsxm/Part
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated card's
 render node.
 
+Example input · [mug.png](../../../models/partcrafter/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/partcrafter/run.sh \
-  --image /assets/front.png --output /outputs/object.obj
+bash tianyi/platforms/MUXI_C500/partcrafter/run.sh \
+  --image /workspace/tianyi/models/partcrafter/mug.png --output /outputs/object.obj
 ```
 
 The evaluation measures Chamfer-L1 between the combined mesh and the full

@@ -4,9 +4,12 @@
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [bench-128.png](../../../models/nomos8k_dat_x4/bench-128.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/nomos8k_dat_x4/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/nomos8k_dat_x4/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 The [DIV2K benchmark](../../../../evaluation/div2k_dat/README.md) uses 100 fixed center crops and reports RGB PSNR, SSIM and paired KID. The archived mean PSNR was 25.0342 dB on C500 and 25.0337 dB on A100.

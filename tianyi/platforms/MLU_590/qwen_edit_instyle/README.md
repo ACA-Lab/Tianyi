@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save the reference as `outputs/style.jpg`. Describe the scene directly. The [shared editor](../../../models/qwen_edit_instyle/infer.py) adds `Make an image in this style of ` and samples for 50 steps with true CFG 4.
+Describe the scene directly. The [shared editor](../../../models/qwen_edit_instyle/infer.py) adds `Make an image in this style of ` and samples for 50 steps with true CFG 4.
+
+Example input · [flux-clay.jpg](../../../models/qwen_edit_instyle/flux-clay.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_instyle/run.sh \
-  --image /outputs/style.jpg --prompt "a fishing boat at sunrise" \
+  --image /workspace/tianyi/models/qwen_edit_instyle/flux-clay.jpg \
+  --prompt 'A small fishing boat at sunrise.' \
   --seed 42 --output /outputs/boat.png
 ```
 

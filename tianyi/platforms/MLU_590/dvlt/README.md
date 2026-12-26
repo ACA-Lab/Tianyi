@@ -6,8 +6,13 @@ heads. [Checkpoint](https://huggingface.co/nvidia/dvlt/tree/20f919875a00ee3ab2e8
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/dvlt/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/dvlt/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/dvlt/run.sh --images /outputs/view1.png /outputs/view2.png --output /outputs/scene.npz
+bash tianyi/platforms/MLU_590/dvlt/run.sh \
+  --images /workspace/tianyi/models/dvlt/kitchen-00.jpg \
+           /workspace/tianyi/models/dvlt/kitchen-08.jpg \
+  --output /outputs/scene.npz
 ```
 
 The NPZ contains one depth map, point map, intrinsics matrix and camera-to-world

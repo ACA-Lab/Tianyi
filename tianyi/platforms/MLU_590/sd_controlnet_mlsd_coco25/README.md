@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save an MLSD map with white line segments on black as `outputs/mlsd.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+Example input · [room-lines.png](../../../models/sd_controlnet_mlsd_coco25/room-lines.png)
 
 ```bash
 tianyi/platforms/MLU_590/sd_controlnet_mlsd_coco25/run.sh \
-  --image /outputs/mlsd.png --prompt "a sunlit library with tall bookshelves" \
+  --image /workspace/tianyi/models/sd_controlnet_mlsd_coco25/room-lines.png \
+  --prompt 'A sunlit room with a sofa below a window.' \
   --seed 42 --output /outputs/sd_controlnet_mlsd_coco25/sample.png
 ```
 

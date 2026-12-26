@@ -4,11 +4,13 @@ Furception is an image autoencoder. It encodes an RGB image to the mode of its l
 
 ## Inference
 
-Place an RGB image at `outputs/furception_vae/input.png` before running this command from the repository root. Both dimensions must be multiples of eight. With the default mount, the reconstruction is saved next to the input.
+Both dimensions must be multiples of eight. With the default mount, the reconstruction is saved next to the input.
+
+Example input · [castle.jpg](../../../models/furception_vae/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/furception_vae/run.sh \
-  --image /outputs/furception_vae/input.png \
+  --image /workspace/tianyi/models/furception_vae/castle.jpg \
   --output /outputs/furception_vae/reconstruction.png
 ```
 

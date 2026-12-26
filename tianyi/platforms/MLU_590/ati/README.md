@@ -4,11 +4,12 @@
 
 ## Inference
 
-Place the input image in `outputs/` and run from the repository root with the shared MLU590 image.
+Example input · [bear.jpg](../../../models/ati/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/ati/run.sh \
-  --image /outputs/input.png --prompt 'A fish swims through a reef' \
+  --image /workspace/tianyi/models/ati/bear.jpg \
+  --prompt 'A brown bear holds a fish in the river.' \
   --seed 42 --output /outputs/generated.mp4
 ```
 

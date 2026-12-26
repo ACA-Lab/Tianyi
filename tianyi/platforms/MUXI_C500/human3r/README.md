@@ -9,9 +9,13 @@ writes camera-to-world matrices as a NumPy array.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 node. Pass frames in time order.
 
+Example inputs · [person-frame-1.jpg](../../../models/human3r/person-frame-1.jpg) · [person-frame-2.jpg](../../../models/human3r/person-frame-2.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/frames bash tianyi/platforms/MUXI_C500/human3r/run.sh \
-  --frames /assets/frame1.png /assets/frame2.png --output /outputs/poses.npy
+bash tianyi/platforms/MUXI_C500/human3r/run.sh \
+  --frames /workspace/tianyi/models/human3r/person-frame-1.jpg \
+           /workspace/tianyi/models/human3r/person-frame-2.jpg \
+  --output /outputs/poses.npy
 ```
 
 The evaluation uses the first 16 RGB frames of TUM RGB-D walking_xyz. It aligns

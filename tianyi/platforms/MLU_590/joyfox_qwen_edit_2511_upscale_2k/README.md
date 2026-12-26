@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put a photo in `outputs/`. The launcher downloads both weights from Hugging Face and keeps the BF16 pipeline on one MLU590. The [A100 configuration](../../../models/joyfox_qwen_edit_2511_upscale_2k/config.json) sets 50 steps, true CFG 4 and the original adapter scale.
+The launcher downloads both weights from Hugging Face and keeps the BF16 pipeline on one MLU590. The [A100 configuration](../../../models/joyfox_qwen_edit_2511_upscale_2k/config.json) sets 50 steps, true CFG 4 and the original adapter scale.
+
+Example input · [bench-128.png](../../../models/joyfox_qwen_edit_2511_upscale_2k/bench-128.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/joyfox_qwen_edit_2511_upscale_2k/run.sh \
-  --image /outputs/photo.jpg --prompt "Enhance the fine details in the photo." \
+  --image /workspace/tianyi/models/joyfox_qwen_edit_2511_upscale_2k/bench-128.png \
+  --prompt 'Sharpen the details of the wooden bench.' \
   --seed 42 --output /outputs/enhanced.png
 ```
 

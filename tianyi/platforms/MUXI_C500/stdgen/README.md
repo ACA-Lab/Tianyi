@@ -10,10 +10,12 @@ it as a single object.
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICE` to the assigned C500 render node. The launcher downloads
 the [StdGEN weights](https://huggingface.co/hyz317/StdGEN) on first use.
-Place an RGBA image at `outputs/front.png`.
+
+Example input · [avatar.png](../../../models/stdgen/avatar.png)
 
 ```sh
-bash tianyi/platforms/MUXI_C500/stdgen/run.sh --image /outputs/front.png --seed 43
+bash tianyi/platforms/MUXI_C500/stdgen/run.sh \
+  --image /workspace/tianyi/models/stdgen/avatar.png --seed 43
 ```
 
 The mesh is written to `outputs/stdgen/character.glb`. CPU refinement takes

@@ -4,11 +4,14 @@ Chinese Ink is an image-editing adapter for FLUX.1 Kontext that gives a source i
 
 ## Inference
 
-Put the source image in `outputs/` and run from the repository root with the shared MLU590 image. The first run downloads the base and LoRA. The pipeline offloads inactive components to CPU.
+The first run downloads the base and LoRA. The pipeline offloads inactive components to CPU.
+
+Example input · [castle.jpg](../../../models/kontext_chinese_ink/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/kontext_chinese_ink/run.sh \
-  --image /outputs/input.png --prompt 'Turn this image into a Chinese ink painting.' \
+  --image /workspace/tianyi/models/kontext_chinese_ink/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/kontext_chinese_ink/sample.png
 ```
 

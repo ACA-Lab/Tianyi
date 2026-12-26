@@ -4,11 +4,14 @@ This model uses the 1038lab FP8 checkpoint with the text encoder and VAE from Qw
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit_2511_fp8/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_image_edit_2511_fp8/run.sh \
-  --image /assets/input.jpg --prompt "Turn the picture into a clay sculpture" \
+bash tianyi/platforms/MUXI_C500/qwen_image_edit_2511_fp8/run.sh \
+  --image /workspace/tianyi/models/qwen_image_edit_2511_fp8/castle.jpg \
+  --prompt 'Turn the picture into a clay sculpture.' \
   --seed 42 --output /outputs/edit.png
 ```
 

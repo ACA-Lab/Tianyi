@@ -4,9 +4,13 @@ Fast3R estimates camera poses and focal lengths from a set of images. The launch
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/fast3r/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/fast3r/kitchen-08.jpg)
+
 ```bash
-bash tianyi/platforms/MLU_590/fast3r/run.sh --images /outputs/first.jpg /outputs/second.jpg \
-    --output /outputs/cameras.npz
+bash tianyi/platforms/MLU_590/fast3r/run.sh \
+  --images /workspace/tianyi/models/fast3r/kitchen-00.jpg \
+           /workspace/tianyi/models/fast3r/kitchen-08.jpg \
+  --output /outputs/cameras.npz
 ```
 
 ## Evaluation

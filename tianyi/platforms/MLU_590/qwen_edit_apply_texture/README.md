@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a photo as `outputs/castle.jpg`. Name the texture and the object in the prompt. The [shared configuration](../../../models/qwen_edit_apply_texture/config.json) sets the adapter weight to 1, true CFG to 4 and guidance to 1 for 40 steps.
+Name the texture and the object in the prompt. The [shared configuration](../../../models/qwen_edit_apply_texture/config.json) sets the adapter weight to 1, true CFG to 4 and guidance to 1 for 40 steps.
+
+Example input · [castle.jpg](../../../models/qwen_edit_apply_texture/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_apply_texture/run.sh \
-  --image /outputs/castle.jpg --prompt "Apply crochet texture to the castle tower" \
+  --image /workspace/tianyi/models/qwen_edit_apply_texture/castle.jpg \
+  --prompt 'Apply crochet texture to the castle tower' \
   --seed 42 --output /outputs/crochet.png
 ```
 

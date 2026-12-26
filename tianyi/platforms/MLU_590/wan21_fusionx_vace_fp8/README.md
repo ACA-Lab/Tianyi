@@ -8,15 +8,17 @@ reference image, giving 53 frames at 832 × 480 and 16 fps.
 
 ## Inference
 
-Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images) and
-place a reference image at `outputs/reference.jpg`. Run from the repository
+Build the [MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository
 root. The first run downloads the [FP8 checkpoint](https://huggingface.co/QuantStack/Wan2.1_T2V_14B_FusionX_VACE/tree/600d23880cccace571c9f8d03bb884c3066890ea), UMT5 text
 encoder and Wan VAE from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan21_fusionx_vace_fp8/bear.jpg)
+
 ```bash
 tianyi/platforms/MLU_590/wan21_fusionx_vace_fp8/run.sh \
-    --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
-    --seed 42 --output /outputs/wan21_fusionx_vace_fp8.mp4
+  --image /workspace/tianyi/models/wan21_fusionx_vace_fp8/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/wan21_fusionx_vace_fp8.mp4
 ```
 
 ## Evaluation

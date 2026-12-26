@@ -4,11 +4,14 @@
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, select a card and save a photo as `outputs/vase.jpg`. Both models download automatically. The FP32 pipeline runs 20 UniPC steps with guidance 7.5 and ControlNet scale 1.
+[Build the shared image](../README.md#setup) from the repository root, select a card. Both models download automatically. The FP32 pipeline runs 20 UniPC steps with guidance 7.5 and ControlNet scale 1.
+
+Example input · [portrait.jpg](../../../models/yahoo_photo_background/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/yahoo_photo_background/run.sh \
-  --image /outputs/vase.jpg --prompt 'A vase on a wooden table by a window.' \
+  --image /workspace/tianyi/models/yahoo_photo_background/portrait.jpg \
+  --prompt 'Isolate the person from the background.' \
   --seed 42 --output /outputs/window.png
 ```
 

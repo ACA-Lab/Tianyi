@@ -4,11 +4,14 @@ RealWebPhoto DAT2 is a dual aggregation transformer for 4× photo restoration. T
 
 ## Inference
 
-Put the input image in `outputs/` and run from the repository root with the shared MLU590 image. The first run downloads the safetensors checkpoint from Hugging Face.
+The first run downloads the safetensors checkpoint from Hugging Face.
+
+Example input · [bench-128.png](../../../models/realwebphoto_dat2_x4/bench-128.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/realwebphoto_dat2_x4/run.sh \
-  --image /outputs/input.png --output /outputs/realwebphoto_dat2_x4/restored.png
+  --image /workspace/tianyi/models/realwebphoto_dat2_x4/bench-128.png \
+  --output /outputs/realwebphoto_dat2_x4/restored.png
 ```
 
 ## Evaluation

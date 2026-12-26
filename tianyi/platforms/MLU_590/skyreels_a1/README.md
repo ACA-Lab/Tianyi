@@ -4,12 +4,15 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and place both inputs in `outputs/`. The BF16 sampler uses 10 steps and guidance 3. It generates 49 frames and drops the first two. The silent output is 720 × 480 at 12 fps.
+Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590). The BF16 sampler uses 10 steps and guidance 3. It generates 49 frames and drops the first two. The silent output is 720 × 480 at 12 fps.
+
+Example inputs · [portrait.jpg](../../../models/skyreels_a1/portrait.jpg) · [portrait-motion.mp4](../../../models/skyreels_a1/portrait-motion.mp4)
 
 ```bash
 bash tianyi/platforms/MLU_590/skyreels_a1/run.sh \
-  --reference /outputs/reference.png --driving-video /outputs/driver.mp4 \
-  --seed 42 --output /outputs/generated.mp4
+  --reference /workspace/tianyi/models/skyreels_a1/portrait.jpg \
+  --driving-video /workspace/tianyi/models/skyreels_a1/portrait-motion.mp4 --seed 42 \
+  --output /outputs/generated.mp4
 ```
 
 ## Evaluation

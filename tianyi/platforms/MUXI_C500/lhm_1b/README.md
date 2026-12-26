@@ -4,12 +4,15 @@ LHM reconstructs a 40,000-splat human avatar from a single image. This entry use
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. Follow the [license and prior-file instructions](../../../models/lhm_priors.md) before preparing the assets. The preparation script downloads the author’s priors into the mounted cache.
 
+Example input · [full-person.jpg](../../../models/lhm_1b/full-person.jpg)
+
 ```bash
 TIANYI_MUXI_PYTHONPATH=/opt/tianyi/lhm/deps \
   bash scripts/run_muxic500.sh --cpu --bash -c \
   'LHM_SOURCE=/hf/tianyi/lhm/LHM bash scripts/prepare_lhm.sh'
 bash tianyi/platforms/MUXI_C500/lhm_1b/run.sh \
-  --image /outputs/person.png --seed 42 --output /outputs/avatar.ply
+  --image /workspace/tianyi/models/lhm_1b/full-person.jpg --seed 42 \
+  --output /outputs/avatar.ply
 ```
 
 The [HSRD evaluation](../../../../evaluation/hsrd_appearance/README.md) downloads the reference scans, renders four views and compares the front render with a scan of the same person in a different pose.

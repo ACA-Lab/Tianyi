@@ -4,10 +4,15 @@
 
 ## Inference
 
-Put the input image in `outputs/input.jpg`. The sampler chooses the frame dimensions from the image aspect ratio. The MLU runs the experts and VAE, while the host handles the FP64 updates between denoising steps.
+The sampler chooses the frame dimensions from the image aspect ratio. The MLU runs the experts and VAE, while the host handles the FP64 updates between denoising steps.
+
+Example input · [bear.jpg](../../../models/turbowan22_a14b_i2v/bear.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/turbowan22_a14b_i2v/run.sh --image /outputs/input.jpg --prompt 'A bear fishing in a stream' --seed 42 --output /outputs/turbowan22_a14b_i2v/sample.mp4
+bash tianyi/platforms/MLU_590/turbowan22_a14b_i2v/run.sh \
+  --image /workspace/tianyi/models/turbowan22_a14b_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
+  --seed 42 --output /outputs/turbowan22_a14b_i2v/sample.mp4
 ```
 
 ## VBench I2V

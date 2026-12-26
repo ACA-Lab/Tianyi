@@ -6,12 +6,15 @@ DSINE v02 checkpoint from Hugging Face.
 
 ## Inference
 
-Place the RGB image and its 3 × 3 NumPy intrinsics matrix under the repository.
 The output is an H × W × 3 NumPy array of normals.
+
+Example inputs · [room-rgb.jpg](../../../models/dsine/room-rgb.jpg) · [room-camera.npy](../../../models/dsine/room-camera.npy)
 
 ```bash
 bash tianyi/platforms/MLU_590/dsine/run.sh \
-  --image /workspace/rgb.png --intrinsics /workspace/intrinsics.npy --output /outputs/normals.npy
+  --image /workspace/tianyi/models/dsine/room-rgb.jpg \
+  --intrinsics /workspace/tianyi/models/dsine/room-camera.npy \
+  --output /outputs/normals.npy
 ```
 
 ## Evaluation

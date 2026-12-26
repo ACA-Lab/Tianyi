@@ -4,12 +4,15 @@ Gaussian Splash Sharp uses a second photograph of the same scene to correct the 
 
 Use the shared MLU590 image. [Build instructions](../../../../dockerfiles/README.md#mlu590-images)
 
-Put both images in `outputs`. Pass the damaged view first.
+Pass the damaged view first.
+
+Example inputs · [kitchen-08.jpg](../../../models/qwen_gaussian_splash/kitchen-08.jpg) · [kitchen-00.jpg](../../../models/qwen_gaussian_splash/kitchen-00.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_gaussian_splash/run.sh \
-  --image /outputs/damaged.png /outputs/reference.png \
-  --prompt '高斯泼溅,参考图2的场景图，修复图1的场景图透视并修复空白区域' \
+  --image /workspace/tianyi/models/qwen_gaussian_splash/kitchen-08.jpg \
+          /workspace/tianyi/models/qwen_gaussian_splash/kitchen-00.jpg \
+  --prompt '高斯泼溅，参考图2的场景图，修复图1的场景图透视并修复空白区域。' \
   --output /outputs/repaired.png
 ```
 

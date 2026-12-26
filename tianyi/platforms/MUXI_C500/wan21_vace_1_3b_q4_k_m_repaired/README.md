@@ -6,13 +6,14 @@ the [published GGUF](https://huggingface.co/samuelchristlie/Wan2.1-VACE-1.3B-GGU
 and restores its missing VACE patch embedding from the
 [original Wan checkpoint](https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B/tree/574e6a744642ce3bee319afc31496b88bde8aac4).
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a condition image
-at `outputs/input.jpg`. Run from the repository root.
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Run from the repository root.
+
+Example input · [bear.jpg](../../../models/wan21_vace_1_3b_q4_k_m_repaired/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_vace_1_3b_q4_k_m_repaired/run.sh \
-  --image /outputs/input.jpg --prompt 'Waves roll gently toward the shore' \
+  --image /workspace/tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/wan21_vace_1_3b_q4_k_m_repaired/sample.mp4
 ```
 

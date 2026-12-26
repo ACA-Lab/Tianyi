@@ -4,13 +4,15 @@
 
 ## Inference
 
-Save the source image as `outputs/input.jpg`.
 Run from the repository root. The launcher downloads the weights on first use.
+
+Example input · [castle.jpg](../../../models/diffree/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/diffree/run.sh \
-  --image /outputs/input.jpg \
-  --prompt 'Add a stop sign beside the road.' --seed 42 --output /outputs/diffree/edit.png
+  --image /workspace/tianyi/models/diffree/castle.jpg \
+  --prompt 'add a stop sign' \
+  --seed 42 --output /outputs/diffree/edit.png
 ```
 
 ## ImgEdit evaluation

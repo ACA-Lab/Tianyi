@@ -13,11 +13,13 @@ and set `HF_TOKEN` for that account. The first run downloads the checkpoint,
 [DINOv2 Large](https://huggingface.co/facebook/dinov2-large) and the OpenAI
 CLIP weights used by [AlphaCLIP](https://github.com/SunzeY/AlphaCLIP).
 
-Place the input image at `outputs/object.png` and run from the repository root.
+Example input · [mug.png](../../../models/stable_point_aware_3d/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/stable_point_aware_3d/run.sh \
-  --image /outputs/object.png --output /outputs/mesh.glb --points /outputs/points.ply
+  --image /workspace/tianyi/models/stable_point_aware_3d/mug.png \
+  --output /outputs/mesh.glb \
+  --points /outputs/points.ply
 ```
 
 ## Evaluation

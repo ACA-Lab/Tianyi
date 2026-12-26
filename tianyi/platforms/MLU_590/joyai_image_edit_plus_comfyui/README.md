@@ -4,12 +4,15 @@ JoyAI Image Edit Plus edits one reference image from a text instruction. The Com
 
 ## Inference
 
-Place the source image in `outputs/`. The shared MLU590 image downloads the three pinned model files on first use.
+The shared MLU590 image downloads the three pinned model files on first use.
+
+Example input · [castle.jpg](../../../models/joyai_image_edit_plus_comfyui/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/joyai_image_edit_plus_comfyui/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the jacket to blue.' \
-    --output /outputs/joyai_edit.png
+  --image /workspace/tianyi/models/joyai_image_edit_plus_comfyui/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --output /outputs/joyai_edit.png
 ```
 
 ## Evaluation

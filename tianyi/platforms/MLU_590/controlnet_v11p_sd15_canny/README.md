@@ -5,12 +5,15 @@ The runner downloads the ControlNet weights from Hugging Face and the [SD 1.5 ch
 
 ## Inference
 
-Save a Canny map with white edges on black as `outputs/canny.png`. The runner uses this map directly.
+The runner uses this map directly.
 Run from the repository root to generate a 512 × 512 image with 20 UniPC steps and CFG 7.
+
+Example input · [canny.png](../../../models/controlnet_v11p_sd15_canny/canny.png)
 
 ```bash
 tianyi/platforms/MLU_590/controlnet_v11p_sd15_canny/run.sh \
-  --image /outputs/canny.png --prompt "a red bicycle against a brick wall" \
+  --image /workspace/tianyi/models/controlnet_v11p_sd15_canny/canny.png \
+  --prompt 'A wooden bench in a sunny park.' \
   --seed 42 --output /outputs/controlnet_v11p_sd15_canny/sample.png
 ```
 

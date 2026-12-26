@@ -7,15 +7,17 @@ runs in FP16 and uses 20 UniPC steps with guidance 7 at 512 × 512.
 
 ## Inference
 
-Set `MUXI_RENDER_DEVICE` for the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and put a color-coded map in `outputs/scene.png`. The launcher downloads the
+Set `MUXI_RENDER_DEVICE` for the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500). The launcher downloads the
 ControlNet weights from Hugging Face and the
 [base checkpoint](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
 and [CLIP files](../../../models/sd15_controlnet/coco_clip.json) from ModelScope.
 
+Example input · [mug-regions.png](../../../models/controlnet_sd15_seg_coco25/mug-regions.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/controlnet_sd15_seg_coco25/run.sh \
-  --image /outputs/scene.png --prompt 'two giraffes in a room' \
+  --image /workspace/tianyi/models/controlnet_sd15_seg_coco25/mug-regions.png \
+  --prompt 'A ceramic mug on a wooden table.' \
   --seed 42 --output /outputs/giraffes.png
 ```
 

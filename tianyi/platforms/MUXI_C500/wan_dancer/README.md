@@ -9,14 +9,17 @@ across two cards.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICES` to two comma-separated render nodes on the same host.
-Put your image in `outputs/source.jpg`. The launcher downloads the
+The launcher downloads the
 [weights](https://huggingface.co/Wan-AI/Wan-Dancer-14B/tree/85ce88dd8d025459dcf0fe93982d6da8b9002957)
 and uses the first five seconds of the author's
 [K-pop track](https://github.com/Wan-Video/Wan-Dancer/blob/e6c87a94ec733230dac15b924c015f6e6501e618/gen_video/music/KPopDance.WAV).
 
+Example input · [full-person.jpg](../../../models/wan_dancer/full-person.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan_dancer/run.sh \
-  --image /outputs/source.jpg --prompt 'A person turns and raises both arms' \
+  --image /workspace/tianyi/models/wan_dancer/full-person.jpg \
+  --prompt 'A person turns and raises both arms' \
   --seed 42 --output /outputs/dance.mp4
 ```
 

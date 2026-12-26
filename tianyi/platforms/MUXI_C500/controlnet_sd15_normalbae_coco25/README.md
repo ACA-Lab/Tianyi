@@ -7,14 +7,16 @@ of FP16, 30 UniPC steps, guidance 7 and control strength 1 at 512 × 512.
 
 ## Inference
 
-[Set up the shared C500 image](../whitebox_cartoonizer/README.md) and place
-a normal map in your input directory. The first run downloads ControlNet from
+[Set up the shared C500 image](../whitebox_cartoonizer/README.md). The first run downloads ControlNet from
 Hugging Face and the [SD 1.5 checkpoint](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5)
 and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
 
+Example input · [mug-normals.png](../../../models/controlnet_sd15_normalbae_coco25/mug-normals.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_normalbae_coco25/run.sh \
-  --image /assets/normal.png --prompt "a stone arch over a courtyard" \
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_normalbae_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_normalbae_coco25/mug-normals.png \
+  --prompt 'A blue ceramic mug.' \
   --seed 42 --output /outputs/arch.png
 ```
 

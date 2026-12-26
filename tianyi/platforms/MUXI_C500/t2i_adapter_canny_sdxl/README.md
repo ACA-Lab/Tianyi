@@ -13,9 +13,12 @@ shared image and select a card. The first run downloads the
 and [FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/207b116dae70ace3637169f1ddd2434b91b3a8cd)
 from Hugging Face.
 
+Example input · [castle.jpg](../../../models/t2i_adapter_canny_sdxl/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/t2i_adapter_canny_sdxl/run.sh \
-  --image /assets/input.jpg --prompt "Turn the scene into a watercolor painting" \
+bash tianyi/platforms/MUXI_C500/t2i_adapter_canny_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_canny_sdxl/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

@@ -6,9 +6,12 @@ Spritesheet LoRA turns a reference image into a 2 × 2 sprite sheet. Both platfo
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [avatar.png](../../../models/klein_spritesheet_lora/avatar.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_spritesheet_lora/run.sh \
-  --image /assets/input.jpg --prompt "Show four walking poses with the same outfit" \
+bash tianyi/platforms/MUXI_C500/klein_spritesheet_lora/run.sh \
+  --image /workspace/tianyi/models/klein_spritesheet_lora/avatar.png \
+  --prompt 'A sprite sheet of this character walking.' \
   --seed 42 --output /outputs/edited.png
 ```
 

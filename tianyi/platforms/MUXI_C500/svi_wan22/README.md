@@ -9,12 +9,14 @@ from Hugging Face.
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
-`MUXI_RENDER_DEVICE` to the assigned render node. Put a photo at
-`outputs/source.jpg` and run from the repository root.
+`MUXI_RENDER_DEVICE` to the assigned render node.
+
+Example input · [source.jpg](../../../models/svi_wan22/source.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/svi_wan22/run.sh \
-  --image /outputs/source.jpg --prompt 'A small bird looks from side to side' \
+  --image /workspace/tianyi/models/svi_wan22/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/svi.mp4
 ```
 

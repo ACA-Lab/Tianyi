@@ -4,12 +4,14 @@ Wan2.1 Fun InP generates video from a reference image and a prompt. This workflo
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/wan21_fun_inp_14b_q4_k_m/reference.jpg`. The runner encodes the generated WebP frames as an 832 × 480 MP4 with 49 frames at 16 fps.
+The runner encodes the generated WebP frames as an 832 × 480 MP4 with 49 frames at 16 fps.
+
+Example input · [reference.jpg](../../../models/wan21_fun_inp_14b_q4_k_m/reference.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_fun_inp_14b_q4_k_m/run.sh \
-  --image /outputs/wan21_fun_inp_14b_q4_k_m/reference.jpg \
-  --prompt 'A brown bear walks through a stream.' \
+  --image /workspace/tianyi/models/wan21_fun_inp_14b_q4_k_m/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/wan21_fun_inp_14b_q4_k_m/sample.mp4
 ```
 

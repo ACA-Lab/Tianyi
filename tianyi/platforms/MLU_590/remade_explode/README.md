@@ -4,12 +4,12 @@ Remade Explode is a Wan2.1 I2V 14B LoRA that adds a stylized burst effect to an 
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_explode/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_explode/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_explode/run.sh \
-  --image /outputs/remade_explode/reference.jpg \
-  --prompt '3xp105ion huge explosion, a cartoon balloon bursts into colorful confetti' \
+  --image /workspace/tianyi/models/remade_explode/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_explode/sample.mp4
 ```
 

@@ -4,11 +4,12 @@ This LoRA edits a source image according to a text instruction. The launcher dow
 
 ## Inference
 
-Put the input image at `outputs/source.png` and run from the repository root.
+Example input · [castle.jpg](../../../models/klein_base_9b_distill_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_base_9b_distill_lora/run.sh \
-  --image /outputs/source.png --prompt 'Replace the background with a snowy forest.' \
+  --image /workspace/tianyi/models/klein_base_9b_distill_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

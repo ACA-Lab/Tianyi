@@ -9,10 +9,12 @@ the surface at octree resolution 384.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
-Save the front view as `outputs/front.png` and run from the repository root.
+
+Example input · [mug.png](../../../models/hy3d_bench_2048/mug.png)
 
 ```sh
-bash tianyi/platforms/MLU_590/hy3d_bench_2048/run.sh --image /outputs/front.png --output /outputs/mesh.glb
+bash tianyi/platforms/MLU_590/hy3d_bench_2048/run.sh \
+  --image /workspace/tianyi/models/hy3d_bench_2048/mug.png --output /outputs/mesh.glb
 ```
 
 ## Evaluation

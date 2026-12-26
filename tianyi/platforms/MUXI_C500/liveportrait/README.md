@@ -6,12 +6,14 @@ for face detection and landmarks. The first run downloads the same
 [published weights][weights] as A100.
 
 Build the [shared C500 image][image] and set `MUXI_RENDER_DEVICE`.
-Place the portrait and driving video in the repository's `outputs` directory.
+
+Example inputs · [portrait.jpg](../../../models/liveportrait/portrait.jpg) · [portrait-motion.mp4](../../../models/liveportrait/portrait-motion.mp4)
 
 ~~~sh
 tianyi/platforms/MUXI_C500/liveportrait/run.sh \
-  --source /outputs/portrait.jpg --driving /outputs/driving.mp4 \
-  --seed 42 --output-dir /outputs/liveportrait
+  --source /workspace/tianyi/models/liveportrait/portrait.jpg \
+  --driving /workspace/tianyi/models/liveportrait/portrait-motion.mp4 --seed 42 \
+  --output-dir /outputs/liveportrait
 ~~~
 
 The [evaluation][evaluation] downloads an author example, generates

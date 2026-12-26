@@ -8,12 +8,14 @@ generates a 512 × 512 image in BF16 with 20 steps, true CFG 4 and LoRA weight 1
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
-and place a photo at `outputs/portrait.jpg`. Run from the repository root.
+Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). Run from the repository root.
+
+Example input · [portrait.jpg](../../../models/qwen_edit_photo_to_anime/portrait.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_photo_to_anime/run.sh \
-  --image /outputs/portrait.jpg --prompt "Turn this portrait into an anime illustration." \
+  --image /workspace/tianyi/models/qwen_edit_photo_to_anime/portrait.jpg \
+  --prompt 'Keep the expression and the pose.' \
   --seed 42 --output /outputs/anime.png
 ```
 

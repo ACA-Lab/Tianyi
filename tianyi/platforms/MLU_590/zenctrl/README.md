@@ -7,7 +7,6 @@ areas with white and encodes the object twice. FLUX.1-schnell generates a
 
 ## Inference
 
-Put the reference image in `outputs/mug.png` and run from the repository root.
 The launcher downloads the [subject adapter](https://huggingface.co/fotographerai/zenctrl_tools)
 from Hugging Face and the [base files](base.json) from ModelScope.
 
@@ -15,10 +14,13 @@ Use the shared noise tables in `$HF_HOME/tianyi/a100-sincos`. For a new cache,
 run `python3 -m scripts.build_mlu590_sincos` once on an A100 with CUDA 12.4
 and copy that directory to the same location on the MLU host.
 
+Example input · [mug.png](../../../models/zenctrl/mug.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/zenctrl/run.sh --image /outputs/mug.png \
-    --prompt 'A studio photograph of this object on a white background' \
-    --seed 42 --output /outputs/zenctrl.png
+bash tianyi/platforms/MLU_590/zenctrl/run.sh \
+  --image /workspace/tianyi/models/zenctrl/mug.png \
+  --prompt 'A studio photograph of this object on a white background' \
+  --seed 42 --output /outputs/zenctrl.png
 ```
 
 ## Evaluation

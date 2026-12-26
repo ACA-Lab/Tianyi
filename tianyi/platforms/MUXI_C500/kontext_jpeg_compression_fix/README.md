@@ -8,11 +8,13 @@ downloads the LoRA from Hugging Face and the base model from ModelScope.
 
 Follow the [C500 setup](../README.md#setup) and place the shared
 [A100 lookup table](../pyramid_flow_sd3/README.md#inference) in `outputs/`.
-Save your input image as `outputs/source.jpg`.
+
+Example input · [castle.jpg](../../../models/kontext_jpeg_compression_fix/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kontext_jpeg_compression_fix/run.sh \
-  --image /outputs/source.jpg --prompt 'Restore the details in the trees.' \
+  --image /workspace/tianyi/models/kontext_jpeg_compression_fix/castle.jpg \
+  --prompt 'Recover fine details in the brickwork.' \
   --seed 42 --output /outputs/result.png
 ```
 

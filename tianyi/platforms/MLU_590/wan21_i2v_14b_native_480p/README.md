@@ -4,12 +4,14 @@ Wan2.1 I2V 14B animates a reference image with a text prompt. This variant loads
 
 ## Inference
 
-From the repository root, place the reference image at `outputs/wan21_i2v_14b_native_480p/reference.jpg`. The shared image downloads the weights from Hugging Face on first use.
+The shared image downloads the weights from Hugging Face on first use.
+
+Example input · [bear.jpg](../../../models/wan21_lightx2v_i2v_14b/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_i2v_14b_native_480p/run.sh \
-  --image /outputs/wan21_i2v_14b_native_480p/reference.jpg \
-  --prompt 'A bird takes flight over a lake.' \
+  --image /workspace/tianyi/models/wan21_lightx2v_i2v_14b/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21_i2v_14b_native_480p/sample.mp4
 ```
 

@@ -7,13 +7,15 @@ from Hugging Face.
 
 ## Inference
 
-Place a road image at `outputs/road.jpg`. The [A100 settings](../../../models/vista/config.json)
+The [A100 settings](../../../models/vista/config.json)
 use 50 Euler EDM steps and guidance 2.5. Vista runs the denoiser in FP16 and
 the VAE in FP32. It saves 25 frames at 768 × 384 and a 10 fps video.
 
+Example input · [road.jpg](../../../models/vista/road.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/vista/run.sh \
-  --image /outputs/road.jpg --seed 42 --output-dir /outputs/vista
+  --image /workspace/tianyi/models/vista/road.jpg --seed 42 --output-dir /outputs/vista
 ```
 
 ## Evaluation

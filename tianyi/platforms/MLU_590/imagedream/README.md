@@ -4,9 +4,12 @@ ImageDream takes one reference image and a text prompt and generates four views 
 
 ## Inference
 
+Example input · [object.png](../../../models/multi_view_diffusion/object.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/imagedream/run.sh \
-  --image /workspace/input.png --prompt "Dragon armor, 3D asset" \
+  --image /workspace/tianyi/models/multi_view_diffusion/object.png \
+  --prompt 'A ceramic mug' \
   --output-dir /outputs/imagedream
 ```
 

@@ -4,12 +4,12 @@ Remade Car Chase is a Wan2.1 I2V 14B LoRA that animates a vehicle scene with a m
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/remade_car_chase/reference.jpg`. The command writes the MP4 alongside it with the default output mount.
+Example input · [bear.jpg](../../../models/remade_car_chase/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/remade_car_chase/run.sh \
-  --image /outputs/remade_car_chase/reference.jpg \
-  --prompt 'c4r ch4s3 car chase, a tracking shot of two toy cars on a miniature road' \
+  --image /workspace/tianyi/models/remade_car_chase/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade_car_chase/sample.mp4
 ```
 

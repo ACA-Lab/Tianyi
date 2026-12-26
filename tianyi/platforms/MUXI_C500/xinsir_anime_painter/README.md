@@ -6,9 +6,12 @@ Anime Painter uses a scribble and a caption to guide SDXL. The [A100 preset](../
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads [Anime Painter](https://huggingface.co/xinsir/anime-painter/tree/18185a73b6e7fe49f2f2de1bb9d7db0b74a41773) from Hugging Face and [SDXL base 1.0](https://modelscope.cn/models/stabilityai/stable-diffusion-xl-base-1.0) from ModelScope.
 
+Example input · [avatar-line.png](../../../models/xinsir_anime_painter/avatar-line.png)
+
 ~~~sh
-TIANYI_ASSET_DIR="$PWD/inputs" bash tianyi/platforms/MUXI_C500/xinsir_anime_painter/run.sh \
-  --image /assets/scribble.png --prompt 'a red cabin by a lake' \
+bash tianyi/platforms/MUXI_C500/xinsir_anime_painter/run.sh \
+  --image /workspace/tianyi/models/xinsir_anime_painter/avatar-line.png \
+  --prompt 'A cheerful cartoon character waves' \
   --seed 42 --output /outputs/xinsir_anime_painter/cabin.png
 ~~~
 

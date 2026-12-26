@@ -4,12 +4,13 @@
 
 ## Inference
 
-Save a photo as `outputs/photo.jpg` and run from the repository root.
+Example input · [castle.jpg](../../../models/flux2_klein_kv_9b_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux2_klein_kv_9b_edit/run.sh \
-    --image /outputs/photo.jpg --prompt 'Make it a watercolor' \
-    --seed 42 --output /outputs/klein.png
+  --image /workspace/tianyi/models/flux2_klein_kv_9b_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/klein.png
 ```
 
 One MLU590 holds the BF16 pipeline. The [A100 runner](../../../models/flux2_klein_kv_9b_edit/README.md) places the text encoder on a second card. Both generate a 1024 × 1024 image in four steps using a device-local generator.

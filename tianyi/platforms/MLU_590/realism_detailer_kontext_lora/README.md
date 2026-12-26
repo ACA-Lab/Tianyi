@@ -10,10 +10,13 @@ source to 768 × 512, keeping more of the upper part of the frame.
 Use a portrait in the repository root. The A100 and MLU590 runners share
 the same crop, 20 FlowMatch Euler steps and guidance 3.5.
 
+Example input · [portrait.jpg](../../../models/realism_detailer_kontext_lora/portrait.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/realism_detailer_kontext_lora/run.sh \
-    --image portrait.png --prompt 'Add details to this face, improve skin details.' \
-    --seed 42 --output /outputs/detail.png
+  --image /workspace/tianyi/models/realism_detailer_kontext_lora/portrait.jpg \
+  --prompt 'Keep the natural skin texture and soften the shadows.' \
+  --seed 42 --output /outputs/detail.png
 ```
 
 ## Evaluation

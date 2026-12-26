@@ -9,20 +9,19 @@ uses the step-800 adapter at weight 1, BF16 and sequential CPU offload.
 
 [Build the shared image and select one card](../README.md#setup). Request
 access to [FLUX.2 Klein 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B)
-and export `HF_TOKEN` for the first download. From the repository root,
-prepare the Syn-Vis pairs and run the first pair with its fixed instruction.
+and export `HF_TOKEN` for the first download.
+
+Example inputs · [avatar.png](../../../models/klein_9b_synvis_face_swap/avatar.png) · [mannequin.png](../../../models/klein_9b_synvis_face_swap/mannequin.png)
 
 ```sh
-python3 -m evaluation.synvis_faces.evaluate_MUXIC500 --model klein_9b_synvis_face_swap --phase prepare
-export TIANYI_OUTPUT_DIR="$PWD/outputs/klein_9b_synvis_face_swap/synvis_faces50_muxic500"
-head -n 1 "$TIANYI_OUTPUT_DIR/requests.jsonl" > "$TIANYI_OUTPUT_DIR/first.jsonl"
-bash tianyi/platforms/MUXI_C500/klein_9b_synvis_face_swap/run.sh --requests /outputs/first.jsonl
+bash tianyi/platforms/MUXI_C500/klein_9b_synvis_face_swap/run.sh \
+  --image /workspace/tianyi/models/klein_9b_synvis_face_swap/avatar.png \
+          /workspace/tianyi/models/klein_9b_synvis_face_swap/mannequin.png \
+  --prompt 'Replace the face in the second image with the face from the first image.' \
+  --seed 42 --output /outputs/result.png
 ```
 
-The script resizes both RGB images to 512 × 512 and generates
-`images/m890-face-001.png` in the output directory using 25 steps,
-guidance 2.5 and CPU seed 42.
-
+The script resizes both images to 512 × 512 and uses 25 steps, guidance 2.5 and CPU seed 42.
 ## Evaluation
 
 Run all [50 Syn-Vis pairs](../../../../evaluation/synvis_faces/README.md)

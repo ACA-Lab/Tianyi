@@ -9,12 +9,13 @@ and set `MUXI_RENDER_DEVICE` to the allocated render node. Set `HF_TOKEN`
 for an account with access to [ManiFold](https://huggingface.co/SVECTOR-CORPORATION/ManiFold).
 The first run downloads the checkpoint and Meta's DINOv2 encoder weights.
 
-Place the input in `outputs/source.png` and run from the repository root.
 The mesh is saved to `outputs/mesh.ply`.
+
+Example input · [mug.png](../../../models/manifold/mug.png)
 
 ```bash
 bash tianyi/platforms/MUXI_C500/manifold/run.sh \
-    --image /outputs/source.png --output /outputs/mesh.ply
+  --image /workspace/tianyi/models/manifold/mug.png --output /outputs/mesh.ply
 ```
 
 The [HY3D-Bench evaluation](../../../../evaluation/hy3d_test_object/README.md)

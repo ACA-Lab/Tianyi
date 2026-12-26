@@ -9,15 +9,17 @@ It generates 33 frames at 576 × 320 and saves an MP4 at 24 fps.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the allocated render node. Place the
-conditioning image in `outputs/bear.jpg`. The launcher downloads the
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the
 [model files](../../../models/ltx_10eros_v1_split/config.json)
 from Hugging Face on first use.
 
+Example input · [bear.jpg](../../../models/ltx_10eros_v1_split/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx_10eros_v1_split/run.sh \
-    --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
-    --seed 42 --output /outputs/bear.mp4
+  --image /workspace/tianyi/models/ltx_10eros_v1_split/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/bear.mp4
 ```
 
 ## Evaluation

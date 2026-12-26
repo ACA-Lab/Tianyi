@@ -7,11 +7,11 @@ It runs six Euler steps and generates 33 frames at 512 × 896 and 16 fps.
 Run from the repository root with the shared C500 image and an allocated
 render node.
 
+Example inputs · [sample-request.jsonl](../../../models/scail2_q6_k/sample-request.jsonl) · [full-person.jpg](../../../models/scail2_q6_k/full-person.jpg) · [full-person-motion.mp4](../../../models/scail2_q6_k/full-person-motion.mp4)
+
 ```sh
 tianyi/platforms/MUXI_C500/scail2_q6_k/run.sh \
-  --image /outputs/reference.png --control /outputs/driver.mp4 \
-  --prompt 'A dancer steps forward and lifts both arms.' --seed 42 \
-  --output /outputs/scail2.mp4
+  --requests /workspace/tianyi/models/scail2_q6_k/sample-request.jsonl
 ```
 
 The launcher downloads the pinned SCAIL-2 checkpoint, SAM 3.1, Wan 2.1

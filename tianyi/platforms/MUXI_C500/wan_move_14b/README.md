@@ -12,10 +12,14 @@ Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and s
 pixels of the original image. The script scales the frame and tracks to
 640 × 368 and writes an 81-frame video at 16 fps.
 
+Example inputs · [moving-mug.png](../../../models/wan_move_14b/moving-mug.png) · [moving-mug-tracks.npy](../../../models/wan_move_14b/moving-mug-tracks.npy) · [moving-mug-visible.npy](../../../models/wan_move_14b/moving-mug-visible.npy)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan_move_14b/run.sh \
-  --image /outputs/reference.jpg --track /outputs/tracks.npy \
-  --visibility /outputs/visibility.npy --prompt 'A boat crosses the water.' \
+  --image /workspace/tianyi/models/wan_move_14b/moving-mug.png \
+  --track /workspace/tianyi/models/wan_move_14b/moving-mug-tracks.npy \
+  --visibility /workspace/tianyi/models/wan_move_14b/moving-mug-visible.npy \
+  --prompt 'A mug slides to the right.' \
   --seed 42 --output /outputs/wan_move.mp4
 ```
 

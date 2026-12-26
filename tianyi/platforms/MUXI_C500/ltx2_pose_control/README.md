@@ -6,12 +6,14 @@ IC-LoRA from Hugging Face and generates 33 frames at 576 × 320 and 24 fps
 using 50 Euler steps and CFG 4.
 [Model card](https://huggingface.co/Lightricks/LTX-2-19b-IC-LoRA-Pose-Control)
 
-Follow the [C500 setup](../README.md#setup) and place `guide_000.png` through
-`guide_032.png` in `outputs/guide/`.
+Follow the [C500 setup](../README.md#setup).
+
+Example input · [pose-guides](../../../models/ltx2_pose_control/pose-guides/)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx2_pose_control/run.sh \
-  --guide-dir /outputs/guide --prompt 'An adult man walks from left to right' \
+  --guide-dir /workspace/tianyi/models/ltx2_pose_control/pose-guides \
+  --prompt 'A person slowly raises both arms' \
   --seed 42 --output /outputs/generated.mp4
 ```
 

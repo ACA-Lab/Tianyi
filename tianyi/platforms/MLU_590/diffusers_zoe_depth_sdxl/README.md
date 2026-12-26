@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a reversed grayscale depth map as `outputs/depth.png`. The launcher downloads SDXL, ControlNet and the FP16 VAE from Hugging Face. For a new shared cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME` to reproduce the initial noise.
+The launcher downloads SDXL, ControlNet and the FP16 VAE from Hugging Face. For a new shared cache, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME` to reproduce the initial noise.
+
+Example input · [room-depth-control.png](../../../models/diffusers_zoe_depth_sdxl/room-depth-control.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/diffusers_zoe_depth_sdxl/run.sh \
-  --image /outputs/depth.png --prompt 'A cyclist riding along a path' \
+  --image /workspace/tianyi/models/diffusers_zoe_depth_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

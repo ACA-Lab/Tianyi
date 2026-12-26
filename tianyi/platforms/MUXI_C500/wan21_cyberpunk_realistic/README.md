@@ -8,14 +8,16 @@ and shift 5. Each clip has 17 frames at 832 × 480 and 8 fps.
 
 ## Inference
 
-Use the [shared C500 image](../whitebox_cartoonizer/README.md) and place
-the reference image in `outputs/`. The launcher downloads the
+Use the [shared C500 image](../whitebox_cartoonizer/README.md). The launcher downloads the
 [model files](../../../models/wan21_cyberpunk_realistic/config.json)
 from Hugging Face.
 
+Example input · [bear.jpg](../../../models/wan21_cyberpunk_realistic/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/wan21_cyberpunk_realistic/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/wan21_cyberpunk_realistic/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wan21_cyberpunk_realistic/sample.mkv
 ```
 

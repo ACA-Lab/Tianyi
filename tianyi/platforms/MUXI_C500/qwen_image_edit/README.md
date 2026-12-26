@@ -4,11 +4,14 @@ Qwen Image Edit modifies an input image from a text instruction. C500 uses the A
 
 ## Inference
 
-Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md), set `MUXI_RENDER_DEVICE` and put the source image in `outputs/`.
+Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md) and set `MUXI_RENDER_DEVICE`.
+
+Example input · [castle.jpg](../../../models/qwen_image_edit/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_image_edit/run.sh \
-  --image /outputs/input.jpg --prompt "Change the lighting to sunset." \
+  --image /workspace/tianyi/models/qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

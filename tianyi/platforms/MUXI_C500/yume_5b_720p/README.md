@@ -4,11 +4,15 @@
 
 ## Inference
 
-[Build the shared image](../README.md#setup) from the repository root, select the assigned card and put the input image in `outputs/input.jpg`. The first run downloads the [Hugging Face checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P) pinned in the [shared configuration](../../../models/yume_5b_720p/config.json).
+[Build the shared image](../README.md#setup) from the repository root, select the assigned card. The first run downloads the [Hugging Face checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P) pinned in the [shared configuration](../../../models/yume_5b_720p/config.json).
+
+Example input · [input.jpg](../../../models/yume_5b_720p/input.jpg)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/yume_5b_720p/run.sh \
-  --image /outputs/input.jpg --prompt 'A train crosses a bridge' --seed 42
+  --image /workspace/tianyi/models/yume_5b_720p/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42
 ~~~
 
 The video is saved to `outputs/yume-5b.mp4`.

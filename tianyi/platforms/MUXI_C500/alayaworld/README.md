@@ -9,11 +9,14 @@ BF16 sampler runs four steps with guidance 1 and writes 32 frames at
 The shared C500 image downloads the AlayaWorld, Gemma and Depth Anything 3
 checkpoints from Hugging Face. Set `HF_TOKEN` after accepting the access
 terms for the [Gemma checkpoint](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized).
-Follow the [C500 setup](../README.md#setup) for four GPUs. Place the reference image in `outputs`.
+Follow the [C500 setup](../README.md#setup) for four GPUs.
+
+Example input · [input.jpg](../../../models/alayaworld/input.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/alayaworld/run.sh \
-  --image /outputs/input.png --prompt 'A boat drifts along the river' \
+  --image /workspace/tianyi/models/alayaworld/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --output /outputs/alayaworld.mp4
 ```
 

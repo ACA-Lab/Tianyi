@@ -7,11 +7,14 @@ It runs 50 flow-matching steps with guidance 5, seed 42 and octree resolution 38
 
 ## Inference
 
-Place an RGBA image with a transparent background in `outputs/input.png`.
 Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590).
 
+Example input · [mug.png](../../../models/hunyuan3d_2_shape/mug.png)
+
 ```sh
-bash tianyi/platforms/MLU_590/hunyuan3d_2_shape/run.sh --image /outputs/input.png --output /outputs/shape.glb
+bash tianyi/platforms/MLU_590/hunyuan3d_2_shape/run.sh \
+  --image /workspace/tianyi/models/hunyuan3d_2_shape/mug.png \
+  --output /outputs/shape.glb
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@ SDXL VAE FP16 Fix is an SDXL autoencoder checkpoint. The MLU590 runner encodes R
 
 ## Inference
 
-Place the input RGB image at `outputs/input.png` before running this command. The reconstruction is saved at `outputs/reconstruction.png`.
+The reconstruction is saved at `outputs/reconstruction.png`.
+
+Example input · [castle.jpg](../../../models/sdxl_vae_fp16_fix/castle.jpg)
 
 ```sh
 tianyi/platforms/MLU_590/sdxl_vae_fp16_fix/run.sh \
-  --image /outputs/input.png --output /outputs/reconstruction.png
+  --image /workspace/tianyi/models/sdxl_vae_fp16_fix/castle.jpg \
+  --output /outputs/reconstruction.png
 ```
 
 ## Evaluation

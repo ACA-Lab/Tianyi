@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. Put an RGBA image with a transparent background in `outputs/input.png`. The first run downloads the model from Hugging Face and the DINOv2 encoder weights from Meta.
+Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) and prepare the [shared noise tables](../chronoedit_14b/README.md#inference) once. The first run downloads the model from Hugging Face and the DINOv2 encoder weights from Meta.
+
+Example input · [mug.png](../../../models/direct3d_s2/mug.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/direct3d_s2/run.sh \
-    --image /outputs/input.png --seed 42 --output /outputs/shape.ply
+  --image /workspace/tianyi/models/direct3d_s2/mug.png --seed 42 \
+  --output /outputs/shape.ply
 ```
 
 Both stages use guidance 7. The [sampling settings](../../../models/direct3d_s2/config.json) specify 12 dense steps, 8 sparse steps and no remeshing. Sparse attention and convolution run on the MLU. Downsampling uses FP64 on the CPU.

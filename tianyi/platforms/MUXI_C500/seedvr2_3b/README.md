@@ -6,11 +6,14 @@
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The image includes the [author’s code and text embeddings](https://github.com/ByteDance-Seed/SeedVR). The first run downloads the 3B checkpoint and video VAE from Hugging Face.
 
-Place an image at `outputs/input.png`. The launcher starts one worker on the selected device.
+The launcher starts one worker on the selected device.
+
+Example input · [bench-128.png](../../../models/seedvr2_3b/bench-128.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/seedvr2_3b/run.sh \
-  --image /outputs/input.png --output /outputs/restored.png --seed 42
+  --image /workspace/tianyi/models/seedvr2_3b/bench-128.png \
+  --output /outputs/restored.png --seed 42
 ```
 
 ## Evaluation

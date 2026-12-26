@@ -4,11 +4,14 @@
 
 ## Inference
 
-Use the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) with Cambricon xFormers `0.0.30+mlu0.12.0.pt2.9`. Put the reference image in `outputs/` and run from the repository root.
+Use the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) with Cambricon xFormers `0.0.30+mlu0.12.0.pt2.9`.
+
+Example input · [avatar.png](../../../models/stable_animator/avatar.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/stable_animator/run.sh \
-    --image /outputs/reference.png --author-poses --output /outputs/animation.mp4
+  --image /workspace/tianyi/models/stable_animator/avatar.png --author-poses \
+  --output /outputs/animation.mp4
 ```
 
 The first run downloads the [weights and example poses](https://huggingface.co/FrancisRing/StableAnimator/tree/172658c01f49905d09f33c8872cc701e3f6d9ec5) and the [face preprocessing weights](https://huggingface.co/leonelhs/facexlib/tree/d3ad6bbf8333a8f4286c9cdd71b12dc7cd66fd8a). Replace `--author-poses` with `--poses /outputs/poses` to use your own sequence of RGB maps named `frame_0.png`, `frame_1.png`, and so on.

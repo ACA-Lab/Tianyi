@@ -5,12 +5,13 @@ views of a scene. This launcher downloads the released checkpoint from
 [Hugging Face](https://huggingface.co/lhjiang/anysplat/tree/d2e8c343672646041ad4ea518184968f94362f01).
 It runs view aggregation in BF16 and the camera head in FP32.
 
-Place the input images under `outputs/views` and pass them in view order.
+Example inputs · [kitchen-00.jpg](../../../models/anysplat/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/anysplat/kitchen-08.jpg)
 
 ```sh
 tianyi/platforms/MLU_590/anysplat/run.sh \
-    --images /outputs/views/00.jpg /outputs/views/01.jpg \
-    --output /outputs/poses.npz
+  --images /workspace/tianyi/models/anysplat/kitchen-00.jpg \
+           /workspace/tianyi/models/anysplat/kitchen-08.jpg \
+  --output /outputs/poses.npz
 ```
 
 The evaluator downloads the fixed CO3D scenes and selects views 0, 2, 4 and 6

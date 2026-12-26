@@ -6,15 +6,17 @@ original RGB image and resizes it and the mask for 512 × 512 inference.
 
 ## Inference
 
-Save a photo as `outputs/photo.png` and run from the repository root.
 The first run downloads the [FP16 weights](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/tree/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb).
 The [A100 configuration](../../../models/sd15_inpainting/config.json)
 uses DDIM with 50 steps, guidance 7.5 and strength 1.0.
 
+Example input · [castle.jpg](../../../models/sd15_inpainting/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/sd15_inpainting/run.sh \
-    --image /outputs/photo.png --prompt 'A watercolor of a village in the hills.' \
-    --seed 42 --output /outputs/sd15_inpainting/village.png
+  --image /workspace/tianyi/models/sd15_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/sd15_inpainting/village.png
 ```
 
 The CPU approximates two CUDA Philox draws for the initial noise and the

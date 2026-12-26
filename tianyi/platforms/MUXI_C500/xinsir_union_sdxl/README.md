@@ -10,9 +10,12 @@ Use the [shared C500 image](../whitebox_cartoonizer/README.md) and set
 `MUXI_RENDER_DEVICE` to the assigned card's render node. The first run
 downloads [Union][union] and [SDXL][base] from Hugging Face.
 
+Example input · [room-depth-control.png](../../../models/xinsir_union_sdxl/room-depth-control.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/xinsir_union_sdxl/run.sh \
-  --image /assets/depth.png --prompt 'A cyclist riding along a path' \
+bash tianyi/platforms/MUXI_C500/xinsir_union_sdxl/run.sh \
+  --image /workspace/tianyi/models/xinsir_union_sdxl/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/xinsir_union_sdxl/cyclist.png
 ```
 

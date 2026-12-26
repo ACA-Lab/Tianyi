@@ -6,10 +6,13 @@ subject so it blends into the background. The runner adds the author's
 20 FlowMatch Euler steps, and guidance 3.5.
 [Model card](https://huggingface.co/gokaygokay/Light-Fix-Kontext-Dev-LoRA)
 
+Example input · [portrait.jpg](../../../models/light_fix_kontext_lora/portrait.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/light_fix_kontext_lora/run.sh \
-    --image composite.png --prompt 'Match the soft light from the window.' \
-    --seed 42 --output /outputs/relit.png
+  --image /workspace/tianyi/models/light_fix_kontext_lora/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
+  --seed 42 --output /outputs/relit.png
 ```
 
 The evaluator runs the same 50-image ImgEdit benchmark as A100.

@@ -8,12 +8,15 @@ transformer and pass the final latents back to the VAE for decoding.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set
 `MUXI_RENDER_DEVICES` to four comma-separated render nodes on one host.
-Save your reference as `outputs/reference.jpg`. The first run downloads
+The first run downloads
 the [StepVideo weights](https://huggingface.co/stepfun-ai/stepvideo-ti2v/tree/3d7471a88c57ddc1387b2eae46cd003dafbc8c5b).
+
+Example input · [reference.jpg](../../../models/stepvideo_ti2v/reference.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/stepvideo_ti2v/run.sh \
-  --image /outputs/reference.jpg --prompt 'The subject turns toward the camera.' \
+  --image /workspace/tianyi/models/stepvideo_ti2v/reference.jpg \
+  --prompt 'The subject turns toward the camera.' \
   --seed 42 --output /outputs/video.mp4
 ```
 

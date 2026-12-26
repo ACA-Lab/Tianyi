@@ -4,12 +4,15 @@
 
 ## Inference
 
-Place `masked.png` in `$PWD/outputs`. Paint the region to fill solid white in the input image.
+Paint the region to fill solid white in the input image.
+
+Example input · [castle.jpg](../../../models/dreamer_sdxl_controlnet_inpaint/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/dreamer_sdxl_controlnet_inpaint/run.sh \
-    --image /outputs/masked.png --prompt 'A stone bridge across a forest stream.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/dreamer_sdxl_controlnet_inpaint/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

@@ -9,12 +9,15 @@ guidance 0 and a CPU generator.
 
 Use the shared C500 image and set MUXI_RENDER_DEVICE to the allocated
 render node. Obtain access to the base weights on Hugging Face and set
-HF_TOKEN. Place your reference image in the mounted output directory.
+HF_TOKEN.
+
+Example input · [flux-clay.jpg](../../../models/krea2_style_reference/flux-clay.jpg)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/krea2_style_reference/run.sh \
-  --image /outputs/style.png --prompt 'a white yeti reading a book' --seed 42 \
-  --output /outputs/yeti.png
+  --image /workspace/tianyi/models/krea2_style_reference/flux-clay.jpg \
+  --prompt 'a white yeti reading a book' \
+  --seed 42 --output /outputs/yeti.png
 ~~~
 
 Run the 100-prompt GenEval benchmark with the fixed author reference.

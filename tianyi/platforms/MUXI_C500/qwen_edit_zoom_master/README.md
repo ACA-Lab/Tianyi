@@ -6,12 +6,15 @@ Zoom Master reframes an image around a region highlighted in red.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
+The first run downloads [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 and the [adapter](https://huggingface.co/prithivMLmods/QIE-2511-Zoom-Master) from Hugging Face.
+
+Example input · [marked-sign.png](../../../models/qwen_edit_zoom_master/marked-sign.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_zoom_master/run.sh \
-  --image /outputs/input.jpg --prompt 'Keep the texture of the petals in focus.' \
+  --image /workspace/tianyi/models/qwen_edit_zoom_master/marked-sign.png \
+  --prompt 'Show a close-up of the sign.' \
   --seed 42 --output /outputs/result.png
 ```
 

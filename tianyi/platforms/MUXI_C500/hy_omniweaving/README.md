@@ -4,11 +4,14 @@ HY-OmniWeaving animates a reference image using a text prompt. The [A100 setting
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to your allocated render node and place a reference image at `outputs/input.jpg`. The first run downloads [HY-OmniWeaving](https://huggingface.co/tencent/HY-OmniWeaving) and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) from Hugging Face and the auxiliary encoders from ModelScope.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. The first run downloads [HY-OmniWeaving](https://huggingface.co/tencent/HY-OmniWeaving) and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) from Hugging Face and the auxiliary encoders from ModelScope.
+
+Example input · [bench.jpg](../../../models/hy_omniweaving/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/hy_omniweaving/run.sh \
-  --image /outputs/input.jpg --prompt 'The camera slowly moves toward the subject.' \
+  --image /workspace/tianyi/models/hy_omniweaving/bench.jpg \
+  --prompt 'The camera slowly moves toward the subject.' \
   --seed 42 --output /outputs/subject.mp4
 ```
 

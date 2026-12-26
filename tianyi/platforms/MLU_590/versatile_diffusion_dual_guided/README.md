@@ -6,9 +6,12 @@ and A100 settings for 512 × 512 output, 50 DDIM steps, guidance scale
 7.5 and text-to-image strength 0.75.
 [Model revision](https://huggingface.co/shi-labs/versatile-diffusion/tree/2926f8e11ea526b562cd592b099fcf9c2985d0b7)
 
+Example input · [castle.jpg](../../../models/versatile_diffusion_dual_guided/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/versatile_diffusion_dual_guided/run.sh \
-  --image /workspace/photo.png --prompt "Turn the photograph into a watercolor." \
+  --image /workspace/tianyi/models/versatile_diffusion_dual_guided/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/watercolor.png
 ```
 

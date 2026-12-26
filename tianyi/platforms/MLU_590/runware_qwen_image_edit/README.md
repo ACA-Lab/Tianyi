@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place a photo at `outputs/house.jpg`. The edited image is saved alongside it.
+Example input · [castle.jpg](../../../models/runware_qwen_image_edit/castle.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/runware_qwen_image_edit/run.sh \
-    --image /outputs/house.jpg --prompt "Paint the front door dark green." \
-    --seed 42 --output /outputs/green-door.png
+  --image /workspace/tianyi/models/runware_qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/green-door.png
 ```
 
 The model runs in BF16 with 50 steps and true CFG 4. Each platform generates the initial noise on its own device using the supplied seed.

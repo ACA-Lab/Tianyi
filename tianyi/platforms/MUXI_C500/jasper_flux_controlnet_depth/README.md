@@ -8,14 +8,15 @@ and ControlNet run in BF16 with model CPU offload.
 
 ## Inference
 
-Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference),
-set `MUXI_RENDER_DEVICE` to your card's render node and place a photo at
-`outputs/reference.jpg`. Run from the repository root. The first run
+Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to your card's render node. Run from the repository root. The first run
 downloads the base from ModelScope and both control models from Hugging Face.
+
+Example input · [bench.jpg](../../../models/jasper_flux_controlnet_depth/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/jasper_flux_controlnet_depth/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/jasper_flux_controlnet_depth/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/jasper_flux_controlnet_depth/bench.png
 ```
 

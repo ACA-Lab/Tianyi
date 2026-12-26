@@ -7,13 +7,14 @@ after moving the pipeline to the card.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photo in
-`outputs/person.jpg`. The first run downloads the base weights and adapter.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the base weights and adapter.
+
+Example input · [outfit-board.png](../../../models/virtual_tryon_kontext_lora/outfit-board.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/virtual_tryon_kontext_lora/run.sh \
-  --image /outputs/person.jpg --prompt 'a blue denim jacket' \
+  --image /workspace/tianyi/models/virtual_tryon_kontext_lora/outfit-board.png \
+  --prompt 'Put the reference outfit on the person.' \
   --seed 42 --output /outputs/result.png
 ```
 

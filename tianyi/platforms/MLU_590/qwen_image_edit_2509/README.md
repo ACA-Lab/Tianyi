@@ -6,15 +6,17 @@ from the host as each layer runs. The CPU generates the initial noise.
 
 ## Inference
 
-Save a photo as `outputs/photo.png` and run from the repository root.
 The first run downloads the [checkpoint](https://huggingface.co/Qwen/Qwen-Image-Edit-2509/tree/d3968ef930e841f4c73640fb8afa3b306a78167e).
 Both platforms use the [same settings](../../../models/qwen_image_edit_2509/config.json)
 with 40 steps, true CFG 4, guidance 1 and a single space as the negative prompt.
 
+Example input · [castle.jpg](../../../models/qwen_image_edit_2509/castle.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/qwen_image_edit_2509/run.sh \
-    --image /outputs/photo.png --prompt 'Turn the photo into a clay sculpture.' \
-    --seed 42 --output /outputs/qwen_image_edit_2509/clay.png
+  --image /workspace/tianyi/models/qwen_image_edit_2509/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/qwen_image_edit_2509/clay.png
 ```
 
 ## Evaluation

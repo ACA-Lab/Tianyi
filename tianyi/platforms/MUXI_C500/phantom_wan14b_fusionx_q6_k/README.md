@@ -7,14 +7,15 @@ uses the same image in both subject slots and generates 25 frames at
 CFG 1 and shift 5.
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-on a host with AVX-512F and AVX-512DQ support. Set `MUXI_RENDER_DEVICE` to
-the assigned render node and put `reference.jpg` in the mounted output
-directory. The first run downloads the [Q6_K weights](https://huggingface.co/QuantStack/Phantom_Wan_14B_FusionX-GGUF)
+on a host with AVX-512F and AVX-512DQ support. Set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads the [Q6_K weights](https://huggingface.co/QuantStack/Phantom_Wan_14B_FusionX-GGUF)
 and the [UMT5 encoder and Wan VAE](https://huggingface.co/Comfy-Org/Wan-2.1).
+
+Example input · [bear.jpg](../../../models/phantom_wan14b_fusionx_q6_k/bear.jpg)
 
 ```bash
 tianyi/platforms/MUXI_C500/phantom_wan14b_fusionx_q6_k/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/phantom_wan14b_fusionx_q6_k/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/phantom.mp4
 ```
 

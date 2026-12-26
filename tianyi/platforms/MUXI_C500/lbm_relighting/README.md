@@ -10,9 +10,12 @@ aspect buckets, BF16 weights, and one sampling step.
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example input · [composite.jpg](../../../models/lbm_relighting/composite.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/lbm_relighting/run.sh \
-  --image /assets/composite.jpg --seed 42 --output /outputs/relit.png
+bash tianyi/platforms/MUXI_C500/lbm_relighting/run.sh \
+  --image /workspace/tianyi/models/lbm_relighting/composite.jpg --seed 42 \
+  --output /outputs/relit.png
 ```
 
 ## Evaluation

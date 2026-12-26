@@ -6,11 +6,14 @@ FLUX.1 Depth [dev] generates an RGB image from a caption and a depth map. The de
 
 Request access to [FLUX.1 Depth [dev]](https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev) and set `HF_TOKEN` for the download. Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
-Place a prepared depth map at `outputs/depth.png`. The [sampling settings](../../../models/flux_1_depth_dev/config.json) use 30 steps and guidance 10 at 512 × 512.
+The [sampling settings](../../../models/flux_1_depth_dev/config.json) use 30 steps and guidance 10 at 512 × 512.
+
+Example input · [room-depth-control.png](../../../models/flux_1_depth_dev/room-depth-control.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux_1_depth_dev/run.sh \
-  --image /outputs/depth.png --prompt "A cyclist on a mountain road" \
+  --image /workspace/tianyi/models/flux_1_depth_dev/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
   --seed 42 --output /outputs/cyclist.png
 ```
 

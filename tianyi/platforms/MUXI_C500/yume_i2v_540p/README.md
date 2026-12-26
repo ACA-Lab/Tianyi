@@ -8,15 +8,16 @@ transformer across three cards and keeps T5 on the CPU. It uses the
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICES` to three comma-separated render nodes on one host
-and place your input image in `outputs/input.jpg`. The first run downloads
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICES` to three comma-separated render nodes on one host. The first run downloads
 the [checkpoint](https://huggingface.co/stdstu123/Yume-I2V-540P/tree/4eb626b3f5c92e65f8b173c571b760a9ca7b1020)
 from Hugging Face.
 
+Example input · [input.jpg](../../../models/yume_i2v_540p/input.jpg)
+
 ~~~sh
 bash tianyi/platforms/MUXI_C500/yume_i2v_540p/run.sh \
-  --image /outputs/input.jpg --prompt 'A train crosses a bridge' \
+  --image /workspace/tianyi/models/yume_i2v_540p/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/train.mp4
 ~~~
 

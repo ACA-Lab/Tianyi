@@ -6,12 +6,15 @@ This adapter turns a photo and a short instruction into a YouTube thumbnail.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/fal/Youtube-Thumbnails-Kontext-Dev-LoRA) from Hugging Face.
+
+Example input · [castle.jpg](../../../models/youtube_thumbnails_kontext_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/youtube_thumbnails_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Give the sky a bright sunset and make the foreground stand out.' \
+  --image /workspace/tianyi/models/youtube_thumbnails_kontext_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/result.png
 ```
 

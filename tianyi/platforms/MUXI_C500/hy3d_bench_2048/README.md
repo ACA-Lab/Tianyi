@@ -8,9 +8,11 @@ C500 and A100 use the same model, VAE, and DINOv2 weights, with seed 42,
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 card's render node.
 
+Example input · [mug.png](../../../models/hy3d_bench_2048/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/hy3d_bench_2048/run.sh \
-  --image /assets/front.png --output /outputs/mesh.glb
+bash tianyi/platforms/MUXI_C500/hy3d_bench_2048/run.sh \
+  --image /workspace/tianyi/models/hy3d_bench_2048/mug.png --output /outputs/mesh.glb
 ```
 
 Evaluation generates a mesh from the first HY3D-Bench test object and scores

@@ -2,11 +2,14 @@
 
 Qwen-Image-Edit changes a source image according to a text instruction. This version pairs the [Nunchaku INT4 rank-32 transformer](https://huggingface.co/nunchaku-ai/nunchaku-qwen-image-edit) with [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) in BF16. The C500 adapter unpacks the checkpoint and runs the group-wise INT4 projections with Triton.
 
-Mount the directory containing `source.jpg` through `TIANYI_ASSET_DIR`. The launcher downloads both checkpoints from Hugging Face.
+The launcher downloads both checkpoints from Hugging Face.
+
+Example input · [castle.jpg](../../../models/nunchaku_qwen_image_edit/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/nunchaku_qwen_image_edit/run.sh \
-  --image /assets/source.jpg --prompt 'Turn the scene into a watercolor painting.' \
+bash tianyi/platforms/MUXI_C500/nunchaku_qwen_image_edit/run.sh \
+  --image /workspace/tianyi/models/nunchaku_qwen_image_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/nunchaku_qwen_image_edit/watercolor.png
 ```
 

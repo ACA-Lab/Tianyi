@@ -4,11 +4,14 @@
 
 ## Inference
 
-[Build the shared image](../README.md#setup), select the render node for your card and place an RGB image in `outputs/reference.jpg`. The runner downloads the weights on first use.
+[Build the shared image](../README.md#setup), select the render node for your card. The runner downloads the weights on first use.
+
+Example input · [bench.jpg](../../../models/shakker_flux_controlnet_depth/bench.jpg)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/run.sh \
-  --image /outputs/reference.jpg --prompt "a photo of a bench" \
+  --image /workspace/tianyi/models/shakker_flux_controlnet_depth/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/shakker-depth.png
 ~~~
 

@@ -6,11 +6,12 @@ It loads the [pinned ModelScope checkpoint](https://modelscope.cn/models/AI-Mode
 in FP16 and resizes the source to 1024 × 1024. The Euler scheduler runs
 40 denoising steps with 50 requested steps, strength 0.8 and guidance 10.5.
 
-Put the source image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/sdxl_base_1_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/sdxl_base_1_img2img/run.sh \
-  --image /outputs/input.jpg --prompt "Paint this scene in watercolor" \
+  --image /workspace/tianyi/models/sdxl_base_1_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

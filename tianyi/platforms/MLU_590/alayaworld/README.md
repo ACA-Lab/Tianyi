@@ -10,12 +10,13 @@ The CPU projects the reference frames and resolves depth ties. Denoising runs on
 
 The initial noise uses the shared A100 sine and cosine tables. If the cache is empty, run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME`.
 
-Put an image at `outputs/input.png` and run from the repository root.
+Example input · [input.jpg](../../../models/alayaworld/input.jpg)
 
 ```bash
 MLU_CARDS=0,1,2,3 bash tianyi/platforms/MLU_590/alayaworld/run.sh \
-    --image /outputs/input.png --prompt "A boat drifts along the river" \
-    --seed 42 --output /outputs/boat.mp4
+  --image /workspace/tianyi/models/alayaworld/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42 --output /outputs/boat.mp4
 ```
 
 ## Evaluation

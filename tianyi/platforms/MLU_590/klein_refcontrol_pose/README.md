@@ -11,14 +11,17 @@ Accept the base model terms and authenticate before the first run.
 [Base model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/tree/32773329fbe7e81a90ef971740e8ba4b0364ecf3)
 · [Pose LoRA](https://huggingface.co/thedeoxen/refcontrol-FLUX.2-klein-9B-reference-pose-lora/tree/e562c72fff89579fab70b05b03669dd51dbd2ff1)
 
-Put the skeleton map and the portrait in the mounted output directory.
 Pass the skeleton first.
+
+Example inputs · [skeleton.png](../../../models/klein_refcontrol_pose/skeleton.png) · [portrait.jpg](../../../models/klein_refcontrol_pose/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_refcontrol_pose/run.sh \
-    --image /outputs/skeleton.png /outputs/portrait.png --seed 42 \
-    --prompt "apply pose from image 1 with reference from image 2" \
-    --output /outputs/result.png
+  --image /workspace/tianyi/models/klein_refcontrol_pose/skeleton.png \
+          /workspace/tianyi/models/klein_refcontrol_pose/portrait.jpg \
+  --seed 42 \
+  --prompt 'apply pose from image 1 with reference from image 2' \
+  --output /outputs/result.png
 ```
 
 The evaluator downloads the original 50 image pairs, builds the skeleton

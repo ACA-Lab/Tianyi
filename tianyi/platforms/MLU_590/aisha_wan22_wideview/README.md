@@ -4,11 +4,12 @@ Wideview animates a still image with Wan 2.2 I2V. The high-noise expert uses the
 
 ## Inference
 
-Place a landscape or wildlife image at `outputs/input.jpg` in the repository.
+Example input · [bear.jpg](../../../models/aisha_wan22_wideview/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/aisha_wan22_wideview/run.sh \
-  --image /outputs/input.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/aisha_wan22_wideview/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/wideview.mp4
 ```
 

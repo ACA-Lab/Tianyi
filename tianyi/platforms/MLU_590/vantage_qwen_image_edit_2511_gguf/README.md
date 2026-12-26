@@ -9,14 +9,15 @@ CFG 4, AuraFlow shift 3 and CFGNorm strength 1.
 
 ## Inference
 
-Run from the repository root with an input image in `outputs/`. The launcher
-downloads the GGUF weights, text encoder and VAE from the
-[pinned Hugging Face repositories](../../../models/vantage_qwen_image_edit_2511_gguf/config.json).
+The launcher downloads the GGUF weights, text encoder and VAE from the [pinned Hugging Face repositories](../../../models/vantage_qwen_image_edit_2511_gguf/config.json).
+
+Example input · [castle.jpg](../../../models/vantage_qwen_image_edit_2511_gguf/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/vantage_qwen_image_edit_2511_gguf/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the blue coat to red' \
-    --seed 42 --output /outputs/edit.png
+  --image /workspace/tianyi/models/vantage_qwen_image_edit_2511_gguf/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edit.png
 ```
 
 ## ImgEdit

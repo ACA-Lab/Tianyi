@@ -4,12 +4,13 @@ TryOn7 is a FLUX.1 Kontext adapter for virtual try-on. The benchmark runner fits
 
 ## Inference
 
-Place the source image in `$PWD/outputs`.
+Example input · [outfit-board.png](../../../models/tryon7_kontext_lora/outfit-board.png)
 
 ```bash
 tianyi/platforms/MLU_590/tryon7_kontext_lora/run.sh \
-    --image /outputs/source.jpg --prompt 'Put the reference outfit on the person.' \
-    --seed 42 --output /outputs/tryon.png
+  --image /workspace/tianyi/models/tryon7_kontext_lora/outfit-board.png \
+  --prompt 'Put the reference outfit on the person.' \
+  --seed 42 --output /outputs/tryon.png
 ```
 
 ## Evaluation

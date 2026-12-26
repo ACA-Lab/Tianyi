@@ -12,9 +12,12 @@ Set `MUXI_RENDER_DEVICE` to the allocated card's render node. The shared
 from Hugging Face on the first run. Use the [A100 settings](../../../models/sdxl_turbo_img2img/config.json)
 with a source image and an editing prompt.
 
+Example input · [castle.jpg](../../../models/sdxl_turbo_img2img/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sdxl_turbo_img2img/run.sh \
-  --image /assets/input.jpg --prompt 'Turn the scene into a clay model.' \
+bash tianyi/platforms/MUXI_C500/sdxl_turbo_img2img/run.sh \
+  --image /workspace/tianyi/models/sdxl_turbo_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/sdxl_turbo_img2img/edited.png
 ```
 

@@ -4,11 +4,14 @@ This adapter flattens photographed book pages, reduces the center crease and cro
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `book.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [page.png](../../../models/qwen_edit_book_flatten/page.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_book_flatten/run.sh \
-  --image /assets/book.jpg --prompt "Keep the printed text legible" \
+bash tianyi/platforms/MUXI_C500/qwen_edit_book_flatten/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_book_flatten/page.png \
+  --prompt 'Flatten and crop the page. Preserve the layout.' \
   --seed 42 --output /outputs/flattened.png
 ```
 

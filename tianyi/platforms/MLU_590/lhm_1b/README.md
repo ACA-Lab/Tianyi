@@ -12,9 +12,12 @@ prepare the author’s priors in the mounted cache.
 LHM_SOURCE="${HF_HOME:-$HOME/.cache/huggingface}/tianyi/lhm/LHM" bash scripts/prepare_lhm.sh
 ```
 
+Example input · [full-person.jpg](../../../models/lhm_1b/full-person.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/lhm_1b/run.sh --image /outputs/person.png \
-    --output /outputs/lhm_1b.ply --seed 42
+bash tianyi/platforms/MLU_590/lhm_1b/run.sh \
+  --image /workspace/tianyi/models/lhm_1b/full-person.jpg --output /outputs/lhm_1b.ply \
+  --seed 42
 ```
 
 The [HSRD evaluation](../../../../evaluation/hsrd_appearance/README.md)

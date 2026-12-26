@@ -16,9 +16,12 @@ and [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-b
 used on A100. [BRIA RMBG-2.0](https://huggingface.co/briaai/RMBG-2.0) is
 licensed under CC BY-NC 4.0.
 
+Example input · [castle.jpg](../../../models/ecomxl_controlnet_inpaint/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/ecomxl_controlnet_inpaint/run.sh \
-  --image /assets/mixer.jpg --prompt 'A mixer on a wooden table in a sunlit kitchen' \
+bash tianyi/platforms/MUXI_C500/ecomxl_controlnet_inpaint/run.sh \
+  --image /workspace/tianyi/models/ecomxl_controlnet_inpaint/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/ecomxl_controlnet_inpaint/edited.png
 ```
 

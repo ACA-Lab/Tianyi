@@ -8,10 +8,13 @@ uses model CPU offload while running on MLU590.
 
 ## Inference
 
-Save the image to edit as `outputs/source.jpg` in the repository root.
+Example input · [castle.jpg](../../../models/step1x_edit_v1p2_preview/castle.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/step1x_edit_v1p2_preview/run.sh --image /outputs/source.jpg --prompt "Turn this into a clay model." --seed 42 --output /outputs/edited.png
+bash tianyi/platforms/MLU_590/step1x_edit_v1p2_preview/run.sh \
+  --image /workspace/tianyi/models/step1x_edit_v1p2_preview/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

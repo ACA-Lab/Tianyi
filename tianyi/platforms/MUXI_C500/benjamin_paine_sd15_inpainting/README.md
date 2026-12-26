@@ -12,9 +12,12 @@ Set `MUXI_RENDER_DEVICE` to the allocated card's render node. The shared
 from ModelScope on the first run. Use the [A100 settings](../../../models/benjamin_paine_sd15_inpainting/config.json)
 with a source image and an editing prompt.
 
+Example input · [castle.jpg](../../../models/benjamin_paine_sd15_inpainting/castle.jpg)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/benjamin_paine_sd15_inpainting/run.sh \
-  --image /assets/input.jpg --prompt 'Paint the landscape in watercolor.' \
+bash tianyi/platforms/MUXI_C500/benjamin_paine_sd15_inpainting/run.sh \
+  --image /workspace/tianyi/models/benjamin_paine_sd15_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/benjamin_paine_sd15_inpainting/edited.png
 ```
 

@@ -6,13 +6,14 @@ Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images)
 
 ## Inference
 
-Place an RGB image at `outputs/initial_rgb.png` and the Ludus renders at `outputs/condition/condition_000.png` through `condition_028.png`. The launcher mounts `outputs/` at `/outputs`.
+Example inputs · [driving-initial.jpg](../../../models/omnidreams/driving-initial.jpg) · [driving-condition](../../../models/omnidreams/driving-condition/)
 
 ```bash
 bash tianyi/platforms/MLU_590/omnidreams/run.sh \
-    --image /outputs/initial_rgb.png --condition /outputs/condition \
-    --prompt "Driving scene from a front-facing car camera." \
-    --seed 42 --output /outputs/driving.mp4
+  --image /workspace/tianyi/models/omnidreams/driving-initial.jpg \
+  --condition /workspace/tianyi/models/omnidreams/driving-condition \
+  --prompt 'Driving scene from a front-facing car camera.' \
+  --seed 42 --output /outputs/driving.mp4
 ```
 
 ## Evaluation

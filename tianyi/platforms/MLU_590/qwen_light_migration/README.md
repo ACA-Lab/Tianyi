@@ -10,13 +10,15 @@ The launcher downloads the pinned weights to the Hugging Face cache.
 [Lighting adapter](https://huggingface.co/dx8152/Qwen-Edit-2509-Light-Migration/tree/402a49e4afaf739e7dc21da3549ae9353db9759b)
 · [FP8 weights](https://huggingface.co/aidiffuser/Qwen-Image-Edit-2509/tree/24b201bef83f0818a0470650c653541a9721dd41)
 
-Put the subject and the lighting reference in the mounted output directory.
+Example inputs · [material-preview.jpg](../../../models/qwen_light_migration/material-preview.jpg) · [warm-studio.jpg](../../../models/qwen_light_migration/warm-studio.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_light_migration/run.sh \
-    --image /outputs/subject.png /outputs/lighting.png --seed 42 \
-    --prompt "参考色调，移除图1原有的光照并参考图2的光照和色调对图1重新照明" \
-    --output /outputs/relit.png
+  --image /workspace/tianyi/models/qwen_light_migration/material-preview.jpg \
+          /workspace/tianyi/models/qwen_light_migration/warm-studio.jpg \
+  --seed 42 \
+  --prompt '参考图2的色调和光照，对图1的场景重新照明。' \
+  --output /outputs/relit.png
 ```
 
 The PST50 evaluator pairs each source with the style image 25 positions

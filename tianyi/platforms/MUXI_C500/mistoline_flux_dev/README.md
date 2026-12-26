@@ -15,11 +15,12 @@ and export `HF_TOKEN` with access to the base model. The runner downloads the
 [weights](../../../models/mistoline_flux_dev/config.json) from Hugging Face
 and patches a temporary copy of the [author's nodes](https://github.com/TheMistoAI/MistoControlNet-Flux-dev/tree/12931880cf5b9171b85e67eb194181f8baee770b#license).
 
-Place a photo at `outputs/reference.jpg` and run from the repository root.
+Example input · [bench.jpg](../../../models/mistoline_flux_dev/bench.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/mistoline_flux_dev/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/mistoline_flux_dev/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

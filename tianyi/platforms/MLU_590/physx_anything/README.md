@@ -5,14 +5,17 @@ The vision-language model describes the object and predicts a 32³ voxel grid fo
 
 ## Inference
 
-Place an RGB image with a white background at `outputs/input.png`. The loader derives
+The loader derives
 the foreground mask from the background. It downloads the model, Qwen processor,
 TRELLIS weights and DINOv2 encoder on first use. The description and part files
 are written next to the mesh.
 
+Example input · [mug.png](../../../models/physx_anything/mug.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/physx_anything/run.sh \
-    --image /outputs/input.png --output /outputs/physx_anything/mesh.ply
+  --image /workspace/tianyi/models/physx_anything/mug.png \
+  --output /outputs/physx_anything/mesh.ply
 ```
 
 ## Evaluation

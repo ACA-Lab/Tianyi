@@ -8,14 +8,17 @@ Both download from Hugging Face on first use.
 
 ## Inference
 
-Save an RGBA image as `outputs/mug.png`. The seed determines the grey background
+The seed determines the grey background
 behind the object. The [A100 settings](../../../models/imagedream/config.json)
 use 20 DDIM steps, guidance 5 and FP16 autocast.
 
+Example input · [object.png](../../../models/imagedream/object.png)
+
 ```bash
 bash tianyi/platforms/MLU_590/imagedream_pixel/run.sh \
-  --image /outputs/mug.png --prompt "A ceramic mug" --seed 42 \
-  --output-dir /outputs/imagedream_pixel
+  --image /workspace/tianyi/models/imagedream/object.png \
+  --prompt 'A ceramic mug' \
+  --seed 42 --output-dir /outputs/imagedream_pixel
 ```
 
 The output folder contains the composited input (`condition.png`) and four

@@ -4,12 +4,13 @@ Remade Matrix Shot is a Wan2.1 I2V LoRA that animates a camera move around the s
 
 ## Inference
 
-Put a reference image at `outputs/reference.jpg` from the repository root.
+Example input · [bear.jpg](../../../models/remade_matrix_shot/bear.jpg)
 
 ```sh
 tianyi/platforms/MLU_590/remade_matrix_shot/run.sh \
-    --image /outputs/reference.jpg --prompt 'the camera moves around a cup on a table' \
-    --seed 42 --output /outputs/sample.mp4
+  --image /workspace/tianyi/models/remade_matrix_shot/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
+  --seed 42 --output /outputs/sample.mp4
 ```
 
 ## Evaluation

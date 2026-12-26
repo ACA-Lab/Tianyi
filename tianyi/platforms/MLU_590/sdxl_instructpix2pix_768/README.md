@@ -4,12 +4,13 @@
 
 ## Inference
 
-Place `source.png` in `$PWD/outputs`.
+Example input · [castle.jpg](../../../models/sdxl_instructpix2pix_768/castle.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/sdxl_instructpix2pix_768/run.sh \
-    --image /outputs/source.png --prompt 'Make it look like a watercolor painting.' \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/sdxl_instructpix2pix_768/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

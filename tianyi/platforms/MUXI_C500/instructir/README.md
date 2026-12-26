@@ -11,9 +11,12 @@ stays at its original resolution.
 
 Build the shared image and select a card using the [C500 setup](../whitebox_cartoonizer/README.md).
 
+Example input · [bench-noisy.png](../../../models/instructir/bench-noisy.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/instructir/run.sh \
-  --image /assets/input.jpg --prompt "Remove noise from the image" \
+bash tianyi/platforms/MUXI_C500/instructir/run.sh \
+  --image /workspace/tianyi/models/instructir/bench-noisy.png \
+  --prompt 'Remove the noise and keep the details of the bench.' \
   --seed 42 --output /outputs/restored.png
 ```
 

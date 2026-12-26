@@ -6,9 +6,12 @@ MAXIM restores blurred RGB photographs. C500 and A100 load the same TensorFlow S
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bench-blurred.png](../../../models/maxim_s3_gopro/bench-blurred.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/maxim_s3_gopro/run.sh \
-  --image /assets/blurred256.png --output /outputs/deblurred.png
+bash tianyi/platforms/MUXI_C500/maxim_s3_gopro/run.sh \
+  --image /workspace/tianyi/models/maxim_s3_gopro/bench-blurred.png \
+  --output /outputs/deblurred.png
 ```
 
 ## Evaluation

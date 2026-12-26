@@ -9,12 +9,14 @@ and [NAF](https://github.com/valeoai/NAF) on first use.
 ## Inference
 
 Build the [C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to your render node. Save an image with a prepared
-foreground or an alpha channel as `outputs/object.png`.
+set `MUXI_RENDER_DEVICE` to your render node.
+
+Example input · [mug.png](../../../models/pixal3d/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/pixal3d/run.sh \
-  --image /outputs/object.png --output /outputs/object.glb --seed 42
+  --image /workspace/tianyi/models/pixal3d/mug.png --output /outputs/object.glb \
+  --seed 42
 ```
 
 The low-memory pipeline runs eight steps per stage at resolution 1024

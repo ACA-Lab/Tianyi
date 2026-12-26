@@ -13,9 +13,12 @@ Build the [C500 image](../whitebox_cartoonizer/README.md) and set
 downloads the [ControlNet weights][control] and [pipeline configuration][config]
 from Hugging Face and the [SD 1.5 EMA checkpoint][base] from ModelScope.
 
+Example input · [luminance.png](../../../models/sd15_brightness_controlnet/luminance.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd15_brightness_controlnet/run.sh \
-  --image /assets/input.jpg --prompt 'Turn the street into a snowy winter scene.' \
+bash tianyi/platforms/MUXI_C500/sd15_brightness_controlnet/run.sh \
+  --image /workspace/tianyi/models/sd15_brightness_controlnet/luminance.png \
+  --prompt 'A wooden bench in the morning light.' \
   --seed 42 --output /outputs/sd15_brightness_controlnet/edit.png
 ```
 

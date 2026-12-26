@@ -4,9 +4,12 @@ AnimeSharp V4 Fast is a 2× super-resolution model based on RCAN. The C500 entry
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [bench-128.png](../../../models/animesharp_v4_x2/bench-128.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/animesharp_v4_x2/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/animesharp_v4_x2/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 The [Set14 benchmark](../../../../evaluation/set14_sr/README.md) downloads the released bicubic 2× pairs and computes luminance PSNR after shaving two border pixels. The archived mean was 31.3219 dB on C500 and 31.3216 dB on A100.

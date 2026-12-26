@@ -6,13 +6,14 @@ weight 1 on [Qwen Image Edit 2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and put a photo in
-`outputs/input.jpg`. The first run downloads both checkpoints from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads both checkpoints from Hugging Face.
+
+Example input · [mug.png](../../../models/qwen_edit_inscene_2509/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_inscene_2509/run.sh \
-  --image /outputs/input.jpg --prompt 'Show the same scene from above.' \
+  --image /workspace/tianyi/models/qwen_edit_inscene_2509/mug.png \
+  --prompt 'Place the mug on a wooden table near a window.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -4,12 +4,15 @@ This adapter applies the style of a reference image to a source image using Qwen
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `source.png` and `reference.png` in your input directory and pass the source first.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example inputs · [bench.jpg](../../../models/qwen_2511_style_transfer/bench.jpg) · [flux-clay.jpg](../../../models/qwen_2511_style_transfer/flux-clay.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_2511_style_transfer/run.sh \
-  --image /assets/source.png /assets/reference.png \
-  --prompt "style transfer, Change the style of Figure 1 to the style of Figure 2." \
+bash tianyi/platforms/MUXI_C500/qwen_2511_style_transfer/run.sh \
+  --image /workspace/tianyi/models/qwen_2511_style_transfer/bench.jpg \
+          /workspace/tianyi/models/qwen_2511_style_transfer/flux-clay.jpg \
+  --prompt 'style transfer, apply the style of image 2 to image 1.' \
   --seed 42 --output /outputs/styled.png
 ```
 

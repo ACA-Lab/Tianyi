@@ -6,14 +6,16 @@ with CogVideoX-5B-I2V.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/README.md) and place a photo
-at `outputs/input.jpg`. The first run downloads the [base model](https://huggingface.co/zai-org/CogVideoX-5b-I2V)
+Build the [shared image](../../../../dockerfiles/README.md). The first run downloads the [base model](https://huggingface.co/zai-org/CogVideoX-5b-I2V)
 and [adapter](https://huggingface.co/wenqsun/DimensionX) from Hugging Face.
+
+Example input · [input.png](../../../models/dimensionx/input.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/dimensionx/run.sh \
-    --image /outputs/input.jpg --prompt 'The camera orbits a ceramic mug.' \
-    --seed 42 --output /outputs/orbit.mp4
+  --image /workspace/tianyi/models/dimensionx/input.png \
+  --prompt 'The camera orbits a ceramic mug.' \
+  --seed 42 --output /outputs/orbit.mp4
 ```
 
 The default run uses BF16, dynamic guidance and 50 DDIM steps. It produces

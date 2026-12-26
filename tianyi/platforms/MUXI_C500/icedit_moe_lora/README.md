@@ -7,14 +7,15 @@ and the [authors' Diffusers and PEFT implementations](https://github.com/River-Z
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photo in
-`outputs/room.jpg`. Accept the [FLUX.1 Fill terms](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Accept the [FLUX.1 Fill terms](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
 and set `HF_TOKEN` for the first download.
+
+Example input · [castle.jpg](../../../models/icedit_moe_lora/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/icedit_moe_lora/run.sh \
-  --image /outputs/room.jpg --prompt "Make the sofa blue." \
+  --image /workspace/tianyi/models/icedit_moe_lora/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

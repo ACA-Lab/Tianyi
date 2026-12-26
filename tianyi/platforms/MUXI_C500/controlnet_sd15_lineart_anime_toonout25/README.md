@@ -14,9 +14,12 @@ Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/st
 and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 from ModelScope.
 
+Example input · [avatar-line.png](../../../models/controlnet_sd15_lineart_anime_toonout25/avatar-line.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_anime_toonout25/run.sh \
-  --image /assets/lines.png --prompt "anime style illustration of a character" \
+bash tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_anime_toonout25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_lineart_anime_toonout25/avatar-line.png \
+  --prompt 'Anime illustration of a smiling character.' \
   --seed 42 --output /outputs/character.png
 ```
 

@@ -8,10 +8,13 @@ across two cards and downloads the pinned model and adapter.
 
 ## Inference
 
+Example input · [portrait.jpg](../../../models/pixelsmile/portrait.jpg)
+
 ```bash
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/pixelsmile/run.sh \
-    --image /outputs/portrait.jpg --expression happy --scale 1.0 \
-    --seed 42 --output /outputs/pixelsmile.png
+  --image /workspace/tianyi/models/pixelsmile/portrait.jpg \
+  --expression happy \
+  --scale 1.0 --seed 42 --output /outputs/pixelsmile.png
 ```
 
 ## Evaluation

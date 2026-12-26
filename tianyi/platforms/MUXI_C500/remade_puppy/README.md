@@ -2,11 +2,14 @@
 
 Remade Puppy applies a puppy transformation effect to a reference image. C500 uses the same Wan2.1 I2V 14B scaled FP8 base, LoRA strength 1, 30 Euler steps, simple schedule, guidance 6 and shift 5 as A100. [Published adapter](https://huggingface.co/Remade-AI/Puppy/tree/24e1d6f9bab4bab7ef4e539ff7730ae03ed01464)
 
-Use the shared C500 image, set `MUXI_RENDER_DEVICE` and place the reference image in your output directory. The launcher downloads the weights, appends the author trigger to the prompt and writes 49 frames at 832 × 480 and 16 fps.
+Use the shared C500 image and set `MUXI_RENDER_DEVICE`. The launcher downloads the weights, appends the author trigger to the prompt and writes 49 frames at 832 × 480 and 16 fps.
+
+Example input · [bear.jpg](../../../models/remade_puppy/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/remade_puppy/run.sh \
-  --image /outputs/reference.jpg --prompt 'the subject turns into a puppy' \
+  --image /workspace/tianyi/models/remade_puppy/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/remade-puppy.mp4
 ```
 

@@ -6,12 +6,15 @@ The Turnaround Sheet LoRA lays out several views of a subject in one wide image.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/reverentelusarca/kontext-turnaround-sheet-lora-v1) from Hugging Face.
+
+Example input · [avatar.png](../../../models/turnaround_sheet_kontext_lora/avatar.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/turnaround_sheet_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Show the same character from the front, side and back on a white background.' \
+  --image /workspace/tianyi/models/turnaround_sheet_kontext_lora/avatar.png \
+  --prompt 'Show front, side and back views of this character.' \
   --seed 42 --output /outputs/result.png
 ```
 

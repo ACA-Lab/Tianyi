@@ -4,11 +4,14 @@ This image-to-video workflow applies a V4 LoRA to each of the two FP16 Wan 2.2 e
 
 ## Inference
 
-The [A100 workflow](../../../models/wan22_i2pee_v4/workflow.json) uses the same [Hugging Face checkpoints](../../../models/wan22_i2pee_v4/config.json). The launcher downloads them on first use. Save an input photo as `outputs/bear.jpg`.
+The [A100 workflow](../../../models/wan22_i2pee_v4/workflow.json) uses the same [Hugging Face checkpoints](../../../models/wan22_i2pee_v4/config.json). The launcher downloads them on first use.
+
+Example input · [bear.jpg](../../../models/wan22_i2pee_v4/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan22_i2pee_v4/run.sh \
-  --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/wan22_i2pee_v4/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

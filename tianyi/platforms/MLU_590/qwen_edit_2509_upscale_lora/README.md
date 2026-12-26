@@ -2,9 +2,12 @@
 
 This workflow uses the Q4_K_M Qwen-Image-Edit-2509 model with two [enhancement LoRAs][weights] and the eight-step Lightning adapter. It scales the source image to 0.3 MP for conditioning and 1 MP for the output branch. Sampling uses eight LCM steps with the beta schedule and CFG 1.
 
+Example input · [bench-128.png](../../../models/qwen_edit_2509_upscale_lora/bench-128.png)
+
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_2509_upscale_lora/run.sh \
-  --image /outputs/source.jpg --prompt "Enhance image quality" \
+  --image /workspace/tianyi/models/qwen_edit_2509_upscale_lora/bench-128.png \
+  --prompt 'Sharpen the details of the wooden bench.' \
   --seed 42 --output /outputs/enhanced.png
 ```
 

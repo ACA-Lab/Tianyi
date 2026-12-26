@@ -4,11 +4,13 @@ The Apache-licensed checkpoint estimates depth and camera parameters from severa
 
 ## Inference
 
-Place the input images in `outputs/`.
+Example inputs · [kitchen-00.jpg](../../../models/map_anything_apache/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/map_anything_apache/kitchen-08.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/map_anything_apache/run.sh \
-  --images /outputs/first.png /outputs/second.png --output /outputs/scene.npz
+  --images /workspace/tianyi/models/map_anything_apache/kitchen-00.jpg \
+           /workspace/tianyi/models/map_anything_apache/kitchen-08.jpg \
+  --output /outputs/scene.npz
 ```
 
 ## Evaluation

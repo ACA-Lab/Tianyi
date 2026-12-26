@@ -4,11 +4,14 @@ AnimeBackgroundGAN-Miyazaki turns a photo into a fixed cartoon style. The launch
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card.
+
+Example input · [castle.jpg](../../../models/anime_background_gan_miyazaki/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/anime_background_gan_miyazaki/run.sh \
-  --image /assets/input.jpg --output /outputs/miyazaki.png
+bash tianyi/platforms/MUXI_C500/anime_background_gan_miyazaki/run.sh \
+  --image /workspace/tianyi/models/anime_background_gan_miyazaki/castle.jpg \
+  --output /outputs/miyazaki.png
 ```
 
 The example writes `outputs/miyazaki.png`.

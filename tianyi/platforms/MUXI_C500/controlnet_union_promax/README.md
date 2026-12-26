@@ -6,11 +6,14 @@
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [SDXL Base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0) from ModelScope and the ControlNet weights from Hugging Face.
 
-Place a depth map at `outputs/depth.jpg`. The command writes four 512 × 512 images to `outputs/generated/` using 20 steps and guidance 7.5.
+The command writes four 512 × 512 images to `outputs/generated/` using 20 steps and guidance 7.5.
+
+Example input · [room-depth-control.png](../../../models/controlnet_union_promax/room-depth-control.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/controlnet_union_promax/run.sh \
-  --image /outputs/depth.jpg --prompt "A diver swims above a coral reef" \
+  --image /workspace/tianyi/models/controlnet_union_promax/room-depth-control.png \
+  --prompt 'A sunlit room with oak floors.' \
   --seed 42 --output /outputs/generated
 ```
 

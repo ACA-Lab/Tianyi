@@ -4,10 +4,15 @@
 
 ## Inference
 
-Save the input as `outputs/reference.jpg`. The runner downloads the [checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P/tree/b117c778405246a0b932d7ec5873b01a4840da3a) on first use and writes `outputs/yume-5b.mp4`. The MLU sampler uses PyTorch SDPA and keeps the time projections in FP32.
+The runner downloads the [checkpoint](https://huggingface.co/stdstu123/Yume-5B-720P/tree/b117c778405246a0b932d7ec5873b01a4840da3a) on first use and writes `outputs/yume-5b.mp4`. The MLU sampler uses PyTorch SDPA and keeps the time projections in FP32.
+
+Example input · [input.jpg](../../../models/yume_5b_720p/input.jpg)
 
 ```bash
-bash tianyi/platforms/MLU_590/yume_5b_720p/run.sh --image /outputs/reference.jpg --prompt "A train crosses a bridge" --seed 42
+bash tianyi/platforms/MLU_590/yume_5b_720p/run.sh \
+  --image /workspace/tianyi/models/yume_5b_720p/input.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
+  --seed 42
 ```
 
 ## Evaluation

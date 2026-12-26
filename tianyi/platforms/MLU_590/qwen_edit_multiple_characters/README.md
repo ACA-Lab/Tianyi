@@ -7,12 +7,14 @@ Face. It activates both adapters at weight 1.0, resizes the reference to fit
 768 × 768 with Lanczos and uses BF16, eight steps and true CFG 1.
 [Author checkpoint](https://huggingface.co/YaoJiefu/multiple-characters/tree/d006b0d4820fa887704f83e023a47dbc6b93854f)
 
-Put the reference in `outputs` and run from the repository root with the
-[shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+Run from the repository root with the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
+
+Example input · [kitchen-00.jpg](../../../models/qwen_edit_multiple_characters/kitchen-00.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/qwen_edit_multiple_characters/run.sh \
-  --image /outputs/living-room.jpg --prompt "Add two people watching TV on the sofa." \
+  --image /workspace/tianyi/models/qwen_edit_multiple_characters/kitchen-00.jpg \
+  --prompt 'Add two people preparing breakfast together in the kitchen.' \
   --seed 42 --output /outputs/edited.png
 ```
 

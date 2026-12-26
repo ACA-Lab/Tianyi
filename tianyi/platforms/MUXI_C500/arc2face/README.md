@@ -4,11 +4,14 @@
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place a portrait at `outputs/reference.png`. The first run downloads the [Arc2Face weights](https://huggingface.co/FoivosPar/Arc2Face), [InsightFace detector](https://huggingface.co/vladmandic/insightface-faceanalysis) and [Stable Diffusion 1.5 components](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5).
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the [Arc2Face weights](https://huggingface.co/FoivosPar/Arc2Face), [InsightFace detector](https://huggingface.co/vladmandic/insightface-faceanalysis) and [Stable Diffusion 1.5 components](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5).
+
+Example input · [portrait.jpg](../../../models/arc2face/portrait.jpg)
 
 ~~~sh
 bash tianyi/platforms/MUXI_C500/arc2face/run.sh \
-  --image /outputs/reference.png --seed 42 --output /outputs/portrait.png
+  --image /workspace/tianyi/models/arc2face/portrait.jpg --seed 42 \
+  --output /outputs/portrait.png
 ~~~
 
 ## Evaluation

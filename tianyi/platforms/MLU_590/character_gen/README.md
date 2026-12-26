@@ -4,11 +4,14 @@
 
 ## Inference
 
-Place the portrait in `outputs/character.png`. The first run downloads [CharacterGen](https://huggingface.co/zjpshadow/CharacterGen) from Hugging Face and Stable Diffusion 2.1 from ModelScope.
+The first run downloads [CharacterGen](https://huggingface.co/zjpshadow/CharacterGen) from Hugging Face and Stable Diffusion 2.1 from ModelScope.
+
+Example input · [avatar.png](../../../models/character_gen/avatar.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/character_gen/run.sh \
-    --image /outputs/character.png --seed 42 --output-dir /outputs/character_gen
+  --image /workspace/tianyi/models/character_gen/avatar.png --seed 42 \
+  --output-dir /outputs/character_gen
 ```
 
 The four images are in `outputs/character_gen/views`. The mesh is `outputs/character_gen/model-00.obj`.

@@ -8,9 +8,11 @@ and pads it on white before generating the mesh. Both launchers use FP16,
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 render node.
 
+Example input · [mug.png](../../../models/triposg/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/triposg/run.sh \
-  --image /assets/object.png --output /outputs/object.obj
+bash tianyi/platforms/MUXI_C500/triposg/run.sh \
+  --image /workspace/tianyi/models/triposg/mug.png --output /outputs/object.obj
 ```
 
 The HY3D-Bench evaluation uses the selected object's front render and

@@ -12,10 +12,13 @@ To match A100 noise rounding, export the shared table once on an A100. Copy `out
 bash scripts/run_a100.sh a100-cu124 python3 -m tianyi.platforms.MUXI_C500.pyramid_flow_sd3.capture_trig
 ```
 
-Use the [A100 manifest format](../../../models/steadydancer_14b/README.md) with paths under `/outputs`. Each pose directory contains 81 images named `0000.jpg` through `0080.jpg`.
+Each pose directory contains 81 images named `0000.jpg` through `0080.jpg`.
+
+Example inputs · [sample-poses.json](../../../models/steadydancer_14b/sample-poses.json) · [full-person.jpg](../../../models/steadydancer_14b/full-person.jpg) · [pose-jpg](../../../models/steadydancer_14b/pose-jpg/) · [pose-negative](../../../models/steadydancer_14b/pose-negative/)
 
 ```sh
-bash tianyi/platforms/MUXI_C500/steadydancer_14b/run.sh /outputs/samples.json
+bash tianyi/platforms/MUXI_C500/steadydancer_14b/run.sh \
+  /workspace/tianyi/models/steadydancer_14b/sample-poses.json
 ```
 
 ## Evaluation

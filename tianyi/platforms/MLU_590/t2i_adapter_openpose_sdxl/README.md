@@ -6,9 +6,13 @@ The [OpenPose adapter](https://huggingface.co/TencentARC/t2i-adapter-openpose-sd
 
 Run from the repository root with a rendered pose map. The pipeline uses FP16, 20 Euler steps, guidance 5.0 and adapter scale 0.8 at 512 × 512.
 
+Example input · [pose.png](../../../models/t2i_adapter_openpose_sdxl/pose.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/t2i_adapter_openpose_sdxl/run.sh --image inputs/pose.png \
-    --prompt 'full-body photo of one person' --seed 42 --output /outputs/pose.png
+bash tianyi/platforms/MLU_590/t2i_adapter_openpose_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_openpose_sdxl/pose.png \
+  --prompt 'A full-body photo of a person standing with arms slightly out' \
+  --seed 42 --output /outputs/pose.png
 ```
 
 ## Evaluation

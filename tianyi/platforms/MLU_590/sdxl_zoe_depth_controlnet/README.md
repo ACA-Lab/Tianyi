@@ -6,9 +6,13 @@
 
 From the repository root, pass a depth map and a caption. The pipeline runs in FP32 at 1024 × 1024 with 30 Euler steps, guidance 7.5 and ControlNet scale 1.0.
 
+Example input · [room-depth-control.png](../../../models/sdxl_zoe_depth_controlnet/room-depth-control.png)
+
 ```bash
-bash tianyi/platforms/MLU_590/sdxl_zoe_depth_controlnet/run.sh --image inputs/depth.png \
-    --prompt 'a photo of a living room' --seed 1775 --output /outputs/room.png
+bash tianyi/platforms/MLU_590/sdxl_zoe_depth_controlnet/run.sh \
+  --image /workspace/tianyi/models/sdxl_zoe_depth_controlnet/room-depth-control.png \
+  --prompt 'A blue box in a small room' \
+  --seed 1775 --output /outputs/room.png
 ```
 
 ## Evaluation

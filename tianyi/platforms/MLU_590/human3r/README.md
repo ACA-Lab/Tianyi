@@ -7,12 +7,15 @@ input size of 512, a reset interval of 100 and seed 42.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/README.md#mlu590-images) and
-put the frames in `outputs/`. Pass them in time order from the repository root.
+Build the [shared image](../../../../dockerfiles/README.md#mlu590-images). Pass them in time order from the repository root.
+
+Example inputs · [person-frame-1.jpg](../../../models/human3r/person-frame-1.jpg) · [person-frame-2.jpg](../../../models/human3r/person-frame-2.jpg)
 
 ```bash
 tianyi/platforms/MLU_590/human3r/run.sh \
-    --frames /outputs/frame1.png /outputs/frame2.png --output /outputs/poses.npy
+  --frames /workspace/tianyi/models/human3r/person-frame-1.jpg \
+           /workspace/tianyi/models/human3r/person-frame-2.jpg \
+  --output /outputs/poses.npy
 ```
 
 The first run downloads the [checkpoint](https://huggingface.co/faneggg/human3r/tree/1902f6b702547870994f15413ed4c61b19dca6b6)

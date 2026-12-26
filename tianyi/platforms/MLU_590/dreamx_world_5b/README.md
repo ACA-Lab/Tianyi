@@ -6,12 +6,13 @@
 
 The [shared recipe](../../../models/dreamx_world_5b/config.json) downloads the DreamX checkpoint from Hugging Face and the Wan 2.2 text encoder, tokenizer and VAE from ModelScope. Run `python3 -m scripts.build_mlu590_sincos` once on an A100 with the same `HF_HOME` to cache the tables used to reproduce the noise sequence.
 
-Put the input image in `outputs/source.jpg` and run from the repository root.
+Example input · [bear.jpg](../../../models/dreamx_world_5b/bear.jpg)
 
 ```bash
 bash tianyi/platforms/MLU_590/dreamx_world_5b/run.sh \
-    --image /outputs/source.jpg --prompt "A bear stands in shallow water" \
-    --seed 42 --output /outputs/dreamx.mp4
+  --image /workspace/tianyi/models/dreamx_world_5b/bear.jpg \
+  --prompt 'A bear stands in shallow water' \
+  --seed 42 --output /outputs/dreamx.mp4
 ```
 
 ## Evaluation

@@ -4,23 +4,11 @@
 
 ## Inference
 
-Save a request as `outputs/requests.json` and put the image and two matching 81-frame clips in `outputs/`. The container sees this directory as `/outputs`.
-
-```json
-[
-  {
-    "prompt": "A colored sphere rolls across a gray floor.",
-    "image": "/outputs/first.png",
-    "depth": "/outputs/depth.mp4",
-    "track": "/outputs/track.mp4",
-    "seed": 42,
-    "output": "/outputs/result.mp4"
-  }
-]
-```
+Example inputs · [sample-motion.json](../../../models/longvie2/sample-motion.json) · [sphere-start.png](../../../models/longvie2/sphere-start.png) · [sphere-depth.mp4](../../../models/longvie2/sphere-depth.mp4) · [sphere-tracks.mp4](../../../models/longvie2/sphere-tracks.mp4)
 
 ```sh
-bash tianyi/platforms/MLU_590/longvie2/run.sh --requests /outputs/requests.json
+bash tianyi/platforms/MLU_590/longvie2/run.sh \
+  --requests /workspace/tianyi/models/longvie2/sample-motion.json
 ```
 
 The first run downloads [LongVie2](https://huggingface.co/Vchitect/LongVie2) and [Wan2.1 I2V 14B](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P). The example uses 50 steps. The MLU runs the BF16 model, with double-precision position calculations on the CPU.

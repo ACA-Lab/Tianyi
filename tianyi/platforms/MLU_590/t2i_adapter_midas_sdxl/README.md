@@ -4,11 +4,15 @@ The [TencentARC adapter](https://huggingface.co/TencentARC/t2i-adapter-depth-mid
 
 ## Inference
 
-Place a photo in `outputs/reference.jpg`. The first run downloads SDXL, the adapter and [DPT Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas) from Hugging Face. For new photos the MLU computes the depth map before sampling.
+The first run downloads SDXL, the adapter and [DPT Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas) from Hugging Face. For new photos the MLU computes the depth map before sampling.
+
+Example input · [bench.jpg](../../../models/t2i_adapter_midas_sdxl/bench.jpg)
 
 ```sh
-bash tianyi/platforms/MLU_590/t2i_adapter_midas_sdxl/run.sh --image /outputs/reference.jpg \
-  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/t2i_adapter_midas_sdxl/run.sh \
+  --image /workspace/tianyi/models/t2i_adapter_midas_sdxl/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation

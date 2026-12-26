@@ -7,11 +7,12 @@ to edit the input. The runner downloads both checkpoints and loads them in FP16.
 The prior uses 25 steps with guidance 4. The 512 × 512 DDIM decoder uses
 100 requested steps, guidance 4 and strength 0.3.
 
-Put the input image in the directory mounted as `/outputs`.
+Example input · [castle.jpg](../../../models/kandinsky_2_1_img2img/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/kandinsky_2_1_img2img/run.sh \
-  --image /outputs/input.jpg --prompt "Turn the scene into a watercolor" \
+  --image /workspace/tianyi/models/kandinsky_2_1_img2img/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

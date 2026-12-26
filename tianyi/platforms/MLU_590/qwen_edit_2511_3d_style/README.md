@@ -6,13 +6,13 @@ The launcher downloads both pinned revisions and runs the shared BF16 pipeline
 with sequential CPU offload. It passes the source image at its original size
 and requests a 768 × 768 edit with 20 sampling steps.
 
-Put `input.jpg` in the mounted output directory and run the editor from the
-repository root.
+Example input · [castle.jpg](../../../models/qwen_edit_2511_3d_style/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_3d_style/run.sh \
-    --image /outputs/input.jpg --prompt "Render this scene as a 3D illustration." \
-    --seed 42 --output /outputs/edited.png
+  --image /workspace/tianyi/models/qwen_edit_2511_3d_style/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 The [ImgEdit evaluator](../../../../evaluation/imgedit/README.md) downloads the

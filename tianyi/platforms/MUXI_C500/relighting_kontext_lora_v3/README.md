@@ -6,12 +6,15 @@ Relighting changes the direction and color of the light in a photo while keeping
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/kontext-community/relighting-kontext-dev-lora-v3) from Hugging Face.
+
+Example input · [portrait.jpg](../../../models/relighting_kontext_lora_v3/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/relighting_kontext_lora_v3/run.sh \
-  --image /outputs/input.jpg --prompt 'Light the scene from the left with warm morning sunlight.' \
+  --image /workspace/tianyi/models/relighting_kontext_lora_v3/portrait.jpg \
+  --prompt 'Light the face with soft daylight from the left.' \
   --seed 42 --output /outputs/result.png
 ```
 

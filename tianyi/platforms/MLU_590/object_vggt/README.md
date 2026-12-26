@@ -4,11 +4,15 @@
 
 ## Inference
 
-Put the RGBA views under `outputs` in camera order.
+Example inputs · [mug-back.png](../../../models/object_vggt/mug-back.png) · [mug-left.png](../../../models/object_vggt/mug-left.png) · [mug-right.png](../../../models/object_vggt/mug-right.png) · [mug.png](../../../models/object_vggt/mug.png)
 
 ```bash
-tianyi/platforms/MLU_590/object_vggt/run.sh --images /outputs/view0.png /outputs/view1.png \
-    --output /outputs/prediction.npz
+tianyi/platforms/MLU_590/object_vggt/run.sh \
+  --images /workspace/tianyi/models/object_vggt/mug.png \
+           /workspace/tianyi/models/object_vggt/mug-right.png \
+           /workspace/tianyi/models/object_vggt/mug-back.png \
+           /workspace/tianyi/models/object_vggt/mug-left.png \
+  --output /outputs/prediction.npz
 ```
 
 ## Evaluation

@@ -4,11 +4,14 @@
 
 ## Inference
 
-Save a QR code as `outputs/qr.png`. The launcher downloads ControlNet from Hugging Face and Stable Diffusion 2.1 from ModelScope. Model components move to the MLU as needed for FP16 inference.
+The launcher downloads ControlNet from Hugging Face and Stable Diffusion 2.1 from ModelScope. Model components move to the MLU as needed for FP16 inference.
+
+Example input · [qr.png](../../../models/qrcode_controlnet_sd21/qr.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/qrcode_controlnet_sd21/run.sh \
-  --image /outputs/qr.png --prompt 'a billboard in NYC with a qrcode' \
+  --image /workspace/tianyi/models/qrcode_controlnet_sd21/qr.png \
+  --prompt 'a billboard in NYC with a qrcode' \
   --seed 42 --output /outputs/qr-art.png
 ```
 

@@ -4,11 +4,12 @@ This LoRA adds anime-style shading to Qwen Image Edit 2511. The launcher downloa
 
 ## Inference
 
-Put an image at `outputs/source.png` and run from the repository root.
+Example input · [castle.jpg](../../../models/qwen_edit_2511_anime/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/qwen_edit_2511_anime/run.sh \
-  --image /outputs/source.png --prompt 'Give the image a hand-painted background.' \
+  --image /workspace/tianyi/models/qwen_edit_2511_anime/castle.jpg \
+  --prompt 'Give the castle an anime background style.' \
   --seed 42 --output /outputs/anime.png
 ```
 

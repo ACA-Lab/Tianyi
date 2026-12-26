@@ -1,6 +1,6 @@
 # FLUX.2 Klein RefControl Pose
 
-Example inputs · [portrait.jpg](portrait.jpg) · [skeleton.png](skeleton.png)
+Example inputs · [skeleton.png](skeleton.png) · [portrait.jpg](portrait.jpg)
 
 ```sh
 tianyi/models/klein_refcontrol_pose/run.sh --image /workspace/tianyi/models/klein_refcontrol_pose/skeleton.png /workspace/tianyi/models/klein_refcontrol_pose/portrait.jpg \

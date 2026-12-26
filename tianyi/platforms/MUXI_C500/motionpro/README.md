@@ -10,10 +10,14 @@ Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
 and set `MUXI_RENDER_DEVICE` to the allocated render node. The trajectory
 JSON contains `traj_key_points`, a list of tracks in pixel `[x, y]` coordinates.
 
+Example inputs · [moving-mug.png](../../../models/motionpro/moving-mug.png) · [moving-mug-mask.png](../../../models/motionpro/moving-mug-mask.png) · [moving-mug-tracks.json](../../../models/motionpro/moving-mug-tracks.json)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/motionpro/run.sh \
-  --image /assets/input.png --mask /assets/mask.png \
-  --trajectories /assets/tracks.json --output-dir /outputs/motionpro --seed 42
+bash tianyi/platforms/MUXI_C500/motionpro/run.sh \
+  --image /workspace/tianyi/models/motionpro/moving-mug.png \
+  --mask /workspace/tianyi/models/motionpro/moving-mug-mask.png \
+  --trajectories /workspace/tianyi/models/motionpro/moving-mug-tracks.json \
+  --output-dir /outputs/motionpro --seed 42
 ```
 
 ## Evaluation

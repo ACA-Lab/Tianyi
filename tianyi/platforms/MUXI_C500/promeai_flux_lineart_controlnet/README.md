@@ -8,14 +8,15 @@ guidance 3.5 and ControlNet scale 0.6.
 
 ## Inference
 
-Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` and put your line map in `inputs/`. The output
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE`. The output
 keeps the input width and height.
 
+Example input · [lineart.png](../../../models/promeai_flux_lineart_controlnet/lineart.png)
+
 ```sh
-TIANYI_ASSET_DIR="$PWD/inputs" \
-  bash tianyi/platforms/MUXI_C500/promeai_flux_lineart_controlnet/run.sh \
-  --image /assets/lineart.png --prompt 'a photo of a bicycle' \
+bash tianyi/platforms/MUXI_C500/promeai_flux_lineart_controlnet/run.sh \
+  --image /workspace/tianyi/models/promeai_flux_lineart_controlnet/lineart.png \
+  --prompt 'A wooden bench in a park' \
   --seed 44 --output /outputs/bicycle.png
 ```
 

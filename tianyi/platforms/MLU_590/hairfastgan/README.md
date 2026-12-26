@@ -4,12 +4,13 @@ HairFastGAN transfers hairstyle shape and color from two reference photos while 
 
 ## Inference
 
-Put the three photos under the host output directory. The runner aligns the faces and saves a 1024 × 1024 PNG.
+The runner aligns the faces and saves a 1024 × 1024 PNG.
+
+Example inputs · [sample-request.jsonl](../../../models/hairfastgan/sample-request.jsonl) · [portrait.jpg](../../../models/hairfastgan/portrait.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/hairfastgan/run.sh \
-  --face /outputs/face.jpg --shape /outputs/shape.jpg --color /outputs/color.jpg \
-  --seed 42 --output /outputs/hairfastgan/result.png
+  --requests /workspace/tianyi/models/hairfastgan/sample-request.jsonl
 ```
 
 ## Evaluation

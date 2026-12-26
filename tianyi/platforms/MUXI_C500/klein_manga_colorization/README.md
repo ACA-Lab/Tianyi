@@ -4,12 +4,15 @@ This FLUX.2 Klein Base 9B adapter colorizes a grayscale comic page using a separ
 
 ## Inference
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Put the grayscale page and color reference in your input directory. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example inputs · [avatar-line.png](../../../models/klein_manga_colorization/avatar-line.png) · [avatar.png](../../../models/klein_manga_colorization/avatar.png)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/klein_manga_colorization/run.sh \
-  --image /assets/page.png /assets/reference.jpg \
-  --prompt 'Colorize the page using the reference and preserve the linework.' \
+bash tianyi/platforms/MUXI_C500/klein_manga_colorization/run.sh \
+  --image /workspace/tianyi/models/klein_manga_colorization/avatar-line.png \
+          /workspace/tianyi/models/klein_manga_colorization/avatar.png \
+  --prompt 'Colorize the line drawing using the second image as a color reference.' \
   --seed 42 --output /outputs/colorized.png
 ```
 

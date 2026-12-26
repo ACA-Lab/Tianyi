@@ -4,9 +4,12 @@ The LTXV upscaler doubles the spatial dimensions of a sequence of RGB frames usi
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [upscale-small](../../../models/ltxv_spatial_upscaler/upscale-small/)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltxv_spatial_upscaler/run.sh \
-  --input-dir /outputs/frames --output-dir /outputs/upscaled --seed 42
+  --input-dir /workspace/tianyi/models/ltxv_spatial_upscaler/upscale-small \
+  --output-dir /outputs/upscaled --seed 42
 ```
 
 The [DAVIS evaluation](../../../../evaluation/davis_spatial_upscale/README.md) compares 495 restored frames with their high-resolution references using RGB SSIM and PSNR.

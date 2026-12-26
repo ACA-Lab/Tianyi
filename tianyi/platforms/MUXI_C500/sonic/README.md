@@ -7,14 +7,16 @@ RIFE to produce 25 fps video. [Published weights](https://huggingface.co/LeonJoe
 
 ## Inference
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE`. Put the portrait
-and audio under the host output directory so the container can read them.
+Build the shared C500 image and set `MUXI_RENDER_DEVICE`.
 The first run downloads the weights. [C500 setup](../whitebox_cartoonizer/README.md)
+
+Example inputs · [portrait.jpg](../../../models/sonic/portrait.jpg) · [sample-speech.wav](../../../models/sonic/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sonic/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --seed 42 --output /outputs/sonic.mp4
+  --image /workspace/tianyi/models/sonic/portrait.jpg \
+  --audio /workspace/tianyi/models/sonic/sample-speech.wav --seed 42 \
+  --output /outputs/sonic.mp4
 ```
 
 ## Evaluation

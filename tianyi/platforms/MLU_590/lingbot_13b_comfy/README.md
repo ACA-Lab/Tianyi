@@ -2,11 +2,12 @@
 
 LingBot 1.3B is a text-to-video checkpoint with an experimental image-conditioned workflow. The MLU590 launcher runs the same 832 × 480 workflow as A100 with 41 frames at 24 fps, 20 FlowUniPC steps and BF16 weights. It downloads the DiT, vision-language encoder and VAE from the pinned [Hugging Face release](https://huggingface.co/realrebelai/LingBot_ComfyUI/tree/65ede0df6bf6f7800aa74622b5048c769298d966).
 
-Place the reference JPEG at `outputs/source.jpg`, then run one clip.
+Example input · [source.jpg](../../../models/lingbot_13b_comfy/source.jpg)
 
 ```sh
 TIANYI_OUTPUT_DIR="$PWD/outputs" tianyi/platforms/MLU_590/lingbot_13b_comfy/run.sh \
-  --image /outputs/source.jpg --prompt "A quiet street at dusk" \
+  --image /workspace/tianyi/models/lingbot_13b_comfy/source.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --output /outputs/lingbot-13b.mp4
 ```
 

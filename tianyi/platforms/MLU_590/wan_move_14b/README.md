@@ -4,12 +4,16 @@
 
 ## Inference
 
-Put the first frame and both NumPy arrays in `outputs/`. Tracks use pixel coordinates in the original image. The visibility array marks which points are visible in each frame. Run from the repository root. The first run downloads the weights from Hugging Face.
+Tracks use pixel coordinates in the original image. The visibility array marks which points are visible in each frame. Run from the repository root. The first run downloads the weights from Hugging Face.
+
+Example inputs · [moving-mug.png](../../../models/wan_move_14b/moving-mug.png) · [moving-mug-tracks.npy](../../../models/wan_move_14b/moving-mug-tracks.npy) · [moving-mug-visible.npy](../../../models/wan_move_14b/moving-mug-visible.npy)
 
 ```bash
 bash tianyi/platforms/MLU_590/wan_move_14b/run.sh \
-  --image /outputs/reference.jpg --track /outputs/tracks.npy \
-  --visibility /outputs/visibility.npy --prompt 'A boat crosses the water.' \
+  --image /workspace/tianyi/models/wan_move_14b/moving-mug.png \
+  --track /workspace/tianyi/models/wan_move_14b/moving-mug-tracks.npy \
+  --visibility /workspace/tianyi/models/wan_move_14b/moving-mug-visible.npy \
+  --prompt 'A mug slides to the right.' \
   --seed 42 --output /outputs/wan_move.mp4
 ```
 

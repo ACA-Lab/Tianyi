@@ -4,11 +4,14 @@ This checkpoint animates a reference image using the Wan VACE workflow. It uses 
 
 ## Inference
 
-Run from the repository root with the shared MLU590 image. The first run downloads the model files. Put a reference at `outputs/bear.jpg`. The command writes the clip to `outputs/self-forcing.mp4`.
+Run from the repository root with the shared MLU590 image. The first run downloads the model files. The command writes the clip to `outputs/self-forcing.mp4`.
+
+Example input · [bear.jpg](../../../models/self_forcing_21_i2v_f16/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/self_forcing_21_i2v_f16/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/self_forcing_21_i2v_f16/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/self-forcing.mp4
 ```
 

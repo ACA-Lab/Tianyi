@@ -6,12 +6,15 @@ This Kontext adapter turns a line drawing into a photograph while following the 
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` to the allocated render node.
-Place a source photo in `outputs/input.jpg`. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
+The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev)
 from ModelScope and the [adapter](https://huggingface.co/gokaygokay/Sketch-to-Image-Kontext-Dev-LoRA) from Hugging Face.
+
+Example input · [drawing.png](../../../models/sketch_to_image_kontext_lora/drawing.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sketch_to_image_kontext_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Use warm oak for the table and linen for the curtains.' \
+  --image /workspace/tianyi/models/sketch_to_image_kontext_lora/drawing.png \
+  --prompt 'A wooden bench in a park in autumn.' \
   --seed 42 --output /outputs/result.png
 ```
 

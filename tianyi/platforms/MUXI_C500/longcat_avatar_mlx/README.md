@@ -10,14 +10,16 @@ converted tensor layout without changing weight values.
 ## Inference
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
-and set `MUXI_RENDER_DEVICE` to the card's render node. Place a portrait and
-a 3.72-second speech recording in `outputs/`.
+and set `MUXI_RENDER_DEVICE` to the card's render node.
+
+Example inputs · [portrait.jpg](../../../models/longcat_avatar_mlx/portrait.jpg) · [sample-speech.wav](../../../models/longcat_avatar_mlx/sample-speech.wav)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/longcat_avatar_mlx/run.sh \
-  --image /outputs/portrait.png --audio /outputs/speech.wav \
-  --prompt "A person speaks to the camera." --seed 42 \
-  --output /outputs/longcat-avatar.mp4
+  --image /workspace/tianyi/models/longcat_avatar_mlx/portrait.jpg \
+  --audio /workspace/tianyi/models/longcat_avatar_mlx/sample-speech.wav \
+  --prompt 'A person speaks to the camera.' \
+  --seed 42 --output /outputs/longcat-avatar.mp4
 ```
 
 One C500 runs each clip with CPU offload. The 480p preset uses eight

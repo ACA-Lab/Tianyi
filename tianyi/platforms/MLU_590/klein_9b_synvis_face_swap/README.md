@@ -7,13 +7,16 @@ and sign in to Hugging Face before running the model. The runner downloads
 both checkpoints and runs the BF16 layers on the MLU, offloading idle
 layers to host memory.
 
-Place two portraits in the directory mounted as `/outputs`. Both inputs
+Both inputs
 are resized to 512 × 512. Sampling uses 25 steps and guidance 2.5.
+
+Example inputs · [avatar.png](../../../models/klein_9b_synvis_face_swap/avatar.png) · [mannequin.png](../../../models/klein_9b_synvis_face_swap/mannequin.png)
 
 ```sh
 bash tianyi/platforms/MLU_590/klein_9b_synvis_face_swap/run.sh \
-  --image /outputs/face.png /outputs/person.png \
-  --prompt "face_swap: take the face from Picture 1 and swap it onto the person in Picture 2." \
+  --image /workspace/tianyi/models/klein_9b_synvis_face_swap/avatar.png \
+          /workspace/tianyi/models/klein_9b_synvis_face_swap/mannequin.png \
+  --prompt 'Replace the face in the second image with the face from the first image.' \
   --seed 42 --output /outputs/result.png
 ```
 

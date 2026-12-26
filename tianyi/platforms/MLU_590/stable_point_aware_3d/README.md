@@ -6,13 +6,17 @@
 
 Build the [shared MLU590 image](../../../../dockerfiles/Dockerfile_MLU590) on an x86 host with AVX2 and FMA. Grant your Hugging Face account access to the model and set `HF_TOKEN`. The first run downloads the checkpoint, DINOv2-L and the CLIP weights used by AlphaCLIP.
 
-Place a cutout with an alpha channel at `outputs/input.png`. The model uses BF16 autocast and loads each stage on the MLU as needed. DINOv2 projects patches on the MLU. Position interpolation and texture rasterization run on the CPU.
+The model uses BF16 autocast and loads each stage on the MLU as needed. DINOv2 projects patches on the MLU. Position interpolation and texture rasterization run on the CPU.
 
 For point diffusion, run `python3 -m scripts.build_mlu590_sincos` once on an A100 and share `$HF_HOME/tianyi/a100-sincos` with the MLU host. The table is shared across models.
 
+Example input · [mug.png](../../../models/stable_point_aware_3d/mug.png)
+
 ```sh
 bash tianyi/platforms/MLU_590/stable_point_aware_3d/run.sh \
-    --image /outputs/input.png --output /outputs/mesh.glb --points /outputs/points.ply
+  --image /workspace/tianyi/models/stable_point_aware_3d/mug.png \
+  --output /outputs/mesh.glb \
+  --points /outputs/points.ply
 ```
 
 ## Evaluation

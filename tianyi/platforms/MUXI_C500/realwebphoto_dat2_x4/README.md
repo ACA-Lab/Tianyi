@@ -4,9 +4,12 @@ RealWebPhoto v4 DAT2 is a 4× photo super-resolution model. Both platforms run F
 
 Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
+Example input · [bench-128.png](../../../models/realwebphoto_dat2_x4/bench-128.png)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/realwebphoto_dat2_x4/run.sh \
-  --image /outputs/low.png --output /outputs/restored.png
+  --image /workspace/tianyi/models/realwebphoto_dat2_x4/bench-128.png \
+  --output /outputs/restored.png
 ```
 
 The [DIV2K benchmark](../../../../evaluation/div2k_dat/README.md) uses 100 bicubic inputs and reports PSNR, SSIM and paired KID. Mean RGB PSNR was 25.2404 dB on C500 and 25.2413 dB on A100.

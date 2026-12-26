@@ -4,11 +4,14 @@ HunyuanVideo-I2V animates a still image from a text prompt. The [A100 configurat
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set `MUXI_RENDER_DEVICE` to the allocated render node and place an image at `outputs/input.jpg`. The first run downloads [HunyuanVideo-I2V](https://huggingface.co/tencent/HunyuanVideo-I2V), [LLaVA](https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers) and [CLIP](https://huggingface.co/openai/clip-vit-large-patch14) from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads [HunyuanVideo-I2V](https://huggingface.co/tencent/HunyuanVideo-I2V), [LLaVA](https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers) and [CLIP](https://huggingface.co/openai/clip-vit-large-patch14) from Hugging Face.
+
+Example input · [bear.jpg](../../../models/hunyuan_video_i2v/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/hunyuan_video_i2v/run.sh \
-  --image /outputs/input.jpg --prompt 'A bear fishing in a stream' \
+  --image /workspace/tianyi/models/hunyuan_video_i2v/bear.jpg \
+  --prompt 'A bear fishing in a stream' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

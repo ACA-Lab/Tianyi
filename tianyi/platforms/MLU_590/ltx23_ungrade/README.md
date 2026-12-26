@@ -7,9 +7,12 @@ for a 24 fps clip.
 
 ## Inference
 
+Example input · [warm-frames](../../../models/ltx23_ungrade/warm-frames/)
+
 ```bash
 bash tianyi/platforms/MLU_590/ltx23_ungrade/run.sh \
-  --frames /outputs/guides --output /outputs/restored.mp4
+  --frames /workspace/tianyi/models/ltx23_ungrade/warm-frames \
+  --output /outputs/restored.mp4
 ```
 
 ## Evaluation

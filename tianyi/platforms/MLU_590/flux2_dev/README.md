@@ -4,12 +4,15 @@
 
 ## Inference
 
-Save the source image as `outputs/source.jpg` and run from the repository root. One MLU590 runs the text encoder, transformer and VAE in turn. Inactive components stay in host memory.
+One MLU590 runs the text encoder, transformer and VAE in turn. Inactive components stay in host memory.
+
+Example input · [castle.jpg](../../../models/flux2_dev/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/flux2_dev/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the season to winter.' \
-    --seed 42 --output /outputs/flux2_dev/winter.png
+  --image /workspace/tianyi/models/flux2_dev/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/flux2_dev/winter.png
 ```
 
 ## Evaluation

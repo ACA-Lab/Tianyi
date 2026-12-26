@@ -4,11 +4,12 @@ Jasper's ControlNet generates a 512 × 512 image from a caption and RGB surface-
 
 ## Inference
 
-Put an RGB normal map in `outputs/`.
+Example input · [normals.png](../../../models/flux_surface_normals_controlnet/normals.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/flux_surface_normals_controlnet/run.sh \
-  --image /outputs/normals.png --prompt "Two giraffes in a room" \
+  --image /workspace/tianyi/models/flux_surface_normals_controlnet/normals.png \
+  --prompt 'A ceramic mug' \
   --seed 42 --output /outputs/giraffes.png
 ```
 

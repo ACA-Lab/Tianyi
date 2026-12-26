@@ -8,13 +8,14 @@ from ModelScope and the Chinese Ink weights from Hugging Face.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the allocated render node and place a photo in
-`outputs/lake.jpg`.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example input · [castle.jpg](../../../models/kontext_chinese_ink/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kontext_chinese_ink/run.sh \
-  --image /outputs/lake.jpg --prompt "Turn the landscape into a Chinese ink painting." \
+  --image /workspace/tianyi/models/kontext_chinese_ink/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/ink.png
 ```
 

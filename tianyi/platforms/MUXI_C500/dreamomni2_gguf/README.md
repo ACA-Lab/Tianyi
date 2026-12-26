@@ -7,14 +7,15 @@ the edit LoRA at weight 1.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500),
-set `MUXI_RENDER_DEVICE` to the allocated render node and place a photo in
-`outputs/input.jpg`. The first run downloads the GGUF files and LoRA from
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The first run downloads the GGUF files and LoRA from
 Hugging Face and [Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev) from ModelScope.
+
+Example input · [input.png](../../../models/dreamomni2_gguf/input.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/dreamomni2_gguf/run.sh \
-  --image /outputs/input.jpg --prompt "Change the mug to light blue" \
+  --image /workspace/tianyi/models/dreamomni2_gguf/input.png \
+  --prompt 'Change the mug to light blue' \
   --seed 42 --output /outputs/edited.png
 ```
 

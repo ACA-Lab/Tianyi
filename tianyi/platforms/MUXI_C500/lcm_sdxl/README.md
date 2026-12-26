@@ -10,11 +10,14 @@ and guidance 1.5.
 ## Inference
 
 Follow the [C500 setup](../whitebox_cartoonizer/README.md) to build the shared
-image and select a card. From the repository root, run an edit on `input.jpg`.
+image and select a card.
+
+Example input · [castle.jpg](../../../models/lcm_sdxl/castle.jpg)
 
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/lcm_sdxl/run.sh \
-  --image /assets/input.jpg --prompt "Turn the scene into a clay model" \
+bash tianyi/platforms/MUXI_C500/lcm_sdxl/run.sh \
+  --image /workspace/tianyi/models/lcm_sdxl/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edit.png
 ```
 

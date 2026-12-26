@@ -8,12 +8,15 @@ and extracts the surface on a 384³ grid at density threshold 3.
 ## Inference
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. Place the source image at `outputs/input.png`. The launcher
+render node. The launcher
 downloads both checkpoints and writes a PLY mesh.
+
+Example input · [mug.png](../../../models/openlrm_obj_small/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/openlrm_obj_small/run.sh \
-  --image /outputs/input.png --output /outputs/tableware.ply
+  --image /workspace/tianyi/models/openlrm_obj_small/mug.png \
+  --output /outputs/tableware.ply
 ```
 
 ## Evaluation

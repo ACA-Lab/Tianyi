@@ -8,9 +8,12 @@ the surface on a 128³ grid using the demo camera.
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 node.
 
+Example input · [mug.png](../../../models/vfusion3d/mug.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/vfusion3d/run.sh \
-  --image /assets/input.png --output /outputs/mesh.obj --seed 42
+bash tianyi/platforms/MUXI_C500/vfusion3d/run.sh \
+  --image /workspace/tianyi/models/vfusion3d/mug.png --output /outputs/mesh.obj \
+  --seed 42
 ```
 
 Evaluation reconstructs five Google Scanned Objects with seeds 42–46 and

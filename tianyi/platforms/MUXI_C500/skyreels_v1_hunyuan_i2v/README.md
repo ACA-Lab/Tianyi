@@ -12,9 +12,12 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` and
 `MUXI_SECOND_RENDER_DEVICE` to the two allocated render nodes. The launcher
 fetches the pinned weights on first use. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [reference.jpg](../../../models/skyreels_v1_hunyuan_i2v/reference.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/skyreels_v1_hunyuan_i2v/run.sh \
-  --image /outputs/reference.jpg --prompt 'two bees fly over a lavender plant' \
+  --image /workspace/tianyi/models/skyreels_v1_hunyuan_i2v/reference.jpg \
+  --prompt 'A brown bear in the water with a fish in its mouth.' \
   --seed 42 --output /outputs/skyreels.mp4
 ```
 

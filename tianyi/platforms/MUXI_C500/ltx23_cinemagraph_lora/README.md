@@ -8,14 +8,17 @@ H.264 clip selected by the evaluator.
 ## Inference
 
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. Put a reference image at `outputs/input.jpg`. The launcher
+render node. The launcher
 downloads the pinned weights from Hugging Face. Accept the model license
 there and set `HF_TOKEN` before the first run.
 [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [bear.jpg](../../../models/ltx23_cinemagraph_lora/bear.jpg)
+
 ```sh
 bash tianyi/platforms/MUXI_C500/ltx23_cinemagraph_lora/run.sh \
-  --image /outputs/input.jpg --prompt 'Steam drifts gently above a still cup' \
+  --image /workspace/tianyi/models/ltx23_cinemagraph_lora/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/cinemagraph.mp4
 ```
 

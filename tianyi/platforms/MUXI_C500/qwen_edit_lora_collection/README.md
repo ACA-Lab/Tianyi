@@ -9,11 +9,14 @@ loads both and selects Anime at weight 1 for every edit.
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500).
 Set `MUXI_RENDER_DEVICE` and `MUXI_SECOND_RENDER_DEVICE` to the two allocated render nodes.
-Place a source photo in `outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+The first run downloads the weights from Hugging Face.
+
+Example input · [castle.jpg](../../../models/qwen_edit_lora_collection/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_edit_lora_collection/run.sh \
-  --image /outputs/input.jpg --prompt 'Turn the scene into an anime illustration.' \
+  --image /workspace/tianyi/models/qwen_edit_lora_collection/castle.jpg \
+  --prompt 'Give the castle an anime background style.' \
   --seed 42 --output /outputs/result.png
 ```
 

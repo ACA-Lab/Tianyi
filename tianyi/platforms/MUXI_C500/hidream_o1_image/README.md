@@ -7,12 +7,14 @@ using the [pinned file list](../../../models/hidream_o1_image/config.json).
 ## Inference
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and
-set `MUXI_RENDER_DEVICE` to the allocated render node. Save the source photo
-as `outputs/room.jpg`.
+set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+Example input · [castle.jpg](../../../models/hidream_o1_image/castle.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/hidream_o1_image/run.sh \
-  --image /outputs/room.jpg --prompt "Turn the wooden chair blue." \
+  --image /workspace/tianyi/models/hidream_o1_image/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
   --seed 42 --output /outputs/edited.png
 ```
 

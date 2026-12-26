@@ -4,10 +4,13 @@
 
 ## Inference
 
-Place `image_input.png`, `mask_input.png`, `pose_input.png` and `pose.mp4` from the author's preprocessor in `outputs/controls`. Run from the repository root.
+Run from the repository root.
+
+Example input · [pose-control](../../../models/one_to_all_14b/pose-control/)
 
 ```sh
-bash tianyi/platforms/MLU_590/one_to_all_14b/run.sh --control-dir /outputs/controls --seed 42
+bash tianyi/platforms/MLU_590/one_to_all_14b/run.sh \
+  --control-dir /workspace/tianyi/models/one_to_all_14b/pose-control --seed 42
 ```
 
 The first run downloads the [14B weights](https://huggingface.co/MochunniaN1/One-to-All-14b) and [Wan2.1 text encoder and VAE](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers). The MP4 in `outputs/generated` shows the pose overlay on the left and the generated frames on the right.

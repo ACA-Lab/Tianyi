@@ -9,14 +9,18 @@ output at 81 frames, 720 × 480 and 24 fps.
 ## Inference
 
 Use the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images).
-Place the portrait, mask and speech clip in `outputs/`. Make the speaker's
+Make the speaker's
 face transparent in the mask. The first run downloads both FP16 models,
 the text and audio encoders and the VAE from Hugging Face.
 
+Example inputs · [portrait.jpg](../../../models/bernini_r_s2v/portrait.jpg) · [portrait-speaker-mask.png](../../../models/bernini_r_s2v/portrait-speaker-mask.png) · [sample-speech.wav](../../../models/bernini_r_s2v/sample-speech.wav)
+
 ```bash
 bash tianyi/platforms/MLU_590/bernini_r_s2v/run.sh \
-    --image /outputs/source.jpg --mask /outputs/speaker_mask.png \
-    --audio /outputs/speech.wav --seed 42 --output /outputs/bernini.mp4
+  --image /workspace/tianyi/models/bernini_r_s2v/portrait.jpg \
+  --mask /workspace/tianyi/models/bernini_r_s2v/portrait-speaker-mask.png \
+  --audio /workspace/tianyi/models/bernini_r_s2v/sample-speech.wav --seed 42 \
+  --output /outputs/bernini.mp4
 ```
 
 ## Evaluation

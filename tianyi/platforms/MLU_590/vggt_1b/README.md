@@ -6,8 +6,13 @@ prediction heads. [Checkpoint](https://huggingface.co/facebook/VGGT-1B/tree/860a
 
 ## Inference
 
+Example inputs · [kitchen-00.jpg](../../../models/vggt_1b/kitchen-00.jpg) · [kitchen-08.jpg](../../../models/vggt_1b/kitchen-08.jpg)
+
 ```sh
-bash tianyi/platforms/MLU_590/vggt_1b/run.sh --images /outputs/view1.jpg /outputs/view2.jpg --output /outputs/cameras.npz
+bash tianyi/platforms/MLU_590/vggt_1b/run.sh \
+  --images /workspace/tianyi/models/vggt_1b/kitchen-00.jpg \
+           /workspace/tianyi/models/vggt_1b/kitchen-08.jpg \
+  --output /outputs/cameras.npz
 ```
 
 The NPZ stores one extrinsic and one intrinsic matrix per input view, in input

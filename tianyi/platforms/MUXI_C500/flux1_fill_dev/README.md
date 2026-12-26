@@ -4,12 +4,15 @@ FLUX.1 Fill Dev edits the masked region of an image using a text instruction. Th
 
 ## Inference
 
-Follow the [C500 setup](../README.md#setup) to build the image and select your card. Accept the model terms on Hugging Face and use a token with access to the model. Put `input.jpg` in your input directory.
+Follow the [C500 setup](../README.md#setup) to build the image and select your card. Accept the model terms on Hugging Face and use a token with access to the model.
+
+Example input · [castle.jpg](../../../models/flux1_fill_dev/castle.jpg)
 
 ```sh
 export HF_TOKEN='your-token'
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/flux1_fill_dev/run.sh \
-  --image /assets/input.jpg --prompt "Add a cat sitting near the door" \
+bash tianyi/platforms/MUXI_C500/flux1_fill_dev/run.sh \
+  --image /workspace/tianyi/models/flux1_fill_dev/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
   --seed 42 --output /outputs/edit.png
 ```
 

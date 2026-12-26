@@ -4,12 +4,14 @@ FusionX VACE uses a subject reference and a text prompt to generate a video. The
 
 ## Inference
 
-From the repository root, place a reference image at `outputs/wan21_fusionx_vace_q6_k/reference.jpg`. The runner encodes the generated WebP frames as an 832 × 480 H.264 MP4 with 49 frames at 16 fps.
+The runner encodes the generated WebP frames as an 832 × 480 H.264 MP4 with 49 frames at 16 fps.
+
+Example input · [bear.jpg](../../../models/wan21_fusionx_vace_q6_k/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MLU_590/wan21_fusionx_vace_q6_k/run.sh \
-  --image /outputs/wan21_fusionx_vace_q6_k/reference.jpg \
-  --prompt 'A brown bear wades through a river.' \
+  --image /workspace/tianyi/models/wan21_fusionx_vace_q6_k/bear.jpg \
+  --prompt 'a bear catching a fish' \
   --seed 42 --output /outputs/wan21_fusionx_vace_q6_k/sample.mp4
 ```
 

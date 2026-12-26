@@ -6,10 +6,13 @@ True V2 is a fine-tune of FLUX.2 Klein 9B for image editing. The author's ComfyU
 
 The first card runs the denoiser. The second runs the text encoder and VAE. Set `MLU_CARDS` to select the pair. The first request calibrates the VAE for the LCS nodes.
 
+Example input · [castle.jpg](../../../models/flux2_klein_9b_true_v2/castle.jpg)
+
 ```bash
 MLU_CARDS=0,1 bash tianyi/platforms/MLU_590/flux2_klein_9b_true_v2/run.sh \
-    --image /outputs/source.jpg --prompt 'Change the coat to blue.' \
-    --output /outputs/true_v2.png
+  --image /workspace/tianyi/models/flux2_klein_9b_true_v2/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --output /outputs/true_v2.png
 ```
 
 ## Evaluation

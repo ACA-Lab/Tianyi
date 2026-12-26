@@ -6,13 +6,14 @@ and the [Lightning 8-step V1.1 adapter](https://huggingface.co/lightx2v/Qwen-Ima
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the assigned render node and put a photo in
-`outputs/input.jpg`. The first run downloads the weights from Hugging Face.
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. The first run downloads the weights from Hugging Face.
+
+Example input · [mug.png](../../../models/qwen_white_film_to_material/mug.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qwen_white_film_to_material/run.sh \
-  --image /outputs/input.jpg --prompt 'Give the model a brushed copper finish.' \
+  --image /workspace/tianyi/models/qwen_white_film_to_material/mug.png \
+  --prompt 'Render this mug in brushed brass.' \
   --seed 42 --output /outputs/edit.png
 ```
 

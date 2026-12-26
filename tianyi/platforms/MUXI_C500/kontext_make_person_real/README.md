@@ -6,9 +6,12 @@ Kontext Make Person Real applies a LoRA to FLUX.1 Kontext to turn illustrated pe
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
 
+Example input · [avatar.png](../../../models/kontext_make_person_real/avatar.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/kontext_make_person_real/run.sh \
-  --image /assets/input.jpg --prompt "keep the clothing and pose" \
+bash tianyi/platforms/MUXI_C500/kontext_make_person_real/run.sh \
+  --image /workspace/tianyi/models/kontext_make_person_real/avatar.png \
+  --prompt 'Render this illustration as a photograph. Keep the pose.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -11,10 +11,12 @@ From the repository root, use the shared C500 image. Give the launcher a
 single RGB board with the person above the top and bottom garments.
 The first run downloads the pinned weights from Hugging Face.
 
+Example input · [outfit-board.png](../../../models/qwen_tryon_alpha/outfit-board.png)
+
 ```sh
-TIANYI_ASSET_DIR=/path/to/boards bash tianyi/platforms/MUXI_C500/qwen_tryon_alpha/run.sh \
-  --image /assets/outfit.png \
-  --prompt "Style the subject in the top of the image, with every article of clothing on the bottom" \
+bash tianyi/platforms/MUXI_C500/qwen_tryon_alpha/run.sh \
+  --image /workspace/tianyi/models/qwen_tryon_alpha/outfit-board.png \
+  --prompt 'Dress the person at the top in the shirt and jeans below.' \
   --seed 42 --output /outputs/try-on.png
 ```
 

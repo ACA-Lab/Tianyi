@@ -4,11 +4,14 @@ Wan2.2 Fun 5B Control animates a reference image using a prompt and the [authorâ
 
 ## Inference
 
-The [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) includes the pose video. Set `MUXI_RENDER_DEVICE` to your allocated render node and place a reference image in `outputs/`. The runner downloads the [weights](https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control) on first use.
+The [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) includes the pose video. Set `MUXI_RENDER_DEVICE` to your allocated render node. The runner downloads the [weights](https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control) on first use.
+
+Example input Â· [bear.jpg](../../../models/wan22_fun_5b_control/bear.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/wan22_fun_5b_control/run.sh \
-  --image /outputs/bear.jpg --prompt "A brown bear in the water" \
+  --image /workspace/tianyi/models/wan22_fun_5b_control/bear.jpg \
+  --prompt 'a brown bear in the water' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

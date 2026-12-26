@@ -6,16 +6,17 @@ features into four tokens for the BF16 FLUX.1-dev backbone.
 
 ## Inference
 
-Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
-`MUXI_RENDER_DEVICE` to the assigned render node and save your reference
-as `outputs/reference.jpg`. Copy the
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the assigned render node. Copy the
 [shared A100 lookup table](../pyramid_flow_sd3/README.md#inference) to
 `outputs/a100-trig.npz`. The runner downloads the base weights from
 ModelScope and the image encoder and adapter from Hugging Face.
 
+Example input · [bench.jpg](../../../models/xlabs_flux_ip_adapter/bench.jpg)
+
 ```sh
 tianyi/platforms/MUXI_C500/xlabs_flux_ip_adapter/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/xlabs_flux_ip_adapter/bench.jpg \
+  --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

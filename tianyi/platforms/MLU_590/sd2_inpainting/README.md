@@ -4,11 +4,15 @@
 
 ## Inference
 
-Place `input.jpg` in `$PWD/outputs`. The launcher downloads the pinned checkpoint.
+The launcher downloads the pinned checkpoint.
+
+Example input · [castle.jpg](../../../models/sd2_inpainting/castle.jpg)
 
 ```bash
-tianyi/platforms/MLU_590/sd2_inpainting/run.sh --image /outputs/input.jpg \
-    --prompt 'Give the scene a watercolor look.' --seed 42 --output /outputs/edited.png
+tianyi/platforms/MLU_590/sd2_inpainting/run.sh \
+  --image /workspace/tianyi/models/sd2_inpainting/castle.jpg \
+  --prompt 'A watercolor painting of a castle on a hill.' \
+  --seed 42 --output /outputs/edited.png
 ```
 
 ## Evaluation

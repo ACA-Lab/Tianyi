@@ -6,15 +6,17 @@ the edge map to 512 × 512.
 
 ## Inference
 
-Save the photograph as `outputs/reference.jpg` under the repository root.
 The first run downloads the [FLUX.1-dev components](../../../models/xlabs_controlnet/base.json)
 from ModelScope and the [ControlNet weights](https://huggingface.co/XLabs-AI/flux-controlnet-canny-v3/tree/89efcb0f8e15c8d0d0912d93a4ff313e20db5eb6)
 from Hugging Face.
 
+Example input · [bench.jpg](../../../models/xlabs_flux_controlnet_canny_v3/bench.jpg)
+
 ```bash
 bash tianyi/platforms/MLU_590/xlabs_flux_controlnet_canny_v3/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
-    --seed 42 --output /outputs/xlabs_flux_controlnet_canny_v3/bench.png
+  --image /workspace/tianyi/models/xlabs_flux_controlnet_canny_v3/bench.jpg \
+  --prompt 'a photo of a bench' \
+  --seed 42 --output /outputs/xlabs_flux_controlnet_canny_v3/bench.png
 ```
 
 The [shared sampler](../../../models/xlabs_flux_controlnet_canny_v3/config.json)

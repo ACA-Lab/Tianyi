@@ -4,11 +4,14 @@
 
 ## Inference
 
-Put the reference image in `outputs/bear.jpg` and run from the repository root. The shared MLU590 image downloads the [checkpoint](https://huggingface.co/stepfun-ai/stepvideo-ti2v/tree/3d7471a88c57ddc1387b2eae46cd003dafbc8c5b) on first use.
+The shared MLU590 image downloads the [checkpoint](https://huggingface.co/stepfun-ai/stepvideo-ti2v/tree/3d7471a88c57ddc1387b2eae46cd003dafbc8c5b) on first use.
+
+Example input · [reference.jpg](../../../models/stepvideo_ti2v/reference.jpg)
 
 ```sh
 MLU_CARDS=0,1,2,3 bash tianyi/platforms/MLU_590/stepvideo_ti2v/run.sh \
-  --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/stepvideo_ti2v/reference.jpg \
+  --prompt 'The subject turns toward the camera.' \
   --seed 42 --output /outputs/bear.mp4
 ```
 

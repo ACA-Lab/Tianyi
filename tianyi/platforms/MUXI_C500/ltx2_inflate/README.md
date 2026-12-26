@@ -7,15 +7,16 @@ loads the distilled LoRA at 0.5 for both the model and the text projection.
 
 ## Inference
 
-[Build the shared image](../whitebox_cartoonizer/README.md#inference),
-set `MUXI_RENDER_DEVICE` to the allocated card and put a photo in
-`outputs/bear.jpg`. The first run downloads the adapter,
+[Build the shared image](../whitebox_cartoonizer/README.md#inference) and set `MUXI_RENDER_DEVICE` to the allocated card. The first run downloads the adapter,
 [LTX-2 weights](https://huggingface.co/Lightricks/LTX-2) and
 [Gemma encoder](https://huggingface.co/Comfy-Org/ltx-2).
 
+Example input · [bear.jpg](../../../models/ltx2_inflate/bear.jpg)
+
 ```sh
-tianyi/platforms/MUXI_C500/ltx2_inflate/run.sh --image /outputs/bear.jpg \
-  --prompt "a brown bear in the water with a fish in its mouth" \
+tianyi/platforms/MUXI_C500/ltx2_inflate/run.sh \
+  --image /workspace/tianyi/models/ltx2_inflate/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/inflate.mp4
 ```
 
