@@ -168,6 +168,7 @@
 - [Pola Photo FLUX](pola_photo_flux/)
 - [Softpasty FLUX Dev](softpasty_flux_dev/)
 - [FLUX The Point LoRA](the_point_flux/)
+- [CoMPaSS FLUX.1](compass_flux_1/)
 
 ## CryptoGAN
 
