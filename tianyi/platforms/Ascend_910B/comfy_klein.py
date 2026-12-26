@@ -75,7 +75,7 @@ def configure_nodes(work, config):
 
 
 @torch.inference_mode()
-def render(graph, lookup, models, worker=None, *, save_node="9"):
+def render(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
     cache = {}
 
     def run(key):
@@ -89,7 +89,9 @@ def render(graph, lookup, models, worker=None, *, save_node="9"):
             field: run(value[0])[value[1]] if isinstance(value, list) else value
             for field, value in node["inputs"].items()
         }
-        if name == "GetImageSize":
+        if handlers and name in handlers:
+            result = handlers[name](**inputs)
+        elif name == "GetImageSize":
             batch, height, width, _ = inputs["image"].shape
             result = (width, height, batch)
         elif name == "RandomNoise":
@@ -125,7 +127,16 @@ def render(graph, lookup, models, worker=None, *, save_node="9"):
     return Image.fromarray(np.clip(pixels * 255, 0, 255).astype(np.uint8))
 
 
-def main(name, *, image_node, prompt_node, seed_node, save_node="9", copy_input=False):
+def main(
+    name,
+    *,
+    image_node,
+    prompt_node,
+    seed_node,
+    save_node="9",
+    copy_input=False,
+    setup=None,
+):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
     requests = read_requests(
         __doc__, image_count=len(nodes) if len(nodes) > 1 else None
@@ -139,6 +150,7 @@ def main(name, *, image_node, prompt_node, seed_node, save_node="9", copy_input=
         work = Path(directory)
         prepare_workspace(work, config["models"])
         lookup = configure_nodes(work, config)
+        handlers = setup(work, config, graph) if setup else None
         for request in requests:
             images = [request["image"]] if len(nodes) == 1 else request["image"]
             for key, path in zip(nodes, images, strict=True):
@@ -156,6 +168,6 @@ def main(name, *, image_node, prompt_node, seed_node, save_node="9", copy_input=
             graph[seed_node]["inputs"]["noise_seed"] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            render(graph, lookup, models, worker, save_node=save_node).save(
-                output, compress_level=4
-            )
+            render(
+                graph, lookup, models, worker, save_node=save_node, handlers=handlers
+            ).save(output, compress_level=4)

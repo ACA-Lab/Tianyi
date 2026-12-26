@@ -254,3 +254,11 @@ RUN mkdir /opt/wan-vae \
 
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
 RUN python -m pip install --no-cache-dir --no-deps imageio==2.37.4 imageio-ffmpeg==0.6.0
+
+ARG RMBG_REV=2e001e616706616f00b0afd5d150736d79721fca
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/1038lab/ComfyUI-RMBG/tar.gz/$RMBG_REV', '/tmp/rmbg.tar.gz')" \
+    && echo '8838ddd79a538f763872f8d0a0bff612d47b0b850aef317d5049496cd16d3f1c  /tmp/rmbg.tar.gz' | sha256sum -c - \
+    && mkdir /opt/rmbg \
+    && tar xzf /tmp/rmbg.tar.gz -C /opt/rmbg --strip-components=1 \
+        "ComfyUI-RMBG-$RMBG_REV/LICENSE" "ComfyUI-RMBG-$RMBG_REV/AILab_RMBG.py" \
+    && rm /tmp/rmbg.tar.gz
