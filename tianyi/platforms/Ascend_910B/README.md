@@ -291,6 +291,7 @@
 - [Kohaku XL Delta](kohaku_xl_delta/)
 - [FFusion XL DreamShaper LoRA](ffusion_xl_dreamshaper_lora/)
 - [Illustrious EyeSize Slider](illustrious_eye_size/)
+- [Tempest v0.1](tempest_v0_1/)
 
 ## CryptoGAN
 
