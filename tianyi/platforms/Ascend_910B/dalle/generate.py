@@ -36,10 +36,21 @@ def sampler(variant, scale):
     @jax.vmap
     def draw(key, logits, history, position):
         sample, following = jax.random.split(key)
-        cond, uncond = logits
-        logits = uncond + scale * (cond - uncond)
+        if variant != "legacy":
+            cond, uncond = logits
+            logits = uncond + scale * (cond - uncond)
         if variant == "mega":
             logits = logits.at[16385].set(-jnp.inf)  # min_length=257
+        if variant == "legacy":
+            # Check only completed trigrams, with the same prefix as the last two tokens.
+            banned = (
+                (history[:-2] == history[position - 2])
+                & (history[1:-1] == history[position - 1])
+                & (jnp.arange(255) < position - 2)
+            )
+            ids = jnp.where(banned, history[2:], logits.size)
+            logits = logits.at[ids].set(-jnp.inf, mode="drop")
+        if variant != "mini":
             values, ids = jax.lax.top_k(logits, 50)
             # FlaxTopKLogitsWarper creates a fresh default FP32 array.
             logits = jnp.full(logits.shape, -jnp.inf).at[ids].set(values)
@@ -51,7 +62,8 @@ def sampler(variant, scale):
 def sample_codes(bart, model, requests, variant, draw):
     b = len(requests)
     keys = jnp.stack([jax.random.PRNGKey(r["seed"]) for r in requests])
-    keys = jax.vmap(lambda k: jax.random.split(k, 1)[0])(keys)
+    if variant != "legacy":
+        keys = jax.vmap(lambda k: jax.random.split(k, 1)[0])(keys)
     seq = np.full((b, 257), model["pad_token_id"], np.int32)
     seq[:, 0] = model["decoder_start_token_id"]
     decode = bart.encode([r["prompt"] for r in requests])

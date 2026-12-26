@@ -695,3 +695,4 @@
 
 - [DALL-E Mini](dalle_mini/)
 - [DALL-E Mega](dalle_mega/)
+- [Flax Community DALL-E Mini](flax_dalle_mini/)
