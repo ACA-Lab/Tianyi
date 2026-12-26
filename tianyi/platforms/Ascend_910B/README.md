@@ -422,6 +422,7 @@
 - [LightX2V Qwen Image Edit Causal](qwen_image_edit_causal/)
 - [AnyPose](anypose/)
 - [AnyLight](anylight/)
+- [Qwen Edit 2509 Workflow](qwen_edit_2509_workflow/)
 
 ## Qwen-Image text to image
 

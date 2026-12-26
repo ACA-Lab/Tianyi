@@ -168,3 +168,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && mkdir /opt/blender && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender \
     && rm /tmp/blender.tar.xz && ln -s /opt/blender/blender /usr/local/bin/blender \
     && blender --version
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/comfy-qwen \
+        comfy-aimdo==0.5.5 comfy-kitchen==0.2.35 pillow==12.3.0
