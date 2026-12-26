@@ -1,66 +1,35 @@
-"""Match the reduction and BF16 rounding order of the FLUX depth reference."""
+"""BF16 projection and attention order for Shakker FLUX Depth on MLU590."""
 
-import ctypes
 from functools import partial
 
-import numpy as np
 import torch
 from torch.nn import functional as F
 
-from tianyi.platforms.MLU_590.kohaku_xl_epsilon.tables import RSQRT, load
+
+def attention(query, key, value, *, attn_mask, backend, parallel_config):
+    if attn_mask is not None or backend is not None or parallel_config is not None:
+        raise ValueError("Shakker FLUX Depth expects unmasked single-device attention")
+
+    query, key, value = (x.transpose(1, 2) for x in (query, key, value))
+    # Split the scale across Q and K before the BF16 dot product.
+    scale = query.size(-1) ** -0.25
+    keys = (key * scale).transpose(-2, -1)
+    blocks = []
+    for part in query.split(512, dim=2):
+        scores = (part * scale) @ keys
+        blocks.append(scores.softmax(-1) @ value)
+    return torch.cat(blocks, dim=2).transpose(1, 2)
 
 
-def pointers(*arrays):
-    return [ctypes.c_void_p(array.ctypes.data) for array in arrays]
-
-
-def host_values(tensor):
-    return tensor.detach().cpu().float().contiguous().numpy()
-
-
-def clip_norm(module, inputs, output, *, norm, table):
-    values = host_values(inputs[0])
-    weight = host_values(module.weight)
-    bias = host_values(module.bias)
-    result = np.empty_like(values)
-    norm(*pointers(values, weight, bias, table, result), values.size // 768)
-    return torch.from_numpy(result).bfloat16().to(output.device)
-
-
-def first_projection(module, inputs, output, *, project):
-    # Before self-attention, repeated tokens have identical projection rows.
-    values = host_values(inputs[0])[0]
-    unique, indices = np.unique(values, axis=0, return_inverse=True)
-    weight = host_values(module.weight)
-    total = 0
-    for start in range(0, weight.shape[1], 1408):
-        block = slice(start, start + 1408)
-        left = unique[:, block].copy()
-        right = weight[:, block].T.copy()
-        part = np.zeros_like(unique)
-        project(left.shape[1], weight.shape[0], len(left), *pointers(left, right, part))
-        total = torch.from_numpy(total + part).bfloat16().float().numpy()
-    rows = total[indices.reshape(-1)].reshape(output.shape)
-    return torch.from_numpy(rows).bfloat16().to(output.device)
-
-
-def t5_projection(module, inputs, output):
-    values = inputs[0][0]
-    step = 1408 if module.in_features == 4096 else 3456
-    total = None
-    for start in range(0, module.in_features, step):
-        block = slice(start, start + step)
-        left = values[:, block].contiguous().float()
-        right = module.weight[:, block].contiguous().float()
-        part = torch.mm(left, right.t())
-        total = (part if total is None else part + total.float()).bfloat16()
-    return total.unsqueeze(0)
-
-
-def t5_norm(module, inputs, output):
-    values = inputs[0].float()
-    scale = torch.rsqrt(values.square().mean(-1, keepdim=True) + 1e-6)
-    return (values * scale).bfloat16() * module.weight
+def t5_projection(layer, x):
+    # Each partial projection and each addition rounds to BF16.
+    width = 1408 if layer.in_features == 4096 else 3456
+    chunks = zip(x.split(width, -1), layer.weight.split(width, 1), strict=True)
+    parts = (F.linear(a.contiguous(), b.contiguous()) for a, b in chunks)
+    total = next(parts)
+    for part in parts:
+        total = part + total
+    return total
 
 
 def conv_with_bias(module, values, weight, bias):
@@ -77,33 +46,14 @@ def conv_with_bias(module, values, weight, bias):
 
 
 def install(pipe):
-    table = load(RSQRT, torch.float32, "cpu").numpy()
-    norm = ctypes.CDLL("/opt/tianyi/flux_clip_norm.so").clip_norm
-    project = ctypes.CDLL("/opt/tianyi/wan_causvid.so").project
-    norm.restype = project.restype = None
-    for module in pipe.text_encoder.modules():
-        if isinstance(module, torch.nn.LayerNorm):
-            module.register_forward_hook(partial(clip_norm, norm=norm, table=table))
+    for block in pipe.text_encoder_2.encoder.block:
+        attn = block.layer[0].SelfAttention
+        output = block.layer[1].DenseReluDense.wo
+        for layer in (attn.q, attn.k, attn.v, attn.o, output):
+            layer.forward = partial(t5_projection, layer)
 
-    encoder = pipe.text_encoder_2.encoder
-    for index, block in enumerate(encoder.block):
-        attention = block.layer[0].SelfAttention
-        for layer in (attention.q, attention.k, attention.v):
-            hook = (
-                t5_projection if index else partial(first_projection, project=project)
-            )
-            layer.register_forward_hook(hook)
-        attention.o.register_forward_hook(t5_projection)
-        block.layer[1].DenseReluDense.wo.register_forward_hook(t5_projection)
-        for layer in block.layer:
-            layer.layer_norm.register_forward_hook(t5_norm)
-    encoder.final_layer_norm.register_forward_hook(t5_norm)
-
-    for module in pipe.vae.modules():
-        if (
-            isinstance(module, torch.nn.Conv2d)
-            and module.bias is not None
-            and module.kernel_size == (3, 3)
-            and module.stride == (1, 1)
-        ):
-            module._conv_forward = partial(conv_with_bias, module)
+    for layer in pipe.vae.modules():
+        if not isinstance(layer, torch.nn.Conv2d) or layer.bias is None:
+            continue
+        if layer.kernel_size == (3, 3) and layer.stride == (1, 1):
+            layer._conv_forward = partial(conv_with_bias, layer)

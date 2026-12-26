@@ -9,16 +9,21 @@ from tianyi.models.flux_controlnet import load_pipeline as load_controlnet_pipel
 from tianyi.models.midas_depth import MidasDepth
 
 
-def load_pipeline(config, controlnet):
+def load_pipeline(config, controlnet, **depth_options):
     torch.set_num_threads(4)
-    return load_controlnet_pipeline(controlnet), MidasDepth(config["depth_estimator"])
+    pipe = load_controlnet_pipeline(controlnet)
+    return pipe, MidasDepth(config["depth_estimator"], **depth_options)
 
 
 @torch.inference_mode()
 def generate(components, request, sampling, *, device="cuda:0"):
     pipe, estimate = components
-    with Image.open(request["image"]) as source:
-        depth = estimate(source.convert("RGB"))
+    if "depth_map" in request:
+        with Image.open(request["depth_map"]) as source:
+            depth = source.convert("RGB")
+    else:
+        with Image.open(request["image"]) as source:
+            depth = estimate(source.convert("RGB"))
     generator = torch.Generator(device).manual_seed(request["seed"])
     image = pipe(
         prompt=request["prompt"],

@@ -17,7 +17,8 @@ def load_components(config):
         torch_dtype=torch.bfloat16,
         use_safetensors=True,
     )
-    return load_pipeline(config, control)
+    # Match the DPT maps prepared for the 100 paired COCO inputs.
+    return load_pipeline(config, control, attn_implementation="eager")
 
 
 if __name__ == "__main__":
