@@ -161,3 +161,4 @@
 - [SD Aurora 128](sd_aurora_128/)
 - [Shoe Generator](shoe_generator/)
 - [Colage DDPM](ddpm_colage/)
+- [google/ddpm-bedroom-256](google_ddpm_bedroom/)
