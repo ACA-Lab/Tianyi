@@ -23,7 +23,7 @@ def attention(query, key, value, mask, scale):
 
 
 @contextmanager
-def fp32_attention(*, dtype=torch.float16, heads=None, head_dim=None):
+def fp32_attention(*, dtype=torch.float16, heads=None, head_dim=None, query_chunk=None):
     native = F.scaled_dot_product_attention
 
     def dispatch(
@@ -44,6 +44,14 @@ def fp32_attention(*, dtype=torch.float16, heads=None, head_dim=None):
             and (head_dim is None or query.shape[-1] == head_dim)
             and not (dropout_p or is_causal or enable_gqa)
         ):
+            if query_chunk and query.size(-2) > 8192 and attn_mask is None:
+                return torch.cat(
+                    [
+                        attention(q, key, value, None, scale)
+                        for q in query.split(query_chunk, dim=-2)
+                    ],
+                    dim=-2,
+                )
             return attention(query, key, value, attn_mask, scale)
         return native(
             query,

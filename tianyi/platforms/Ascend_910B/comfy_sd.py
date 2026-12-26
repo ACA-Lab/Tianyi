@@ -45,7 +45,7 @@ def render(graph, requests):
         image.save(output, compress_level=4)
 
 
-def main(name, renderer=render):
+def main(name, renderer=render, *, extra_args=()):
     requests = text_requests(__doc__)
     use_fp32()
     torch.set_num_threads(4)
@@ -58,7 +58,7 @@ def main(name, renderer=render):
     with TemporaryDirectory() as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"])
-        sys.argv[1:] = ["--disable-api-nodes", *config["server_args"]]
+        sys.argv[1:] = ["--disable-api-nodes", *extra_args, *config["server_args"]]
         import comfy.options
 
         comfy.options.enable_args_parsing()

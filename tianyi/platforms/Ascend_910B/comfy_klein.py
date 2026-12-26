@@ -105,6 +105,8 @@ def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers
             )
             result = execute(**inputs)
         if name in {
+            "CheckpointLoaderSimple",
+            "CLIPSetLastLayer",
             "UNETLoader",
             "CLIPLoader",
             "VAELoader",
