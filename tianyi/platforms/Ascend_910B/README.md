@@ -73,3 +73,4 @@
 - [majicMIX realistic v6](majicmix_realistic_v6/)
 - [ChilloutMix](chilloutmix/)
 - [Inkpunk Diffusion](inkpunk_diffusion/)
+- [Counterfeit v2.0](counterfeit_v2_0/)
