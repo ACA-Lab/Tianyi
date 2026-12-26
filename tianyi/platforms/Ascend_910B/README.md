@@ -192,6 +192,10 @@
 - [Apple SD 1.4](apple_sd14_cuda/)
 - [AOM3 HLL4 Final](aom3_hll4_final/)
 
+## SDXS
+
+- [SDXS 512 v0.9](sdxs_512_0_9/)
+
 ## FLUX.1 LoRAs
 
 - [FLUX CineStill](flux_cinestill/)
