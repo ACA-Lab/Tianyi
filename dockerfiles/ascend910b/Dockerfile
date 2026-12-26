@@ -379,3 +379,10 @@ RUN root=/opt/tianyi/sit/internal_guidance && mkdir -p "$root" \
     && sed -i -e '/^def euler_maruyama_ig_sampler(/a\        stream,' \
         -e '/^def euler_maruyama_ig_sampler(/,$s/torch.randn_like(x_cur).to(device)/stream(*x_cur.shape)/' "$root/samplers.py" \
     && rm /tmp/sit.tgz
+
+ARG SIT_REDI_REVISION=58c65a8b8efdd613e8174c2ea924e89c953732ca
+RUN root=/opt/tianyi/redi && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/zelaki/ReDi/tar.gz/$SIT_REDI_REVISION', '/tmp/redi.tgz')" \
+    && tar xzf /tmp/redi.tgz -C "$root" --strip-components=1 --wildcards '*/models.py' '*/transport/*.py' \
+    && sed -i 's/torch.utils.checkpoint.checkpoint(self.ckpt_wrapper(block), x, c)/block(x, c)/' "$root/models.py" \
+    && rm /tmp/redi.tgz

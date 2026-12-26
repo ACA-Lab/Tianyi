@@ -9,9 +9,10 @@ from transport import Sampler, create_transport
 from tianyi.models.imagenet_sampling import main
 
 
-def load_model():
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
+def load_model(*, device="cuda"):
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
     path = hf_hub_download(
         "zelaki/SiT-ReDi-XL-2",
         "model.ckpt",
@@ -19,14 +20,14 @@ def load_model():
     )
     net = SiT_models["SiT-XL/2"](
         input_size=32, num_classes=1000, learn_sigma=True, in_channels=12
-    ).cuda()
-    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    )
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     net.load_state_dict(checkpoint.get("ema", checkpoint))
     vae = AutoencoderKL.from_pretrained(
         "stabilityai/sd-vae-ft-mse",
         revision="31f26fdeee1355a5c34592e401dd41e45d25a493",
         use_safetensors=True,
-    ).cuda()
+    ).to(device)
     transport = create_transport("Linear", "velocity", None, None, None)
     sample = Sampler(transport).sample_sde(
         sampling_method="Euler",
@@ -36,7 +37,7 @@ def load_model():
         last_step_size=0.04,
         num_steps=30,
     )
-    return net.eval(), vae.eval(), sample
+    return net.to(device).eval(), vae.eval(), sample
 
 
 @torch.no_grad()
