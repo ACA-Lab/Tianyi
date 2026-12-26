@@ -51,6 +51,9 @@ def main(name, renderer=render):
     torch.set_num_threads(4)
     model = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((model / "config.json").read_text())
+    if prefix := config.get("prompt_prefix"):
+        for request in requests:
+            request["prompt"] = prefix + request["prompt"]
     graph = json.loads((model / "workflow.json").read_text())
     with TemporaryDirectory() as directory:
         work = Path(directory)

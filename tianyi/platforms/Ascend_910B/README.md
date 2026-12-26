@@ -506,3 +506,7 @@
 
 - [Depth Anything 3 Base](da3_base/)
 - [Depth Anything 3 Nested Giant-Large 1.1](da3_nested_giant_large/)
+
+## Lumina 2
+
+- [Neta Lumina v1.0](neta_lumina_v1/)
