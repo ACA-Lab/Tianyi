@@ -157,6 +157,7 @@
 - [CyberRealistic V6](cyberrealistic_v6/)
 - [LiveArcaMix](live_arca_mix/)
 - [Stable Diffusion v1.4 Original](sd_v1_4_original/)
+- [Vishu the Cat](vishu_the_cat/)
 
 ## FLUX.1 LoRAs
 

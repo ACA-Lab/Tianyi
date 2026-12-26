@@ -7,13 +7,13 @@ from pathlib import Path
 import torch
 
 from tianyi.models.stable_diffusion import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.text_to_image import generate_image, run_cli
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import initial_noise
 
 
-def main(name, loader=load_pipeline):
+def main(name, loader=load_pipeline, *, native_cpu=False):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     worker = None
@@ -22,6 +22,10 @@ def main(name, loader=load_pipeline):
     def generate(pipe, prompt, *, seed, generator_device="cuda", **sampling):
         nonlocal worker
         if generator_device == "cpu":
+            if native_cpu:
+                return generate_image(
+                    pipe, prompt, seed=seed, generator_device="cpu", **sampling
+                )
             if worker is None:
                 worker = stack.enter_context(start_generator())
             latents = cpu_noise(worker, seed, (1, 4, 64, 64), torch.float16)
