@@ -13,8 +13,10 @@ bash tianyi/platforms/MLU_590/cutaway/run.sh \
 
 ## Evaluation
 
-```sh
-python3 evaluation/geneval/evaluate_MLU590.py --model cutaway
-```
+[GenEval](../../../../evaluation/geneval/README.md) uses all 553 prompts
+with seeds 42–594. The evaluator appends `, CutAway` for generation only.
+The MLU scores the images against the original labels.
 
-[GenEval](../../../../evaluation/geneval/README.md) uses 100 unchanged prompts with seeds 42–141. None contains `CutAway`, so the score measures object generation without activating the style. The CPU detector scored **0.10625** on both platforms (17/80 single-object and 0/20 two-object prompts).
+```sh
+python3 evaluation/geneval/evaluate_MLU590.py --model cutaway --full
+```
