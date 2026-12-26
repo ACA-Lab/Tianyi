@@ -9,6 +9,8 @@ from unittest.mock import patch
 import torch
 
 from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.ltxv_webp import encode_webp
+from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
@@ -114,3 +116,29 @@ def generate(
             target.parent.mkdir(parents=True, exist_ok=True)
             save(webp, target, settings["fps"])
             webp.unlink(missing_ok=True)
+
+
+def start_image(row, graph, models, *, node="4"):
+    import folder_paths
+
+    image = Path(row["image"]).resolve()
+    folder_paths.set_input_directory(str(image.parent))
+    graph[node]["inputs"]["image"] = image.name
+
+
+def save_video(webp, target, fps):
+    encode_webp([webp], target, fps=fps)
+
+
+def image_to_video(name):
+    generate(
+        name,
+        read_requests("Animate a reference image with Wan2.1.", image_conditioned=True),
+        start_image,
+        save_video,
+        prompt="5",
+        negative="6",
+        shift="8",
+        sampler="9",
+        output="11",
+    )

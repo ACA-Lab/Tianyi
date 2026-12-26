@@ -1,20 +1,12 @@
 """Animate a reference image with Wan2.1 Fun InP Q4_K_M."""
 
-from pathlib import Path
+from functools import partial
 
 import imageio_ffmpeg
 
 from tianyi.models.ltxv_webp import encode_webp_h264
 from tianyi.models.video_diffusion import read_requests
-from tianyi.platforms.Ascend_910B.comfy_wan import generate
-
-
-def start_image(row, graph, models):
-    import folder_paths
-
-    image = Path(row["image"]).resolve()
-    folder_paths.set_input_directory(str(image.parent))
-    graph["11"]["inputs"]["image"] = image.name
+from tianyi.platforms.Ascend_910B.comfy_wan import generate, start_image
 
 
 def save_video(webp, target, fps):
@@ -32,7 +24,7 @@ if __name__ == "__main__":
     generate(
         "wan21_fun_inp_14b_q4_k_m",
         read_requests(__doc__, image_conditioned=True),
-        start_image,
+        partial(start_image, node="11"),
         save_video,
         prompt="4",
         negative="5",
