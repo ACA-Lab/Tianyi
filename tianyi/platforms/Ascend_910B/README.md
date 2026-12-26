@@ -15,3 +15,4 @@
 - [cryptoadz-by-gremplin](huggingnft_cryptoadz/)
 - [cryptopunks](huggingnft_cryptopunks/)
 - [cryptoskulls](huggingnft_cryptoskulls/)
+- [cyberkongz](huggingnft_cyberkongz/)
