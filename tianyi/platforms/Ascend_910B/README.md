@@ -407,3 +407,4 @@
 - [Edit-R1 Qwen Image Edit 2509](edit_r1_qwen_2509/)
 - [FlyMyAI Qwen Edit 2509 InScene](qwen_edit_inscene_2509/)
 - [Qwen Edit 2509 Photous](qwen_edit_2509_photous/)
+- [Qwen Edit 2509 Next Scene](qwen_edit_next_scene/)

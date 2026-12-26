@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "qwen_edit_next_scene",
     "qwen_edit_2509_photous",
     "qwen_edit_inscene_2509",
 }
