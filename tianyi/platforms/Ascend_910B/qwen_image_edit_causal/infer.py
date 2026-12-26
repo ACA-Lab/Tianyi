@@ -9,6 +9,7 @@ from tianyi.models.qwen_image_edit_causal.infer import (
 )
 from tianyi.platforms.Ascend_910B.qwen_edit import (
     StagedConditioning,
+    edit_noise,
     rotate,
     run_staged,
 )
@@ -21,4 +22,5 @@ class StagedCausalPipeline(StagedConditioning, QwenImageEditPlusCausalPipeline):
 if __name__ == "__main__":
     causal.apply_rotary_emb_qwen = rotate
     loader = partial(create_pipeline, pipeline_class=StagedCausalPipeline)
-    run_staged("qwen_image_edit_causal", loader, edit)
+    with edit_noise():
+        run_staged("qwen_image_edit_causal", loader, edit)
