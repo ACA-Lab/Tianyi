@@ -71,10 +71,12 @@ def generate(
     import folder_paths
     from comfy.extra_samplers import uni_pc
     from comfy_api.latest import _ui as ui
-    from comfy_extras import nodes_video, nodes_wan
+    from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
     from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
     def lookup(kind):
+        if kind == "EmptyHunyuanLatentVideo":
+            return nodes_hunyuan.EmptyHunyuanLatentVideo
         if kind == "CreateVideo":
             return nodes_video.CreateVideo
         return (
@@ -97,7 +99,14 @@ def generate(
             )
         clip = nodes.CLIPLoader().load_clip(**graph["2"]["inputs"])
         model = load_transformer(graph["1"]["inputs"])
-        vae = nodes.VAELoader().load_vae(**graph["3"]["inputs"])
+        if graph["3"]["class_type"] == "WanPrefixedVAELoader":
+            from tianyi.models.calcuis_wan21_t2v_q4_k_m.custom_nodes.wan_vae import (
+                WanPrefixedVAELoader,
+            )
+
+            vae = WanPrefixedVAELoader().load(**graph["3"]["inputs"])
+        else:
+            vae = nodes.VAELoader().load_vae(**graph["3"]["inputs"])
         models = {
             "2": clip,
             "3": vae,
