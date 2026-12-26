@@ -104,6 +104,8 @@ class StagedConditioning:
         self.text_encoder.cpu()
         torch.npu.empty_cache()
         self.vae.to(self._execution_device)
+        if getattr(self, "controlnet", None) is not None:
+            self.controlnet.to(self._execution_device)
         self.transformer.to(self._execution_device)
         self.encoding = False
         for request, embeddings in zip(requests, cache, strict=True):
@@ -142,7 +144,13 @@ def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests
     with real_rope():
         pipe = loader(config)
         if eager_rms:
-            for module in (pipe.vae, pipe.transformer):
+            for module in (
+                pipe.vae,
+                pipe.transformer,
+                getattr(pipe, "controlnet", None),
+            ):
+                if module is None:
+                    continue
                 for layer in module.modules():
                     if isinstance(layer, RMSNorm):
                         layer.forward = MethodType(rms_norm, layer)

@@ -26,7 +26,7 @@ def load_pipeline(config):
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     size = sampling["width"], sampling["height"]
     with Image.open(request["image"]) as source:
         image = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
@@ -35,7 +35,7 @@ def edit(pipe, request, sampling):
         prompt=request["prompt"],
         control_image=image,
         control_mask=mask,
-        generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+        generator=torch.Generator(generator_device).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     output = Path(request["output"])
