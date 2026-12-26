@@ -178,6 +178,7 @@
 - [Replicant v3.0](replicant_v3_0/)
 - [Waifu Diffusion 1.5 Beta 3](wd_1_5_beta3/)
 - [Midu Chinese Style Stable Diffusion 2 v0.1](chinese_style_sd2_v0_1/)
+- [Knollingcase SD 2.0 Embedding](knollingcase_sd2_embedding/)
 
 ## FLUX.1 LoRAs
 
