@@ -10,7 +10,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.lcm_img2img import edit, load_sdxl
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     checkpoint = config["unet"]
     unet = UNet2DConditionModel.from_pretrained(
         checkpoint["repo_id"],
@@ -19,7 +19,7 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
     )
     base = config["base"]
-    return load_sdxl(base["repo_id"], revision=base["revision"], unet=unet).to("cuda:0")
+    return load_sdxl(base["repo_id"], revision=base["revision"], unet=unet).to(device)
 
 
 if __name__ == "__main__":
