@@ -158,6 +158,10 @@
 - [LiveArcaMix](live_arca_mix/)
 - [Stable Diffusion v1.4 Original](sd_v1_4_original/)
 
+## FLUX.1 LoRAs
+
+- [FLUX CineStill](flux_cinestill/)
+
 ## CryptoGAN
 
 - [CryptoGAN](crypto_gan/)

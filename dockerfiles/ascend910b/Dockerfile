@@ -68,3 +68,6 @@ RUN package=/opt/fastgan/huggan_fastgan \
               -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
               "$package/models.py" \
     && TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/opt/fastgan python -c "from huggan_fastgan.models import Generator"
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/flux \
+        accelerate==1.15.0 peft==0.21.0 sentencepiece==0.2.1

@@ -1,8 +1,5 @@
 """Generate images with Stable Diffusion on Ascend 910B."""
 
-import os
-import subprocess
-import sys
 from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
@@ -11,31 +8,9 @@ import torch
 
 from tianyi.models.stable_diffusion import load_pipeline
 from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import initial_noise
-
-
-def cpu_noise(worker, seed):
-    worker.stdin.write(f"{seed}\n".encode())
-    worker.stdin.flush()
-    data = worker.stdout.read(4 * 64 * 64 * 2)
-    if len(data) != 4 * 64 * 64 * 2:
-        raise RuntimeError("Incomplete latent from the PyTorch 2.6 CPU generator")
-    return torch.frombuffer(bytearray(data), dtype=torch.float16).reshape(1, 4, 64, 64)
-
-
-def start_generator():
-    # PyTorch 2.12 and 2.6 produce different FP16 samples for the same CPU seed.
-    return subprocess.Popen(
-        [sys.executable, Path(__file__).with_name("cpu_noise.py")],
-        env={
-            **os.environ,
-            "PYTHONPATH": "/opt/cpu26:/opt/sd15",
-            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
-        },
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-    )
 
 
 def main(name, loader=load_pipeline):
@@ -49,7 +24,7 @@ def main(name, loader=load_pipeline):
         if generator_device == "cpu":
             if worker is None:
                 worker = stack.enter_context(start_generator())
-            latents = cpu_noise(worker, seed)
+            latents = cpu_noise(worker, seed, (1, 4, 64, 64), torch.float16)
         else:
             latents = initial_noise(seed, sampling["height"], sampling["width"])
         return pipe(prompt=prompt, latents=latents.to("npu:0"), **sampling).images[0]

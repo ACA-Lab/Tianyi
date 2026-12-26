@@ -11,7 +11,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config, *, convert_adapter=None):
+def load_pipeline(config, *, convert_adapter=None, device="cuda"):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     weights = download_files(**bases["flux_1_dev"]["checkpoint"])
     options = {"torch_dtype": torch.float16, "local_files_only": True}
@@ -33,10 +33,10 @@ def load_pipeline(config, *, convert_adapter=None):
         pipe.set_adapters([name], adapter_weights=[config["adapter_scale"]])
     if "scheduler" in config:
         pipe.scheduler = FlowMatchEulerDiscreteScheduler(**config["scheduler"])
-    if config.get("cpu_offload"):
+    if device == "cuda" and config.get("cpu_offload"):
         pipe.enable_model_cpu_offload()
     else:
-        pipe.to("cuda")
+        pipe.to(device)
     if config.get("upcast_vae"):
         pipe.vae.float()
     return pipe
