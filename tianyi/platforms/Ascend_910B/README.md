@@ -160,6 +160,7 @@
 - [Vishu the Cat](vishu_the_cat/)
 - [Apple SD 2 Base](apple_sd2_base_cuda/)
 - [Azzy](azzy/)
+- [Waifu Diffusion 1.5 Beta 2](wd_1_5_beta2/)
 
 ## FLUX.1 LoRAs
 
