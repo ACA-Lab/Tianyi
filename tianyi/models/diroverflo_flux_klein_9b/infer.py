@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     pipe = Flux2KleinPipeline.from_pretrained(
         snapshot_download(**config["base"]),
         torch_dtype=torch.float16,
@@ -17,7 +17,10 @@ def load_pipeline(config):
     )
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipe.load_lora_weights(str(adapter), weight_name=adapter.name)
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 
