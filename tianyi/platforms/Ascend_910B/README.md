@@ -184,6 +184,10 @@
 - [SoftServe Anime](softserve_anime/)
 - [FLUX Synthetic Anime](flux_synthetic_anime/)
 
+## FLUX.1 checkpoints
+
+- [FLUX.1-dev Abliterated](flux_1_dev_abliterated/)
+
 ## Stable Diffusion XL
 
 - [Archfey Anime](archfey_anime/)

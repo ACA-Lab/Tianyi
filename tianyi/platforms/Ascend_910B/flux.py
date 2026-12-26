@@ -1,4 +1,4 @@
-"""Generate images with FLUX.1-dev LoRAs on Ascend 910B."""
+"""Generate images with FLUX.1 on Ascend 910B."""
 
 import json
 import math
@@ -48,8 +48,8 @@ def main(name, loader=load_pipeline):
         *,
         seed,
         generator_device,
-        height,
-        width,
+        height=1024,
+        width=1024,
         prompt_suffix="",
         **sampling,
     ):
