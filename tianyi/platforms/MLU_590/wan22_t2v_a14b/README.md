@@ -1,12 +1,18 @@
-# Wan2.2 T2V A14B Diffusers
+# Wan2.2 T2V A14B on MLU590
 
-Wan2.2 generates video from text with separate high-noise and low-noise denoisers. The MLU590 entry loads the pinned Diffusers checkpoint from Hugging Face and applies TorchAO INT8 weight-only quantization to both denoisers. It uses the publisher's 720p, 81-frame, 40-step settings with guidance 4.0 and 3.0. The VAE stays in FP32. [Publisher checkpoint and example](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers/blob/5be7df9619b54f4e2667b2755bc6a756675b5cd7/README.md)
+Wan2.2 A14B generates 720p video from a text prompt. Both denoisers use TorchAO INT8 weight-only quantization in groups of 128. The VAE decodes in FP32. [Publisher checkpoint](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers/tree/5be7df9619b54f4e2667b2755bc6a756675b5cd7)
+
+## Inference
+
+The 40-step UniPC schedule uses guidance 4 for high noise and 3 for low noise. One MLU590 generates 81 frames at 1280 × 720 with a seeded CPU generator. Idle components stay in host memory.
 
 ```sh
 bash tianyi/platforms/MLU_590/wan22_t2v_a14b/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/wan22_t2v_a14b/sample.mp4
 ```
 
-The VBench evaluator generates 15 clips and scores the CLIP dimensions on the MLU590. The aligned retest averaged 0.696899 on MLU590 and 0.703141 on A100 over all 16 dimensions. [VBench T2V evaluation](../../../../evaluation/vbench_t2v/README.md)
+## VBench
+
+The exporter rounds pixels to the nearest byte and writes 15 H.264 clips at 16 fps with quality 8. VBench scores CLIP on the MLU590 and reports the mean over the [16 VBench dimensions](../../../../evaluation/vbench_t2v/README.md).
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model wan22_t2v_a14b

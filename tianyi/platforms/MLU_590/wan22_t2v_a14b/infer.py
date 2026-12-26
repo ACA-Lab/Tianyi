@@ -3,10 +3,9 @@
 from pathlib import Path
 
 import torch
-from diffusers.utils import export_to_video
 from torchao.dtypes import AffineQuantizedTensor
 
-from tianyi.models.video_diffusion import run_cli
+from tianyi.models.video_diffusion import run_cli, write_rounded_video
 from tianyi.models.wan22_t2v_a14b.infer import load_pipeline
 from tianyi.platforms.MLU_590.precision import set_precision
 
@@ -22,4 +21,6 @@ def compatible_quantized_copy(func, types, args, kwargs):
 if __name__ == "__main__":
     set_precision()
     config = Path(__file__).resolve().parents[3] / "models/wan22_t2v_a14b/config.json"
-    run_cli(load_pipeline, config, save_video=export_to_video, offload_device="mlu:0")
+    run_cli(
+        load_pipeline, config, save_video=write_rounded_video, offload_device="mlu:0"
+    )

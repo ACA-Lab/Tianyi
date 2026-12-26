@@ -6140,7 +6140,7 @@ case "${1:-}" in
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
-            -e PYTHONPATH=/opt/tianyi/wan22-a14b-int8:/workspace)
+            -e PYTHONPATH=/opt/tianyi/wan22-a14b-int8/codec:/opt/tianyi/wan22-a14b-int8:/workspace)
         shift
         ;;
     --wan22-ti2v-native)

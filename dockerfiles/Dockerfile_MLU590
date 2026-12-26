@@ -2583,6 +2583,8 @@ root=/opt/tianyi/wan22-a14b-int8 && mkdir -p "$root" \
         imageio-ffmpeg==0.6.0 tokenizers==0.22.2 torchao==0.15.0 transformers==4.57.1 sentencepiece==0.2.0 \
     && printf '%s  %s\n' 5bfe1dcf55ebea6dbbf624d3af676b2529b81fbcaf493150d562ec9e1aba3872 \
         "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/codec" \
+        imageio==2.35.1 imageio-ffmpeg==0.5.1 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/wan22-a14b-unipc_MLU590.patch
 )
 (

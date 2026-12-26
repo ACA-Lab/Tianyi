@@ -4,10 +4,9 @@ from pathlib import Path
 
 import torch
 from diffusers import PipelineQuantizationConfig, TorchAoConfig
-from diffusers.utils import export_to_video
 from torchao.quantization import Int8WeightOnlyConfig
 
-from tianyi.models.video_diffusion import run_cli
+from tianyi.models.video_diffusion import run_cli, write_rounded_video
 from tianyi.models.wan_text_to_video import load_pipeline as load_wan
 
 
@@ -25,5 +24,5 @@ if __name__ == "__main__":
     run_cli(
         load_pipeline,
         Path(__file__).with_name("config.json"),
-        save_video=export_to_video,
+        save_video=write_rounded_video,
     )
