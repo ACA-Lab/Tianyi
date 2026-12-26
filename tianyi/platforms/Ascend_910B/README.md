@@ -327,6 +327,7 @@
 
 ## DDPM
 
+- [DDPM MNIST](ddpm_mnist/)
 - [ffxxxx/sd-class-butterflies-32](ffxxxx_butterflies_32/)
 - [herooooooooo/sd-class-butterflies-32](herooooooooo_butterflies_32/)
 - [Hongyu12123/sd-class-butterflies-32](hongyu_butterflies_32/)

@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/ddpm_mnist"))
     parser.add_argument(
@@ -20,11 +20,23 @@ def main():
     args = parser.parse_args()
     count = 2 if args.smoke else 100
     directory = args.output_dir / ("kid-smoke" if args.smoke else "kid100")
+    models = "tianyi/models"
+    runner = [
+        ROOT / "scripts/run_a100.sh",
+        "a100-cu124-py310",
+        "env",
+        "CUBLAS_WORKSPACE_CONFIG=:4096:8",
+        "python",
+    ]
+    if ascend:
+        models = "tianyi/platforms/Ascend_910B"
+        directory = directory.with_name(directory.name + "-ascend910b")
+        runner = ["bash", ROOT / "scripts/run_ascend910b.sh"]
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     subprocess.run(
         [
-            ROOT / "tianyi/models/ddpm_mnist/run.sh",
+            ROOT / models / "ddpm_mnist/run.sh",
             "--seed",
             "42",
             "--count",
@@ -37,13 +49,11 @@ def main():
     )
     subprocess.run(
         [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-py310",
-            "env",
-            "CUBLAS_WORKSPACE_CONFIG=:4096:8",
-            "python",
+            *runner,
             "-m",
             "evaluation.mnist_kid.score",
+            "--device",
+            "npu" if ascend else "cuda",
             "--images",
             "/outputs/images",
             "--count",

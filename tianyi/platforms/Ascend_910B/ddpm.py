@@ -26,8 +26,12 @@ def capture(unet, image, timestep):
     return buffer, step, graph, prediction
 
 
+def save_image(image, args, position):
+    image.save(args.output_dir / f"{position:04d}.png")
+
+
 @torch.inference_mode()
-def generate(pipe, config, args, *, batch_size, philox):
+def generate(pipe, config, args, *, batch_size, philox, save=save_image):
     unet = pipe.unet.eval()
     for module in unet.modules():
         if hasattr(module, "set_processor"):
@@ -72,7 +76,7 @@ def generate(pipe, config, args, *, batch_size, philox):
             raise ValueError(f"Non-finite DDPM output at batch offset {start}")
         pixels = (image / 2 + 0.5).clamp(0, 1).float().cpu().permute(0, 2, 3, 1)
         for position, result in zip(positions, pipe.numpy_to_pil(pixels.numpy())):
-            result.save(args.output_dir / f"{position:04d}.png")
+            save(result, args, position)
 
 
 def main(name, batch_size, *, philox=False):

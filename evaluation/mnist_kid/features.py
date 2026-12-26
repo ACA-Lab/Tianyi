@@ -28,9 +28,9 @@ def pixels(images):
     return torch.from_numpy(np.asarray(images, dtype=np.float32)[:, None] / 255)
 
 
-def fit_classifier(train, seed):
+def fit_classifier(train, seed, device):
     torch.manual_seed(seed)
-    model = MNISTFeatureNet().cuda()
+    model = MNISTFeatureNet().to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     batches = DataLoader(
         TensorDataset(pixels(train.data), train.targets),
@@ -42,23 +42,23 @@ def fit_classifier(train, seed):
     for _ in range(5):
         for images, labels in batches:
             optimizer.zero_grad(set_to_none=True)
-            logits, _ = model(images.cuda())
-            criterion(logits, labels.cuda()).backward()
+            logits, _ = model(images.to(device))
+            criterion(logits, labels.to(device)).backward()
             optimizer.step()
     return model.eval()
 
 
-def extract(images_dir, count, seed, classifier=None):
+def extract(images_dir, count, seed, classifier=None, device="cuda"):
     data_dir = Path(torch.hub.get_dir()) / "mnist"
     test = MNIST(data_dir, train=False, download=True)
     if classifier is None:
         train = MNIST(data_dir, train=True, download=True)
-        model = fit_classifier(train, seed)
+        model = fit_classifier(train, seed, device)
     else:
         checkpoint = torch.load(classifier, map_location="cpu", weights_only=True)
         model = MNISTFeatureNet()
         model.load_state_dict(checkpoint["state_dict"])
-        model = model.cuda().eval()
+        model = model.to(device).eval()
     generated = []
     for label in range(42, 42 + count):
         with Image.open(images_dir / f"seed-{label}.png") as image:
@@ -67,9 +67,9 @@ def extract(images_dir, count, seed, classifier=None):
     features, predictions = [], []
     with torch.inference_mode():
         for images in pixels(test.data).split(512):
-            logits, batch_features = model(images.cuda())
+            logits, batch_features = model(images.to(device))
             predictions.append(logits.argmax(dim=1).cpu())
             features.append(batch_features.cpu())
-        _, sample_features = model(pixels(np.stack(generated)).cuda())
+        _, sample_features = model(pixels(np.stack(generated)).to(device))
     correct = (torch.cat(predictions) == test.targets).sum().item()
     return sample_features.cpu().numpy(), torch.cat(features).numpy(), correct, model
