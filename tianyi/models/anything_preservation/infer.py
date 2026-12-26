@@ -8,8 +8,8 @@ from tianyi.models.stable_diffusion import load_pipeline as load_sd
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    pipe = load_sd(config)
+def load_pipeline(config, device="cuda:0"):
+    pipe = load_sd(config, device=device)
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
     return pipe
 

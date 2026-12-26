@@ -148,6 +148,7 @@
 - [Cool Japan Diffusion for Learning 2.0](cool_japan_diffusion_for_learning_2_0/)
 - [AnyLORA](anylora/)
 - [Dahi Puri](dahi_puri/)
+- [Anything-Preservation](anything_preservation/)
 
 ## CryptoGAN
 
