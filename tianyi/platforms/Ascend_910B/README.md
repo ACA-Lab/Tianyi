@@ -86,3 +86,4 @@
 - [Sammod](sammod/)
 - [Double Exposure Diffusion](double_exposure_diffusion/)
 - [Anything Midjourney v4.1](anything_midjourney_v4_1/)
+- [Epic Diffusion](epic_diffusion/)
