@@ -1,6 +1,6 @@
 # Tianyi
 
-Tianyi adapts image, video and 3D generation models for NVIDIA A100, MetaX C500 and Cambricon MLU590. The catalog covers 2,000 models. Each entry links the inference code to its benchmark.
+Tianyi adapts image, video and 3D generation models for NVIDIA A100, MetaX C500, Cambricon MLU590 and Ascend 910B. The catalog covers 2,000 models. Each entry links the inference code to its benchmark.
 
 Use the [parameter workbook](docs/model-parameters.xlsx) or [CSV](docs/model-parameters.csv) to compare inference settings, evaluation samples and code across the three platforms. The [A100 catalog](docs/a100/model-catalog.csv) records the original benchmark results.
 
@@ -146,6 +146,7 @@ The [A100 catalog](docs/a100/model-catalog.csv) links each archived result to th
 | NVIDIA A100 | [Docker images](dockerfiles/README.md) · [Runtime inventory](docs/a100/models.csv) |
 | MetaX C500 | [Setup and model launchers](tianyi/platforms/MUXI_C500/README.md) |
 | Cambricon MLU590 | [MLU_590 branch](https://github.com/ACA-Lab/Tianyi/tree/MLU_590) |
+| Ascend 910B | [Build the image and run SD VAE FT-MSE on DIV2K](tianyi/platforms/Ascend_910B/sd_vae_ft_mse/README.md) |
 
 ## Contributing
 

@@ -3,7 +3,7 @@ name: pre-commit
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, Ascend_910B]
 
 permissions:
   contents: read
@@ -17,6 +17,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install pre-commit==4.5.1
+      - name: Check Ascend 910B launchers
+        run: |
+          bash -n scripts/run_ascend910b.sh
+          for launcher in tianyi/platforms/Ascend_910B/*/run.sh; do
+            bash -n "$launcher"
+          done
       - run: pre-commit run --all-files --show-diff-on-failure
       - name: Check C500 inference entry points
         shell: bash
