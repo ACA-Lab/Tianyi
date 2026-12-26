@@ -77,3 +77,4 @@
 - [Counterfeit v2.5](counterfeit_v2_5/)
 - [Artstation Diffusion](artstation_diffusion/)
 - [Baka Diffusion](baka_diffusion/)
+- [Taiyi Stable Diffusion 1B Anime Chinese v0.1](taiyi_sd_1b_anime_chinese/)
