@@ -3,23 +3,11 @@
 from functools import partial
 from pathlib import Path
 
-import torch
-
 from tianyi.models.flux2_klein.model import edit, load_pipeline
 from tianyi.models.image_to_image import run_cli
 from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.flux2 import RotaryEmbedding
 from tianyi.platforms.Ascend_910B.noise import klein_latents
-
-
-class RotaryEmbedding(torch.nn.Module):
-    """Compute positional frequencies in FP64 on the CPU."""
-
-    def __init__(self, embedding):
-        super().__init__()
-        self.embedding = embedding
-
-    def forward(self, ids):
-        return tuple(value.to(ids.device) for value in self.embedding(ids.cpu()))
 
 
 def load(config, *, loader):
