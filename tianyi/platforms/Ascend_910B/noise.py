@@ -3,9 +3,10 @@
 import numpy as np
 
 
-def philox_pair(seed, count):
+def philox_pair(seed, count, counter=0):
     z = np.arange(count, dtype=np.uint64)
-    x = y = w = np.zeros_like(z)
+    x = np.full_like(z, counter)
+    y = w = np.zeros_like(z)
     mask = (1 << 32) - 1
     key_x, key_y = seed & mask, (seed >> 32) & mask
     for _ in range(10):

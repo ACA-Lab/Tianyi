@@ -56,3 +56,15 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/lightning19 \
 # Match the A100 OpenCV encoder used to verify the portrait crops.
 RUN python -m pip install --no-cache-dir --no-deps opencv-python-headless==4.10.0.84
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/parquet19 pyarrow==19.0.1
+
+ARG FASTGAN_SOURCE_REVISION=1215d6bb570f1e96962f24cb50f1398a62e12ff7
+RUN package=/opt/fastgan/huggan_fastgan \
+    && mkdir -p "$package" \
+    && source="https://huggingface.co/huggan/fastgan-few-shot-anime-face/resolve/$FASTGAN_SOURCE_REVISION" \
+    && for file in models.py layers.py utils.py; do \
+        python -c "from urllib.request import urlretrieve; urlretrieve('$source/$file', '$package/$file')" || exit 1; done \
+    && sed -i -e 's/^from utils import /from .utils import /' \
+              -e 's/^from layers import /from .layers import /' \
+              -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
+              "$package/models.py" \
+    && TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/opt/fastgan python -c "from huggan_fastgan.models import Generator"
