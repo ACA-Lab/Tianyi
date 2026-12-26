@@ -29,12 +29,15 @@ def center_pair(source, reference):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
+    parser.add_argument(
+        "--platform", choices=("a100", "muxic500", "ascend910b"), default="a100"
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     models = {
         "a100": "tianyi.models",
         "muxic500": "tianyi.platforms.MUXI_C500",
+        "ascend910b": "tianyi.platforms.Ascend_910B",
     }
     infer = import_module(f"{models[args.platform]}.{args.model}.infer")
     torch.set_num_threads(4)

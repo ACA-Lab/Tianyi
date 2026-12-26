@@ -1,4 +1,4 @@
-"""Torch executor for RealWebPhoto v4 DAT2 at fixed batch=1 and 64x64."""
+"""Torch executor for 64 × 64 patches in the DAT2 and APISR graphs."""
 
 from collections import Counter
 
@@ -36,7 +36,7 @@ def apply(op, x, a):
     if op == "Div":
         return v / x[1]
     if op == "Pow":
-        return v.pow(x[1])
+        return v ** x[1]
     if op == "Erf":
         return v.erf()
     if op == "Abs":
@@ -48,7 +48,26 @@ def apply(op, x, a):
     if op == "Softmax":
         return v.softmax(a["axis"])
     if op == "ReduceSum":
-        return v.sum(tuple(x[1]), keepdim=bool(a["keepdims"]))
+        axes = x[1] if len(x) > 1 else a["axes"]
+        return v.sum(tuple(axes), keepdim=bool(a["keepdims"]))
+    if op == "ReduceMean":
+        return v.mean(tuple(a["axes"]), keepdim=bool(a["keepdims"]))
+    if op == "Sqrt":
+        return v.sqrt()
+    if op == "AveragePool":
+        assert not any(a["pads"]) and not a["ceil_mode"]
+        return F.avg_pool2d(v, a["kernel_shape"], a["strides"])
+    if op == "Split":
+        return v.split(a["split"], dim=a["axis"])
+    if op == "Resize":
+        assert a["mode"] == b"nearest" and a["nearest_mode"] == b"floor"
+        assert a["coordinate_transformation_mode"] == b"asymmetric" and x[2] == [
+            1,
+            1,
+            2,
+            2,
+        ]
+        return F.interpolate(v, scale_factor=2, mode="nearest")
     if op == "GlobalAveragePool":
         return v.mean((-2, -1), keepdim=True)
     if op == "Clip":
@@ -83,11 +102,12 @@ class Graph:
     def __init__(self, path, device):
         g = fold(path)
         self.constants = {"": None}
+        scales = {node.input[2] for node in g.node if node.op_type == "Resize"}
         for t in g.initializer:
             value = onnx.numpy_helper.to_array(t)
             self.constants[t.name] = (
                 value.tolist()
-                if value.dtype.kind in "iu" or value.ndim == 0
+                if t.name in scales or value.dtype.kind in "iu" or value.ndim == 0
                 else torch.from_numpy(value.copy()).to(device)
             )
         remaining = Counter(i for n in g.node for i in n.input)
@@ -99,18 +119,23 @@ class Graph:
                 remaining[key] -= 1
                 if not remaining[key] and key not in self.constants:
                     release.append(key)
-            assert len(n.output) == 1
-            self.steps.append((n.op_type, tuple(n.input), attrs, n.output[0], release))
+            self.steps.append(
+                (n.op_type, tuple(n.input), attrs, tuple(n.output), release)
+            )
         self.src = g.input[0].name
         self.dst = g.output[0].name
 
     def __call__(self, image):
         if tuple(image.shape) != (1, 3, 64, 64):
-            raise ValueError("RealWebPhoto requires a 64 × 64 RGB input")
+            raise ValueError("The graph requires a 64 × 64 RGB input")
         values = self.constants.copy()
         values[self.src] = image
-        for op, keys, attrs, key, release in self.steps:
-            values[key] = apply(op, [values[k] for k in keys], attrs)
+        for op, keys, attrs, outputs, release in self.steps:
+            result = apply(op, [values[k] for k in keys], attrs)
+            if len(outputs) == 1:
+                values[outputs[0]] = result
+            else:
+                values.update(zip(outputs, result, strict=True))
             for k in release:
                 del values[k]
         return values[self.dst]

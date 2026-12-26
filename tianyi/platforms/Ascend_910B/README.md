@@ -396,6 +396,7 @@
 
 ## Super-resolution
 
+- [APISR GRL-GAN 4×](apisr_grl_gan_x4_onnx/)
 - [AnimeSharp 4×](animesharp_x4/)
 - [AnimeSharp V4 2×](animesharp_v4_x2/)
 - [Nomos8k DAT 4×](nomos8k_dat_x4/)

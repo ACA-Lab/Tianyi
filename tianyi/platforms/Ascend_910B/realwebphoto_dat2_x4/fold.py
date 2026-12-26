@@ -1,4 +1,4 @@
-"""Specialize the official graph to the DIV2K protocol and fold constant branches."""
+"""Specialize the official graph to 64 × 64 RGB inputs and fold constant branches."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
