@@ -773,8 +773,8 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model drex_potat1
 ```
 
 EchoShot generates three shots from each frozen prompt. The evaluator checks
-119 decoded frames at 16 fps and uses the same 15 VBench dimensions on both
-platforms. The archived protocol excludes color from the average.
+119 decoded frames at 16 fps and averages the defined VBench scores. Color
+is omitted only when the judge finds no target object.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model echoshot

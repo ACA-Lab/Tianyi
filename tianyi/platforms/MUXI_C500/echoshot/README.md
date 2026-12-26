@@ -8,7 +8,7 @@ at 16 fps. [Author code](https://github.com/JoHnneyWang/EchoShot/tree/792061cf16
 ## Inference
 
 Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card.
-The launcher downloads the pinned weights on first use. [C500 setup](../whitebox_cartoonizer/README.md)
+The launcher downloads the pinned weights on first use. [C500 setup](../README.md#setup)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/echoshot/run.sh \
@@ -17,9 +17,8 @@ bash tianyi/platforms/MUXI_C500/echoshot/run.sh \
 
 ## Evaluation
 
-The frozen VBench subset uses 15 prompts and seeds 42 through 56. The archived
-15-dimension macro scores were **0.653024** on C500 and **0.631725** on A100.
-The protocol excludes color from the average. [VBench T2V](../../../../evaluation/vbench_t2v/README.md)
+The [VBench subset](../../../../evaluation/vbench_t2v/README.md) uses 15 prompts and seeds 42–56. It
+scores 16 dimensions and omits color only when no target object is detected.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model echoshot

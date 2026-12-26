@@ -257,7 +257,6 @@ METRICS = {
     "animatediff_lora_tilt_down": "vbench_macro_mean_16",
     "animatediff_lora_zoom_in": "vbench_macro_mean_16",
     "animatediff_lora_zoom_out": "vbench_macro_mean_16",
-    "echoshot": "vbench_macro_mean_15",
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "bernini_r_1_3b": "vbench_macro_mean_16",
     "bernini_r_1_3b_diffusers": "vbench_macro_mean_16_proxy_15prompts_1of5",
@@ -777,7 +776,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             *(["--device", "cpu"] if cpu_score else []),
             *(["--framewise-background"] if framewise_background else []),
             *(["--match-color-boxes"] if model == "sulphur_2_base" else []),
-            *(["--exclude-color"] if model == "echoshot" else []),
+            *(["--omit-undefined-color"] if model == "echoshot" else []),
             *(["--grit-device", "cpu"] if model == "nava" else []),
             *(
                 ["--scene-device", "cpu"]
