@@ -6,7 +6,7 @@
 
 Build the [shared MLU590 image](../../../../dockerfiles/README.md#mlu590-images). The first run downloads the [weights](https://huggingface.co/Wan-AI/Wan-Dancer-14B/tree/85ce88dd8d025459dcf0fe93982d6da8b9002957) from Hugging Face.
 
-If `HF_HOME` is unset, use `~/.cache/huggingface`. Run from the repository root with two MLU590 cards.
+The launcher reads the audio from `$HF_HOME/tianyi/wan-dancer/KPopDance_5s.wav`. Place your authorized five-second clip there. If `HF_HOME` is unset, use `~/.cache/huggingface`. Run from the repository root with two MLU590 cards.
 
 Example input · [full-person.jpg](../../../models/wan_dancer/full-person.jpg)
 

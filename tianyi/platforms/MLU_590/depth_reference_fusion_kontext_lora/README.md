@@ -13,13 +13,15 @@ and the [LoRA](https://huggingface.co/thedeoxen/FLUX.1-Kontext-dev-reference-dep
 The [A100 configuration](../../../models/depth_reference_fusion_kontext_lora/config.json)
 uses 28 steps, guidance 2.5 and automatic resizing up to 1,048,576 pixels.
 
-Example input · [castle.jpg](../../../models/depth_reference_fusion_kontext_lora/castle.jpg)
+The example pairs an RGB view on the left with its depth map on the right.
+
+Example input · [room-rgb-depth.png](../../../models/depth_reference_fusion_kontext_lora/room-rgb-depth.png)
 
 ```bash
 bash tianyi/platforms/MLU_590/depth_reference_fusion_kontext_lora/run.sh \
-  --image /workspace/tianyi/models/depth_reference_fusion_kontext_lora/castle.jpg \
-  --prompt 'Turn the castle into a watercolor painting.' \
-  --seed 42 --output /outputs/depth_reference_fusion_kontext_lora/winter.png
+  --image /workspace/tianyi/models/depth_reference_fusion_kontext_lora/room-rgb-depth.png \
+  --prompt 'Turn the two spheres into polished brass.' \
+  --seed 42 --output /outputs/depth_reference_fusion_kontext_lora/edited.png
 ```
 
 ## Evaluation

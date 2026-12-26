@@ -8,28 +8,27 @@ and the [IP-Adapter weights](https://huggingface.co/Kwai-Kolors/Kolors-IP-Adapte
 ## Inference
 
 Build the [shared C500 image](../whitebox_cartoonizer/README.md#inference)
-and set `MUXI_RENDER_DEVICE` to your card's render node. From the
-repository root, try the author's example portrait.
+and set `MUXI_RENDER_DEVICE` to your card's render node.
 
-Example input · [portrait.jpg](../../../models/kolors_ip_adapter_plus/portrait.jpg)
+Example input · [reference.jpg](../../../models/kolors_ip_adapter_plus/reference.jpg)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/kolors_ip_adapter_plus/run.sh \
-  --image /workspace/tianyi/models/kolors_ip_adapter_plus/portrait.jpg \
+  --image /workspace/tianyi/models/kolors_ip_adapter_plus/reference.jpg \
   --prompt '穿着黑色T恤衫，上面中文绿色大字写着“可图”' \
   --seed 66 --output /outputs/portrait.png
 ```
 
 The [author's example](https://github.com/Kwai-Kolors/Kolors/blob/038818d244ed103056abd10f429729a26af4d239/ipadapter/sample_ipadapter_plus.py)
 uses 1024 × 1024 output, 50 Euler steps, guidance 5 and IP-Adapter
-scale 0.5. Both platforms use the original image as input to CLIP,
+scale 0.5. Both platforms pass the input portrait to CLIP and use
 a seeded CPU generator and FP16 inference with FP32 VAE decoding.
 
 ## Evaluation
 
 [GenEval](../../../../evaluation/kolors_ip_adapter_geneval/README.md)
-measures prompt adherence using the same portrait for all 553 prompts
-with seeds 42–594.
+downloads the [author's portrait](https://raw.githubusercontent.com/Kwai-Kolors/Kolors/038818d244ed103056abd10f429729a26af4d239/ipadapter/asset/test_ip.jpg)
+for all 553 prompts with seeds 42–594.
 
 ```sh
 python3 -m evaluation.kolors_ip_adapter_geneval.evaluate_MUXIC500

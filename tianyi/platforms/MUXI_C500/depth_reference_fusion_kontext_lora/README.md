@@ -6,14 +6,14 @@ This adapter guides FLUX.1 Kontext with a depth map while preserving details of 
 
 Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to your allocated render node. The first run downloads [FLUX.1 Kontext](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev) from ModelScope and the [adapter](https://huggingface.co/thedeoxen/FLUX.1-Kontext-dev-reference-depth-fusion-LORA) from Hugging Face.
 
-For the author's workflow, place the reference photo on the left and the depth map on the right of a single image.
+The example pairs an RGB view on the left with its depth map on the right.
 
-Example input · [castle.jpg](../../../models/depth_reference_fusion_kontext_lora/castle.jpg)
+Example input · [room-rgb-depth.png](../../../models/depth_reference_fusion_kontext_lora/room-rgb-depth.png)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/depth_reference_fusion_kontext_lora/run.sh \
-  --image /workspace/tianyi/models/depth_reference_fusion_kontext_lora/castle.jpg \
-  --prompt 'Turn the castle into a watercolor painting.' \
+  --image /workspace/tianyi/models/depth_reference_fusion_kontext_lora/room-rgb-depth.png \
+  --prompt 'Turn the two spheres into polished brass.' \
   --seed 42 --output /outputs/result.png
 ```
 
