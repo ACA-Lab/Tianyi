@@ -6,3 +6,4 @@
 
 - [SD VAE FT-MSE](sd_vae_ft_mse/)
 - [SD VAE FT-EMA](sd_vae_ft_ema/)
+- [SDXL VAE](sdxl_vae/)

@@ -30,6 +30,7 @@ def score_folders(generated, reference, *, batch_size, kid_seed, device="cpu"):
         fdir2=str(reference),
         mode="clean",
         device=torch.device(device),
+        use_dataparallel=torch.device(device).type != "cpu",
         batch_size=batch_size,
         num_workers=0,
     )
