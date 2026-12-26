@@ -195,6 +195,7 @@
 - [Proteus v0.3](proteus_v0_3/)
 - [Texture Synthesis SDXL LoRA](texture_synthesis_sdxl_lora/)
 - [KappaNeuro Studio Ghibli Style](kappaneuro_studio_ghibli_style/)
+- [Anima Pencil XL v5](anima_pencil_xl/)
 
 ## CryptoGAN
 
