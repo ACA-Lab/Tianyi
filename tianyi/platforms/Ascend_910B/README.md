@@ -133,6 +133,7 @@
 - [Vintedois Diffusion v0.1](vintedois_diffusion_v0_1/)
 - [Texture Diffusion](texture_diffusion/)
 - [Evt V3](evt_v3/)
+- [AnyLoRA](lykon_anylora/)
 
 ## CryptoGAN
 
