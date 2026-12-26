@@ -220,6 +220,7 @@
 - [FLUX.2 Klein Blueprint Wireframe](klein_blueprint_wireframe/)
 - [Klein 4B Background Remove LoRA](klein_background_remove_lora/)
 - [Klein 4B Outpaint LoRA](klein_outpaint_lora/)
+- [Klein Base 4B Spritesheet LoRA](klein_spritesheet_lora/)
 
 ## Stable Diffusion XL
 
