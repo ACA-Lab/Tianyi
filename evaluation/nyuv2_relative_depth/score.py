@@ -29,13 +29,13 @@ def depth_metrics(prediction, target):
     }
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["da3_base"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    model = load_model()
+    model = loader()
     scores = []
     with (
         labeled_frames() as dataset,

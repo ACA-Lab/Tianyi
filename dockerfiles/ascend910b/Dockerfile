@@ -296,3 +296,14 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/vbench dreamsim
     && tar xzf /tmp/cotracker.tgz -C /opt/cotracker --strip-components=1 --wildcards '*/hubconf.py' '*/cotracker' '*/LICENSE.md' \
     && ln -s /opt/cotracker /opt/vbench/vbench2_beta_i2v/third_party \
     && rm /tmp/cotracker.tgz
+
+COPY model-sources.env da3-depth-imports.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/da3 && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/$DA3_REVISION', '/tmp/da3.tgz')" \
+    && tar xzf /tmp/da3.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root/src/depth_anything_3" -p1 < /tmp/da3-depth-imports.patch \
+    && sed -i 's/torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16/torch.bfloat16/;s/device.type == "cuda"/device.type == "npu"/;s/torch.cuda.synchronize/torch.npu.synchronize/g' "$root/src/depth_anything_3/api.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        addict==2.4.0 h5py==3.14.0 omegaconf==2.3.1 opencv-python-headless==5.0.0.93 timm==1.0.22 \
+    && rm /tmp/da3.tgz /tmp/da3-depth-imports.patch
