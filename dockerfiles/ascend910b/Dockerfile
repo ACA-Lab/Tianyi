@@ -547,3 +547,10 @@ RUN . /opt/tianyi/model-sources.env \
     && tar -xzf /tmp/kj.tgz --strip-components=2 -C "$root" --wildcards '*/nodes/image_nodes.py' \
     && tar -xzf /tmp/kj.tgz --strip-components=1 -C "$root" --wildcards '*/LICENSE' \
     && rm /tmp/kj.tgz
+
+ARG FINEGRAIN_REVISION=2b2af644d4420728541baf7ceef125e10708c800
+RUN root=/opt/tianyi/finegrain-placement \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" protobuf==5.29.5 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/finegrain-ai/finegrain-toolbox/tar.gz/$FINEGRAIN_REVISION', '/tmp/finegrain.tgz')" \
+    && tar -xzf /tmp/finegrain.tgz -C "$root" --strip-components=2 --wildcards '*/src/finegrain_toolbox' \
+    && rm /tmp/finegrain.tgz

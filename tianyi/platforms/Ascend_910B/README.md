@@ -536,6 +536,7 @@
 ## FLUX.1 Kontext
 
 - [Overlay Kontext LoRA](overlay_kontext_lora/)
+- [Finegrain Product Placement](finegrain_product_placement/)
 - [Fluffy Kontext LoRA](fluffy_kontext_lora/)
 - [Bullerwins FLUX.1 Kontext Q4_K_M](bullerwins_kontext_gguf/)
 - [FLUX.1 Kontext Dev FP8](flux1_kontext_dev_fp8/)
