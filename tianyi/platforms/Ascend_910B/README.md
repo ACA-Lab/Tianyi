@@ -204,6 +204,10 @@
 - [FLUX.1 Schnell](flux_1_schnell/)
 - [FLUX.1 Lite 8B Alpha](flux_lite_8b_alpha/)
 
+## FLUX.2 Klein
+
+- [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
+
 ## Stable Diffusion XL
 
 - [Archfey Anime](archfey_anime/)

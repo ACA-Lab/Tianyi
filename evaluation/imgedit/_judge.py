@@ -84,8 +84,12 @@ def judge(
             / "ImgEdit_Judge"
         )
     cpu_judge = device_map == "cpu"
+    npu_judge = device_map == "npu:0"
+    if npu_judge:
+        torch.npu.set_device(0)
+        device_map = {"": "npu:0"}
     processor_options = (
-        {"use_fast": fast_processor} if cpu_judge or fast_processor else {}
+        {"use_fast": fast_processor} if cpu_judge or npu_judge or fast_processor else {}
     )
     if cpu_judge:
         torch.set_num_threads(24)

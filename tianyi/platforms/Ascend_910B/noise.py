@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def philox_pair(seed, count, counter=0):
+def _philox(seed, count, counter):
     z = np.arange(count, dtype=np.uint64)
     x = np.full_like(z, counter)
     y = w = np.zeros_like(z)
@@ -15,6 +15,11 @@ def philox_pair(seed, count, counter=0):
         z, w = (left >> 32) ^ w ^ key_y, left & mask
         key_x = (key_x + 0x9E3779B9) & mask
         key_y = (key_y + 0xBB67AE85) & mask
+    return x, y, z, w
+
+
+def philox_pair(seed, count, counter=0):
+    x, y, _, _ = _philox(seed, count, counter)
     # cuRAND rounds each unsigned word to float before scaling.
     return x.astype(np.float32), y.astype(np.float32)
 
@@ -40,3 +45,23 @@ def initial_noise(seed, height=512, width=512):
     angle = (y + np.float32(0.5)) * np.float32(2 * np.pi * 2**-32)
     noise = np.sqrt(-2 * np.log(u)) * np.sin(angle)
     return torch.from_numpy(noise.astype(np.float16)).reshape(shape)
+
+
+def klein_latents(seed):
+    import torch
+
+    # A100 launches 108 SMs with 2048 threads each. Each thread draws four normals.
+    threads = 108 * 2048
+    shape = (1, 128, 64, 64)
+    x, y, z, w = _philox(seed, threads, 0)
+
+    def pair(a, b):
+        u = (a.astype(np.float32) + np.float32(0.5)) * np.float32(2**-32)
+        angle = (b.astype(np.float32) + np.float32(0.5)) * np.float32(
+            2 * np.pi * 2**-32
+        )
+        radius = np.sqrt(-2 * np.log(u))
+        return radius * np.sin(angle), radius * np.cos(angle)
+
+    values = np.concatenate((*pair(x, y), *pair(z, w)))[: np.prod(shape)]
+    return torch.from_numpy(values.reshape(shape)).bfloat16()

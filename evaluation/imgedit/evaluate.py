@@ -13,6 +13,8 @@ def main(
     benchmark="imgedit",
     settings="imgedit_instructions.json",
     dataset_profile="a100-cu124-py310-cpu",
+    *,
+    ascend=False,
 ):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -42,9 +44,18 @@ def main(
     directory = (args.output_dir or Path("outputs") / args.model) / (
         f"{benchmark}-smoke" if args.smoke else f"{benchmark}{count}"
     )
+    if ascend:
+        directory = directory.with_name(directory.name + "-ascend910b")
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
-    launcher = ROOT / "scripts/run_a100.sh"
+    runner = model / "run.sh"
+    if ascend:
+        runner = ROOT / "tianyi/platforms/Ascend_910B" / args.model / "run.sh"
+        prepare = score = ["bash", ROOT / "scripts/run_ascend910b.sh"]
+    else:
+        launcher = ROOT / "scripts/run_a100.sh"
+        prepare = [launcher, dataset_profile, "python"]
+        score = [launcher, "a100-cu124-imgedit-eval", "python"]
     if not args.score_only:
         benchmark_args = ["1" if args.smoke else "50"]
         task_file = model / settings
@@ -62,9 +73,7 @@ def main(
             benchmark_args.extend(["--exclude", *map(str, excluded)])
         subprocess.run(
             [
-                launcher,
-                dataset_profile,
-                "python",
+                *prepare,
                 "-m",
                 f"evaluation.{benchmark}._benchmark",
                 *benchmark_args,
@@ -74,7 +83,7 @@ def main(
         )
         subprocess.run(
             [
-                model / "run.sh",
+                runner,
                 "--requests",
                 "/outputs/requests.jsonl",
             ],
@@ -85,11 +94,10 @@ def main(
         return
     subprocess.run(
         [
-            launcher,
-            "a100-cu124-imgedit-eval",
-            "python",
+            *score,
             "-m",
             "evaluation.imgedit._judge",
+            *(["--device-map", "npu:0"] if ascend else []),
             *(["--fast-processor"] if options.get("imgedit_fast_processor") else []),
         ],
         env=env,

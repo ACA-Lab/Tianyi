@@ -78,3 +78,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/watermark \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/sdxl030 \
         accelerate==1.0.1 diffusers==0.30.3 huggingface-hub==0.26.2 \
         peft==0.13.2 tokenizers==0.20.3 transformers==4.46.3
+
+RUN python -m pip install --no-cache-dir --no-deps qwen-vl-utils==0.0.14 \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/klein \
+        diffusers==0.39.0 transformers==4.56.0 peft==0.21.0
