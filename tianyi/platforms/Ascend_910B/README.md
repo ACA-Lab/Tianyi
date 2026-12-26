@@ -287,6 +287,7 @@
 - [Proteus v0.4](proteus_v0_4/)
 - [Anime Detailer XL LoRA](anime_detailer_xl_lora/)
 - [Kohaku XL Delta](kohaku_xl_delta/)
+- [FFusion XL DreamShaper LoRA](ffusion_xl_dreamshaper_lora/)
 
 ## CryptoGAN
 
