@@ -33,3 +33,36 @@ def evaluate(benchmark, models, output_name):
         env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
         check=True,
     )
+
+
+def evaluate_kid(model, benchmark):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+    output = args.output_dir or ROOT / "outputs" / model / f"{benchmark}-ascend910b"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if not args.score_only:
+        subprocess.run(
+            [
+                ROOT / "tianyi/platforms/Ascend_910B" / model / "run.sh",
+                "--seed",
+                "42",
+                "--count",
+                "100",
+                "--output-dir",
+                "/outputs/generated",
+            ],
+            check=True,
+            env=env,
+        )
+    subprocess.run(
+        [
+            "bash",
+            ROOT / "scripts/run_ascend910b.sh",
+            "-m",
+            f"evaluation.{benchmark}.score",
+        ],
+        check=True,
+        env=env,
+    )

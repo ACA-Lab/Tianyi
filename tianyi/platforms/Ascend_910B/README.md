@@ -210,3 +210,4 @@
 ## FastGAN
 
 - [Anime Face](fastgan_anime_face/)
+- [Fauvism](fastgan_fauvism/)
