@@ -115,3 +115,4 @@
 - [Furry Diffusion](furry_diffusion/)
 - [AbsoluteReality](absolute_reality/)
 - [Lowpoly World](lowpoly_world/)
+- [SD Anime Futuristic Armor](sd_anime_futuristic_armor/)

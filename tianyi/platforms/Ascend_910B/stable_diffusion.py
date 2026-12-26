@@ -38,13 +38,13 @@ def start_generator():
     )
 
 
-def main(name):
+def main(name, loader=load_pipeline):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     worker = None
 
     @torch.inference_mode()
-    def generate(pipe, prompt, *, seed, generator_device, **sampling):
+    def generate(pipe, prompt, *, seed, generator_device="cuda", **sampling):
         nonlocal worker
         if generator_device == "cpu":
             if worker is None:
@@ -55,6 +55,4 @@ def main(name):
         return pipe(prompt=prompt, latents=latents.to("npu:0"), **sampling).images[0]
 
     with ExitStack() as stack:
-        run_cli(
-            partial(load_pipeline, device="npu:0"), config, __doc__, generate=generate
-        )
+        run_cli(partial(loader, device="npu:0"), config, __doc__, generate=generate)
