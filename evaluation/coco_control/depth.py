@@ -33,20 +33,22 @@ def spearman(source, generated):
 
 
 class RelativeDepth:
-    def __init__(self):
+    def __init__(self, device="cuda:0"):
         torch.set_num_threads(4)
         self.processor = AutoImageProcessor.from_pretrained(MODEL, revision=REVISION)
         self.estimator = (
             AutoModelForDepthEstimation.from_pretrained(
                 MODEL, revision=REVISION, torch_dtype=torch.float32
             )
-            .to("cuda:0")
+            .to(device)
             .eval()
         )
 
     @torch.inference_mode()
     def predict(self, image):
-        inputs = self.processor(images=image, return_tensors="pt").to("cuda:0")
+        inputs = self.processor(images=image, return_tensors="pt").to(
+            self.estimator.device
+        )
         raw = self.estimator(**inputs).predicted_depth
         depth = interpolate(
             raw.unsqueeze(1),

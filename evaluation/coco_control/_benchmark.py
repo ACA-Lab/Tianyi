@@ -30,7 +30,7 @@ class ConditionImage:
         return self.method.score(condition, generated)
 
 
-def load_protocol(name):
+def load_protocol(name, device="cuda:0"):
     if name == "lineart_384":
         return ConditionImage(load_cropped_lineart())
     if name == "dexined":
@@ -40,7 +40,7 @@ def load_protocol(name):
     if name == "depth":
         from .depth import RelativeDepth
 
-        return RelativeDepth()
+        return RelativeDepth(device)
     if name == "segmentation":
         from .segmentation import SemanticSegmentation
 
@@ -95,12 +95,12 @@ def score(output, protocol, *, numpy_mean=False):
     print(result["mean"])
 
 
-if __name__ == "__main__":
+def main(device="cuda:0"):
     mode, model = sys.argv[1:]
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
-    protocol = load_protocol(config["coco_condition"])
+    protocol = load_protocol(config["coco_condition"], device)
     if mode == "prepare":
         fixtures = json.loads(
             (HERE / config.get("condition_fixtures", "samples.json")).read_text()
@@ -111,3 +111,7 @@ if __name__ == "__main__":
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
         score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))
+
+
+if __name__ == "__main__":
+    main()
