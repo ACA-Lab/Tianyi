@@ -14,7 +14,13 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 def main(name, load, enhance):
     def load_pipeline(config):
         use_fp32()
-        return load(Path(snapshot_download(**config["snapshot"])))
+        snapshot = dict(config["snapshot"])
+        if "keras_metadata.pb" not in snapshot["allow_patterns"]:
+            snapshot["allow_patterns"] = [
+                *snapshot["allow_patterns"],
+                "keras_metadata.pb",
+            ]
+        return load(Path(snapshot_download(**snapshot)))
 
     @torch.inference_mode()
     def edit(model, request, sampling):
