@@ -41,9 +41,11 @@ class BF16FluxCheckpoint:
             "required": {"ckpt_name": (folder_paths.get_filename_list("checkpoints"),)}
         }
 
-    def load(self, ckpt_name):
+    def load(self, ckpt_name, *, convert_weights=None):
         path = folder_paths.get_full_path_or_raise("checkpoints", ckpt_name)
         weights = comfy.utils.load_torch_file(path, safe_load=True)
+        if convert_weights is not None:
+            convert_weights(weights)
         model, clip, vae, _ = comfy.sd.load_state_dict_guess_config(
             weights,
             model_options={"dtype": torch.bfloat16},
