@@ -620,6 +620,15 @@ and **0.875** on A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_art_z_image_turbo
 ~~~
 
+[RomixERR Z-Image-Turbo LoRA on C500](../../tianyi/platforms/MUXI_C500/romixerr_z_image_turbo_lora/README.md)
+uses the first 100 prompts and CPU seeds 42–141. C500 scored 80/80 for
+single objects and 15/20 for two objects. A100 scored 79/80 and 15/20.
+The mean across categories was **0.875** on C500 and **0.86875** on A100.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model romixerr_z_image_turbo_lora
+~~~
+
 Double Exposure Diffusion uses the same 100 prompts and CPU seeds as A100.
 [Double Exposure Diffusion inference](../../tianyi/platforms/MUXI_C500/double_exposure_diffusion/README.md)
 

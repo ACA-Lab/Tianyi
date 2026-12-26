@@ -679,6 +679,7 @@ def main():
             "replicant_test01",
             "resadapter_v1_sdxl",
             "rev_animated_v122",
+            "romixerr_z_image_turbo_lora",
             "rpg_v4",
             "rsq_qwen_image",
             "sammod",
