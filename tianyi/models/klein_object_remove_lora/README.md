@@ -12,9 +12,7 @@ bash tianyi/models/klein_object_remove_lora/run.sh \
     --seed 42 --output /outputs/edited.png
 ```
 
-## ImgEdit
-
-## Evaluation
+## ImgEdit evaluation
 
 ```sh
 python3 evaluation/imgedit/evaluate.py --model klein_object_remove_lora
