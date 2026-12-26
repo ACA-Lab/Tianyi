@@ -4,14 +4,26 @@ import argparse
 import json
 from pathlib import Path
 
-import legacy
 import numpy as np
 import torch
 from huggingface_hub import hf_hub_download
 from PIL import Image
 
 
-def main(config_file):
+def load_generator(stream):
+    import legacy
+
+    return legacy.load_network_pkl(stream)["G_ema"]
+
+
+def main(
+    config_file,
+    *,
+    device="cuda",
+    loader=load_generator,
+    latent_dtype=np.float64,
+    output_device=None,
+):
     config = json.loads(config_file.read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--class-index", type=int, default=config.get("class_index", 0))
@@ -20,16 +32,20 @@ def main(config_file):
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     with open(hf_hub_download(**config["checkpoint"]), "rb") as stream:
-        generator = legacy.load_network_pkl(stream)["G_ema"].eval().cuda()
-    label = torch.zeros(1, generator.c_dim, device="cuda")
+        generator = loader(stream).eval().to(device)
+    label = torch.zeros(1, generator.c_dim)
     if generator.c_dim:
         label[:, args.class_index] = 1
+    label = label.to(device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with torch.inference_mode():
         for position in range(args.count):
             random = np.random.RandomState(args.seed + position)
-            latent = torch.from_numpy(random.randn(1, generator.z_dim)).cuda()
-            image = generator(latent, label).permute(0, 2, 3, 1)
+            noise = random.randn(1, generator.z_dim).astype(latent_dtype, copy=False)
+            latent = torch.from_numpy(noise).to(device)
+            image = (
+                generator(latent, label).to(output_device or device).permute(0, 2, 3, 1)
+            )
             pixels = (
                 (image * 127.5 + 128).clamp(0, 255).to(torch.uint8)[0].cpu().numpy()
             )

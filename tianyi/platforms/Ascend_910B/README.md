@@ -214,3 +214,7 @@
 - [Painting](fastgan_painting/)
 - [Shells](fastgan_shells/)
 - [Universe](fastgan_universe/)
+
+## R3GAN
+
+- [FFHQ 256](r3gan_ffhq256/)
