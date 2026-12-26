@@ -6348,7 +6348,7 @@ RUN --mount=type=bind,source=anidoc_MUXIC500.patch,target=/tmp/anidoc.patch \
             "$source/LightGlue/lightglue" "$source/LightGlue/LICENSE" "$source/cotracker/__init__.py" \
             "$source/cotracker/predictor.py" "$source/cotracker/models" "$source/cotracker/utils" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/anidoc.patch \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+    && python3 -m pip install --no-cache-dir --no-deps --only-binary=imageio-ffmpeg --target "$root/deps" \
         diffusers==0.24.0 peft==0.10.0 huggingface-hub==0.23.5 tokenizers==0.15.2 transformers==4.39.2 \
         decord==0.6.0 kornia==0.7.4 kornia-rs==0.1.14 einops==0.7.0 opencv-python-headless==4.11.0.86 \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
