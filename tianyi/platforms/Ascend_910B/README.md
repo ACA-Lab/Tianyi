@@ -216,6 +216,7 @@
 - [FLUX.2 Klein 9B Migration LoRA](klein_9b_migration_lora/)
 - [FLUX.2 Klein Base 4B FP8](flux2_klein_base_4b_fp8_edit/)
 - [FLUX.2 Klein Base 9B FP8](flux2_klein_base_9b_fp8_edit/)
+- [FLUX.2 Klein Base 9B Enhanced Details LoRA](klein_base_9b_enhanced_details_lora/)
 
 ## Stable Diffusion XL
 
