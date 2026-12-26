@@ -286,6 +286,7 @@
 - [SSD-1B Anime v2](ssd_1b_anime_v2/)
 - [Proteus v0.4](proteus_v0_4/)
 - [Anime Detailer XL LoRA](anime_detailer_xl_lora/)
+- [Kohaku XL Delta](kohaku_xl_delta/)
 
 ## CryptoGAN
 
