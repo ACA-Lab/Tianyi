@@ -19,3 +19,4 @@
 - [dooggies](huggingnft_dooggies/)
 - [etherbears](huggingnft_etherbears/)
 - [hapeprime](huggingnft_hapeprime/)
+- [mini-mutants](huggingnft_mini_mutants/)
