@@ -222,3 +222,12 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/tile.tar.gz --strip-components=3 "diffusers-$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
     && tar -xzf /tmp/tile.tar.gz --strip-components=1 "diffusers-$TILE_DIFFUSERS_REV/LICENSE" \
     && rm /tmp/model-sources.env /tmp/tile.tar.gz
+ARG SEG_ROOM_REVISION=ba749e75940f6f90a123e8b0824fbd1fd2ab1379
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/seg-room \
+        accelerate==0.18.0 diffusers==0.15.0 huggingface-hub==0.14.1 numpy==1.26.4 \
+        opencv-python-headless==4.7.0.72 scipy==1.10.0 tokenizers==0.13.3 transformers==4.28.0
+RUN cd /opt/seg-room \
+    && for file in colors.py helpers.py stable_diffusion_controlnet_inpaint_img2img.py; do \
+        python -c "from urllib.request import urlretrieve; urlretrieve('https://huggingface.co/spaces/controlnet-interior-design/controlnet-seg/resolve/$SEG_ROOM_REVISION/$file', '$file')" || exit 1; \
+    done \
+    && sed -i 's/torch\.cuda\.empty_cache/torch.npu.empty_cache/' helpers.py stable_diffusion_controlnet_inpaint_img2img.py
