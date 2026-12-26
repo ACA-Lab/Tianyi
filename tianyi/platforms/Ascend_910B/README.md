@@ -176,6 +176,7 @@
 - [Cafe Instagram Unofficial](cafe_instagram_unofficial/)
 - [Replicant Test01](replicant_test01/)
 - [Replicant v3.0](replicant_v3_0/)
+- [Waifu Diffusion 1.5 Beta 3](wd_1_5_beta3/)
 
 ## FLUX.1 LoRAs
 
