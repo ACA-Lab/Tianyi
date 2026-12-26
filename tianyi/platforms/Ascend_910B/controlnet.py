@@ -1,4 +1,4 @@
-"""Generate an image from an SD 1.5 ControlNet condition and caption."""
+"""Generate an image from a ControlNet condition and caption."""
 
 from functools import partial
 from pathlib import Path
@@ -12,8 +12,9 @@ from tianyi.platforms.Ascend_910B.noise import initial_noise
 
 
 @torch.inference_mode()
-def sample(pipe, request, sampling, condition):
-    latents = initial_noise(request["seed"]).to("npu:0")
+def sample(pipe, request, sampling, condition, *, latents=None):
+    if latents is None:
+        latents = initial_noise(request["seed"]).to("npu:0")
     image = pipe(
         prompt=request["prompt"], image=condition, latents=latents, **sampling
     ).images[0]

@@ -1,4 +1,4 @@
-"""Prepare A100 conditions, build C500 requests or score the generated images."""
+"""Prepare conditions, build requests or score the generated images."""
 
 import argparse
 import json
@@ -12,8 +12,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["prepare", "requests", "score"])
     parser.add_argument("model")
+    parser.add_argument("--ascend", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
+    assets = output / "conditions" if args.ascend else Path("/assets")
     requests = output / "requests.jsonl"
     config = json.loads(Path("tianyi/models", args.model, "config.json").read_text())
     kind = config.get("condition", "canny")
@@ -26,7 +28,7 @@ def main():
                 request = {
                     "image_id": row["image_id"],
                     "caption": row["caption"],
-                    "image": f"/assets/{name}",
+                    "image": str(assets / name),
                     "prompt": row["caption"],
                     "seed": 42 + index,
                     "output": f"/outputs/images/{name}",
@@ -36,7 +38,16 @@ def main():
                 stream.write(json.dumps(request) + "\n")
     else:
         cases = [json.loads(line) for line in requests.read_text().splitlines()]
-        result = measure(cases, output, score_edges=kind == "canny")
+        if args.ascend:
+            from tianyi.platforms.Ascend_910B.device import use_fp32
+
+            use_fp32()
+        result = measure(
+            cases,
+            output,
+            score_edges=kind == "canny",
+            device="npu:0" if args.ascend else "cuda",
+        )
         (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))
 

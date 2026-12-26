@@ -29,8 +29,8 @@ def canny_f1(condition, output):
 
 
 @torch.inference_mode()
-def measure(cases, directory, *, score_edges):
-    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+def measure(cases, directory, *, score_edges, device="cuda"):
+    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to(device)
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     rows = []
     for start in range(0, len(cases), 8):
@@ -46,7 +46,7 @@ def measure(cases, directory, *, score_edges):
             padding=True,
             truncation=True,
         )
-        result = clip(**data.to("cuda"))
+        result = clip(**data.to(device))
         text = torch.nn.functional.normalize(result.text_embeds.float(), dim=-1)
         image = torch.nn.functional.normalize(result.image_embeds.float(), dim=-1)
         for row, rgb, cosine in zip(
