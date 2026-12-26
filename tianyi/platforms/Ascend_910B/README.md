@@ -242,6 +242,7 @@
 
 - [FLUX.1 Depth [dev]](flux_1_depth_dev/)
 - [Jasper FLUX Depth ControlNet](jasper_flux_controlnet_depth/)
+- [LoGeR](loger/)
 - [STream3R](stream3r/)
 - [Jasper FLUX Upscaler](jasper_flux_upscaler/)
 - [Jasper FLUX Surface Normals](flux_surface_normals_controlnet/)

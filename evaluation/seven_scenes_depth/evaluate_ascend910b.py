@@ -5,7 +5,10 @@ from evaluation.ascend910b import evaluate
 if __name__ == "__main__":
     evaluate(
         "seven_scenes_depth",
-        ["stream3r"],
+        ["loger", "stream3r"],
         "seven-scenes-depth",
-        python_paths={"stream3r": "/opt/tianyi/stream3r:/opt/tianyi/da3"},
+        python_paths={
+            "loger": "/opt/tianyi/loger:/opt/tianyi/da3",
+            "stream3r": "/opt/tianyi/stream3r:/opt/tianyi/da3",
+        },
     )

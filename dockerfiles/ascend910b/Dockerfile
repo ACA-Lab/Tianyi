@@ -474,3 +474,11 @@ RUN . /tmp/model-sources.env \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/NIRVANALAN/STream3R/tar.gz/$STREAM3R_REVISION', '/tmp/stream3r.tgz')" \
     && tar -xzf /tmp/stream3r.tgz -C "$root" --strip-components=1 --wildcards '*/stream3r' '*/LICENSE' \
     && rm /tmp/stream3r.tgz /tmp/model-sources.env
+
+ARG LOGER_REVISION=7685b7a41949e62ed8a69309642465aee4cb89ba
+COPY ascend910b/loger.patch /tmp/loger.patch
+RUN root=/opt/tianyi/loger && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Junyi42/LoGeR/tar.gz/$LOGER_REVISION', '/tmp/loger.tgz')" \
+    && tar -xzf /tmp/loger.tgz -C "$root" --strip-components=1 --wildcards '*/loger' '*/README.md' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/loger.patch \
+    && rm /tmp/loger.tgz /tmp/loger.patch

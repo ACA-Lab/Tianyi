@@ -1,0 +1,66 @@
+--- a/loger/models/layers/attention.py
++++ b/loger/models/layers/attention.py
+@@ -0,0 +1,2 @@
++from __future__ import annotations
++from contextlib import nullcontext
+@@ -48 +50 @@
+-def get_causal_block_mask(P, B, H, M, N, device="cuda", _compile=True):
++def get_causal_block_mask(P, B, H, M, N, device="npu", _compile=True):
+@@ -160 +162 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nullcontext():
+@@ -163 +165 @@
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
++            with nullcontext():
+@@ -483 +485 @@
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++                with nullcontext():
+@@ -486 +488 @@
+-                with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
++                with nullcontext():
+@@ -530 +532 @@
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++                with nullcontext():
+@@ -534 +536 @@
+-                with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
++                with nullcontext():
+@@ -590 +592 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nullcontext():
+@@ -593 +595 @@
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
++            with nullcontext():
+@@ -630 +632 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nullcontext():
+@@ -635 +637 @@
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
++            with nullcontext():
+--- a/loger/models/layers/block.py
++++ b/loger/models/layers/block.py
+@@ -0,0 +1 @@
++from __future__ import annotations
+--- a/loger/models/layers/camera_head.py
++++ b/loger/models/layers/camera_head.py
+@@ -63 +63 @@
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type='npu', enabled=False):
+--- a/loger/models/pi3.py
++++ b/loger/models/pi3.py
+@@ -762 +762 @@
+-            with torch.autocast(device_type='cuda', enabled=False):
++            with torch.autocast(device_type='npu', enabled=False):
+@@ -806 +806 @@
+-            with torch.autocast(device_type='cuda', enabled=False):
++            with torch.autocast(device_type='npu', enabled=False):
+--- a/loger/models/ttt.py
++++ b/loger/models/ttt.py
+@@ -0,0 +1 @@
++from __future__ import annotations
+@@ -34 +34,0 @@
+-@torch.compile
+@@ -74 +73,0 @@
+-@torch.compile
+@@ -270 +269 @@
+-        with torch.autocast(device_type="cuda", enabled=False):
++        with torch.autocast(device_type="npu", enabled=False):
