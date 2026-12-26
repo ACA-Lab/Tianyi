@@ -29,3 +29,5 @@ mkdir -p outputs
 ```
 
 The launcher uses NPU 0 by default. Set `NPU_ID` to select another device. It mounts `outputs/` at `/outputs` and reuses the host's Hugging Face and PyTorch caches. Set `HF_HOME` and `TORCH_HOME` to change their locations.
+
+GenEval uses the existing [a100-cu117](Dockerfile_a100_cu117) image for prompts and CPU scoring. The evaluator pulls it on first use.

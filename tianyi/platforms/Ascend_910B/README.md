@@ -51,3 +51,7 @@
 ## Butterfly generation
 
 - [Ceyda Butterfly GAN](ceyda_butterfly_gan/)
+
+## Stable Diffusion 1.x
+
+- [Pony Diffusion](pony_diffusion/)

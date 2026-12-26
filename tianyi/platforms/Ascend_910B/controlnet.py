@@ -3,22 +3,12 @@
 from functools import partial
 from pathlib import Path
 
-import numpy as np
 import torch
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.sd15_controlnet.coco import generate, load_pipeline
 from tianyi.platforms.Ascend_910B.device import use_fp32
-from tianyi.platforms.Ascend_910B.noise import philox_pair
-
-
-def initial_noise(seed):
-    # SD 1.5 rounds the uniform draws to FP32 before the Box-Muller transform.
-    x, y = philox_pair(seed, 4 * 64 * 64)
-    u = (x + np.float32(0.5)) * np.float32(2**-32)
-    angle = (y + np.float32(0.5)) * np.float32(2 * np.pi * 2**-32)
-    noise = np.sqrt(-2 * np.log(u)) * np.sin(angle)
-    return torch.from_numpy(noise.astype(np.float16)).reshape(1, 4, 64, 64)
+from tianyi.platforms.Ascend_910B.noise import initial_noise
 
 
 @torch.inference_mode()

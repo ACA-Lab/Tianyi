@@ -38,3 +38,6 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd15 \
 # NormalBae uses the 0.0.3 detector API and its bundled EfficientNet encoder.
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/normalbae controlnet-aux==0.0.3 \
     && printf '%s\n' '__version__ = "0.0.3"' > /opt/normalbae/controlnet_aux/__init__.py
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==0.36.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/cpu26 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
