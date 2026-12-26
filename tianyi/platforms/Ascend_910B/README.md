@@ -142,6 +142,7 @@
 - [Dreamlike Photoreal 2.0](dreamlike_photoreal_2_0/)
 - [epiCRealism](epic_realism/)
 - [MosaicArt](mosaic_art/)
+- [A Certain Model](a_certain_model/)
 
 ## CryptoGAN
 
