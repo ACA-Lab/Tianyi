@@ -182,6 +182,7 @@
 ## Stable Diffusion XL
 
 - [Archfey Anime](archfey_anime/)
+- [SDXL Little Tinies](sdxl_little_tinies/)
 
 ## CryptoGAN
 
