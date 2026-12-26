@@ -19,7 +19,7 @@ class CLIPTokenizerRoberta(BertTokenizer):
         return sequence
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     directory = download_component(
         config["checkpoint"],
         "tokenizer",
@@ -28,7 +28,7 @@ def load_pipeline(config):
     tokenizer = CLIPTokenizerRoberta.from_pretrained(directory, local_files_only=True)
     scheduler = EulerDiscreteScheduler.from_config(config["scheduler"])
     return load_stable_diffusion(
-        config, tokenizer=tokenizer, scheduler=scheduler, upcast_vae=True
+        config, device=device, tokenizer=tokenizer, scheduler=scheduler, upcast_vae=True
     )
 
 
