@@ -64,6 +64,10 @@ def video_nodes(work, config):
     comfy.float._ck_stochastic_rounding_fp8 = rounded
 
     def resolve(name):
+        if name in {"LTXICLoRALoaderModelOnly", "LTXAddVideoICLoRAGuide"}:
+            from ltx_video import iclora
+
+            return getattr(iclora, name)
         if name == "LoadAudio":
             from comfy_extras.nodes_audio import LoadAudio
 

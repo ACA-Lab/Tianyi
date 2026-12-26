@@ -540,6 +540,7 @@
 
 - [Scrappy-Doo LTX-2.3 Pixar Toon](scrappy_pixar_toon/)
 - [LTX 2.3 VR-Outpaint IC-LoRA](ltx23_vr_outpaint/)
+- [LTX-2 IC-LoRA Detailer](ltx2_ic_lora_detailer/)
 
 ## Wan2.1-Fun
 

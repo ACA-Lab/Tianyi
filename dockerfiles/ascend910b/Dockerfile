@@ -399,7 +399,7 @@ ARG LTX_VIDEO_REV=61ee82b23b18b6d7665c665bef47dbc270215f7d
 RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX_VIDEO_REV', '/tmp/ltx.tgz')" \
     && echo 'aec9f7629a9ab6c14294db88986942b443d54d35f5df3c5282dbf895b961cc43  /tmp/ltx.tgz' | sha256sum -c - \
     && mkdir /opt/comfy/ltx_video \
-    && tar xzf /tmp/ltx.tgz -C /opt/comfy/ltx_video --strip-components=1 --wildcards '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/latents.py' '*/iclora_attention.py' \
+    && tar xzf /tmp/ltx.tgz -C /opt/comfy/ltx_video --strip-components=1 --wildcards '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/latents.py' '*/iclora_attention.py' '*/iclora.py' '*/tiled_fusion_plan.py' \
     && rm /tmp/ltx.tgz
 
 # The 910B can round in FP16 but needs a host cast to store the final FP8 bytes.
