@@ -109,7 +109,38 @@ class GeneratorLoader(pickle.Unpickler):
         return super().find_class(module, name)
 
 
-def load_generator(stream, *, sha256):
+class CifarActivation(nn.Module):
+    def forward(self, x):
+        y = x + self.Bias.to(x.dtype).view(1, -1, 1, 1)
+        return F.leaky_relu(y.float(), 0.2).to(x.dtype)
+
+
+class CifarConvolution(nn.Module):
+    def forward(self, x):
+        def operand(tensor):
+            if x.dtype == torch.float32:
+                # The CIFAR-10 reference rounds FP32 operands to a 10-bit mantissa.
+                bits = tensor.contiguous().view(torch.int32)
+                return ((bits + 4096) & -8192).view(torch.float32)
+            return tensor.to(x.dtype).float()
+
+        return F.conv2d(
+            operand(x),
+            operand(self.Layer.weight),
+            padding=self.Layer.padding,
+            groups=self.Layer.groups,
+        ).to(x.dtype)
+
+
+class CifarLoader(GeneratorLoader):
+    layers = {
+        **GeneratorLoader.layers,
+        "BiasedActivation": CifarActivation,
+        "Convolution": CifarConvolution,
+    }
+
+
+def load_generator(stream, *, sha256, loader=GeneratorLoader):
     # Check the complete pickle against the pinned Hugging Face revision before loading.
     digest = hashlib.sha256()
     for chunk in iter(lambda: stream.read(4 << 20), b""):
@@ -117,10 +148,10 @@ def load_generator(stream, *, sha256):
     if digest.hexdigest() != sha256:
         raise ValueError("Unexpected R3GAN checkpoint digest")
     stream.seek(0)
-    return GeneratorLoader(stream).load()["G_ema"]
+    return loader(stream).load()["G_ema"]
 
 
-def main(name, sha256):
+def main(name, sha256, loader=GeneratorLoader):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     run_cli(
@@ -128,5 +159,5 @@ def main(name, sha256):
         device="npu:0",
         latent_dtype=np.float32,
         output_device="cpu",
-        loader=partial(load_generator, sha256=sha256),
+        loader=partial(load_generator, sha256=sha256, loader=loader),
     )

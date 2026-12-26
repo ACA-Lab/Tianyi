@@ -47,7 +47,7 @@ def main(*, ascend=False):
     if args.generate_only:
         return
     score = ["-m", f"evaluation.{protocol}._score", config]
-    if ascend and protocol in ("clean_fid", "celeba_kid"):
+    if ascend and protocol in ("clean_fid", "celeba_kid", "cifar10_kid"):
         score.extend(["--device", "cpu"])
         if args.model == "ncsnpp_bedroom":
             score.extend(["--threads", "8"])
