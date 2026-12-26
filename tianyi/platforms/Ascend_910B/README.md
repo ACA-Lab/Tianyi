@@ -207,6 +207,7 @@
 ## FLUX.2 Klein
 
 - [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
+- [FLUX.2 Klein 9B](flux2_klein_9b_edit/)
 
 ## Stable Diffusion XL
 
