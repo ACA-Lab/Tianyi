@@ -85,3 +85,4 @@
 - [SynthwavePunk v2](synthwave_punk_v2/)
 - [Sammod](sammod/)
 - [Double Exposure Diffusion](double_exposure_diffusion/)
+- [Anything Midjourney v4.1](anything_midjourney_v4_1/)
