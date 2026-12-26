@@ -8,3 +8,16 @@ GPU_ID=0 scripts/run_a100.sh a100-cu124-anidoc \
 ```
 
 The scorer samples 14 evenly spaced frames from the driver and compares them by index with the 14 generated frames. It computes dense Farneback optical flow across adjacent frames. Each transition averages the flow direction cosines over pixels moving at least 0.5 pixels per frame in both clips. The mean over 12 valid transitions out of 13 was **0.7479161669810613** in the archived single-example evaluation. The score measures motion direction on this pair. Use `a100-cu124-py310-cpu` with `--score-only` to score an existing `sample4_sample4.mp4`.
+
+## MetaX C500
+
+Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/README.md#setup)
+and select a card. From the repository root, run
+
+```sh
+bash tianyi/platforms/MUXI_C500/anidoc/run.sh --evaluate --work-dir /outputs/anidoc_motion
+```
+
+This downloads the same reference pair and writes the video and
+`motion_direction.json` to the work directory. Add `--score-only` to reuse
+an existing video. The score averages all transitions with shared motion.

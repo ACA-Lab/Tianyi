@@ -66,6 +66,13 @@ RUN cd /tmp \
     && mkdir -p /opt/tianyi/llama-cpu \
     && cp -a llama-cpu/bin/llama-server llama-cpu/bin/*.so* llama-vision/LICENSE /opt/tianyi/llama-cpu/
 
+FROM llama_metax_build AS anidoc_build
+
+COPY anidoc_MUXIC500.cpp /tmp/anidoc.cpp
+RUN export MACA_PATH=/opt/maca-3.5.3 \
+    && "$MACA_PATH"/mxgpu_llvm/bin/mxcc -std=c++17 -x maca -offload-arch xcore1000 \
+        --maca-path="$MACA_PATH" -O3 -fPIC -shared /tmp/anidoc.cpp -o /tmp/tracking.so
+
 FROM llama_metax_build AS flux2_nf4_build
 
 COPY flux2-nf4-muxic500.cpp /tmp/nf4.cpp
@@ -6328,3 +6335,32 @@ RUN --mount=type=bind,source=install-raena-comfy.sh,target=/tmp/install-raena-co
 RUN --mount=type=bind,source=sulphur-2-base-muxic500.patch,target=/tmp/sulphur.patch \
     cp -a /opt/ComfyUI-0.37 /opt/tianyi/sulphur-2-base \
     && patch --fuzz=0 -p1 -d /opt/tianyi/sulphur-2-base < /tmp/sulphur.patch
+
+COPY --from=anidoc_build /tmp/tracking.so /opt/tianyi/anidoc/tracking.so
+ARG ANIDOC_REVISION=77e0696cea9df7bb1cd2c254ba21639d3a6ab8f8
+RUN --mount=type=bind,source=anidoc_MUXIC500.patch,target=/tmp/anidoc.patch \
+    root=/opt/tianyi/anidoc \
+    && source="AniDoc-$ANIDOC_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yihao-meng/AniDoc/tar.gz/$ANIDOC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/license.txt" "$source/utils.py" \
+            "$source/models_diffusers" "$source/pipelines" "$source/scripts_infer" "$source/lineart_extractor" \
+            "$source/LightGlue/lightglue" "$source/LightGlue/LICENSE" "$source/cotracker/__init__.py" \
+            "$source/cotracker/predictor.py" "$source/cotracker/models" "$source/cotracker/utils" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/anidoc.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.24.0 peft==0.10.0 huggingface-hub==0.23.5 tokenizers==0.15.2 transformers==4.39.2 \
+        decord==0.6.0 kornia==0.7.4 kornia-rs==0.1.14 einops==0.7.0 opencv-python-headless==4.11.0.86 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
+        scikit-image==0.25.2 lazy-loader==0.4 tifffile==2025.5.10 matplotlib==3.7.5 pyparsing==3.2.5 \
+        contourpy==1.3.2 cycler==0.12.1 fonttools==4.60.1 kiwisolver==1.4.9 python-dateutil==2.9.0.post0 six==1.17.0
+
+RUN PYTHONPATH=/opt/tianyi/torch-2.6-cpu TORCH_DEVICE_BACKEND_AUTOLOAD=0 python3 - <<'PYTHON'
+import torch
+import torch.nn.functional as F
+
+torch.backends.mkldnn.enabled = False
+x = torch.arange(-32768, 32768, dtype=torch.int32).short().view(torch.float16)
+torch.save({"gelu": F.gelu(x), "silu": F.silu(x), "sigmoid": torch.sigmoid(x)},
+           "/opt/tianyi/anidoc/activations.pt")
+PYTHON
