@@ -145,6 +145,7 @@
 - [A Certain Model](a_certain_model/)
 - [Anything v3.1](anything_v3_1/)
 - [Van Gogh Diffusion](van_gogh_diffusion/)
+- [Cool Japan Diffusion for Learning 2.0](cool_japan_diffusion_for_learning_2_0/)
 
 ## CryptoGAN
 
