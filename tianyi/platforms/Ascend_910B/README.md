@@ -490,6 +490,7 @@
 - [Kontext Make Person Real](kontext_make_person_real/)
 - [Realism Detailer Kontext LoRA](realism_detailer_kontext_lora/)
 - [Fuse It Kontext LoRA](fuse_it_kontext_lora/)
+- [Light Fix Kontext LoRA](light_fix_kontext_lora/)
 
 ## Video reconstruction
 

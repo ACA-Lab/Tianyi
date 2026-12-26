@@ -7,6 +7,7 @@ JUDGE_451 = {
     "bullerwins_kontext_gguf",
     "flux1_kontext_dev_fp8",
     "fuse_it_kontext_lora",
+    "light_fix_kontext_lora",
     "realism_detailer_kontext_lora",
     "kontext_make_person_real",
     "kontext_jpeg_compression_fix",
