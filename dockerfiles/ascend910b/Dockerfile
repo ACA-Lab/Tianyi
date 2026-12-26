@@ -82,3 +82,4 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/sdxl030 \
 RUN python -m pip install --no-cache-dir --no-deps qwen-vl-utils==0.0.14 \
     && python -m pip install --no-cache-dir --no-deps --target /opt/klein \
         diffusers==0.39.0 transformers==4.56.0 peft==0.21.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein037 diffusers==0.37.1
