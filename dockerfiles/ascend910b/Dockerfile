@@ -539,3 +539,11 @@ RUN root=/opt/tianyi/reloc3r \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g;s/torch\.backends\.cuda\.matmul\.allow_tf32 = True.*/torch.npu.matmul.allow_hf32 = True/' "$root/reloc3r/reloc3r_relpose.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/reloc3r.patch \
     && rm /tmp/reloc3r.patch
+
+COPY fashion-tb-kj.py /opt/tianyi/fashion-tb-nodes/KJResize/__init__.py
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/fashion-tb-nodes/KJResize \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/$FASHION_TB_KJ_REVISION', '/tmp/kj.tgz')" \
+    && tar -xzf /tmp/kj.tgz --strip-components=2 -C "$root" --wildcards '*/nodes/image_nodes.py' \
+    && tar -xzf /tmp/kj.tgz --strip-components=1 -C "$root" --wildcards '*/LICENSE' \
+    && rm /tmp/kj.tgz

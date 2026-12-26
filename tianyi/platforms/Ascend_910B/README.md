@@ -509,6 +509,7 @@
 - [Qwen Edit 2509 Workflow](qwen_edit_2509_workflow/)
 - [dx8152 Qwen-Image-Edit-2509-Fusion](qwen_image_edit_2509_fusion/)
 - [Qwen Edit 2509 Light Migration](qwen_light_migration/)
+- [FoxBaze Qwen Edit virtual try-on](qwen_tryon_alpha/)
 - [Calcuis Qwen-Image-Edit GGUF](calcuis_qwen_image_edit_gguf/)
 - [Qwen-Image-Edit-2511 SDNQ](qwen_image_edit_2511_sdnq/)
 - [joyfox Qwen-Image-Edit-MeiTu](joyfox_qwen_meitu/)
