@@ -92,3 +92,4 @@
 - [DreamShaper 7](dreamshaper_7/)
 - [DreamShaper 8](dreamshaper_8/)
 - [MeinaMix v11](meina_mix_v11/)
+- [IconsMI App Icons](iconsmi_app_icons/)
