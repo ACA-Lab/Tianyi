@@ -100,3 +100,4 @@
 - [Stable Diffusion v1.2](stable_diffusion_v1_2/)
 - [Stable Diffusion v1.4](stable_diffusion_v1_4/)
 - [seek.art MEGA](seek_art_mega/)
+- [JWST Deep Space Diffusion](jwst_deep_space_diffusion/)
