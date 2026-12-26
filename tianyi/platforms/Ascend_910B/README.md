@@ -204,6 +204,7 @@
 - [FFusionXL BASE](ffusion_xl_base/)
 - [Fluently XL Final](fluently_xl_final/)
 - [CounterfeitXL](counterfeit_xl/)
+- [ArtiWaifu Diffusion 1.0](artiwaifu_diffusion_1_0/)
 
 ## CryptoGAN
 
