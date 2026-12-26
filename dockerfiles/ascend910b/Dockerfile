@@ -494,3 +494,11 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/mv-dust3r-inference.patch \
     && python -m pip install --no-cache-dir --no-deps roma==1.6.1 \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/align3r && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/jiah-cloud/Align3R/tar.gz/$ALIGN3R_REVISION', '/tmp/align3r.tgz')" \
+    && tar -xzf /tmp/align3r.tgz --strip-components=1 -C "$root" --wildcards '*/dust3r' '*/croco/models' '*/third_party/ml-depth-pro/src' '*/LICENSE' '*/third_party/ml-depth-pro/ACKNOWLEDGEMENTS.md' \
+    && rm /tmp/align3r.tgz \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" pillow-heif==1.1.1 \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g;s/\.cuda()/.npu()/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"

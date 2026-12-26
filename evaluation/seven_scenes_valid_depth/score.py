@@ -33,14 +33,14 @@ def score_map(points, target):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
     ids = (0, 10)
     pairs = frames(ids, args.output_dir / "inputs")
-    inference = import_module(f"tianyi.models.{args.model}.infer")
+    inference = import_module(f"{model_package}.{args.model}.infer")
     arrays = inference.infer_scene([rgb for rgb, _ in pairs])
     np.savez_compressed(args.output_dir / "point_maps.npz", **arrays)
     rows = [
