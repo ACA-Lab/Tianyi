@@ -200,6 +200,7 @@
 - [Animagine XL 3.1](animagine_xl_3_1/)
 - [Animagine XL 4.0](animagine_xl_4_0/)
 - [CyberRealistic XL](cyberrealistic_xl/)
+- [Zipatrious XL v1.0b](zipatrious_xl_v1_0b/)
 
 ## CryptoGAN
 
