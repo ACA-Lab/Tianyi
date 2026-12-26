@@ -137,3 +137,4 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && echo '688126d5c2b8c4ff061f56b23c3c6791ac01dc366e98d41ef1aaef374c36f283  /tmp/gguf.tar.gz' | sha256sum -c - \
     && mkdir /opt/comfy/gguf_nodes && tar xzf /tmp/gguf.tar.gz -C /opt/comfy/gguf_nodes --strip-components=1 \
     && rm /tmp/gguf.tar.gz
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/quanto optimum-quanto==0.2.7
