@@ -50,7 +50,12 @@ def evaluate(*, image_conditioned=False):
             node["inputs"]["length"]
             for node in graph.values()
             if node["class_type"]
-            in {"WanFunInpaintToVideo", "LTXVImgToVideo", "EmptyLTXVLatentVideo"}
+            in {
+                "WanImageToVideo",
+                "WanFunInpaintToVideo",
+                "LTXVImgToVideo",
+                "EmptyLTXVLatentVideo",
+            }
         )
     options = [
         "--device",

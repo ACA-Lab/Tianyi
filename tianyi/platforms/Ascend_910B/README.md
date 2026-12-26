@@ -556,6 +556,7 @@
 - [Wan2.1-Fun-V1.1-14B-Control](wan21_fun_v11_14b_control/)
 - [Wan2.1-Fun-14B-InP](wan21_fun_14b_inp/)
 - [Wan2.1-Fun-14B-InP Q4_K_M](wan21_fun_inp_14b_q4_k_m/)
+- [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
 - [Wan2.1 FLF2V 720p Q3_K_S](wan21_flf2v_q3_k_s/)
 
