@@ -75,7 +75,7 @@ def configure_nodes(work, config):
 
 
 @torch.inference_mode()
-def render(graph, lookup, models, worker):
+def render(graph, lookup, models, worker=None, *, save_node="9"):
     cache = {}
 
     def run(key):
@@ -102,12 +102,19 @@ def render(graph, lookup, models, worker):
                 else getattr(cls(), cls.FUNCTION)
             )
             result = execute(**inputs)
-        if name in {"UNETLoader", "CLIPLoader", "VAELoader"}:
+        if name in {
+            "UNETLoader",
+            "CLIPLoader",
+            "VAELoader",
+            "LoraLoaderModelOnly",
+            "CFGNorm",
+            "ModelSamplingAuraFlow",
+        }:
             models[key] = result
         cache[key] = result
         return result
 
-    output, index = graph["9"]["inputs"]["images"]
+    output, index = graph[save_node]["inputs"]["images"]
     pixels = run(output)[index][0].cpu().numpy()
     cache.clear()
     return Image.fromarray(np.clip(pixels * 255, 0, 255).astype(np.uint8))

@@ -1,9 +1,16 @@
 """Configure ComfyUI for Qwen-Image workflows on Ascend 910B."""
 
+import json
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
+from PIL import Image
 
+from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.image_to_image import read_requests
+from tianyi.platforms.Ascend_910B.comfy_klein import render
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
@@ -30,3 +37,60 @@ def configure():
 
     flux.apply_rope1 = flux._apply_rope1
     flux.apply_rope = flux._apply_rope
+
+
+def node_lookup():
+    import nodes
+    from comfy_extras.nodes_cfg import CFGNorm
+    from comfy_extras.nodes_model_advanced import ModelSamplingAuraFlow
+    from comfy_extras.nodes_post_processing import ImageScaleToTotalPixels
+    from comfy_extras.nodes_qwen import TextEncodeQwenImageEditPlus
+
+    classes = nodes.NODE_CLASS_MAPPINGS.copy()
+    for node in (
+        CFGNorm,
+        ModelSamplingAuraFlow,
+        ImageScaleToTotalPixels,
+        TextEncodeQwenImageEditPlus,
+    ):
+        classes[node.__name__] = node
+    return classes
+
+
+def main(name, image_nodes, save_node):
+    requests = read_requests(
+        __doc__, image_count=len(image_nodes) if len(image_nodes) > 1 else None
+    )
+    configure()
+    import folder_paths
+
+    directory = Path(__file__).resolve().parents[2] / "models" / name
+    config = json.loads((directory / "config.json").read_text())
+    graph = json.loads((directory / "workflow.json").read_text())
+    for node in graph.values():
+        if node["class_type"] == "ImageScaleToTotalPixels":
+            node["inputs"].setdefault("resolution_steps", 1)
+
+    classes = node_lookup()
+    models = {}
+    with TemporaryDirectory() as temp:
+        work = Path(temp)
+        prepare_workspace(work, config["models"])
+        folder_paths.set_input_directory(str(work / "input"))
+        for folder in (work / "models").iterdir():
+            folder_paths.add_model_folder_path(
+                folder.name, str(folder), is_default=True
+            )
+
+        for request in requests:
+            images = request["image"] if len(image_nodes) > 1 else [request["image"]]
+            for key, source in zip(image_nodes, images, strict=True):
+                filename = f"input-{key}.png"
+                with Image.open(source) as image:
+                    image.convert("RGB").save(work / "input" / filename)
+                graph[key]["inputs"]["image"] = filename
+            graph["11"]["inputs"]["prompt"] = request["prompt"]
+            graph["14"]["inputs"]["seed"] = request["seed"]
+            output = Path(request["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            render(graph, classes.__getitem__, models, save_node=save_node).save(output)
