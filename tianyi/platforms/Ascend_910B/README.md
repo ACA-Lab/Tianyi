@@ -187,6 +187,7 @@
 ## FLUX.1 checkpoints
 
 - [FLUX.1-dev Abliterated](flux_1_dev_abliterated/)
+- [FLUX Dev2Pro](flux_dev2pro/)
 
 ## Stable Diffusion XL
 
