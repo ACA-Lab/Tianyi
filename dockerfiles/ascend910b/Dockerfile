@@ -482,3 +482,15 @@ RUN root=/opt/tianyi/loger && mkdir -p "$root" \
     && tar -xzf /tmp/loger.tgz -C "$root" --strip-components=1 --wildcards '*/loger' '*/README.md' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/loger.patch \
     && rm /tmp/loger.tgz /tmp/loger.patch
+
+COPY model-sources.env /opt/tianyi/
+COPY mv-dust3r-inference.patch /tmp/mv-dust3r-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/mv-dust3r && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/mvdust3r/tar.gz/$MV_DUST3R_REVISION', '/tmp/mv-dust3r.tgz')" \
+    && tar -xzf /tmp/mv-dust3r.tgz --strip-components=1 -C "$root" --wildcards '*/dust3r' '*/croco' '*/LICENSE' \
+    && rm /tmp/mv-dust3r.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
+    && rm /tmp/mv-dust3r-inference.patch \
+    && python -m pip install --no-cache-dir --no-deps roma==1.6.1 \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"
