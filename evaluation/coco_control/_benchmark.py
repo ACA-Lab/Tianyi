@@ -53,7 +53,9 @@ def load_protocol(name, device="cuda:0"):
         from .normalbae import NormalBae
 
         return ConditionImage(NormalBae())
-    return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
+    return ConditionImage(
+        PROTOCOLS[name] if name in PROTOCOLS else load_method(name, device)
+    )
 
 
 def write_requests(output, protocol, sources):
