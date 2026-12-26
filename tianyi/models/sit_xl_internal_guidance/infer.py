@@ -14,14 +14,15 @@ from PIL import Image
 from tianyi.models.imagenet_sampling import main
 
 
-def load_model():
+def load_model(*, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     sampling = config["sampling"]
     model = SiT_XL_2(use_cfg=sampling["cfg_scale"] > 1, **config["architecture"])
     path = hf_hub_download(**config["model"])
     with torch.serialization.safe_globals([argparse.Namespace]):
-        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
     model.load_state_dict(checkpoint["ema"], strict=True)
     del checkpoint
     vae_source = config["vae"]
@@ -29,10 +30,10 @@ def load_model():
         AutoencoderKL.from_pretrained(
             vae_source["repo_id"], revision=vae_source["revision"], use_safetensors=True
         )
-        .cuda()
+        .to(device)
         .eval()
     )
-    return model.cuda().eval(), vae, sampling
+    return model.to(device).eval(), vae, sampling
 
 
 @torch.inference_mode()

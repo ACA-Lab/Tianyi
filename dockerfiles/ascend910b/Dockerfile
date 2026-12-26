@@ -370,3 +370,12 @@ RUN . /tmp/model-sources.env \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/sdxs \
         transformers==5.8.1 tokenizers==0.22.1 huggingface-hub==1.32.0 peft==0.21.0 \
         httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 anyio==4.10.0 sniffio==1.3.1 exceptiongroup==1.3.0
+
+ARG INTERNAL_GUIDANCE_REVISION=d048cc3e132001636dd35114720c4754295d1e52
+RUN root=/opt/tianyi/sit/internal_guidance && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/CVL-UESTC/Internal-Guidance/tar.gz/$INTERNAL_GUIDANCE_REVISION', '/tmp/sit.tgz')" \
+    && tar xzf /tmp/sit.tgz -C "$root" --strip-components=2 --wildcards '*/SiT/models/sit.py' '*/SiT/samplers.py' \
+    && tar xOzf /tmp/sit.tgz "Internal-Guidance-$INTERNAL_GUIDANCE_REVISION/LICENSE.txt" > "$root/LICENSE.txt" \
+    && sed -i -e '/^def euler_maruyama_ig_sampler(/a\        stream,' \
+        -e '/^def euler_maruyama_ig_sampler(/,$s/torch.randn_like(x_cur).to(device)/stream(*x_cur.shape)/' "$root/samplers.py" \
+    && rm /tmp/sit.tgz

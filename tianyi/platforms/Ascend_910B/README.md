@@ -551,3 +551,7 @@
 ## Document generation
 
 - [DocuGAN](docugan/)
+
+## SiT
+
+- [SiT-XL/2 Internal Guidance](sit_xl_internal_guidance/)
