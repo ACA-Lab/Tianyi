@@ -63,3 +63,4 @@
 - [Cosmos](cosmos/)
 - [Hasbulla](hasbulla/)
 - [Photorealistic Fuen v1](photorealistic_fuen_v1/)
+- [Stable Diffusion v1.1](stable_diffusion_v1_1/)
