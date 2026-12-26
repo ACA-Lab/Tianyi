@@ -34,7 +34,9 @@ def fetch_references(style):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
-    scheme = json.loads(parser.parse_args().config.read_text())["evaluation"]
+    parser.add_argument("--device", choices=("cpu", "cuda"))
+    args = parser.parse_args()
+    scheme = json.loads(args.config.read_text())["evaluation"]
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
@@ -54,7 +56,9 @@ def main():
         "style": scheme["style"],
         "generated_count": len(generated),
         "reference_count": len(reference),
-        **score(reference, torch.stack(generated), device=scheme["device"]),
+        **score(
+            reference, torch.stack(generated), device=args.device or scheme["device"]
+        ),
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 

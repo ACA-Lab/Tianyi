@@ -47,13 +47,20 @@ def main(*, ascend=False):
     if args.generate_only:
         return
     score = ["-m", f"evaluation.{protocol}._score", config]
-    if ascend and protocol in ("clean_fid", "celeba_kid", "cifar10_kid"):
+    if ascend and protocol in (
+        "clean_fid",
+        "celeba_kid",
+        "cifar10_kid",
+        "wikiart_style",
+    ):
         score.extend(["--device", "cpu"])
         if args.model == "ncsnpp_bedroom":
             score.extend(["--threads", "8"])
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     if ascend:
-        if profile == "a100-cu124-parquet19":
+        if protocol == "wikiart_style":
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/fid"
+        elif profile == "a100-cu124-parquet19":
             env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/parquet19"
         command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
     else:

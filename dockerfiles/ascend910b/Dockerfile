@@ -335,3 +335,13 @@ RUN . /tmp/model-sources.env \
         pyrallis==0.3.1 typing-inspect==0.9.0 mypy-extensions==1.1.0 termcolor==2.5.0 \
         yapf==0.43.0 platformdirs==4.3.8 tomli==2.4.1 pytz==2025.2 \
     && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch /tmp/sana.patch
+
+ARG PROJECTED_GAN_REVISION=e1c246b8bdce4fac3c2bfcb69df309fc27df9b86
+RUN root=/opt/tianyi/projected-gan \
+    && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/autonomousvision/projected-gan/tar.gz/$PROJECTED_GAN_REVISION', '/tmp/projected.tgz')" \
+    && tar xzf /tmp/projected.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/pg_modules/blocks.py' '*/pg_modules/networks_fastgan.py' '*/LICENCE' \
+    && rm /tmp/projected.tgz
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/fid \
+        torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
