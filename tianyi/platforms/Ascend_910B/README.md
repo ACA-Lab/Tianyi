@@ -1,0 +1,8 @@
+# Ascend 910B
+
+[Docker setup](../../../dockerfiles/README.md#ascend-910b)
+
+## Image reconstruction
+
+- [SD VAE FT-MSE](sd_vae_ft_mse/)
+- [SD VAE FT-EMA](sd_vae_ft_ema/)
