@@ -174,6 +174,7 @@
 - [FLUX 80s Cyberpunk LoRA](fofr_flux_80s_cyberpunk/)
 - [FLUX 90s Anime Art LoRA](glif_90s_anime/)
 - [FLUX How2Draw LoRA](glif_how2draw/)
+- [FLUX 2D Game Assets](flux_2d_game_assets/)
 
 ## CryptoGAN
 
