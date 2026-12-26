@@ -383,3 +383,7 @@
 - [City96 FLUX.1 Lite 8B Alpha Q4_K_S](city96_flux_lite_8b_alpha_q4_k_s/)
 - [City96 FLUX.1 Schnell Q4_K_S](city96_flux_schnell_q4_k_s/)
 - [Fluxteus v1](fluxteus_v1/)
+
+## AuraFlow
+
+- [AuraFlow v0.2](aura_flow_v0_2/)

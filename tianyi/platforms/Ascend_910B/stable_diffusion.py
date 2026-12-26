@@ -13,7 +13,7 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import initial_noise
 
 
-def main(name, loader=load_pipeline, *, native_cpu=False):
+def main(name, loader=load_pipeline, *, native_cpu=False, draw=initial_noise):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     worker = None
@@ -30,7 +30,7 @@ def main(name, loader=load_pipeline, *, native_cpu=False):
                 worker = stack.enter_context(start_generator())
             latents = cpu_noise(worker, seed, (1, 4, 64, 64), torch.float16)
         else:
-            latents = initial_noise(seed, sampling["height"], sampling["width"])
+            latents = draw(seed, sampling["height"], sampling["width"])
         return pipe(prompt=prompt, latents=latents.to("npu:0"), **sampling).images[0]
 
     with ExitStack() as stack:
