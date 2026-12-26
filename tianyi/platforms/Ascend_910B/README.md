@@ -111,3 +111,4 @@
 - [HassanBlend 1.4](hassanblend_1_4/)
 - [LonganMix](longan_mix/)
 - [Valorant Diffusion](valorant_diffusion/)
+- [Hitokomoru Diffusion](hitokomoru_diffusion/)
