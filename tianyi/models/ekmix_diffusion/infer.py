@@ -9,12 +9,12 @@ from tianyi.models.stable_diffusion import load_pipeline as load_stable_diffusio
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     sd15 = download_files(**config["tokenizer"])
     tokenizer = CLIPTokenizer.from_pretrained(
         sd15, subfolder="tokenizer", local_files_only=True
     )
-    return load_stable_diffusion(config, tokenizer=tokenizer)
+    return load_stable_diffusion(config, device=device, tokenizer=tokenizer)
 
 
 if __name__ == "__main__":

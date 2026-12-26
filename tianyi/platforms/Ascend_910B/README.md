@@ -149,6 +149,7 @@
 - [AnyLORA](anylora/)
 - [Dahi Puri](dahi_puri/)
 - [Anything-Preservation](anything_preservation/)
+- [Ekmix Diffusion](ekmix_diffusion/)
 
 ## CryptoGAN
 
