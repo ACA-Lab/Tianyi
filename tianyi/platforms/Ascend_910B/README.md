@@ -420,3 +420,7 @@
 - [FireRed Image Edit 1.0](firered_image_edit_1/)
 - [FireRed Image Edit 1.1](firered_image_edit_1_1/)
 - [LightX2V Qwen Image Edit Causal](qwen_image_edit_causal/)
+
+## Qwen-Image text to image
+
+- [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)

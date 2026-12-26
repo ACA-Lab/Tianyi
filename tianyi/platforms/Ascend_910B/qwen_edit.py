@@ -133,10 +133,11 @@ def rms_norm(layer, hidden_states):
     return output if layer.bias is None else output + layer.bias
 
 
-def run_staged(name, loader, edit, *, image_count=None, eager_rms=True):
+def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests=None):
     use_fp32()
     path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    requests = read_requests(__doc__, image_count=image_count)
+    if requests is None:
+        requests = read_requests(__doc__, image_count=image_count)
     config = json.loads(path.read_text())
     with real_rope():
         pipe = loader(config)

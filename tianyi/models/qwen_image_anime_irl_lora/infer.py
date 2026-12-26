@@ -18,9 +18,9 @@ class TwoGPUQwenImage(QwenImagePipeline):
         return torch.device("cuda:0")
 
 
-def load_pipeline(config):
+def create_pipeline(config, pipeline_class):
     torch.set_num_threads(4)
-    pipe = TwoGPUQwenImage.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         download_files(**config["base"]),
         torch_dtype=torch.bfloat16,
         local_files_only=True,
@@ -31,6 +31,11 @@ def load_pipeline(config):
     )
     pipe.set_adapters(["anime_irl"], adapter_weights=[1.0])
 
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = create_pipeline(config, TwoGPUQwenImage)
     pipe.text_encoder.to("cuda:1")
     add_hook_to_module(
         pipe.text_encoder,
