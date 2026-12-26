@@ -52,13 +52,13 @@ def initial_noise(seed, height=512, width=512):
     return torch.from_numpy(noise.astype(np.float16)).reshape(shape)
 
 
-def klein_latents(seed):
-    import torch
-
-    # A100 launches 108 SMs with 2048 threads each. Each thread draws four normals.
-    threads = 108 * 2048
-    shape = (1, 128, 64, 64)
-    x, y, z, w = _philox(seed, threads, 0)
+def normal_block(seed, shape, counter):
+    # A100 launches at most 108 SMs with 2048 threads per SM.
+    size = int(np.prod(shape))
+    threads = min(256 * ((size + 255) // 256), 108 * 2048)
+    if size > 4 * threads:
+        raise ValueError(f"Shape {shape} requires more than one Philox block")
+    x, y, z, w = _philox(seed, threads, counter)
 
     def pair(a, b):
         u = (a.astype(np.float32) + np.float32(0.5)) * np.float32(2**-32)
@@ -68,5 +68,13 @@ def klein_latents(seed):
         radius = np.sqrt(-2 * np.log(u))
         return radius * np.sin(angle), radius * np.cos(angle)
 
-    values = np.concatenate((*pair(x, y), *pair(z, w)))[: np.prod(shape)]
-    return torch.from_numpy(values.reshape(shape)).bfloat16()
+    values = pair(x, y)
+    if size > 2 * threads:
+        values += pair(z, w)
+    return np.concatenate(values)[:size].reshape(shape)
+
+
+def klein_latents(seed):
+    import torch
+
+    return torch.from_numpy(normal_block(seed, (1, 128, 64, 64), 0)).bfloat16()

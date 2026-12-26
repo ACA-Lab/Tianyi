@@ -10,14 +10,14 @@ from diffusers import (
 from PIL import Image, ImageOps
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     pipe = StableDiffusionInstructPix2PixPipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
         torch_dtype=torch.float16,
         safety_checker=None,
         **config.get("loader_options", {}),
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
     return pipe
 
@@ -30,7 +30,7 @@ def edit(pipe, request, sampling, *, size=None, transpose_exif=False):
         ).convert("RGB")
     if size is not None:
         image = image.resize(size)
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(pipe.device).manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling
     ).images[0]
