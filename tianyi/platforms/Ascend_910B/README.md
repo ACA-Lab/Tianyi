@@ -213,3 +213,4 @@
 - [Fauvism](fastgan_fauvism/)
 - [Painting](fastgan_painting/)
 - [Shells](fastgan_shells/)
+- [Universe](fastgan_universe/)
