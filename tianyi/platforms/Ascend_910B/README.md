@@ -175,6 +175,7 @@
 - [FLUX 90s Anime Art LoRA](glif_90s_anime/)
 - [FLUX How2Draw LoRA](glif_how2draw/)
 - [FLUX 2D Game Assets](flux_2d_game_assets/)
+- [FLUX Game Assets v2 LoRA](flux_game_assets_v2/)
 
 ## CryptoGAN
 
