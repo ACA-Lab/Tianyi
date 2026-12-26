@@ -288,6 +288,7 @@
 - [Anime Detailer XL LoRA](anime_detailer_xl_lora/)
 - [Kohaku XL Delta](kohaku_xl_delta/)
 - [FFusion XL DreamShaper LoRA](ffusion_xl_dreamshaper_lora/)
+- [Illustrious EyeSize Slider](illustrious_eye_size/)
 
 ## CryptoGAN
 

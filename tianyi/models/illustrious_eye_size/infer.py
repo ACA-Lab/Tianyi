@@ -18,7 +18,7 @@ class EyeSizePipeline(StableDiffusionXLPipeline):
         return self.unet.device
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0", encoder_devices=("cuda:1", "cuda:2")):
     checkpoint = hf_hub_download(**config["checkpoint"])
     adapter = Path(hf_hub_download(**config["adapter"]))
     options = {
@@ -34,18 +34,19 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="eye_size_slider"
     )
     pipe.set_adapters(["eye_size_slider"], adapter_weights=[config["adapter_scale"]])
-    pipe.unet.to("cuda:0")
-    pipe.vae.to(device="cuda:0", dtype=torch.float32)
+    pipe.unet.to(device)
+    pipe.vae.to(device=device, dtype=torch.float32)
     pipe.vae.register_to_config(force_upcast=False)
     pipe.vae.enable_tiling()
     pipe.vae.enable_slicing()
-    for encoder, device in (
-        (pipe.text_encoder, "cuda:1"),
-        (pipe.text_encoder_2, "cuda:2"),
+    for encoder, encoder_device in (
+        (pipe.text_encoder, encoder_devices[0]),
+        (pipe.text_encoder_2, encoder_devices[1]),
     ):
-        encoder.to(device)
+        encoder.to(encoder_device)
         add_hook_to_module(
-            encoder, AlignDevicesHook(execution_device=device, io_same_device=True)
+            encoder,
+            AlignDevicesHook(execution_device=encoder_device, io_same_device=True),
         )
     return pipe
 
