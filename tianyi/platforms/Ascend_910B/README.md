@@ -208,6 +208,7 @@
 - [Fluently XL v4](fluently_xl_v4/)
 - [AWPortrait XL v1.1](awportrait_xl/)
 - [SDXL Anime V5.2](sdxl_anime_v52/)
+- [SDXL-Lightning 4-Step UNet](sdxl_lightning_4step_unet/)
 
 ## CryptoGAN
 

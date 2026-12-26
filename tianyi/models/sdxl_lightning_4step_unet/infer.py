@@ -21,7 +21,12 @@ def load_pipeline(config, device="cuda:0"):
         base, subfolder="unet", local_files_only=True
     )
     unet = UNet2DConditionModel.from_config(unet_config).to(device, torch.float16)
-    unet.load_state_dict(load_file(weights, device=str(device)), strict=True)
+    unet.load_state_dict(
+        load_file(
+            weights, device="cpu" if str(device).startswith("npu") else str(device)
+        ),
+        strict=True,
+    )
     pipe = StableDiffusionXLPipeline.from_pretrained(
         base, unet=unet, torch_dtype=torch.float16, local_files_only=True
     ).to(device)
