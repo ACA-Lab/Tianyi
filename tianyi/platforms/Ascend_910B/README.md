@@ -146,3 +146,4 @@
 - [diffusers/ddpm-cifar10-32-demo](ddpm_cifar10_demo/)
 - [FrankCCCCC/cfm-cifar10-32](cfm_cifar10_32/)
 - [google/ddpm-cifar10-32](google_ddpm_cifar10/)
+- [Pixel-Art JRPG Background Generator](pixel_art_jrpg_background/)
