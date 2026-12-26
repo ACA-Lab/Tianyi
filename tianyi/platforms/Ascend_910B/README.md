@@ -303,6 +303,7 @@
 - [FFusion XL DreamShaper LoRA](ffusion_xl_dreamshaper_lora/)
 - [Illustrious EyeSize Slider](illustrious_eye_size/)
 - [Tempest v0.1](tempest_v0_1/)
+- [Waifu Diffusion XL Aesthetic 0.9](waifu_diffusion_xl/)
 
 ## CryptoGAN
 
