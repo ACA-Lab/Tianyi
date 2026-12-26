@@ -46,7 +46,16 @@ def load_transformer(inputs):
 
 @torch.inference_mode()
 def generate(
-    name, requests, condition, save, *, prompt, negative, shift, sampler, output
+    name,
+    requests,
+    condition=None,
+    save=None,
+    *,
+    prompt,
+    negative,
+    shift,
+    sampler,
+    output,
 ):
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
@@ -62,10 +71,12 @@ def generate(
     import folder_paths
     from comfy.extra_samplers import uni_pc
     from comfy_api.latest import _ui as ui
-    from comfy_extras import nodes_wan
+    from comfy_extras import nodes_video, nodes_wan
     from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
     def lookup(kind):
+        if kind == "CreateVideo":
+            return nodes_video.CreateVideo
         return (
             getattr(nodes_wan, kind)
             if hasattr(nodes_wan, kind)
@@ -99,7 +110,22 @@ def generate(
         for row in requests:
             graph[prompt]["inputs"]["text"] = row["prompt"]
             graph[sampler]["inputs"]["seed"] = row["seed"]
-            condition(row, graph, models)
+            target = Path(row["output"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if condition:
+                condition(row, graph, models)
+            if graph[output]["class_type"] == "SaveVideo":
+                video = render_frames(
+                    graph, lookup, models, save_node=output, output_field="video"
+                )
+                video.save_to(
+                    str(target),
+                    format=nodes_video.Types.VideoContainer(settings["format"]),
+                    codec=nodes_video.Types.VideoCodec("auto"),
+                    metadata=None,
+                    crf=None,
+                )
+                continue
             frames = render_frames(graph, lookup, models, save_node=output)
             ui.ImageSaveHelper.save_animated_webp(
                 frames,
@@ -112,8 +138,6 @@ def generate(
                 4,
             )
             (webp,) = (work / "output").glob("*.webp")
-            target = Path(row["output"])
-            target.parent.mkdir(parents=True, exist_ok=True)
             save(webp, target, settings["fps"])
             webp.unlink(missing_ok=True)
 
@@ -140,5 +164,17 @@ def image_to_video(name):
         negative="6",
         shift="8",
         sampler="9",
+        output="11",
+    )
+
+
+def text_to_video(name):
+    generate(
+        name,
+        read_requests("Generate a video from a prompt with Wan2.1."),
+        prompt="4",
+        negative="5",
+        shift="7",
+        sampler="8",
         output="11",
     )
