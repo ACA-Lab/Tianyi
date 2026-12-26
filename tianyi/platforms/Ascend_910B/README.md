@@ -78,3 +78,4 @@
 - [Artstation Diffusion](artstation_diffusion/)
 - [Baka Diffusion](baka_diffusion/)
 - [Taiyi Stable Diffusion 1B Anime Chinese v0.1](taiyi_sd_1b_anime_chinese/)
+- [Taiyi Stable Diffusion 1B Chinese-EN v0.1](taiyi_sd_1b_chinese_en/)
