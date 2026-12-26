@@ -96,3 +96,4 @@
 - [Biriyani Food](biriyani_food/)
 - [Shiba Dog](shiba_dog/)
 - [Cinematic Diffusion](cinematic_diffusion/)
+- [Anything v4.5](anything_v4_5/)
