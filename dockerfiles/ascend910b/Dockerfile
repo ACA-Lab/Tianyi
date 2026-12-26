@@ -14,3 +14,16 @@ RUN python -m pip install --no-cache-dir torch-npu==2.12.0 diffusers==0.38.0 \
         pillow==11.3.0 numpy==2.2.6 scipy==1.15.3 scikit-image==0.25.2 \
         attrs decorator protobuf cloudpickle ml-dtypes \
     && python -m pip install --no-cache-dir --no-deps clean-fid==0.1.35
+
+# Load the same Lightweight GAN as A100 without importing the training dataset.
+ARG HUGGINGNFT_REV=c70a36e07fc95f04b873860eca8f758274933f0e
+RUN python -m pip install --no-cache-dir --no-deps pyarrow==18.1.0 pytorch-fid==0.3.0 \
+        einops==0.8.2 kornia==0.7.4 kornia-rs==0.1.14 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/AlekseyKorshuk/huggingnft/tar.gz/$HUGGINGNFT_REV', '/tmp/huggingnft.tar.gz')" \
+    && mkdir -p /opt/huggingnft \
+    && tar -xzf /tmp/huggingnft.tar.gz -C /opt/huggingnft --strip-components=1 \
+        "huggingnft-$HUGGINGNFT_REV/huggingnft" "huggingnft-$HUGGINGNFT_REV/LICENSE" \
+    && sed -i '/^from datasets import load_dataset$/d; /dataset = load_dataset/i\        from datasets import load_dataset' \
+        /opt/huggingnft/huggingnft/lightweight_gan/lightweight_gan.py \
+    && rm /tmp/huggingnft.tar.gz
+ENV PYTHONPATH=/opt/huggingnft OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4

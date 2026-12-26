@@ -58,8 +58,9 @@ def embed(model, images, size, batch_size):
 
 def reference_features(model, size, batch_size):
     directory = Path(torch.hub.get_dir()) / "tianyi-nouns"
-    if next(model.parameters()).device.type == "cpu":
-        directory /= "cpu"
+    device = next(model.parameters()).device.type
+    if device != "cuda":
+        directory /= device
     if batch_size != 64:
         directory /= f"batch-{batch_size}"
     directory.mkdir(parents=True, exist_ok=True)
@@ -83,6 +84,10 @@ def main(size, device="cuda", batch_size=64, kid_device=None):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
+    if device == "npu:0":
+        from tianyi.platforms.Ascend_910B.device import use_fp32
+
+        use_fp32()
     model = load_inception(device)
     generated = embed(
         model, generated_images(OUTPUT / "generated", size), size, batch_size
@@ -107,7 +112,7 @@ def main(size, device="cuda", batch_size=64, kid_device=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("size", type=int, choices=RASTER_DIGESTS)
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--device", choices=("cuda", "cpu", "npu:0"), default="cuda")
     parser.add_argument("--kid-device", choices=("cuda", "cpu"))
     parser.add_argument("--batch-size", type=int, default=64)
     args = parser.parse_args()

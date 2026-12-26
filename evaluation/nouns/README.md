@@ -58,3 +58,13 @@ python3 -m evaluation.nouns.evaluate_MUXIC500 --model crypto_gan
 Across 10,000 generated and 49,859 reference images, FID was **187.022709**
 and KID was **0.224519 ± 0.003495**. The evaluator writes both metrics
 to `outputs/crypto_gan/nouns_muxic500/metrics.json`.
+
+## Ascend 910B
+
+The generator runs in FP32 with HF32 disabled. NumPy approximates the A100 Philox draws for seeds 42 through 10,041. Inception extracts 64 images per batch on the NPU. FID and KID run on CPU.
+
+```sh
+python3 -m evaluation.nouns.evaluate_ascend910b --model huggingnft_boredapeyachtclub
+```
+
+Use `--generate-only` and `--score-only` to run the two stages separately. Both use `outputs/<model>/nouns-ascend910b/` by default.
