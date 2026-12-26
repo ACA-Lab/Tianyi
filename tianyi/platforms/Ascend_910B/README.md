@@ -185,6 +185,7 @@
 - [SDXL Little Tinies](sdxl_little_tinies/)
 - [Midsommar Cartoon](midsommar_cartoon/)
 - [Storyboard Sketch](storyboard_sketch/)
+- [Hyper-SD 8-step CFG LoRA (SDXL)](hyper_sdxl_8step_cfg/)
 
 ## CryptoGAN
 
