@@ -421,6 +421,7 @@
 - [Nomos8k DAT 4×](nomos8k_dat_x4/)
 - [RealWebPhoto v4 DAT2 4×](realwebphoto_dat2_x4/)
 - [ClearRealityV1](clearreality_v1/)
+- [Keras ESPCN](keras_espcn/)
 - [UltraSharp](ultrasharp/)
 - [UltraSharpV2](ultrasharp_v2/)
 - [Qualcomm Real-ESRGAN General x4v3](qai_realesrgan_general_x4v3/)
