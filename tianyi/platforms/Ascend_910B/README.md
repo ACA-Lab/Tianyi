@@ -69,3 +69,4 @@
 - [Protogen x3.4](protogen_x3_4/)
 - [Protogen x5.8](protogen_x5_8/)
 - [Cyberpunk Anime Diffusion](cyberpunk_anime_diffusion/)
+- [AbsoluteReality v1.8.1](absolute_reality_v1_8_1/)
