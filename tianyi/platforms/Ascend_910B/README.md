@@ -357,3 +357,4 @@
 
 - [AiM Base](aim_base/)
 - [AiM Large](aim_large/)
+- [AiM XL](aim_xlarge/)
