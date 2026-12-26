@@ -170,3 +170,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && blender --version
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/comfy-qwen \
         comfy-aimdo==0.5.5 comfy-kitchen==0.2.35 pillow==12.3.0
+COPY ascend910b/calcuis.patch /tmp/
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689', '/tmp/calcuis.tar.gz')" \
+    && echo 'f3c1b39493637427ba32151681f756e06b3ac0bed747808c476ba212cb0ddc40  /tmp/calcuis.tar.gz' | sha256sum -c - \
+    && mkdir /opt/comfy-qwen/calcuis_nodes \
+    && tar -xzf /tmp/calcuis.tar.gz --strip-components=1 -C /opt/comfy-qwen/calcuis_nodes \
+    && cd /opt/comfy-qwen/calcuis_nodes/gguf_connector \
+    && sed -i 's/\r$//' quant5a.py && patch -p1 < /tmp/calcuis.patch \
+    && rm /tmp/calcuis.tar.gz /tmp/calcuis.patch

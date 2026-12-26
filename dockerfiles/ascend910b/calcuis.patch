@@ -1,0 +1,18 @@
+--- a/quant5a.py
++++ b/quant5a.py
+@@ -43,2 +43 @@
+-    qs = qs.reshape((n_blocks, -1, 1, block_size // 2)) >> torch.tensor([0,
+-        4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = torch.cat([qs.reshape((n_blocks, -1, 1, block_size // 2)) >> shift for shift in [0, 4]], dim=2)
+@@ -95,2 +94 @@
+-    ql = ql.reshape((n_blocks, -1, 1, 64)) >> torch.tensor([0, 4], device=d
+-        .device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    ql = torch.cat([ql.reshape((n_blocks, -1, 1, 64)) >> shift for shift in [0, 4]], dim=2)
+@@ -98,2 +96 @@
+-    qh = qh.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 2, 4, 6],
+-        device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1))
++    qh = torch.cat([qh.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 2, 4, 6]], dim=2)
+@@ -166,2 +163 @@
+-    qs = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 4], device=d
+-        .device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = torch.cat([qs.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 4]], dim=2)

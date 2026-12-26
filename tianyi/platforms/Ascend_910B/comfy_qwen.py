@@ -14,13 +14,14 @@ from tianyi.platforms.Ascend_910B.comfy_klein import render
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
-def configure():
+def configure(extra_args=()):
     use_fp32()
     torch.set_num_threads(4)
     sys.argv[1:] = [
         "--disable-dynamic-vram",
         "--use-pytorch-cross-attention",
         "--disable-pinned-memory",
+        *extra_args,
     ]
     import comfy.options
 
@@ -42,26 +43,41 @@ def configure():
 def node_lookup():
     import nodes
     from comfy_extras.nodes_cfg import CFGNorm
+    from comfy_extras.nodes_hunyuan import EmptyHunyuanLatentVideo
     from comfy_extras.nodes_model_advanced import ModelSamplingAuraFlow
     from comfy_extras.nodes_post_processing import ImageScaleToTotalPixels
-    from comfy_extras.nodes_qwen import TextEncodeQwenImageEditPlus
+    from comfy_extras.nodes_qwen import (
+        TextEncodeQwenImageEdit,
+        TextEncodeQwenImageEditPlus,
+    )
 
     classes = nodes.NODE_CLASS_MAPPINGS.copy()
     for node in (
         CFGNorm,
         ModelSamplingAuraFlow,
         ImageScaleToTotalPixels,
+        EmptyHunyuanLatentVideo,
+        TextEncodeQwenImageEdit,
         TextEncodeQwenImageEditPlus,
     ):
         classes[node.__name__] = node
     return classes
 
 
-def main(name, image_nodes, save_node):
+def main(
+    name,
+    image_nodes,
+    save_node,
+    *,
+    prompt_node="11",
+    seed_node="14",
+    plugin=None,
+    extra_args=(),
+):
     requests = read_requests(
         __doc__, image_count=len(image_nodes) if len(image_nodes) > 1 else None
     )
-    configure()
+    configure(extra_args)
     import folder_paths
 
     directory = Path(__file__).resolve().parents[2] / "models" / name
@@ -72,6 +88,8 @@ def main(name, image_nodes, save_node):
             node["inputs"].setdefault("resolution_steps", 1)
 
     classes = node_lookup()
+    if plugin:
+        classes.update(plugin())
     models = {}
     with TemporaryDirectory() as temp:
         work = Path(temp)
@@ -89,8 +107,33 @@ def main(name, image_nodes, save_node):
                 with Image.open(source) as image:
                     image.convert("RGB").save(work / "input" / filename)
                 graph[key]["inputs"]["image"] = filename
-            graph["11"]["inputs"]["prompt"] = request["prompt"]
-            graph["14"]["inputs"]["seed"] = request["seed"]
+            graph[prompt_node]["inputs"]["prompt"] = request["prompt"]
+            graph[seed_node]["inputs"]["seed"] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
             render(graph, classes.__getitem__, models, save_node=save_node).save(output)
+
+
+def decode_weights(loader, plugin, filename):
+    """Decode the fixed GGUF matrices once before ComfyUI starts offloading."""
+
+    def load(path, *args, **kwargs):
+        result = loader(path, *args, **kwargs)
+        if Path(path).name != filename:
+            return result
+
+        weights = result[0]
+        for key, value in weights.items():
+            kind = getattr(value, "tensor_type", None)
+            if kind is None or kind.name not in {"Q4_K", "Q5_K", "Q6_K"}:
+                continue
+            if value.patches or not key.endswith(".weight"):
+                raise ValueError(f"Expected an unpatched GGUF weight at {key}")
+            tensor = plugin.dequantize_tensor(value.to("npu:0"), torch.bfloat16, None)
+            if isinstance(tensor, plugin.GGMLTensor):
+                tensor = torch.Tensor(tensor)
+            weights[key] = tensor.cpu()
+        torch.npu.empty_cache()
+        return result
+
+    return load
