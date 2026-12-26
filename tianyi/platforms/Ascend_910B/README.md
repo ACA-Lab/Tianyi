@@ -201,3 +201,4 @@
 
 - [NCSN++ Church](ncsnpp_church/)
 - [NCSN++ Bedroom](ncsnpp_bedroom/)
+- [NCSN++ FFHQ 1024](ncsnpp_ffhq_1024/)
