@@ -211,6 +211,7 @@
 - [SDXL-Lightning 4-Step UNet](sdxl_lightning_4step_unet/)
 - [DALL-E 3 XL LoRA](dalle_3_xl_lora/)
 - [DALL-E 3 XL v2 LoRA](dalle_3_xl_v2/)
+- [Apple SDXL Base](apple_sdxl_base_cuda/)
 
 ## CryptoGAN
 

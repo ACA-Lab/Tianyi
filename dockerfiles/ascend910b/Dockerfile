@@ -71,3 +71,6 @@ RUN package=/opt/fastgan/huggan_fastgan \
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/flux \
         accelerate==1.15.0 peft==0.21.0 sentencepiece==0.2.1
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/watermark \
+        invisible-watermark==0.2.0 PyWavelets==1.6.0
