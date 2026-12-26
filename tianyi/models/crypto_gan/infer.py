@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import tensorflow as tf
 from huggingface_hub import snapshot_download
 from PIL import Image
 
@@ -23,6 +22,8 @@ def render(prediction):
 
 
 def main():
+    import tensorflow as tf
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)

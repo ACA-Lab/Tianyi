@@ -1,0 +1,124 @@
+{
+  "layer_with_weights-0/kernel": {
+    "offset": 0,
+    "shape": [
+      100,
+      9216
+    ],
+    "sha256": "6888f7baad8404209b04be7b40bac18cbe4622a4c1b55c26e7fbcbb25f56a494"
+  },
+  "layer_with_weights-1/beta": {
+    "offset": 3723264,
+    "shape": [
+      9216
+    ],
+    "sha256": "1d348d7656823140f4a1a5308822fef8b9d84d271ef61e688ccd6af312798cf6"
+  },
+  "layer_with_weights-1/gamma": {
+    "offset": 3686400,
+    "shape": [
+      9216
+    ],
+    "sha256": "ebd6f24f13ffaaf9f6035958f519d22fe21a10d3ac751e2a923f451d291eebe2"
+  },
+  "layer_with_weights-1/moving_mean": {
+    "offset": 3760128,
+    "shape": [
+      9216
+    ],
+    "sha256": "d21d3f126db2b29ae909a9b9ebb980691d0251e2977b3af9ee1751ae6873e8ff"
+  },
+  "layer_with_weights-1/moving_variance": {
+    "offset": 3796992,
+    "shape": [
+      9216
+    ],
+    "sha256": "db6bce1328ea90ad2fb835ae953f63a9ba4a5e3e548c4a322463a790965649d9"
+  },
+  "layer_with_weights-2/kernel": {
+    "offset": 3833856,
+    "shape": [
+      3,
+      3,
+      128,
+      256
+    ],
+    "sha256": "4ca10744d957a4286cf29db1d733d53489f616085ec4ced6026b092253aa2d50"
+  },
+  "layer_with_weights-3/beta": {
+    "offset": 5014016,
+    "shape": [
+      128
+    ],
+    "sha256": "9e1c964878ac1c26274c76ee037f6ff638f64798daf7a49732cc24f2261da4bc"
+  },
+  "layer_with_weights-3/gamma": {
+    "offset": 5013504,
+    "shape": [
+      128
+    ],
+    "sha256": "165259596710756034be649a40439031d1b9b6f70c7675678d30c1bf6efd3ba0"
+  },
+  "layer_with_weights-3/moving_mean": {
+    "offset": 5014528,
+    "shape": [
+      128
+    ],
+    "sha256": "70e2c2f935505e417030e0ae95a5fbba36f2e7aaedf59200e1493471dd3c963b"
+  },
+  "layer_with_weights-3/moving_variance": {
+    "offset": 5015040,
+    "shape": [
+      128
+    ],
+    "sha256": "a995f3afeda25ce00a82cbb98b791a104b49b2fa1c7c8d11f8e92cc0c6c69617"
+  },
+  "layer_with_weights-4/kernel": {
+    "offset": 5015552,
+    "shape": [
+      3,
+      3,
+      64,
+      128
+    ],
+    "sha256": "e713cd060d2b141a8c3331b80aa64594fc43e093b5785399164fad40b04e8e0b"
+  },
+  "layer_with_weights-5/beta": {
+    "offset": 5310720,
+    "shape": [
+      64
+    ],
+    "sha256": "9375027a9b3db60d66dc75e3cbff1b1f9f1917db656e39421b8d2b69002860ce"
+  },
+  "layer_with_weights-5/gamma": {
+    "offset": 5310464,
+    "shape": [
+      64
+    ],
+    "sha256": "06abdb7eee9e3d41e938d99a2a4bc519e6bf67fb608671ec8c764eafb0522e75"
+  },
+  "layer_with_weights-5/moving_mean": {
+    "offset": 5310976,
+    "shape": [
+      64
+    ],
+    "sha256": "ee7b02c4041d4a0b67a75b8cf8895e8e7d04fe1ea300019f6a77a6d72eece2c2"
+  },
+  "layer_with_weights-5/moving_variance": {
+    "offset": 5311232,
+    "shape": [
+      64
+    ],
+    "sha256": "b077e1ed8f021f324f603dd0fcfd7fd9e8abcae28fa40e7c52bfd51ea75c9890"
+  },
+  "layer_with_weights-6/kernel": {
+    "offset": 5311488,
+    "shape": [
+      5,
+      5,
+      4,
+      64
+    ],
+    "sha256": "3e7b62a3c56cff788cfd43113661ae1a3f79cd03f706a61a28e1e02c78352d03"
+  }
+}

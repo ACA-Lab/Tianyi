@@ -129,3 +129,7 @@
 - [DateMix on A100](datemix/)
 - [OctaFuzz](octafuzz/)
 - [TriPhaze C](triphaze_c/)
+
+## CryptoGAN
+
+- [CryptoGAN](crypto_gan/)
