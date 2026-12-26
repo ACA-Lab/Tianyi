@@ -27,7 +27,7 @@ class RetryNaNDecoder(AutoencoderKL):
         return output
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     vae = RetryNaNDecoder.from_single_file(
         hf_hub_download(**config["checkpoint"]),
@@ -35,7 +35,9 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         local_files_only=True,
     )
-    return load_single_file(config, scheduler_class=PNDMScheduler, vae=vae)
+    return load_single_file(
+        config, device=device, scheduler_class=PNDMScheduler, vae=vae
+    )
 
 
 if __name__ == "__main__":
