@@ -220,3 +220,4 @@
 - [FFHQ 256](r3gan_ffhq256/)
 - [FFHQ 64](r3gan_ffhq64/)
 - [ImageNet 32](r3gan_imagenet32/)
+- [ImageNet 64](r3gan_imagenet64/)
