@@ -193,6 +193,7 @@
 - [Proteus v0.1](proteus_v0_1/)
 - [Proteus v0.2](proteus_v0_2/)
 - [Proteus v0.3](proteus_v0_3/)
+- [Texture Synthesis SDXL LoRA](texture_synthesis_sdxl_lora/)
 
 ## CryptoGAN
 
