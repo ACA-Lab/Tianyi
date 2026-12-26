@@ -12,3 +12,4 @@
 ## HuggingNFT
 
 - [boredapeyachtclub](huggingnft_boredapeyachtclub/)
+- [cryptoadz-by-gremplin](huggingnft_cryptoadz/)
