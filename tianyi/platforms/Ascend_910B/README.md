@@ -402,3 +402,4 @@
 
 - [Qwen Edit 2509 Multiple Angles](qwen_edit_multiple_angles/)
 - [Qwen Image Edit 2509 Relight](qwen_edit_relight/)
+- [Qwen Image Edit 2509 White to Scene](qwen_edit_white_to_scene/)

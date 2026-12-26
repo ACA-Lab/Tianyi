@@ -1,5 +1,7 @@
 """Edit images with Qwen Image Edit 2509 on Ascend 910B."""
 
+import json
+from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -7,7 +9,7 @@ import torch
 from diffusers import QwenImageEditPlusPipeline
 from diffusers.models.transformers import transformer_qwenimage as qwen
 
-from tianyi.models.image_to_image import run_cli
+from tianyi.models.image_to_image import read_requests, run_cli
 from tianyi.models.qwen_edit_lora import (
     EDIT_2509,
     LIGHTNING,
@@ -48,12 +50,66 @@ def real_rope():
         qwen.apply_rotary_emb_qwen = apply_rotary
 
 
-def main(name, edit=edit_contained, *, lightning=False):
+class ConditioningReady(Exception):
+    """The pipeline has encoded both prompts and is about to sample noise."""
+
+
+class StagedEditPipeline(QwenImageEditPlusPipeline):
+    @property
+    def _execution_device(self):
+        return torch.device("npu:0")
+
+    def encode_prompt(self, **kwargs):
+        if self.encoding:
+            result = super().encode_prompt(**kwargs)
+            self.embeddings.append(
+                tuple(x.cpu() if x is not None else None for x in result)
+            )
+            return result
+        return tuple(
+            x.to(self._execution_device) if x is not None else None
+            for x in self.embeddings.popleft()
+        )
+
+    def prepare_latents(self, *args, **kwargs):
+        if self.encoding:
+            raise ConditioningReady
+        return super().prepare_latents(*args, **kwargs)
+
+    @torch.inference_mode()
+    def edit_batch(self, requests, edit, sampling):
+        # Run the same preprocessing twice so each pass needs only one model in memory.
+        self.text_encoder.to(self._execution_device)
+        self.encoding = True
+        cache = []
+        for request in requests:
+            self.embeddings = deque()
+            try:
+                edit(self, request, sampling)
+            except ConditioningReady:
+                cache.append(self.embeddings)
+            else:
+                raise RuntimeError("Expected Qwen to prepare latents after encoding")
+
+        self.text_encoder.cpu()
+        torch.npu.empty_cache()
+        self.vae.to(self._execution_device)
+        self.transformer.to(self._execution_device)
+        self.encoding = False
+        for request, embeddings in zip(requests, cache, strict=True):
+            self.embeddings = embeddings
+            edit(self, request, sampling)
+            if embeddings:
+                raise RuntimeError("Unused Qwen prompt embeddings")
+
+
+def main(name, edit=edit_contained, *, lightning=False, staged=False):
     use_fp32()
     config_path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
 
     def load_pipeline(config):
-        pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
+        pipeline = StagedEditPipeline if staged else QwenImageEditPlusPipeline
+        pipe = _load_base(pipeline, EDIT_2509)
         adapter = config["adapter_name"]
         _load_adapter(pipe, config["lora"], adapter)
         names = [adapter]
@@ -63,8 +119,14 @@ def main(name, edit=edit_contained, *, lightning=False):
             names.append("lightning_v11")
             weights.append(1.0)
         pipe.set_adapters(names, adapter_weights=weights)
-        pipe.enable_model_cpu_offload(device="npu:0")
+        if not staged:
+            pipe.enable_model_cpu_offload(device="npu:0")
         return pipe
 
     with real_rope():
-        run_cli(load_pipeline, edit, config_path, __doc__)
+        if staged:
+            requests = read_requests(__doc__)
+            config = json.loads(config_path.read_text())
+            load_pipeline(config).edit_batch(requests, edit, config["sampling"])
+        else:
+            run_cli(load_pipeline, edit, config_path, __doc__)
