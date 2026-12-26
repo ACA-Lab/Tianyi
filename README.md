@@ -2,8 +2,6 @@
 
 Tianyi adapts image, video and 3D generation models for NVIDIA A100, MetaX C500 and Cambricon MLU590. The catalog covers 2,000 models. Each entry links the inference code to its benchmark.
 
-Use the [parameter workbook](docs/model-parameters.xlsx) or [CSV](docs/model-parameters.csv) to compare inference settings, evaluation samples and code across the three platforms. The [A100 catalog](docs/a100/model-catalog.csv) records the original benchmark results.
-
 [Quick Start](#quick-start) · [Evaluation](#evaluation) · [Supported Models](#supported-model-ecosystem) · [Contributing](#contributing)
 
 <a name="quick-start"></a>
@@ -44,7 +42,7 @@ bash tianyi/platforms/MLU_590/quantstack_qwen_image_q6_k/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-<img src="docs/examples/bench.jpg" width="280" alt="Qwen-Image example of a wooden bench in a park">
+<a href="docs/examples/bench.jpg"><img src="https://cdn.jsdelivr.net/gh/ACA-Lab/Tianyi@main/docs/examples/bench.jpg" width="280" alt="Qwen-Image example of a wooden bench in a park"></a>
 
 ### Image editing
 
@@ -57,7 +55,7 @@ bash tianyi/models/flux2_klein_base_4b_edit/run.sh \
   --seed 42 --output /outputs/edited.png
 ```
 
-<img src="docs/examples/flux-clay.jpg" width="280" alt="FLUX.2 output showing the castle as a hand-sculpted clay scene">
+<a href="docs/examples/flux-clay.jpg"><img src="https://cdn.jsdelivr.net/gh/ACA-Lab/Tianyi@main/docs/examples/flux-clay.jpg" width="280" alt="FLUX.2 output showing the castle as a hand-sculpted clay scene"></a>
 
 ### Image to video
 
@@ -72,7 +70,7 @@ bash tianyi/models/ltx23_distilled_diffusers_i2v/run.sh \
 
 The preview comes from the VBench run, which used the benchmark’s own bear photo. [Preview source](docs/examples/README.md)
 
-<img src="docs/examples/ltx-distilled.gif" width="384" alt="LTX-2.3 output video of a bear holding a fish">
+<a href="docs/examples/ltx-distilled.gif"><img src="https://cdn.jsdelivr.net/gh/ACA-Lab/Tianyi@main/docs/examples/ltx-distilled.gif" width="384" alt="LTX-2.3 output video of a bear holding a fish"></a>
 
 ### Multi-view 3D
 
@@ -86,7 +84,7 @@ bash tianyi/models/vggt_1b/run.sh \
 
 The plot shows eight cameras estimated by VGGT in an archived CO3D run. [Download the camera parameters](docs/examples/vggt-camera-poses.npz)
 
-<img src="docs/examples/vggt-camera-poses.png" width="390" alt="Eight camera poses estimated by VGGT plotted in 3D">
+<a href="docs/examples/vggt-camera-poses.png"><img src="https://cdn.jsdelivr.net/gh/ACA-Lab/Tianyi@main/docs/examples/vggt-camera-poses.png" width="390" alt="Eight camera poses estimated by VGGT plotted in 3D"></a>
 
 [Image sources and license](docs/examples/README.md)
 
