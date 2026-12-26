@@ -83,3 +83,4 @@
 - [GTA5 Artwork Diffusion](gta5_artwork_diffusion/)
 - [Marvel What If Diffusion](marvel_what_if_diffusion/)
 - [SynthwavePunk v2](synthwave_punk_v2/)
+- [Sammod](sammod/)
