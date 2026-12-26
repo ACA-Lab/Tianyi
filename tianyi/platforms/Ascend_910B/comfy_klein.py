@@ -160,6 +160,7 @@ def main(
     save_node="9",
     copy_input=False,
     setup=None,
+    work_dir=None,
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
     if nodes:
@@ -173,7 +174,7 @@ def main(
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
     models = {}
-    with TemporaryDirectory() as directory, start_generator() as worker:
+    with TemporaryDirectory(dir=work_dir) as directory, start_generator() as worker:
         work = Path(directory)
         prepare_workspace(work, config["models"])
         lookup = configure_nodes(work, config)

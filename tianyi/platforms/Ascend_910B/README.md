@@ -59,6 +59,7 @@
 
 - [Pony Diffusion](pony_diffusion/)
 - [Monetico](monetico/)
+- [BigLoveKlein1 FP8](biglove_klein_1_fp8/)
 - [FALAI FLUX.2-dev Turbo Q8_0](falai_flux2_dev_turbo_q8_0/)
 - [Diffusion Fashion](diffusion_fashion/)
 - [Stable Diffusion Naruto](sd_naruto/)
