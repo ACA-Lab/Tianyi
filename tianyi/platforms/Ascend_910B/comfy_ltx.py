@@ -1,6 +1,7 @@
 """Generate an LTX video with the model's ComfyUI workflow."""
 
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -97,7 +98,9 @@ def resize_image(**inputs):
     return ResizeImageMaskNode.execute(resize_type=options, **inputs)
 
 
-def main(name, *, image_node=None, prompt_node="5", format_prompt=str):
+def main(
+    name, *, image_node=None, prompt_node="5", format_prompt=str, copy_input=False
+):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
@@ -116,9 +119,14 @@ def main(name, *, image_node=None, prompt_node="5", format_prompt=str):
             graph[prompt_node]["inputs"]["text"] = prompt
             graph["12"]["inputs"]["noise_seed"] = request["seed"]
             if image_node:
+                source = Path(request["image"])
                 path = work / "input" / f"input-{index:03d}.png"
-                with Image.open(request["image"]) as source:
-                    source.convert("RGB").save(path)
+                if copy_input:
+                    path = path.with_suffix(source.suffix)
+                    shutil.copyfile(source, path)
+                else:
+                    with Image.open(source) as image:
+                        image.convert("RGB").save(path)
                 graph[image_node]["inputs"]["image"] = path.name
             video = render_frames(
                 graph,

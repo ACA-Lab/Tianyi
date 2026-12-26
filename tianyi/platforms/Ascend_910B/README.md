@@ -533,6 +533,8 @@
 - [LTX-2 Camera Control Static](ltx2_camera_static/)
 - [LTX 2.3 CRT Animation](ltx23_crt_animation/)
 
+- [Lora-Daddy LTX 2.3 Transition](ltx23_lora_daddy_transition/)
+
 ## Wan2.1-Fun
 
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
