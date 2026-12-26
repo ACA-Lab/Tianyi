@@ -22,3 +22,4 @@
 - [mini-mutants](huggingnft_mini_mutants/)
 - [nftrex](huggingnft_nftrex/)
 - [theshiboshis](huggingnft_theshiboshis/)
+- [trippytoadznft](huggingnft_trippytoadznft/)
