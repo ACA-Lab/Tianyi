@@ -376,3 +376,7 @@
 - [Instruction-Tuning SD Cartoonizer](instruct_cartoonizer/)
 - [Radames InstructPix2Pix image-to-image](radames_instruct_pix2pix/)
 - [InstructPix2Pix](instruct_pix2pix/)
+
+## FLUX.1 ComfyUI
+
+- [City96 FLUX.1 Dev Q4_K_S](city96_flux_dev_q4_k_s/)

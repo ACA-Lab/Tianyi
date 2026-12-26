@@ -1,4 +1,4 @@
-"""Run the SD 2.1 ComfyUI graph on one Ascend 910B."""
+"""Run a ComfyUI text-to-image workflow on one Ascend 910B."""
 
 import json
 import sys
@@ -14,14 +14,9 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
 @torch.inference_mode()
-def render(graph, requests, checkpoints):
-    import comfy.options
-
-    comfy.options.enable_args_parsing()
-    import folder_paths
+def render(graph, requests):
     import nodes
 
-    folder_paths.add_model_folder_path("checkpoints", str(checkpoints), is_default=True)
     model, clip, vae = nodes.CheckpointLoaderSimple().load_checkpoint(
         **graph["1"]["inputs"]
     )
@@ -50,7 +45,7 @@ def render(graph, requests, checkpoints):
         image.save(output, compress_level=4)
 
 
-def main(name):
+def main(name, renderer=render):
     requests = text_requests(__doc__)
     use_fp32()
     torch.set_num_threads(4)
@@ -61,4 +56,14 @@ def main(name):
         work = Path(directory)
         prepare_workspace(work, config["models"])
         sys.argv[1:] = ["--disable-api-nodes", *config["server_args"]]
-        render(graph, requests, work / "models/checkpoints")
+        import comfy.options
+
+        comfy.options.enable_args_parsing()
+        import folder_paths
+        import nodes  # noqa: F401
+
+        for folder in (work / "models").iterdir():
+            folder_paths.add_model_folder_path(
+                folder.name, str(folder), is_default=True
+            )
+        renderer(graph, requests)

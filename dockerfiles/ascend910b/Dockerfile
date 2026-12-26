@@ -130,3 +130,9 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && echo '0ab9180469c2e97790e38ff63a97fadf7bdf1d560c6c1c97ea4c4322fcd103cc  /tmp/comfy.tar.gz' | sha256sum -c - \
     && mkdir /opt/comfy018 && tar xzf /tmp/comfy.tar.gz -C /opt/comfy018 --strip-components=1 \
     && rm /tmp/comfy.tar.gz
+
+ARG COMFY_GGUF_REV=6ea2651e7df66d7585f6ffee804b20e92fb38b8a
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/$COMFY_GGUF_REV', '/tmp/gguf.tar.gz')" \
+    && echo '688126d5c2b8c4ff061f56b23c3c6791ac01dc366e98d41ef1aaef374c36f283  /tmp/gguf.tar.gz' | sha256sum -c - \
+    && mkdir /opt/comfy/gguf_nodes && tar xzf /tmp/gguf.tar.gz -C /opt/comfy/gguf_nodes --strip-components=1 \
+    && rm /tmp/gguf.tar.gz
