@@ -597,7 +597,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     wan = model == "wan21_t2v_1_3b"
     framewise_background = (
         wan
-        or model in METRICS
+        or (model in METRICS and model != "wan22_t2v_a14b")
         or model
         in {
             "calcuis_wan21_t2v_q4_k_m",
