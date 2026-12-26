@@ -344,3 +344,4 @@
 - [Qualcomm Real-ESRGAN General x4v3](qai_realesrgan_general_x4v3/)
 - [Qualcomm Real-ESRGAN x4plus](qai_realesrgan_x4plus/)
 - [Swin2SR Classical 2×](swin2sr_classical_x2/)
+- [Swin2SR Lightweight 2×](swin2sr_lightweight_x2/)
