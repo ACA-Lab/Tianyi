@@ -1858,6 +1858,14 @@ GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pokemon_stable_diffusion --full
 ```
 
+[Trainer Sprite Pixel Art](../../tianyi/platforms/MUXI_C500/pokemon_trainer_sprite_pixelart/README.md)
+uses all 553 prompts at 768 × 768 with CPU seeds 42–594. The C500 detector
+uses OpenCLIP ViT-L/14 with GELU for both color categories.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pokemon_trainer_sprite_pixelart --full
+```
+
 [SD PixelArt SpriteSheet Generator](../../tianyi/platforms/MUXI_C500/pixelart_spritesheet_generator/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
