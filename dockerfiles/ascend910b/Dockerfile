@@ -74,3 +74,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/flux \
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/watermark \
         invisible-watermark==0.2.0 PyWavelets==1.6.0
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sdxl030 \
+        accelerate==1.0.1 diffusers==0.30.3 huggingface-hub==0.26.2 \
+        peft==0.13.2 tokenizers==0.20.3 transformers==4.46.3

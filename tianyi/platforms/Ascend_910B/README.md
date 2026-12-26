@@ -212,6 +212,7 @@
 - [DALL-E 3 XL LoRA](dalle_3_xl_lora/)
 - [DALL-E 3 XL v2 LoRA](dalle_3_xl_v2/)
 - [Apple SDXL Base](apple_sdxl_base_cuda/)
+- [BandW Manga](bandw_manga/)
 
 ## CryptoGAN
 
