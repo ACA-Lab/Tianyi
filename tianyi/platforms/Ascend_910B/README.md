@@ -471,3 +471,4 @@
 - [Kontext HiRes](kontext_hires/)
 - [YouTube Thumbnails Kontext LoRA](youtube_thumbnails_kontext_lora/)
 - [Kontext JPEG Compression Fix](kontext_jpeg_compression_fix/)
+- [Kontext Make Person Real](kontext_make_person_real/)
