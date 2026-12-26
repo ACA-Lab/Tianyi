@@ -67,3 +67,4 @@
 - [Protogen Infinity](protogen_infinity/)
 - [Protogen v2.2](protogen_v2_2/)
 - [Protogen x3.4](protogen_x3_4/)
+- [Protogen x5.8](protogen_x5_8/)
