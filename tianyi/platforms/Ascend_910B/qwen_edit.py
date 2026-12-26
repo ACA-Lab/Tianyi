@@ -133,6 +133,21 @@ def rms_norm(layer, hidden_states):
     return output if layer.bias is None else output + layer.bias
 
 
+def run_staged(name, loader, edit, *, image_count=None, eager_rms=True):
+    use_fp32()
+    path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    requests = read_requests(__doc__, image_count=image_count)
+    config = json.loads(path.read_text())
+    with real_rope():
+        pipe = loader(config)
+        if eager_rms:
+            for module in (pipe.vae, pipe.transformer):
+                for layer in module.modules():
+                    if isinstance(layer, RMSNorm):
+                        layer.forward = MethodType(rms_norm, layer)
+        pipe.edit_batch(requests, edit, config["sampling"])
+
+
 def main(
     name,
     edit=edit_contained,
@@ -144,9 +159,6 @@ def main(
     adapter_name=None,
     image_count=None,
 ):
-    use_fp32()
-    config_path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-
     def load_pipeline(config):
         pipeline = StagedEditPipeline if staged else QwenImageEditPlusPipeline
         if base == EDIT:
@@ -166,19 +178,18 @@ def main(
             weights.append(1.0)
         if lightning or "adapter_weight" in config or adapter_name:
             pipe.set_adapters(names, adapter_weights=weights)
-        if eager_rms:
-            for module in (pipe.vae, pipe.transformer):
-                for layer in module.modules():
-                    if isinstance(layer, RMSNorm):
-                        layer.forward = MethodType(rms_norm, layer)
         if not staged:
             pipe.enable_model_cpu_offload(device="npu:0")
         return pipe
 
-    with real_rope():
-        if staged:
-            requests = read_requests(__doc__, image_count=image_count)
-            config = json.loads(config_path.read_text())
-            load_pipeline(config).edit_batch(requests, edit, config["sampling"])
-        else:
+    if staged:
+        run_staged(
+            name, load_pipeline, edit, image_count=image_count, eager_rms=eager_rms
+        )
+    else:
+        use_fp32()
+        config_path = (
+            Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+        )
+        with real_rope():
             run_cli(load_pipeline, edit, config_path, __doc__, image_count=image_count)
