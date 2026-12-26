@@ -655,3 +655,7 @@
 ## Trajectory prediction
 
 - [ZipMo Sparse](zipmo_sparse/)
+
+## Image editing
+
+- [Kandinsky 2.1 image editing](kandinsky_2_1_img2img/)

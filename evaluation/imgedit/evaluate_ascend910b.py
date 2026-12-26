@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "kandinsky_2_1_img2img",
     "alimama_flux_controlnet_inpainting",
     "flux1_fill_dev",
     "qwen_edit_anything_to_real",

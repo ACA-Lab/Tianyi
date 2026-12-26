@@ -14,7 +14,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     prior = KandinskyPriorPipeline.from_pretrained(
         **config["prior"], torch_dtype=torch.float16
     )
@@ -25,7 +25,10 @@ def load_pipeline(config):
         f"prior_{name}": component for name, component in prior.components.items()
     }
     pipe = KandinskyImg2ImgCombinedPipeline(**decoder.components, **prior_components)
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 
