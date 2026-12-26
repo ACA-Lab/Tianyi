@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -10,21 +11,22 @@ import torch
 from fast3r.eval.cam_pose_metric import calculate_auc, camera_to_rel_deg
 
 from evaluation.co3d_pose.data import opencv_extrinsic, scenes
-from tianyi.models.fast3r.infer import load_model, predict_poses
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["fast3r"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    output = parser.parse_args().output_dir
+    args = parser.parse_args()
+    inference = import_module(f"{model_package}.{args.model}.infer")
+    output = args.output_dir
     cameras = output / "cameras"
     cameras.mkdir(parents=True, exist_ok=True)
 
-    model, config = load_model()
+    model, config = inference.load_model()
     results = []
     for name, paths, annotations in scenes(output):
-        poses = predict_poses(model, config, paths)
+        poses = inference.predict_poses(model, config, paths)
         extrinsics = np.broadcast_to(np.eye(4), (len(annotations), 4, 4)).copy()
         extrinsics[:, :3] = np.stack([opencv_extrinsic(ann) for ann in annotations])
         target = np.linalg.inv(extrinsics).astype(np.float32)

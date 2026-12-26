@@ -514,3 +514,14 @@ RUN . /opt/tianyi/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/monst3r-inference-imports.patch \
     && rm /tmp/monst3r-inference-imports.patch \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"
+
+ARG FAST3R_REVISION=33104d4b5b8df43795ecded236194958bbdac572
+COPY fast3r-inference.patch fast3r-camera.py /tmp/
+RUN root=/opt/tianyi/fast3r && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/fast3r/tar.gz/$FAST3R_REVISION', '/tmp/fa.tgz')" \
+    && tar -xzf /tmp/fa.tgz -C "$root" --strip-components=1 --wildcards '*/fast3r' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast3r-inference.patch \
+    && python /tmp/fast3r-camera.py "$root" \
+    && rm /tmp/fast3r-inference.patch /tmp/fast3r-camera.py \
+    && rm /tmp/fa.tgz \
+    && sed -i 's/torch\.autocast("cuda"/torch.autocast("npu"/g' "$root/fast3r/croco/models/blocks.py" "$root/fast3r/models/components/llama.py"
