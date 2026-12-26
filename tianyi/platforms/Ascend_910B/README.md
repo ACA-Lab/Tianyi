@@ -128,3 +128,4 @@
 - [Counterfeit v3.0](counterfeit_v3_0/)
 - [DateMix on A100](datemix/)
 - [OctaFuzz](octafuzz/)
+- [TriPhaze C](triphaze_c/)
