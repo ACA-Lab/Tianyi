@@ -10,10 +10,10 @@ from PIL import Image
 from transformers import Swin2SRForImageSuperResolution, Swin2SRImageProcessor
 
 
-def load(config):
+def load(config, *, device="cuda"):
     weights = snapshot_download(**json.loads(config.read_text())["checkpoint"])
     processor = Swin2SRImageProcessor.from_pretrained(weights)
-    model = Swin2SRForImageSuperResolution.from_pretrained(weights).eval().to("cuda")
+    model = Swin2SRForImageSuperResolution.from_pretrained(weights).eval().to(device)
     return processor, model
 
 
