@@ -539,6 +539,7 @@
 - [LTX-2.3 22B Distilled NVFP4](ltx23_distilled_nvfp4/)
 
 - [Scrappy-Doo LTX-2.3 Pixar Toon](scrappy_pixar_toon/)
+- [LTX 2.3 VR-Outpaint IC-LoRA](ltx23_vr_outpaint/)
 
 ## Wan2.1-Fun
 

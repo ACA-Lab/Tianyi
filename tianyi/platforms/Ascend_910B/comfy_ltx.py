@@ -88,6 +88,17 @@ def video_nodes(work, config):
     return resolve
 
 
+def restoration_decode(samples, vae):
+    from comfy import model_management
+    from nodes import VAEDecodeTiled
+
+    model_management.unload_all_models()
+    model_management.soft_empty_cache()
+    return VAEDecodeTiled().decode(
+        vae, samples, tile_size=256, overlap=64, temporal_size=128, temporal_overlap=8
+    )
+
+
 def resize_image(**inputs):
     from comfy_extras.nodes_post_processing import ResizeImageMaskNode
 
@@ -134,7 +145,10 @@ def main(
                 models,
                 save_node="21",
                 output_field="video",
-                handlers={"ResizeImageMaskNode": resize_image},
+                handlers={
+                    "ResizeImageMaskNode": resize_image,
+                    "LTXRestorationGPUDecode": restoration_decode,
+                },
             )
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
