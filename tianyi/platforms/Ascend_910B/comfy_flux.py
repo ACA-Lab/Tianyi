@@ -1,5 +1,7 @@
 """Generate FLUX images with the ComfyUI KSampler workflow."""
 
+import sys
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,6 +11,29 @@ from PIL import Image
 
 from tianyi.platforms.Ascend_910B.comfy_sd import main as run_workflow
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
+
+
+def configure_comfy():
+    with patch.object(sys, "argv", [sys.argv[0], "--disable-api-nodes"]):
+        import comfy.options
+
+        comfy.options.enable_args_parsing()
+        import nodes  # noqa: F401
+
+
+@contextmanager
+def sampler_noise():
+    import comfy.sample
+
+    def prepare_noise(samples, seed, noise_inds=None):
+        torch.manual_seed(seed)
+        return cpu_noise(worker, seed, samples.shape, torch.float32).to(samples.dtype)
+
+    with (
+        start_generator() as worker,
+        patch.object(comfy.sample, "prepare_noise", prepare_noise),
+    ):
+        yield
 
 
 def load_gguf(graph):
@@ -38,7 +63,6 @@ def load_gguf(graph):
 
 @torch.inference_mode()
 def render(graph, requests, loader):
-    import comfy.sample
     import nodes
     from comfy_extras.nodes_flux import FluxGuidance
     from comfy_extras.nodes_model_advanced import ModelSamplingFlux
@@ -64,14 +88,7 @@ def render(graph, requests, loader):
     }
     encoder = nodes.CLIPTextEncode()
 
-    def prepare_noise(samples, seed, noise_inds=None):
-        torch.manual_seed(seed)
-        return cpu_noise(worker, seed, samples.shape, torch.float32).to(samples.dtype)
-
-    with (
-        start_generator() as worker,
-        patch.object(comfy.sample, "prepare_noise", prepare_noise),
-    ):
+    with sampler_noise():
         for request in requests:
             text = encoder.encode(clip, request["prompt"])[0]
             positive = FluxGuidance.execute(text, guidance)[0]

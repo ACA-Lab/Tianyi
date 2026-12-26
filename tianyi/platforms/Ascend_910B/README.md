@@ -469,6 +469,7 @@
 
 ## FLUX.1 Kontext
 
+- [FLUX.1 Kontext Dev FP8](flux1_kontext_dev_fp8/)
 - [Glass Prism Kontext LoRA](glass_prism_kontext_lora/)
 - [Plushie Kontext LoRA](plushie_kontext_lora/)
 - [Wojak Kontext LoRA](wojak_kontext_lora/)

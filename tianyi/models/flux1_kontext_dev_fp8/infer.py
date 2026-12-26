@@ -16,13 +16,13 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
+CONFIG = Path(__file__).with_name("config.json")
 
-def load_pipeline(config):
+
+def load_pipeline(config, *, load_model=comfy.sd.load_diffusion_model):
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["base"])
-    model = comfy.sd.load_diffusion_model(
-        checkpoint, model_options={"dtype": torch.float8_e4m3fn}
-    )
+    model = load_model(checkpoint, model_options={"dtype": torch.float8_e4m3fn})
     clip_state = comfy.utils.load_torch_file(
         str(base / "text_encoder/model.safetensors"), safe_load=True
     )
@@ -73,4 +73,4 @@ def edit(pipeline, request, sampling):
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
+    run_cli(load_pipeline, edit, CONFIG, __doc__)
