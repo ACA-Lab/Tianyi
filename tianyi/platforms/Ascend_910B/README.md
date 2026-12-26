@@ -529,3 +529,4 @@
 ## Projected GAN
 
 - [Projected GAN Abstract Expressionism](projected_gan_abstract_expressionism/)
+- [Projected GAN Pop Art](projected_gan_popart/)
