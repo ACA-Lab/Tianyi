@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "eimis_anime_diffusion_img2img",
     "lcm_lora_sd15",
     "controlnet_sd15_tile",
     "controlnet_sd15_inpaint",
