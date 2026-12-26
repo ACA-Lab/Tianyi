@@ -11,7 +11,7 @@ from PIL import Image
 
 
 @torch.inference_mode()
-def run_cli(config_path, *, device="cuda", draw=None, freeze_weights=False):
+def run_cli(config_path, *, device="cuda", draw=None, prepare=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -25,11 +25,8 @@ def run_cli(config_path, *, device="cuda", draw=None, freeze_weights=False):
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(state)
     model.eval()
-    if freeze_weights:
-        # In evaluation mode the spectral norm uses fixed singular vectors.
-        for layer in model.modules():
-            if hasattr(layer, "weight_orig"):
-                torch.nn.utils.remove_spectral_norm(layer)
+    if prepare:
+        prepare(model)
     model.to(device)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
