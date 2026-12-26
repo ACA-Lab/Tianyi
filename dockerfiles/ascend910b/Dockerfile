@@ -407,3 +407,14 @@ RUN source_file=/opt/comfy/comfy_kitchen/backends/eager/quantization.py \
     && grep -q 'return sign.to(output_type)' "$source_file" \
     && sed 's/return sign.to(output_type)/return sign.cpu().to(output_type).view(torch.uint8).to(sign.device).view(output_type)/' \
         "$source_file" > /opt/comfy/ltx_video/quantization.py
+
+COPY meissonic.env /tmp/
+RUN . /tmp/meissonic.env \
+    && package=/opt/sd1/tianyi_meissonic \
+    && mkdir -p "$package" && touch "$package/__init__.py" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/viiika/Meissonic/tar.gz/$MEISSONIC_REVISION', '/tmp/meissonic.tgz')" \
+    && tar xzf /tmp/meissonic.tgz -C "$package" --strip-components=2 --wildcards '*/src/pipeline.py' '*/src/scheduler.py' '*/src/transformer.py' \
+    && tar xOzf /tmp/meissonic.tgz "Meissonic-$MEISSONIC_REVISION/LICENSE" > "$package/LICENSE" \
+    && sed -i -e 's/^from src\.scheduler import/from .scheduler import/' -e 's/^from src\.transformer import/from .transformer import/' "$package/pipeline.py" \
+    && sed -i -e 's/torch.zeros_like(t, device=device).uniform_(0, 1, generator=generator)/sampler.uniform(t, generator)/' -e 's/torch.multinomial(probs_/sampler.multinomial(probs_/' "$package/scheduler.py" \
+    && rm /tmp/meissonic.tgz /tmp/meissonic.env

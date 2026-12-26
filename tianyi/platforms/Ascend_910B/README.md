@@ -58,6 +58,7 @@
 ## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [Monetico](monetico/)
 - [Diffusion Fashion](diffusion_fashion/)
 - [Stable Diffusion Naruto](sd_naruto/)
 - [BK-SDM-Tiny](bk_sdm_tiny/)
