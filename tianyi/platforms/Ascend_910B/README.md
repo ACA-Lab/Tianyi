@@ -362,3 +362,4 @@
 ## CartoonGAN
 
 - [AnimeBackgroundGAN Miyazaki](anime_background_gan_miyazaki/)
+- [AnimeBackgroundGAN Shinkai](anime_background_gan_shinkai/)
