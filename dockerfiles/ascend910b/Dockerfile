@@ -307,3 +307,13 @@ RUN . /tmp/model-sources.env \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         addict==2.4.0 h5py==3.14.0 omegaconf==2.3.1 opencv-python-headless==5.0.0.93 timm==1.0.22 \
     && rm /tmp/da3.tgz /tmp/da3-depth-imports.patch
+
+ARG TRIPOSR_REVISION=107cefdc244c39106fa830359024f6a2f1c78871
+COPY triposr-inference.patch /tmp/
+RUN root=/opt/tianyi/triposr \
+    && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/$TRIPOSR_REVISION', '/tmp/tsr.tgz')" \
+    && tar -xzf /tmp/tsr.tgz -C "$root" --strip-components=1 --wildcards '*/tsr' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/triposr-inference.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" trimesh==4.5.3 \
+    && rm /tmp/triposr-inference.patch /tmp/tsr.tgz

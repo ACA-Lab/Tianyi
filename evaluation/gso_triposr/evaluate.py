@@ -57,14 +57,22 @@ def prepare(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/gso_triposr"))
-    output = parser.parse_args().output_dir
+    parser.add_argument("--platform", choices=("a100", "ascend910b"), default="a100")
+    args = parser.parse_args()
+    output = args.output_dir
+    device = "cuda:0"
+    if args.platform == "ascend910b":
+        from tianyi.platforms.Ascend_910B.device import use_fp32
+
+        use_fp32()
+        device = "npu:0"
     fixtures = list(prepare(output))
-    model = load_model()
+    model = load_model(device=device)
     scores = []
     for row, directory in fixtures:
         mesh = directory / "mesh.obj"
         with Image.open(directory / "input.png") as image:
-            export_mesh(model, image, mesh, row["seed"])
+            export_mesh(model, image, mesh, row["seed"], device=device)
         result = {"object_key": row["object_key"], "seed": row["seed"]}
         if "gt_transform" in row:
             result.update(
