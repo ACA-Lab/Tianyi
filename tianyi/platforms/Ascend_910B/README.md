@@ -644,6 +644,7 @@
 
 ## Image restoration
 
+- [MAXIM SIDD](maxim_s3_sidd/)
 - [MAXIM GoPro](maxim_s3_gopro/)
 - [MIRNet](keras_mirnet/)
 - [Zero-DCE](keras_zero_dce/)
