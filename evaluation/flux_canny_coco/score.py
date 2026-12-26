@@ -46,7 +46,7 @@ def score(control, image):
     return tolerant_f1(reference, prediction, np.ones((7, 7), dtype=np.uint8))
 
 
-def main():
+def main(loader=None):
     from tianyi.models.flux_control import generate, load_pipeline
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -60,7 +60,7 @@ def main():
         .joinpath("tianyi/models/flux_1_canny_dev/config.json")
         .read_text()
     )
-    pipe = load_pipeline(config)
+    pipe = (loader or load_pipeline)(config)
     conditions = output / "conditions"
     conditions.mkdir(parents=True, exist_ok=True)
     rows = []
