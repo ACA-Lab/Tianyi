@@ -137,3 +137,4 @@
 ## DDPM
 
 - [ffxxxx/sd-class-butterflies-32](ffxxxx_butterflies_32/)
+- [herooooooooo/sd-class-butterflies-32](herooooooooo_butterflies_32/)
