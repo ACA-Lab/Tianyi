@@ -171,6 +171,7 @@
 - [DreamBooth Avatar](dreambooth_avatar/)
 - [Mitsua Diffusion CC0](mitsua_diffusion_cc0/)
 - [Mitsua Diffusion One](mitsua_diffusion_one/)
+- [MyneFactory Base](mf_base/)
 
 ## FLUX.1 LoRAs
 
