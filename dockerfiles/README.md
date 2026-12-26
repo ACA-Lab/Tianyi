@@ -18,3 +18,14 @@ On Linux, set `TIANYI_DOCKER_NETWORK=host` for a run that needs to reach a proxy
 ## MetaX C500
 
 Follow the [C500 setup](../tianyi/platforms/MUXI_C500/README.md#setup) to build the [shared image](Dockerfile_MUXIC500) and select a GPU. [Isotropic3D](../tianyi/platforms/MUXI_C500/isotropic3d/README.md#inference) uses a separate image.
+
+## Ascend 910B
+
+Use an x86-64 host with Docker, Python 3, the Ascend driver and CANN 9.1.0 under `/usr/local/Ascend`. Build the [shared image](ascend910b/Dockerfile) once from the repository root.
+
+```sh
+docker build -t tianyi:ascend910b dockerfiles/ascend910b
+mkdir -p outputs
+```
+
+The launcher uses NPU 0 by default. Set `NPU_ID` to select another device. It mounts `outputs/` at `/outputs` and reuses the host's Hugging Face and PyTorch caches. Set `HF_HOME` and `TORCH_HOME` to change their locations.

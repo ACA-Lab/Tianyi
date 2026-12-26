@@ -146,7 +146,7 @@ The [A100 catalog](docs/a100/model-catalog.csv) links each archived result to th
 | NVIDIA A100 | [Docker images](dockerfiles/README.md) · [Runtime inventory](docs/a100/models.csv) |
 | MetaX C500 | [Setup and model launchers](tianyi/platforms/MUXI_C500/README.md) |
 | Cambricon MLU590 | [MLU_590 branch](https://github.com/ACA-Lab/Tianyi/tree/MLU_590) |
-| Ascend 910B | [Build the image and run SD VAE FT-MSE on DIV2K](tianyi/platforms/Ascend_910B/sd_vae_ft_mse/README.md) |
+| Ascend 910B | [Docker setup](dockerfiles/README.md#ascend-910b) · [SD VAE FT-MSE](tianyi/platforms/Ascend_910B/sd_vae_ft_mse/README.md) |
 
 ## Contributing
 
