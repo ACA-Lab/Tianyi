@@ -233,3 +233,11 @@ RUN cd /opt/seg-room \
     && sed -i 's/torch\.cuda\.empty_cache/torch.npu.empty_cache/' helpers.py stable_diffusion_controlnet_inpaint_img2img.py
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/pixart \
         beautifulsoup4==4.12.3 ftfy==6.3.1 wcwidth==0.2.13
+COPY drawatoon.env /tmp/
+RUN . /tmp/drawatoon.env \
+    && cd /opt/pixart \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://huggingface.co/fumeisama/drawatoon-v1/resolve/$DRAWATOON_REVISION/transformer/pixart_transformer_modified.py', 'drawatoon_transformer.py')" \
+    && echo 'f5843809341c9058d2e87b7fa1326f66ca235f31f56e91bf27b06a04b9e471a8  drawatoon_transformer.py' | sha256sum -c - \
+    && echo 'from drawatoon_transformer import PixArtTransformer2DModel' > pixart_transformer_modified.py \
+    && cp /usr/share/common-licenses/Apache-2.0 LICENSE.drawatoon \
+    && rm /tmp/drawatoon.env
