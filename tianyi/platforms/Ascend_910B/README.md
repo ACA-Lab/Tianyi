@@ -638,6 +638,7 @@
 
 ## FLUX.1 inpainting
 
+- [OneReward](onereward/)
 - [Alimama FLUX ControlNet Inpainting](alimama_flux_controlnet_inpainting/)
 - [FLUX.1 Fill Dev](flux1_fill_dev/)
 

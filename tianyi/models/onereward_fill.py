@@ -9,7 +9,7 @@ from PIL import Image
 from src.pipeline_flux_fill_with_cfg import FluxFillCFGPipeline
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -42,7 +42,10 @@ def load_pipeline(config):
     pipe = FluxFillCFGPipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16
     )
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 

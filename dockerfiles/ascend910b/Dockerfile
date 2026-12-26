@@ -441,3 +441,10 @@ RUN root=/opt/tianyi/ipadapter-instruct && mkdir -p "$root" \
 
 RUN python -m pip install --no-cache-dir --target /opt/maxim \
     tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 numpy==1.26.4
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/onereward && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/bytedance/OneReward/tar.gz/$ONEREWARD_REV', '/tmp/one.tgz')" \
+    && tar xzf /tmp/one.tgz -C "$root" --strip-components=1 "OneReward-$ONEREWARD_REV/src/pipeline_flux_fill_with_cfg.py" "OneReward-$ONEREWARD_REV/LICENSE" \
+    && rm /tmp/one.tgz /tmp/model-sources.env
