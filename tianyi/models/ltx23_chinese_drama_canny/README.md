@@ -1,7 +1,9 @@
 # LTX-2.3 Chinese Drama Canny
 
+Example input · [89 edge maps](guides/)
+
 ```sh
-tianyi/models/ltx23_chinese_drama_canny/run.sh --guides guides/ \
+tianyi/models/ltx23_chinese_drama_canny/run.sh --guides /workspace/tianyi/models/ltx23_chinese_drama_canny/guides \
   --prompt "A man walks along a stone courtyard in natural light." \
   --output /outputs/drama.mp4
 ```

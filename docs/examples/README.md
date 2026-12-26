@@ -13,10 +13,11 @@
 - The reduced, blurred and noisy bench images provide inputs for super-resolution, deblurring and denoising. `castle-mask.png` marks the editable region of the included castle image.
 - The four mug images are synthetic views of one object with a transparent background. The normal map encodes camera-space directions. The instance map labels the mug as 1 and the background as 0.
 
-Model guides keep their example inputs beside the README and pass them to the inference CLI from `/workspace/tianyi/models/<model>/`. The Quick Start uses this shared set. Follow each evaluation guide to obtain its benchmark fixtures.
+The A100, C500 and MLU590 guides link to the same files in `tianyi/models/<model>/`. Run the commands from the repository root. The launchers mount the checkout at `/workspace`, so you can use the bundled inputs directly. For benchmark scores, follow the dataset instructions in the evaluation guide.
 
 Some model guides include small derived or synthetic inputs for their inference examples. Edge and inpainting inputs come from the included bench image. Relighting uses the synthetic mug composited into the VGGT kitchen view. The QR code encodes `https://example.org/tianyi/qr-demo`. The digit, glyph and standing pose were drawn for these examples.
 
+- The layout, lighting, clothing and line drawings are synthetic inputs. LTX-2 Depth Control uses 33 depth maps of a moving ball. LTX-2.3 Chinese Drama Canny uses 89 edge maps of a person walking past a courtyard.
 - The full-length samples use NASA Johnson Space Center photographs [S63-01755](https://images.nasa.gov/details/S63-01755) and [JSC2000-02899](https://images.nasa.gov/details-JSC2000-02899). The images are resized. The portrait and full-length motion clips use crops from a still photograph.
 - The English and Mandarin recordings are from [Google FLEURS](https://huggingface.co/datasets/google/fleurs) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), validation IDs 1548 (`en_us`) and 1579 (`cmn_hans_cn`). The examples use the first five or seven seconds of each recording, respectively, as 16 kHz mono audio.
 - The synthetic examples include illustrated scenes, moving masks, pose and landmark sequences, matched RGB and depth, a cube with corresponding camera matrices, and simulated medical images. The additional MV-DUSt3R kitchen images come from the [VGGT examples](https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce/examples/kitchen/images) and were resized and re-encoded.

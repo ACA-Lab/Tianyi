@@ -4,10 +4,12 @@
 
 ## Inference
 
-Place a photo in `outputs/reference.jpg`. The launcher downloads SDXL, Control-LoRA and [DPT Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas) from Hugging Face. ComfyUI writes a 1024 × 1024 image.
+The launcher downloads SDXL, Control-LoRA and [DPT Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas) from Hugging Face. ComfyUI writes a 1024 × 1024 image.
+
+Example input · [bench.jpg](bench.jpg)
 
 ```sh
-bash tianyi/models/control_lora_depth_128_sdxl/run.sh --image /outputs/reference.jpg \
+bash tianyi/models/control_lora_depth_128_sdxl/run.sh --image /workspace/tianyi/models/control_lora_depth_128_sdxl/bench.jpg \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 

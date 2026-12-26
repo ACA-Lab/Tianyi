@@ -10,6 +10,8 @@ Accept the [FLUX.1 Fill dev license](https://huggingface.co/black-forest-labs/FL
 and set `HF_TOKEN`. The launcher uses the [author's low-memory pipeline](https://github.com/AMAP-ML/FluxText/tree/d406544eed05a4a705693ff8e50b02382879fc79)
 in BF16 with 28 steps and guidance 3.5.
 
+Example inputs · [report-glyph.png](report-glyph.png) · [report-mask.png](report-mask.png) · [report-canvas.png](report-canvas.png)
+
 ```bash
 bash tianyi/models/flux_text/run.sh \
     --image /workspace/tianyi/models/flux_text/report-glyph.png /workspace/tianyi/models/flux_text/report-mask.png /workspace/tianyi/models/flux_text/report-canvas.png \

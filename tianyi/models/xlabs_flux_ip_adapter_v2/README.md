@@ -1,6 +1,6 @@
 # XLabs FLUX IP-Adapter v2
 
-Generate an image on one A100 using a reference photograph and a text prompt. Place the input image under the checkout's `outputs` directory.
+Generate an image on one A100 using a reference photograph and a text prompt.
 
 Example input · [bench.jpg](bench.jpg)
 

@@ -13,9 +13,6 @@ bash tianyi/models/ltx23_ingredients/run.sh \
     --seed 1107 --output /outputs/ingredients.mp4
 ```
 
-Put local inputs in the repository's `outputs/` directory to use the
-`/outputs` paths above.
-
 ```bash
 python3 -m evaluation.ltx_ingredients.evaluate
 ```

@@ -1,6 +1,6 @@
 # SDXL T2I-Adapter MiDaS Depth
 
-Generate a 1024 × 1024 image from a prompt and a reference image on one A100. Place the reference under the checkout's `outputs` directory.
+Generate a 1024 × 1024 image from a prompt and a reference image on one A100.
 
 Example input · [bench.jpg](bench.jpg)
 

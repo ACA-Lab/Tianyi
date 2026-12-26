@@ -1,6 +1,6 @@
 # XLabs FLUX ControlNet Depth v3
 
-Generate an image from a photograph and a prompt on one A100. Place the input photograph under the checkout's `outputs` directory.
+Generate an image from a photograph and a prompt on one A100.
 
 Example input · [bench.jpg](bench.jpg)
 

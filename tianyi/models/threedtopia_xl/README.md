@@ -2,13 +2,13 @@
 
 Reconstruct a textured GLB from the author's example cup on one A100:
 
-Example input · [mug.png](mug.png)
-
 ```sh
 bash tianyi/models/threedtopia_xl/run.sh
 ```
 
-The mesh is written to `outputs/threedtopia_xl/cup.glb`. To supply an image, place it in `outputs/` and pass its container path. An RGBA cutout preserves the supplied foreground. A fully opaque image uses the same full-frame treatment as the GSO evaluation.
+The mesh is written to `outputs/threedtopia_xl/cup.glb`. Try the bundled mug below. An RGBA cutout preserves the supplied foreground. A fully opaque image uses the same full-frame treatment as the GSO evaluation.
+
+Example input · [mug.png](mug.png)
 
 ```sh
 bash tianyi/models/threedtopia_xl/run.sh --image /workspace/tianyi/models/threedtopia_xl/mug.png --seed 42 --output /outputs/threedtopia_xl/item.glb

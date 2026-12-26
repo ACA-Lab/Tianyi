@@ -2,6 +2,17 @@
 
 M002305 uses the Krea 2 Turbo checkpoint, the author's outpaint LoRA at scale 1 and its pinned Apache-2.0 community pipeline. Access to the base model requires accepting the Krea 2 license. [Adapter and pipeline](https://huggingface.co/yijunwang2/krea2-outpaint/tree/89693244a3d284d98083bd03c648e7b141298a65) · [Base model](https://huggingface.co/krea/Krea-2-Turbo/tree/98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7)
 
+Example input · [kitchen-00.jpg](kitchen-00.jpg)
+
+```sh
+bash tianyi/models/krea2_outpaint/run.sh \
+  --image /workspace/tianyi/models/krea2_outpaint/kitchen-00.jpg \
+  --prompt 'Extend the kitchen to either side.' \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
 ```sh
 python3 evaluation/imgedit/evaluate.py --model krea2_outpaint
 ```

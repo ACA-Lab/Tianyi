@@ -7,11 +7,13 @@ The launcher downloads all three checkpoints from Hugging Face.
 
 ## Inference
 
-Save a photo as `outputs/reference.jpg`. SDXL runs in FP16 at 1024 × 1024
+SDXL runs in FP16 at 1024 × 1024
 with 20 steps, guidance 5 and adapter strength 0.8.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```bash
-bash tianyi/models/t2i_adapter_pidinet_sdxl/run.sh --image /outputs/reference.jpg \
+bash tianyi/models/t2i_adapter_pidinet_sdxl/run.sh --image /workspace/tianyi/models/t2i_adapter_pidinet_sdxl/bench.jpg \
     --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
 ```
 

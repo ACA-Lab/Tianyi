@@ -1,6 +1,6 @@
 # Wan 2.2 Bernini FP8
 
-Place a conditioning image in `outputs/` and generate a 17-frame video. The A100 run exposed two 40 GB GPUs. The launcher defaults to devices 0 and 1.
+Generate a 17-frame video.The A100 run exposed two 40 GB GPUs. The launcher defaults to devices 0 and 1.
 
 Example input · [bear.jpg](bear.jpg)
 

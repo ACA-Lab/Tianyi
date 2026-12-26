@@ -4,6 +4,17 @@ M001181 runs Stable Diffusion 1.5 with a dedicated ControlNet, the EMA checkpoin
 
 Depth Anything V2 Large predicts relative depth on each original photo. Percentile-clipped 512 × 512 grayscale conditions guide generation. The scorer resizes the original, unquantized source and output depth maps directly to 128 × 128, then averages their per-image Spearman correlations. This evaluates relative depth agreement without ground-truth distances. The estimator weights are licensed CC BY-NC 4.0. [Depth Anything V2 Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf/tree/7581137eff8d4e94f6e796d3baea0e9fa79b22d2)
 
+Example input · [room-depth-control.png](room-depth-control.png)
+
+```sh
+bash tianyi/models/sd_controlnet_depth_coco25/run.sh \
+  --image /workspace/tianyi/models/sd_controlnet_depth_coco25/room-depth-control.png \
+  --prompt 'A sunlit room with oak floors.' \
+  --seed 42 --output /outputs/result.png
+```
+
+## Evaluation
+
 ```sh
 python3 evaluation/coco_control/evaluate.py --model sd_controlnet_depth_coco25
 ```

@@ -6,9 +6,11 @@
 
 The VAE and sampler use consecutive noise draws from the same seed. The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the two conditioning models from Hugging Face.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```sh
 bash tianyi/models/jasper_flux_controlnet_depth/run.sh \
-  --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+  --image /workspace/tianyi/models/jasper_flux_controlnet_depth/bench.jpg --prompt 'a photo of a bench' \
   --seed 42 --output /outputs/bench.png
 ```
 

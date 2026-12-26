@@ -1,6 +1,6 @@
 # Xinsir SDXL Tile ControlNet
 
-Generate a 1024 × 1024 image from a prompt and reference image on one A100. Place the input image under the checkout's `outputs` directory.
+Generate a 1024 × 1024 image from a prompt and reference image on one A100.
 
 Example input · [bench.jpg](bench.jpg)
 

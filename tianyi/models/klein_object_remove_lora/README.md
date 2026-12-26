@@ -4,13 +4,17 @@ The LoRA removes a highlighted object and fills its place using the surrounding 
 
 ## Inference
 
+Example input · [marked-sign.png](marked-sign.png)
+
 ```sh
 bash tianyi/models/klein_object_remove_lora/run.sh \
-    --image /outputs/marked.png --prompt 'Remove the marked sign.' \
+    --image /workspace/tianyi/models/klein_object_remove_lora/marked-sign.png --prompt 'Remove the marked sign.' \
     --seed 42 --output /outputs/edited.png
 ```
 
 ## ImgEdit
+
+## Evaluation
 
 ```sh
 python3 evaluation/imgedit/evaluate.py --model klein_object_remove_lora

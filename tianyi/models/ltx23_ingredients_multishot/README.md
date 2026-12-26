@@ -12,8 +12,6 @@ bash tianyi/models/ltx23_ingredients_multishot/run.sh \
     --seed 1154 --output /outputs/multishot.mp4
 ```
 
-Put the reference sheet in the repository's `outputs/` directory.
-
 ```bash
 python3 -m evaluation.ltx_ingredients.evaluate --variant multishot
 ```

@@ -6,6 +6,8 @@
 
 The launcher downloads FLUX.1-dev from ModelScope and the ControlNet and MiDaS weights from Hugging Face.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```sh
 bash tianyi/models/shakker_flux_controlnet_depth/run.sh --image /workspace/tianyi/models/shakker_flux_controlnet_depth/bench.jpg \
     --prompt 'a photo of a bench' --seed 42 --output /outputs/shakker_flux_controlnet_depth/bench.png

@@ -2,7 +2,7 @@
 
 This image-to-video adapter combines the LTX 2.3 22B development model with a distilled LoRA at strength 0.5 and the Audio Reactive LoRA at strength 2.0. It uses a single A100, eight Euler ancestral CFG++ steps, CFG 4, and the frozen sigma schedule to generate 241 frames at 576 × 320 and 24 fps. The conditioning waveform is also muxed into the output. [Author model card](https://huggingface.co/100percentrobot/LTX-2.3-Audio-Reactive-LORA/blob/e4d82b5cdb4d59f4de70698aaf53424d186c9b04/README.md)
 
-Run from the repository root. Place the conditioning image in `outputs/`, which the launcher mounts at `/outputs`. The first run retrieves four frozen weight files from Hugging Face, approximately 64 GB in total.
+Run from the repository root. The first run retrieves four frozen weight files from Hugging Face, approximately 64 GB in total.
 
 Example input · [bear.jpg](bear.jpg)
 

@@ -1,6 +1,6 @@
 # LTX-2 Inflate It
 
-Place the conditioning image in `outputs/` and generate a clip on one A100.
+Generate a clip on one A100.
 
 Example input · [bear.jpg](bear.jpg)
 

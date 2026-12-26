@@ -6,9 +6,11 @@
 
 The first run downloads the Q6_K checkpoint, UMT5 encoder and Wan VAE from the [pinned repositories](../phantom_wan14b_fusionx_q6_k/config.json). This preset disables TF32 in the ComfyUI process. The original A100 entry keeps its default precision.
 
+Example input · [bear.jpg](bear.jpg)
+
 ```bash
 bash tianyi/models/phantom_wan14b_fusionx_q6_k_fp32_conv/run.sh \
-  --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
+  --image /workspace/tianyi/models/phantom_wan14b_fusionx_q6_k_fp32_conv/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/phantom.mp4
 ```
 

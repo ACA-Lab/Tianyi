@@ -4,8 +4,6 @@ AniDoc animates a reference drawing from a driving clip. This entry uses the aut
 
 ## Inference
 
-Place a reference image and an MP4 clip under `outputs/`.
-
 Example inputs · [avatar.png](avatar.png) · [avatar-line-motion.mp4](avatar-line-motion.mp4)
 
 ```bash

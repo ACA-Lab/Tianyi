@@ -4,11 +4,13 @@
 
 ## Inference
 
-Place the photo at `outputs/reference.jpg`. The first run downloads the adapter and CLIP vision encoder from Hugging Face and the [FLUX weights](../xlabs_controlnet/base.json) from ModelScope.
+The first run downloads the adapter and CLIP vision encoder from Hugging Face and the [FLUX weights](../xlabs_controlnet/base.json) from ModelScope.
+
+Example input · [bench.jpg](bench.jpg)
 
 ```sh
 bash tianyi/models/xlabs_flux_ip_adapter/run.sh \
-    --image /outputs/reference.jpg --prompt 'a photo of a bench' \
+    --image /workspace/tianyi/models/xlabs_flux_ip_adapter/bench.jpg --prompt 'a photo of a bench' \
     --seed 42 --output /outputs/xlabs_flux_ip_adapter/bench.png
 ```
 

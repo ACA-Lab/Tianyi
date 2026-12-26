@@ -8,11 +8,12 @@ from Hugging Face.
 
 ## Inference
 
-Save the reference as `outputs/reference.jpg` and run from the repository root.
 The FP32 pipeline uses 30 Euler steps at 1152 × 768, guidance 3 and adapter scale 1.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```bash
-bash tianyi/models/ip_composition_adapter_sdxl/run.sh --image /outputs/reference.jpg \
+bash tianyi/models/ip_composition_adapter_sdxl/run.sh --image /workspace/tianyi/models/ip_composition_adapter_sdxl/bench.jpg \
     --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 

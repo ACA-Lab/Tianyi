@@ -2,6 +2,17 @@
 
 M000140 uses the ThisPerson LoRA at weight 0.8 with Qwen Image Edit 2509 in BF16 on one A100. Each source is converted to RGB and resized to 512 × 512 with Pillow. The pipeline uses sequential CPU offload, 12 steps, true CFG 4 and a single space for the negative prompt. [Adapter](https://huggingface.co/AmirKerr/ThisPerson/tree/dcc50b7687ff3a2b967ad50348e4779f9f0dfc8a) · [Base](https://huggingface.co/Qwen/Qwen-Image-Edit-2509/tree/d3968ef930e841f4c73640fb8afa3b306a78167e)
 
+Example input · [portrait.jpg](portrait.jpg)
+
+```sh
+bash tianyi/models/qwen_edit_thisperson/run.sh \
+  --image /workspace/tianyi/models/qwen_edit_thisperson/portrait.jpg \
+  --prompt 'Change the background to a garden.' \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
 ```bash
 python3 evaluation/imgedit/evaluate.py --model qwen_edit_thisperson
 ```

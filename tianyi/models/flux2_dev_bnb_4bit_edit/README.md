@@ -2,6 +2,17 @@
 
 M000502 loads the prequantized FLUX.2 dev checkpoint with BF16 computation and model CPU offload. The single-image reference retains its RGB dimensions. Sampling requests 1024 × 1024 outputs, 50 steps, guidance 4 and CPU seeds 42–91. [Model](https://huggingface.co/diffusers/FLUX.2-dev-bnb-4bit/tree/c30ad107542e63f222f864a8de510204394fb18a)
 
+Example input · [castle.jpg](castle.jpg)
+
+```sh
+bash tianyi/models/flux2_dev_bnb_4bit_edit/run.sh \
+  --image /workspace/tianyi/models/flux2_dev_bnb_4bit_edit/castle.jpg \
+  --prompt 'Turn the castle into a watercolor painting.' \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
 ```sh
 python3 evaluation/imgedit/evaluate.py --model flux2_dev_bnb_4bit_edit
 ```

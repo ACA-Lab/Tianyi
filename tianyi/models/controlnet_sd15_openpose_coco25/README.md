@@ -4,6 +4,17 @@ M001174 uses the SD 1.5 EMA checkpoint, its CLIP text encoder and a dedicated Co
 
 The 25 source images use the frozen COCO validation captions and person keypoints. Green lines connect visible joints and red markers locate annotated points. CLIP ViT-L/14 ranks all 25 captions for each generated image. R-Precision@1 counts a match when the original caption ranks first. This measures text-image retrieval, independently of pose fidelity. [COCO keypoint annotations, CC BY 4.0](https://cocodataset.org/#termsofuse) · [CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
 
+Example input · [pose.png](pose.png)
+
+```sh
+bash tianyi/models/controlnet_sd15_openpose_coco25/run.sh \
+  --image /workspace/tianyi/models/controlnet_sd15_openpose_coco25/pose.png \
+  --prompt 'A dancer on stage.' \
+  --seed 42 --output /outputs/result.png
+```
+
+## Evaluation
+
 ```sh
 python3 evaluation/coco_control/evaluate.py --model controlnet_sd15_openpose_coco25
 ```

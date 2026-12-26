@@ -10,6 +10,6 @@ bash tianyi/models/qwen_image_edit_2511_fp8/run.sh \
   --seed 42 --output /outputs/edited.png
 ```
 
-Place the source image in the repository root for this example. The launcher downloads the model files on first use. The target transformer is 20.43 GB. It shares the base model's configuration and uses four text-encoder shards totaling 16.58 GB. [FP8 checkpoint](https://huggingface.co/1038lab/Qwen-Image-Edit-2511-FP8/tree/f0487a2fd231fbf91b5267650cde228aeb4441b4) · [Base model](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/tree/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9)
+The launcher downloads the model files on first use. The target transformer is 20.43 GB. It shares the base model's configuration and uses four text-encoder shards totaling 16.58 GB. [FP8 checkpoint](https://huggingface.co/1038lab/Qwen-Image-Edit-2511-FP8/tree/f0487a2fd231fbf91b5267650cde228aeb4441b4) · [Base model](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/tree/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9)
 
 The archived 50-image ImgEdit Judge mean was **2.97/5 (0.594)**. Thirteen responses violated the requested dimension ordering and their raw ratings were retained. [Evaluation protocol](../../../evaluation/imgedit/README.md)

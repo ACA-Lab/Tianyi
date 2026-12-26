@@ -1,6 +1,6 @@
 # LTX 2.3 10Eros LoRA
 
-Place a conditioning image in `outputs/` and generate a clip on one A100.
+Generate a clip on one A100.
 
 Example input · [bear.jpg](bear.jpg)
 
