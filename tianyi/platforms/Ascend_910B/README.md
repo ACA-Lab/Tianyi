@@ -381,6 +381,7 @@
 - [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
 - [DreamShaper 8 inpainting](dreamshaper_8_inpainting/)
 - [ControlNet 1.1 InstructPix2Pix](controlnet_sd15_instructpix2pix/)
+- [ControlNet 1.1 Inpaint](controlnet_sd15_inpaint/)
 
 ## InstructPix2Pix
 
