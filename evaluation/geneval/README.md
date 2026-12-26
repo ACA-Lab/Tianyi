@@ -1932,6 +1932,16 @@ in the A100 image. Both runs use the corrected V2.5 checkpoint, 50 DDIM
 steps, guidance 7.5 and FP32 VAE decoding. The original A100 preset uses
 the Diffusers checkpoint, 20 PNDM steps and a device generator.
 
+[CutAway](../../tianyi/platforms/MUXI_C500/cutaway/README.md) runs all 553
+prompts with seeds 42–594. The C500 runner appends `, CutAway` once during
+generation to match the full A100 run. GenEval scores the original captions
+on CPU with [OpenCLIP ViT-L/14](https://huggingface.co/timm/vit_large_patch14_clip_224.openai)
+and GELU for colors.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cutaway --full
+```
+
 [TrinArt Characters 19.2M](../../tianyi/platforms/MUXI_C500/trinart_characters/README.md)
 uses all 553 prompts for the full benchmark. Both commands use seeds 42–594.
 GenEval averages the six category accuracies. The C500 scorer uses OpenCLIP

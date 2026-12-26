@@ -35,4 +35,6 @@ def clip_weights():
 if __name__ == "__main__":
     set_dir(str(Path(os.environ["HF_HOME"]) / "torch" / "hub"))
     images, results, *options = sys.argv[1:]
-    detect(images, results, options=("--clip-pretrained", clip_weights(), *options))
+    if "--clip-pretrained" not in options:
+        options = ["--clip-pretrained", clip_weights(), *options]
+    detect(images, results, options=options)

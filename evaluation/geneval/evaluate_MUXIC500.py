@@ -328,6 +328,7 @@ def main():
             "counterfeit_v2_0",
             "counterfeit_v2_5",
             "counterfeit_v3_0",
+            "cutaway",
             "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",
@@ -1046,6 +1047,7 @@ def evaluate(
         "seaart_furry_xl",
         "cgi_animation",
         "chem_punk",
+        "cutaway",
         "nunchaku_sdxl",
         "pattern_diffusion",
         "shakker_flux_logo_design",
@@ -1316,6 +1318,7 @@ def evaluate(
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
+        "cutaway",
         "flux_2d_game_assets",
         "gf_style2",
         "jujohotaru_comic_eye",
@@ -1351,8 +1354,13 @@ def evaluate(
     if count == 553 and use_gelu:
         # The full benchmark checks colors with the original OpenCLIP GELU model.
         env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval-sd35:/opt/tianyi/geneval"
-        score_on_gpu = True
-        options = ["--device", "cuda", "--options", "force_quick_gelu=0"]
+        score_on_gpu = model != "cutaway"
+        if score_on_gpu:
+            options = ["--device", "cuda"]
+        else:
+            # CutAway used OpenCLIP's Hugging Face weights on CPU.
+            options = ["--device", "cpu", "--clip-pretrained", "openai"]
+        options.extend(["--options", "force_quick_gelu=0"])
     else:
         options = ["--device", "cuda:0"] if score_on_gpu else []
     subprocess.run(
