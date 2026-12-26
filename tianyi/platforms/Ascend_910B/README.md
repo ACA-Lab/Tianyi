@@ -505,3 +505,4 @@
 ## Depth estimation
 
 - [Depth Anything 3 Base](da3_base/)
+- [Depth Anything 3 Nested Giant-Large 1.1](da3_nested_giant_large/)
