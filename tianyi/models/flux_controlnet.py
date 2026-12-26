@@ -34,12 +34,14 @@ def load_pipeline(controlnet, *, offload="model", device=None):
 
 
 @torch.inference_mode()
-def generate_with_condition(components, prompt, *, seed, **sampling):
+def generate_with_condition(
+    components, prompt, *, seed, generator_device="cuda:0", **sampling
+):
     pipe, condition = components
     image = pipe(
         prompt=prompt,
         control_image=condition,
-        generator=torch.Generator("cuda:0").manual_seed(seed),
+        generator=torch.Generator(generator_device).manual_seed(seed),
         **sampling,
     ).images[0]
     return image.convert("RGB")
