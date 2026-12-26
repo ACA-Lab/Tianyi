@@ -1,4 +1,4 @@
-"""Run Wan GGUF workflows with UniPC on Ascend."""
+"""Run Wan GGUF workflows on Ascend."""
 
 import json
 import sys
@@ -14,6 +14,19 @@ from tianyi.models.ltxv_webp import encode_webp
 from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
 from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.noise import normal_block
+
+
+def lcm_noise(x, seed=None):
+    counter = 0
+
+    def draw(sigma, sigma_next):
+        nonlocal counter
+        values = normal_block(seed, x.shape, counter)
+        counter += 1
+        return torch.from_numpy(values).to(x)
+
+    return draw
 
 
 def cpu_solver(sample):
@@ -117,11 +130,14 @@ def generate(
             else getattr(nodes, kind)
         )
 
-    solver = (
-        patch.object(uni_pc, "torch", UniPCTorch())
-        if npu_solver
-        else patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc))
-    )
+    if graph[sampler]["inputs"]["sampler_name"] == "lcm":
+        from comfy.k_diffusion import sampling
+
+        solver = patch.object(sampling, "default_noise_sampler", lcm_noise)
+    elif npu_solver:
+        solver = patch.object(uni_pc, "torch", UniPCTorch())
+    else:
+        solver = patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc))
     with (
         TemporaryDirectory() as directory,
         patch.object(mm, "supports_fp64", return_value=False),
