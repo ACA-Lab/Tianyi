@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "controlnet_sd15_tile",
     "controlnet_sd15_inpaint",
     "controlnet_sd15_instructpix2pix",
     "dreamshaper_8_inpainting",

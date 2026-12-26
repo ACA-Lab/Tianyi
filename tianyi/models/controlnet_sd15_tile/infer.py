@@ -17,7 +17,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base_source = json.loads(
         (Path(__file__).parents[1] / "sd15_controlnet/base.json").read_text()
     )
@@ -65,8 +65,9 @@ def load_pipeline(config):
         safety_checker=None,
         feature_extractor=None,
         requires_safety_checker=False,
-    ).to("cuda:0")
-    pipe.enable_xformers_memory_efficient_attention()
+    ).to(device)
+    if device.startswith("cuda"):
+        pipe.enable_xformers_memory_efficient_attention()
     return pipe
 
 

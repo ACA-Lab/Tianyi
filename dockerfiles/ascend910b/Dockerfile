@@ -214,3 +214,11 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && tar -xzf /tmp/sampler.tar.gz --strip-components=1 -C /opt/comfy-qwen/qwen_sampler --wildcards '*/__init__.py' '*/nodes.py' '*/utils.py' '*/cache.py' '*/LICENSE' \
     && rm /tmp/sampler.tar.gz \
     && sed -i '/from server import PromptServer/d; /PromptServer.instance.prompt_queue.set_flag/d' /opt/comfy-qwen/qwen_sampler/utils.py
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/huggingface/diffusers/tar.gz/$TILE_DIFFUSERS_REV', '/tmp/tile.tar.gz')" \
+    && echo '6b221da4a65b4bcab0f80b769e805fdae6828aa9a6d2149b60627d83cc462246  /tmp/tile.tar.gz' | sha256sum -c - \
+    && mkdir /opt/controlnet-tile && cd /opt/controlnet-tile \
+    && tar -xzf /tmp/tile.tar.gz --strip-components=3 "diffusers-$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
+    && tar -xzf /tmp/tile.tar.gz --strip-components=1 "diffusers-$TILE_DIFFUSERS_REV/LICENSE" \
+    && rm /tmp/model-sources.env /tmp/tile.tar.gz

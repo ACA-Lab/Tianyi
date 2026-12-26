@@ -382,6 +382,7 @@
 - [DreamShaper 8 inpainting](dreamshaper_8_inpainting/)
 - [ControlNet 1.1 InstructPix2Pix](controlnet_sd15_instructpix2pix/)
 - [ControlNet 1.1 Inpaint](controlnet_sd15_inpaint/)
+- [ControlNet 1.1 Tile for SD 1.5](controlnet_sd15_tile/)
 
 ## InstructPix2Pix
 
