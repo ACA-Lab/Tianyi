@@ -14,12 +14,21 @@ from tianyi.platforms.Ascend_910B.ddpm_noise import Philox
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
-def geglu(layer, hidden_states, *args, **kwargs):
+def gelu(x):
     # The fused NPU kernel approximates GELU. Evaluate the gate in FP32.
+    z = x.float()
+    return (0.5 * z * (1 + torch.erf(z * 0.7071067811865476))).to(x.dtype)
+
+
+def geglu(layer, hidden_states, *args, **kwargs):
     value, gate = layer.proj(hidden_states).chunk(2, dim=-1)
-    z = gate.float()
-    activation = 0.5 * z * (1 + torch.erf(z * 0.7071067811865476))
-    return value * activation.to(gate.dtype)
+    return value * gelu(gate)
+
+
+def use_exact_geglu(unet):
+    for layer in unet.modules():
+        if isinstance(layer, GEGLU):
+            layer.forward = MethodType(geglu, layer)
 
 
 def main(name, loader):
@@ -30,9 +39,7 @@ def main(name, loader):
 
     def load_pipeline(config):
         pipe = loader(config, device="npu:0")
-        for layer in pipe.unet.modules():
-            if isinstance(layer, GEGLU):
-                layer.forward = MethodType(geglu, layer)
+        use_exact_geglu(pipe.unet)
         return pipe
 
     @torch.inference_mode()
