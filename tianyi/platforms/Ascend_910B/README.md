@@ -224,6 +224,7 @@
 - [FLUX.2 Klein 4B NVFP4](flux2_klein_4b_nvfp4_edit/)
 - [FLUX.2 Klein 9B FP8](flux2_klein_9b_fp8_edit/)
 - [FLUX.2 Klein KV 9B FP8](flux2_klein_kv_9b_fp8_edit/)
+- [FLUX.2 Klein 9B NVFP4](flux2_klein_9b_nvfp4_edit/)
 
 ## Stable Diffusion XL
 
