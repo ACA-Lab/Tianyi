@@ -164,6 +164,7 @@
 - [FLUX Ghibsky Illustration LoRA](flux_ghibsky_illustration/)
 - [In-Context LoRA for Couple Profiles](in_context_lora_couple_profile/)
 - [Ghibli Characters FLUX LoRA](ghibli_characters_flux_lora/)
+- [FLUX Film Foto](flux_film_foto/)
 
 ## CryptoGAN
 
