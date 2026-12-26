@@ -397,3 +397,7 @@
 
 - [AltDiffusion](alt_diffusion/)
 - [AltDiffusion-m9 on A100](alt_diffusion_m9/)
+
+## Qwen Image Edit
+
+- [Qwen Edit 2509 Multiple Angles](qwen_edit_multiple_angles/)
