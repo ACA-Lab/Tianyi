@@ -11,9 +11,10 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import edit, load_base
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload=True):
     pipe = load_base()
-    pipe.enable_model_cpu_offload()
+    if offload:
+        pipe.enable_model_cpu_offload()
     lora = config["lora"]
     path = hf_hub_download(
         lora["repo_id"], filename=lora["weight_name"], revision=lora["revision"]
