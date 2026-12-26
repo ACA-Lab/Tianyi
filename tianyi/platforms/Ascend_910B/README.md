@@ -182,6 +182,7 @@
 - [FLUX SRPO Rank-128 R&Q LoRA](flux_srpo_rank128_rq/)
 - [Enna Sketch Style](enna_sketch_style/)
 - [SoftServe Anime](softserve_anime/)
+- [FLUX Synthetic Anime](flux_synthetic_anime/)
 
 ## Stable Diffusion XL
 
