@@ -458,3 +458,4 @@
 
 - [PixArt-XL/2 1024 MS](pixart_xl_2_1024_ms/)
 - [PixArt-Sigma SDXL-VAE T5](pixart_sigma_sdxlvae_t5/)
+- [PixArt-Sigma 900M](pixart_sigma_900m/)
