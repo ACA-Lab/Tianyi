@@ -694,3 +694,4 @@
 ## DALL-E Mini
 
 - [DALL-E Mini](dalle_mini/)
+- [DALL-E Mega](dalle_mega/)

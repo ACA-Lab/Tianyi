@@ -14,6 +14,7 @@ class Bart:
     def __init__(self, root, cfg):
         assert cfg["use_scan"] and cfg["use_glu"] and not cfg["use_bias"]
         assert cfg["ln_positions"] == "normformer" and cfg["normalize_text"]
+        self.mega = cfg["d_model"] == 2048
         self.heads = cfg["decoder_attention_heads"]
         self.layers = cfg["decoder_layers"]
         assert (
@@ -41,7 +42,16 @@ class Bart:
     def norm(self, x, name):
         bias = self.param(name + ".bias")
         scale = self.param(name + ".scale") if name + ".scale" in self.weights else None
-        return F.layer_norm(x.float(), x.shape[-1:], scale, bias, 1e-5).half()
+        if not self.mega:
+            return F.layer_norm(x.float(), x.shape[-1:], scale, bias, 1e-5).half()
+        # flax.linen.LayerNorm, use_fast_variance=True and FP32 reductions.
+        x = x.float()
+        mu = x.mean(-1, keepdim=True)
+        var = ((x * x).mean(-1, keepdim=True) - mu * mu).clamp_min(0)
+        inv = torch.rsqrt(var + 1e-5)
+        if scale is not None:
+            inv = inv * scale
+        return ((x - mu) * inv + bias).half()
 
     def embed(self, ids, prefix, pos):
         x = F.embedding(ids, self.param(prefix + ".embed_tokens.embedding"))
@@ -67,7 +77,13 @@ class Bart:
             k, v = cache
         scores = q @ k.transpose(-1, -2) / 8
         scores = scores.masked_fill(mask, -torch.inf)
-        out = (scores.softmax(-1) @ v).transpose(1, 2).reshape(x.shape)
+        # Preserve the intermediate dtype at each jax.nn.softmax operation.
+        if self.mega:
+            exp = (scores - scores.amax(-1, keepdim=True)).exp()
+            probs = exp / exp.float().sum(-1, keepdim=True).half()
+        else:
+            probs = scores.softmax(-1)
+        out = (probs @ v).transpose(1, 2).reshape(x.shape)
         return self.linear(out, p + ".out_proj")
 
     def glu(self, x, p):

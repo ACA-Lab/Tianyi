@@ -38,6 +38,11 @@ def sampler(variant, scale):
         sample, following = jax.random.split(key)
         cond, uncond = logits
         logits = uncond + scale * (cond - uncond)
+        if variant == "mega":
+            logits = logits.at[16385].set(-jnp.inf)  # min_length=257
+            values, ids = jax.lax.top_k(logits, 50)
+            # FlaxTopKLogitsWarper creates a fresh default FP32 array.
+            logits = jnp.full(logits.shape, -jnp.inf).at[ids].set(values)
         return following, jax.random.categorical(sample, logits[None, :])[0]
 
     return draw
