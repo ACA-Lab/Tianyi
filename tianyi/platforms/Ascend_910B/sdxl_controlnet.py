@@ -1,4 +1,4 @@
-"""Generate an image from a depth map and caption with SDXL ControlNet."""
+"""Generate an image from a control map and caption with SDXL ControlNet."""
 
 from functools import partial
 from pathlib import Path

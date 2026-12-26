@@ -38,15 +38,19 @@ def main():
                 stream.write(json.dumps(request) + "\n")
     else:
         cases = [json.loads(line) for line in requests.read_text().splitlines()]
-        if args.ascend:
+        device = "cuda"
+        if args.ascend and kind == "canny":
+            device = "cpu"
+        elif args.ascend:
             from tianyi.platforms.Ascend_910B.device import use_fp32
 
             use_fp32()
+            device = "npu:0"
         result = measure(
             cases,
             output,
             score_edges=kind == "canny",
-            device="npu:0" if args.ascend else "cuda",
+            device=device,
         )
         (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))
