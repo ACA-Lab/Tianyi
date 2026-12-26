@@ -36,11 +36,22 @@ def evaluate(*, image_conditioned=False):
         env=env,
         check=True,
     )
+    if "sampling" in config:
+        frames = config["sampling"]["num_frames"]
+    else:
+        graph = json.loads(
+            (ROOT / "tianyi/models" / args.model / "workflow.json").read_text()
+        )
+        frames = next(
+            node["inputs"]["length"]
+            for node in graph.values()
+            if node["class_type"] == "WanFunInpaintToVideo"
+        )
     options = [
         "--device",
         "cpu",
         "--expected-frames",
-        str(config["sampling"]["num_frames"]),
+        str(frames),
     ]
     if image_conditioned and "vbench_i2v_metric" in config:
         options.extend(["--metric-name", config["vbench_i2v_metric"]])

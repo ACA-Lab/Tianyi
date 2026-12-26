@@ -75,7 +75,7 @@ def configure_nodes(work, config):
 
 
 @torch.inference_mode()
-def render(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
+def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
     cache = {}
 
     def run(key):
@@ -122,8 +122,17 @@ def render(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
         return result
 
     output, index = graph[save_node]["inputs"]["images"]
-    pixels = run(output)[index][0].cpu().numpy()
+    frames = run(output)[index]
     cache.clear()
+    return frames
+
+
+@torch.inference_mode()
+def render(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
+    frames = render_frames(
+        graph, lookup, models, worker, save_node=save_node, handlers=handlers
+    )
+    pixels = frames[0].cpu().numpy()
     return Image.fromarray(np.clip(pixels * 255, 0, 255).astype(np.uint8))
 
 

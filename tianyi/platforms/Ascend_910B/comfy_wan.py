@@ -1,0 +1,116 @@
+"""Run Wan GGUF workflows with the UniPC recurrence on CPU."""
+
+import json
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import torch
+
+from tianyi.models.comfy_video import prepare_workspace
+from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
+from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+def cpu_solver(sample):
+    def solve(model, noise, sigmas, **kwargs):
+        device = noise.device
+
+        def denoise(x, sigma, **options):
+            return model(x.to(device), sigma.to(device), **options).cpu()
+
+        return sample(denoise, noise.cpu(), sigmas.cpu(), **kwargs).to(device)
+
+    return solve
+
+
+def load_transformer(inputs):
+    from gguf_nodes import nodes
+    from gguf_nodes.dequant import dequantize_tensor, is_quantized
+
+    load = nodes.gguf_sd_loader
+
+    def unpack(*args, **kwargs):
+        state, extra = load(*args, **kwargs)
+        for key, weight in state.items():
+            if is_quantized(weight):
+                state[key] = dequantize_tensor(weight).as_subclass(torch.Tensor)
+        return state, extra
+
+    with patch.object(nodes, "gguf_sd_loader", unpack):
+        return nodes.UnetLoaderGGUF().load_unet(**inputs)
+
+
+@torch.inference_mode()
+def generate(
+    name, requests, condition, save, *, prompt, negative, shift, sampler, output
+):
+    root = Path(__file__).resolve().parents[2] / "models" / name
+    config = json.loads((root / "config.json").read_text())
+    graph = json.loads((root / "workflow.json").read_text())
+    use_fp32()
+    with patch.object(sys, "argv", [sys.argv[0], *config["server_args"]]):
+        import comfy.options
+
+        comfy.options.enable_args_parsing()
+        import nodes
+
+    import comfy.model_management as mm
+    import folder_paths
+    from comfy.extra_samplers import uni_pc
+    from comfy_api.latest import _ui as ui
+    from comfy_extras import nodes_wan
+    from comfy_extras.nodes_model_advanced import ModelSamplingSD3
+
+    def lookup(kind):
+        return (
+            getattr(nodes_wan, kind)
+            if hasattr(nodes_wan, kind)
+            else getattr(nodes, kind)
+        )
+
+    with (
+        TemporaryDirectory() as directory,
+        patch.object(mm, "supports_fp64", return_value=False),
+        patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc)),
+    ):
+        work = Path(directory)
+        prepare_workspace(work, config["models"])
+        folder_paths.set_output_directory(str(work / "output"))
+        for folder in (work / "models").iterdir():
+            folder_paths.add_model_folder_path(
+                folder.name, str(folder), is_default=True
+            )
+        clip = nodes.CLIPLoader().load_clip(**graph["2"]["inputs"])
+        model = load_transformer(graph["1"]["inputs"])
+        vae = nodes.VAELoader().load_vae(**graph["3"]["inputs"])
+        models = {
+            "2": clip,
+            "3": vae,
+            shift: ModelSamplingSD3().patch(model[0], graph[shift]["inputs"]["shift"]),
+            negative: nodes.CLIPTextEncode().encode(
+                clip[0], graph[negative]["inputs"]["text"]
+            ),
+        }
+        settings = graph[output]["inputs"]
+        for row in requests:
+            graph[prompt]["inputs"]["text"] = row["prompt"]
+            graph[sampler]["inputs"]["seed"] = row["seed"]
+            condition(row, graph, models)
+            frames = render_frames(graph, lookup, models, save_node=output)
+            ui.ImageSaveHelper.save_animated_webp(
+                frames,
+                settings["filename_prefix"],
+                ui.FolderType.output,
+                None,
+                settings["fps"],
+                settings["lossless"],
+                settings["quality"],
+                4,
+            )
+            (webp,) = (work / "output").glob("*.webp")
+            target = Path(row["output"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            save(webp, target, settings["fps"])
+            webp.unlink(missing_ok=True)
