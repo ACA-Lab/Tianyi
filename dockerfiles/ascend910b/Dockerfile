@@ -594,3 +594,12 @@ RUN . /opt/tianyi/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dalle-jax-api.patch \
     && mv "$root/dalle_mini/model/text.py" "$root/dalle_text.py" \
     && rm -r "$root/dalle_mini" /tmp/dalle.tgz /tmp/dalle-jax-api.patch
+
+COPY ip-adapter.env /tmp/ip-adapter.env
+RUN . /tmp/ip-adapter.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/tencent-ailab/IP-Adapter/tar.gz/$IP_ADAPTER_REVISION', '/tmp/ip-adapter.tgz')" \
+    && echo 'c9fbf9fdc45d976e022bde119a6ac5a1a58a8cced488d7855becf64235b2c22d  /tmp/ip-adapter.tgz' | sha256sum -c - \
+    && mkdir /opt/tianyi/ip-adapter \
+    && tar xzf /tmp/ip-adapter.tgz -C /opt/tianyi/ip-adapter --strip-components=1 \
+        "IP-Adapter-$IP_ADAPTER_REVISION/ip_adapter" "IP-Adapter-$IP_ADAPTER_REVISION/LICENSE" \
+    && rm /tmp/ip-adapter.tgz /tmp/ip-adapter.env
