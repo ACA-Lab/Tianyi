@@ -26,7 +26,7 @@ from tianyi.models.video_diffusion import read_requests, write_rounded_video
 from tianyi.models.wan_fun_components import load_components
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     root = Path(snapshot_download(**config["checkpoint"]))
     source_root = Path(videox_fun.__file__).resolve().parents[1]
     settings = yaml.safe_load(
@@ -63,7 +63,7 @@ def load_pipeline(config):
     elif config["placement"] == "model":
         pipe.enable_model_cpu_offload(device="cuda")
     else:
-        pipe.to("cuda")
+        pipe.to(device)
     steps = config["sampling"]["num_inference_steps"]
     if "teacache" in config:
         coefficients = get_teacache_coefficients(config["checkpoint"]["repo_id"])
@@ -76,7 +76,7 @@ def load_pipeline(config):
             pipe,
             hf_hub_download(**config["lora"]),
             config["lora_scale"],
-            device="cuda",
+            device=device,
             dtype=dtype,
         )
     return pipe
@@ -89,11 +89,11 @@ def inpaint_inputs(image, params):
     return {"video": video, "mask_video": mask, "clip_image": clip_image}
 
 
-def generate(config_path):
+def generate(config_path, *, loader=None, generator_device="cuda"):
     config = json.loads(config_path.read_text())
     image_conditioned = config.get("image_conditioned", False)
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
-    pipe = load_pipeline(config)
+    pipe = (loader or load_pipeline)(config)
     params = config["sampling"]
     inputs = {}
     if "control_video" in config:
@@ -128,7 +128,9 @@ def generate(config_path):
                 inputs = inpaint_inputs(str(row["image"]), params)
             frames = pipe(
                 row["prompt"],
-                generator=torch.Generator(device="cuda").manual_seed(row["seed"]),
+                generator=torch.Generator(device=generator_device).manual_seed(
+                    row["seed"]
+                ),
                 **params,
                 **inputs,
             ).videos

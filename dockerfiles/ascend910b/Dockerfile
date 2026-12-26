@@ -262,3 +262,30 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && tar xzf /tmp/rmbg.tar.gz -C /opt/rmbg --strip-components=1 \
         "ComfyUI-RMBG-$RMBG_REV/LICENSE" "ComfyUI-RMBG-$RMBG_REV/AILab_RMBG.py" \
     && rm /tmp/rmbg.tar.gz
+
+# VBench runs on CPU with its own Transformers and NumPy versions.
+RUN python -m pip install --no-cache-dir --no-deps decord==0.6.0
+COPY ascend910b/vbench.txt /tmp/vbench.txt
+# Import MUSIQ directly so the registry does not load unrelated face restoration models.
+RUN python -m pip install --no-cache-dir --no-build-isolation --no-deps --target /opt/vbench -r /tmp/vbench.txt \
+    && cd /opt/vbench/pyiqa && truncate -s 0 __init__.py archs/__init__.py data/__init__.py
+COPY evaluator-sources.env ascend910b/detectron2.patch /tmp/
+RUN . /tmp/evaluator-sources.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION', '/tmp/dino.tgz'); urlretrieve('https://codeload.github.com/facebookresearch/detectron2/tar.gz/v0.6', '/tmp/detectron.tgz')" \
+    && echo '9757fed05fa32acc2116ea038185f08409d5e854573e70f41909a358b70d1004  /tmp/detectron.tgz' | sha256sum -c - \
+    && mkdir /opt/dino \
+    && tar xzf /tmp/dino.tgz --strip-components=1 -C /opt/dino --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && tar xzf /tmp/detectron.tgz --strip-components=1 -C /opt/vbench detectron2-0.6/detectron2 detectron2-0.6/LICENSE \
+    && patch --fuzz=0 -p1 -d /opt/vbench < /tmp/detectron2.patch \
+    && rm /tmp/dino.tgz /tmp/detectron.tgz
+
+# VideoX-Fun uses SDPA and keeps the complex RoPE table on CPU.
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/wan \
+        transformers==4.51.3 tokenizers==0.21.4 imageio==2.38.0 opencv-python-headless==5.0.0.93 timm==1.0.22
+COPY video-sources.env videox-fun/install.sh ascend910b/videox-fun.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/aigc-apps/VideoX-Fun/tar.gz/$VIDEOX_FUN_REVISION', '/tmp/videox.tgz')" \
+    && tar xzf /tmp/videox.tgz -C /tmp \
+    && VIDEOX_SOURCE="/tmp/VideoX-Fun-$VIDEOX_FUN_REVISION" VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install.sh \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/videox-fun.patch \
+    && rm -rf "/tmp/VideoX-Fun-$VIDEOX_FUN_REVISION" /tmp/videox.tgz

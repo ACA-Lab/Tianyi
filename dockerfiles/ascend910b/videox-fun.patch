@@ -1,0 +1,85 @@
+--- a/videox_fun/models/wan_image_encoder.py
++++ b/videox_fun/models/wan_image_encoder.py
+@@ -198,3 +198,3 @@
+         # Compute attention
+-        x = flash_attention(q, k, v, version=2)
++        x = attention(q, k, v)
+         x = x.reshape(b, 1, c)
+@@ -525,3 +525,3 @@
+         # Forward
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast("npu", dtype=self.dtype):
+             out = self.model.visual(videos, use_31_block=True)
+--- a/videox_fun/models/wan_transformer3d.py
++++ b/videox_fun/models/wan_transformer3d.py
+@@ -13,3 +13,2 @@
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+@@ -45,3 +44,4 @@
+     # Convert position to float64 for numerical precision
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+@@ -52,6 +52,6 @@
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@torch.autocast("npu", enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+@@ -80,3 +80,3 @@
+ # Modified from https://github.com/thu-ml/RIFLEx/blob/main/riflex_utils.py
+-@amp.autocast(enabled=False)
++@torch.autocast("npu", enabled=False)
+ def get_1d_rotary_pos_embed_riflex(
+@@ -142,3 +142,3 @@
+
+-@amp.autocast(enabled=False)
++@torch.autocast("npu", enabled=False)
+ @torch.compiler.disable()
+@@ -168,3 +168,3 @@
+         # Reshape and convert to complex numbers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
++        x_i = (x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+@@ -179,3 +179,5 @@
+         # Apply rotation: x * exp(i*freq)
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        cs, sn = torch.view_as_real(freqs_i).float().to(x.device).unbind(-1)
++        re, im = x_i.unbind(-1)
++        x_i = torch.stack((re * cs - im * sn, re * sn + im * cs), dim=-1).flatten(2)
+         # Concatenate with padding tokens (if any)
+@@ -900,4 +902,3 @@
+         dtype = x.dtype
+-        if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
++        # The complex128 frequency table stays on CPU.
+
+--- a/videox_fun/pipeline/pipeline_wan_fun_control.py
++++ b/videox_fun/pipeline/pipeline_wan_fun_control.py
+@@ -749,3 +749,3 @@
+                 # predict noise model_output
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast("npu", dtype=weight_dtype), torch.npu.device(device=device):
+                     noise_pred = self.transformer(
+--- a/videox_fun/pipeline/pipeline_wan_fun_inpaint.py
++++ b/videox_fun/pipeline/pipeline_wan_fun_inpaint.py
+@@ -686,3 +686,3 @@
+                 # predict noise model_output
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast("npu", dtype=weight_dtype), torch.npu.device(device=device):
+                     noise_pred = self.transformer(
+--- a/videox_fun/models/attention_utils.py
++++ b/videox_fun/models/attention_utils.py
+@@ -45 +44,0 @@
+-from .attention_kernel import _sparse_linear_attention, get_block_map
+@@ -404 +403,3 @@
++        from .attention_kernel import _sparse_linear_attention, get_block_map
++
+         sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=self.BLKQ, BLKK=self.BLKK)

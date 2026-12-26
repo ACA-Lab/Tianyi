@@ -1,0 +1,45 @@
+--- a/detectron2/data/transforms/transform.py
++++ b/detectron2/data/transforms/transform.py
+@@ -45,3 +45,3 @@
+
+-    def __init__(self, src_rect, output_size, interp=Image.LINEAR, fill=0):
++    def __init__(self, src_rect, output_size, interp=Image.Resampling.BILINEAR, fill=0):
+         """
+--- a/detectron2/evaluation/fast_eval_api.py
++++ b/detectron2/evaluation/fast_eval_api.py
+@@ -7,3 +7,6 @@
+
+-from detectron2 import _C
++try:
++    from detectron2 import _C
++except ImportError:
++    _C = None  # No COCO evaluator used in GRIT
+
+--- a/detectron2/layers/deform_conv.py
++++ b/detectron2/layers/deform_conv.py
+@@ -10,3 +10,6 @@
+
+-from detectron2 import _C
++try:
++    from detectron2 import _C
++except ImportError:
++    _C = None  # Only axis-aligned torchvision ops used for GRIT
+
+--- a/detectron2/layers/roi_align_rotated.py
++++ b/detectron2/layers/roi_align_rotated.py
+@@ -7,3 +7,6 @@
+
+-from detectron2 import _C
++try:
++    from detectron2 import _C
++except ImportError:
++    _C = None  # Only axis-aligned torchvision ops used for GRIT
+
+--- a/detectron2/layers/rotated_boxes.py
++++ b/detectron2/layers/rotated_boxes.py
+@@ -4 +4,4 @@
+-from detectron2 import _C
++try:
++    from detectron2 import _C
++except ImportError:
++    _C = None  # Only axis-aligned torchvision ops used for GRIT

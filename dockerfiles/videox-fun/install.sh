@@ -46,7 +46,11 @@ files=(
 )
 for file in "${files[@]}"; do
     mkdir -p "$root/$(dirname "$file")"
-    curl -fsSL --retry 3 "$base/$file" -o "$root/$file"
+    if [[ -n "${VIDEOX_SOURCE:-}" ]]; then
+        cp "$VIDEOX_SOURCE/$file" "$root/$file"
+    else
+        curl -fsSL --retry 3 "$base/$file" -o "$root/$file"
+    fi
 done
 pkg="$root/videox_fun"
 touch "$pkg/__init__.py" "$pkg/pipeline/__init__.py" "$pkg/utils/__init__.py"
