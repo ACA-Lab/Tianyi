@@ -93,7 +93,9 @@ def render(graph, requests, loader):
             text = encoder.encode(clip, request["prompt"])[0]
             positive = FluxGuidance.execute(text, guidance)[0]
             if negative["class_type"] == "ConditioningZeroOut":
-                neg = nodes.ConditioningZeroOut().zero_out(positive)[0]
+                source = negative["inputs"]["conditioning"]
+                conditioning = positive if source == sampler["positive"] else text
+                neg = nodes.ConditioningZeroOut().zero_out(conditioning)[0]
             else:
                 neg = encoder.encode(clip, negative["inputs"]["text"])[0]
             samples = nodes.KSampler().sample(
