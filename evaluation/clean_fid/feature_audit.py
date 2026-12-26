@@ -1,4 +1,4 @@
-"""Audit Clean-FID Inception features, FID and the 100 KID resamples on one GPU."""
+"""Audit Clean-FID Inception features, FID and the 100 KID resamples."""
 
 import argparse
 import json
@@ -46,6 +46,7 @@ def score_references(write_reference):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
@@ -54,9 +55,9 @@ def score_references(write_reference):
     }:
         raise ValueError("Expected all 100 seed-ordered model outputs")
     prepare_inception()
-    device = torch.device("cuda:0")
+    device = torch.device(args.device)
     extractor = build_feature_extractor(
-        mode="clean", device=device, use_dataparallel=True
+        mode="clean", device=device, use_dataparallel=device.type == "cuda"
     )
     options = dict(
         model=extractor,
