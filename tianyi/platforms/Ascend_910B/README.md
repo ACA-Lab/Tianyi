@@ -177,6 +177,7 @@
 - [FLUX 2D Game Assets](flux_2d_game_assets/)
 - [FLUX Game Assets v2 LoRA](flux_game_assets_v2/)
 - [FLUX Seamless Texture LoRA](flux_seamless_texture/)
+- [FLUX White Background LoRA](flux_white_background/)
 
 ## CryptoGAN
 
