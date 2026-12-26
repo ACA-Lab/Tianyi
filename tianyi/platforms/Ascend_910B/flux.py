@@ -32,6 +32,8 @@ def load_pipeline(config):
     )
     adapter = Path(hf_hub_download(**config["lora"]))
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    if "lora_scale" in config:
+        pipe.fuse_lora(lora_scale=config["lora_scale"])
     return pipe.to("npu:0")
 
 

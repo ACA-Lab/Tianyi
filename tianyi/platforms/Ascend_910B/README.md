@@ -178,6 +178,7 @@
 - [FLUX Game Assets v2 LoRA](flux_game_assets_v2/)
 - [FLUX Seamless Texture LoRA](flux_seamless_texture/)
 - [FLUX White Background LoRA](flux_white_background/)
+- [FLUX.1 Turbo Alpha](flux_turbo_alpha/)
 
 ## Stable Diffusion XL
 
