@@ -1,6 +1,8 @@
 # MobileWan on MetaX C500
 
-MobileWan generates short videos with a pruned ReHyAT transformer in the Wan2.2 TI2V pipeline. The [A100 configuration](../../../models/mobilewan/config.json) uses FP16, 30 FlowMatch Euler steps and guidance 7.5. The VAE decodes a 16-frame request into 17 frames at 512 × 512 and 8 fps.
+MobileWan uses a pruned ReHyAT transformer to generate video from text.
+The [three-step sampler](config.json) runs in BF16 with FlowMatch Euler and
+guidance 1.0. Each clip has 81 frames at 832 × 480 and plays at 16 fps.
 
 ## Inference
 
@@ -13,7 +15,7 @@ bash tianyi/platforms/MUXI_C500/mobilewan/run.sh \
 
 ## Evaluation
 
-[VBench T2V](../../../../evaluation/vbench_t2v/README.md) uses the [50 frozen prompts](../../../../evaluation/vbench_t2v/fixtures50.json) with CPU seeds 42–91. The evaluator checks all 17 frames of each clip and averages 16 visual dimensions on CPU.
+[VBench T2V](../../../../evaluation/vbench_t2v/README.md) uses the [50 frozen prompts](../../../../evaluation/vbench_t2v/fixtures50.json) with seeds 42–91 on the card. The evaluator checks all 81 frames of each clip and averages 16 visual dimensions on CPU.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mobilewan

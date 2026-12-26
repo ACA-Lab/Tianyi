@@ -1405,7 +1405,7 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model causal_forcing
 ```
 
 [MobileWan on C500](../../tianyi/platforms/MUXI_C500/mobilewan/README.md)
-generates the [50-prompt set](fixtures50.json) with CPU seeds 42–91. VBench checks 17 frames per clip and scores 73 prompt–dimension pairs on CPU. The final score is the mean of the 16 dimension scores.
+generates the [50-prompt set](fixtures50.json) with seeds 42–91 on the card. VBench checks 81 frames per clip and scores 73 prompt–dimension pairs on CPU. The final score is the mean of the 16 dimension scores.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mobilewan

@@ -142,7 +142,7 @@ FRAMES = {
     "magictime": 16,
     "modelscope_damo_t2v_native": 16,
     "memflow": 117,
-    "mobilewan": 17,
+    "mobilewan": 81,
     "modelscope_text_to_video": 200,
     "modelscope_text_to_video_legacy": 16,
     "dcm_hunyuan": 29,
@@ -619,7 +619,8 @@ def evaluate_variant(model, output, score_only, variant=None):
         "zai_cogvideox_15_5b",
         "stepvideo_t2v",
     }:
-        config = ROOT / "tianyi/models" / model / "config.json"
+        folder = "platforms/MUXI_C500" if model == "mobilewan" else "models"
+        config = ROOT / "tianyi" / folder / model / "config.json"
         options = json.loads(config.read_text())
     metric = options.get("vbench_metric", METRICS.get(model))
     cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
