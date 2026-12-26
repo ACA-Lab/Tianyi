@@ -31,7 +31,7 @@ def use_exact_geglu(unet):
             layer.forward = MethodType(geglu, layer)
 
 
-def main(name, loader, *, exact_geglu=True):
+def main(name, loader, *, exact_geglu=True, scheduler_module=None):
     use_fp32()
     torch.set_num_threads(4)
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
@@ -60,7 +60,7 @@ def main(name, loader, *, exact_geglu=True):
             draw = Philox(seed, 1 + 2 * sampling["num_inference_steps"]).draw
             latents = draw(shape, device="npu:0", dtype=torch.float16)
 
-        scheduler = import_module(type(pipe.scheduler).__module__)
+        scheduler = scheduler_module or import_module(type(pipe.scheduler).__module__)
         original = scheduler.randn_tensor
         scheduler.randn_tensor = draw
         try:

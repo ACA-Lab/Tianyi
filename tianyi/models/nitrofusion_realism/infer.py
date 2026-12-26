@@ -31,13 +31,13 @@ class ShiftedLCMScheduler(LCMScheduler):
             self.timesteps = model_timesteps
 
 
-def load_pipeline(config, device="cuda:0"):
+def load_pipeline(config, device="cuda:0", *, checkpoint_device=None):
     base = Path(snapshot_download(**config["base"]))
     checkpoint = hf_hub_download(**config["unet"])
     unet = UNet2DConditionModel.from_config(
         UNet2DConditionModel.load_config(base / "unet")
     ).to(device, torch.float16)
-    unet.load_state_dict(load_file(checkpoint, device=device))
+    unet.load_state_dict(load_file(checkpoint, device=checkpoint_device or device))
     scheduler = ShiftedLCMScheduler.from_pretrained(
         base,
         subfolder="scheduler",
