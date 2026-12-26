@@ -49,8 +49,13 @@ def main(*, ascend=False):
         ]
         models = ROOT / "tianyi/models"
     benchmark = [*launcher, "-m", f"evaluation.{dataset}._benchmark"]
-    if ascend and dataset == "coco_control":
-        benchmark = [*launcher, "-m", "evaluation.coco_control.score_ascend910b"]
+    if ascend:
+        benchmark = [
+            *launcher,
+            "-m",
+            "evaluation.coco_control.score_ascend910b",
+            dataset,
+        ]
     if not args.score_only:
         subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
         subprocess.run(
