@@ -169,6 +169,7 @@
 - [Waifu Diffusion v1.3](waifu_diffusion_v1_3/)
 - [El Zipang](el_zipang/)
 - [DreamBooth Avatar](dreambooth_avatar/)
+- [Mitsua Diffusion CC0](mitsua_diffusion_cc0/)
 
 ## FLUX.1 LoRAs
 
