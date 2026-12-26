@@ -4,6 +4,7 @@
 
 ## Image reconstruction
 
+- [ImageNet VQGAN f16 16384](vqgan_imagenet_f16_16384/)
 - [VA-VAE ImageNet 256](vavae_imagenet256/)
 - [SD VAE FT-MSE](sd_vae_ft_mse/)
 - [SD VAE FT-EMA](sd_vae_ft_ema/)

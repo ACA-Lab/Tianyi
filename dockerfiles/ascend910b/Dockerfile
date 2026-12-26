@@ -580,3 +580,5 @@ RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION', '/tmp/lightningdit.tgz')" \
     && tar -xzf /tmp/lightningdit.tgz -C "$root" --strip-components=1 --wildcards '*/tokenizer/autoencoder.py' '*/LICENSE' \
     && rm /tmp/lightningdit.tgz
+
+RUN python -m pip install --no-cache-dir --no-deps msgpack==1.1.1
