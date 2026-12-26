@@ -524,6 +524,7 @@
 - [LTX-2 19B](ltx_2_19b/)
 - [LTX-2.3 Dev FP8](ltx23_dev_fp8/)
 - [LTX 2.3 Image to Video](ltx23_image_to_video/)
+- [LTX 2.3 Audio Reactive](ltx_audio_reactive/)
 
 ## Wan2.1-Fun
 

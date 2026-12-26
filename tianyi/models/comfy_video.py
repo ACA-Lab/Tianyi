@@ -57,6 +57,17 @@ def prepare_workspace(work, models, resolve=download_weight, *, custom_nodes=Non
         (folder / Path(spec["filename"]).name).symlink_to(source)
 
 
+def prepare_reference_audio(work, config):
+    if audio := config.get("reference_audio"):
+        with urlopen(audio["url"], timeout=30) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != audio["sha256"]:
+            raise ValueError(
+                f"Unexpected reference audio contents for {audio['filename']}"
+            )
+        (work / "input" / audio["filename"]).write_bytes(data)
+
+
 def api(path, payload=None):
     request = Request(API + path)
     if payload is not None:
@@ -343,14 +354,7 @@ def run_image_workflow(
             resolve=resolve,
             custom_nodes=config.get("custom_nodes"),
         )
-        if audio := config.get("reference_audio"):
-            with urlopen(audio["url"], timeout=30) as response:
-                data = response.read()
-            if hashlib.sha256(data).hexdigest() != audio["sha256"]:
-                raise ValueError(
-                    f"Unexpected reference audio contents for {audio['filename']}"
-                )
-            (work / "input" / audio["filename"]).write_bytes(data)
+        prepare_reference_audio(work, config)
         if prepare_adapter:
             prepare_adapter(work, config)
         args = config["server_args"] if server_args is None else server_args

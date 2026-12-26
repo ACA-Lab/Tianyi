@@ -7,7 +7,12 @@ from tempfile import TemporaryDirectory
 import torch
 from PIL import Image
 
-from tianyi.models.comfy_video import image_requests, prepare_workspace, text_requests
+from tianyi.models.comfy_video import (
+    image_requests,
+    prepare_reference_audio,
+    prepare_workspace,
+    text_requests,
+)
 from tianyi.platforms.Ascend_910B.comfy_klein import configure_nodes, render_frames
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
@@ -32,6 +37,14 @@ def video_nodes(work, config):
     comfy.float._ck_stochastic_rounding_fp8 = rounded
 
     def resolve(name):
+        if name == "LoadAudio":
+            from comfy_extras.nodes_audio import LoadAudio
+
+            return LoadAudio
+        if name == "SolidMask":
+            from comfy_extras.nodes_mask import SolidMask
+
+            return SolidMask
         if name == "CompleteLTX19BDistill":
             return CompleteLTX19BDistill
         if name == "LTXVImgToVideoConditionOnly":
@@ -58,7 +71,7 @@ def resize_image(**inputs):
     return ResizeImageMaskNode.execute(resize_type=options, **inputs)
 
 
-def main(name, *, image_node=None, prompt_node="5"):
+def main(name, *, image_node=None, prompt_node="5", format_prompt=str):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
@@ -67,12 +80,13 @@ def main(name, *, image_node=None, prompt_node="5"):
     with TemporaryDirectory() as directory, cpu_generator():
         work = Path(directory)
         prepare_workspace(work, config["models"])
+        prepare_reference_audio(work, config)
         lookup = video_nodes(work, config)
         from comfy_api.latest import Types
 
         models = {}
         for index, request in enumerate(requests):
-            prompt = config.get("prompt_prefix", "") + request["prompt"]
+            prompt = config.get("prompt_prefix", "") + format_prompt(request["prompt"])
             graph[prompt_node]["inputs"]["text"] = prompt
             graph["12"]["inputs"]["noise_seed"] = request["seed"]
             if image_node:
