@@ -108,3 +108,4 @@
 - [Paper Cut Diffusion](paper_cut_diffusion/)
 - [Voxel Art Diffusion](voxel_art_diffusion/)
 - [Paint Journey v2](paint_journey_v2/)
+- [HassanBlend 1.4](hassanblend_1_4/)
