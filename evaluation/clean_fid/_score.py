@@ -67,7 +67,10 @@ def main():
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
     parser.add_argument("--device", choices=("cpu", "cuda"))
+    parser.add_argument("--threads", type=int)
     args = parser.parse_args()
+    if args.threads is not None:
+        torch.set_num_threads(args.threads)
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
     if {p.name for p in generated.iterdir()} != {f"{i:04d}.png" for i in range(100)}:

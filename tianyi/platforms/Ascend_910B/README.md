@@ -200,3 +200,4 @@
 ## Score SDE VE
 
 - [NCSN++ Church](ncsnpp_church/)
+- [NCSN++ Bedroom](ncsnpp_bedroom/)

@@ -49,6 +49,8 @@ def main(*, ascend=False):
     score = ["-m", f"evaluation.{protocol}._score", config]
     if ascend and protocol == "clean_fid":
         score.extend(["--device", "cpu"])
+        if args.model == "ncsnpp_bedroom":
+            score.extend(["--threads", "8"])
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     if ascend:
         command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
