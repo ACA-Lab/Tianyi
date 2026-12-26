@@ -212,3 +212,4 @@
 - [Anime Face](fastgan_anime_face/)
 - [Fauvism](fastgan_fauvism/)
 - [Painting](fastgan_painting/)
+- [Shells](fastgan_shells/)
