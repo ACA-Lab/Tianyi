@@ -23,12 +23,12 @@ def sample(pipe, request, sampling, condition, *, latents=None):
     image.save(output)
 
 
-def main(name):
+def main(name, generate_image=generate):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     run_cli(
         partial(load_pipeline, device="npu:0"),
-        partial(generate, sample=sample),
+        partial(generate_image, sample=sample),
         config,
         __doc__,
     )

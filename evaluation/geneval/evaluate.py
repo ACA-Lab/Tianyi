@@ -105,16 +105,7 @@ def summarize(results, prompts):
     }
 
 
-def generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix):
-    fixture = config.get("geneval_references")
-    write_requests(
-        directory,
-        prompts,
-        with_references=bool(fixture),
-        overrides=config.get("geneval_request_overrides"),
-        fixed_reference=fixed_reference,
-        prompt_suffix=prompt_suffix or config.get("geneval_prompt_suffix", ""),
-    )
+def prepare_references(fixture, env):
     if fixture:
         subprocess.run(
             [
@@ -129,6 +120,19 @@ def generate(model, directory, prompts, config, env, fixed_reference, prompt_suf
             check=True,
             env=env,
         )
+
+
+def generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix):
+    fixture = config.get("geneval_references")
+    write_requests(
+        directory,
+        prompts,
+        with_references=bool(fixture),
+        overrides=config.get("geneval_request_overrides"),
+        fixed_reference=fixed_reference,
+        prompt_suffix=prompt_suffix or config.get("geneval_prompt_suffix", ""),
+    )
+    prepare_references(fixture, env)
     subprocess.run(
         [
             ROOT / "tianyi/models" / model / "run.sh",

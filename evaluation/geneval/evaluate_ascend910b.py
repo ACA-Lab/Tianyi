@@ -1,11 +1,18 @@
 """Generate the first 100 GenEval prompts on Ascend 910B and score them on CPU."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
 
-from evaluation.geneval.evaluate import ROOT, load_prompts, score, write_requests
+from evaluation.geneval.evaluate import (
+    ROOT,
+    load_prompts,
+    prepare_references,
+    score,
+    write_requests,
+)
 
 
 def main():
@@ -17,8 +24,11 @@ def main():
     output = args.output_dir or ROOT / "outputs" / args.model / "geneval100-ascend910b"
     output.mkdir(parents=True, exist_ok=True)
     prompts = load_prompts(100)
-    write_requests(output, prompts)
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    fixture = json.loads(config.read_text()).get("geneval_references")
+    write_requests(output, prompts, with_references=bool(fixture))
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    prepare_references(fixture, env)
     subprocess.run(
         [model / "run.sh", "--requests", "/outputs/requests.jsonl"],
         env=env,

@@ -33,6 +33,7 @@
 - [ControlNet 1.1 SD 1.5 Shuffle](controlnet_sd15_shuffle_coco25/)
 - [ControlNet 1.1 SD 1.5 Canny](controlnet_v11p_sd15_canny/)
 - [SD ControlNet Canny](sd_controlnet_canny_coco25/)
+- [Color-Canny ControlNet](color_canny_controlnet/)
 - [ControlNet 1.1 SD 1.5 Depth](controlnet_sd15_depth_coco25/)
 - [SD ControlNet Depth](sd_controlnet_depth_coco25/)
 - [lllyasviel/control_v11p_sd15_lineart](controlnet_sd15_lineart_coco25/)
