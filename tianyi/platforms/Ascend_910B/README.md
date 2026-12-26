@@ -58,6 +58,7 @@
 ## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [Arcane Diffusion](arcane_diffusion/)
 - [Monetico](monetico/)
 - [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
 - [BigLoveKlein1 FP8](biglove_klein_1_fp8/)
