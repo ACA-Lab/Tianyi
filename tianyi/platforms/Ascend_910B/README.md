@@ -534,6 +534,7 @@
 - [LTX 2.3 CRT Animation](ltx23_crt_animation/)
 
 - [Lora-Daddy LTX 2.3 Transition](ltx23_lora_daddy_transition/)
+- [LTX-2.3 Distilled INT4](ltx23_mlx_q4_cuda/)
 
 ## Wan2.1-Fun
 
