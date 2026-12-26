@@ -18,3 +18,4 @@
 - [cyberkongz](huggingnft_cyberkongz/)
 - [dooggies](huggingnft_dooggies/)
 - [etherbears](huggingnft_etherbears/)
+- [hapeprime](huggingnft_hapeprime/)
