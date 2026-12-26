@@ -10,18 +10,28 @@ SHARDS = 4
 SHARD_SIZE = 250
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["fewshot_anime_face_ddpm"])
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
-    output = (
-        args.output_dir or ROOT / "outputs" / args.model / "anigan_test"
-    ).resolve()
+    run = "anigan_test-ascend910b" if ascend else "anigan_test"
+    output = (args.output_dir or ROOT / "outputs" / args.model / run).resolve()
+    models = "tianyi/models"
+    runner = [
+        ROOT / "scripts/run_a100.sh",
+        "a100-cu124-huggingnft",
+        "env",
+        "CUDA_VISIBLE_DEVICES=",
+        "python",
+    ]
+    if ascend:
+        models = "tianyi/platforms/Ascend_910B"
+        runner = ["bash", ROOT / "scripts/run_ascend910b.sh"]
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = ROOT / "tianyi/models" / args.model / "run.sh"
+    launcher = ROOT / models / args.model / "run.sh"
     for index in range(SHARDS):
         subprocess.run(
             [
@@ -39,11 +49,7 @@ def main():
 
     subprocess.run(
         [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-huggingnft",
-            "env",
-            "CUDA_VISIBLE_DEVICES=",
-            "python",
+            *runner,
             "-m",
             "evaluation.anigan_test.score_full",
             "--device",
