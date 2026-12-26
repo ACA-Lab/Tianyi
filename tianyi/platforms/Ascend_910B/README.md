@@ -175,6 +175,7 @@
 - [ProtoThing 200](protothing_200/)
 - [Cafe Instagram Unofficial](cafe_instagram_unofficial/)
 - [Replicant Test01](replicant_test01/)
+- [Replicant v3.0](replicant_v3_0/)
 
 ## FLUX.1 LoRAs
 
