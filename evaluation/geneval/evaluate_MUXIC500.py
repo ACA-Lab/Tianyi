@@ -1078,6 +1078,7 @@ def evaluate(
     score_on_gpu = model in (
         "flux_1_dev_abliterated_v2",
         "flux_eric_cat",
+        "open_niji_v2",
         "alt_diffusion",
         "srpo_refine_fp8",
         "sketchstyle_cutesexyrobutts",

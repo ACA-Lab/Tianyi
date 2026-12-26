@@ -4444,7 +4444,7 @@ The C500 run matched 48 of 80 single-object prompts and 6 of 20 two-object promp
 
 ### OpenNiji V2 on MetaX C500
 
-Follow the [model setup](../../tianyi/platforms/MUXI_C500/open_niji_v2/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/open_niji_v2/README.md) to build the shared image and select a card. The model uses the embedded CLIP encoder and 50 PNDM steps. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on C500.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_niji_v2

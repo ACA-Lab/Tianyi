@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "ShoukanLabs/OpenNiji-V2",
+    "revision": "0f080a619bd929385229d7009fe7c4a4a173bdf0",
+    "filename": "OpenNiji-V2.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}

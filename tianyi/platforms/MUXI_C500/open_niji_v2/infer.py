@@ -1,29 +1,31 @@
-"""Generate images with OpenNiji V2 on MetaX C500."""
+"""Generate images with OpenNiji-V2 on MetaX C500."""
 
-from copy import deepcopy
+from functools import partial
 from pathlib import Path
 
 import torch
+import torch.nn.functional as F
 
-from tianyi.models.open_niji_v2 import infer
+from tianyi.models.stable_diffusion import load_sd15_single_file
+from tianyi.models.text_to_image import run_cli
 
 
-def use_fp32_decode(vae):
-    decode = deepcopy(vae).float().eval().decode
-
-    def decode_latents(latents, *args, **kwargs):
-        with torch.autocast(latents.device.type, enabled=False):
-            (pixels,) = decode(latents.float(), *args, **kwargs)
-        return (pixels.half(),)
-
-    vae.decode = decode_latents
+def group_norm(layer, x):
+    # Normalize each group separately to keep the final VAE block in FP16.
+    groups = x.reshape(x.shape[0], layer.num_groups, -1)
+    unit = F.layer_norm(groups, (groups.shape[-1],), eps=layer.eps).reshape_as(x)
+    return torch.addcmul(layer.bias[:, None, None], unit, layer.weight[:, None, None])
 
 
 def load_pipeline(config):
-    pipe = infer.load_single_file(config, scheduler_class=infer.DDIMScheduler)
-    use_fp32_decode(pipe.vae)
+    pipe = load_sd15_single_file(config, upcast_vae=False)
+    decoder = pipe.vae.decoder
+    for layer in decoder.up_blocks[-1].modules():
+        if isinstance(layer, torch.nn.GroupNorm):
+            layer.forward = partial(group_norm, layer)
+    decoder.conv_norm_out.forward = partial(group_norm, decoder.conv_norm_out)
     return pipe
 
 
 if __name__ == "__main__":
-    infer.run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
