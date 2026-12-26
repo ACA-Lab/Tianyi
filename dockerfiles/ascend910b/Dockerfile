@@ -448,3 +448,11 @@ RUN . /tmp/model-sources.env \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/bytedance/OneReward/tar.gz/$ONEREWARD_REV', '/tmp/one.tgz')" \
     && tar xzf /tmp/one.tgz -C "$root" --strip-components=1 "OneReward-$ONEREWARD_REV/src/pipeline_flux_fill_with_cfg.py" "OneReward-$ONEREWARD_REV/LICENSE" \
     && rm /tmp/one.tgz /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vibe && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ai-forever/VIBE/tar.gz/$VIBE_REVISION', '/tmp/vibe.tgz')" \
+    && tar xzf /tmp/vibe.tgz -C "$root" --strip-components=1 "VIBE-$VIBE_REVISION/vibe" "VIBE-$VIBE_REVISION/LICENSE" \
+    && rm /tmp/vibe.tgz /tmp/model-sources.env \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3

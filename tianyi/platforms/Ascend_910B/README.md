@@ -659,4 +659,5 @@
 
 ## Image editing
 
+- [VIBE Image Edit](vibe_image_edit/)
 - [Kandinsky 2.1 image editing](kandinsky_2_1_img2img/)

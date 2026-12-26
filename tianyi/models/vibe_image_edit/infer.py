@@ -10,10 +10,10 @@ from vibe.editor import ImageEditor
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     return ImageEditor(
-        checkpoint_path=snapshot_download(**config["snapshot"]), device="cuda:0"
+        checkpoint_path=snapshot_download(**config["snapshot"]), device=device
     )
 
 
