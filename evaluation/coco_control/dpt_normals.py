@@ -38,19 +38,21 @@ def mean_cosine(condition, prediction):
 
 
 class DptNormals:
-    def __init__(self):
+    def __init__(self, device="cuda:0"):
         self.processor = AutoImageProcessor.from_pretrained(MODEL, revision=REVISION)
         self.estimator = (
             DPTForDepthEstimation.from_pretrained(
                 MODEL, revision=REVISION, use_safetensors=False
             )
-            .to("cuda:0")
+            .to(device)
             .eval()
         )
 
     @torch.inference_mode()
     def predict(self, image):
-        inputs = self.processor(images=image, return_tensors="pt").to("cuda:0")
+        inputs = self.processor(images=image, return_tensors="pt").to(
+            self.estimator.device
+        )
         depth = self.estimator(**inputs).predicted_depth[0].float().cpu().numpy()
         return normal_map(depth)
 

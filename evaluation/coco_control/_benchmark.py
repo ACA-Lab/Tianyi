@@ -48,7 +48,7 @@ def load_protocol(name, device="cuda:0"):
     if name == "dpt_normals":
         from .dpt_normals import DptNormals
 
-        return ConditionImage(DptNormals())
+        return ConditionImage(DptNormals(device))
     if name == "normalbae":
         from .normalbae import NormalBae
 
