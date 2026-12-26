@@ -34,3 +34,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd15 \
         opencv-python-headless==4.11.0.86 controlnet-aux==0.0.10 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && printf '%s\n' '__version__ = "0.0.10"' > /opt/sd15/controlnet_aux/__init__.py
+
+# NormalBae uses the 0.0.3 detector API and its bundled EfficientNet encoder.
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/normalbae controlnet-aux==0.0.3 \
+    && printf '%s\n' '__version__ = "0.0.3"' > /opt/normalbae/controlnet_aux/__init__.py

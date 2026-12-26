@@ -37,6 +37,8 @@ def main(*, ascend=False):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if ascend:
         env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd15"
+        if config["coco_condition"] == "normalbae":
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/normalbae:/opt/sd15"
         launcher = ["bash", ROOT / "scripts/run_ascend910b.sh"]
         models = ROOT / "tianyi/platforms/Ascend_910B"
     else:
