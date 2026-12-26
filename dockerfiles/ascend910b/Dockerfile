@@ -467,3 +467,10 @@ RUN root=/opt/tianyi/qwen2vl-flux \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen2vl-flux-a100.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" transformers==4.45.0 tokenizers==0.20.3 diffusers==0.30.1 \
     && rm /tmp/qwen2vl-flux.tgz /tmp/qwen2vl-flux-a100.patch
+
+COPY model-sources.env /tmp/model-sources.env
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/stream3r && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/NIRVANALAN/STream3R/tar.gz/$STREAM3R_REVISION', '/tmp/stream3r.tgz')" \
+    && tar -xzf /tmp/stream3r.tgz -C "$root" --strip-components=1 --wildcards '*/stream3r' '*/LICENSE' \
+    && rm /tmp/stream3r.tgz /tmp/model-sources.env
