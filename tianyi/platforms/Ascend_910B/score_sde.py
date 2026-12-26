@@ -1,5 +1,6 @@
 """Capture one FP32 Score SDE VE predictor-corrector step on Ascend."""
 
+import json
 from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
@@ -10,7 +11,8 @@ from diffusers.models import resnet
 from diffusers.models.downsampling import FirDownsample2D
 from diffusers.models.upsampling import FirUpsample2D, upfirdn2d_native
 
-from tianyi.models.unconditional_ddpm import run_cli
+from tianyi.models.score_sde import load_pipeline
+from tianyi.models.unconditional_ddpm import parse_args, run_cli
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
@@ -121,7 +123,10 @@ def generate(pipe, config, args):
         for i in range(args.count):
             generators = [torch.Generator().manual_seed(args.seed + i)]
             initial = noise(generators, size)
-            image = (initial * scheduler.init_noise_sigma).to(model.device)
+            if config["component_layout"] == "subfolders":
+                image = initial.to(model.device) * scheduler.init_noise_sigma
+            else:
+                image = (initial * scheduler.init_noise_sigma).to(model.device)
             for index in range(steps):
                 sigma, upper, lower = scales[index].unbind()
                 inputs = (
@@ -151,3 +156,13 @@ def main(name):
         pipeline_class=ScoreSdeVePipeline,
         scheduler_class=ScoreSdeVeScheduler,
     )
+
+
+def run_custom(name):
+    args = parse_args()
+    use_fp32()
+    path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    config = json.loads(path.read_text())
+    pipe = load_pipeline(config["repo_id"], config["revision"], "npu:0")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    generate(pipe, config, args)

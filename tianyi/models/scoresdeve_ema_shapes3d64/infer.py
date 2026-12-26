@@ -1,39 +1,18 @@
 """Generate 64×64 images from seeded noise with ScoreSDE VE Shapes3D."""
 
 import argparse
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import torch
-from huggingface_hub import snapshot_download
+
+from tianyi.models.score_sde import load_pipeline as load_score_sde
 
 
-def load_source(path):
-    spec = spec_from_file_location(path.stem, path)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def load_pipeline():
-    root = Path(
-        snapshot_download(
-            "eurecom-ds/scoresdeve-ema-shapes3d-64",
-            revision="c6966d261b161d4c2472f73f2554ba9b1fd23cf4",
-            allow_patterns=["pipeline.py", "unet/*", "scheduler/*"],
-        )
-    )
-    unet_module = load_source(root / "unet/unet_model.py")
-    scheduler_module = load_source(root / "scheduler/sde_ve_scheduler.py")
-    pipeline_module = load_source(root / "pipeline.py")
-    unet = unet_module.UNet2DModel.from_pretrained(
-        root / "unet", torch_dtype=torch.float32, local_files_only=True
-    ).to("cuda:0")
-    scheduler = scheduler_module.ScoreSdeVeScheduler.from_pretrained(
-        root / "scheduler", local_files_only=True
-    )
-    return pipeline_module.ScoreSdeVePipeline(unet=unet, scheduler=scheduler).to(
-        "cuda:0"
+def load_pipeline(device="cuda:0"):
+    return load_score_sde(
+        "eurecom-ds/scoresdeve-ema-shapes3d-64",
+        "c6966d261b161d4c2472f73f2554ba9b1fd23cf4",
+        device,
     )
 
 

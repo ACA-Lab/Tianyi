@@ -55,3 +55,4 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/lightning19 \
 
 # Match the A100 OpenCV encoder used to verify the portrait crops.
 RUN python -m pip install --no-cache-dir --no-deps opencv-python-headless==4.10.0.84
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/parquet19 pyarrow==19.0.1

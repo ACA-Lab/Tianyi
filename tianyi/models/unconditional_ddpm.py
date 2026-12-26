@@ -37,6 +37,17 @@ def load_flat_pipeline(
     return pipeline_class(unet=unet, scheduler=scheduler).to(device)
 
 
+def parse_args(seed=42):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=seed)
+    parser.add_argument("--count", type=int, default=1)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    if args.count < 1:
+        parser.error("--count must be positive")
+    return args
+
+
 def run_cli(
     config_path,
     *,
@@ -46,13 +57,7 @@ def run_cli(
     generate=None,
     **load_options,
 ):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--count", type=int, default=1)
-    parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
-    if args.count < 1:
-        parser.error("--count must be positive")
+    args = parse_args()
     config = json.loads(config_path.read_text())
     repo = config["repo_id"]
     revision = config["revision"]

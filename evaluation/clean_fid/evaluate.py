@@ -53,6 +53,8 @@ def main(*, ascend=False):
             score.extend(["--threads", "8"])
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     if ascend:
+        if profile == "a100-cu124-parquet19":
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/parquet19"
         command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
     else:
         command = [
