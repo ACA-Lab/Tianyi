@@ -23,8 +23,7 @@ def load_audio(path):
 
 
 @torch.inference_mode()
-def score(samples, directory):
-    device = "cuda:0"
+def score(samples, directory, device="cuda:0"):
     processor = ClapProcessor.from_pretrained(REPO_ID, revision=REVISION)
     model = ClapModel.from_pretrained(REPO_ID, revision=REVISION).eval().to(device)
     scores = []
@@ -60,12 +59,13 @@ def main():
     )
     parser.add_argument("--audio-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
 
     samples = json.loads(
         Path(__file__).with_name("fixtures.json").read_text(encoding="utf-8")
     )["samples"]
-    scores = score(samples, args.audio_dir)
+    scores = score(samples, args.audio_dir, args.device)
     mean = float(np.mean([row["clap_cosine"] for row in scores]))
     result = {
         "metric": "mean_clap_cosine",

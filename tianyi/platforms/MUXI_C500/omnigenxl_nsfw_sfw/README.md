@@ -1,0 +1,25 @@
+# OmniGenXL NSFW/SFW on MetaX C500
+
+[OmniGenXL NSFW/SFW](https://huggingface.co/stablediffusionapi/omnigenxl-nsfw-sfw) is an SDXL model that generates images from text. The runner loads its published UNet, VAE, tokenizers and two text encoders from Hugging Face.
+
+## Inference
+
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500)
+and set `MUXI_RENDER_DEVICE` to the assigned card. The runner reads the
+[A100 configuration](../../../models/omnigenxl_nsfw_sfw/config.json) for
+512 × 512 images, 50 Euler steps and guidance 7.5.
+
+```sh
+bash tianyi/platforms/MUXI_C500/omnigenxl_nsfw_sfw/run.sh \
+  --prompt "a photo of a bench" --seed 42 --output /outputs/bench.png
+```
+
+## Evaluation
+
+[GenEval](../../../../evaluation/geneval/README.md) generates one image for
+each of the first 100 prompts. Both platforms use a CPU generator with
+seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model omnigenxl_nsfw_sfw
+```

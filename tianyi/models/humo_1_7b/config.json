@@ -1,4 +1,6 @@
 {
+  "vbench_i2v_expected_frames": 97,
+  "vbench_i2v_score_device": "cpu",
   "checkpoint": {
     "repo_id": "bytedance-research/HuMo",
     "revision": "3a4a1610d399a5cbb932d54dc229944029803ff7",

@@ -1,0 +1,25 @@
+--- a/scripts/sr_val_ddpm_text_T_vqganfin_old.py
++++ b/scripts/sr_val_ddpm_text_T_vqganfin_old.py
+@@ -224 +224 @@
+-		torchvision.transforms.Resize(opt.input_size),
++		torchvision.transforms.Resize(opt.input_size, antialias=True),
+@@ -237 +237 @@
+-	img_list_ori = os.listdir(opt.init_img)
++	img_list_ori = sorted(os.listdir(opt.init_img))
+@@ -308,0 +309,12 @@
++				torch.backends.cudnn.benchmark = False
++				torch.backends.cudnn.deterministic = True
++				torch.use_deterministic_algorithms(True, warn_only=True)
++
++				# The fused C500 path lets later tokens affect the first OpenCLIP token.
++				def explicit_attention(module, args, kwargs):
++					kwargs["need_weights"] = True
++					return args, kwargs
++
++				for block in model.cond_stage_model.model.transformer.resblocks[:-1]:
++					block.attn.register_forward_pre_hook(explicit_attention, with_kwargs=True)
++
+@@ -309,0 +322,3 @@
++					position = os.path.splitext(img_list[0])[0]
++					if position.isdecimal():
++						seed_everything(opt.seed + int(position))

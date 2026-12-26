@@ -8,6 +8,6 @@
   "evaluation": {
     "benchmark": "inat_butterfly",
     "profile": "a100-cu124-numpy226",
-    "device": "cuda"
+    "device": "cpu"
   }
 }

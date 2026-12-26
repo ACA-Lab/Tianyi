@@ -4,7 +4,8 @@ from pathlib import Path
 
 from tianyi.models.comfy_video import run_image_to_video
 
-if __name__ == "__main__":
+
+def main():
     run_image_to_video(
         Path(__file__).resolve().parent,
         __doc__,
@@ -15,3 +16,7 @@ if __name__ == "__main__":
         save_node="15",
         copy_input=True,
     )
+
+
+if __name__ == "__main__":
+    main()

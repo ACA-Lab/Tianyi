@@ -5,6 +5,7 @@
   "num_inference_steps": 1000,
   "batch_size": 100,
   "generator_device": "cuda",
+  "seed_global_rng": true,
   "evaluation": {
     "profile": "a100-cu117-eval",
     "batch_size": 32,

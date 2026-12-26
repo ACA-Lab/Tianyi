@@ -34,6 +34,9 @@
     "boundary": 0.9
   },
   "fps": 16,
+  "writer": "videox",
+  "vbench_decoded_frames": 81,
+  "vbench_score_device": "cpu",
   "lora": {
     "repo_id": "alibaba-pai/Wan2.2-Fun-Reward-LoRAs",
     "revision": "98ccd8617f3101dc7ca388510dd7e65f5f42d91c",

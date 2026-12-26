@@ -15,11 +15,13 @@ MODEL = Path(__file__).resolve().parent
 AUTHOR_TRACK = Path("/opt/tianyi/ati/examples/tracks/fish.pth")
 
 
-def main():
+def main(*, gpu_count=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--track", type=Path, default=AUTHOR_TRACK)
     args, requests = parse_video_requests(parser, image_conditioned=True)
     config = json.loads((MODEL / "config.json").read_text())
+    if gpu_count is None:
+        gpu_count = config["gpu_count"]
     weights = Path(snapshot_download(**config["checkpoint"])).resolve()
     components = Path(snapshot_download(**config["wan_components"])).resolve()
 
@@ -37,13 +39,20 @@ def main():
         for request in requests:
             request.setdefault("track", args.track)
         manifest.write_text(json.dumps(requests, default=str), encoding="utf-8")
-        subprocess.run(
+        launcher = (
             [
-                sys.executable,
                 "-m",
                 "torch.distributed.run",
                 "--standalone",
-                f"--nproc_per_node={config['gpu_count']}",
+                f"--nproc_per_node={gpu_count}",
+            ]
+            if gpu_count > 1
+            else []
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                *launcher,
                 "-m",
                 "tianyi.models.ati._sample",
                 checkpoint,

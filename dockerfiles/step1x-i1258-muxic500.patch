@@ -1,0 +1,44 @@
+--- a/inference.py
++++ b/inference.py
+@@ -23 +22,0 @@
+-from modules.multigpu import parallel_transformer, teacache_transformer, parallel_teacache_transformer
+@@ -27,4 +25,0 @@
+-from xfuser.core.distributed import (
+-    get_world_group,
+-    initialize_model_parallel,
+-)
+@@ -33,0 +29,2 @@
++    from xfuser.core.distributed import initialize_model_parallel
++
+@@ -159,0 +157,2 @@
++            from xfuser.core.distributed import get_world_group
++
+@@ -603,0 +603 @@
++    from modules.multigpu import parallel_transformer, teacache_transformer, parallel_teacache_transformer
+--- a/modules/attention.py
++++ b/modules/attention.py
+@@ -5 +4,0 @@
+-from xfuser.model_executor.layers.usp import USP
+@@ -10 +8,0 @@
+-        _flash_attn_forward,
+@@ -128,0 +127,2 @@
++        from xfuser.model_executor.layers.usp import USP
++
+--- a/modules/layers.py
++++ b/modules/layers.py
+@@ -27 +26,0 @@
+-from liger_kernel.ops.rms_norm import LigerRMSNormFunction
+@@ -34 +32,0 @@
+-        _flash_attn_forward,
+@@ -475,8 +473,3 @@
+-        return LigerRMSNormFunction.apply(
+-            x,
+-            weight,
+-            eps,
+-            0.0,
+-            "gemma",
+-            True,
+-        )
++        value = x.float()
++        inv_rms = torch.rsqrt((value * value).mean(-1, keepdim=True) + eps)
++        return (value * inv_rms * weight.float()).to(x.dtype)

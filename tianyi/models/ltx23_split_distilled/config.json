@@ -44,5 +44,6 @@
     "--async-offload",
     "1"
   ],
-  "vbench_i2v_metric": "vbench_i2v_macro_mean_10\uff0810\u9879\u5b98\u65b9VBench-I2V\u6307\u6807\u7b97\u672f\u5e73\u5747\uff09"
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10\uff0810\u9879\u5b98\u65b9VBench-I2V\u6307\u6807\u7b97\u672f\u5e73\u5747\uff09",
+  "vbench_i2v_expected_frames": 33
 }

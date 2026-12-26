@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "xiaolxl/Gf_style2",
+    "revision": "0ba97a9f34fd7eac063e6075dd7579fbf7a19620",
+    "filename": "Gf_style2.ckpt"
+  },
+  "scheduler": {
+    "use_karras_sigmas": true,
+    "timestep_spacing": "linspace"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "negative_prompt": "(((simple background))),monochrome ,lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, lowres, bad anatomy, bad hands, text, error, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, ugly,pregnant,vore,duplicate,morbid,mut ilated,tran nsexual, hermaphrodite,long neck,mutated hands,poorly drawn hands,poorly drawn face,mutation,deformed,blurry,bad anatomy,bad proportions,malformed limbs,extra limbs,cloned face,disfigured,gross proportions, (((missing arms))),(((missing legs))), (((extra arms))),(((extra legs))),pubic hair, plump,bad legs,error legs,username,blurry,bad feet"
+  }
+}

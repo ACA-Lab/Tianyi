@@ -22,5 +22,6 @@
   "server_args": [
     "--reserve-vram",
     "6"
-  ]
+  ],
+  "vbench_i2v_expected_frames": 49
 }

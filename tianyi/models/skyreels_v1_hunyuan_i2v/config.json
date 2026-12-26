@@ -58,5 +58,6 @@
       "text_encoder/model.safetensors.index.json"
     ]
   },
+  "vbench_i2v_expected_frames": 49,
   "prompt_prefix": "FPS-24, "
 }

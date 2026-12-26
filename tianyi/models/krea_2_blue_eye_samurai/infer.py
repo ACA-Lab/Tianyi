@@ -9,17 +9,21 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, base=None, device=None, **components):
     torch.set_num_threads(4)
     pipe = DiffusionPipeline.from_pretrained(
-        snapshot_download(**config["base"]),
+        snapshot_download(**config["base"]) if base is None else base,
         custom_pipeline="/opt/tianyi/krea2-edit/outfit/pipeline.py",
         torch_dtype=torch.bfloat16,
         local_files_only=True,
         trust_remote_code=True,
+        **components,
     )
     pipe.load_lora_weights(hf_hub_download(**config["adapter"]))
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 

@@ -19,7 +19,7 @@ def load_pipeline(config):
 @torch.inference_mode()
 def edit(pipe, request, sampling):
     with Image.open(request["image"]) as source:
-        image = source.convert("RGB").resize((512, 512))
+        image = source.convert("RGB")
     generator = torch.Generator("cpu").manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling

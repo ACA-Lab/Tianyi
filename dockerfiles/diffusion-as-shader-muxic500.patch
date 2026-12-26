@@ -1,0 +1,24 @@
+--- a/models/pipelines.py
++++ b/models/pipelines.py
+@@ -12,0 +13 @@
++from models.diffusion_as_shader_maca import C500AutoencoderKLCogVideoX, chunk_attention_queries
+@@ -46,0 +48 @@
++    @chunk_attention_queries()
+@@ -77 +79 @@
+-        from diffusers import AutoencoderKLCogVideoX, CogVideoXDDIMScheduler
++        from diffusers import CogVideoXDDIMScheduler
+@@ -80 +82 @@
+-        vae = AutoencoderKLCogVideoX.from_pretrained(model_path, subfolder="vae")
++        vae = C500AutoencoderKLCogVideoX.from_pretrained(model_path, subfolder="vae")
+@@ -114,2 +116,2 @@
+-        pipe.to(self.device, dtype=dtype)
+-        # pipe.enable_sequential_cpu_offload()
++        pipe.to(dtype=dtype)
++        pipe.vae.to(self.device)
+@@ -130,0 +133,2 @@
++        pipe.vae.to("cpu")
++        pipe.enable_sequential_cpu_offload()
+--- a/models/cogvideox_tracking.py
++++ b/models/cogvideox_tracking.py
+@@ -579 +578,0 @@
+-        self.transformer = torch.compile(self.transformer)

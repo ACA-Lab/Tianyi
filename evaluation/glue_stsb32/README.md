@@ -11,3 +11,13 @@ scripts/run_a100.sh a100-cu124-parquet19-cpu python -m evaluation.glue_stsb32.ev
 ```
 
 The scorer writes each pair’s cosine similarity and reports Spearman rank correlation against human similarity judgments. The archived Q4_K_M score was **0.3863461824**. This evaluates text embeddings on a small subset. Training overlap is unknown.
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 command downloads the same GLUE split, encodes the same sentence pairs and calls the shared scorer.
+
+```sh
+python3 -m evaluation.glue_stsb32.evaluate_MUXIC500 --model wan_umt5_q4_k_m
+```
+
+Results are written to `outputs/wan_umt5_q4_k_m/glue_stsb32_muxic500/`. [C500 inference](../../tianyi/platforms/MUXI_C500/wan_umt5_q4_k_m/README.md)

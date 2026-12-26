@@ -2,8 +2,13 @@
 
 from pathlib import Path
 
-from tianyi.models.stable_diffusion import load_pipeline
+from tianyi.models.stable_diffusion import load_pipeline as load_sd
+from tianyi.models.stable_diffusion import use_cpu_text
 from tianyi.models.text_to_image import run_cli
+
+
+def load_pipeline(config):
+    return use_cpu_text(load_sd(config))
 
 
 def main():

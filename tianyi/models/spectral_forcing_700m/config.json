@@ -31,5 +31,8 @@
     "cfg": 2.9,
     "interval_min": 0.1,
     "interval_max": 1.0
+  },
+  "imagenet_class_fid": {
+    "batch_size": 16
   }
 }

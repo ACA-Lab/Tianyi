@@ -49,7 +49,13 @@ def prepare_requests():
     return videos, requests
 
 
-def main():
+def main(
+    *,
+    infer_module="tianyi.models.videocof.infer",
+    device="cuda:0",
+    dino_repo="/opt/tianyi/direct3d-s2/dinov2",
+    clip_cache=None,
+):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/videocof"))
     args = parser.parse_args()
@@ -63,7 +69,7 @@ def main():
         [
             sys.executable,
             "-m",
-            "tianyi.models.videocof.infer",
+            infer_module,
             "--requests",
             str(manifest),
             "--output-dir",
@@ -88,12 +94,13 @@ def main():
             "33",
             "--clip_model",
             "ViT-B/32",
+            *(["--clip_download_root", clip_cache] if clip_cache else []),
             "--dino_model_name",
             "dinov2_vits14",
             "--dino_repo",
-            "/opt/tianyi/direct3d-s2/dinov2",
+            dino_repo,
             "--device",
-            "cuda:0",
+            device,
             "--output_json",
             str(metrics),
         ],

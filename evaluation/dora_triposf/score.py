@@ -23,13 +23,13 @@ def chamfer(reconstruction, reference):
     }
 
 
-def main():
+def main(model_loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["triposf"])
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     fixtures = list(prepare(args.output_dir))
-    model = load_model()
+    model = model_loader()
     results = []
     for fixture, mesh in fixtures:
         seed = 42 + fixture["position"]

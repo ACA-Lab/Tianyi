@@ -1,0 +1,20 @@
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -39 +39 @@
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx
+--- a/turbodiffusion/SLA/kernel.py
++++ b/turbodiffusion/SLA/kernel.py
+@@ -252,0 +253,4 @@
++        if BLOCK_M == 128:
++            # Both 64-row tiles use the original query block's sparse key indices.
++            BLOCK_M = 64
++            lut = lut.repeat_interleave(2, dim=-2)[..., :triton.cdiv(L, 64), :].contiguous()
+@@ -265 +269 @@
+-            num_stages=3
++            num_stages=1
+--- a/turbodiffusion/rcm/utils/attention.py
++++ b/turbodiffusion/rcm/utils/attention.py
+@@ -155,0 +156,2 @@
++    if q.shape[2] != k.shape[2]:
++        backends = [SDPBackend.MATH]

@@ -25,6 +25,7 @@ def load_pipeline(config):
     return pipe
 
 
+@torch.inference_mode()
 def edit(pipe, request, sampling):
     size = sampling["width"], sampling["height"]
     with Image.open(request["image"]) as source:

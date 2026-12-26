@@ -1,0 +1,16 @@
+--- a/texture_baker/baker.py
++++ b/texture_baker/baker.py
+@@ -29,2 +29,4 @@
+-            uv, face_indices.to(torch.int32), bake_resolution
+-        )
++            uv.cpu().contiguous(),
++            face_indices.to(device="cpu", dtype=torch.int32).contiguous(),
++            bake_resolution,
++        ).to(uv.device)
+@@ -63,2 +65,4 @@
+-            attr, face_indices.to(torch.int32), rast
+-        )
++            attr.cpu().contiguous(),
++            face_indices.to(device="cpu", dtype=torch.int32).contiguous(),
++            rast.cpu().contiguous(),
++        ).to(attr.device)

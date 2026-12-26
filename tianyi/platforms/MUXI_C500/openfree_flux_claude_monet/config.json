@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/claude-monet",
+    "revision": "41ba142d73894bccfb630f863414107205ac6bf7",
+    "filename": "claude-monet.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  },
+  "geneval_prompt_suffix": " claude monet"
+}

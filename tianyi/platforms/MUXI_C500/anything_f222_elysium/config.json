@@ -1,0 +1,24 @@
+{
+  "checkpoint": {
+    "repo_id": "NUROISEA/anything-mix",
+    "revision": "51922d3ab66fa195877d4caba8a0bdcec955996a",
+    "filename": "anything-f222-15-elysiumv2-10.ckpt"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "prediction_type": "epsilon"
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 7,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu",
+    "clip_skip": 1
+  }
+}

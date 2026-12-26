@@ -1,0 +1,34 @@
+--- a/hqqsvd/linear.py
++++ b/hqqsvd/linear.py
+@@ -1,4 +1,5 @@
+ import math
++import os
+ import torch
+
+ TORCH_INT_MM = False
+@@ -17,6 +18,10 @@
+ except:
+     pass
+
++# Use native PyTorch INT8 matmul on MetaX.
++if os.environ.get("MUXI_USE_HQQSVD_EAGER_INT8") == "1":
++    TRITON_INT_MM = False
++
+ torch._dynamo.config.cache_size_limit = max(
+     8192, getattr(torch._dynamo.config, "cache_size_limit", 0)
+ )
+@@ -132,8 +137,12 @@
+         self.int8_matmul = int8_matmul
+         self.loras = {}
+
+-        self.forward_no_comfy = torch.compile(self._forward, fullgraph=True)
+-        self.forward_comfy = torch.compile(self._forward)
++        if os.environ.get("MUXI_USE_HQQSVD_EAGER_INT8") == "1":
++            self.forward_no_comfy = self._forward
++            self.forward_comfy = self._forward
++        else:
++            self.forward_no_comfy = torch.compile(self._forward, fullgraph=True)
++            self.forward_comfy = torch.compile(self._forward)
+
+     @classmethod
+     def from_linear(

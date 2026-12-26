@@ -49,7 +49,7 @@ def main():
             check=True,
         )
 
-    metrics = score(work, fixtures, gallery_device="cuda:0")
+    metrics = score(work, fixtures)
     (work / "metrics.json").write_text(
         json.dumps(metrics, indent=2) + "\n", encoding="utf-8"
     )

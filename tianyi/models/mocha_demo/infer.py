@@ -87,6 +87,10 @@ def load_embedder():
 def generate(pipeline, embedder, request):
     audio = embedder.embed(audio_path=str(request["audio"]))
     count = (min(len(audio), 129) - 1) // 4 * 4 + 1
+    noise = request.get("initial_noise")
+    latents = (
+        torch.load(noise, map_location="cpu", weights_only=True) if noise else None
+    )
     pipeline.transformer.to("cuda:1")
     latents = pipeline(
         prompts=[request["prompt"]],
@@ -97,6 +101,7 @@ def generate(pipeline, embedder, request):
         num_frames=count,
         num_inference_steps=50,
         generator=torch.Generator(device="cuda:1").manual_seed(request["seed"]),
+        latents=latents,
         guidance_scale=7.0,
         audio_guidance_scale=2.0,
         timestep_shift=7.0,
@@ -165,6 +170,7 @@ def main():
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--initial-noise", type=Path)
     args = parser.parse_args()
     if args.requests:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]

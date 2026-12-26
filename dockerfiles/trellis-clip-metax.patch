@@ -1,0 +1,20 @@
+--- a/trellis/pipelines/trellis_text_to_3d.py
++++ b/trellis/pipelines/trellis_text_to_3d.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ from typing import *
+ import torch
++from torch.nn.attention import SDPBackend, sdpa_kernel
+ import torch.nn as nn
+ import numpy as np
+ from transformers import CLIPTextModel, AutoTokenizer
+@@ -86,7 +87,8 @@
+         assert isinstance(text, list) and all(isinstance(t, str) for t in text), "text must be a list of strings"
+         encoding = self.text_cond_model['tokenizer'](text, max_length=77, padding='max_length', truncation=True, return_tensors='pt')
+         tokens = encoding['input_ids'].cuda()
+-        embeddings = self.text_cond_model['model'](input_ids=tokens).last_hidden_state
++        with sdpa_kernel(SDPBackend.MATH):
++            embeddings = self.text_cond_model['model'](input_ids=tokens).last_hidden_state
+         
+         return embeddings
+         

@@ -1,0 +1,11 @@
+--- a/mtv/sgm/modules/diffusionmodules/sampling.py
++++ b/mtv/sgm/modules/diffusionmodules/sampling.py
+@@ -24,0 +25,2 @@
++from tianyi.platforms.MUXI_C500.mtvcraft.noise import sampler_noise
++
+@@ -651 +653 @@
+-        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * torch.randn_like(x)
++        x_standard = mult[0] * x - mult[1] * denoised + mult_noise * sampler_noise(x)
+@@ -657 +659 @@
+-            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * torch.randn_like(x)
++            x_advanced = mult[0] * x - mult[1] * denoised_d + mult_noise * sampler_noise(x)

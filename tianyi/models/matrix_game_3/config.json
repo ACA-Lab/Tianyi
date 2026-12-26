@@ -21,5 +21,6 @@
     "vae_type": "mg_lightvae",
     "lightvae_pruning_rate": 0.5
   },
+  "vbench_i2v_expected_frames": 57,
   "vbench_i2v_exclude_camera_motion": true
 }

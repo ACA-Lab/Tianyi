@@ -15,3 +15,9 @@ The clean decoder reads the embedded tensor before PNG quantization. The other t
 | Bicubic resize | 3,182 | 0.994375 | 96 |
 
 Mean embedding PSNR was 20.4322 dB. The evaluator writes the marked PNGs, expected and recovered bits per image, and aggregate metrics to the output directory.
+
+On C500, use the shared image and select one render node. The evaluator runs the same four groups of 25 images on that card. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+
+```sh
+python3 -m evaluation.imagenetv2_watermark.evaluate_MUXIC500 --model watermark_anything
+```

@@ -91,7 +91,7 @@ def save_video(model, preset, prompt, seed, output, *, warmup):
     write_video(frames, str(output), fps=16, quality=5)
 
 
-def run(config, description, *, recover_awq, warmup):
+def run(config, description, *, recover_awq, warmup, distributed_backend="nccl"):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -123,8 +123,10 @@ def run(config, description, *, recover_awq, warmup):
     }
     torch.cuda.set_device(0)
     with TemporaryDirectory() as work:
-        rendezvous = (Path(work) / "nccl").as_uri()
-        dist.init_process_group("nccl", init_method=rendezvous, rank=0, world_size=1)
+        rendezvous = (Path(work) / distributed_backend).as_uri()
+        dist.init_process_group(
+            distributed_backend, init_method=rendezvous, rank=0, world_size=1
+        )
         try:
             model = load_model(json.loads(config.read_text()), recover_awq=recover_awq)
             for request in requests:

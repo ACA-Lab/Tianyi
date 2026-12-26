@@ -153,7 +153,9 @@ def main():
         frames = rollout(pipeline, request["prompt"], request["image"], request["seed"])
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        imageio.mimsave(output, frames, fps=FPS)
+        imageio.mimsave(
+            output, frames, fps=FPS, codec="libx264", quality=8, macro_block_size=None
+        )
 
 
 if __name__ == "__main__":

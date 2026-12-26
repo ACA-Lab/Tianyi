@@ -59,4 +59,5 @@ if __name__ == "__main__":
         Path(__file__).with_name("config.json"),
         __doc__,
         image_count=2,
+        prompt_required=False,
     )

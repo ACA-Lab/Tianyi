@@ -7,8 +7,8 @@
     ]
   },
   "base": {
-    "repo_id": "genmo/mochi-1-preview",
-    "revision": "14be5fcea23095ed330cb214647916a451e38b6e",
+    "repo_id": "caralhox/mochi-1-preview",
+    "revision": "f50b176ce31ca8b0fc4f2a8281a2842d8d5cb38c",
     "allow_patterns": [
       "decoder.safetensors",
       "dit.safetensors"

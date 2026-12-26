@@ -1,0 +1,101 @@
+--- a/openvid/models/layers/blocks.py
++++ b/openvid/models/layers/blocks.py
+@@ -18,7 +18,7 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ import torch.utils.checkpoint
+-import xformers.ops
++from .c500_attention import block_attention, chunked_attention
+ from einops import rearrange
+ from timm.models.vision_transformer import Mlp
+ 
+@@ -356,10 +356,10 @@
+ 
+         #ipdb.set_trace()
+ 
+-        attn_bias = None
+-        if mask is not None:
+-            attn_bias = xformers.ops.fmha.BlockDiagonalMask.from_seqlens([N] * B, mask)
+-        x = xformers.ops.memory_efficient_attention(q, k, v, p=self.attn_drop.p, attn_bias=attn_bias)
++        if mask is None:
++            x = chunked_attention(q, k, v)
++        else:
++            x = block_attention(q, k, v, [N] * B, mask)
+         #ipdb.set_trace()
+ 
+         x = x.view(B, -1, C)
+@@ -397,7 +397,7 @@
+             exp = -1e9
+             attn_bias[attn_bias==0] = exp
+             attn_bias[attn_bias==1] = 0
+-        x = xformers.ops.memory_efficient_attention(q, k, v, p=self.attn_drop.p, attn_bias=attn_bias)
++        x = chunked_attention(q, k, v, attn_bias)
+ 
+         x = x.view(B, -1, C)
+         x = self.proj(x)
+@@ -439,10 +439,10 @@
+         v = v.view(1, -1, self.num_heads // sp_size, self.head_dim)
+ 
+         # compute attention
+-        attn_bias = None
+-        if mask is not None:
+-            attn_bias = xformers.ops.fmha.BlockDiagonalMask.from_seqlens([N] * B, mask)
+-        x = xformers.ops.memory_efficient_attention(q, k, v, p=self.attn_drop.p, attn_bias=attn_bias)
++        if mask is None:
++            x = chunked_attention(q, k, v)
++        else:
++            x = block_attention(q, k, v, [N] * B, mask)
+         
+         # apply all to all to gather back attention heads and scatter sequence
+         x = x.view(B, -1, self.num_heads // sp_size, self.head_dim)
+--- /dev/null
++++ b/openvid/models/layers/c500_attention.py
+@@ -0,0 +1,29 @@
++import torch
++import torch.nn.functional as F
++
++
++def chunked_attention(q, k, v, bias=None):
++    chunks = []
++    k = k.transpose(1, 2)
++    v = v.transpose(1, 2)
++    for start in range(0, q.shape[1], 512):
++        end = start + 512
++        mask = bias
++        if bias is not None and bias.shape[-2] != 1:
++            mask = bias[..., start:end, :]
++        chunk = F.scaled_dot_product_attention(
++            q[:, start:end].transpose(1, 2), k, v, attn_mask=mask
++        )
++        chunks.append(chunk.transpose(1, 2))
++    return torch.cat(chunks, dim=1)
++
++
++def block_attention(q, k, v, query_lengths, key_lengths):
++    queries = q.split(query_lengths, dim=1)
++    keys = k.split(key_lengths, dim=1)
++    values = v.split(key_lengths, dim=1)
++    blocks = [
++        chunked_attention(query, key, value)
++        for query, key, value in zip(queries, keys, values)
++    ]
++    return torch.cat(blocks, dim=1)
+--- a/openvid/utils/config_utils.py
++++ b/openvid/utils/config_utils.py
+@@ -4,7 +4,6 @@
+ from glob import glob
+ 
+ from mmengine.config import Config
+-from torch.utils.tensorboard import SummaryWriter
+ 
+ 
+ def parse_args(training=False):
+@@ -92,6 +91,8 @@
+ 
+ 
+ def create_tensorboard_writer(exp_dir):
++    from torch.utils.tensorboard import SummaryWriter
++
+     tensorboard_dir = f"{exp_dir}/tensorboard"
+     os.makedirs(tensorboard_dir, exist_ok=True)
+     writer = SummaryWriter(tensorboard_dir)

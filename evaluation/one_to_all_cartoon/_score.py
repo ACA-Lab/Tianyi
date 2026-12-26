@@ -1,5 +1,6 @@
 """Score only the prediction half of the 12 One-to-All cartoon clips."""
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -12,7 +13,7 @@ from evaluation.vbench_i2v._judge_assets import REPO, REVISION
 from evaluation.vbench_i2v._score import decode_all_frames
 
 
-def score(output):
+def score(output, *, device="cuda"):
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
@@ -58,8 +59,8 @@ def score(output):
     )
     model = torch.hub.load("/opt/dino", "dino_vitb16", source="local", pretrained=False)
     model.load_state_dict(torch.load(weight, map_location="cpu"), strict=True)
-    model.to("cuda").eval().requires_grad_(False)
-    aggregate, samples = i2v_subject(model, pairs, "cuda")
+    model.to(device).eval().requires_grad_(False)
+    aggregate, samples = i2v_subject(model, pairs, device)
     result = {
         "vbench_i2v_subject_cartoon12_proxy": float(aggregate),
         "samples": samples,
@@ -68,4 +69,6 @@ def score(output):
 
 
 if __name__ == "__main__":
-    score(Path("/outputs"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    score(Path("/outputs"), device=parser.parse_args().device)

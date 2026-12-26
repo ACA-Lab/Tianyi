@@ -45,5 +45,7 @@
     "num_inference_steps": 40,
     "negative_prompt": "blurry, distorted face, extra limbs, frozen frame, flickering, artifacts, inconsistent identity, silent audio"
   },
-  "fps": 16
+  "fps": 16,
+  "vbench_i2v_expected_frames": 33,
+  "vbench_i2v_score_device": "cpu"
 }

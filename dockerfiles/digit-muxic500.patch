@@ -1,0 +1,42 @@
+--- a/fairseq_user/pretrained_enc/dino/vits.py
++++ b/fairseq_user/pretrained_enc/dino/vits.py
+@@ -214,7 +214,7 @@
+         hidden = F.silu(x1) * x2
+         return self.w3(hidden)
+
+-class SwiGLUFFNFused(SwiGLU):
++class SwiGLUFFNFused(SwiGLU if XFORMERS_AVAILABLE else SwiGLUFFN):
+     def __init__(
+         self,
+         in_features: int,
+--- a/fairseq_user/image_generation_stage2/taming/models/vqgan.py
++++ b/fairseq_user/image_generation_stage2/taming/models/vqgan.py
+@@ -1,8 +1,17 @@
++from functools import partial
++
+ import torch
+ import pytorch_lightning as pl
+
+ from ..modules.diffusionmodules.model import Encoder, Decoder
+ from ..modules.vqvae.quantize import VectorQuantizer2 as VectorQuantizer
++
++
++def group_norm_fp32(layer, value):
++    normalized = torch.nn.functional.group_norm(
++        value.float(), layer.num_groups, layer.weight.float(), layer.bias.float(), layer.eps
++    )
++    return normalized.to(value.dtype)
+
+
+ class VQModel(pl.LightningModule):
+@@ -22,6 +31,10 @@
+         self.image_key = image_key
+         self.encoder = Encoder(**ddconfig)
+         self.decoder = Decoder(**ddconfig)
++        # Keep FP16 weights and activations around the two sensitive normalizations.
++        for name in ("up.3.block.0.norm1", "up.1.block.0.norm1"):
++            layer = self.decoder.get_submodule(name)
++            layer.forward = partial(group_norm_fp32, layer)
+         self.quantize = VectorQuantizer(n_embed, embed_dim, beta=0.25,
+                                         remap=remap, sane_index_shape=sane_index_shape)
+         if ckpt_path is not None:

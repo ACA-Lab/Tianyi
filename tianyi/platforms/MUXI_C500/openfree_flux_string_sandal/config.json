@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/string-sandal",
+    "revision": "520ee84da2e1a23081510c6ceeeb5adafaba8dfe",
+    "filename": "string-sandal.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  },
+  "geneval_prompt_suffix": " SS"
+}

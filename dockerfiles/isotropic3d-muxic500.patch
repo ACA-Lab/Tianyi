@@ -1,0 +1,59 @@
+--- a/tianyi/isotropic3d/threestudio/data/random_multiview.py
++++ b/tianyi/isotropic3d/threestudio/data/random_multiview.py
+@@ -40,7 +40,13 @@
+         super().__init__(*args, **kwargs)
+         self.zoom_range = self.cfg.zoom_range
++        self.first_batch = True
+
+     def collate(self, batch) -> Dict[str, Any]:
+         assert self.batch_size % self.cfg.n_view == 0, f"batch_size ({self.batch_size}) must be dividable by n_view ({self.cfg.n_view})!"
++        if self.first_batch:
++            from tianyi.platforms.MUXI_C500.isotropic3d.ops import align_camera_stream
++
++            align_camera_stream()
++            self.first_batch = False
+         real_batch_size = self.batch_size // self.cfg.n_view
+
+--- a/tianyi/isotropic3d/threestudio/models/guidance/multiview_diffusion_guidance.py
++++ b/tianyi/isotropic3d/threestudio/models/guidance/multiview_diffusion_guidance.py
+@@ -3,4 +3,5 @@
+ import cv2
+ from omegaconf import OmegaConf
++from tianyi.platforms.MUXI_C500.isotropic3d.ops import diffusion_noise, use_sdpa
+ from diffusers import DDIMScheduler
+
+@@ -98,4 +99,5 @@
+             vram_O=self.cfg.vram_O,
+         )
++        use_sdpa(self.model)
+         for p in self.model.parameters():
+             p.requires_grad_(False)
+@@ -242,5 +244,5 @@
+         with torch.no_grad():
+             # add noise
+-            noise = torch.randn_like(latents)
++            noise = diffusion_noise(latents)
+             # latents_noisy = self.scheduler.add_noise(latents, noise, t)
+             latents_noisy = self.model.q_sample(latents, t, noise)
+--- a/isotropic3d-runtime/nerfacc/estimators/occ_grid.py
++++ b/isotropic3d-runtime/nerfacc/estimators/occ_grid.py
+@@ -3,4 +3,5 @@
+ import torch
+ from torch import Tensor
++from tianyi.platforms.MUXI_C500.isotropic3d.ops import grid_jitter
+
+ from ..grid import _enlarge_aabb, traverse_grids
+@@ -161,5 +162,5 @@
+
+         if stratified:
+-            near_planes += torch.rand_like(near_planes) * render_step_size
++            near_planes += grid_jitter(near_planes) * render_step_size
+         intervals, samples = traverse_grids(
+             rays_o,
+@@ -297,5 +298,5 @@
+             grid_coords = self.grid_coords[indices]
+             x = (
+-                grid_coords + torch.rand_like(grid_coords, dtype=torch.float32)
++                grid_coords + grid_jitter(grid_coords, dtype=torch.float32)
+             ) / self.resolution
+             # voxel coordinates [0, 1]^3 -> world

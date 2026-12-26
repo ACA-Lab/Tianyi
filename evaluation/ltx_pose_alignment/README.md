@@ -15,3 +15,16 @@ python3 evaluation/ltx_pose_alignment/evaluate.py
 ```
 
 Pass `--score-only` to reuse `generated.mp4` and its prepared guide directory.
+
+## MetaX C500
+
+Run the same 33-frame evaluation with the shared C500 image, or pass
+`--score-only` to score an existing clip and prepared guide directory.
+
+```sh
+python3 evaluation/ltx_pose_alignment/evaluate_MUXIC500.py
+```
+
+The archived C500 PCK@0.10 is 0.9276094276094277 (551 of 594 visible joints).
+Recreating the guides from the public clip and rerunning inference gave
+0.9175084175084175 (545 of 594 visible joints).

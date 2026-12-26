@@ -26,5 +26,6 @@
     "/opt/tianyi/ltx097-dev",
     "--extra-model-paths-config",
     "/workspace/tianyi/models/ltxv_097_dev_q4_k_m/paths.yaml"
-  ]
+  ],
+  "vbench_i2v_expected_frames": 97
 }

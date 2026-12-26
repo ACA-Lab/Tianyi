@@ -5,3 +5,13 @@ Run the five registered view-zero renderings and corresponding scans used by the
 ```sh
 bash scripts/run_a100.sh a100-cu124-wala python -m evaluation.gso_wala.evaluate
 ```
+
+On MetaX C500, build the shared image and set `MUXI_RENDER_DEVICE` to the
+allocated render node.
+
+```sh
+python3 -m evaluation.gso_wala.evaluate_MUXIC500
+```
+
+The C500 release recorded a mean Chamfer-L1 of **0.04155051** on these five
+objects. Replaying the C500 archive gave **0.04153775**.

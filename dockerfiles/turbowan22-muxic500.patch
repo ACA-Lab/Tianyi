@@ -1,0 +1,83 @@
+--- a/turbodiffusion/SLA/kernel.py
++++ b/turbodiffusion/SLA/kernel.py
+@@ -37 +37 @@
+-    lut_offset = (idx_bh * M_BLOCKS + idx_m) * topk
++    lut_offset = (idx_bh * M_BLOCKS + idx_m // 4) * topk
+@@ -259 +259,2 @@
+-        grid = (M_BLOCKS, B * H)
++        # Four 32-row tiles share each 128-row query block in the lookup table.
++        grid = (triton.cdiv(L, 32), B * H)
+@@ -264,3 +265,3 @@
+-            D, BLOCK_M, BLOCK_N,
+-            num_warps=4 if q.shape[-1] == 64 else 8,
+-            num_stages=3
++            D, 32, BLOCK_N,
++            num_warps=4,
++            num_stages=1
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -39 +39 @@
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx
+--- a/turbodiffusion/inference/wan2.2_i2v_infer.py
++++ b/turbodiffusion/inference/wan2.2_i2v_infer.py
+@@ -132 +132 @@
+-            T.ToImage(),
++            T.ToImageTensor(),
+@@ -134 +134 @@
+-            T.ToDtype(torch.float32, scale=True),
++            T.Lambda(lambda tensor: tensor.to(torch.float32).mul_(1.0 / 255.0)),
+--- a/turbodiffusion/ops/core.py
++++ b/turbodiffusion/ops/core.py
+@@ -9 +9 @@
+-from turbo_diffusion_ops import quant_cuda, gemm_cuda
++from maca_ops import gemm, quantize
+@@ -24 +24 @@
+-    x_q, x_scale = quant_cuda(x, None, None)
++    x_q, x_scale = quantize(x)
+@@ -56 +56 @@
+-    gemm_cuda(x_q, x_s, w_q, w_s, y)
++    gemm(x_q, x_s, w_q, w_s, y)
+@@ -130 +130 @@
+-    w = tl.load(W + cols)
++    w = tl.load(W + cols, mask=mask, other=0.)
+@@ -167 +167 @@
+-    if N <= 512:
++    if N <= 512 and M % 32 == 0:
+@@ -227,2 +227,2 @@
+-    _mean = tl.reshape(mean, (BLOCK_M))
+-    _rstd = tl.reshape(rstd, (BLOCK_M))
++    _mean = tl.reshape(mean, (BLOCK_M,))
++    _rstd = tl.reshape(rstd, (BLOCK_M,))
+@@ -235,2 +235,2 @@
+-    w = tl.load(W + cols)
+-    b = tl.load(B + cols)
++    w = tl.load(W + cols, mask=mask, other=0.)
++    b = tl.load(B + cols, mask=mask, other=0.)
+@@ -259 +259 @@
+-    if N <= 512:
++    if N <= 512 and M % 32 == 0:
+@@ -325,2 +325,2 @@
+-    _mean = tl.reshape(mean, (BLOCK_M))
+-    _rstd = tl.reshape(rstd, (BLOCK_M))
++    _mean = tl.reshape(mean, (BLOCK_M,))
++    _rstd = tl.reshape(rstd, (BLOCK_M,))
+@@ -354 +354 @@
+-    if N <= 512:
++    if N <= 512 and M % 32 == 0:
+--- a/turbodiffusion/rcm/networks/wan2pt2.py
++++ b/turbodiffusion/rcm/networks/wan2pt2.py
+@@ -607 +607,2 @@
+-        x_B_L_D = self.patch_embedding(x_B_L_Din)
++        from maca_ops import project
++        x_B_L_D = project(self.patch_embedding, x_B_L_Din)
+--- a/turbodiffusion/rcm/tokenizers/wan2pt1.py
++++ b/turbodiffusion/rcm/tokenizers/wan2pt1.py
+@@ -53,3 +53,4 @@
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)

@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "EvanZhouDev/open-genmoji",
+    "revision": "88f78a02449c223e5a0adf0397dea597cc40b7b0",
+    "filename": "diverse-emoji.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 20,
+    "max_sequence_length": 256,
+    "width": 160,
+    "guidance_scale": 3.5,
+    "height": 160,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}

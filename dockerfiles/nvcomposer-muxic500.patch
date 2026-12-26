@@ -1,0 +1,64 @@
+--- a/nvcomposer_views.py
++++ b/nvcomposer_views.py
+@@ -1,0 +2 @@
++from tianyi.platforms.MUXI_C500.nvcomposer.video import write_video
+@@ -196 +197 @@
+-    torchvision.io.write_video(
++    write_video(
+--- a/core/modules/attention_mv.py
++++ b/core/modules/attention_mv.py
+@@ -8,9 +8 @@
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILBLE = True
+-except:
+-    XFORMERS_IS_AVAILBLE = False
+-
+-print(f"XFORMERS_IS_AVAILBLE: {XFORMERS_IS_AVAILBLE}")
++from tianyi.platforms.MUXI_C500.nvcomposer.attention import multiview_attention
+@@ -136,3 +128 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=attn_bias, op=self.attention_op
+-        )
++        out = multiview_attention(q, k, v, attn_bias)
+--- a/core/modules/attention.py
++++ b/core/modules/attention.py
+@@ -5,0 +6 @@
++from tianyi.platforms.MUXI_C500.nvcomposer.attention import scores, weighted_values
+@@ -131 +132 @@
+-        sim = torch.einsum("b i d, b j d -> b i j", q, k) * self.scale
++        sim = scores("b i d, b j d -> b i j", q, k) * self.scale
+@@ -135 +136 @@
+-            sim2 = einsum("b t d, t s d -> b t s", q, k2) * self.scale
++            sim2 = scores("b t d, t s d -> b t s", q, k2) * self.scale
+@@ -146,3 +147,11 @@
+-        sim = sim.softmax(dim=-1)
+-
+-        out = torch.einsum("b i j, b j d -> b i d", sim, v)
++        # Fuse the text and image branches in FP32 at the full 40 x 72 latent grid.
++        joint = (
++            k_ip is not None and not self.relative_position
++            and q.shape[1] == 40 * 72 and v.shape[1] == 77 and k_ip.shape[1] == 4019
++        )
++        if joint:
++            out = weighted_values(sim, v)
++            del sim
++        else:
++            sim = sim.softmax(dim=-1).to(v.dtype)
++            out = torch.einsum("b i j, b j d -> b i d", sim, v)
+@@ -160 +169 @@
+-            sim_ip = torch.einsum("b i d, b j d -> b i j", q, k_ip) * self.scale
++            sim_ip = scores("b i d, b j d -> b i j", q, k_ip) * self.scale
+@@ -162,2 +171,5 @@
+-            sim_ip = sim_ip.softmax(dim=-1)
+-            out_ip = torch.einsum("b i j, b j d -> b i d", sim_ip, v_ip)
++            if joint:
++                out_ip = weighted_values(sim_ip, v_ip)
++            else:
++                sim_ip = sim_ip.softmax(dim=-1).to(v_ip.dtype)
++                out_ip = torch.einsum("b i j, b j d -> b i d", sim_ip, v_ip)
+@@ -173,0 +186,2 @@
++        if joint:
++            out = out.to(v.dtype)

@@ -46,7 +46,9 @@ def prepare_asset(entry, root):
             if not ok:
                 break
             if decoded in positions:
-                distance = 255 - frame.max(axis=2).astype(np.int16)
+                # The first sequence used the largest channel distance from white.
+                channel = frame.min(axis=2) if asset == "avacado" else frame.max(axis=2)
+                distance = 255 - channel.astype(np.int16)
                 alpha = np.clip((distance - 8) * 255 / 20, 0, 255).astype(np.uint8)
                 rgba = np.dstack([frame, alpha])
                 name = f"frame_{positions[decoded]:04d}.png"

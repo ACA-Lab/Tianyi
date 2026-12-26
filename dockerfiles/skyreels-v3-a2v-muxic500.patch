@@ -1,0 +1,72 @@
+--- a/skyreels_v3/modules/transformer_a2v.py
++++ b/skyreels_v3/modules/transformer_a2v.py
+@@ -11,5 +11,4 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from einops import rearrange, repeat
+-from xfuser.core.distributed import get_sp_group
+
+ from ..utils.avatar_util import get_attn_map_with_target, normalize_and_scale, rotate_half
+@@ -288,4 +287,6 @@
+         max_min_values = torch.cat([max_values, min_values], dim=2)
+         if enable_sp:
++            from xfuser.core.distributed import get_sp_group
++
+             max_min_values = get_sp_group().all_gather(max_min_values, dim=1)
+
+--- a/skyreels_v3/utils/avatar_util.py
++++ b/skyreels_v3/utils/avatar_util.py
+@@ -2,5 +2,4 @@
+ import torch
+ from einops import rearrange
+-from xfuser.core.distributed import get_sp_group
+
+ # fmt: off
+@@ -84,4 +83,6 @@
+     N_t, N_h, N_w = shape
+     if enable_sp:
++        from xfuser.core.distributed import get_sp_group
++
+         ref_k = get_sp_group().all_gather(ref_k, dim=1)
+
+--- a/skyreels_v3/modules/attention.py
++++ b/skyreels_v3/modules/attention.py
+@@ -88,7 +88,4 @@
+         )
+
+-    torch.cuda.nvtx.range_push(
+-        f"{list(q.shape)}-{list(k.shape)}-{list(v.shape)}-{q.dtype}-{k.dtype}-{v.dtype}"
+-    )
+     # apply attention
+     if (version is None or version == 3) and FLASH_ATTN_3_AVAILABLE:
+@@ -132,5 +129,5 @@
+             deterministic=deterministic,
+         ).unflatten(0, (b, lq))
+-    torch.cuda.nvtx.range_pop()
++
+
+     # output
+--- a/skyreels_v3/pipelines/talking_avatar_pipeline.py
++++ b/skyreels_v3/pipelines/talking_avatar_pipeline.py
+@@ -15,4 +15,5 @@
+ import torch.nn.functional as F
+ import torchvision.transforms as transforms
++from accelerate import init_empty_weights
+ from PIL import Image
+ from safetensors.torch import load_file
+@@ -99,5 +100,6 @@
+                     state_dict.update(load_file(os.path.join(checkpoint_dir, file)))
+
+-        model = WanModel.from_config(os.path.join(checkpoint_dir, "config.json")).to(torch.bfloat16)
++        with init_empty_weights(include_buffers=False):
++            model = WanModel.from_config(os.path.join(checkpoint_dir, "config.json")).to(torch.bfloat16)
+         model.load_state_dict(state_dict, strict=True, assign=True)
+         del state_dict
+--- a/skyreels_v3/modules/t5.py
++++ b/skyreels_v3/modules/t5.py
+@@ -537,5 +537,5 @@
+         model = umt5_xxl(encoder_only=True, return_tokenizer=False)
+         logging.info(f"loading {checkpoint_path}")
+-        model.load_state_dict(torch.load(checkpoint_path, map_location="cpu"))
++        model.load_state_dict(torch.load(checkpoint_path, map_location="cpu", mmap=True))
+         self.model = model
+         if shard_fn is not None:

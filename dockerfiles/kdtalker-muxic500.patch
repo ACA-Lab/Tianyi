@@ -1,0 +1,13 @@
+--- a/inference.py
++++ b/inference.py
+@@ -5,2 +5,3 @@
+ import argparse
++import random
+ import subprocess
+@@ -379,2 +380,6 @@
+
++    random.seed(42)
++    np.random.seed(42)
++    torch.manual_seed(42)
++    torch.cuda.manual_seed_all(42)
+     Infer = Inferencer()

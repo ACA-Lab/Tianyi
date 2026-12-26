@@ -1,0 +1,20 @@
+--- a/diffusers/pipelines/text_to_video_synthesis/pipeline_text_to_video_zero.py
++++ b/diffusers/pipelines/text_to_video_synthesis/pipeline_text_to_video_zero.py
+@@ -180,5 +180,12 @@
+-        # the output of sdp = (batch, num_heads, seq_len, head_dim)
+-        # TODO: add support for attn.scale when we move to Torch 2.1
+-        hidden_states = F.scaled_dot_product_attention(
+-            query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
+-        )
++        if is_cross_attention:
++            hidden_states = F.scaled_dot_product_attention(query, key, value, attn_mask=attention_mask)
++        else:
++            # Bound the FP32 score matrix while attending to all keys from the first frame.
++            key = key.float().transpose(-2, -1)
++            value = value.float()
++            hidden_states = torch.empty_like(query)
++            scale = head_dim**-0.5
++            for start in range(0, query.shape[2], 256):
++                block = query[:, :, start : start + 256].float()
++                scores = (block @ key) * scale
++                hidden_states[:, :, start : start + 256] = (scores.softmax(dim=-1) @ value).to(query.dtype)

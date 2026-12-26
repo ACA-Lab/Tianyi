@@ -1,10 +1,10 @@
-"""Compute the two original Inception pool3 distribution metrics on an A100."""
+"""Compute the original Inception pool3 distribution metrics."""
 
+import argparse
 import fcntl
 import itertools
 import json
 import os
-import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -39,31 +39,36 @@ def generated_images(output, size):
 
 
 @torch.inference_mode()
-def embed(model, images, size):
+def embed(model, images, size, batch_size):
+    device = next(model.parameters()).device
     features = []
-    while batch := list(itertools.islice(images, 64)):
+    while batch := list(itertools.islice(images, batch_size)):
         if size == 32:
             # The 32px protocol moved already-normalized float tensors to the GPU.
-            tensors = torch.stack([to_tensor(image) for image in batch]).to("cuda")
+            tensors = torch.stack([to_tensor(image) for image in batch]).to(device)
         else:
             pixels = [
                 torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1).contiguous()
                 for image in batch
             ]
-            tensors = torch.stack(pixels).to("cuda").float().div_(255)
+            tensors = torch.stack(pixels).to(device).float().div_(255)
         features.append(model(tensors)[0].squeeze(-1).squeeze(-1).cpu().numpy())
     return np.concatenate(features)
 
 
-def reference_features(model, size):
+def reference_features(model, size, batch_size):
     directory = Path(torch.hub.get_dir()) / "tianyi-nouns"
+    if next(model.parameters()).device.type == "cpu":
+        directory /= "cpu"
+    if batch_size != 64:
+        directory /= f"batch-{batch_size}"
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"pool3-{INCEPTION_SHA256}-{RASTER_DIGESTS[size]}.npy"
     with target.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if target.is_file():
             return np.load(target, allow_pickle=False)
-        values = embed(model, reference_images(size), size)
+        values = embed(model, reference_images(size), size, batch_size)
         with NamedTemporaryFile(dir=directory, delete=False) as temporary:
             try:
                 np.save(temporary, values)
@@ -74,14 +79,16 @@ def reference_features(model, size):
         return values
 
 
-def main(size):
+def main(size, device="cuda", batch_size=64, kid_device=None):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
-    model = load_inception("cuda")
-    generated = embed(model, generated_images(OUTPUT / "generated", size), size)
-    reference = reference_features(model, size)
-    mean, std = polynomial_kid(generated, reference)
+    model = load_inception(device)
+    generated = embed(
+        model, generated_images(OUTPUT / "generated", size), size, batch_size
+    )
+    reference = reference_features(model, size, batch_size)
+    mean, std = polynomial_kid(generated, reference, device=kid_device or device)
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": mean,
@@ -98,4 +105,12 @@ def main(size):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("size", type=int, choices=RASTER_DIGESTS)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--kid-device", choices=("cuda", "cpu"))
+    parser.add_argument("--batch-size", type=int, default=64)
+    args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+    main(args.size, args.device, args.batch_size, args.kid_device)

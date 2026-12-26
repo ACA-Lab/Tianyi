@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from importlib import import_module
 from io import BytesIO
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
 import numpy as np
@@ -29,6 +30,32 @@ CLASSES = (
 )
 SPLIT_KEY = b"M000328-EuroSAT-RGB-v2-20261111\0"
 URL = "https://zenodo.org/api/records/7711810/files/EuroSAT_RGB.zip/content"
+
+
+def download_mirror(archive):
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+
+    with NamedTemporaryFile(dir=archive.parent, delete=False) as output:
+        temporary = Path(output.name)
+    try:
+        with ZipFile(temporary, "w") as z:
+            for split in ("train", "validation", "test"):
+                parquet = hf_hub_download(
+                    "giswqs/EuroSAT_RGB",
+                    f"data/{split}-00000-of-00001.parquet",
+                    revision="48a5cd8d38af07dce644e81154e7879af38f9760",
+                    repo_type="dataset",
+                )
+                for batch in pq.ParquetFile(parquet).iter_batches(
+                    columns=["filename", "image"]
+                ):
+                    for row in batch.to_pylist():
+                        name = row["filename"].removeprefix("EuroSAT_RGB/")
+                        z.writestr(f"EuroSAT_RGB/{name}", row["image"]["bytes"])
+        temporary.replace(archive)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def split_files(names):
@@ -58,7 +85,7 @@ def classify(support_features, support_labels, query_features):
     return results
 
 
-def score_group(model_name, directory, archive, support, queries, gpu):
+def score_groups(model_name, directory, archive, support, groups, gpu):
     torch.set_num_threads(4)
     infer = import_module(f"tianyi.models.{model_name}.infer")
     processor, model = infer.load(directory, f"cuda:{gpu}")
@@ -74,53 +101,62 @@ def score_group(model_name, directory, archive, support, queries, gpu):
                 batches.append(infer.encode(processor, model, images))
             return np.concatenate(batches)
 
-        scores = classify(
-            embeddings(support), np.array([y for _, y in support]), embeddings(queries)
-        )
-    return [
-        {
-            "query": name,
-            "label": label,
-            "prediction": pred,
-            "neighbors": [support[i][0] for i in indices],
-            "cosine": cosine,
-        }
-        for (name, label), (pred, indices, cosine) in zip(queries, scores, strict=True)
-    ]
+        support_features = embeddings(support)
+        support_labels = np.array([label for _, label in support])
+        rows = []
+        for queries in groups:
+            scores = classify(support_features, support_labels, embeddings(queries))
+            rows.extend(
+                {
+                    "query": name,
+                    "label": label,
+                    "prediction": pred,
+                    "neighbors": [support[i][0] for i in indices],
+                    "cosine": cosine,
+                }
+                for (name, label), (pred, indices, cosine) in zip(
+                    queries, scores, strict=True
+                )
+            )
+    return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--devices", type=int, choices=(1, 5), default=5)
+    parser.add_argument("--dataset-mirror", action="store_true")
     args = parser.parse_args()
-    archive = Path(get_dir()) / "datasets" / "EuroSAT_RGB.zip"
+    name = "EuroSAT_RGB_hf.zip" if args.dataset_mirror else "EuroSAT_RGB.zip"
+    archive = Path(get_dir()) / "datasets" / name
     if not archive.exists():
         archive.parent.mkdir(parents=True, exist_ok=True)
-        download_url_to_file(
-            URL,
-            str(archive),
-            hash_prefix="b4f5b234ecb7d7ff9c6cddb046543b4717c53fd6e9815be6c0e80cc614f51b90",
-        )
+        if args.dataset_mirror:
+            download_mirror(archive)
+        else:
+            download_url_to_file(
+                URL,
+                str(archive),
+                hash_prefix="b4f5b234ecb7d7ff9c6cddb046543b4717c53fd6e9815be6c0e80cc614f51b90",
+            )
     with ZipFile(archive) as z:
         support, query = split_files(z.namelist())
     directory = import_module(f"tianyi.models.{args.model}.infer").checkpoint()
-    with ProcessPoolExecutor(
-        max_workers=5, mp_context=multiprocessing.get_context("spawn")
-    ) as pool:
-        groups = [
-            pool.submit(
-                score_group,
-                args.model,
-                directory,
-                archive,
-                support,
-                query[i * 20 : (i + 1) * 20],
-                i,
-            )
-            for i in range(5)
-        ]
-        rows = [row for group in groups for row in group.result()]
+    groups = [query[start : start + 20] for start in range(0, len(query), 20)]
+    if args.devices == 1:
+        rows = score_groups(args.model, directory, archive, support, groups, 0)
+    else:
+        with ProcessPoolExecutor(
+            max_workers=5, mp_context=multiprocessing.get_context("spawn")
+        ) as pool:
+            jobs = [
+                pool.submit(
+                    score_groups, args.model, directory, archive, support, [group], gpu
+                )
+                for gpu, group in enumerate(groups)
+            ]
+            rows = [row for job in jobs for row in job.result()]
     per_class = {
         name: sum(r["label"] == i and r["prediction"] == i for r in rows) / 10
         for i, name in enumerate(CLASSES)

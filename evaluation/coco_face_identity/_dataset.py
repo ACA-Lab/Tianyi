@@ -30,7 +30,7 @@ STORYMAKER_INPUTS = (
         "556e6bc69492250108af568cabca433f2d02e4159b544b88799f482c96f39fa9",
     ),
 )
-CAPTIONS_SHA256 = "ee4c7a657443714cc448e12e6193c4d4616de8ad2382a07b8f702ee5e3c46d2b"
+CAPTIONS_SHA256 = "7da4cc45cb76ee1642d163e846e1e0a33feffac2e841c9c426d585ea499165a4"
 PERSON_TERMS = re.compile(
     r"\b(?:man|men|woman|women|boy|boys|girl|girls|person|people)\b", re.I
 )

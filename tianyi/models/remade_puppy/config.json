@@ -31,6 +31,8 @@
       "folder": "clip_vision"
     }
   ],
+  "vbench_i2v_expected_frames": 49,
+  "vbench_i2v_score_device": "cpu",
   "server_args": [
     "--reserve-vram",
     "6",

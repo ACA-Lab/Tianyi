@@ -1,0 +1,85 @@
+--- a/dataset/point_cloud.py
++++ b/dataset/point_cloud.py
+@@ -16,4 +16,4 @@
+ import torch
+-import torchsparse
+-from torchsparse.utils.collate import sparse_collate
++from tianyi.platforms.MUXI_C500.shaper import sparse as torchsparse
++from tianyi.platforms.MUXI_C500.shaper.sparse import sparse_collate
+ 
+--- a/dataset/shaper_dataset.py
++++ b/dataset/shaper_dataset.py
+@@ -11,3 +11,3 @@
+ import torch
+-import torchsparse
++from tianyi.platforms.MUXI_C500.shaper import sparse as torchsparse
+ from dataset.image_processor import (
+--- a/infer_shape.py
++++ b/infer_shape.py
+@@ -22,6 +22,7 @@
+ 
+-# important! We are using an old version of torchsparse, please use the legacy version otherwise you will get errors,\
+-# since torchsparse changed their datastructures in newer versions
+-
+ import trimesh
++from tianyi.platforms.MUXI_C500.shaper.infer import seed_inference
++
++seed_inference()
++
+ from dataset.download import setup_data
+@@ -51,9 +52,3 @@
+ def main():
+-    import random
+-
+-    random.seed(613)
+-    np.random.seed(613)
+-    torch.manual_seed(613)
+-    torch.backends.cuda.matmul.allow_tf32 = False
+-    torch.backends.cudnn.allow_tf32 = False
++    torch.cuda.manual_seed_all(613)
+     # parse arguments
+@@ -136,3 +131,2 @@
+ 
+-    model = torch.compile(model, fullgraph=True)
+     model = model.eval()
+--- a/model/flow_matching/shaper_denoiser.py
++++ b/model/flow_matching/shaper_denoiser.py
+@@ -30,3 +30,4 @@
+ from model.text.hf_embedder import DummyTextFeatureExtractor
+-from torchsparse import SparseTensor
++from tianyi.platforms.MUXI_C500.shaper.sparse import SparseTensor
++from tianyi.platforms.MUXI_C500.shaper.infer import initial_noise
+ from tqdm import tqdm
+@@ -200,4 +201,2 @@
+         if x0_mode == "random":
+-            from tianyi.models.shaper.infer import initial_noise
+-
+             x_0 = initial_noise(
+--- a/model/pointcloud_encoder.py
++++ b/model/pointcloud_encoder.py
+@@ -8,4 +8,4 @@
+ import torch
+-import torchsparse
+-import torchsparse.nn as spnn
++from tianyi.platforms.MUXI_C500.shaper import sparse as torchsparse
++from tianyi.platforms.MUXI_C500.shaper import sparse as spnn
+ from einops import repeat
+--- a/model/vae3d/autoencoder.py
++++ b/model/vae3d/autoencoder.py
+@@ -34,3 +34,2 @@
+ 
+-from torch_cluster import fps
+ 
+@@ -144,2 +143,3 @@
+             pos = flattened
++            from torch_cluster import fps
+             idx = fps(pos, batch, ratio=ratio_coarse)
+--- a/preprocessing/helper.py
++++ b/preprocessing/helper.py
+@@ -16,4 +16,4 @@
+ import torch
+-import torchsparse
+-from torchsparse.utils.collate import sparse_collate
++from tianyi.platforms.MUXI_C500.shaper import sparse as torchsparse
++from tianyi.platforms.MUXI_C500.shaper.sparse import sparse_collate
+ 

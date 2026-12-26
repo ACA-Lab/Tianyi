@@ -1,0 +1,116 @@
+--- a/wan/distributed/xdit_context_parallel_dancer.py
++++ b/wan/distributed/xdit_context_parallel_dancer.py
+@@ -3,2 +2,0 @@
+-torch.backends.cudnn.deterministic = True
+-# import torch.cuda.amp as amp
+@@ -6,7 +4 @@
+-from xfuser.core.distributed import (
+-    get_sequence_parallel_rank,
+-    get_sequence_parallel_world_size,
+-    get_sp_group,
+-)
+-from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+-
++from tianyi.platforms.MUXI_C500.steadydancer_14b.parallel import run_blocks
+@@ -33 +25 @@
+-def rope_apply(x, grid_sizes, freqs):
++def rope_apply(x, grid_sizes, freqs, offset):
+@@ -59,6 +51,2 @@
+-        sp_size = get_sequence_parallel_world_size()
+-        sp_rank = get_sequence_parallel_rank()
+-        freqs_i = pad_freqs(freqs_i, s * sp_size)
+-        s_per_rank = s
+-        freqs_i_rank = freqs_i[(sp_rank * s_per_rank):((sp_rank + 1) *
+-                                                       s_per_rank), :, :]
++        freqs_i = pad_freqs(freqs_i, s * 4)
++        freqs_i_rank = freqs_i[offset:offset + s]
+@@ -144 +132 @@
+-    sp_size = get_sequence_parallel_world_size()
++    sp_size = 4
+@@ -185,14 +173 @@
+-    # Context Parallel
+-    x = torch.chunk(
+-        x, get_sequence_parallel_world_size(),
+-        dim=1)[get_sequence_parallel_rank()]
+-
+-    for block in self.blocks:
+-        x = block(x, **kwargs)
+-
+-    # head
+-    x = self.head(x, e)
+-
+-    # Context Parallel
+-    x = get_sp_group().all_gather(x, dim=1)
+-
++    x = run_blocks(self, x, e, kwargs, rope_apply)
+@@ -203,47 +177,0 @@
+-
+-
+-def usp_attn_forward(self,
+-                     x,
+-                     seq_lens,
+-                     grid_sizes,
+-                     freqs,
+-                     dtype=torch.bfloat16):
+-    b, s, n, d = *x.shape[:2], self.num_heads, self.head_dim
+-    half_dtypes = (torch.float16, torch.bfloat16)
+-
+-    def half(x):
+-        return x if x.dtype in half_dtypes else x.to(dtype)
+-
+-    # query, key, value function
+-    def qkv_fn(x):
+-        q = self.norm_q(self.q(x)).view(b, s, n, d)
+-        k = self.norm_k(self.k(x)).view(b, s, n, d)
+-        v = self.v(x).view(b, s, n, d)
+-        return q, k, v
+-
+-    q, k, v = qkv_fn(x)
+-    q = rope_apply(q, grid_sizes, freqs)
+-    k = rope_apply(k, grid_sizes, freqs)
+-
+-    # TODO: We should use unpaded q,k,v for attention.
+-    # k_lens = seq_lens // get_sequence_parallel_world_size()
+-    # if k_lens is not None:
+-    #     q = torch.cat([u[:l] for u, l in zip(q, k_lens)]).unsqueeze(0)
+-    #     k = torch.cat([u[:l] for u, l in zip(k, k_lens)]).unsqueeze(0)
+-    #     v = torch.cat([u[:l] for u, l in zip(v, k_lens)]).unsqueeze(0)
+-
+-    x = xFuserLongContextAttention()(
+-        None,
+-        query=half(q),
+-        key=half(k),
+-        value=half(v),
+-        window_size=self.window_size)
+-
+-    # TODO: padding after attention.
+-    # x = torch.cat([x, x.new_zeros(b, s - x.size(1), n, d)], dim=1)
+-
+-    # output
+-    x = x.to(torch.bfloat16)
+-    x = x.flatten(2)
+-    x = self.o(x)
+-    return x
+--- a/wan/image2video_dancer.py
++++ b/wan/image2video_dancer.py
+@@ -12,0 +13 @@
++from tianyi.platforms.MUXI_C500.pyramid_flow_sd3.noise import normal
+@@ -223,0 +225,4 @@
++        # Retain the generator offset while matching the A100 first draw.
++        values = normal(seed, noise.numel()) + np.float32(0)
++        noise = torch.from_numpy(values).reshape_as(noise).to(self.device)
++
+@@ -241 +246 @@
+-            if offload_model:
++            if offload_model or self.sp_size == 4:
+@@ -253 +258 @@
+-        if offload_model:
++        if offload_model or self.sp_size == 4:
+@@ -412 +417 @@
+-            if offload_model:
++            if offload_model or self.sp_size == 4:
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device("cuda"),

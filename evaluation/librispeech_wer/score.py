@@ -82,7 +82,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     substitutions = deletions = insertions = word_count = 0
     with (
-        TemporaryDirectory() as tmp,
+        TemporaryDirectory(dir=args.output_dir) as tmp,
         (args.output_dir / "predictions.jsonl").open("w") as out,
     ):
         for path, reference in utterances(archive, Path(tmp)):

@@ -32,11 +32,14 @@ def load_model(seed):
     return Drag("cuda:0", checkpoint, str(config), FRAMES)
 
 
-def generate(model, image, mask, trajectories, output_dir, seed):
+def generate(
+    model, image, mask, trajectories, output_dir, seed, augmentation_noise=None
+):
     with Image.open(image) as source:
         size = source.size
     tracks = json.loads(trajectories.read_text())["traj_key_points"]
     set_seed(seed)
+    model.augmentation_noise = augmentation_noise
     model.run(
         str(image),
         tracks,
@@ -72,18 +75,33 @@ def encode_clip(frames, output):
     )
 
 
-def main():
+def main(*, reuse_augmentation=False):
     parser = argparse.ArgumentParser(description="Animate an image with MotionPro.")
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--mask", type=Path, required=True)
     parser.add_argument("--trajectories", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
+    if reuse_augmentation:
+        parser.add_argument(
+            "--augmentation-noise", type=Path, help="A100 augmentation tensor (.npy)"
+        )
     args = parser.parse_args()
 
     model = load_model(args.seed)
+    noise = (
+        torch.from_numpy(np.load(args.augmentation_noise))
+        if reuse_augmentation and args.augmentation_noise
+        else None
+    )
     generate(
-        model, args.image, args.mask, args.trajectories, args.output_dir, args.seed
+        model,
+        args.image,
+        args.mask,
+        args.trajectories,
+        args.output_dir,
+        args.seed,
+        noise,
     )
     encode_clip(args.output_dir / "pngs", args.output_dir / "motionpro.mp4")
 

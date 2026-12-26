@@ -1,0 +1,21 @@
+--- a/voyager/utils/helpers.py
++++ b/voyager/utils/helpers.py
+@@ -12 +11,0 @@
+-from torch.utils.tensorboard import SummaryWriter
+@@ -23,4 +22,6 @@
+         self.rank = rank
+         if rank == 0:
++            from torch.utils.tensorboard import SummaryWriter
++
+             self.writer = SummaryWriter(log_dir=events_root)
+         else:
+--- a/voyager/diffusion/pipelines/pipeline_hunyuan_video.py
++++ b/voyager/diffusion/pipelines/pipeline_hunyuan_video.py
+@@ -616,2 +616,7 @@
+                               device=device, dtype=dtype)
++            initial_noise = getattr(self, "initial_noise", None)
++            if initial_noise is not None:
++                if initial_noise.shape != x0.shape or initial_noise.dtype != dtype:
++                    raise ValueError(f"Expected initial noise with shape {shape} and dtype {dtype}")
++                x0 = initial_noise.to(device=device)
+             x1 = img_latents

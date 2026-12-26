@@ -34,5 +34,7 @@
     "frames_selection": "evenly",
     "use_dynamic_cfg": true
   },
-  "fps": 16
+  "fps": 16,
+  "vbench_i2v_expected_frames": 49,
+  "vbench_i2v_disable_tf32": true
 }

@@ -1,9 +1,9 @@
 """Prepare the published HY3D-Bench character pairs for the relighting Judge."""
 
+import argparse
 import json
 import shutil
 import subprocess
-import sys
 import tarfile
 from pathlib import Path
 
@@ -53,13 +53,13 @@ def extract_members(pairs, kind, extension, field, directory):
     raise FileNotFoundError(f"Missing shard members: {', '.join(members)}")
 
 
-def regenerate(pairs, directory):
+def regenerate(pairs, directory, blender):
     directory.mkdir(parents=True, exist_ok=True)
     extract_members(pairs, "img", "png", "source", directory)
     extract_members(pairs, "glb", "glb", "mesh", directory)
     subprocess.run(
         [
-            "blender",
+            blender,
             "--background",
             "--factory-startup",
             "--python-exit-code",
@@ -86,13 +86,13 @@ def regenerate(pairs, directory):
         )
 
 
-def prepare(count, output):
+def prepare(count, output, *, blender="blender"):
     pairs = json.loads((ROOT / "pairs.json").read_text())[:count]
     directory = output / "frozen_inputs"
     frozen = directory.is_dir()
     if not frozen:
         directory = output / "regenerated_inputs"
-        regenerate(pairs, directory)
+        regenerate(pairs, directory, blender)
     rubric = {"text": (ROOT / "rubric.txt").read_text(), "labels": LABELS}
     (output / "rubrics.json").write_text(json.dumps({"relighting": rubric}))
     with (output / "requests.jsonl").open("w") as requests:
@@ -116,4 +116,8 @@ def prepare(count, output):
 
 
 if __name__ == "__main__":
-    prepare(int(sys.argv[1]), Path("/outputs"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("count", type=int)
+    parser.add_argument("--blender", default="blender")
+    args = parser.parse_args()
+    prepare(args.count, Path("/outputs"), blender=args.blender)

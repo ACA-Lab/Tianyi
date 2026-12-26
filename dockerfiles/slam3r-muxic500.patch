@@ -1,0 +1,32 @@
+--- a/slam3r/utils/image.py
++++ b/slam3r/utils/image.py
+@@ -93,14 +93,15 @@
+-    # sort images by number in name
+-    len_postfix = len(postfix) if postfix is not None \
+-        else len(folder_content[0]) - folder_content[0].rfind('.')
+-
+-    img_numbers = []
+-    for name in folder_content:
+-        dot_index = len(name) - len_postfix
+-        number_start = 0
+-        for i in range(dot_index-1, 0, -1):
+-            if not name[i].isdigit():
+-                number_start = i + 1
+-                break
+-        img_numbers.append(float(name[number_start:dot_index]))
+-    folder_content = [x for _, x in sorted(zip(img_numbers, folder_content))]
++    # Explicit pairs are already in camera order, including 7-Scenes .color.png files.
++    if isinstance(folder_or_list, str):
++        len_postfix = len(postfix) if postfix is not None \
++            else len(folder_content[0]) - folder_content[0].rfind('.')
++
++        img_numbers = []
++        for name in folder_content:
++            dot_index = len(name) - len_postfix
++            number_start = 0
++            for i in range(dot_index-1, 0, -1):
++                if not name[i].isdigit():
++                    number_start = i + 1
++                    break
++            img_numbers.append(float(name[number_start:dot_index]))
++        folder_content = [x for _, x in sorted(zip(img_numbers, folder_content))]

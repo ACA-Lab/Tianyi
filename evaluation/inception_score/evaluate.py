@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL = "scoresdeve_ema_shapes3d64"
 
 
-def main():
+def evaluate(launcher, scorer):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs") / MODEL)
     args = parser.parse_args()
@@ -19,7 +19,7 @@ def main():
     for shard, seed in enumerate((59500, 59550)):
         subprocess.run(
             [
-                ROOT / "tianyi/models" / MODEL / "run.sh",
+                launcher,
                 "--seed",
                 str(seed),
                 "--count",
@@ -30,7 +30,12 @@ def main():
             env=env,
             check=True,
         )
-    subprocess.run(
+    subprocess.run(scorer, env=env, check=True)
+
+
+def main():
+    evaluate(
+        ROOT / "tianyi/models" / MODEL / "run.sh",
         [
             ROOT / "scripts/run_a100.sh",
             "a100-cu124",
@@ -38,8 +43,6 @@ def main():
             "-m",
             "evaluation.inception_score._score",
         ],
-        env=env,
-        check=True,
     )
 
 

@@ -9,3 +9,14 @@ python3 evaluation/gpteval3d/evaluate.py --output-dir outputs/shap_e/gpteval3d
 ```
 
 The output directory contains per-prompt views and `metrics.json` with all view scores.
+
+## MetaX C500
+
+Run the same 25 prompts with the shared C500 image.
+
+```sh
+python3 -m evaluation.gpteval3d.evaluate_MUXIC500 --model shap_e
+```
+
+Both sets of archived outputs were scored on one C500 using FP16 OpenAI CLIP.
+C500 scored **20.2305** and A100 scored **20.3543**.

@@ -1,0 +1,29 @@
+# QuantStack Qwen-Image-Edit GGUF on MetaX C500
+
+The [Q6_K checkpoint](https://huggingface.co/QuantStack/Qwen-Image-Edit-GGUF/tree/acab6f9f09973bc8a128a1e04e809acb65784e1c) edits one image from a text instruction.
+The workflow generates a 1024 × 1024 image with the
+[Qwen Image VAE](https://huggingface.co/QuantStack/Qwen-Image-Edit-GGUF/tree/acab6f9f09973bc8a128a1e04e809acb65784e1c) and [scaled FP8 Qwen 2.5 VL encoder](https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/tree/1f12b17be14c89b026c51a91d67c32f84bb047bc).
+
+## Inference
+
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
+`MUXI_RENDER_DEVICE` to your assigned render node and put a photo in
+`outputs/input.jpg`. The first run downloads all three files from Hugging Face.
+
+```sh
+bash tianyi/platforms/MUXI_C500/quantstack_qwen_image_edit_gguf/run.sh \
+  --image /outputs/input.jpg --prompt 'Change the lighting to sunset.' \
+  --seed 42 --output /outputs/edit.png
+```
+
+The BF16 sampler uses 20 Euler steps, the simple schedule, CFG 4 and CPU noise.
+The workflow sets AuraFlow shift to 3.1 and CFGNorm strength to 1.
+
+## Evaluation
+
+[ImgEdit](../../../../evaluation/imgedit/README.md) uses 50 edits with seeds
+42–91. The normalized score was **0.746** on C500 and **0.764** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_qwen_image_edit_gguf
+```

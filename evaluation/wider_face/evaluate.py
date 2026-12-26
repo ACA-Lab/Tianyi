@@ -67,7 +67,7 @@ def fetch_archive(directory, filename, expected):
 
 
 def prepare(output):
-    with TemporaryDirectory() as directory:
+    with TemporaryDirectory(dir=output) as directory:
         downloads = Path(directory)
         annotation_zip = fetch_archive(
             downloads,
@@ -93,15 +93,13 @@ def prepare(output):
     return samples
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/wider_face"))
-    output = parser.parse_args().output_dir.resolve()
+def evaluate(output, launcher):
+    output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     samples = prepare(output)
     subprocess.run(
         [
-            ROOT / "tianyi/models/facexlib_retinaface/run.sh",
+            launcher,
             "--manifest",
             "/outputs/annotations.json",
             "--output",
@@ -114,6 +112,13 @@ def main():
     metrics = json.dumps(score(samples, predictions), indent=2)
     (output / "metrics.json").write_text(metrics + "\n")
     print(metrics)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs/wider_face"))
+    args = parser.parse_args()
+    evaluate(args.output_dir, ROOT / "tianyi/models/facexlib_retinaface/run.sh")
 
 
 if __name__ == "__main__":

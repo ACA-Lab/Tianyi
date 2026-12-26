@@ -12,11 +12,11 @@ from triposg.pipelines.pipeline_triposg import TripoSGPipeline
 
 
 @torch.inference_mode()
-def reconstruct(images, output):
+def reconstruct(images, output, pipeline_type=TripoSGPipeline):
     settings = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**settings["checkpoint"])
     image = prepare_image(str(images["front"]), bg_color=np.ones(3))
-    model = TripoSGPipeline.from_pretrained(checkpoint, torch_dtype=torch.float16).to(
+    model = pipeline_type.from_pretrained(checkpoint, torch_dtype=torch.float16).to(
         "cuda", torch.float16
     )
     result = model(
@@ -33,12 +33,12 @@ def reconstruct(images, output):
     result.meshes[0].export(output)
 
 
-def main():
+def main(reconstruct_image=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    reconstruct({"front": args.image}, args.output)
+    reconstruct_image({"front": args.image}, args.output)
 
 
 if __name__ == "__main__":

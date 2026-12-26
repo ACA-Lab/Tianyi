@@ -1,0 +1,6 @@
+{
+  "sampling": {
+    "num_inference_steps": 20,
+    "generator_device": "cpu"
+  }
+}

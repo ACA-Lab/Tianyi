@@ -5,11 +5,11 @@ import torch
 
 
 @torch.inference_mode()
-def features(images, model, transform):
+def features(images, model, transform, *, device="cuda"):
     vectors = []
     for start in range(0, len(images), 16):
         batch = torch.stack([transform(image) for image in images[start : start + 16]])
-        vectors.append(model(batch.cuda()).float().cpu().numpy())
+        vectors.append(model(batch.to(device)).float().cpu().numpy())
     return np.concatenate(vectors)
 
 

@@ -198,13 +198,13 @@ def evaluate(samples, predictions, output, device):
     print(json.dumps(result, indent=2))
 
 
-def main():
+def main(*, default_device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--predictions", type=Path, help="Score existing 000.mp4 through 099.mp4."
     )
-    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--device", default=default_device)
     args = parser.parse_args()
     samples = list(load_samples())
     predictions = args.predictions or args.output / "videos"

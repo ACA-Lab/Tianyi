@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "repo_id": "f5aiteam/ComfyUI",
+      "revision": "c28e630b5a55db968fddee54e2fe64f070e18a7c",
+      "filename": "clip/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "city96/Qwen-Image-gguf",
+      "revision": "e77babc55af111419e1714a7a0a848b9cac25db7",
+      "filename": "qwen-image-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "lightx2v/Qwen-Image-Lightning",
+      "revision": "d468c534b360e0754c6bf9e38ed49e1e09cd2e2a",
+      "filename": "Qwen-Image-Lightning-8steps-V1.1.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Raelina/Raena-Qwen-Image",
+      "revision": "77225b21fcf208d88ab47254361c754947d7c637",
+      "filename": "raena_qwen_image_lora_v0.1.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "circlestone-labs/Anima",
+      "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc"
+  ],
+  "legacy_server": true
+}

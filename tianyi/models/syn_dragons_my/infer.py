@@ -58,18 +58,20 @@ def generate(model, shape, color, seed):
     condition = torch.tensor([float(shape == "oval"), *rgb], dtype=torch.float32)[None]
     generator = torch.Generator().manual_seed(seed)
     latent = torch.randn(1, 32, dtype=torch.float32, generator=generator)
-    pixels = model(latent, condition)[0].permute(1, 2, 0).numpy()
+    device = next(model.parameters()).device
+    pixels = model(latent.to(device), condition.to(device))[0].cpu().permute(1, 2, 0)
+    pixels = pixels.numpy()
     return Image.fromarray((pixels.clip(0, 1) * 255).round().astype(np.uint8))
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shape", choices=["round", "oval"], required=True)
     parser.add_argument("--color", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    output = generate(load_model(), args.shape, args.color, args.seed)
+    output = generate(load(), args.shape, args.color, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     output.save(args.output)
 

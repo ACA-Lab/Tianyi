@@ -39,7 +39,7 @@ def read_requests():
     return [vars(args)]
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, cpu_offload=False):
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -70,6 +70,10 @@ def load_pipeline(config):
     )
     pipe.load_lora_weights(adapter, adapter_name="pixelsmile", low_cpu_mem_usage=False)
     pipe.set_adapters("pixelsmile", 1.0)
+    if cpu_offload:
+        pipe.enable_model_cpu_offload(gpu_id=0, device="cuda")
+        return pipe
+
     device_map = infer_auto_device_map(
         transformer,
         max_memory={0: "18GiB", 1: "24GiB"},
@@ -82,12 +86,12 @@ def load_pipeline(config):
     return pipe
 
 
-def main():
+def main(*, cpu_offload=False):
     from infer import load_input_image, run_edit
 
     requests = read_requests()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, cpu_offload=cpu_offload)
     for request in requests:
         image = load_input_image(request["image"])
         result = run_edit(

@@ -4,7 +4,8 @@ from pathlib import Path
 
 from tianyi.models.comfy_video import run_text_to_video
 
-if __name__ == "__main__":
+
+def main(*, load_workflow=None):
     run_text_to_video(
         Path(__file__).resolve().parent,
         "4",
@@ -12,4 +13,9 @@ if __name__ == "__main__":
         seed_nodes=("8",),
         seed_field="seed",
         save_node="11",
+        load_workflow=load_workflow,
     )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+--- a/sd3_impls.py
++++ b/sd3_impls.py
+@@ -135,3 +135,3 @@
+             head_dim = hidden_size // num_heads
+-            pooled_projection_size = control_model_ckpt.get_tensor('time_text_embed.text_embedder.linear_1.weight').shape[1]
++            pooled_projection_size = control_model_ckpt.get_slice('time_text_embed.text_embedder.linear_1.weight').get_shape()[1]
+             if verbose:
+@@ -742 +742 @@
+-        return mean + std * torch.randn_like(mean)
++        return mean + std * torch.randn_like(mean, memory_format=torch.contiguous_format)

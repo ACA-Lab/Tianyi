@@ -51,11 +51,11 @@ def prepare_conditions(image_path, folder, *, width, height, frames):
     }
 
 
-def crop_rgb(source, output, width, height):
+def crop_rgb(source, output, width, height, *, encoder="ffmpeg"):
     output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
-            "ffmpeg",
+            encoder,
             "-y",
             "-v",
             "error",
@@ -82,7 +82,7 @@ def crop_rgb(source, output, width, height):
     )
 
 
-def generate(config, requests, work):
+def generate(config, requests, work, *, crop_encoder="ffmpeg", prepare_request=None):
     models = work / "checkpoints"
     models.mkdir()
     vae = Path(snapshot_download(**config["vae"]))
@@ -120,6 +120,8 @@ def generate(config, requests, work):
                 height=height,
                 frames=args.video_length,
             )
+            if prepare_request is not None:
+                prepare_request(sampler, request)
             result = sampler.predict(
                 prompt=request["prompt"],
                 height=height,
@@ -144,14 +146,22 @@ def generate(config, requests, work):
             )
             composite = case / "rgb-depth.mp4"
             save_videos_grid(result["samples"][0].unsqueeze(0), str(composite), fps=24)
-            crop_rgb(composite, Path(request["output"]), width, height)
+            crop_rgb(
+                composite, Path(request["output"]), width, height, encoder=crop_encoder
+            )
 
 
-def main():
+def main(*, crop_encoder="ffmpeg", prepare_request=None):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     with TemporaryDirectory(prefix="voyager-") as directory:
-        generate(config, requests, Path(directory))
+        generate(
+            config,
+            requests,
+            Path(directory),
+            crop_encoder=crop_encoder,
+            prepare_request=prepare_request,
+        )
 
 
 if __name__ == "__main__":

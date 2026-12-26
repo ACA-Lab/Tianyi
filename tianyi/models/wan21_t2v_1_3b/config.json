@@ -25,6 +25,7 @@
     ]
   },
   "fps": 15,
+  "generator_device": "cpu",
   "sampling": {
     "height": 480,
     "guidance_scale": 5.0,

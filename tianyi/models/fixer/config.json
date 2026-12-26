@@ -8,6 +8,7 @@
       "pretrained/pretrained_fixer.pkl"
     ]
   },
+  "imgedit_fast_processor": true,
   "sampling": {
     "timestep": 250,
     "height": 576,

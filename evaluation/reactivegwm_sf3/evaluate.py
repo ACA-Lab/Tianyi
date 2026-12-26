@@ -20,6 +20,7 @@ CONFIG = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text())
@@ -30,7 +31,7 @@ def main():
     )
     dino = torch.hub.load("/opt/dino", "dino_vitb16", source="local", pretrained=False)
     dino.load_state_dict(torch.load(weights, map_location="cpu"), strict=True)
-    dino.eval().to("cuda").requires_grad_(False)
+    dino.eval().to(args.device).requires_grad_(False)
 
     scores = {}
     with torch.no_grad():
@@ -38,7 +39,7 @@ def main():
             video = args.output_dir / f"{position:02d}.mp4"
             if decode_all_frames(video) != config["sampling"]["num_frames"]:
                 raise ValueError(f"Unexpected decoded frame count for {video}")
-            score, _ = i2v_subject(dino, [(str(reference), str(video))], "cuda")
+            score, _ = i2v_subject(dino, [(str(reference), str(video))], args.device)
             scores[case] = float(score)
             if not math.isfinite(scores[case]):
                 raise ValueError(f"Non-finite i2v_subject score for {case}")

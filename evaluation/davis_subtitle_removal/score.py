@@ -62,13 +62,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--input-dir", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(4)
     infer = import_module(f"tianyi.models.{args.model}.infer")
     model = infer.load_model()
     per_clip = []
     with (args.output_dir / "frames.jsonl").open("w") as log:
-        for index, (sequence, path, targets, roi) in enumerate(clips(args.output_dir)):
+        for index, (sequence, path, targets, roi) in enumerate(
+            clips(args.output_dir, input_dir=args.input_dir)
+        ):
             raw = infer.remove_subtitles(model, path, 42 + index)
             output = args.output_dir / f"{sequence}.mp4"
             infer.save_output(raw, output)

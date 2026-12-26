@@ -10,6 +10,8 @@ import pyarrow.parquet as pq
 from PIL import Image
 from torch.hub import download_url_to_file
 
+from evaluation.lanczos import vertical_first
+
 RELEASE = "https://huggingface.co/datasets/huggan/wikiart/resolve/d559852d2b232e0fcf195e775866964f0564f2b5"
 
 
@@ -22,7 +24,11 @@ def write_reference(content, path, digest):
         raise ValueError(f"WikiArt reference changed: {path.name}")
     buffer.seek(0)
     with Image.open(buffer) as image:
-        image.convert("RGB").resize((256, 256), Image.Resampling.LANCZOS).save(path)
+        rgb = image.convert("RGB")
+        resample = Image.Resampling.LANCZOS
+        if vertical_first(rgb.size, (256, 256)):
+            rgb = rgb.resize((rgb.width, 256), resample)
+        rgb.resize((256, 256), resample).save(path)
 
 
 def wikiart_paintings(directory):

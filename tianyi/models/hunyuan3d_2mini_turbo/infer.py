@@ -11,6 +11,7 @@ from tianyi.models.hunyuan_shape import ShapeGenerator
 
 
 def reconstruct(images, output):
+    torch.set_num_threads(1)
     model = ShapeGenerator(
         Hunyuan3DDiTFlowMatchingPipeline, Path(__file__).with_name("config.json")
     )

@@ -2,5 +2,6 @@
   "repo_id": "huggingnft/alpacadabraz",
   "revision": "be55d707be261b551024b10aea29f0af658ab1d9",
   "batch_size": 32,
-  "feature_raster": 32
+  "feature_raster": 32,
+  "score_batch_size": 128
 }

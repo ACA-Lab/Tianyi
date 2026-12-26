@@ -1,0 +1,229 @@
+--- a/liveavatar/models/wan/causal_s2v_pipeline.py
++++ b/liveavatar/models/wan/causal_s2v_pipeline.py
+@@ -36 +36 @@
+-from .wan_2_2.modules.vae2_1 import Wan2_1_VAE
++from .wan_2_2.modules.vae_streaming import WanVAE as Wan2_1_VAE
+@@ -891,4 +891,2 @@
+-        ref_pixel_values = ref_pixel_values.repeat(1, 1, 5, 1, 1)
+-        ref_latents = torch.stack(self.vae.encode(ref_pixel_values))[:,:,1:]
+-
+-        # drop_first_motion = self.drop_first_motion
++        ref_latents = torch.stack(self.vae.encode(ref_pixel_values))
++
+@@ -934 +932 @@
+-            clip_outputs = []
++            pending_blocks = []
+@@ -981,8 +979,5 @@
+-                    for gpu_id in range(4):
+-                        self._initialize_kv_cache(
+-                            batch_size=1,
+-                            dtype=self.param_dtype,
+-                            device=f"cuda:{gpu_id+1}",
+-                            gpu_id=gpu_id+1,
+-                            kv_cache_size=max_seq_len
+-                        )
++                    # All four Euler steps update the same cache on one device.
++                    self._initialize_kv_cache(
++                        batch_size=1, dtype=self.param_dtype, device=self.device,
++                        gpu_id=1, kv_cache_size=max_seq_len,
++                    )
+@@ -1015,30 +1010,29 @@
+-                if r==0 or (r==1 and enable_online_decode):
+-                    for gpu_id in range(4):
+-                        self._move_kv_cache_to_working_gpu(gpu_id+1) # move to gpu0
+-
+-                        block_index = 0
+-                        block_latents = clip_latents[0][:, block_index *
+-                                        self.num_frames_per_block:(block_index + 1) * self.num_frames_per_block] #[16,f,h,w]
+-                        left_idx = block_index * (self.num_frames_per_block * 4)
+-                        right_idx = (block_index+1) * (self.num_frames_per_block * 4)
+-                        block_arg_c = {
+-                            'context': context[0:1], #list(1) torch.Size([19, 4096])
+-                            'seq_len': None,
+-                            'cond_states': cond_latents[:,:,block_index *
+-                                            self.num_frames_per_block:(block_index + 1) * self.num_frames_per_block],
+-                            "motion_latents": input_motion_latents,
+-                            'ref_latents': ref_latents,
+-                            "audio_input": audio_input[..., left_idx:right_idx],
+-                            "motion_frames": [self.motion_frames, lat_motion_frames],
+-                            "drop_motion_frames": drop_first_motion and r == 0,
+-                            "sink_flag": True,
+-                        }
+-                        timestep = torch.ones(
+-                            [1, self.num_frames_per_block], device=self.device, dtype=self.param_dtype) * 0
+-                        self.noise_model( #update clean kv cache
+-                            [block_latents], t=timestep*0, **block_arg_c,
+-                            kv_cache=self.kv_cache1[str(gpu_id+1)], crossattn_cache=self.crossattn_cache,
+-                            current_start=block_index * self.num_frames_per_block * frame_seq_length,
+-                            current_end=(block_index + 1) * self.num_frames_per_block * frame_seq_length)
+-
+-                        self._move_kv_cache_to_working_gpu(gpu_id+1, gpu_id+1) # move to gpu0
++                if r in (0, 1):
++                    self._move_kv_cache_to_working_gpu(1)
++
++                    block_index = 0
++                    block_latents = clip_latents[0][:, block_index *
++                                    self.num_frames_per_block:(block_index + 1) * self.num_frames_per_block] #[16,f,h,w]
++                    left_idx = block_index * (self.num_frames_per_block * 4)
++                    right_idx = (block_index+1) * (self.num_frames_per_block * 4)
++                    block_arg_c = {
++                        'context': context[0:1], #list(1) torch.Size([19, 4096])
++                        'seq_len': None,
++                        'cond_states': cond_latents[:,:,block_index *
++                                        self.num_frames_per_block:(block_index + 1) * self.num_frames_per_block],
++                        "motion_latents": input_motion_latents,
++                        'ref_latents': ref_latents,
++                        "audio_input": audio_input[..., left_idx:right_idx],
++                        "motion_frames": [self.motion_frames, lat_motion_frames],
++                        "drop_motion_frames": drop_first_motion and r == 0,
++                        "sink_flag": True,
++                    }
++                    timestep = torch.ones(
++                        [1, self.num_frames_per_block], device=self.device, dtype=self.param_dtype) * 0
++                    self.noise_model( #update clean kv cache
++                        [block_latents], t=timestep*0, **block_arg_c,
++                        kv_cache=self.kv_cache1["1"], crossattn_cache=self.crossattn_cache,
++                        current_start=block_index * self.num_frames_per_block * frame_seq_length,
++                        current_end=(block_index + 1) * self.num_frames_per_block * frame_seq_length)
++
++                    self._move_kv_cache_to_working_gpu(1, 1)
+@@ -1083 +1077 @@
+-                        self._move_kv_cache_to_working_gpu(i+1)# i+1 gpu -> 0
++                        self._move_kv_cache_to_working_gpu(1)
+@@ -1086 +1080 @@
+-                            kv_cache=self.kv_cache1[str(i+1)], crossattn_cache=self.crossattn_cache,
++                            kv_cache=self.kv_cache1["1"], crossattn_cache=self.crossattn_cache,
+@@ -1092 +1086 @@
+-                        self._move_kv_cache_to_working_gpu(i+1,i+1)# i+1 gpu -> 0
++                        self._move_kv_cache_to_working_gpu(1, 1)
+@@ -1100,0 +1095 @@
++                    pending_blocks.append(block_latents.detach().contiguous().cpu())
+@@ -1105,42 +1100,4 @@
+-                #----------------------------------------------Step 2.3: clip-level postprocess---------------------------------
+-                if r == 0 and enable_online_decode:
+-                    if offload_model:
+-                        print(f"offloading model to cpu, please wait...")
+-                        self.noise_model.cpu()
+-                        self.vae.model.to(self.device)
+-                        torch.cuda.synchronize()
+-                        torch.cuda.empty_cache()
+-                    ref_latents = clip_output.unsqueeze(0)[:, :, 0:1]
+-                    decode_latents = torch.cat(
+-                        [motion_latents, clip_output.unsqueeze(0)], dim=2
+-                    )
+-                    image = torch.stack(self.vae.decode(decode_latents))
+-                    image = image[:, :, -(infer_frames):]
+-                    image = image[:, :, 3:]
+-
+-                    overlap_frames_num = min(self.motion_frames, image.shape[2])
+-                    videos_last_frames = torch.cat(
+-                        [
+-                            videos_last_frames[:, :, overlap_frames_num:],
+-                            image[:, :, -overlap_frames_num:],
+-                        ],
+-                        dim=2,
+-                    )
+-                    videos_last_frames = videos_last_frames.to(
+-                        dtype=motion_latents.dtype, device=motion_latents.device
+-                    )
+-                    motion_latents = torch.stack(
+-                        self.vae.encode(videos_last_frames)
+-                    ).type_as(clip_latents[0])
+-                    out.append(image.cpu())
+-                    if offload_model:
+-                        self.vae.model.cpu()
+-                        self.noise_model.to(self.device)
+-                        torch.cuda.synchronize()
+-                        torch.cuda.empty_cache()
+-                else:
+-                    clip_outputs.append(clip_output.detach().cpu())
+-
+-        #-------------------------------------- Step 3: full-video postprocess (deferred VAE decode for r>=1)--------------------------------------
+-        print(f"complete full-sequence generation")
+-        if clip_outputs:
++                if r == 0 and active_nr > 1:
++                    ref_latents = clip_output.unsqueeze(0)[:, :, :1].float().contiguous()
++
++        if pending_blocks:
+@@ -1157,30 +1114,5 @@
+-            motion_latents_pp = motion_latents
+-            for clip_idx, clip_output_cpu in enumerate(clip_outputs):
+-                clip_output = clip_output_cpu.to(
+-                    device=self.vae.device, dtype=self.vae.dtype
+-                )
+-                decode_latents = torch.cat(
+-                    [motion_latents_pp, clip_output.unsqueeze(0)], dim=2
+-                )
+-
+-                image = torch.stack(self.vae.decode(decode_latents))
+-                image = image[:, :, -(infer_frames):]
+-
+-                if not enable_online_decode and clip_idx == 0:
+-                    image = image[:, :, 3:]
+-
+-                overlap_frames_num = min(self.motion_frames, image.shape[2])
+-                videos_last_frames = torch.cat(
+-                    [
+-                        videos_last_frames[:, :, overlap_frames_num:],
+-                        image[:, :, -overlap_frames_num:],
+-                    ],
+-                    dim=2,
+-                )
+-                videos_last_frames = videos_last_frames.to(
+-                    dtype=motion_latents_pp.dtype, device=motion_latents_pp.device
+-                )
+-                motion_latents_pp = torch.stack(
+-                    self.vae.encode(videos_last_frames)
+-                ).type_as(clip_output)
+-                out.append(image.cpu())
++            # Prime the streaming VAE once and carry its state across audio chunks.
++            self.vae.stream_decode(motion_latents[:, :, :7])
++            for index, block in enumerate(pending_blocks):
++                frames = torch.stack(self.vae.stream_decode(block.unsqueeze(0).to(self.vae.device)))
++                out.append(frames[:, :, 3:].cpu() if index == 0 else frames.cpu())
+--- a/liveavatar/models/wan/wan_2_2/modules/attention.py
++++ b/liveavatar/models/wan/wan_2_2/modules/attention.py
+@@ -39,12 +39,9 @@
+-    out = torch.ops.aten._scaled_dot_product_cudnn_attention(
+-        q,
+-        k,
+-        v,
+-        attn_bias=attn_mask,
+-        compute_log_sumexp=True,
+-        dropout_p=dropout_p,
+-        is_causal=is_causal,
+-        scale=scale,
+-    )
+-    if isinstance(out, tuple):
+-        out = out[0]
++    # Limit temporary storage by processing five attention heads at a time.
++    groups = zip(q.split(5, dim=1), k.split(5, dim=1), v.split(5, dim=1))
++    out = torch.cat([
++        torch.nn.functional.scaled_dot_product_attention(
++            query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
++            is_causal=is_causal, scale=scale,
++        )
++        for query, key, value in groups
++    ], dim=1)
+--- a/liveavatar/models/wan/wan_2_2/modules/s2v/model_s2v.py
++++ b/liveavatar/models/wan/wan_2_2/modules/s2v/model_s2v.py
+@@ -72 +72 @@
+-            s, n, -1, 2))
++            s, n, -1, 2).contiguous())
+@@ -90 +90 @@
+-            s, n, -1, 2))
++            s, n, -1, 2).contiguous())
+@@ -108 +108 @@
+-            s, n, -1, 2))
++            s, n, -1, 2).contiguous())
+--- a/liveavatar/models/wan/wan_2_2/utils/utils.py
++++ b/liveavatar/models/wan/wan_2_2/utils/utils.py
+@@ -50 +50 @@
+-            'ffmpeg',
++            '/usr/bin/ffmpeg',
+@@ -71,0 +72,2 @@
++        media_env = os.environ.copy()
++        media_env.pop("LD_LIBRARY_PATH", None)
+@@ -73 +75 @@
+-            command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
++            command, env=media_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)

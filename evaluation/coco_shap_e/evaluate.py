@@ -29,20 +29,20 @@ def samples(output):
     ]
 
 
-def generate_views(rows):
+def generate_views(rows, load=load_pipeline):
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = load(config)
     for row in rows:
         reconstruct(pipe, row, config["sampling"])
 
 
-def main():
+def main(load=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
     args = parser.parse_args()
     output = args.output_dir
     rows = samples(output)
-    generate_views(rows)
+    generate_views(rows, load)
     (output / "metrics.json").write_text(json.dumps(score(rows), indent=2) + "\n")
 
 

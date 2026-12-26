@@ -1,0 +1,67 @@
+--- a/inference.py
++++ b/inference.py
+@@ -7,6 +7,6 @@
+ import cv2
+ import numpy as np
+-import torchaudio.functional
+-import torchaudio
++from scipy.io import wavfile
++from scipy.signal import resample_poly
+ from PIL import Image
+ from diffusers import AutoencoderKL, DDIMScheduler
+@@ -227,6 +227,5 @@
+
+     app = FaceAnalysis(
+-        providers=['CUDAExecutionProvider' if args.device == 'cuda' else 'CPUExecutionProvider'],
+-        provider_options=[{'device_id': args.gpu_id}] if args.device == 'cuda' else [],
++        providers=['CPUExecutionProvider'],
+         root=args.insightface_model_path,
+     )
+@@ -243,13 +242,11 @@
+     torch.cuda.empty_cache()
+
+-    audio_waveform, audio_sampling_rate = torchaudio.load(args.audio_path)
+-    print(f'Length of audio is {audio_waveform.shape[1]} with the sampling rate of {audio_sampling_rate}.')
++    audio_sampling_rate, samples = wavfile.read(args.audio_path)
++    if samples.dtype != np.int16:
++        raise ValueError("Expected a 16-bit PCM WAV file")
++    samples = samples.astype(np.float32) / 32768.0
+     if audio_sampling_rate != args.standard_audio_sampling_rate:
+-        audio_waveform = torchaudio.functional.resample(
+-            audio_waveform,
+-            orig_freq=audio_sampling_rate,
+-            new_freq=args.standard_audio_sampling_rate,
+-        )
+-    audio_waveform = audio_waveform.mean(dim=0)
++        samples = resample_poly(samples, args.standard_audio_sampling_rate, audio_sampling_rate, axis=0)
++    audio_waveform = torch.from_numpy(samples.reshape(len(samples), -1)).mean(dim=1)
+
+     duration = audio_waveform.shape[0] / args.standard_audio_sampling_rate
+--- a/pipelines/utils.py
++++ b/pipelines/utils.py
+@@ -2,4 +2,5 @@
+ import os
+ import pathlib
++import subprocess
+
+ import cv2
+@@ -72,6 +73,6 @@
+     video_frames = (video_tensor * 255).numpy().astype(np.uint8)
+
+-    output_name = pathlib.Path(output_path).stem
+-    temp_output_path = output_path.replace(output_name, output_name + '-temp')
++    path = pathlib.Path(output_path)
++    temp_output_path = str(path.with_stem(path.stem + '-temp'))
+     video_writer = cv2.VideoWriter(temp_output_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (width, height))
+
+@@ -83,5 +84,7 @@
+
+-    cmd = (f'{get_ffmpeg_exe()} -i "{temp_output_path}" -i "{audio_path}" '
+-           f'-map 0:v -map 1:a -c:v h264 -shortest -y "{output_path}" -loglevel quiet')
+-    os.system(cmd)
++    subprocess.run([
++        get_ffmpeg_exe(), '-i', temp_output_path, '-i', audio_path,
++        '-map', '0:v', '-map', '1:a', '-c:v', 'h264', '-shortest',
++        '-y', output_path, '-loglevel', 'error',
++    ], check=True)
+     os.remove(temp_output_path)

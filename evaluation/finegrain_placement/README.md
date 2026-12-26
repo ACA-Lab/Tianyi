@@ -15,4 +15,10 @@ python3 -m evaluation.finegrain_placement.evaluate --model finegrain_product_pla
 The 50 results contribute equally to the raw 1–5 mean, which is divided by 5
 for the reported score.
 
+On MetaX C500, build the shared image and set `MUXI_RENDER_DEVICE` before evaluating the same 50 placements. [C500 inference setup](../../tianyi/platforms/MUXI_C500/finegrain_product_placement/README.md)
+
+```sh
+python3 -m evaluation.finegrain_placement.evaluate_MUXIC500 --model finegrain_product_placement
+```
+
 [Photographer credits, source URLs and licenses](sources.json)

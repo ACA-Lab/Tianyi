@@ -39,6 +39,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generated", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
     expected = [f"sample_{index:03d}_seed_{42 + index}.png" for index in range(100)]
     paths = sorted(args.generated.glob("*.png"))
@@ -46,7 +47,8 @@ def main():
         raise ValueError("Expected the 100 generated samples for seeds 42–141")
 
     torch.manual_seed(42)
-    torch.cuda.manual_seed_all(42)
+    if args.device == "cuda":
+        torch.cuda.manual_seed_all(42)
     torch.set_num_threads(4)
     cache_inception()
     reference = torch.stack(list(reference_images()))
@@ -60,7 +62,7 @@ def main():
         "dataset_revision": REVISION,
         "generated_count": len(generated),
         "reference_count": len(reference),
-        **score(reference, generated),
+        **score(reference, generated, device=args.device),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")

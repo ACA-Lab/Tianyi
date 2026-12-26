@@ -48,7 +48,7 @@ def fetch_dataset(rows):
     )
 
 
-def render(rows, dataset, output):
+def render(rows, dataset, output, *, load=None):
     from tianyi.models.klein_illustration_style_transfer.infer import (
         CONFIG,
         edit,
@@ -56,7 +56,7 @@ def render(rows, dataset, output):
     )
 
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = (load or load_pipeline)(config)
     for row in rows:
         index = row["index"]
         edit(
@@ -131,7 +131,7 @@ def score(rows, dataset, predictions):
     }
 
 
-def main():
+def main(render_pairs=render):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
@@ -145,7 +145,7 @@ def main():
     predictions = args.predictions
     if predictions is None:
         predictions = output / "predictions"
-        render(rows, dataset, predictions)
+        render_pairs(rows, dataset, predictions)
         torch.cuda.empty_cache()
     result = score(rows, dataset, predictions)
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -19,3 +19,15 @@ The A100 archive `M000683-arc2face-commons2025-identity-20261108` scored
 The evaluator writes per-image results and both aggregate means to `metrics.json`.
 
 [FacexLib](https://github.com/xinntao/facexlib) · [Source crops and attribution](../commons_portraits/sources.jsonl)
+
+## MetaX C500
+
+Follow the [Arc2Face setup](../../tianyi/platforms/MUXI_C500/arc2face/README.md) to build the image and select a card. This command downloads the same 48 Commons crops, generates portraits with seeds 42 through 89 and writes per-image scores and the full mean to `outputs/arc2face-identity-muxic500/metrics.json`.
+
+~~~sh
+python3 -m evaluation.arc2face_identity.evaluate_MUXIC500
+~~~
+
+The C500 rerun scored **0.133777** across all 48 newly generated images.
+The detector found a face in 10 outputs. The remaining 38 contributed zero,
+as in the A100 evaluation.

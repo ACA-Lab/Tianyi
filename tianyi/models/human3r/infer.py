@@ -9,13 +9,15 @@ import numpy as np
 import torch
 from demo import prepare_input
 from dust3r.smpl_model import MEAN_PARAMS
-from dust3r.utils.camera import pose_encoding_to_camera
 from huggingface_hub import hf_hub_download
 from src.dust3r.inference import inference_recurrent_lighter
 from src.dust3r.model import ARCroco3DStereo
 
 
 def predict(frames):
+    # Import after the author model has initialized its pose heads.
+    from dust3r.utils.camera import pose_encoding_to_camera
+
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)

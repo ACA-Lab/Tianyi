@@ -12,7 +12,7 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).resolve().parent
 
 
-def main():
+def main(*, extra_server_args=(), ffmpeg="ffmpeg"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--mask", required=True, type=Path)
@@ -39,12 +39,12 @@ def main():
             graph["7"]["inputs"]["text"] = args.prompt
         graph["15"]["inputs"]["noise_seed"] = args.seed
         silent = work / "silent.mp4"
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             save_output(server, work, graph, silent, save_node="19")
         args.output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-y",
                 "-loglevel",
                 "error",

@@ -32,9 +32,12 @@ def main(
     args = p.parse_args()
     model = ROOT / "tianyi/models" / args.model
     config = model / "config.json"
-    excluded = []
-    if benchmark == "imgedit" and not args.smoke and config.is_file():
-        excluded = json.loads(config.read_text()).get("imgedit_excluded_ids", [])
+    options = (
+        json.loads(config.read_text())
+        if benchmark == "imgedit" and config.is_file()
+        else {}
+    )
+    excluded = [] if args.smoke else options.get("imgedit_excluded_ids", [])
     count = 50 - len(excluded)
     directory = (args.output_dir or Path("outputs") / args.model) / (
         f"{benchmark}-smoke" if args.smoke else f"{benchmark}{count}"
@@ -87,6 +90,7 @@ def main(
             "python",
             "-m",
             "evaluation.imgedit._judge",
+            *(["--fast-processor"] if options.get("imgedit_fast_processor") else []),
         ],
         env=env,
         check=True,

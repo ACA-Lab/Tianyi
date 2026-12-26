@@ -76,7 +76,7 @@ def generate(native, pipeline, request, directory):
     shutil.move(directory / "000_wav.mp4", output)
 
 
-def main():
+def main(*, generate_clip=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audio", type=Path)
     args, requests = parse_video_requests(parser, image_conditioned=True)
@@ -88,7 +88,7 @@ def main():
         native, pipeline = load_pipeline(config, directory)
         try:
             for request in requests:
-                generate(native, pipeline, request, directory)
+                generate_clip(native, pipeline, request, directory)
                 native.torch.cuda.empty_cache()
         finally:
             native.dist.destroy_process_group()

@@ -37,7 +37,13 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False, **components):
 
 
 def load_single_file(
-    config, device="cuda:0", *, scheduler_class=None, upcast_vae=False, **components
+    config,
+    device="cuda:0",
+    *,
+    scheduler_class=None,
+    upcast_vae=False,
+    pipeline_config=None,
+    **components,
 ):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
@@ -49,12 +55,15 @@ def load_single_file(
             torch_dtype=torch.float16,
             local_files_only=True,
         )
+    clip_in_root = config.get("clip_in_root", False)
     encoder = download_component(
-        config["clip"], "text_encoder", ["config.json", "model.safetensors"]
+        config["clip"],
+        None if clip_in_root else "text_encoder",
+        ["config.json", "model.safetensors"],
     )
     tokens = download_component(
-        config["clip"],
-        "tokenizer",
+        config.get("clip_tokenizer", config["clip"]),
+        None if clip_in_root else "tokenizer",
         [
             "vocab.json",
             "merges.txt",
@@ -69,6 +78,7 @@ def load_single_file(
     pipe = StableDiffusionPipeline.from_single_file(
         checkpoint,
         original_config_file=original_config,
+        config=pipeline_config,
         # Use the pinned YAML even if other pipeline configs are cached elsewhere on this machine.
         cache_dir=Path(original_config).parent,
         text_encoder=text_encoder,

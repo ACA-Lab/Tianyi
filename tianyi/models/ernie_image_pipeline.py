@@ -22,6 +22,15 @@ def load_pipeline(config):
     if not placement:
         pipe.enable_model_cpu_offload()
     pipe.vae.enable_tiling()
+    if config.get("upcast_vae"):
+        pipe.vae.float()
+        pipe.vae.register_to_config(force_upcast=False)
+        decode = pipe.vae.decode
+
+        def decode_float32(latents, **kwargs):
+            return decode(latents.float(), **kwargs)
+
+        pipe.vae.decode = decode_float32
 
     def generate(*, prompt, generator, **sampling):
         # Prompt enhancement draws from the global RNG independently of the latent generator.

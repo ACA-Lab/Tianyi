@@ -7,3 +7,19 @@ GPU_ID=0 python3 evaluation/mtvcraft_vbench/evaluate.py
 ```
 
 Pass `--score-only --output-dir <directory>` to score an existing `generated.mp4`.
+
+## MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/mtvcraft/README.md#inference)
+to prepare the shared image and sampling table. The evaluator downloads the
+same author example, extracts the speech segment with FFmpeg and generates
+one clip with seed 188. CPU scoring writes the ten dimension scores and
+their mean to `outputs/mtvcraft/vbench-muxic500/vbench_metrics.json`.
+
+```sh
+python3 -m evaluation.mtvcraft_vbench.evaluate_MUXIC500
+```
+
+Use `--score-only --output-dir <directory>` to score an existing
+`generated.mp4`. The 0.641945 mean covers the video frames only. Audio quality,
+lip sync and speaker identity are outside this evaluation.

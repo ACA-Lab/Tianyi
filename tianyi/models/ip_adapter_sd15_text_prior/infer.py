@@ -16,7 +16,7 @@ from ip_adapter import IPAdapter
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, configure=None):
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]), local_files_only=True
     ).to(dtype=torch.float16)
@@ -41,6 +41,8 @@ def load_pipeline(config):
         str(checkpoint / config["weight"]),
         "cuda:0",
     )
+    if configure is not None:
+        configure(pipe)
 
     def generate(prompt, *, generator, **sampling):
         seed = generator.initial_seed()

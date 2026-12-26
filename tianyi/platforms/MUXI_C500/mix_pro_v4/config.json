@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "GIMG/AIChan_Model",
+    "revision": "2a1edc1980f150f35a71abbc37e9d9f43b5b5e7e",
+    "filename": "Blend/MIX-Pro/V4/MIX-Pro-V4.safetensors"
+  },
+  "upscaler": {
+    "repo_id": "Kim2091/UltraSharp",
+    "revision": "3c2bf859e21f302710889f21fae31bd7489ca8e8",
+    "filename": "4x-UltraSharp.pth"
+  },
+  "scheduler": {
+    "beta_schedule": "scaled_linear",
+    "timestep_spacing": "linspace",
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
+  },
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 7,
+    "clip_skip": 1,
+    "negative_prompt": "Worst Quality, Low Quality, Poorly Made Bad 3D, Lousy Bad Realistic",
+    "weighted_prefix": "Worst Quality, Low Quality",
+    "weight": 1.4,
+    "upscale": 2,
+    "hires_steps": 8,
+    "hires_denoise": 0.5
+  }
+}

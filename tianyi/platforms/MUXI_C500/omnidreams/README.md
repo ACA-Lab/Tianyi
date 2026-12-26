@@ -1,0 +1,37 @@
+# OmniDreams on MetaX C500
+
+[OmniDreams](https://huggingface.co/nvidia/omni-dreams-models) generates
+a driving video from an initial camera image, a prompt and a sequence of
+rendered object boxes. The C500 uses PyTorch attention and rotary embeddings
+with the [A100 pipeline](../../../models/omnidreams/README.md). Both use BF16,
+two denoising steps, scheduler shift 5 and guidance 1.
+
+## Inference
+
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500),
+set `MUXI_RENDER_DEVICE` to the assigned render node and provide `HF_TOKEN`
+with access to the model and [Cosmos Reason1](https://huggingface.co/nvidia/Cosmos-Reason1-7B).
+The runner downloads the weights on first use.
+
+Set `TIANYI_ASSET_DIR` to a folder containing `initial_rgb.png` and
+`condition/condition_000.png` through `condition/condition_028.png`.
+The output contains 29 frames at 1280 × 704 and 30 fps.
+
+```sh
+TIANYI_ASSET_DIR="$PWD/outputs/omnidreams/cmht15/inputs/00" \
+  bash tianyi/platforms/MUXI_C500/omnidreams/run.sh \
+    --image /assets/initial_rgb.png --condition /assets/condition \
+    --prompt "Driving scene from a front-facing car camera." \
+    --seed 42 --output /outputs/driving.mp4
+```
+
+## Evaluation
+
+Prepare the [15 CMHT windows](../../../../evaluation/cmht_omnidreams/README.md)
+once using the CUDA Ludus renderer. C500 reads the same images and prompts
+as A100. The CPU evaluates subject consistency with DINO and background
+consistency with DreamSim.
+
+```sh
+python3 -m evaluation.cmht_omnidreams.evaluate_MUXIC500
+```

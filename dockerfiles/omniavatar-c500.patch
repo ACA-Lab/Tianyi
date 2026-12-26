@@ -1,0 +1,108 @@
+--- a/OmniAvatar/wan_video.py
++++ b/OmniAvatar/wan_video.py
+@@ -22,6 +22,7 @@
+ 
+     def __init__(self, device="cuda", torch_dtype=torch.float16, tokenizer_path=None):
+         super().__init__(device=device, torch_dtype=torch_dtype)
++        self.initial_noise = None
+         self.scheduler = FlowMatchScheduler(shift=5, sigma_min=0.0, extra_one_step=True)
+         self.prompter = WanPrompter(tokenizer_path=tokenizer_path)
+         self.text_encoder: WanTextEncoder = None
+@@ -231,6 +232,11 @@
+ 
+         latents = lat.clone()
+         latents = torch.randn_like(latents)
++        if self.initial_noise is not None:
++            if self.initial_noise.shape != latents.shape or self.initial_noise.dtype != latents.dtype:
++                raise ValueError("Initial noise must match the latent shape and dtype")
++            latents = self.initial_noise.to(latents.device)
++            self.initial_noise = None
+         
+         # Encode prompts
+         self.load_models_to_device(["text_encoder"])
+--- a/OmniAvatar/models/wan_video_dit.py
++++ b/OmniAvatar/models/wan_video_dit.py
+@@ -10,57 +10,10 @@
+ from xfuser.core.distributed import (get_sequence_parallel_rank,
+                                      get_sequence_parallel_world_size,
+                                      get_sp_group)
+-try:
+-    import flash_attn_interface
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-try:
+-    from sageattention import sageattn
+-    SAGE_ATTN_AVAILABLE = True
+-except ModuleNotFoundError:
+-    SAGE_ATTN_AVAILABLE = False
+-    
+-    
+-def flash_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_heads: int, compatibility_mode=False):
+-    if compatibility_mode:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    elif FLASH_ATTN_3_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b s n d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b s n d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b s n d", n=num_heads)
+-        x = flash_attn_interface.flash_attn_func(q, k, v)
+-        x = rearrange(x, "b s n d -> b s (n d)", n=num_heads)
+-    elif FLASH_ATTN_2_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b s n d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b s n d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b s n d", n=num_heads)
+-        x = flash_attn.flash_attn_func(q, k, v)
+-        x = rearrange(x, "b s n d -> b s (n d)", n=num_heads)
+-    elif SAGE_ATTN_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = sageattn(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    else:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    return x
++def flash_attention(q, k, v, num_heads):
++    q, k, v = (rearrange(t, "b s (n d) -> b n s d", n=num_heads) for t in (q, k, v))
++    x = F.scaled_dot_product_attention(q, k, v)
++    return rearrange(x, "b n s d -> b s (n d)")
+ 
+ 
+ def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor):
+--- a/OmniAvatar/utils/io_utils.py
++++ b/OmniAvatar/utils/io_utils.py
+@@ -161,7 +161,7 @@
+                     audio_path = os.path.join(tmp_path, f"{i:06d}.mp3")
+                     save_wav(audio[i], audio_path)
+                 # cmd = f'/usr/bin/ffmpeg -i {tmp_save_path} -i {audio_path} -v quiet -c:v copy -c:a libmp3lame -strict experimental {tmp_save_path[:-4]}_wav.mp4 -y'
+-                cmd = f'/usr/bin/ffmpeg -i {tmp_save_path} -i {audio_path} -v quiet -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac {tmp_save_path[:-4]}_wav.mp4 -y'
++                cmd = f'ffmpeg -i {tmp_save_path} -i {audio_path} -v quiet -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac {tmp_save_path[:-4]}_wav.mp4 -y'
+                 subprocess.check_call(cmd, stdout=None, stdin=subprocess.PIPE, shell=True)
+                 subprocess.run([f"cp {tmp_save_path[:-4]}_wav.mp4 {now_save_path[:-4]}_wav.mp4"], check=True, shell=True)
+                 os.remove(now_save_path)
+--- a/scripts/inference.py
++++ b/scripts/inference.py
+@@ -99,7 +99,7 @@
+ 
+     def load_model(self):
+         dist.init_process_group(
+-            backend="nccl",
++            backend="gloo",
+             init_method="env://",
+         )
+         from xfuser.core.distributed import (initialize_model_parallel,

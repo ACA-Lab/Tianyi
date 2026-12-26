@@ -26,3 +26,21 @@ The scorer converts ground truth to OpenCV coordinates and forms all 28 unordere
 ```sh
 python3 evaluation/co3d_pose/evaluate.py --model vggt_1b
 ```
+
+Fast3R uses the same CO3D scenes and camera annotations and runs its author's CPU pose scorer. Set `MUXI_RENDER_DEVICE` for the C500 run.
+
+```sh
+# NVIDIA A100
+python3 -m evaluation.co3d_fast3r.evaluate --model fast3r
+
+# MetaX C500
+python3 -m evaluation.co3d_fast3r.evaluate_MUXIC500
+```
+
+VGGT saves its C500 pose scores in `outputs/vggt_1b/co3d_pose_muxic500/metrics.json`.
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. VGGT uses the same eight-view inputs, BF16 forward pass and per-scene scoring as A100. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.co3d_pose.evaluate_MUXIC500 --model vggt_1b
+```

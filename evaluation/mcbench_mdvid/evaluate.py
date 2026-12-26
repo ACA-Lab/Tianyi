@@ -98,16 +98,41 @@ def score_video(tracker, path, source):
     return round((sum(distances) / len(distances)).item(), 5)
 
 
-def main():
+def export_augmentation(cases, inputs, output):
+    output.mkdir(parents=True, exist_ok=True)
+    for case in cases:
+        relative = Path(case["category"], case["sample_id"])
+        with Image.open(inputs / relative / INPUTS[0]) as image:
+            width, height = image.size
+        seed = case["seed"]
+        set_seed(seed)
+        image = torch.empty((1, 3, height, width), dtype=torch.float32, device="cuda")
+        noise = torch.randn_like(image).cpu().numpy()
+        np.save(output / f"{seed}.npy", noise)
+
+
+def main(*, reuse_a100_augmentation=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--skip-generation", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--skip-generation", action="store_true")
+    if not reuse_a100_augmentation:
+        action.add_argument("--export-augmentation", action="store_true")
     args = parser.parse_args()
 
     cases = json.loads(CASES.read_text())
     inputs = args.output_dir / "inputs"
     prepare_inputs(inputs, cases)
+    augmentation = args.output_dir / "a100-augmentation"
+    if not reuse_a100_augmentation and args.export_augmentation:
+        export_augmentation(cases, inputs, augmentation)
+        return
+
     if not args.skip_generation:
+        if reuse_a100_augmentation and not augmentation.is_dir():
+            parser.error(
+                f"Export A100 augmentation into {augmentation} before generation"
+            )
         # The archive initialized the generator twice, once for each run.
         model = load_model(cases[0]["seed"])
         for position, case in enumerate(cases):
@@ -117,6 +142,11 @@ def main():
             relative = Path(case["category"], case["sample_id"])
             source = inputs / relative
             output = args.output_dir / "predictions" / relative
+            noise = (
+                torch.from_numpy(np.load(augmentation / f"{case['seed']}.npy"))
+                if reuse_a100_augmentation
+                else None
+            )
             generate(
                 model,
                 source / INPUTS[0],
@@ -124,6 +154,7 @@ def main():
                 source / INPUTS[2],
                 output,
                 case["seed"],
+                noise,
             )
             if position == 0:
                 encode_clip(output / "pngs", output / PANEL_NAME)

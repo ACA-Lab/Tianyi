@@ -1,0 +1,47 @@
+--- a/asset_harvester/multiview_diffusion/models/sparseviewdit.py
++++ b/asset_harvester/multiview_diffusion/models/sparseviewdit.py
+@@ -343,22 +343,3 @@
+-            if self.use_manual_sdpa:
+-                out = self._block_diag_manual(
+-                    query,
+-                    key,
+-                    value,
+-                    token_seq_len,
+-                    y_lens,
+-                    attn.heads,
+-                    head_dim,
+-                    inner_dim,
+-                )
+-            else:
+-                out = self._block_diag_xformers(
+-                    query,
+-                    key,
+-                    value,
+-                    token_seq_len,
+-                    y_lens,
+-                    attn.heads,
+-                    head_dim,
+-                    inner_dim,
+-                )
++            out = self._block_diag_manual(
++                query, key, value, token_seq_len, y_lens, attn.heads, head_dim, inner_dim
++            )
+--- a/asset_harvester/tokengs/attention.py
++++ b/asset_harvester/tokengs/attention.py
+@@ -30,0 +31,10 @@
++
++
++def full_kv_attention(q, k, v):
++    # Each query attends to all keys. Limit the size of the attention matrix on C500.
++    columns = q.shape[0] * q.shape[1] * k.shape[-2]
++    if q.shape[-2] * columns < 2**27:
++        return F.scaled_dot_product_attention(q, k, v)
++    rows = max(1, min(2048, 2**28 // columns))
++    chunks = [F.scaled_dot_product_attention(x, k, v) for x in q.split(rows, dim=-2)]
++    return torch.cat(chunks, dim=-2)
+@@ -112 +122 @@
+-            x = F.scaled_dot_product_attention(q, k, v, dropout_p=self.attn_drop.p if self.training else 0.0)
++            x = full_kv_attention(q, k, v)
+@@ -389 +399 @@
+-            cross_attn_output = nn.functional.scaled_dot_product_attention(q, keys, values)
++            cross_attn_output = full_kv_attention(q, keys, values)

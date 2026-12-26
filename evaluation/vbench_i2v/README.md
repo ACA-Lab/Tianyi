@@ -45,3 +45,13 @@ The archived A100 run for `ltx_audio_reactive` decoded all 15 videos and scored 
 | Temporal flickering | 10 | 0.960247 |
 | Motion smoothness | 5 | 0.985934 |
 | Dynamic degree | 5 | 0.600000 |
+
+## MetaX C500
+
+[Build the C500 image and select a GPU](../../tianyi/platforms/MUXI_C500/README.md#setup), then run the evaluator from the repository root.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vace_wan21_1_3b_preview
+```
+
+The model README specifies the conditioning images and number of GPUs. See the [model-specific C500 commands and results](MUXI_C500.md).

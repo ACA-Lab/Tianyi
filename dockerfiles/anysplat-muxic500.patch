@@ -1,0 +1,43 @@
+--- a/src/model/decoder/decoder_splatting_cuda.py
++++ b/src/model/decoder/decoder_splatting_cuda.py
+@@ -13,3 +13,2 @@
+ from math import sqrt
+-from gsplat import rasterization
+
+@@ -53,2 +52,4 @@
+     ) -> DecoderOutput:
++        from gsplat import rasterization
++
+         B, V, _, _  = intrinsics.shape
+--- a/src/model/encoder/anysplat.py
++++ b/src/model/encoder/anysplat.py
+@@ -29,3 +29,2 @@
+ from torch import nn, Tensor
+-from torch_scatter import scatter_add, scatter_max
+
+@@ -132,3 +131,3 @@
+         super().__init__(cfg)
+-        model_full = VGGT.from_pretrained("facebook/VGGT-1B")
++        model_full = VGGT()
+         # model_full = VGGT()
+@@ -289,2 +288,4 @@
+     def voxelizaton_with_fusion(self, img_feat, pts3d, voxel_size, conf=None):
++        from torch_scatter import scatter_add, scatter_max
++
+         # img_feat: B*V, C, H, W
+--- a/src/model/encoder/heads/head_modules.py
++++ b/src/model/encoder/heads/head_modules.py
+@@ -6,3 +6,2 @@
+ import torch.nn as nn
+-import xformers.ops as xops
+ from einops import rearrange
+@@ -196,2 +195,4 @@
+             q, k = self.norm_q(q).to(v.dtype), self.norm_k(k).to(v.dtype)
++            import xformers.ops as xops
++
+             x = xops.memory_efficient_attention(q, k, v, op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp), p=self.attn_drop_p)
+@@ -239,2 +240,4 @@
+             q, k = self.norm_q(q).to(v.dtype), self.norm_k(k).to(v.dtype)
++            import xformers.ops as xops
++
+             x = xops.memory_efficient_attention(

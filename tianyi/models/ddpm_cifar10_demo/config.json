@@ -8,6 +8,7 @@
   "evaluation": {
     "profile": "a100-cu124-py310",
     "reference": "cifar10_test",
+    "device": "cuda",
     "reference_count": 1000,
     "batch_size": 16,
     "kid_seed": 0

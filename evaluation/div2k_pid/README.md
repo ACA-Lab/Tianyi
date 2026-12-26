@@ -7,3 +7,9 @@ Compute PSNR from 8-bit RGB MSE and SSIM using a uniform 7×7 window with sample
 ```sh
 python3 evaluation/div2k_pid/evaluate.py --model pid_flux_2k
 ```
+
+On C500, set `MUXI_RENDER_DEVICE` and run the evaluator with the shared C500 image. It downloads the same DIV2K validation pairs and calls the shared PiD inference and scoring code.
+
+```sh
+python3 -m evaluation.div2k_pid.evaluate_MUXIC500 --output-dir outputs/pid_flux_2k
+```

@@ -1,0 +1,25 @@
+--- a/dac/__init__.py
++++ b/dac/__init__.py
+@@ -1,16 +1,4 @@
+ __version__ = "1.0.0"
+-
+-# preserved here for legacy reasons
+ __model_version__ = "latest"
+
+-import audiotools
+-
+-audiotools.ml.BaseModel.INTERN += ["dac.**"]
+-audiotools.ml.BaseModel.EXTERN += ["einops"]
+-
+-
+ from . import nn
+-from . import model
+-from . import utils
+-from .model import DAC
+-from .model import DACFile
+--- a/dac/nn/__init__.py
++++ b/dac/nn/__init__.py
+@@ -1,3 +1,2 @@
+ from . import layers
+-from . import loss
+ from . import quantize

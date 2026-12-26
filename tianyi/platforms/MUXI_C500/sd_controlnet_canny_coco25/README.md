@@ -1,0 +1,20 @@
+# SD ControlNet Canny on MetaX C500
+
+This ControlNet guides Stable Diffusion 1.5 with a Canny edge map and a caption. Both platforms load the original [ControlNet checkpoint](https://huggingface.co/lllyasviel/sd-controlnet-canny/tree/7f2f69197050967007f6bbd23ab5e52f0384162a) and sample in FP16 at 512 × 512 with 20 UniPC steps, guidance 7 and control scale 1.
+
+## Inference
+
+Build the [shared C500 image](../../../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. Put a white-on-black edge map in your input directory. The loader downloads ControlNet from Hugging Face and the [SD 1.5 base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope.
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/sd_controlnet_canny_coco25/run.sh \
+  --image /assets/edges.png --prompt "A stone bridge over a river" --seed 42 --output /outputs/bridge.png
+```
+
+## Evaluation
+
+The [COCO evaluation](../../../../evaluation/coco_control/README.md) measures how closely the generated edges follow 25 reference maps. Mean edge F1 with a two-pixel tolerance was 0.750125 on C500 and 0.727842 on A100.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_canny_coco25
+```

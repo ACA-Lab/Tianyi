@@ -1,0 +1,14 @@
+--- a/comfy/ldm/flux/layers.py
++++ b/comfy/ldm/flux/layers.py
+@@ -101,2 +101,9 @@
+-        q = self.query_norm(q)
+-        k = self.key_norm(k)
++        def normalize(layer, x):
++            with torch.autocast(x.device.type, enabled=False):
++                value = x.float()
++                eps = torch.finfo(torch.bfloat16).eps
++                inv_rms = torch.rsqrt(value.square().mean(-1, keepdim=True) + eps)
++                return (value * inv_rms).to(x.dtype) * layer.weight.to(x)
++
++        q = normalize(self.query_norm, q)
++        k = normalize(self.key_norm, k)

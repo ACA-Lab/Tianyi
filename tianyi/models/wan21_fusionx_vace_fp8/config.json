@@ -19,5 +19,7 @@
       "folder": "vae"
     }
   ],
-  "server_args": []
+  "server_args": [],
+  "vbench_i2v_expected_frames": 53,
+  "vbench_i2v_score_device": "cpu"
 }

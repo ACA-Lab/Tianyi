@@ -9,6 +9,7 @@
   "evaluation": {
     "profile": "a100-cu124-parquet19",
     "reference": "ut_zappos",
+    "device": "cuda",
     "reference_count": 300,
     "batch_size": 16,
     "kid_seed": 0

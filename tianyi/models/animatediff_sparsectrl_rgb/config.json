@@ -13,6 +13,7 @@
   "generator_device": "cpu",
   "placement": "model",
   "fps": 10,
+  "vbench_i2v_expected_frames": 16,
   "control": {
     "repo_id": "guoyww/animatediff-sparsectrl-rgb",
     "revision": "b8003d681d813c095e459b9141122894daff2d13",

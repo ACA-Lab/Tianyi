@@ -60,6 +60,7 @@
     "revision": "ef280b832e98ce8aed249739ebd20da7556e2b2f",
     "filename": "Voyager/transformers/mp_rank_00_model_states.pt"
   },
+  "vbench_i2v_expected_frames": 45,
   "vbench_i2v_exclude_camera_motion": true,
   "vbench_i2v_metric": "vbench_i2v_macro_mean_9"
 }

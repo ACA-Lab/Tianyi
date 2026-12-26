@@ -6,3 +6,13 @@ The archived run used ten frozen meshes from the 1,836-record human test split. 
 bash scripts/run_a100.sh a100-cu124-make-it-animatable \
     python -m evaluation.articulation_xl2.evaluate --output-dir /outputs/articulation_xl2
 ```
+
+## MetaX C500
+
+Run the same ten meshes and Puppeteer scorer using the shared C500 image.
+The evaluator downloads the test split from Hugging Face. The C500 rerun
+gave a mean B2B Chamfer of **0.0920189076**.
+
+```bash
+python3 -m evaluation.articulation_xl2.evaluate_MUXIC500
+```

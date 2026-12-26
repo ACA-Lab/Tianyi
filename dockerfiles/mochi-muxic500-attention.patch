@@ -1,0 +1,25 @@
+--- a/genmo/mochi_preview/dit/joint_model/asymm_models_joint.py
++++ b/genmo/mochi_preview/dit/joint_model/asymm_models_joint.py
+@@ -8,0 +9 @@
++from flash_attn import flash_attn_func
+@@ -12 +13 @@
+-from genmo.lib.attn_imports import flash_varlen_attn, sage_attn, sdpa_attn_ctx
++from genmo.lib.attn_imports import flash_varlen_attn, sage_attn
+@@ -201,8 +202,3 @@
+-        with sdpa_attn_ctx(training=self.training):
+-            out = F.scaled_dot_product_attention(
+-                q, k, v,
+-                attn_mask=None,
+-                dropout_p=0.0,
+-                is_causal=False,
+-            )
+-            return out
++        q, k, v = (tensor.transpose(1, 2).contiguous() for tensor in (q, k, v))
++        output = flash_attn_func(q, k, v, dropout_p=0.0, causal=False)
++        return output.transpose(1, 2)
+@@ -688 +684 @@
+-        # Use EFFICIENT_ATTENTION backend for T5 pooling, since we have a mask.
++        # C500 keeps the original T5 pooling mask in the SDPA math backend.
+@@ -690 +686 @@
+-        with sdpa_kernel(torch.nn.attention.SDPBackend.EFFICIENT_ATTENTION):
++        with sdpa_kernel(torch.nn.attention.SDPBackend.MATH):

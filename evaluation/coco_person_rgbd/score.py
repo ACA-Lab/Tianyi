@@ -16,8 +16,8 @@ REVISION = "32bd64288804d66eefd0ccbe215aa642df71cc41"
 
 
 @torch.inference_mode()
-def score_images(cases, output):
-    model = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+def score_images(cases, output, device="cuda"):
+    model = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to(device)
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     scores = []
     with (output / "samples.jsonl").open("w") as stream:
@@ -29,7 +29,7 @@ def score_images(cases, output):
                     return_tensors="pt",
                     padding=True,
                 )
-            result = model(**batch.to("cuda"))
+            result = model(**batch.to(device))
             value = torch.nn.functional.cosine_similarity(
                 result.image_embeds, result.text_embeds
             ).item()
@@ -48,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--score-device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     cases = captions()
     infer = import_module(f"tianyi.models.{args.model}.infer")
@@ -57,7 +58,7 @@ def main():
         rgb.save(args.output_dir / f"{index:03d}_rgb.png")
         depth.save(args.output_dir / f"{index:03d}_depth.png")
     del pipe
-    summary = score_images(cases, args.output_dir)
+    summary = score_images(cases, args.output_dir, args.score_device)
     (args.output_dir / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))
 

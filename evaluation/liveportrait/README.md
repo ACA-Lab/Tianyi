@@ -9,3 +9,16 @@ scripts/run_a100.sh a100-cu124-liveportrait-score python evaluation/liveportrait
 ```
 
 The scorer locates the largest face in the source, takes the same crop from 15 evenly spaced generated frames, and averages grayscale SSIM across them. The archived value was **0.6328098635279985**. This single-pair appearance score uses the source portrait as its reference, so changes in pose and expression can lower it.
+
+## MetaX C500
+
+After building the shared C500 image and setting `MUXI_RENDER_DEVICE`,
+run the same portrait and motion template with seed 42.
+
+~~~sh
+python3 -m evaluation.liveportrait.evaluate_MUXIC500
+~~~
+
+The default directory is `outputs/liveportrait-muxic500`. Its
+`metrics.json` contains the 15 crop scores and their mean. The archived
+C500 run scored **0.632608**. [C500 inference](../../tianyi/platforms/MUXI_C500/liveportrait/README.md)

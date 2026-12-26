@@ -39,19 +39,11 @@ def prepare_source(url, directory):
                 local.write_bytes(archive.extractfile(member).read())
 
 
-def load_pipeline(config, source_dir):
-    prepare_source(config["source"], source_dir)
-    sys.path.insert(0, str(source_dir))
-
+def load_model(config, attn_implementation):
     from univa.models.qwen2p5vl.modeling_univa_qwen2p5vl import (
         UnivaQwen2p5VLForConditionalGeneration,
     )
-    from univa.utils.flux_pipeline import FluxKontextPipeline
 
-    set_seed(42)
-    torch.cuda.manual_seed_all(42)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
     checkpoint = (
         Path(
             snapshot_download(
@@ -65,18 +57,25 @@ def load_pipeline(config, source_dir):
     model = UnivaQwen2p5VLForConditionalGeneration.from_pretrained(
         checkpoint,
         torch_dtype=torch.bfloat16,
-        attn_implementation="flash_attention_2",
+        attn_implementation=attn_implementation,
         low_cpu_mem_usage=True,
         local_files_only=True,
     ).eval()
-    for component in (
+    return checkpoint, model
+
+
+def vision_modules(model):
+    return (
         model.visual,
         model.model,
         model.lm_head,
         model.denoise_tower.denoise_projector,
-    ):
-        component.to(VLM)
-    model.denoise_tower.denoiser.to(DIFFUSION)
+    )
+
+
+def load_kontext(checkpoint, model):
+    from univa.utils.flux_pipeline import FluxKontextPipeline
+
     processor = AutoProcessor.from_pretrained(
         checkpoint, min_pixels=448 * 448, max_pixels=448 * 448, local_files_only=True
     )
@@ -94,6 +93,22 @@ def load_pipeline(config, source_dir):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
+    return processor, pipe
+
+
+def load_pipeline(config, source_dir):
+    prepare_source(config["source"], source_dir)
+    sys.path.insert(0, str(source_dir))
+
+    set_seed(42)
+    torch.cuda.manual_seed_all(42)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    checkpoint, model = load_model(config, "flash_attention_2")
+    for component in vision_modules(model):
+        component.to(VLM)
+    model.denoise_tower.denoiser.to(DIFFUSION)
+    processor, pipe = load_kontext(checkpoint, model)
     pipe.vae.to(DIFFUSION)
     text_encoders = [pipe.text_encoder.to(TEXT), pipe.text_encoder_2.to(TEXT)]
     tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
@@ -104,14 +119,7 @@ def load_pipeline(config, source_dir):
     return model, processor, pipe, text_encoders, tokenizers
 
 
-@torch.inference_mode()
-def edit(components, request, sampling):
-    from univa.utils.anyres_util import dynamic_resize
-    from univa.utils.denoiser_prompt_embedding_flux import encode_prompt
-
-    model, processor, pipe, text_encoders, tokenizers = components
-    prompt = request["prompt"]
-    path = str(request["image"])
+def vision_embeddings(model, processor, prompt, path, device):
     conversation = [
         {
             "role": "user",
@@ -134,14 +142,39 @@ def edit(components, request, sampling):
     images, videos = process_vision_info(conversation)
     inputs = processor(
         text=[text], images=images, videos=videos, padding=True, return_tensors="pt"
-    ).to(VLM)
-    vlm_embeddings = model(
+    ).to(device)
+    return model(
         inputs.input_ids,
         pixel_values=inputs.pixel_values,
         attention_mask=inputs.attention_mask,
         image_grid_thw=inputs.image_grid_thw,
         output_type="denoise_embeds",
     )
+
+
+def condition_image(path, device):
+    from univa.utils.anyres_util import dynamic_resize
+
+    with Image.open(path) as source:
+        width, height = source.size
+        image = (
+            torch.tensor(np.array(source.convert("RGB")), dtype=torch.float32) / 255.0
+        )
+    image = ((image.permute(2, 0, 1) - 0.5) / 0.5).unsqueeze(0).to(device)
+    height, width = dynamic_resize(
+        height, width, "any_11ratio", anchor_pixels=1024 * 1024
+    )
+    return image, height, width
+
+
+@torch.inference_mode()
+def edit(components, request, sampling):
+    from univa.utils.denoiser_prompt_embedding_flux import encode_prompt
+
+    model, processor, pipe, text_encoders, tokenizers = components
+    prompt = request["prompt"]
+    path = str(request["image"])
+    vlm_embeddings = vision_embeddings(model, processor, prompt, path, VLM)
     prompt_embeddings, pooled = encode_prompt(
         text_encoders, tokenizers, prompt, 256, TEXT, 1
     )
@@ -149,15 +182,7 @@ def edit(components, request, sampling):
         [vlm_embeddings.to(DIFFUSION), prompt_embeddings.to(DIFFUSION)], dim=1
     )
 
-    with Image.open(path) as source:
-        width, height = source.size
-        image = (
-            torch.tensor(np.array(source.convert("RGB")), dtype=torch.float32) / 255.0
-        )
-    image = ((image.permute(2, 0, 1) - 0.5) / 0.5).unsqueeze(0).to(DIFFUSION)
-    height, width = dynamic_resize(
-        height, width, "any_11ratio", anchor_pixels=1024 * 1024
-    )
+    image, height, width = condition_image(path, DIFFUSION)
     result = pipe(
         image=image,
         prompt_embeds=prompt_embeddings,

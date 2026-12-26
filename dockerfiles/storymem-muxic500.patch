@@ -1,0 +1,7 @@
+--- a/wan/utils/utils.py
++++ b/wan/utils/utils.py
+@@ -48,3 +48,3 @@
+         writer = imageio.get_writer(
+-            cache_file, fps=fps, codec='libx264', quality=8)
++            cache_file, format='FFMPEG', fps=fps, codec='libx264', quality=8)
+         for frame in tensor.numpy():

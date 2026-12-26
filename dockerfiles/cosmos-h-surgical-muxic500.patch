@@ -1,0 +1,72 @@
+--- a/cosmos_predict2/_src/imaginaire/utils/fused_adam.py
++++ b/cosmos_predict2/_src/imaginaire/utils/fused_adam.py
+@@ -17,2 +17,2 @@
+-import transformer_engine as te
+-import transformer_engine_torch as tex
++te = None
++tex = None  # training disabled
+--- a/cosmos_predict2/_src/imaginaire/utils/graph.py
++++ b/cosmos_predict2/_src/imaginaire/utils/graph.py
+@@ -24,2 +24,6 @@
+-from transformer_engine.pytorch.distributed import get_all_rng_states, graph_safe_rng_available
+-from transformer_engine.pytorch.module.base import TransformerEngineBaseModule
++TransformerEngineBaseModule = ()
++
++
++def graph_safe_rng_available():
++    return False
++
+--- a/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
++++ b/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
+@@ -1866,2 +1866 @@
+-            print("Retrying with a random index...")
+-            return self.__getitem__(randint(0, len(self) - 1))
++            raise
+@@ -2242,2 +2241 @@
+-            print("Retrying with a random index...")
+-            return self.__getitem__(randint(0, len(self) - 1))
++            raise
+--- a/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
++++ b/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
+@@ -36 +36 @@
+-import transformer_engine as te
++from tianyi.platforms.MUXI_C500.cosmos_h_surgical_simulator.attention import QKNorm, apply_rotary_pos_emb
+@@ -39 +38,0 @@
+-from packaging.version import Version
+@@ -52,4 +51 @@
+-if Version(te.__version__) >= Version("2.8.0"):
+-    from transformer_engine.pytorch.attention.rope import apply_rotary_pos_emb
+-else:
+-    from transformer_engine.pytorch.attention import apply_rotary_pos_emb
++
+@@ -455 +451 @@
+-        self.q_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.q_norm = QKNorm(self.head_dim, eps=1e-6)
+@@ -458 +454 @@
+-        self.k_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_norm = QKNorm(self.head_dim, eps=1e-6)
+@@ -532,2 +528,2 @@
+-                q = apply_rotary_pos_emb(q, rope_emb, tensor_format=self.qkv_format, fused=True)
+-                k = apply_rotary_pos_emb(k, rope_emb, tensor_format=self.qkv_format, fused=True)
++                q = apply_rotary_pos_emb(q, rope_emb)
++                k = apply_rotary_pos_emb(k, rope_emb)
+@@ -589 +585 @@
+-        self.k_img_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_img_norm = QKNorm(self.head_dim, eps=1e-6)
+@@ -1557 +1553 @@
+-        self.t_embedding_norm = te.pytorch.RMSNorm(model_channels, eps=1e-6)
++        self.t_embedding_norm = RMSNorm(model_channels, eps=1e-6)
+--- a/cosmos_predict2/_src/predict2/utils/fused_adam_dtensor.py
++++ b/cosmos_predict2/_src/predict2/utils/fused_adam_dtensor.py
+@@ -17,2 +17,2 @@
+-import transformer_engine as te
+-import transformer_engine_torch as tex
++te = None
++tex = None  # training disabled
+--- a/cosmos_predict2/_src/reason1/utils/fused_adam.py
++++ b/cosmos_predict2/_src/reason1/utils/fused_adam.py
+@@ -17,2 +17,2 @@
+-import transformer_engine as te
+-import transformer_engine_torch as tex
++te = None
++tex = None  # training disabled

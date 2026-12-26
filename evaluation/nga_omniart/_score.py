@@ -1,5 +1,6 @@
 """Score OmniArt with ImageNet Inception features on 100 NGA paintings."""
 
+import argparse
 import hashlib
 import io
 import json
@@ -34,6 +35,10 @@ def reference_images():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", nargs="?")
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
@@ -43,14 +48,14 @@ def main():
     model.aux_logits = False
     model.AuxLogits = None
     model.fc = torch.nn.Identity()
-    model.eval().cuda()
+    model.eval().to(args.device)
 
-    real = features(reference_images(), model, weights.transforms())
+    real = features(reference_images(), model, weights.transforms(), device=args.device)
     generated = []
     for path in paths:
         with Image.open(path) as image:
             generated.append(image.convert("RGB"))
-    fake = features(generated, model, weights.transforms())
+    fake = features(generated, model, weights.transforms(), device=args.device)
     result = {
         "reference_count": len(real),
         "generated_count": len(fake),

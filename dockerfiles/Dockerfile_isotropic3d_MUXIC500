@@ -1,0 +1,13 @@
+# This image supplies the C500 builds of tiny-cuda-nn and nerfacc.
+FROM mx-official:20261029-env51
+
+ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
+COPY isotropic3d-muxic500.patch /tmp/
+RUN root=/opt/tianyi/isotropic3d \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pkunliu/Isotropic3D/tar.gz/$ISOTROPIC3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/launch.py' '*/configs' '*/isotropic' '*/threestudio' '*/load' \
+    && patch -d /opt -p1 < /tmp/isotropic3d-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gso \
+        gdown==5.2.0 PySocks==1.7.1 beautifulsoup4==4.12.3 soupsieve==2.7 \
+    && rm /tmp/isotropic3d-muxic500.patch

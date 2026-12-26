@@ -1,13 +1,14 @@
 """Generate a five-frame ChronoEdit transition from an image and prompt."""
 
 import subprocess
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tianyi.models.comfy_video import run_image_workflow
 
 
-def encode_clip(frames, output):
+def encode_clip(frames, output, *, ffmpeg="ffmpeg"):
     if len(frames) != 5:
         raise ValueError(f"Expected five decoded frames, got {len(frames)}")
     with TemporaryDirectory(prefix="chronoedit-frames-") as directory:
@@ -16,7 +17,7 @@ def encode_clip(frames, output):
             (target / f"frame_{index:03d}.png").symlink_to(frame)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-y",
                 "-v",
                 "error",
@@ -43,7 +44,7 @@ def encode_clip(frames, output):
         )
 
 
-if __name__ == "__main__":
+def main(*, ffmpeg="ffmpeg", server_args=None):
     run_image_workflow(
         Path(__file__).resolve().parent,
         __doc__,
@@ -53,5 +54,10 @@ if __name__ == "__main__":
         seed_field="seed",
         save_node="14",
         copy_input=True,
-        encode=encode_clip,
+        encode=partial(encode_clip, ffmpeg=ffmpeg),
+        server_args=server_args,
     )
+
+
+if __name__ == "__main__":
+    main()

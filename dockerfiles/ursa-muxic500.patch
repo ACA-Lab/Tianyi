@@ -1,0 +1,10 @@
+--- a/diffnext/models/text_encoders/qwen3.py
++++ b/diffnext/models/text_encoders/qwen3.py
+@@ -132,3 +132,6 @@
+         sdpa_args = {"is_causal": is_causal, "enable_gqa": True}
+-        o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)
++        if q.is_cuda and self.attn_mask is None and not is_causal:
++            o = muxi_long_ursa_fa2(q, k, v)
++        else:
++            o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)
+         return self.o_proj(o.transpose(1, 2).flatten(2))

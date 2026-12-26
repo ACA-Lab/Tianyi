@@ -33,5 +33,7 @@
     "--reserve-vram",
     "6"
   ],
-  "fps": 8
+  "fps": 8,
+  "vbench_i2v_expected_frames": 17,
+  "vbench_i2v_score_device": "cpu"
 }

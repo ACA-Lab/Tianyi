@@ -1,0 +1,33 @@
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -4,19 +4,3 @@
+-try:
+-    import flash_attn_interface
+-
+-    def is_hopper_gpu():
+-        if not torch.cuda.is_available():
+-            return False
+-        device_name = torch.cuda.get_device_name(0).lower()
+-        return "h100" in device_name or "hopper" in device_name
+-    FLASH_ATTN_3_AVAILABLE = is_hopper_gpu()
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-# FLASH_ATTN_3_AVAILABLE = False
++# MACA provides its attention backend through PyTorch SDPA.
++FLASH_ATTN_2_AVAILABLE = False
++FLASH_ATTN_3_AVAILABLE = False
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -10 +10 @@
+-from .attention import flash_attention
++from .attention import attention, flash_attention
+@@ -189 +189 @@
+-        x = flash_attention(q, k, v, k_lens=context_lens)
++        x = attention(q, k, v, k_lens=context_lens)

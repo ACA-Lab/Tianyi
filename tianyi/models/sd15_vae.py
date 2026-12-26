@@ -3,8 +3,8 @@
 from pathlib import Path
 
 import torch
-from diffusers import AutoencoderKL, PNDMScheduler, UniPCMultistepScheduler
-from huggingface_hub import hf_hub_download
+from diffusers import AutoencoderKL, UniPCMultistepScheduler
+from huggingface_hub import hf_hub_download, snapshot_download
 
 from tianyi.models.stable_diffusion import load_single_file
 
@@ -17,9 +17,19 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         local_files_only=True,
     )
-    scheduler_config = hf_hub_download(**config["base_scheduler"])
-    original = PNDMScheduler.from_pretrained(
-        Path(scheduler_config).parent, local_files_only=True
+    checkpoint = config["checkpoint"]
+    pipeline_config = snapshot_download(
+        checkpoint["repo_id"],
+        revision=checkpoint["revision"],
+        allow_patterns=(
+            "model_index.json",
+            "*/config.json",
+            "scheduler/scheduler_config.json",
+            "feature_extractor/preprocessor_config.json",
+        ),
     )
-    scheduler = UniPCMultistepScheduler.from_config(original.config)
-    return load_single_file(config, vae=vae, scheduler=scheduler)
+    pipe = load_single_file(config, pipeline_config=pipeline_config, vae=vae)
+    pipe.scheduler = UniPCMultistepScheduler.from_config(
+        pipe.scheduler.config, timestep_spacing="linspace"
+    )
+    return pipe

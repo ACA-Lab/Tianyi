@@ -1,0 +1,18 @@
+--- a/i1_generate.py
++++ b/i1_generate.py
+@@ -353,3 +353,3 @@
+             attn_mask = key_mask[:, None, None, :]
+-        out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, dropout_p=0.0, is_causal=False)
++        out = self.attend(q, k, v, attn_mask)
+         out = out.transpose(1, 2).reshape(bsz, image_len + text_len, self.hidden_size)
+@@ -763,4 +763,4 @@
+     shape = (text.shape[0], 32, model.input_size, model.input_size)
+-    gen = torch.Generator(device=device)
+-    latents = torch.randn(shape, generator=gen, device=device, dtype=torch.bfloat16)
++    from tianyi.platforms.MUXI_C500.i1_3b.noise import initial_noise
++    latents = initial_noise(args.seed, shape, device)
+     text = text.to(dtype=torch.bfloat16)
+@@ -776,2 +776,3 @@
+         t_input = torch.cat([t, t], dim=0)
++        model.initial_step = idx == 0
+         velocity = model(latent_input, t_input, cfg_text, cfg_mask, forward_cache)

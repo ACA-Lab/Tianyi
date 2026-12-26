@@ -16,7 +16,7 @@ def export_video(files, output):
     shutil.copyfile(frames, output.with_suffix(".zip"))
 
 
-if __name__ == "__main__":
+def main(*, extra_server_args=()):
     run_text_workflow(
         Path(__file__).resolve().parent,
         "6",
@@ -25,4 +25,9 @@ if __name__ == "__main__":
         seed_field="seed",
         save_node="73",
         encode=export_video,
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()

@@ -9,4 +9,14 @@ scripts/run_a100.sh a100-cu124-zenctrl python -m evaluation.zenctrl_gso30.evalua
     --work-dir outputs/zenctrl-gso30
 ```
 
-Pass `--score-only` to evaluate existing `generated_000.png` through `generated_029.png` files. Query embeddings use CPU and gallery embeddings use the A100.
+Pass `--score-only` to evaluate existing `generated_000.png` through
+`generated_029.png` files. Both platforms compute query and gallery
+embeddings on CPU, using the same protocol as the archived evaluation.
+
+On C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run
+the same 30 subjects, prompts and seeds. [ZenCtrl on C500](../../tianyi/platforms/MUXI_C500/zenctrl/README.md)
+
+```bash
+python3 -m evaluation.zenctrl_gso30.evaluate_MUXIC500 \
+    --output-dir outputs/zenctrl-gso30/muxic500
+```

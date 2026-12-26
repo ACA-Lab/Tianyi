@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Flux-Sketch-Smudge-LoRA",
+    "revision": "85e533b721630e176782e4f76c748ba2cea70d66",
+    "filename": "Sketch-Smudge.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1280,
+    "height": 832,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  }
+}

@@ -1,6 +1,6 @@
 # ERNIE Image Turbo
 
-The archived run used BF16 model CPU offload on one A100. It generated 848 × 1264 images with 8 steps and guidance scale 1. The native prompt enhancer ran for every prompt, with its random seed synchronized to the latent generator. [Model release](https://huggingface.co/baidu/ERNIE-Image-Turbo/tree/bc68c81e2a1730a394d5fc9fae70713dee940140) · [Generation settings](config.json)
+The archived run used CPU offload on one A100. The prompt enhancer, text encoder and transformer ran in BF16. The VAE decoded tiles in FP32. It generated 848 × 1264 images with 8 steps and guidance scale 1. The native prompt enhancer ran for every prompt, with its random seed synchronized to the latent generator. [Model release](https://huggingface.co/baidu/ERNIE-Image-Turbo/tree/bc68c81e2a1730a394d5fc9fae70713dee940140) · [Generation settings](config.json)
 
 ```bash
 bash tianyi/models/ernie_image_turbo/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/ernie_image_turbo/bench.png

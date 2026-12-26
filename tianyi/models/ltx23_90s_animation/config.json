@@ -34,5 +34,7 @@
     "6",
     "--lowvram",
     "--cpu-vae"
-  ]
+  ],
+  "vbench_decoded_frames": 17,
+  "vbench_score_device": "cpu"
 }

@@ -33,10 +33,16 @@ def rgb_metrics(target, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    models = {
+        "a100": "tianyi.models",
+        "muxic500": "tianyi.platforms.MUXI_C500",
+    }
+    infer = import_module(f"{models[args.platform]}.{args.model}.infer")
+    model_dir = Path(__file__).resolve().parents[2] / "tianyi" / "models" / args.model
+    config = json.loads((model_dir / "config.json").read_text())
     torch.set_num_threads(4)
     torch.manual_seed(42)
     model = infer.load_model()

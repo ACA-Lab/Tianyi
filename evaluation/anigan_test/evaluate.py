@@ -41,9 +41,13 @@ def main():
         [
             ROOT / "scripts/run_a100.sh",
             "a100-cu124-huggingnft",
+            "env",
+            "CUDA_VISIBLE_DEVICES=",
             "python",
             "-m",
             "evaluation.anigan_test.score_full",
+            "--device",
+            "cpu",
         ],
         env=env,
         check=True,

@@ -1,6 +1,6 @@
 # EvoSDXL-JP v1
 
-Generate an image on one A100. Accept the Japanese SDXL component's access conditions on Hugging Face and use its authorized account for the download. The first run assembles the six source checkpoints on CPU before moving the FP16 pipeline to CUDA. [Japanese SDXL](https://huggingface.co/stabilityai/japanese-stable-diffusion-xl)
+Generate an image on one A100. The first run downloads the source checkpoints from Hugging Face and ModelScope, then runs the two-stage merge on CPU before moving the FP16 pipeline to CUDA. [Japanese SDXL components](https://modelscope.cn/models/stabilityai/japanese-stable-diffusion-xl/files?Revision=22fbc83c8c7176d6138581acba5088f0aaa954a1)
 
 ```sh
 bash tianyi/models/evo_sdxl_jp/run.sh --prompt 'a photo of a bench' --seed 42 --output outputs/evo_sdxl_jp/bench.png

@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/president-pjh",
+    "revision": "6d920653a67f57dd8d3203de4f311a2f5a18e865",
+    "filename": "president-pjh.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  },
+  "geneval_prompt_suffix": " president_PJH"
+}

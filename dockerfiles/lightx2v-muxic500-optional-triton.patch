@@ -1,0 +1,25 @@
+--- a/lightx2v/models/input_encoders/hf/q_linear.py
++++ b/lightx2v/models/input_encoders/hf/q_linear.py
+@@ -40 +40,10 @@
+-from lightx2v.common.ops.mm.triton_kernels import fp8_gemm_bias_triton, fp8_gemm_triton, fp8_quantize_triton, int8_gemm_bias_triton, int8_gemm_triton, int8_quantize_triton
++try:
++    from lightx2v.common.ops.mm.triton_kernels import fp8_gemm_bias_triton, fp8_gemm_triton, fp8_quantize_triton, int8_gemm_bias_triton, int8_gemm_triton, int8_quantize_triton
++except ImportError as exc:
++    _missing_triton = str(exc)
++
++    def _unavailable_triton(*args, **kwargs):
++        raise RuntimeError("Triton quantized kernel is unavailable: " + _missing_triton)
++
++    fp8_gemm_bias_triton = fp8_gemm_triton = fp8_quantize_triton = _unavailable_triton
++    int8_gemm_bias_triton = int8_gemm_triton = int8_quantize_triton = _unavailable_triton
+--- a/lightx2v/models/networks/wan/infer/transformer_infer.py
++++ b/lightx2v/models/networks/wan/infer/transformer_infer.py
+@@ -14 +14,7 @@
+-from .triton_ops import fuse_scale_shift_kernel
++try:
++    from .triton_ops import fuse_scale_shift_kernel
++except ImportError as exc:
++    _missing_triton = str(exc)
++
++    def fuse_scale_shift_kernel(*args, **kwargs):
++        raise RuntimeError("Triton modulation unavailable: " + _missing_triton)

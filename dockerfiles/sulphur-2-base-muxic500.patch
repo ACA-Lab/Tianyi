@@ -1,0 +1,22 @@
+--- a/comfy/sd.py
++++ b/comfy/sd.py
+@@ -1101,6 +1101,8 @@
+         offload_device = model_management.vae_offload_device()
+         if dtype is None:
+             dtype = model_management.vae_dtype(self.device, self.working_dtypes)
++        if isinstance(self.first_stage_model, comfy.ldm.lightricks.vae.causal_video_autoencoder.VideoVAE):
++            self.device = model_management.get_torch_device()
+         self.vae_dtype = dtype
+         self.first_stage_model.to(self.vae_dtype)
+         model_management.archive_model_dtypes(self.first_stage_model)
+--- a/comfy/ldm/lightricks/latent_upsampler.py
++++ b/comfy/ldm/lightricks/latent_upsampler.py
+@@ -71,7 +71,7 @@
+         def _apply_2d(x2d: torch.Tensor) -> torch.Tensor:
+             # x2d: (B, C, H, W)
+             B, C, H, W = x2d.shape
+-            weight = self.kernel.expand(C, 1, 5, 5)  # depthwise
++            weight = self.kernel.to(x2d).expand(C, 1, 5, 5)  # depthwise
+             x2d = F.conv2d(
+                 x2d, weight=weight, bias=None, stride=self.stride, padding=2, groups=C
+             )

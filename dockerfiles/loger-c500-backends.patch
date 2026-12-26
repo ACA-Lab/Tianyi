@@ -1,0 +1,25 @@
+--- a/loger/models/layers/attention.py
++++ b/loger/models/layers/attention.py
+@@ -160 +160 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nn.attention.sdpa_kernel(SDPBackend.MATH):
+@@ -483 +483 @@
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++                with nn.attention.sdpa_kernel(SDPBackend.MATH):
+@@ -530 +530 @@
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++                with nn.attention.sdpa_kernel(SDPBackend.MATH):
+@@ -590 +590 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nn.attention.sdpa_kernel(SDPBackend.MATH):
+@@ -630 +630 @@
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            with nn.attention.sdpa_kernel(SDPBackend.MATH):
+--- a/loger/models/ttt.py
++++ b/loger/models/ttt.py
+@@ -34 +34 @@
+-@torch.compile
++@torch.compiler.disable
+@@ -74 +74 @@
+-@torch.compile
++@torch.compiler.disable

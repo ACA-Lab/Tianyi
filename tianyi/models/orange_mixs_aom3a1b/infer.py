@@ -4,7 +4,8 @@ from pathlib import Path
 
 from tianyi.models.comfy_video import run_text_workflow
 
-if __name__ == "__main__":
+
+def main():
     run_text_workflow(
         Path(__file__).resolve().parent,
         "3",
@@ -14,3 +15,7 @@ if __name__ == "__main__":
         save_node="8",
         output_prefix="image",
     )
+
+
+if __name__ == "__main__":
+    main()

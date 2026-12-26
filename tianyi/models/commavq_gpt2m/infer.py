@@ -86,7 +86,7 @@ def target_logits(model, codes):
     return logits, sequence[context:]
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", nargs=20, type=Path, required=True, metavar="JPEG")
     parser.add_argument("--output", required=True, type=Path)
@@ -96,3 +96,7 @@ if __name__ == "__main__":
     logits, targets = target_logits(load_gpt(directory), codes)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez(args.output, logits=logits.cpu().numpy(), targets=targets.cpu().numpy())
+
+
+if __name__ == "__main__":
+    main()

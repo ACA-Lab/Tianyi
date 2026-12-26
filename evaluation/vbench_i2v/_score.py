@@ -5,6 +5,7 @@ import json
 import math
 import os
 from collections import Counter
+from functools import partial
 from pathlib import Path
 
 from ._judge_assets import prepare_judges
@@ -67,11 +68,17 @@ def main():
         "--fixtures", type=Path, default=Path(__file__).with_name("fixtures.json")
     )
     parser.add_argument("--expected-frames", type=int)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--gpu-background", action="store_true")
+    parser.add_argument("--disable-tf32", action="store_true")
     parser.add_argument("--exclude-camera-motion", action="store_true")
     parser.add_argument(
         "--guardrail-refusal", help="Fixture refused in the recorded proxy"
     )
     args = parser.parse_args()
+    if args.disable_tf32:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     dimensions = DIMENSIONS
     metric_name = args.metric_name or "vbench_i2v_macro_mean_10"
     if args.exclude_camera_motion:
@@ -139,21 +146,39 @@ def main():
         crop_dir.symlink_to(outputs / "inputs", target_is_directory=True)
     torch.set_num_threads(8)
     with prepare_judges(work):
+        if args.device == "cpu":
+            import dreamsim
+
+            # The official I2V judges leave DreamSim's CUDA default implicit.
+            dreamsim.dreamsim = partial(dreamsim.dreamsim, device="cpu")
+
         from vbench2_beta_i2v import VBenchI2V
 
         class FrozenVBenchI2V(VBenchI2V):
             def build_full_info_json(self, *args, **kwargs):
                 return self.full_info_dir
 
-        evaluator = FrozenVBenchI2V("cuda", str(selected), str(work))
-        evaluator.evaluate(
-            str(videos),
-            name="vbench_i2v",
-            dimension_list=dimensions,
-            local=True,
-            resolution="1-1",
-        )
-    raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
+        def evaluate(device, name, subset):
+            evaluator = FrozenVBenchI2V(device, str(selected), str(work))
+            evaluator.evaluate(
+                str(videos),
+                name=name,
+                dimension_list=subset,
+                local=True,
+                resolution="1-1",
+            )
+            return json.loads((work / f"{name}_eval_results.json").read_text())
+
+        primary = dimensions
+        if args.gpu_background:
+            primary = tuple(
+                name for name in dimensions if name != "background_consistency"
+            )
+        raw = evaluate(args.device, "vbench_i2v", primary)
+        if args.gpu_background:
+            raw.update(
+                evaluate("cuda", "vbench_i2v_background", ("background_consistency",))
+            )
     metrics = {
         **summarize(raw, scored, metric_name, dimensions),
         "decodable_rate": 1.0,

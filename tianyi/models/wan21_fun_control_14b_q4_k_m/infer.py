@@ -12,7 +12,7 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL_DIR = Path(__file__).with_name("workflow.json").parent
 
 
-def main():
+def main(*, extra_server_args=()):
     graph = json.loads((MODEL_DIR / "workflow.json").read_text())
     config = json.loads((MODEL_DIR / "config.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
@@ -38,7 +38,7 @@ def main():
                 shutil.copyfileobj(response, file)
         else:
             shutil.copyfile(args.control, control)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             save_output(server, work, graph, args.output, save_node="11")
 
 

@@ -43,3 +43,13 @@ The default output directory is `outputs/<model>/geneval100/`.
 | `geneval_metrics.json` | Evaluated image count, category accuracies and macro average |
 
 For a submission smoke test, `--smoke` runs the same generation and scoring steps for the first prompt. It writes to `geneval-smoke/` separately.
+
+## MetaX C500
+
+[Build the C500 image and select a GPU](../../tianyi/platforms/MUXI_C500/README.md#setup), then run the evaluator from the repository root.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model highrise_mix
+```
+
+Use `--score-only` to rescore saved images. For a 553-prompt run, pass `--full` during both generation and scoring. See the [model-specific C500 commands and results](MUXI_C500.md).

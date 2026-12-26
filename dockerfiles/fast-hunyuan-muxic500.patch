@@ -1,0 +1,28 @@
+--- a/hyvideo/utils/file_utils.py
++++ b/hyvideo/utils/file_utils.py
+@@ -1,11 +1,11 @@
+ import os
++import subprocess
+ from pathlib import Path
+ from einops import rearrange
+ 
+ import torch
+ import torchvision
+ import numpy as np
+-import imageio
+ 
+ CODE_SUFFIXES = {
+     ".py",  # Python codes
+@@ -67,4 +67,11 @@
+         outputs.append(x)
+ 
+     os.makedirs(os.path.dirname(path), exist_ok=True)
+-    imageio.mimsave(path, outputs, fps=fps)
++    height, width = outputs[0].shape[:2]
++    command = [
++        "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
++        "-s", f"{width}x{height}", "-r", str(fps), "-i", "-", "-an",
++        "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-threads:v", "10",
++        "-pix_fmt", "yuv420p", path,
++    ]
++    subprocess.run(command, input=b"".join(frame.tobytes() for frame in outputs), check=True)

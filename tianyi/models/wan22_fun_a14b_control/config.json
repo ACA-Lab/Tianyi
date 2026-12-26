@@ -34,5 +34,7 @@
     "boundary": 0.9
   },
   "fps": 16,
-  "control_video": "asset/pose.mp4"
+  "control_video": "asset/pose.mp4",
+  "writer": "videox",
+  "vbench_i2v_expected_frames": 81
 }

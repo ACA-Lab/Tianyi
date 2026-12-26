@@ -1,0 +1,10 @@
+--- a/sailrecon/layers/attention.py
++++ b/sailrecon/layers/attention.py
+@@ -16,0 +17,2 @@
++
++from .masked_sdpa_c500 import masked_sdpa
+@@ -102 +104,3 @@
+-        if self.fused_attn:
++        if self.fused_attn and attn_mask is not None and not self.training:
++            x = masked_sdpa(q, k, v, attn_mask)
++        elif self.fused_attn:

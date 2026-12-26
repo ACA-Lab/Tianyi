@@ -1,0 +1,11 @@
+--- a/diffsynth/models/krea2_dit.py
++++ b/diffsynth/models/krea2_dit.py
+@@ -38,7 +38,7 @@ def attention(
+     scale: float | None = None,
+     gqa: bool = False,
+ ) -> Tensor:
+-    with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
++    with sdpa_kernel(SDPBackend.MATH):
+         x = F.scaled_dot_product_attention(
+             q, k, v, attn_mask=mask, scale=scale, enable_gqa=gqa
+         )

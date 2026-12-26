@@ -1,4 +1,4 @@
-"""Reconstruct the frozen 100 ImageNet validation images with the Flax model."""
+"""Reconstruct the frozen 100 ImageNet validation images."""
 
 import argparse
 import io
@@ -26,12 +26,12 @@ def images():
             yield row["__key__"], source.convert("RGB")
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     references, reconstructions = (
         args.output_dir / name for name in ("reference", "reconstructed")

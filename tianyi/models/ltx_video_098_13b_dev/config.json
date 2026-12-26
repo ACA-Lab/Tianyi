@@ -1,4 +1,5 @@
 {
+  "vbench_i2v_expected_frames": 97,
   "models": [
     {
       "repo_id": "Lightricks/LTX-Video",

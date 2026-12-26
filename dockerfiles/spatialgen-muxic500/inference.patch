@@ -1,0 +1,122 @@
+--- a/src/inference_sd.py
++++ b/src/inference_sd.py
+@@ -14,4 +14,6 @@
+ import gc
+ import shutil
++
++from tianyi.platforms.MUXI_C500.spatialgen_1_0.denoise import run_pass
+
+ import accelerate
+@@ -371,6 +373,6 @@
+     logger.info(f"Do depth map prediction for input views")
+     h, w = input_images.shape[2:]
+-    pred_results = pipeline(
+-        input_imgs=input_images,
++    pred_results = run_pass(
++        pipeline, depth=True, input_imgs=input_images,
+         prompt_imgs=input_images,
+         input_indices=input_indices,  # (2B x T_in)
+@@ -969,6 +971,6 @@
+
+     with torch.autocast("cuda", weight_dtype):
+-        pred_results = pipeline(
+-            input_imgs=in_view_rgbs,
++        pred_results = run_pass(
++            pipeline, input_imgs=in_view_rgbs,
+             prompt_imgs=in_view_rgbs,
+             input_indices=input_view_indices,  # (2B x T_in)
+@@ -1268,5 +1270,4 @@
+     pipeline.to(device)
+     pipeline.set_progress_bar_config(disable=True)
+-    pipeline.enable_xformers_memory_efficient_attention()
+
+     if args.seed is None:
+@@ -1822,5 +1823,4 @@
+         feature_extractor=None,
+     )
+-    pipeline.unet.enable_xformers_memory_efficient_attention()
+
+     pipeline.to(device).to(dtype=weight_dtype)
+--- a/diffusers_spatialgen/pipelines/pipeline_sd.py
++++ b/diffusers_spatialgen/pipelines/pipeline_sd.py
+@@ -24,5 +24,6 @@
+     is_accelerate_version,
+ )
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.MUXI_C500.spatialgen_1_0.denoise import first_image
++from tianyi.platforms.MUXI_C500.spatialgen_1_0.sampling import noise
+ from diffusers.utils import logging
+ from diffusers.configuration_utils import FrozenDict
+@@ -499,5 +500,5 @@
+
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = noise(shape, generator=generator, device=device, dtype=dtype)
+         else:
+             latents = latents.to(device)
+@@ -548,4 +549,7 @@
+             init_latents = [init_latent * self.vae.config.scaling_factor for init_latent in init_latents]
+             init_latents = torch.cat(init_latents, dim=0)
++        elif getattr(self, "first_rgb", False):
++            self.first_rgb = False
++            init_latents = first_image(self.vae, image)
+         else:
+             init_latents = self.vae.encode(image).latent_dist.mode()
+@@ -996,4 +1000,7 @@
+
+                 # compute the previous noisy sample x_t -> x_t-1
++                extra_step_kwargs["variance_noise"] = noise(
++                    target_noise_pred.shape, generator, target_noise_pred.device, torch.float32
++                )
+                 cond_inputs[output_indices, :4] = self.scheduler.step(
+                     model_output=target_noise_pred.to(dtype=torch.float32), timestep=t, sample=cond_inputs[output_indices, :4].to(dtype=torch.float32), **extra_step_kwargs
+--- a/diffusers_spatialgen/models/mvmm_attention_processor.py
++++ b/diffusers_spatialgen/models/mvmm_attention_processor.py
+@@ -4,4 +4,5 @@
+
+ from einops import rearrange
++from tianyi.platforms.MUXI_C500.spatialgen_1_0.sampling import attention
+
+ from diffusers.models.attention_processor import *
+@@ -182,6 +183,6 @@
+         # logger.info(f"[XFormersMVAttnProcessor]: {attn_type} reshaped query shape: {query.shape}, key shape: {key.shape}, value shape: {value.shape}")
+
+-        hidden_states = xformers.ops.memory_efficient_attention(  # query: (bm) l c -> b (ml) c;  key: b (nl) c
+-            query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale
++        hidden_states = attention(  # query: (bm) l c -> b (ml) c;  key: b (nl) c
++            query, key, value, attn_bias=attention_mask, scale=attn.scale
+         )
+         # logger.info(f"[XFormersMVAttnProcessor]: {attn_type} attented hidden_states shape: {hidden_states.shape}")
+@@ -283,5 +284,5 @@
+         # logger.info(f"[XFormersJointAttnProcessor]: reshaped query {query.shape}, key {key.shape}, value {value.shape}")
+
+-        hidden_states = xformers.ops.memory_efficient_attention(query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale)
++        hidden_states = attention(query, key, value, attn_bias=attention_mask, scale=attn.scale)
+         # logger.info(f"[XFormersJointAttnProcessor]: score : {hidden_states.shape}")
+
+--- a/src/utils/torch3d_utils.py
++++ b/src/utils/torch3d_utils.py
+@@ -95,4 +95,14 @@
+ ) -> Float[Tensor, "B 3 H W"]:
+
++    from pytorch3d import _C
++    from tianyi.platforms.MUXI_C500.spatialgen_1_0.kernels import rasterize
++
++    _C.rasterize_points = rasterize
++    output_device = in_pointcloud.device
++    device = "cpu"
++    cv_cam_poses_c2w = cv_cam_poses_c2w.cpu()
++    in_pointcloud = in_pointcloud.cpu()
++    intrinsic = intrinsic.cpu()
++
+     # Initialize a camera.
+     cv_cam_poses_w2c = torch.inverse(cv_cam_poses_c2w)
+@@ -145,6 +155,7 @@
+     # plt.savefig("rendered_rgb_depth.png")
+     torch.cuda.empty_cache()
+-    return rendered_rgbs.permute(0, 3, 1, 2), rendered_dpths[:, :, :, 0:1].permute(0, 3, 1, 2)
++    return (rendered_rgbs.permute(0, 3, 1, 2).to(output_device),
++            rendered_dpths[:, :, :, 0:1].permute(0, 3, 1, 2).to(output_device))
+
+
+ def render_rgb_and_depth_from_ply(

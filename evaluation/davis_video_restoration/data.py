@@ -109,6 +109,9 @@ def prepare_cases(config, output):
                 "yuv420p",
                 "-threads",
                 10,
+                # Match the AVX2 encoder used to create the DAVIS guide frames.
+                "-x264-params",
+                "asm=avx2",
                 degraded,
             )
             ffmpeg(

@@ -1,0 +1,30 @@
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -135,0 +136,15 @@
++
++def _c500_math_sdpa(q, k, v, *, attn_mask, is_causal, dropout_p):
++    """Use the exact torch SDPA math backend for the author's fa_version=0 path.
++
++    The C500 torch 2.8 dispatcher otherwise routes autocast(float32) calls to
++    flash_attn and converts BF16 Q/K/V to unsupported FP32.  This scope changes
++    only backend selection; inputs, dtype, mask, causal flag, dropout and
++    default scale remain as supplied by the frozen caller.
++    """
++    from torch.nn.attention import sdpa_kernel, SDPBackend
++    with sdpa_kernel(SDPBackend.MATH):
++        return torch.nn.functional.scaled_dot_product_attention(
++            q, k, v, attn_mask=attn_mask, is_causal=is_causal,
++            dropout_p=dropout_p)
++
+@@ -186,2 +201,3 @@
+-            out = torch.nn.functional.scaled_dot_product_attention(
+-                q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
++            out = _c500_math_sdpa(
++                q, k, v, attn_mask=attn_mask, is_causal=causal,
++                dropout_p=dropout_p)
+@@ -195,2 +211,3 @@
+-            out = torch.nn.functional.scaled_dot_product_attention(
+-                q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
++            out = _c500_math_sdpa(
++                q, k, v, attn_mask=attn_mask, is_causal=causal,
++                dropout_p=dropout_p)

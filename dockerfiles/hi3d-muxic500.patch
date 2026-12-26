@@ -1,0 +1,124 @@
+--- a/sgm/modules/attention.py
++++ b/sgm/modules/attention.py
+@@ -47,12 +47,7 @@
+     )
+
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    logpy.warn("no module 'xformers'. Processing without...")
++from hi3d_maca import attention as maca_attention
++
++XFORMERS_IS_AVAILABLE = True
+
+ # from .diffusionmodules.util import mixed_checkpoint as checkpoint
+@@ -191,5 +186,5 @@
+             qkv = rearrange(qkv, "B L (K H D) -> K B L H D", K=3, H=self.num_heads)
+             q, k, v = qkv[0], qkv[1], qkv[2]  # B L H D
+-            x = xformers.ops.memory_efficient_attention(q, k, v)
++            x = maca_attention(q, k, v)
+             x = rearrange(x, "B L H D -> B L (H D)", H=self.num_heads)
+         elif self.attn_mode == "math":
+@@ -414,28 +409,9 @@
+         )
+
+-        # actually compute the attention, what we cannot get enough of
+-        if version.parse(xformers.__version__) >= version.parse("0.0.21"):
+-            # NOTE: workaround for
+-            # https://github.com/facebookresearch/xformers/issues/845
+-            max_bs = 32768
+-            N = q.shape[0]
+-            n_batches = math.ceil(N / max_bs)
+-            out = list()
+-            for i_batch in range(n_batches):
+-                batch = slice(i_batch * max_bs, (i_batch + 1) * max_bs)
+-                out.append(
+-                    xformers.ops.memory_efficient_attention(
+-                        q[batch],
+-                        k[batch],
+-                        v[batch],
+-                        attn_bias=None,
+-                        op=self.attention_op,
+-                    )
+-                )
+-            out = torch.cat(out, 0)
+-        else:
+-            out = xformers.ops.memory_efficient_attention(
+-                q, k, v, attn_bias=None, op=self.attention_op
+-            )
++        out = torch.cat(
++            [maca_attention(q_chunk, k_chunk, v_chunk) for q_chunk, k_chunk, v_chunk in zip(
++                q.split(32768), k.split(32768), v.split(32768)
++            )]
++        )
+
+         # TODO: Use this directly in the attention operation, as a bias
+--- a/sgm/modules/diffusionmodules/model.py
++++ b/sgm/modules/diffusionmodules/model.py
+@@ -12,12 +12,7 @@
+ logpy = logging.getLogger(__name__)
+
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    logpy.warning("no module 'xformers'. Processing without...")
++from hi3d_maca import attention as maca_attention
++
++XFORMERS_IS_AVAILABLE = True
+
+ from ...modules.attention import LinearAttention, MemoryEfficientCrossAttention
+@@ -247,7 +242,5 @@
+             (q, k, v),
+         )
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        out = maca_attention(q, k, v)
+
+         out = (
+--- a/vtdm/util.py
++++ b/vtdm/util.py
+@@ -3,5 +3,5 @@
+ import numpy as np
+ import imageio
+-import torchvision
++from hi3d_maca import write_video
+ import math
+
+@@ -46,5 +46,4 @@
+             video_stack = np.stack(video_frames, axis=0)
+             video_tensor = torch.from_numpy(video_stack)
+-            # torchvision.io.write_video(output_video_path, video_tensor, fps=fps, options={"crf": "17"})
+-            torchvision.io.write_video(output_video_path, video_tensor, fps=fps, options={"crf": "17"})
++            write_video(output_video_path, video_tensor, fps=fps, options={"crf": "17"})
+         return output_video_path
+--- a/vtdm/encoders.py
++++ b/vtdm/encoders.py
+@@ -9,5 +9,4 @@
+ from torchvision.models.optical_flow import raft_large
+ from typing import Any, Dict, List, Tuple, Union
+-from tools.softmax_splatting.softsplat import softsplat
+ from vtdm.model import create_model, load_state_dict
+
+--- a/vtdm/degraded_images.py
++++ b/vtdm/degraded_images.py
+@@ -1,2 +1,4 @@
++from pathlib import Path
++
+ import os
+ # os.environ["CUDA_VISIBLE_DEVICES"] = "4"
+@@ -47,5 +49,5 @@
+         super().__init__()
+
+-        with open('configs/train_realesrnet_x4plus.yml', mode='r') as f:
++        with (Path(__file__).resolve().parents[1] / 'configs/train_realesrnet_x4plus.yml').open() as f:
+             opt = yaml.load(f, Loader=yaml.FullLoader)
+         self.opt = opt

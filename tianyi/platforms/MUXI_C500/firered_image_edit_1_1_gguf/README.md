@@ -1,0 +1,29 @@
+# FireRed Image Edit 1.1 GGUF on MetaX C500
+
+The [Q4_K_M checkpoint](https://huggingface.co/vantagewithai/FireRed-Image-Edit-1.1-GGUF/tree/6882be7fafd594a3655d9fbcf5474ef141c34a86) edits one image from a text instruction.
+The workflow scales the image to one megapixel with Lanczos and uses the
+[Qwen Image VAE](https://huggingface.co/Comfy-Org/Qwen-Image/tree/1f12b17be14c89b026c51a91d67c32f84bb047bc) and [scaled FP8 Qwen 2.5 VL encoder](https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/tree/1f12b17be14c89b026c51a91d67c32f84bb047bc).
+
+## Inference
+
+Build the [shared image](../../../../dockerfiles/Dockerfile_MUXIC500), set
+`MUXI_RENDER_DEVICE` to your assigned render node and put a photo in
+`outputs/input.jpg`. The first run downloads all three files from Hugging Face.
+
+```sh
+bash tianyi/platforms/MUXI_C500/firered_image_edit_1_1_gguf/run.sh \
+  --image /outputs/input.jpg --prompt 'Change the lighting to sunset.' \
+  --seed 42 --output /outputs/edit.png
+```
+
+The BF16 sampler uses 40 Euler steps, the simple schedule, CFG 4 and CPU noise.
+The workflow sets AuraFlow shift to 3 and CFGNorm strength to 1.
+
+## Evaluation
+
+[ImgEdit](../../../../evaluation/imgedit/README.md) uses 50 edits with seeds
+42–91. The normalized score was **0.768** on C500 and **0.790** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1_gguf
+```

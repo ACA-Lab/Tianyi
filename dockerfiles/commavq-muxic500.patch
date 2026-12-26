@@ -1,0 +1,7 @@
+--- a/commavq/gpt.py
++++ b/commavq/gpt.py
+@@ -97 +97,3 @@
+-    y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0)
++    attn = torch.matmul(q.float(), k.float().transpose(-2, -1)) * (q.shape[-1] ** -0.5)
++    attn = attn.masked_fill(~mask, float('-inf'))
++    y = torch.matmul(torch.softmax(attn, dim=-1), v.float()).to(q.dtype)

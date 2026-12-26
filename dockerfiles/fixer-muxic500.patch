@@ -1,0 +1,105 @@
+--- a/cosmos_predict2/models/text2image_dit.py
++++ b/cosmos_predict2/models/text2image_dit.py
+@@ -22,7 +22,6 @@
+ 
+ import numpy as np
+ import torch
+-import transformer_engine as te
+ from einops import rearrange, repeat
+ from einops.layers.torch import Rearrange
+ from torch import nn
+@@ -32,7 +31,7 @@
+ from torch.distributed.fsdp import fully_shard
+ from torch.utils.checkpoint import CheckpointPolicy, create_selective_checkpoint_contexts
+ from torchvision import transforms
+-from transformer_engine.pytorch.attention import DotProductAttention, apply_rotary_pos_emb
++from fixer_ops import RMSNorm, rotary_bshd
+ 
+ from cosmos_predict2.conditioner import DataType
+ from cosmos_predict2.module.a2a_cp import MinimalA2AAttnOp, NattenA2AAttnOp
+@@ -42,7 +41,6 @@
+ from cosmos_predict2.utils.context_parallel import split_inputs_cp
+ from imaginaire.constants import TEXT_ENCODER_CLASS, TextEncoderClass
+ from imaginaire.utils import log
+-from imaginaire.utils.graph import create_cuda_graph
+ 
+ 
+ # selective activation checkpoint; only apply to the minimal v4 model. if there are change in the networks, some policy will not work as we expect.
+@@ -287,10 +285,10 @@
+         self.context_dim = context_dim
+ 
+         self.q_proj = nn.Linear(query_dim, inner_dim, bias=False)
+-        self.q_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.q_norm = RMSNorm(self.head_dim, eps=1e-6)
+ 
+         self.k_proj = nn.Linear(context_dim, inner_dim, bias=False)
+-        self.k_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_norm = RMSNorm(self.head_dim, eps=1e-6)
+ 
+         self.v_proj = nn.Linear(context_dim, inner_dim, bias=False)
+         self.v_norm = nn.Identity()
+@@ -299,14 +297,7 @@
+         self.output_dropout = nn.Dropout(dropout) if dropout > 1e-4 else nn.Identity()
+ 
+         if self.backend == "transformer_engine":
+-            self.attn_op = DotProductAttention(
+-                self.n_heads,
+-                self.head_dim,
+-                num_gqa_groups=self.n_heads,
+-                attention_dropout=0,
+-                qkv_format=qkv_format,
+-                attn_mask_type="no_mask",
+-            )
++            self.attn_op = torch_attention_op
+         elif self.backend == "minimal_a2a":
+             self.attn_op = MinimalA2AAttnOp()
+         elif self.backend == "natten":
+@@ -360,8 +351,8 @@
+             k = self.k_norm(k)
+             v = self.v_norm(v)
+             if self.is_selfattn and rope_emb is not None:  # only apply to self-attention!
+-                q = apply_rotary_pos_emb(q, rope_emb, tensor_format=self.qkv_format, fused=True)
+-                k = apply_rotary_pos_emb(k, rope_emb, tensor_format=self.qkv_format, fused=True)
++                q = rotary_bshd(q, rope_emb)
++                k = rotary_bshd(k, rope_emb)
+             return q, k, v
+ 
+         q, k, v = apply_norm_and_rotary_pos_emb(q, k, v, rope_emb)
+@@ -1290,7 +1281,7 @@
+         else:
+             self.crossattn_proj = None
+ 
+-        self.t_embedding_norm = te.pytorch.RMSNorm(model_channels, eps=1e-6)
++        self.t_embedding_norm = RMSNorm(model_channels, eps=1e-6)
+         self.init_weights()
+         self.enable_selective_checkpoint(sac_config)
+         self._is_context_parallel_enabled = False
+@@ -1471,6 +1462,7 @@
+             )
+ 
+         if use_cuda_graphs:
++            from imaginaire.utils.graph import create_cuda_graph
+             shapes_key = create_cuda_graph(
+                 self.cuda_graphs,
+                 self.blocks,
+--- a/imaginaire/auxiliary/text_encoder.py
++++ b/imaginaire/auxiliary/text_encoder.py
+@@ -31,8 +31,16 @@
+ from imaginaire.constants import COSMOS_REASON1_PRIVATE_CHECKPOINT, T5_MODEL_DIR, TEXT_ENCODER_CLASS, TextEncoderClass
+ from imaginaire.lazy_config import LazyCall as L
+ from imaginaire.lazy_config import instantiate as lazy_instantiate
+-from imaginaire.models.vlm_qwen import build_tokenizer
+-from imaginaire.models.vlm_qwen_omni import QwenVLBaseModel
++if __import__("os").environ.get("MUXI_DISABLE_TEXT_ENCODER") == "1":
++    class QwenVLBaseModel(torch.nn.Module):
++        """Unavailable in this run because the frozen author CLI disables text encoding."""
++        pass
++
++    def build_tokenizer(*args, **kwargs):
++        raise RuntimeError("Qwen tokenizer path must remain unused: use_text_encoder=False")
++else:
++    from imaginaire.models.vlm_qwen import build_tokenizer
++    from imaginaire.models.vlm_qwen_omni import QwenVLBaseModel
+ from imaginaire.utils import log
+ 
+ transformers.utils.logging.set_verbosity_error()

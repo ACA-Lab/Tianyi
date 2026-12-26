@@ -44,5 +44,6 @@
     "sample_shift": 5.0,
     "guidance_scale": 5.0
   },
-  "fps": 16
+  "fps": 16,
+  "vbench_i2v_expected_frames": 81
 }

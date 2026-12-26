@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "Lykon/NeverEnding-Dream",
+    "revision": "239d0482dc703082d1b2b1a7b6051790ecd6d28c",
+    "filename": "NeverEndingDream_1.22_BakedVae_fp16.safetensors"
+  },
+  "scheduler": {
+    "timestep_spacing": "linspace",
+    "beta_schedule": "scaled_linear",
+    "use_karras_sigmas": true
+  },
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 9.0,
+    "clip_skip": 1,
+    "generator_device": "cpu",
+    "num_images_per_prompt": 1
+  }
+}

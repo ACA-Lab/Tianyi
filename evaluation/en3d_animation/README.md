@@ -7,3 +7,11 @@ The archived export contained one mesh, one skin, one animation, and 38 animatio
 ```bash
 python3 -m evaluation.en3d_animation.evaluate outputs/en3d/swing_dancing.glb
 ```
+
+## MetaX C500
+
+Generate the example with the [C500 inference launcher](../../tianyi/platforms/MUXI_C500/en3d_animation/README.md), then check its GLB with the same scorer.
+
+```sh
+python3 -m evaluation.en3d_animation.evaluate_MUXIC500 outputs/en3d/swing_dancing.glb
+```

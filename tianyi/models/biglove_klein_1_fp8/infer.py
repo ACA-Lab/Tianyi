@@ -17,7 +17,7 @@ def prepare_qwen(work, config):
     save_file(tensors, str(directory / "qwen_3_8b_bf16.safetensors"))
 
 
-if __name__ == "__main__":
+def main():
     run_text_workflow(
         Path(__file__).resolve().parent,
         "6",
@@ -27,3 +27,7 @@ if __name__ == "__main__":
         save_node="9",
         output_prefix="image",
     )
+
+
+if __name__ == "__main__":
+    main()

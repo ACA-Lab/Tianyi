@@ -27,5 +27,7 @@
     "cfg_scale": 3.0,
     "tiled": true
   },
-  "fps": 25
+  "fps": 25,
+  "vbench_i2v_expected_frames": 49,
+  "vbench_i2v_score_device": "cpu"
 }

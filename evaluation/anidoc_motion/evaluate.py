@@ -101,7 +101,7 @@ def score(control, generated):
     }
 
 
-def main():
+def main(inference_module="tianyi.models.anidoc.infer"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--score-only", action="store_true")
@@ -118,7 +118,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.anidoc.infer",
+                inference_module,
                 "--reference",
                 str(work / "sample4.png"),
                 "--control",

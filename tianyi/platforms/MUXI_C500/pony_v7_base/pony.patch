@@ -1,0 +1,12 @@
+--- a/comfy/ldm/aura/mmdit.py
++++ b/comfy/ldm/aura/mmdit.py
+@@ -368,0 +369,3 @@
++
++        from tianyi.platforms.MUXI_C500.pony_v7_base.ops import adapt_projections
++        adapt_projections(self)
+--- a/comfy/ldm/modules/diffusionmodules/model.py
++++ b/comfy/ldm/modules/diffusionmodules/model.py
+@@ -779,0 +780,3 @@
++
++        from tianyi.platforms.MUXI_C500.pony_v7_base.ops import adapt_decoder
++        adapt_decoder(self)

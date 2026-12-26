@@ -1,4 +1,6 @@
 {
+  "vbench_i2v_expected_frames": 17,
+  "vbench_i2v_disable_tf32": true,
   "checkpoint": {
     "repo_id": "joyfox/LTX2.3-ICEdit-Insight",
     "revision": "4e81eeb7b3d5addf773668b7c3911f0a30ee891d",

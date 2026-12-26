@@ -42,7 +42,7 @@ def generate(pipeline, image_path, seed, steps):
     )
 
 
-def main():
+def main(load=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image")
@@ -58,7 +58,7 @@ def main():
         parser.error("--image requires --output")
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipeline = load_pipeline(config["checkpoint"])
+    pipeline = load(config["checkpoint"])
     for request in requests:
         grid = generate(pipeline, request["image"], request["seed"], config["steps"])
         output = Path(request["output"])

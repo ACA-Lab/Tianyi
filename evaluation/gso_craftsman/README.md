@@ -8,3 +8,13 @@ The scorer uses meshes with qualified reference transforms, samples 10,000 point
 scripts/run_a100.sh a100-cu124-craftsman python -m evaluation.gso_craftsman.evaluate \
     --output-dir outputs/craftsman-gso
 ```
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 evaluator downloads the same GSO views and uses the same reconstruction parameters and scorer.
+
+```sh
+python3 -m evaluation.gso_craftsman.evaluate_MUXIC500
+```
+
+Results are written to `outputs/craftsman/gso_muxic500/`. [C500 inference](../../tianyi/platforms/MUXI_C500/craftsman/README.md)

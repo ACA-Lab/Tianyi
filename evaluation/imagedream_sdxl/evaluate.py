@@ -71,15 +71,15 @@ def main():
             env=env,
             check=True,
         )
+    score_cpu = args.model == "multi_view_diffusion"
     command = [
         ROOT / "scripts/run_a100.sh",
-        "a100-cu124-py310",
+        "a100-cu124-py310-cpu" if score_cpu else "a100-cu124-py310",
         "python",
         "-m",
         "evaluation.imagedream_sdxl.score",
     ]
-    if args.model == "imagedream":
-        command.append("--composited")
+    command.extend(["--device", "cpu"] if score_cpu else ["--composited"])
     subprocess.run(command, env=env, check=True)
 
 

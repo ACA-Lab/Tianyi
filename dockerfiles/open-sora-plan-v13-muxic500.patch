@@ -1,0 +1,26 @@
+--- a/opensora/utils/sample_utils.py
++++ b/opensora/utils/sample_utils.py
+@@ -33 +32,0 @@
+-from opensora.sample.pipeline_inpaint import OpenSoraInpaintPipeline
+@@ -35 +33,0 @@
+-from opensora.models.diffusion.opensora_v1_3.modeling_inpaint import OpenSoraInpaint_v1_3
+@@ -118,0 +117 @@
++            from opensora.models.diffusion.opensora_v1_3.modeling_inpaint import OpenSoraInpaint_v1_3
+@@ -140 +139,5 @@
+-    pipeline_class = OpenSoraInpaintPipeline if args.model_type == 'inpaint' or args.model_type == 'i2v' else OpenSoraPipeline
++    if args.model_type == 'inpaint' or args.model_type == 'i2v':
++        from opensora.sample.pipeline_inpaint import OpenSoraInpaintPipeline
++        pipeline_class = OpenSoraInpaintPipeline
++    else:
++        pipeline_class = OpenSoraPipeline
+--- a/opensora/utils/utils.py
++++ b/opensora/utils/utils.py
+@@ -20,3 +20,2 @@
+ from collections import OrderedDict
+-import wandb
+ import time
+@@ -261,2 +260,4 @@
+ def monitor_npu_power():
++    import wandb
++
+     while wandb.run is not None:

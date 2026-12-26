@@ -9,8 +9,6 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 from transformers import CLIPVisionModelWithProjection
 
-from tianyi.models.sd_image_variations.infer import PREPROCESS
-
 MODEL_CONFIG = (
     Path(__file__).resolve().parents[2]
     / "tianyi/models/sd_image_variations/config.json"
@@ -56,6 +54,8 @@ def summarize(reference, generated, bootstrap_seed=1058):
 
 @torch.inference_mode()
 def embedding(encoder, path):
+    from tianyi.models.sd_image_variations.infer import PREPROCESS
+
     with Image.open(path) as image:
         tensor = PREPROCESS(image.convert("RGB")).unsqueeze(0)
     return (

@@ -12,13 +12,13 @@
     "tokenizer/merges.txt",
     "tokenizer/special_tokens_map.json",
     "tokenizer/tokenizer_config.json",
-    "feature_extractor/preprocessor_config.json",
     "text_encoder/pytorch_model.bin",
     "unet/diffusion_pytorch_model.bin",
     "vae/diffusion_pytorch_model.bin"
   ],
   "load_options": {
     "safety_checker": null,
+    "feature_extractor": null,
     "use_safetensors": false
   },
   "sampling": {

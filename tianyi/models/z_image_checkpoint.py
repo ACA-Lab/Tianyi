@@ -1,11 +1,11 @@
-"""Load a Z-Image checkpoint with the resident BF16 components on one A100."""
+"""Load Z-Image checkpoints in BF16."""
 
 import torch
 from diffusers import GGUFQuantizationConfig, ZImagePipeline, ZImageTransformer2DModel
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, cpu_offload=True):
     base = snapshot_download(**config["checkpoint"])
     if "gguf" in config:
         transformer = ZImageTransformer2DModel.from_single_file(
@@ -26,5 +26,8 @@ def load_pipeline(config):
             low_cpu_mem_usage=False,
             local_files_only=True,
         )
-    pipe.enable_model_cpu_offload(gpu_id=0)
+    if cpu_offload:
+        pipe.enable_model_cpu_offload(gpu_id=0)
+    else:
+        pipe.to("cuda")
     return pipe

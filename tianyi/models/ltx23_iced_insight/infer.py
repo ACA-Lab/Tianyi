@@ -28,10 +28,10 @@ def read_requests():
     return [vars(args)]
 
 
-def repeat_image(image, video, frames, fps):
+def repeat_image(image, video, frames, fps, *, ffmpeg="ffmpeg"):
     subprocess.run(
         [
-            "ffmpeg",
+            ffmpeg,
             "-hide_banner",
             "-loglevel",
             "error",
@@ -57,7 +57,7 @@ def repeat_image(image, video, frames, fps):
     )
 
 
-def main():
+def main(*, ffmpeg="ffmpeg", work_dir=None):
     requests = read_requests()
     from run_pipeline import build_pipeline, run_inference
 
@@ -75,7 +75,7 @@ def main():
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory() as directory:
+        with TemporaryDirectory(dir=work_dir) as directory:
             video = request.get("video")
             if video is None:
                 video = Path(directory) / "control.mp4"
@@ -84,6 +84,7 @@ def main():
                     video,
                     sampling["num_frames"],
                     sampling["frame_rate"],
+                    ffmpeg=ffmpeg,
                 )
             run_inference(
                 pipeline=pipeline,

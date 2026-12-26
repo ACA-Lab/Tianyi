@@ -35,5 +35,7 @@
     "8",
     "--cpu-vae"
   ],
-  "custom_nodes": "ltx19_nodes"
+  "custom_nodes": "ltx19_nodes",
+  "vbench_i2v_expected_frames": 121,
+  "vbench_i2v_disable_tf32": true
 }

@@ -1,0 +1,35 @@
+--- a/fastvideo/platforms/__init__.py
++++ b/fastvideo/platforms/__init__.py
+@@ -14,6 +14,12 @@
+
+
+ def cuda_platform_plugin() -> str | None:
++    import torch
++
++    if "+metax" in torch.__version__ and torch.cuda.is_available():
++        if "MetaX C500" in torch.cuda.get_device_name(0):
++            return "fastvideo.platforms.cuda.MetaXC500Platform"
++
+     is_cuda = False
+
+     try:
+--- a/fastvideo/platforms/cuda.py
++++ b/fastvideo/platforms/cuda.py
+@@ -470,6 +470,17 @@
+         return False
+
+
++class MetaXC500Platform(NonNvmlCudaPlatform):
++
++    @classmethod
++    def get_attn_backend_cls(cls, selected_backend, head_size, dtype):
++        # MetaX provides FlashAttention 2 without an NVIDIA device capability.
++        if (selected_backend == AttentionBackendEnum.FLASH_ATTN
++                and head_size == 128 and dtype == torch.bfloat16):
++            return "fastvideo.attention.backends.flash_attn.FlashAttentionBackend"
++        return super().get_attn_backend_cls(selected_backend, head_size, dtype)
++
++
+ # Autodetect either NVML-enabled or non-NVML platform
+ # based on whether NVML is available.
+ nvml_available = False

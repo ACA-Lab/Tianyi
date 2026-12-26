@@ -38,14 +38,14 @@ def score(image, shape, color):
     }
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/syn_dragons_control")
     )
     output = parser.parse_args().output_dir
     output.mkdir(parents=True, exist_ok=True)
-    model = load_model()
+    model = load()
     results = []
     for index, shape, color, seed in conditions():
         image = generate(model, shape, color, seed)

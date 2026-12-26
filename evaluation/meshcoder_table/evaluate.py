@@ -16,15 +16,12 @@ ASSET = (
 )
 ASSET_SHA = "3bffc76f40a4f4127929af436362eb3ec53864651a988ded7ae60d23ba5d1a13"
 POINT_SEED = 91020260930
+POINT_SAMPLES = 16_384
 SCORE_SEED = 42
 SCORE_SAMPLES = 20_000
 
 
-def prepare(directory):
-    import torch
-    from pytorch3d.ops import sample_points_from_meshes
-    from pytorch3d.structures import Meshes
-
+def load_table(directory):
     asset = directory / "office_table.glb"
     if not asset.is_file():
         with urlopen(ASSET, timeout=60) as response:
@@ -37,10 +34,19 @@ def prepare(directory):
     faces = np.asarray(original.faces, dtype=np.int64)
     lower, upper = vertices.min(axis=0), vertices.max(axis=0)
     vertices = (vertices - (lower + upper) / 2) / max((upper - lower) / 2)
+    return vertices, faces
+
+
+def prepare(directory):
+    import torch
+    from pytorch3d.ops import sample_points_from_meshes
+    from pytorch3d.structures import Meshes
+
+    vertices, faces = load_table(directory)
     torch.manual_seed(POINT_SEED)
     points, normals = sample_points_from_meshes(
         Meshes([torch.from_numpy(vertices)], [torch.from_numpy(faces)]),
-        16_384,
+        POINT_SAMPLES,
         return_normals=True,
     )
     np.savez(directory / "points.npz", points=points.numpy(), normals=normals.numpy())
@@ -79,7 +85,7 @@ def score(prediction, reference):
     }
 
 
-def main():
+def main(prepare_fixture=prepare):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--prediction", type=Path, help="Score the generated mesh")
@@ -87,7 +93,7 @@ def main():
     directory = args.output_dir
     directory.mkdir(parents=True, exist_ok=True)
     if args.prediction is None:
-        prepare(directory)
+        prepare_fixture(directory)
     else:
         result = json.dumps(
             score(args.prediction, directory / "reference.ply"), indent=2

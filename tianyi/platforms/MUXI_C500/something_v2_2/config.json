@@ -1,0 +1,50 @@
+{
+  "checkpoint": {
+    "repo_id": "NoCrypt/SomethingV2_2",
+    "revision": "e3f7b49fdc4d9d0320babb464c8b1deea8e39dde"
+  },
+  "component_files": [
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "prediction_type": "epsilon",
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
+  },
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "width": 456,
+    "height": 592,
+    "num_inference_steps": 20,
+    "guidance_scale": 7,
+    "negative_prompt": "EasyNegative",
+    "clip_skip": 1,
+    "hires_scale": 1.65,
+    "hires_steps": 12,
+    "hires_strength": 0.53
+  },
+  "embedding": {
+    "repo_id": "gsdf/EasyNegative",
+    "repo_type": "dataset",
+    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+    "filename": "EasyNegative.safetensors"
+  }
+}

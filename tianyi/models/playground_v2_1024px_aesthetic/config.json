@@ -15,18 +15,19 @@
     "tokenizer_2/tokenizer_config.json",
     "tokenizer_2/vocab.json",
     "unet/config.json",
-    "unet/diffusion_pytorch_model.safetensors",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
     "vae/config.json",
-    "vae/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.fp16.safetensors",
     "text_encoder/config.json",
-    "text_encoder/model.safetensors",
+    "text_encoder/model.fp16.safetensors",
     "text_encoder_2/config.json",
-    "text_encoder_2/model.safetensors"
+    "text_encoder_2/model.fp16.safetensors"
   ],
   "torch_dtype": "float16",
   "cpu_threads": null,
   "load_options": {
-    "use_safetensors": true
+    "use_safetensors": true,
+    "variant": "fp16"
   },
   "sampling": {
     "generator_device": "cpu",

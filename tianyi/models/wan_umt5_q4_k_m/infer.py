@@ -25,7 +25,8 @@ def load_encoder():
     )
     folder_paths.add_model_folder_path("clip", str(checkpoint.parent))
     folder_paths.add_model_folder_path("clip_gguf", str(checkpoint.parent))
-    asyncio.run(nodes.load_custom_node("/opt/ComfyUI/custom_nodes/ComfyUI-GGUF"))
+    plugin = Path(nodes.__file__).resolve().parent / "custom_nodes/ComfyUI-GGUF"
+    asyncio.run(nodes.load_custom_node(str(plugin)))
     loader = nodes.NODE_CLASS_MAPPINGS["CLIPLoaderGGUF"]()
     clip = loader.load_clip(checkpoint.name, type="wan")[0]
     text_encode = nodes.CLIPTextEncode().encode

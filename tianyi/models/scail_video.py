@@ -15,7 +15,9 @@ from tianyi.models.comfy_video import (
 )
 
 
-def prepare_driving_batch(video, dest, work, *, width, height, frames, fps):
+def prepare_driving_batch(
+    video, dest, work, *, width, height, frames, fps, ffmpeg="ffmpeg"
+):
     filter_chain = (
         f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=decrease,"
         f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black"
@@ -24,7 +26,7 @@ def prepare_driving_batch(video, dest, work, *, width, height, frames, fps):
         folder = Path(temp)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-i",
@@ -51,7 +53,7 @@ def prepare_driving_batch(video, dest, work, *, width, height, frames, fps):
         np.save(dest, np.stack(batch))
 
 
-def generate(model, requests):
+def generate(model, requests, *, ffmpeg="ffmpeg", extra_server_args=()):
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
     nodes = config["workflow_nodes"]
@@ -59,7 +61,7 @@ def generate(model, requests):
     with TemporaryDirectory(prefix="scail-") as temp:
         work = Path(temp)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             for index, request in enumerate(requests):
                 reference = f"reference-{index:02d}.png"
                 driving = f"driving-{index:02d}.npy"
@@ -73,6 +75,7 @@ def generate(model, requests):
                     height=conditioning["height"],
                     frames=conditioning["length"],
                     fps=graph[nodes["video"]]["inputs"]["fps"],
+                    ffmpeg=ffmpeg,
                 )
                 graph[nodes["control"]]["inputs"]["file"] = driving
                 graph[nodes["image"]]["inputs"]["image"] = reference

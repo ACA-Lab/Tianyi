@@ -1,0 +1,6 @@
+--- a/generate.py
++++ b/generate.py
+@@ -19 +18,0 @@
+-from wan.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander
+@@ -307,0 +307 @@
++        from wan.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander

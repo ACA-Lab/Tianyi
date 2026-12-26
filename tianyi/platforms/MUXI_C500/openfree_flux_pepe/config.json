@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/pepe",
+    "revision": "1fd59fefe05048d3ab24f18391683e27a0e53590",
+    "filename": "pepe.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  }
+}

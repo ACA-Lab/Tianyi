@@ -74,6 +74,8 @@ def run_cli(
         )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     batch_size = config["batch_size"]
+    if config.get("seed_global_rng"):
+        torch.manual_seed(args.seed)
     device = config.get("generator_device", "cuda")
     mode = config.get("output_mode", "RGB")
     for start in range(0, args.count, batch_size):

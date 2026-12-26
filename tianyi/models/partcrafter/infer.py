@@ -13,6 +13,7 @@ from src.pipelines.pipeline_partcrafter import PartCrafterPipeline
 
 @torch.inference_mode()
 def reconstruct(images, output):
+    torch.set_num_threads(4)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
     model = PartCrafterPipeline.from_pretrained(

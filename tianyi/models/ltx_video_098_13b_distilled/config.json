@@ -1,4 +1,6 @@
 {
+  "vbench_i2v_expected_frames": 97,
+  "vbench_i2v_disable_tf32": true,
   "models": [
     {
       "repo_id": "Lightricks/LTX-Video",

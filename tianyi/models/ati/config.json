@@ -16,6 +16,7 @@
     ]
   },
   "gpu_count": 4,
+  "vbench_i2v_expected_frames": 81,
   "size": "832*480",
   "sampling": {
     "frame_num": 81,

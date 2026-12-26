@@ -22,7 +22,7 @@ def prepare_shot(prompt, frames):
         [
             {
                 "global_captions": [""],
-                "shots_captions": [[f"shot0:{prompt}"]],
+                "shots_captions": [[[f"shot0:{prompt}"]]],
                 "shot_flag": [0] * (2 * frames - 1),
             }
         ]

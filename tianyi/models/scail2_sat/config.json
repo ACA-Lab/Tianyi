@@ -10,6 +10,7 @@
     ]
   },
   "sampling": {
+    "seed": 42,
     "sampling_image_size": [256, 480],
     "sampling_fps": 6.6835443037974684
   }

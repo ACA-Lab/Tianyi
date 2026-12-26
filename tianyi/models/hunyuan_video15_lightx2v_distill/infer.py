@@ -11,9 +11,11 @@ from tianyi.models.hunyuan_video15 import prepare_assets
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def main(*, attention=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
+    if attention is not None:
+        config["sampling"]["attn_mode"] = attention
     with TemporaryDirectory(prefix="lightx2v-hunyuan15-") as directory:
         # The native ByT5 loader reads its mapper tensors from the publisher's base transformer.
         prepare_assets(config["checkpoints"], Path(directory))

@@ -17,6 +17,7 @@
   "placement": "model",
   "generator_device": "cpu",
   "fps": 7,
+  "vbench_i2v_expected_frames": 14,
   "sampling": {
     "height": 576,
     "width": 1024,

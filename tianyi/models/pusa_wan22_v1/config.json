@@ -56,5 +56,6 @@
     "tiled": true,
     "switch_DiT_boundary": 0.875
   },
-  "fps": 24
+  "fps": 24,
+  "vbench_i2v_expected_frames": 49
 }

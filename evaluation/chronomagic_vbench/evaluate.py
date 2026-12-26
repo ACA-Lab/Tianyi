@@ -47,7 +47,7 @@ def agreement(pairs, scores):
     return {"mean_agreement": mean(row["credit"] for row in rows), "pairs": rows}
 
 
-def main():
+def main(run_script=ROOT / "tianyi/models/chronomagic_chscore/run.sh"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/chronomagic_chscore/vbench")
@@ -62,7 +62,7 @@ def main():
         prepare_videos(output, fixture)
         subprocess.run(
             [
-                ROOT / "tianyi/models/chronomagic_chscore/run.sh",
+                run_script,
                 "--videos",
                 *(f"/outputs/videos/{name}" for name in fixture["videos"]),
                 "--output",

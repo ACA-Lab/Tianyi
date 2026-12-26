@@ -1,0 +1,33 @@
+--- a/comfy/ldm/lightricks/av_model.py
++++ b/comfy/ldm/lightricks/av_model.py
+@@ -180,0 +181,3 @@
++
++        for layer in (self.audio_attn1, self.audio_attn2, self.audio_to_video_attn, self.video_to_audio_attn):
++            layer.accumulate_fp32 = True
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -424,0 +425,16 @@
++def av_attention(q, k, v, heads):
++    def split_heads(tensor):
++        return tensor.reshape(tensor.shape[0], tensor.shape[1], heads, -1).transpose(1, 2)
++
++    previous = torch.backends.cuda.matmul.allow_tf32
++    torch.backends.cuda.matmul.allow_tf32 = False
++    try:
++        with torch.autocast("cuda", enabled=False):
++            query, key, value = (split_heads(t).float() for t in (q, k, v))
++            scores = (query @ key.transpose(-1, -2)) * (1 / math.sqrt(query.size(-1)))
++            output = scores.softmax(dim=-1) @ value
++            return output.transpose(1, 2).reshape(q.shape).to(q.dtype)
++    finally:
++        torch.backends.cuda.matmul.allow_tf32 = previous
++
++
+@@ -425,0 +442,2 @@
++    accumulate_fp32 = False
++
+@@ -487 +505,3 @@
+-            if mask is None:
++            if self.accumulate_fp32 and mask is None and q.dtype == torch.bfloat16:
++                out = av_attention(q, k, v, self.heads)
++            elif mask is None:

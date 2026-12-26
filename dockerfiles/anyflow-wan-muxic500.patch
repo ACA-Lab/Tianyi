@@ -1,0 +1,97 @@
+--- a/far/models/transformer_far_wan_model.py
++++ b/far/models/transformer_far_wan_model.py
+@@ -38 +37,0 @@
+-from torch.nn.attention.flex_attention import create_block_mask, flex_attention
+@@ -44 +42,0 @@
+-flex_attention = torch.compile(flex_attention, dynamic=True)
+@@ -47,5 +45,4 @@
+-def build_block_mask(mask_2d, device):
+-    assert mask_2d.dim() == 2 and mask_2d.dtype == torch.bool
+-    mask_2d = mask_2d.contiguous()
+-
+-    Q_LEN, KV_LEN = mask_2d.shape
++def create_block_mask(mask_mod, B, H, Q_LEN, KV_LEN, device, _compile=False):
++    q_idx = torch.arange(Q_LEN, device=device, dtype=torch.long)[:, None]
++    kv_idx = torch.arange(KV_LEN, device=device, dtype=torch.long)[None, :]
++    return mask_mod(0, 0, q_idx, kv_idx).to(torch.bool).contiguous()
+@@ -53,2 +49,0 @@
+-    def mask_mod(b, h, q_idx, kv_idx):
+-        return mask_2d[q_idx, kv_idx]
+@@ -56 +51,3 @@
+-    return create_block_mask(mask_mod, B=None, H=None, Q_LEN=Q_LEN, KV_LEN=KV_LEN, device=device, _compile=False)
++def build_block_mask(mask_2d, device):
++    assert mask_2d.dim() == 2 and mask_2d.dtype == torch.bool
++    return mask_2d.to(device=device).contiguous()
+@@ -60,3 +57,8 @@
+-    x_rotated = torch.view_as_complex(hidden_states.to(torch.float64).unflatten(3, (-1, 2)))
+-    x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-    return x_out.type_as(hidden_states)
++    # freqs stores the original unit complex phase as real (cos, sin) pairs.
++    x = hidden_states.to(torch.float32).unflatten(3, (-1, 2))
++    phase = freqs.to(device=hidden_states.device, dtype=torch.float32)
++    xr, xi = x.unbind(-1)
++    cosine, sine = phase.unbind(-1)
++    real = xr * cosine - xi * sine
++    imag = xr * sine + xi * cosine
++    return torch.stack((real, imag), dim=-1).flatten(3, 4).type_as(hidden_states)
+@@ -128 +130,3 @@
+-            hidden_states = flex_attention(query, key, value, block_mask=attention_mask)[:, :, :seq_len]
++            hidden_states = F.scaled_dot_product_attention(
++                query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
++            )[:, :, :seq_len]
+@@ -398 +402 @@
+-            freqs.append(freq)
++            freqs.append(torch.stack((freq.real.to(torch.float32), freq.imag.to(torch.float32)), dim=-1))
+@@ -401,18 +405,7 @@
+-    def avg_pool_complex(self, freq: torch.Tensor, kernel_size: int, stride: int):
+-
+-        real = freq.real   # [B, C, L], float
+-        real = real.transpose(0, 1).unsqueeze(0)
+-        imag = freq.imag   # [B, C, L], float
+-        imag = imag.transpose(0, 1).unsqueeze(0)
+-
+-        pr = F.avg_pool1d(real, kernel_size, stride)
+-        pi = F.avg_pool1d(imag, kernel_size, stride)
+-
+-        pr = pr.squeeze(0).transpose(0, 1)
+-        pi = pi.squeeze(0).transpose(0, 1)
+-
+-        norm = torch.sqrt(pr**2 + pi**2)
+-        pr_unit = pr / norm
+-        pi_unit = pi / norm
+-
+-        return torch.complex(pr_unit, pi_unit)
++    def avg_pool_pair(self, freq: torch.Tensor, kernel_size: int, stride: int):
++        real = freq[..., 0].transpose(0, 1).unsqueeze(0)
++        imag = freq[..., 1].transpose(0, 1).unsqueeze(0)
++        pr = F.avg_pool1d(real, kernel_size, stride).squeeze(0).transpose(0, 1)
++        pi = F.avg_pool1d(imag, kernel_size, stride).squeeze(0).transpose(0, 1)
++        norm = torch.sqrt(pr * pr + pi * pi)
++        return torch.stack((pr / norm, pi / norm), dim=-1)
+@@ -434,9 +427,8 @@
+-        freqs_f = self.avg_pool_complex(freqs[0], kernel_size=downscale[0], stride=downscale[0])
+-        freqs_h = self.avg_pool_complex(freqs[1], kernel_size=downscale[1], stride=downscale[1])
+-        freqs_w = self.avg_pool_complex(freqs[2], kernel_size=downscale[2], stride=downscale[2])
+-
+-        freqs_f = freqs_f[:ppf].view(ppf, 1, 1, -1).expand(ppf, pph, ppw, -1)
+-        freqs_h = freqs_h[:pph].view(1, pph, 1, -1).expand(ppf, pph, ppw, -1)
+-        freqs_w = freqs_w[:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+-
+-        freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1)
++        freqs_f = self.avg_pool_pair(freqs[0], kernel_size=downscale[0], stride=downscale[0])
++        freqs_h = self.avg_pool_pair(freqs[1], kernel_size=downscale[1], stride=downscale[1])
++        freqs_w = self.avg_pool_pair(freqs[2], kernel_size=downscale[2], stride=downscale[2])
++
++        freqs_f = freqs_f[:ppf].view(ppf, 1, 1, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs_h = freqs_h[:pph].view(1, pph, 1, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs_w = freqs_w[:ppw].view(1, 1, ppw, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-2)
+@@ -458,4 +450,4 @@
+-        freqs_f = freqs[0][:ppf].view(ppf, 1, 1, -1).expand(ppf, pph, ppw, -1)
+-        freqs_h = freqs[1][:pph].view(1, pph, 1, -1).expand(ppf, pph, ppw, -1)
+-        freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+-        freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1)
++        freqs_f = freqs[0][:ppf].view(ppf, 1, 1, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs_h = freqs[1][:pph].view(1, pph, 1, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1, 2).expand(ppf, pph, ppw, -1, 2)
++        freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-2)

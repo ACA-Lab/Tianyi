@@ -15,3 +15,13 @@ wait "$first" && wait "$second" &&
 Preparation downloads the 7.48 GB source archive. Each inference worker uses one A100. The two shards cover all 30 queries with seeds 42–71. See the [model instructions](../../tianyi/models/ominicontrol_subject/) for access to the base weights.
 
 Scoring uses normalized [DINOv2-large](https://huggingface.co/facebook/dinov2-large) CLS embeddings on CPU. Each object is ranked by its best cosine match across the 15 views. `metrics.json` records top-1 accuracy, mean reciprocal rank, mean correct-vs-best-incorrect cosine margin and per-query scores. The archived top-1 was **25/30 (0.8333333333333334)**.
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` to the allocated card's render node and follow the [C500 model instructions](../../tianyi/platforms/MUXI_C500/ominicontrol_subject/) for access to FLUX.1-dev.
+
+```bash
+python -m evaluation.ominicontrol_gso30.evaluate_MUXIC500
+```
+
+The evaluator downloads the same IBRNet archive, runs all 30 requests in order on one card and scores the PNGs with DINOv2-large on CPU. Results are written to `outputs/ominicontrol-gso30/muxic500/metrics.json`. Use `--score-only` with an existing output directory to score the saved images. The accepted C500 run retrieved **24/30** objects at rank one, compared with **25/30** on A100.

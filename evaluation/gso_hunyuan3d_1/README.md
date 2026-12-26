@@ -7,3 +7,19 @@ The scorer samples 20,000 points on both surfaces with seed 42, transforms the r
 ```sh
 bash scripts/run_a100.sh a100-cu124-hunyuan3d1 python -m evaluation.gso_hunyuan3d_1.evaluate
 ```
+
+## MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/hunyuan3d_1/README.md).
+The evaluator downloads the IBRNet renderings and GoogleResearch scans
+listed in the [GSO fixtures](../gso_triposr/fixtures.json). It keeps the
+original positions when selecting the first ten registered objects, so
+the generation seeds are 42 through 49, 51 and 52.
+
+```sh
+python3 -m evaluation.gso_hunyuan3d_1.evaluate_MUXIC500 --model hunyuan3d_1
+```
+
+Mean Chamfer-L1 was **0.041908** on C500 and **0.042263** on A100.
+The per-object scores and ICP transforms are in
+`outputs/hunyuan3d_1/gso_hunyuan3d_1/metrics.json`.

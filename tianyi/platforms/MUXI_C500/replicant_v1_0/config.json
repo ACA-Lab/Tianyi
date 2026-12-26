@@ -1,0 +1,12 @@
+{
+  "schedule": {
+    "steps": 20,
+    "hires_denoise": 0.6
+  },
+  "sampling": {
+    "width": 640,
+    "height": 960,
+    "guidance_scale": 10,
+    "hires_scale": 1.6
+  }
+}

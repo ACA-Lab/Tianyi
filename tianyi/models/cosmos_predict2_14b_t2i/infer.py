@@ -34,7 +34,7 @@ class TwoGPUCosmosPipeline(Cosmos2TextToImagePipeline):
         return self.transformer.device
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, text_device="cuda:1"):
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
     snapshot = download_files(**config["checkpoint"])
@@ -48,9 +48,10 @@ def load_pipeline(config):
     vae.to(device="cuda:0", dtype=torch.float32)
     vae.enable_tiling()
     vae.enable_slicing()
-    text_encoder.to(device="cuda:1", dtype=torch.float16)
+    text_encoder.to(device=text_device, dtype=torch.float16)
     add_hook_to_module(
-        text_encoder, AlignDevicesHook(execution_device="cuda:1", io_same_device=True)
+        text_encoder,
+        AlignDevicesHook(execution_device=text_device, io_same_device=True),
     )
     return TwoGPUCosmosPipeline(
         transformer=transformer,

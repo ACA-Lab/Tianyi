@@ -1,0 +1,71 @@
+--- a/wan/modules/model_dora_lightx2v.py
++++ b/wan/modules/model_dora_lightx2v.py
+@@ -9,0 +10 @@
++from tianyi.platforms.MUXI_C500.wan_alpha_native.timestep import time_embedding
+@@ -619,3 +620 @@
+-            e = self.time_embedding(
+-                sinusoidal_embedding_1d(self.freq_dim, t).float())
+-            e0 = self.time_projection(e).unflatten(1, (6, self.dim))
++            e, e0 = time_embedding(self, t)
+@@ -640 +639 @@
+-            seq_lens=seq_lens,
++            seq_lens=torch.full_like(seq_lens, seq_len),
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -9,0 +10 @@
++from tianyi.platforms.MUXI_C500.wan_alpha_native.projections import attention
+@@ -112 +113 @@
+-        attn = torch.einsum('binc,bjnc->bnij', q, k) + attn_bias
++        attn = attention(q.transpose(1, 2), k.transpose(1, 2).transpose(2, 3)) + attn_bias
+@@ -114 +115 @@
+-        x = torch.einsum('bnij,bjnc->binc', attn, v)
++        x = attention(attn, v.transpose(1, 2)).transpose(1, 2)
+--- a/wan/text2video_dora_lightx2v.py
++++ b/wan/text2video_dora_lightx2v.py
+@@ -17,0 +18,3 @@
++from tianyi.platforms.MUXI_C500.pyramid_flow_sd3.noise import normal
++from tianyi.platforms.MUXI_C500.wan_alpha_native.projections import prepare_encoder
++from tianyi.platforms.MUXI_C500.wan_alpha_native.stream import stream
+@@ -122 +125,2 @@
+-            self.sp_size = 1
++            # Retain the four-way sequence padding used on A100.
++            self.sp_size = 4
+@@ -129 +133,2 @@
+-            self.model.to(self.device)
++            stream(self.model, self.device)
++            prepare_encoder(self.text_encoder.model)
+@@ -197,2 +202,2 @@
+-            if offload_model:
+-                self.text_encoder.model.cpu()
++            self.text_encoder.model.cpu()
++            torch.cuda.empty_cache()
+@@ -214,0 +220,2 @@
++        values = normal(seed, noise[0].numel())
++        noise[0] = torch.from_numpy(values).reshape_as(noise[0]).to(self.device)
+@@ -258 +264,0 @@
+-                self.model.to(self.device)
+--- a/wan/utils/fm_solvers_unipc.py
++++ b/wan/utils/fm_solvers_unipc.py
+@@ -19,0 +20,6 @@
++
++
++def log_snr(alpha, sigma):
++    # Match the CPU FP32 scalar logs used by the A100 scheduler.
++    with np.errstate(divide="ignore"):
++        return alpha.new_tensor(np.log(alpha.numpy()) - np.log(sigma.numpy()))
+@@ -412,2 +418,2 @@
+-        lambda_t = torch.log(alpha_t) - torch.log(sigma_t)
+-        lambda_s0 = torch.log(alpha_s0) - torch.log(sigma_s0)
++        lambda_t = log_snr(alpha_t, sigma_t)
++        lambda_s0 = log_snr(alpha_s0, sigma_s0)
+@@ -424 +430 @@
+-            lambda_si = torch.log(alpha_si) - torch.log(sigma_si)
++            lambda_si = log_snr(alpha_si, sigma_si)
+@@ -555,2 +561,2 @@
+-        lambda_t = torch.log(alpha_t) - torch.log(sigma_t)
+-        lambda_s0 = torch.log(alpha_s0) - torch.log(sigma_s0)
++        lambda_t = log_snr(alpha_t, sigma_t)
++        lambda_s0 = log_snr(alpha_s0, sigma_s0)
+@@ -567 +573 @@
+-            lambda_si = torch.log(alpha_si) - torch.log(sigma_si)
++            lambda_si = log_snr(alpha_si, sigma_si)

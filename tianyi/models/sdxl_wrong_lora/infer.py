@@ -13,6 +13,8 @@ from tianyi.models.text_to_image import run_cli
 def load_pipeline(config, device="cuda:0"):
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]),
+        subfolder="vae",
+        variant="fp16",
         torch_dtype=torch.float16,
         local_files_only=True,
         use_safetensors=True,

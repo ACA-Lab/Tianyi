@@ -85,9 +85,10 @@ def relight(frame, gain):
     return np.clip(np.rint(encoded * 255), 0, 255).astype(np.uint8)
 
 
-def encode(path, frames):
+def encode(path, frames, *, avx2=False):
     command = [
         "ffmpeg",
+        *(("-cpuflags", "-avx512") if avx2 else ()),
         "-v",
         "error",
         "-y",
@@ -116,6 +117,7 @@ def encode(path, frames):
         "24000",
         "-movflags",
         "+faststart",
+        *(("-x264-params", "asm=avx2") if avx2 else ()),
         str(path),
     ]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as process:
@@ -126,7 +128,7 @@ def encode(path, frames):
             raise subprocess.CalledProcessError(process.returncode, command)
 
 
-def prepare_cases(output):
+def prepare_cases(output, *, avx2=False):
     cases = []
     with ZipFile(validation_archive()) as archive:
         for position, seq, start, rotation, direction in WINDOWS:
@@ -138,9 +140,9 @@ def prepare_cases(output):
             theta = math.radians(rotation - 90)
             gain, patch = exposure_field(theta), ball_patch(theta)
             frames = [crop_frame(archive, seq, i) for i in range(start, start + 33)]
-            encode(source, frames)
-            encode(guide, (with_ball(frame, patch) for frame in frames))
-            encode(target, (relight(frame, gain) for frame in frames))
+            encode(source, frames, avx2=avx2)
+            encode(guide, (with_ball(frame, patch) for frame in frames), avx2=avx2)
+            encode(target, (relight(frame, gain) for frame in frames), avx2=avx2)
             cases.append(
                 {
                     "sequence": seq,

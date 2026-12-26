@@ -50,12 +50,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--sequence", choices=("seq-01", "seq-03"))
     args = parser.parse_args()
     inference = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    selected_sequences = [args.sequence] if args.sequence else config["sequences"]
     frame_ids = (0, 10)
     sequences = {}
-    for sequence in config["sequences"]:
+    for sequence in selected_sequences:
         pairs = frames(frame_ids, args.output_dir / "inputs", sequence)
         arrays = inference.infer_scene([rgb for rgb, _ in pairs])
         np.savez_compressed(args.output_dir / f"{sequence}.npz", **arrays)

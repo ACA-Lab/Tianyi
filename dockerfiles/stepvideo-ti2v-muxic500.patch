@@ -1,0 +1,121 @@
+--- a/api/call_remote_server.py
++++ b/api/call_remote_server.py
+@@ -94 +94 @@
+-                response = pickle.dumps(video_latents)
++                response = pickle.dumps(video_latents.detach().cpu())
+@@ -115 +115 @@
+-                response = pickle.dumps(video_latents)
++                response = pickle.dumps(video_latents.detach().cpu())
+--- a/stepvideo/parallel.py
++++ b/stepvideo/parallel.py
+@@ -0,0 +1,3 @@
++import os
++from datetime import timedelta
++
+@@ -7 +10,3 @@
+-    dist.init_process_group("nccl")
++    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
++    dist.init_process_group("nccl", timeout=timedelta(minutes=5))
++    dist.all_reduce(torch.ones(1, device="cuda", dtype=torch.bfloat16))
+@@ -19 +23,0 @@
+-    torch.cuda.set_device(dist.get_rank())
+--- a/stepvideo/diffusion/video_pipeline.py
++++ b/stepvideo/diffusion/video_pipeline.py
+@@ -380,0 +381,8 @@
++        # Wait until all four ranks have the condition from the VAE server.
++        from datetime import timedelta
++        from xfuser.core.distributed.parallel_state import get_tp_group
++
++        torch.cuda.synchronize()
++        torch.distributed.monitored_barrier(
++            group=get_tp_group().cpu_group, timeout=timedelta(minutes=4), wait_all_ranks=True
++        )
+--- a/stepvideo/modules/attentions.py
++++ b/stepvideo/modules/attentions.py
+@@ -5,4 +5 @@
+-try:
+-    from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+-except ImportError:
+-    xFuserLongContextAttention = None
++from flash_attn import flash_attn_func
+@@ -56,4 +53,8 @@
+-        assert xFuserLongContextAttention is not None; 'to use sequence parallel attention, xFuserLongContextAttention should be imported...'
+-        hybrid_seq_parallel_attn = xFuserLongContextAttention()
+-        x = hybrid_seq_parallel_attn(
+-            None, q,k,v, causal=causal
++        if causal or q.size(1) <= 4096:
++            return flash_attn_func(q, k, v, causal=causal)
++
++        # Split only the queries so each token can attend to the entire video.
++        k, v = k.contiguous(), v.contiguous()
++        return torch.cat(
++            [flash_attn_func(chunk.contiguous(), k, v) for chunk in q.split(4096, dim=1)],
++            dim=1,
+@@ -61,2 +61,0 @@
+-        return x
+-
+--- a/stepvideo/text_encoder/flashattention.py
++++ b/stepvideo/text_encoder/flashattention.py
+@@ -15,4 +15,5 @@
+-def flash_attn_func(q, k, v, dropout_p=0.0, softmax_scale=None, causal=True,
+-                    return_attn_probs=False, tp_group_rank=0, tp_group_size=1):
+-    softmax_scale = q.size(-1) ** (-0.5) if softmax_scale is None else softmax_scale
+-    return torch.ops.Optimus.fwd(q, k, v, None, dropout_p, softmax_scale, causal, return_attn_probs, None, tp_group_rank, tp_group_size)[0]
++def flash_attn_func(q, k, v, dropout_p):
++    return torch.nn.functional.scaled_dot_product_attention(
++        q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2),
++        dropout_p=dropout_p, is_causal=True, scale=q.size(-1) ** -0.5,
++    ).transpose(1, 2)
+@@ -32 +33 @@
+-            output = flash_attn_func(q, k, v, dropout_p=self.dropout_p)
++            output = flash_attn_func(q, k, v, dropout_p=self.dropout_p if self.training else 0.0)
+--- a/deps/xfuser/core/distributed/group_coordinator.py
++++ b/deps/xfuser/core/distributed/group_coordinator.py
+@@ -6,0 +7 @@
++from datetime import timedelta
+@@ -111,0 +113 @@
++        self.large_reductions = 0
+@@ -208 +210 @@
+-        else:
++        if input_.numel() <= 2**25 or self.world_size != torch.distributed.get_world_size():
+@@ -209,0 +212,17 @@
++            return input_
++
++        # The four tensor-parallel ranks span WORLD. Bound each MCCL transfer.
++        flat = input_.contiguous().view(-1)
++        warmup = self.large_reductions < 3
++        if warmup:
++            torch.cuda.synchronize()
++            torch.distributed.monitored_barrier(
++                group=self.cpu_group, timeout=timedelta(minutes=3), wait_all_ranks=True
++            )
++        for chunk in flat.split(2**25):
++            torch.distributed.all_reduce(chunk, op=op)
++        if not input_.is_contiguous():
++            input_.copy_(flat.view_as(input_))
++        if warmup:
++            torch.cuda.synchronize()
++            self.large_reductions += 1
+--- a/deps/xfuser/envs.py
++++ b/deps/xfuser/envs.py
+@@ -68,0 +69,2 @@
++        if not torch.cuda.is_available():
++            return False
+@@ -89,16 +91 @@
+-        try:
+-            from yunchang import (
+-                set_seq_parallel_pg,
+-                ring_flash_attn_func,
+-                UlyssesAttention,
+-                LongContextAttention,
+-                LongContextAttentionQKVPacked,
+-            )
+-
+-            return True
+-        except ImportError:
+-            logger.warning(
+-                f'Ring Flash Attention library "yunchang" not found, '
+-                f"using pytorch attention implementation"
+-            )
+-            return False
++        return False

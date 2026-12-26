@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 from statistics import mean
 from zipfile import ZipFile
@@ -27,7 +28,7 @@ def prepare(work_dir, fixtures):
 
     from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
 
-    cache = Path.home() / ".cache/torch/gso"
+    cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     download = gdown.cached_download(
         GSO_URL,

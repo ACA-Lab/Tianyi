@@ -32,7 +32,7 @@ def video_path(work_dir, sample):
     return work_dir / "videos" / f"{sample['id']}.mp4"
 
 
-def prepare(work_dir, cases):
+def prepare(work_dir, cases, initial_noise_dir=None):
     (work_dir / "audio").mkdir(parents=True, exist_ok=True)
     with (work_dir / "requests.jsonl").open("w") as requests:
         for sample in cases:
@@ -55,17 +55,19 @@ def prepare(work_dir, cases):
                 if sha256(data).hexdigest() != sample["sha256"]:
                     raise ValueError(f"Unexpected audio content for {sample['row']}")
                 audio.write_bytes(data)
-            requests.write(
-                json.dumps(
-                    {
-                        "audio": str(audio),
-                        "output": str(video_path(work_dir, sample)),
-                        "prompt": PROMPT + sample["transcript"],
-                        "seed": sample["seed"],
-                    }
+            request = {
+                "audio": str(audio),
+                "output": str(video_path(work_dir, sample)),
+                "prompt": PROMPT + sample["transcript"],
+                "seed": sample["seed"],
+            }
+            if initial_noise_dir is not None:
+                from evaluation.mocha_vctk_syncnet._a100_noise import verified_noise
+
+                request["initial_noise"] = str(
+                    verified_noise(initial_noise_dir, sample)
                 )
-                + "\n"
-            )
+            requests.write(json.dumps(request) + "\n")
 
 
 def score(work_dir, cases):
@@ -125,10 +127,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", required=True, type=Path)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--initial-noise-dir", type=Path)
     args = parser.parse_args()
     cases = json.loads(Path(__file__).with_name("cases.json").read_text())
     if args.prepare:
-        prepare(args.work_dir.resolve(), cases)
+        prepare(args.work_dir.resolve(), cases, args.initial_noise_dir)
     else:
         score(args.work_dir, cases)
 

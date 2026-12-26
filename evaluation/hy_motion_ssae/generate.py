@@ -28,7 +28,7 @@ def examples():
     return rows
 
 
-def main():
+def main(*, load_pipeline=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     output = parser.parse_args().output_dir
@@ -36,7 +36,7 @@ def main():
     (output / "examples.json").write_text(
         json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
     )
-    pipeline = load_model()
+    pipeline = load_pipeline()
     for row in rows:
         generate(pipeline, row["prompt"], 42, output / "motions", row["idx"])
 

@@ -12,7 +12,6 @@ from dalle_mini import DalleBart, DalleBartProcessor
 from flax.jax_utils import replicate
 from flax.training.common_utils import shard_prng_key
 from huggingface_hub import snapshot_download
-from modeling_flax_vqgan import VQModel
 from PIL import Image
 from transformers import GenerationConfig
 from transformers.generation.flax_logits_process import FlaxLogitsProcessorList
@@ -70,6 +69,8 @@ def install_generation_api(use_checkpoint_defaults):
 
 
 def load_pipeline(config, *, use_checkpoint_defaults):
+    from modeling_flax_vqgan import VQModel
+
     install_generation_api(use_checkpoint_defaults)
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     decoder_path = snapshot_download(**DECODER)

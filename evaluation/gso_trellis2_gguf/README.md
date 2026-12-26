@@ -6,3 +6,14 @@ This evaluation uses the first registered Google Scanned Objects (2022) fixture 
 bash scripts/run_a100.sh a100-cu124-trellis-cpp \
   python -m evaluation.gso_trellis2_gguf.evaluate
 ```
+
+## MetaX C500
+
+Use the [shared C500 image](../../tianyi/platforms/MUXI_C500/trellis2_gguf_q4/)
+and set `MUXI_RENDER_DEVICE` to the assigned render node. The evaluator
+downloads the same tableware rendering and scan, reconstructs the mesh
+and writes `metrics.json` under `outputs/trellis2_gguf_q4/gso1/`.
+
+```sh
+python3 -m evaluation.gso_trellis2_gguf.evaluate_MUXIC500
+```

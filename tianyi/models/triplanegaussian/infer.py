@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import random
 from pathlib import Path
 
@@ -88,6 +89,7 @@ def reconstruct(samples):
     config = json.loads(CONFIG.read_text())
     torch.set_num_threads(4)
     cache = Path(torch.hub.get_dir()).parent / "triplanegaussian"
+    os.environ.setdefault("U2NET_HOME", str(cache / "u2net"))
     predictor = sam_init(pooch.retrieve(**config["sam"], path=cache), 0)
     rgba_paths = []
     for image, output, seed in samples:

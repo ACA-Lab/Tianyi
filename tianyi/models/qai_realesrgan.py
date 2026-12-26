@@ -7,13 +7,11 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
 import numpy as np
-import onnxruntime as ort
 import torch
 from PIL import Image
 
 
-def load(config_file):
-    config = json.loads(config_file.read_text())
+def download_model(config):
     root = Path(torch.hub.get_dir()) / "checkpoints" / "qaihub" / config["release"]
     root.mkdir(parents=True, exist_ok=True)
     model = root / config["onnx"]
@@ -28,9 +26,17 @@ def load(config_file):
                 with NamedTemporaryFile(dir=root, delete=False) as file:
                     file.write(source.read(f"{archive.stem}/{path.name}"))
                 os.replace(file.name, path)
+    return model
 
+
+def load(config_file):
+    import onnxruntime as ort
+
+    config = json.loads(config_file.read_text())
+    model = download_model(config)
+    cuda = {"use_tf32": int(config["use_tf32"])} if "use_tf32" in config else {}
     session = ort.InferenceSession(
-        str(model), providers=["CUDAExecutionProvider", "CPUExecutionProvider"]
+        str(model), providers=[("CUDAExecutionProvider", cuda), "CPUExecutionProvider"]
     )
     if session.get_providers()[0] != "CUDAExecutionProvider":
         raise RuntimeError(
@@ -39,10 +45,18 @@ def load(config_file):
     return session
 
 
-def upscale(session, image):
+def model_input(image):
     if image.size != (128, 128):
         raise ValueError("The Qualcomm ONNX export expects a 128 × 128 input")
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
-    pred = session.run(["upscaled_image"], {"image": rgb.transpose(2, 0, 1)[None]})[0]
+    return rgb.transpose(2, 0, 1)[None]
+
+
+def output_image(pred):
     pixels = (pred[0].transpose(1, 2, 0).clip(0, 1) * 255).round().astype(np.uint8)
     return Image.fromarray(pixels)
+
+
+def upscale(session, image):
+    pred = session.run(["upscaled_image"], {"image": model_input(image)})[0]
+    return output_image(pred)

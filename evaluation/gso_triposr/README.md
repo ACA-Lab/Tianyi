@@ -7,3 +7,11 @@ The score covers the 44 reference transformations verified in the archived run. 
 ```sh
 bash scripts/run_a100.sh a100-cu124-triposr python -m evaluation.gso_triposr.evaluate
 ```
+
+For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
+
+```sh
+python3 evaluation/gso_triposr/evaluate_MUXIC500.py --model triposr
+```
+
+The archived C500 mean squared Chamfer distance was **0.007003330112481448** over the same 44 registered references.

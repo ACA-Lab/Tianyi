@@ -5,7 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from basicsr.archs.dat_arch import DAT
 from huggingface_hub import hf_hub_download
 from PIL import Image
 from safetensors.torch import load_file
@@ -13,8 +12,14 @@ from safetensors.torch import load_file
 from tianyi.models.sr_cli import main
 
 
-def load_model():
+def download_model():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
+    return hf_hub_download(**config["checkpoint"])
+
+
+def load_model():
+    from basicsr.archs.dat_arch import DAT
+
     net = DAT(
         upscale=4,
         img_size=64,
@@ -27,7 +32,7 @@ def load_model():
         expansion_factor=4,
         resi_connection="1conv",
     )
-    net.load_state_dict(load_file(hf_hub_download(**config["checkpoint"])))
+    net.load_state_dict(load_file(download_model()))
     return net.cuda().eval()
 
 

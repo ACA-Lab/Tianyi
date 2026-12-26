@@ -29,6 +29,7 @@ def write_video(frames, output, fps):
         codec="libx264",
         quality=8,
         macro_block_size=None,
+        format="FFMPEG",
     ) as writer:
         for frame in frames:
             if isinstance(frame, Image.Image):

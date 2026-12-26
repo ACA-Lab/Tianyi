@@ -1,0 +1,57 @@
+--- a/generate_multitalk.py
++++ b/generate_multitalk.py
+@@ -254 +254,3 @@
+-    audio_encoder = Wav2Vec2Model.from_pretrained(wav2vec, local_files_only=True).to(device)
++    audio_encoder = Wav2Vec2Model.from_pretrained(
++        wav2vec, local_files_only=True, attn_implementation="eager"
++    ).to(device)
+@@ -312 +314,3 @@
+-        embeddings = audio_encoder(audio_feature, seq_len=int(video_length), output_hidden_states=True)
++        embeddings = audio_encoder(
++            audio_feature, seq_len=int(video_length), output_hidden_states=True, output_attentions=True
++        )
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -6,6 +6,8 @@
+-from xfuser.core.distributed import (
+-    get_sequence_parallel_rank,
+-    get_sequence_parallel_world_size,
+-    get_sp_group,
+-)
+-import xformers.ops
++from torch.nn.functional import scaled_dot_product_attention
++
++
++def audio_attention(query, key, value):
++    attention = scaled_dot_product_attention(
++        query.transpose(1, 2), key.transpose(1, 2), value.transpose(1, 2)
++    )
++    return attention.transpose(1, 2).contiguous()
+@@ -258 +260,3 @@
+-            # context parallel
++            import xformers.ops
++            from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size
++
+@@ -263,0 +268 @@
++            x = xformers.ops.memory_efficient_attention(q, encoder_k, encoder_v, attn_bias=attn_bias)
+@@ -265,2 +270 @@
+-            attn_bias = None
+-        x = xformers.ops.memory_efficient_attention(q, encoder_k, encoder_v, attn_bias=attn_bias, op=None,)
++            x = audio_attention(q, encoder_k, encoder_v)
+@@ -380 +384 @@
+-        x = xformers.ops.memory_efficient_attention(q, encoder_k, encoder_v, attn_bias=None, op=None,)
++        x = audio_attention(q, encoder_k, encoder_v)
+--- a/wan/utils/multitalk_utils.py
++++ b/wan/utils/multitalk_utils.py
+@@ -7,5 +6,0 @@
+-from xfuser.core.distributed import (
+-    get_sequence_parallel_rank,
+-    get_sequence_parallel_world_size,
+-    get_sp_group,
+-)
+@@ -79 +74 @@
+-@torch.compile
++@torch.compile(backend="eager")
+@@ -129,0 +125,2 @@
++        from xfuser.core.distributed import get_sp_group
++

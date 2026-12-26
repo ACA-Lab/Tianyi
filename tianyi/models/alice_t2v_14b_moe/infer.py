@@ -42,9 +42,13 @@ def load_pipeline(config):
     )
 
 
-if __name__ == "__main__":
+def main():
     run_cli(
         load_pipeline,
         Path(__file__).with_name("config.json"),
         save_video=export_to_video,
     )
+
+
+if __name__ == "__main__":
+    main()

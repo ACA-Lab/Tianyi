@@ -1,0 +1,22 @@
+--- a/videox_fun/models/cogvideox_transformer3d.py
++++ b/videox_fun/models/cogvideox_transformer3d.py
+@@ -739,7 +739,8 @@
+                         _state_dict = load_file(_model_file_safetensors)
+                         for key in _state_dict:
+                             state_dict[key] = _state_dict[key]
+-                model._convert_deprecated_attention_blocks(state_dict)
++                if hasattr(model, "_convert_deprecated_attention_blocks"):
++                    model._convert_deprecated_attention_blocks(state_dict)
+                 # move the params from meta device to cpu
+                 missing_keys = set(model.state_dict().keys()) - set(state_dict.keys())
+                 if len(missing_keys) > 0:
+--- a/inference/cogvideox_fun/predict_v2v.py
++++ b/inference/cogvideox_fun/predict_v2v.py
+@@ -248,6 +248,7 @@
+         video_path = os.path.join(config.experiment.save_path, prefix + ".mp4")
+         save_videos_grid(sample, video_path, fps=config.data.fps)
+         save_inout_row(input_video, input_video_mask, sample, video_path[:-4] + "_tuple.mp4", fps=config.data.fps)
++    return sample
+
+
+ def main(_):

@@ -14,7 +14,7 @@ URL = (
 )
 
 
-def detect(images, results):
+def detect(images, results, *, options=()):
     checkpoint = Path(get_dir()) / "checkpoints" / f"{MODEL}.pth"
     if not checkpoint.exists():
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
@@ -31,6 +31,7 @@ def detect(images, results):
             config,
             "--model-path",
             checkpoint.parent,
+            *options,
         ],
         check=True,
     )

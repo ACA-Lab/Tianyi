@@ -34,14 +34,14 @@ def generate(latents, batch_size):
     return np.concatenate(atoms).astype(np.int8), np.concatenate(bonds).astype(np.int8)
 
 
-def main():
+def main(generate_graphs=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--latents", type=Path, required=True, help="NumPy .npy file")
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    atom_ids, bond_ids = generate(np.load(args.latents), args.batch_size)
+    atom_ids, bond_ids = generate_graphs(np.load(args.latents), args.batch_size)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, atom_ids=atom_ids, bond_ids=bond_ids)
 

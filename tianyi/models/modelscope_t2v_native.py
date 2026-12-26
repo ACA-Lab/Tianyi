@@ -6,8 +6,10 @@ import torch
 from modelscope.pipelines import pipeline
 
 
-def generate_videos(root, requests):
+def generate_videos(root, requests, *, configure=None):
     pipe = pipeline("text-to-video-synthesis", root)
+    if configure is not None:
+        configure(pipe)
     for row in requests:
         output = Path(row["output"])
         output.parent.mkdir(parents=True, exist_ok=True)

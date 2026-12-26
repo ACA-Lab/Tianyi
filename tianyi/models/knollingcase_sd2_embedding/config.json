@@ -26,6 +26,17 @@
   },
   "base_weight_format": "safetensors",
   "variant": "fp16",
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "clip_sample": false,
+    "set_alpha_to_one": false,
+    "steps_offset": 1,
+    "prediction_type": "v_prediction"
+  },
   "sampling": {
     "generator_device": "cpu",
     "width": 512,

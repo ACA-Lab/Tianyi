@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "repo_id": "jkgirl/7thHeaven_Izumi_abyssdiff",
+      "filename": "7thheaven_izumi_abyssdiff.ckpt",
+      "folder": "checkpoints",
+      "revision": "082f181d241b544ba9c35d80d573dbd107586f5e"
+    },
+    {
+      "repo_id": "stabilityai/sd-vae-ft-mse-original",
+      "filename": "vae-ft-mse-840000-ema-pruned.safetensors",
+      "folder": "vae",
+      "revision": "629b3ad3030ce36e15e70c5db7d91df0d60c627f"
+    }
+  ],
+  "server_args": [
+    "--highvram",
+    "--disable-async-offload",
+    "--fp16-unet",
+    "--fp16-text-enc",
+    "--fp32-vae",
+    "--use-pytorch-cross-attention",
+    "--disable-all-custom-nodes"
+  ]
+}

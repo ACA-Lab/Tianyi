@@ -13,7 +13,7 @@ from tianyi.models.image_to_image import run_cli
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, load_adapter=None):
     torch.set_num_threads(4)
     base = snapshot_download(
         **config["base"],
@@ -30,7 +30,10 @@ def load_pipeline(config):
         base, torch_dtype=torch.bfloat16, local_files_only=True
     )
     adapter = Path(hf_hub_download(**config["adapter"]))
-    pipe.load_lora_weights(str(adapter), weight_name=adapter.name)
+    if load_adapter is None:
+        pipe.load_lora_weights(str(adapter), weight_name=adapter.name)
+    else:
+        load_adapter(pipe, adapter)
     return pipe.to("cuda:0")
 
 

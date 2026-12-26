@@ -19,7 +19,7 @@
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 7.5,
-    "eta": 0
+    "eta": 0.0
   },
   "scheduler": {
     "num_train_timesteps": 1000,

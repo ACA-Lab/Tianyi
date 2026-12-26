@@ -71,7 +71,7 @@ def download_clip(sample, output):
         clip.replace(output)
 
 
-def main():
+def main(inference_module="tianyi.models.thinksound.infer", score_device="cuda:0"):
     parser = argparse.ArgumentParser(
         description="Generate and score the frozen ThinkSound VGGSound subset."
     )
@@ -113,7 +113,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.thinksound.infer",
+                inference_module,
                 "--requests",
                 str(manifest),
             ],
@@ -128,6 +128,8 @@ def main():
             str(generated),
             "--output",
             str(work_dir / "scores.json"),
+            "--device",
+            score_device,
         ],
         check=True,
     )

@@ -18,10 +18,14 @@ def load_pipeline(config):
     ).to("cuda:0")
 
 
-if __name__ == "__main__":
+def main():
     run_cli(
         load_pipeline,
         partial(edit_resized, size=(1024, 1024)),
         Path(__file__).with_name("config.json"),
         __doc__,
     )
+
+
+if __name__ == "__main__":
+    main()

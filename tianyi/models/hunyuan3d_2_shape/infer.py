@@ -7,10 +7,8 @@ from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
 from tianyi.models.hunyuan_shape import ShapeGenerator, run
 
 
-def load_model():
-    return ShapeGenerator(
-        Hunyuan3DDiTFlowMatchingPipeline, Path(__file__).with_name("config.json")
-    )
+def load_model(pipeline_type=Hunyuan3DDiTFlowMatchingPipeline):
+    return ShapeGenerator(pipeline_type, Path(__file__).with_name("config.json"))
 
 
 if __name__ == "__main__":

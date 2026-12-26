@@ -30,6 +30,13 @@ bash tianyi/models/quantstack_qwen_image_q6_k/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
+On a MetaX C500 host, [build the image and select a GPU](tianyi/platforms/MUXI_C500/README.md#setup). Run the same example with the [C500 launcher](tianyi/platforms/MUXI_C500/quantstack_qwen_image_q6_k/README.md).
+
+```bash
+bash tianyi/platforms/MUXI_C500/quantstack_qwen_image_q6_k/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+```
+
 <img src="docs/examples/bench.jpg" width="280" alt="Qwen-Image example of a wooden bench in a park">
 
 ### Image editing
@@ -90,6 +97,12 @@ python3 evaluation/geneval/evaluate.py --model quantstack_qwen_image_q6_k
 
 To rescore the existing images in that directory, add `--score-only`. The [ImgEdit](evaluation/imgedit/README.md), [VBench I2V](evaluation/vbench_i2v/README.md), and [CO3D pose](evaluation/co3d_pose/README.md) guides show how to evaluate the other examples above.
 
+On MetaX C500, evaluate the same 100 prompts with the [C500 GenEval runner](evaluation/geneval/README.md#metax-c500).
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_q6_k
+```
+
 <a name="supported-model-ecosystem"></a>
 
 ## 🧩 Supported Model Ecosystem
@@ -131,7 +144,7 @@ The [A100 catalog](docs/a100/model-catalog.csv) links each archived result to th
 | Platform | Setup and model examples |
 | --- | --- |
 | NVIDIA A100 | [Docker images](dockerfiles/README.md) · [Runtime inventory](docs/a100/models.csv) |
-| MetaX C500 | [MUXI_C500 branch](https://github.com/ACA-Lab/Tianyi/tree/MUXI_C500) |
+| MetaX C500 | [Setup and model launchers](tianyi/platforms/MUXI_C500/README.md) |
 | Cambricon MLU590 | [MLU_590 branch](https://github.com/ACA-Lab/Tianyi/tree/MLU_590) |
 
 ## Contributing

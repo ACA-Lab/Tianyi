@@ -1,0 +1,23 @@
+--- a/granitewxc/models/model.py
++++ b/granitewxc/models/model.py
+@@ -18,3 +18,3 @@
+     # Input and target scalers
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++    device = torch.device('cpu')
+
+--- a/prithvi/PrithviWxC/model.py
++++ b/prithvi/PrithviWxC/model.py
+@@ -186,5 +186,10 @@
+                 # x [B, H, S, C//H]
+-                x = F.scaled_dot_product_attention(
+-                    q, k, v, dropout_p=self.dropout
+-                )
++                try:
++                    x = F.scaled_dot_product_attention(q, k, v, dropout_p=self.dropout)
++                except RuntimeError as exc:
++                    if "No available kernel" not in str(exc):
++                        raise
++                    # ECCC uses unmasked attention with zero dropout.
++                    scores = torch.matmul(q, k.transpose(-2, -1)) * (q.size(-1) ** -0.5)
++                    x = torch.matmul(torch.softmax(scores, dim=-1), v)
+         else:

@@ -26,7 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/gso_spar3d"))
     output = parser.parse_args().output_dir
-    image, reference, transform = prepare(output / "input")
+    image, reference, transform = prepare(output / "input", with_alpha=True)
     transformed = output / "reference.obj"
     transform_reference(reference, transformed, transform)
     generated = output / "mesh.glb"

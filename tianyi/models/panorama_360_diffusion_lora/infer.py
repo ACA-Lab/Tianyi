@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import torch
-from diffusers import PNDMScheduler, StableDiffusionPipeline
+from diffusers import StableDiffusionPipeline
 from huggingface_hub import hf_hub_download
 
 from tianyi.models.text_to_image import run_cli
@@ -24,7 +24,6 @@ def load_pipeline(config):
         local_files_only=True,
         safety_checker=None,
         feature_extractor=None,
-        scheduler=PNDMScheduler.from_config(config["scheduler"]),
     ).to("cuda:0")
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipe.load_lora_weights(adapter.parent, weight_name=adapter.name)

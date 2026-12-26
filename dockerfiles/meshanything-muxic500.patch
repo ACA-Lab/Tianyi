@@ -1,0 +1,6 @@
+--- a/mesh_to_pc.py
++++ b/mesh_to_pc.py
+@@ -1 +0,0 @@
+-import mesh2sdf.core
+@@ -24,0 +24 @@
++    import mesh2sdf.core

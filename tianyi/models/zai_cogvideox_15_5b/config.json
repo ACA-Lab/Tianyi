@@ -36,5 +36,7 @@
     "width": 1360
   },
   "generator_device": "cuda:0",
-  "fps": 8
+  "fps": 8,
+  "vbench_decoded_frames": 81,
+  "vbench_score_device": "cpu"
 }

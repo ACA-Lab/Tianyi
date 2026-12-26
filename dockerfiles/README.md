@@ -14,3 +14,7 @@ docker login ghcr.io
 On Linux, set `TIANYI_DOCKER_NETWORK=host` for a run that needs to reach a proxy bound to the host's loopback address.
 
 [Publish A100 image](../.github/workflows/publish-a100.yml) · [Model entry points](../README.md) · [A100 runtime inventory](../docs/a100/runtime-profiles.csv)
+
+## MetaX C500
+
+Follow the [C500 setup](../tianyi/platforms/MUXI_C500/README.md#setup) to build the [shared image](Dockerfile_MUXIC500) and select a GPU. [Isotropic3D](../tianyi/platforms/MUXI_C500/isotropic3d/README.md#inference) uses a separate image.

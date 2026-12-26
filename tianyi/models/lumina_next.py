@@ -20,7 +20,7 @@ def download(config):
     )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, configure=None, sample=inference):
     checkpoint = download(config["checkpoint"])
     encoder = download(config["text_encoder"])
     vae_path = download(config["vae"])
@@ -34,6 +34,8 @@ def load_pipeline(config):
         )
     for component in (vae, transformer, text_encoder):
         component.eval()
+    if configure is not None:
+        configure(vae, transformer)
     settings_path = Path(utils.__file__).parents[1] / "configs/infer/settings.yaml"
     settings = yaml.safe_load(settings_path.read_text())[0]
     settings["models"] = vars(args)
@@ -52,7 +54,7 @@ def load_pipeline(config):
                 "seed": generator.initial_seed(),
             },
         }
-        output = inference(
+        output = sample(
             prompt, torch.bfloat16, run, vae, transformer, text_encoder, tokenizer
         )
         if output is None:

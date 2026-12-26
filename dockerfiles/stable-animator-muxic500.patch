@@ -1,0 +1,20 @@
+--- a/animation/modules/attention_processor.py
++++ b/animation/modules/attention_processor.py
+@@ -10,2 +9,0 @@
+-else:
+-    print(1/0)
+@@ -96,2 +94,7 @@
+-            attention_probs = attn.get_attention_scores(query, key, attention_mask)
+-            hidden_states = torch.bmm(attention_probs, value)
++            def split_heads(x):
++                return x.reshape(-1, attn.heads, *x.shape[1:])
++
++            mask = None if attention_mask is None else split_heads(attention_mask)
++            hidden_states = F.scaled_dot_product_attention(
++                split_heads(query), split_heads(key), split_heads(value), attn_mask=mask
++            ).reshape_as(query)
+--- a/animation/modules/attention_processor_normalized.py
++++ b/animation/modules/attention_processor_normalized.py
+@@ -11,2 +10,0 @@
+-else:
+-    print(1 / 0)

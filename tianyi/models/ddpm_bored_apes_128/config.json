@@ -8,7 +8,7 @@
   "evaluation": {
     "benchmark": "mayc",
     "profile": "a100-cu124-py310",
-    "device": "cuda",
+    "device": "cpu",
     "batch_size": 16,
     "kid_seed": 42
   }

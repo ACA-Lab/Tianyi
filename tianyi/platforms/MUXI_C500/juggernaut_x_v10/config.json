@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "RunDiffusion/Juggernaut-X-v10",
+    "revision": "35e4f3ccbe745c3e1221715d04a452aaa1ee5761",
+    "filename": "Juggernaut-X-RunDiffusion-NSFW.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "DPMSolverMultistepScheduler",
+    "settings": {
+      "algorithm_type": "dpmsolver++",
+      "solver_order": 2,
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 832,
+    "height": 1216,
+    "num_inference_steps": 35,
+    "guidance_scale": 5.0
+  }
+}

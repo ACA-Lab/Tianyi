@@ -14,3 +14,15 @@ It writes symmetric Chamfer-L1 to `outputs/gso_spar3d/metrics.json`. Lower is be
 
 One A100 run with the mask scored **0.04030443**. Point cloud generation uses
 no fixed seed, so repeated runs can give different meshes and scores.
+
+## MetaX C500
+
+Follow the [model access instructions](../../tianyi/platforms/MUXI_C500/stable_point_aware_3d/).
+Run the same masked view and scan through the C500 evaluator.
+
+```sh
+python3 -m evaluation.gso_spar3d.evaluate_MUXIC500
+```
+
+The evaluator writes the mesh, point cloud and `metrics.json` under
+`outputs/gso_spar3d/`.

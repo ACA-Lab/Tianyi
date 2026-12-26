@@ -1,0 +1,117 @@
+--- a/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/fused_act.py
++++ b/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/fused_act.py
+@@ -0,0 +1 @@
++from torch.nn import functional as F
+@@ -9,7 +9,0 @@
+-fused = load(
+-    'fused',
+-    sources=[
+-        os.path.join(module_path, 'fused_bias_act.cpp'),
+-        os.path.join(module_path, 'fused_bias_act_kernel.cu'),
+-    ],
+-)
+@@ -85 +79,2 @@
+-    return FusedLeakyReLUFunction.apply(input, bias, negative_slope, scale)
++    rest_dim = [1] * (input.ndim - bias.ndim - 1)
++    return F.leaky_relu(input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=negative_slope) * scale
+--- a/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/upfirdn2d.py
++++ b/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/upfirdn2d.py
+@@ -0,0 +1 @@
++from torch.nn import functional as F
+@@ -9,7 +9,0 @@
+-upfirdn2d_op = load(
+-    'upfirdn2d',
+-    sources=[
+-        os.path.join(module_path, 'upfirdn2d.cpp'),
+-        os.path.join(module_path, 'upfirdn2d_kernel.cu'),
+-    ],
+-)
+@@ -144,5 +138 @@
+-    out = UpFirDn2d.apply(
+-        input, kernel, (up, up), (down, down), (pad[0], pad[1], pad[0], pad[1])
+-    )
+-
+-    return out
++    return upfirdn2d_native(input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1])
+--- a/models/encoder4editing/models/stylegan2/op/fused_act.py
++++ b/models/encoder4editing/models/stylegan2/op/fused_act.py
+@@ -0,0 +1 @@
++from torch.nn import functional as F
+@@ -9,7 +9,0 @@
+-fused = load(
+-    'fused',
+-    sources=[
+-        os.path.join(module_path, 'fused_bias_act.cpp'),
+-        os.path.join(module_path, 'fused_bias_act_kernel.cu'),
+-    ],
+-)
+@@ -85 +79,2 @@
+-    return FusedLeakyReLUFunction.apply(input, bias, negative_slope, scale)
++    rest_dim = [1] * (input.ndim - bias.ndim - 1)
++    return F.leaky_relu(input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=negative_slope) * scale
+--- a/models/encoder4editing/models/stylegan2/op/upfirdn2d.py
++++ b/models/encoder4editing/models/stylegan2/op/upfirdn2d.py
+@@ -0,0 +1 @@
++from torch.nn import functional as F
+@@ -8,7 +8,0 @@
+-upfirdn2d_op = load(
+-    'upfirdn2d',
+-    sources=[
+-        os.path.join(module_path, 'upfirdn2d.cpp'),
+-        os.path.join(module_path, 'upfirdn2d_kernel.cu'),
+-    ],
+-)
+@@ -143,5 +137 @@
+-    out = UpFirDn2d.apply(
+-        input, kernel, (up, up), (down, down), (pad[0], pad[1], pad[0], pad[1])
+-    )
+-
+-    return out
++    return upfirdn2d_native(input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1])
+--- a/models/stylegan2/op/fused_act.py
++++ b/models/stylegan2/op/fused_act.py
+@@ -10,7 +9,0 @@
+-fused = load(
+-    "fused",
+-    sources=[
+-        os.path.join(module_path, "fused_bias_act.cpp"),
+-        os.path.join(module_path, "fused_bias_act_kernel.cu"),
+-    ],
+-)
+@@ -86,11 +79,2 @@
+-    if input.device.type == "cpu":
+-        rest_dim = [1] * (input.ndim - bias.ndim - 1)
+-        return (
+-            F.leaky_relu(
+-                input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=0.2
+-            )
+-            * scale
+-        )
+-
+-    else:
+-        return FusedLeakyReLUFunction.apply(input, bias, negative_slope, scale)
++    rest_dim = [1] * (input.ndim - bias.ndim - 1)
++    return F.leaky_relu(input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=negative_slope) * scale
+--- a/models/stylegan2/op/upfirdn2d.py
++++ b/models/stylegan2/op/upfirdn2d.py
+@@ -10,7 +9,0 @@
+-upfirdn2d_op = load(
+-    "upfirdn2d",
+-    sources=[
+-        os.path.join(module_path, "upfirdn2d.cpp"),
+-        os.path.join(module_path, "upfirdn2d_kernel.cu"),
+-    ],
+-)
+@@ -146,11 +139 @@
+-    if input.device.type == "cpu":
+-        out = upfirdn2d_native(
+-            input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1]
+-        )
+-
+-    else:
+-        out = UpFirDn2d.apply(
+-            input, kernel, (up, up), (down, down), (pad[0], pad[1], pad[0], pad[1])
+-        )
+-
+-    return out
++    return upfirdn2d_native(input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1])

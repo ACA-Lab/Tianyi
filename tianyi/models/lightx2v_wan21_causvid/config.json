@@ -13,5 +13,8 @@
       "google/umt5-xxl/tokenizer_config.json"
     ]
   },
+  "vbench_decoded_frames": 225,
+  "vbench_background_frame_batch": 1,
+  "vbench_metric": "vbench_macro_mean_16",
   "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留"
 }

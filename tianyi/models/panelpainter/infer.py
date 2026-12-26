@@ -4,7 +4,8 @@ from pathlib import Path
 
 from tianyi.models.comfy_video import run_image_workflow
 
-if __name__ == "__main__":
+
+def main(*, server_args=None):
     run_image_workflow(
         Path(__file__).resolve().parent,
         __doc__,
@@ -14,4 +15,9 @@ if __name__ == "__main__":
         seed_nodes=("7",),
         seed_field="seed",
         save_node="36",
+        server_args=server_args,
     )
+
+
+if __name__ == "__main__":
+    main()

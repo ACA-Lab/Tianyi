@@ -1,0 +1,149 @@
+--- a/flash_talk/infinite_talk/modules/multitalk_attention.py
++++ b/flash_talk/infinite_talk/modules/multitalk_attention.py
+@@ -3,11 +3,13 @@
+ import torch.nn as nn
+ from einops import rearrange
+-from xfuser.core.distributed import (
+-    get_sequence_parallel_rank,
+-    get_sequence_parallel_world_size,
+-)
+-import xformers.ops
++from torch.nn.functional import scaled_dot_product_attention
+ 
+ from ..utils.multitalk_utils import RotaryPositionalEmbedding1D, normalize_and_scale, split_token_counts_and_frame_ids
++
++def audio_attention(query, key, value):
++    return scaled_dot_product_attention(
++        query.transpose(1, 2), key.transpose(1, 2), value.transpose(1, 2)
++    ).transpose(1, 2)
++
+ 
+ class SingleStreamAttention(nn.Module):
+@@ -77,4 +79,10 @@
+     
+         if enable_sp:
++            import xformers.ops
++            from xfuser.core.distributed import (
++                get_sequence_parallel_rank,
++                get_sequence_parallel_world_size,
++            )
++
+             assert kv_seq is not None, f"kv_seq should not be None."
+             # context parallel
+@@ -84,8 +92,9 @@
+                 visual_seqlen, _ = split_token_counts_and_frame_ids(N_t, N_h * N_w, sp_size, sp_rank)
+             attn_bias = xformers.ops.fmha.attn_bias.BlockDiagonalMask.from_seqlens(visual_seqlen, kv_seq)
++            x = xformers.ops.memory_efficient_attention(
++                q, encoder_k, encoder_v, attn_bias=attn_bias
++            )
+         else:
+-            attn_bias = None
+-
+-        x = xformers.ops.memory_efficient_attention(q, encoder_k, encoder_v, attn_bias=attn_bias, op=None,)
++            x = audio_attention(q, encoder_k, encoder_v)
+         x = rearrange(x, "B M H K -> B H M K") 
+ 
+@@ -201,5 +210,5 @@
+         encoder_k = rearrange(encoder_k, "B H M K -> B M H K")
+         encoder_v = rearrange(encoder_v, "B H M K -> B M H K")
+-        x = xformers.ops.memory_efficient_attention(q, encoder_k, encoder_v, attn_bias=None, op=None,)
++        x = audio_attention(q, encoder_k, encoder_v)
+         x = rearrange(x, "B M H K -> B H M K")
+ 
+--- a/flash_talk/infinite_talk/utils/multitalk_utils.py
++++ b/flash_talk/infinite_talk/utils/multitalk_utils.py
+@@ -5,5 +5,4 @@
+ import torch.nn as nn
+ 
+-from xfuser.core.distributed import get_sp_group
+ 
+ from einops import rearrange, repeat
+@@ -127,4 +126,6 @@
+     N_t, N_h, N_w = shape
+     if enable_sp:
++        from xfuser.core.distributed import get_sp_group
++
+         ref_k = get_sp_group().all_gather(ref_k, dim=1)
+     
+--- a/flash_talk/src/pipeline/flash_talk_pipeline.py
++++ b/flash_talk/src/pipeline/flash_talk_pipeline.py
+@@ -76,4 +76,5 @@
+         self.use_usp = use_usp and dist.is_initialized()
+         self.param_dtype = config.param_dtype
++        self.initial_noise = None
+         self.cpu_offload = cpu_offload and not self.use_usp
+ 
+@@ -271,4 +272,12 @@
+         return audio_emb
+ 
++    def sample_noise(self, shape, dtype):
++        if self.initial_noise is None:
++            return torch.randn(shape, dtype=dtype, device=self.device, generator=self.generator)
++        noise = next(self.initial_noise)
++        if noise.shape != tuple(shape) or noise.dtype != dtype:
++            raise ValueError(f"Expected {dtype} noise with shape {tuple(shape)}")
++        return noise.to(self.device)
++
+     @torch.no_grad()
+     def generate(self, audio_embedding):
+@@ -283,11 +292,6 @@
+ 
+             # sample videos
+-            latent = torch.randn(
+-                16, (self.frame_num - 1) // 4 + 1,
+-                self.lat_h,
+-                self.lat_w,
+-                dtype=self.param_dtype,
+-                device=self.device,
+-                generator=self.generator)
++            shape = (16, (self.frame_num - 1) // 4 + 1, self.lat_h, self.lat_w)
++            latent = self.sample_noise(shape, self.param_dtype)
+ 
+             latent[:, :self.latent_motion_frames.shape[1]] = self.latent_motion_frames
+@@ -316,5 +320,5 @@
+                 x_0 = latent + noise_pred * t_i
+ 
+-                latent = (1 - t_i_1) * x_0 + t_i_1 * torch.randn(x_0.size(), dtype=x_0.dtype, device=self.device, generator=self.generator)
++                latent = (1 - t_i_1) * x_0 + t_i_1 * self.sample_noise(x_0.shape, x_0.dtype)
+ 
+                 latent[:, :self.latent_motion_frames.shape[1]] = self.latent_motion_frames
+--- a/flash_talk/wan/modules/t5.py
++++ b/flash_talk/wan/modules/t5.py
+@@ -481,5 +481,5 @@
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=None,
+         checkpoint_path=None,
+         tokenizer_path=None,
+@@ -491,5 +491,5 @@
+         self.text_len = text_len
+         self.dtype = dtype
+-        self.device = device
++        self.device = torch.cuda.current_device() if device is None else device
+         self.checkpoint_path = checkpoint_path
+         self.tokenizer_path = tokenizer_path
+--- a/generate_video.py
++++ b/generate_video.py
+@@ -2,4 +2,5 @@
+ import argparse
+ import os
++from pathlib import Path
+ import numpy as np
+ import time
+@@ -79,5 +80,5 @@
+ 
+ def save_video(frames_list, video_path, audio_path, fps):
+-    temp_video_path = video_path.replace('res_', '')
++    temp_video_path = str(Path(video_path).with_suffix('.video.mp4'))
+     with imageio.get_writer(temp_video_path, format='mp4', mode='I',
+                             fps=fps , codec='h264', ffmpeg_params=['-bf', '0']) as writer:
+@@ -108,4 +109,8 @@
+     pipeline = get_pipeline(world_size=world_size, ckpt_dir=args.ckpt_dir, wav2vec_dir=args.wav2vec_dir, cpu_offload=args.cpu_offload)
+     get_base_data(pipeline, input_prompt=args.input_prompt, cond_image=args.cond_image, base_seed=args.base_seed)
++    replay = getattr(args, "initial_noise", None)
++    pipeline.initial_noise = (
++        iter(torch.load(replay, map_location="cpu", weights_only=True)) if replay else None
++    )
+ 
+     generated_list = []

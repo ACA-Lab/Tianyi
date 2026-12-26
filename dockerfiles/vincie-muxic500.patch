@@ -1,0 +1,36 @@
+--- a/main.py
++++ b/main.py
+@@ -10 +10,3 @@
+-from sys import argv
++from sys import argv, modules
++
++modules["flash_attn"] = None
+--- a/models/dit/normalization.py
++++ b/models/dit/normalization.py
+@@ -35,2 +35 @@
+-            # The scored A100 implementation bound FusedRMSNorm to this PyTorch class.
+-            return nn.RMSNorm(normalized_shape=dim, eps=eps, elementwise_affine=elementwise_affine)
++            return RMSNorm(dim=dim, eps=eps, elementwise_affine=elementwise_affine)
+--- a/models/dit/modulation.py
++++ b/models/dit/modulation.py
+@@ -107,0 +108,4 @@
++        if mode == "in" and branch_tag == "txt":
++            # Materialize the strided text shift before broadcasting it.
++            index = torch.zeros(1, dtype=torch.long, device=emb.device)
++            shiftA = torch.index_select(emb, -1, index).squeeze(-1)
+--- a/data/image/transforms/area_resize.py
++++ b/data/image/transforms/area_resize.py
+@@ -42,0 +43 @@
++            antialias=True,
+--- a/generate.py
++++ b/generate.py
+@@ -33,0 +34 @@
++from tianyi.platforms.MUXI_C500.vincie_3b import runtime
+@@ -78,0 +80 @@
++        runtime.configure(self.dit)
+@@ -353,0 +356,2 @@
++
++        noise.copy_(runtime.noise(seed, noise.shape))
+@@ -479 +483 @@
+-        return self.vae_encode([img_tensor])[0]
++        return runtime.encode(self, img_tensor)

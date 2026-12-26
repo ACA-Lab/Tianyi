@@ -2,6 +2,8 @@
 
 Tianyi evaluates GPU ports on frozen public benchmarks and task-specific fixtures. Start with the protocol used by the model in the [A100 model catalog](../docs/a100/model-catalog.csv), then check its source revision, selection rule and score aggregation before comparing results.
 
+For [MetaX C500](../tianyi/platforms/MUXI_C500/README.md#setup), select a model in the [C500 directory](../tianyi/platforms/MUXI_C500/) and follow its evaluation command. The dataset guides list the sample selection and scoring settings.
+
 ## Dataset and metric summaries
 
 ### GenEval100

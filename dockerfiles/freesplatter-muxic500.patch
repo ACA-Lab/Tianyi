@@ -1,0 +1,53 @@
+--- a/freesplatter/models/transformer.py
++++ b/freesplatter/models/transformer.py
+@@ -5,5 +5,4 @@
+ from inspect import isfunction
+ from einops import rearrange, repeat
+-import xformers.ops as xops
+
+
+@@ -43,8 +42,8 @@
+         v = self.to_v(context)
+
+-        q, k, v = map(lambda t: rearrange(t, 'b n (h d) -> (b h) n d', h=h), (q, k, v))
++        q, k, v = map(lambda t: rearrange(t, 'b n (h d) -> b h n d', h=h), (q, k, v))
+
+-        out = xops.memory_efficient_attention(q, k, v)
+-        out = rearrange(out, '(b h) n d -> b n (h d)', h=h)
++        out = F.scaled_dot_product_attention(q, k, v)
++        out = rearrange(out, 'b h n d -> b n (h d)')
+
+         return self.to_out(out)
+--- a/freesplatter/models/renderer/gaussian_utils.py
++++ b/freesplatter/models/renderer/gaussian_utils.py
+@@ -9,9 +9,4 @@
+ from torch import nn
+ import numpy as np
+-from diff_gaussian_rasterization import (
+-    GaussianRasterizationSettings,
+-    GaussianRasterizer,
+-)
+-from plyfile import PlyData, PlyElement
+ from scipy.spatial.transform import Rotation as R
+
+@@ -245,4 +240,5 @@
+
+     def save_ply_vis(self, path):
++        from plyfile import PlyData, PlyElement
+         os.makedirs(os.path.dirname(path), exist_ok=True)
+
+@@ -269,4 +265,5 @@
+
+     def save_ply(self, path):
++        from plyfile import PlyData, PlyElement
+         os.makedirs(os.path.dirname(path), exist_ok=True)
+
+@@ -335,4 +332,8 @@
+     Render the scene.
+     """
++    from diff_gaussian_rasterization import (
++        GaussianRasterizationSettings,
++        GaussianRasterizer,
++    )
+     screenspace_points = (
+         torch.zeros_like(

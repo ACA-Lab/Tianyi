@@ -1,5 +1,6 @@
 """Score the generated patches against the public CRC-VAL-HE-7K validation set."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -62,16 +63,19 @@ def reference_patches(archive):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    args = parser.parse_args()
     root = Path("/outputs")
     generated = sorted((root / "generated").glob("*.png"))
     if [path.name for path in generated] != [f"{i:06d}.png" for i in range(COUNT)]:
         raise ValueError(f"Expected {COUNT} numbered WSI patches")
     archive = dataset_archive(root)
 
-    model = load_inception("cuda")
-    gen = extract_features(model, generated_patches(generated), 64)
-    ref = extract_features(model, reference_patches(archive), 64)
-    kid, kid_std = polynomial_kid(gen, ref)
+    model = load_inception(args.device)
+    gen = extract_features(model, generated_patches(generated), 64, device=args.device)
+    ref = extract_features(model, reference_patches(archive), 64, device=args.device)
+    kid, kid_std = polynomial_kid(gen, ref, device=args.device)
     result = {
         "fid": frechet_distance(gen, ref),
         "kid_mean": kid,

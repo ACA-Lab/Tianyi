@@ -53,5 +53,6 @@
   },
   "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_33f",
   "vbench_decoded_frames": 33,
+  "vbench_score_device": "cpu",
   "expert_group_size": 64
 }

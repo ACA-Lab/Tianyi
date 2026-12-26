@@ -1,7 +1,11 @@
 # IDR0160 DDPM evaluation
 
 ```sh
+# NVIDIA A100
 GPU_ID=0 python3 evaluation/idr0160/evaluate.py
+
+# MetaX C500 with MUXI_RENDER_DEVICE set to the allocated render node
+python3 -m evaluation.idr0160.evaluate_MUXIC500
 ```
 
 Generate 100 images with seeds 42–141, then score them on CPU against 100 fixed fields from IDR0160 screenA. The evaluator downloads the 300 CC0 source TIFFs and crops them at native resolution. Channels 4, 2 and 1 map to RGB, with the frozen global p0.5–p99.9 stretch per channel. [Fixture](fixtures.json) · [IDR0160](https://idr.openmicroscopy.org/study/idr0160/)

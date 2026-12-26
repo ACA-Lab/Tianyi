@@ -1,0 +1,6 @@
+"""Generate an ActionMesh sequence on MetaX C500."""
+
+from tianyi.models.actionmesh.infer import main
+
+if __name__ == "__main__":
+    main()

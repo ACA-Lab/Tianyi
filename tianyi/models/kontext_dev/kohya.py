@@ -6,8 +6,10 @@ from safetensors.torch import load_file
 from tianyi.models.kontext_dev.model import load_base
 
 
-def load_kohya_pipeline(config):
+def load_kohya_pipeline(config, *, prepare_base=None):
     pipe = load_base()
+    if prepare_base is not None:
+        prepare_base(pipe)
     pipe.enable_model_cpu_offload()
     lora = config["lora"]
     path = hf_hub_download(
