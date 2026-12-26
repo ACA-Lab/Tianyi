@@ -196,6 +196,7 @@
 - [Texture Synthesis SDXL LoRA](texture_synthesis_sdxl_lora/)
 - [KappaNeuro Studio Ghibli Style](kappaneuro_studio_ghibli_style/)
 - [Anima Pencil XL v5](anima_pencil_xl/)
+- [Animagine XL 3.0](animagine_xl_3_0/)
 
 ## CryptoGAN
 
