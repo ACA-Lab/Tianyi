@@ -140,6 +140,7 @@
 - [Dreamlike Anime 1.0](dreamlike_anime_1_0/)
 - [Dreamlike Diffusion 1.0](dreamlike_diffusion_1_0/)
 - [Dreamlike Photoreal 2.0](dreamlike_photoreal_2_0/)
+- [epiCRealism](epic_realism/)
 
 ## CryptoGAN
 
