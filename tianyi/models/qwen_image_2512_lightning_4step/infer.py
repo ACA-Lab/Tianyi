@@ -10,10 +10,10 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def create_pipeline(config, pipeline_class):
     torch.set_num_threads(4)
     base = download_files(**config["base"])
-    pipe = QwenImagePipeline.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
     )
     pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(config["scheduler"])
@@ -22,6 +22,11 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="lightning"
     )
     pipe.set_adapters(["lightning"], adapter_weights=[1.0])
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = create_pipeline(config, QwenImagePipeline)
     pipe.enable_sequential_cpu_offload()
     return pipe
 

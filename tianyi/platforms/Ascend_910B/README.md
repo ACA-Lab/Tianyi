@@ -425,3 +425,4 @@
 
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
 - [Boreal Qwen-Image](boreal_qwen_image/)
+- [Qwen-Image-2512 Lightning 4-step](qwen_image_2512_lightning_4step/)
