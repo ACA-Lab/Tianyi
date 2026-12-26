@@ -289,3 +289,10 @@ RUN . /tmp/video-sources.env \
     && VIDEOX_SOURCE="/tmp/VideoX-Fun-$VIDEOX_FUN_REVISION" VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install.sh \
     && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/videox-fun.patch \
     && rm -rf "/tmp/VideoX-Fun-$VIDEOX_FUN_REVISION" /tmp/videox.tgz
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/vbench dreamsim==0.2.1 open-clip-torch==3.3.0 \
+    && . /tmp/evaluator-sources.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/co-tracker/tar.gz/$COTRACKER_REVISION', '/tmp/cotracker.tgz')" \
+    && mkdir /opt/cotracker \
+    && tar xzf /tmp/cotracker.tgz -C /opt/cotracker --strip-components=1 --wildcards '*/hubconf.py' '*/cotracker' '*/LICENSE.md' \
+    && ln -s /opt/cotracker /opt/vbench/vbench2_beta_i2v/third_party \
+    && rm /tmp/cotracker.tgz

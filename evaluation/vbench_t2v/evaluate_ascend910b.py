@@ -9,8 +9,8 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def evaluate(*, image_conditioned=False):
+    parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -19,29 +19,33 @@ def main():
     )
     model = ROOT / "tianyi/platforms/Ascend_910B" / args.model
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-ascend910b"
-    write_requests(output, config)
+    output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    judge_env = {**env, "TIANYI_ASCEND_PYTHONPATH": "/opt/vbench:/opt/pixart"}
+    launcher = ["bash", ROOT / "scripts/run_ascend910b.sh", "-m"]
+    if image_conditioned:
+        subprocess.run(
+            [*launcher, "evaluation.vbench_i2v._dataset"], env=judge_env, check=True
+        )
+        score = "evaluation.vbench_i2v._score_ascend910b"
+    else:
+        write_requests(output, config)
+        score = "evaluation.vbench_t2v._score_ascend910b"
     subprocess.run(
         [model / "run.sh", "--requests", "/outputs/requests.jsonl"],
         env=env,
         check=True,
     )
-    env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/vbench:/opt/pixart"
-    subprocess.run(
-        [
-            "bash",
-            ROOT / "scripts/run_ascend910b.sh",
-            "-m",
-            "evaluation.vbench_t2v._score_ascend910b",
-            "--device",
-            "cpu",
-            "--expected-frames",
-            str(config["sampling"]["num_frames"]),
-        ],
-        env=env,
-        check=True,
-    )
+    options = [
+        "--device",
+        "cpu",
+        "--expected-frames",
+        str(config["sampling"]["num_frames"]),
+    ]
+    if image_conditioned and "vbench_i2v_metric" in config:
+        options.extend(["--metric-name", config["vbench_i2v_metric"]])
+    subprocess.run([*launcher, score, *options], env=judge_env, check=True)
 
 
 if __name__ == "__main__":
-    main()
+    evaluate()

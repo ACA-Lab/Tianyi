@@ -499,3 +499,4 @@
 - [Wan2.1-Fun-V1.1-1.3B-Control-Camera](wan21_fun_v11_1_3b_control_camera/)
 - [Wan2.1-Fun-V1.1-1.3B-InP](wan21_fun_v11_1_3b_inp/)
 - [Wan2.1-Fun-V1.1-14B-Control](wan21_fun_v11_14b_control/)
+- [Wan2.1-Fun-14B-InP](wan21_fun_14b_inp/)
