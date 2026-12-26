@@ -419,3 +419,15 @@ RUN . /tmp/meissonic.env \
     && sed -i -e 's/^from src\.scheduler import/from .scheduler import/' -e 's/^from src\.transformer import/from .transformer import/' "$package/pipeline.py" \
     && sed -i -e 's/torch.zeros_like(t, device=device).uniform_(0, 1, generator=generator)/sampler.uniform(t, generator)/' -e 's/torch.multinomial(probs_/sampler.multinomial(probs_/' "$package/scheduler.py" \
     && rm /tmp/meissonic.tgz /tmp/meissonic.env
+
+ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2
+RUN root=/opt/tianyi/zipmo && mkdir -p "$root" \
+    && source="long-term-motion-$ZIPMO_REVISION" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/CompVis/long-term-motion/tar.gz/$ZIPMO_REVISION', '/tmp/zipmo.tgz')" \
+    && tar xzf /tmp/zipmo.tgz -C "$root" --strip-components=1 "$source/README.md" "$source/zipmo" "$source/scripts/eval.py" \
+    && rm /tmp/zipmo.tgz \
+    && sed -i '/dino: nn.Module = torch.hub.load/d; /self.model.load_state_dict(dino.state_dict())/d' "$root/zipmo/dino.py" \
+    && sed -i '/^import wandb$/d; /            wandb.log/i\            import wandb' "$root/zipmo/vae.py" \
+    && sed -i '/def denormalize_latents/,/return latents.to(dtype)/{s/latents.to(torch.float64)/device = latents.device\n        latents = latents.cpu().double()/;s/return latents.to(dtype)/return latents.to(dtype).to(device)/;}' "$root/zipmo/planner.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7
