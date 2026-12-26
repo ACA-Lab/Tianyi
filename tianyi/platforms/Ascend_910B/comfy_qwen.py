@@ -70,6 +70,7 @@ def main(
     save_node,
     *,
     prompt_node="11",
+    prompt_field="prompt",
     seed_node="14",
     plugin=None,
     extra_args=(),
@@ -78,7 +79,6 @@ def main(
         requests = read_requests(
             __doc__, image_count=len(image_nodes) if len(image_nodes) > 1 else None
         )
-        prompt_field = "prompt"
     else:
         requests = text_requests(__doc__)
         prompt_field = "text"

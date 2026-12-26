@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "panelpainter",
     "joyfox_qwen_meitu",
     "qwen_image_edit_2511_sdnq",
     "calcuis_qwen_image_edit_gguf",

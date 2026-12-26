@@ -208,3 +208,9 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && cp -a /opt/ComfyUI /opt/meitu \
     && patch -d /opt/meitu -p1 < /tmp/meitu.patch \
     && rm -r py /tmp/meitu.patch /tmp/layerstyle_geometry.py
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/tar.gz/7cb9eae904234fd26d3240195eae01a2f0d1950f', '/tmp/sampler.tar.gz')" \
+    && echo 'd98b398877b3f54b95c962e90fc043c98eccbe8f2d60b50c3f3f5646160a1ac4  /tmp/sampler.tar.gz' | sha256sum -c - \
+    && mkdir -p /opt/comfy-qwen/qwen_sampler \
+    && tar -xzf /tmp/sampler.tar.gz --strip-components=1 -C /opt/comfy-qwen/qwen_sampler --wildcards '*/__init__.py' '*/nodes.py' '*/utils.py' '*/cache.py' '*/LICENSE' \
+    && rm /tmp/sampler.tar.gz \
+    && sed -i '/from server import PromptServer/d; /PromptServer.instance.prompt_queue.set_flag/d' /opt/comfy-qwen/qwen_sampler/utils.py
