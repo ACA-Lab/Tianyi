@@ -202,6 +202,7 @@
 - [CyberRealistic XL](cyberrealistic_xl/)
 - [Zipatrious XL v1.0b](zipatrious_xl_v1_0b/)
 - [FFusionXL BASE](ffusion_xl_base/)
+- [Fluently XL Final](fluently_xl_final/)
 
 ## CryptoGAN
 
