@@ -17,3 +17,4 @@
 - [cryptoskulls](huggingnft_cryptoskulls/)
 - [cyberkongz](huggingnft_cyberkongz/)
 - [dooggies](huggingnft_dooggies/)
+- [etherbears](huggingnft_etherbears/)
