@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "wojak_kontext_lora",
     "plushie_kontext_lora",
     "glass_prism_kontext_lora",
     "controlnet_seg_room",
