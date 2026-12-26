@@ -392,3 +392,4 @@
 ## AltDiffusion
 
 - [AltDiffusion](alt_diffusion/)
+- [AltDiffusion-m9 on A100](alt_diffusion_m9/)
