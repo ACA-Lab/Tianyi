@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "qwen_light_migration",
     "qwen_image_edit_2509_fusion",
     "qwen_image_edit_causal",
     "firered_image_edit_1_1",

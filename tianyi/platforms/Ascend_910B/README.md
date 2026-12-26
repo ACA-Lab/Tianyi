@@ -424,6 +424,7 @@
 - [AnyLight](anylight/)
 - [Qwen Edit 2509 Workflow](qwen_edit_2509_workflow/)
 - [dx8152 Qwen-Image-Edit-2509-Fusion](qwen_image_edit_2509_fusion/)
+- [Qwen Edit 2509 Light Migration](qwen_light_migration/)
 
 ## Qwen-Image text to image
 
