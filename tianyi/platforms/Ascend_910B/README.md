@@ -332,3 +332,4 @@
 ## OpenLRM
 
 - [OpenLRM Base](openlrm_obj_base/)
+- [OpenLRM Large](openlrm_obj_large/)

@@ -13,7 +13,10 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("openlrm_obj_base",),
+        choices=(
+            "openlrm_obj_large",
+            "openlrm_obj_base",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
