@@ -24,7 +24,7 @@ def load_weights(checkpoint, cast_unquantized):
     return state
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     is_base = config["base_checkpoint"]
     if is_base:
         torch.set_num_threads(8)
@@ -53,7 +53,10 @@ def load_pipeline(config):
     pipe = Flux2KleinPipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     if is_base:
         pipe.vae.enable_tiling()
     return pipe
