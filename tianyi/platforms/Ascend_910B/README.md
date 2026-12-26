@@ -424,3 +424,4 @@
 ## Qwen-Image text to image
 
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
+- [Boreal Qwen-Image](boreal_qwen_image/)
