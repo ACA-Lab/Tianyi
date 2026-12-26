@@ -36,7 +36,11 @@ def evaluate(*, image_conditioned=False):
         env=env,
         check=True,
     )
-    if "sampling" in config:
+    if "vbench_i2v_expected_frames" in config:
+        frames = config["vbench_i2v_expected_frames"]
+    elif "vbench_decoded_frames" in config:
+        frames = config["vbench_decoded_frames"]
+    elif "sampling" in config:
         frames = config["sampling"]["num_frames"]
     else:
         graph = json.loads(
@@ -45,7 +49,8 @@ def evaluate(*, image_conditioned=False):
         frames = next(
             node["inputs"]["length"]
             for node in graph.values()
-            if node["class_type"] == "WanFunInpaintToVideo"
+            if node["class_type"]
+            in {"WanFunInpaintToVideo", "LTXVImgToVideo", "EmptyLTXVLatentVideo"}
         )
     options = [
         "--device",
@@ -55,6 +60,8 @@ def evaluate(*, image_conditioned=False):
     ]
     if image_conditioned and "vbench_i2v_metric" in config:
         options.extend(["--metric-name", config["vbench_i2v_metric"]])
+    if not image_conditioned and "vbench_metric" in config:
+        options.extend(["--metric-name", config["vbench_metric"]])
     subprocess.run([*launcher, score, *options], env=judge_env, check=True)
 
 

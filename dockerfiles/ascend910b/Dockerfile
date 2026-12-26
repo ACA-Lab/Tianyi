@@ -394,3 +394,16 @@ RUN . /tmp/model-sources.env \
     && tar xzf /tmp/commavq.tgz -C "$root/commavq" --strip-components=2 --wildcards '*/utils/gpt.py' '*/utils/vqvae.py' \
     && tar xOzf /tmp/commavq.tgz "commavq-$COMMAVQ_REVISION/LICENSE" > "$root/commavq/LICENSE" \
     && rm /tmp/commavq.tgz /tmp/model-sources.env
+
+ARG LTX_VIDEO_REV=61ee82b23b18b6d7665c665bef47dbc270215f7d
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX_VIDEO_REV', '/tmp/ltx.tgz')" \
+    && echo 'aec9f7629a9ab6c14294db88986942b443d54d35f5df3c5282dbf895b961cc43  /tmp/ltx.tgz' | sha256sum -c - \
+    && mkdir /opt/comfy/ltx_video \
+    && tar xzf /tmp/ltx.tgz -C /opt/comfy/ltx_video --strip-components=1 --wildcards '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/latents.py' '*/iclora_attention.py' \
+    && rm /tmp/ltx.tgz
+
+# The 910B can round in FP16 but needs a host cast to store the final FP8 bytes.
+RUN source_file=/opt/comfy/comfy_kitchen/backends/eager/quantization.py \
+    && grep -q 'return sign.to(output_type)' "$source_file" \
+    && sed 's/return sign.to(output_type)/return sign.cpu().to(output_type).view(torch.uint8).to(sign.device).view(output_type)/' \
+        "$source_file" > /opt/comfy/ltx_video/quantization.py

@@ -1,0 +1,100 @@
+"""Generate an LTX video with the model's ComfyUI workflow."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import torch
+from PIL import Image
+
+from tianyi.models.comfy_video import image_requests, prepare_workspace, text_requests
+from tianyi.platforms.Ascend_910B.comfy_klein import configure_nodes, render_frames
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
+from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+def video_nodes(work, config):
+    lookup = configure_nodes(work, config)
+    import comfy.float
+    from comfy_extras import nodes_lt, nodes_lt_audio, nodes_video
+    from ltx_video.quantization import stochastic_rounding_fp8
+    from ltx_video.tiled_vae_decode import LTXVTiledVAEDecode
+
+    from tianyi.models.ltx19_nodes.distill import CompleteLTX19BDistill
+
+    native = comfy.float._ck_stochastic_rounding_fp8
+
+    def rounded(value, rng, dtype):
+        if value.device.type == "npu":
+            return stochastic_rounding_fp8(value, rng, dtype)
+        return native(value, rng, dtype)
+
+    comfy.float._ck_stochastic_rounding_fp8 = rounded
+
+    def resolve(name):
+        if name == "CompleteLTX19BDistill":
+            return CompleteLTX19BDistill
+        if name == "LTXVImgToVideoConditionOnly":
+            from ltx_video.latents import LTXVImgToVideoConditionOnly
+
+            return LTXVImgToVideoConditionOnly
+        if name == "LTXVTiledVAEDecode":
+            return LTXVTiledVAEDecode
+        for module in (nodes_lt, nodes_lt_audio, nodes_video):
+            if hasattr(module, name):
+                return getattr(module, name)
+        return lookup(name)
+
+    return resolve
+
+
+def resize_image(**inputs):
+    from comfy_extras.nodes_post_processing import ResizeImageMaskNode
+
+    options = {"resize_type": inputs.pop("resize_type")}
+    for key in list(inputs):
+        if key.startswith("resize_type."):
+            options[key.split(".")[1]] = inputs.pop(key)
+    return ResizeImageMaskNode.execute(resize_type=options, **inputs)
+
+
+def main(name, *, image_node=None, prompt_node="5"):
+    requests = image_requests(__doc__) if image_node else text_requests(__doc__)
+    root = Path(__file__).resolve().parents[2] / "models" / name
+    config = json.loads((root / "config.json").read_text())
+    graph = json.loads((root / "workflow.json").read_text())
+    use_fp32()
+    with TemporaryDirectory() as directory, cpu_generator():
+        work = Path(directory)
+        prepare_workspace(work, config["models"])
+        lookup = video_nodes(work, config)
+        from comfy_api.latest import Types
+
+        models = {}
+        for index, request in enumerate(requests):
+            prompt = config.get("prompt_prefix", "") + request["prompt"]
+            graph[prompt_node]["inputs"]["text"] = prompt
+            graph["12"]["inputs"]["noise_seed"] = request["seed"]
+            if image_node:
+                path = work / "input" / f"input-{index:03d}.png"
+                with Image.open(request["image"]) as source:
+                    source.convert("RGB").save(path)
+                graph[image_node]["inputs"]["image"] = path.name
+            video = render_frames(
+                graph,
+                lookup,
+                models,
+                save_node="21",
+                output_field="video",
+                handlers={"ResizeImageMaskNode": resize_image},
+            )
+            output = Path(request["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            video.save_to(
+                str(output),
+                format=Types.VideoContainer("mp4"),
+                codec=Types.VideoCodec("auto"),
+                metadata=None,
+                crf=None,
+            )
+            torch.npu.synchronize()

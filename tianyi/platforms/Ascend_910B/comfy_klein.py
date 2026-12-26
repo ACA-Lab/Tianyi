@@ -75,7 +75,16 @@ def configure_nodes(work, config):
 
 
 @torch.inference_mode()
-def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
+def render_frames(
+    graph,
+    lookup,
+    models,
+    worker=None,
+    *,
+    save_node="9",
+    handlers=None,
+    output_field="images",
+):
     cache = {}
 
     def run(key):
@@ -94,7 +103,7 @@ def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers
         elif name == "GetImageSize":
             batch, height, width, _ = inputs["image"].shape
             result = (width, height, batch)
-        elif name == "RandomNoise":
+        elif name == "RandomNoise" and worker is not None:
             result = (RandomNoise(worker, inputs["noise_seed"]),)
         else:
             cls = lookup(name)
@@ -106,6 +115,9 @@ def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers
             result = execute(**inputs)
         if name in {
             "CheckpointLoaderSimple",
+            "CompleteLTX19BDistill",
+            "LTXAVTextEncoderLoader",
+            "LTXVAudioVAELoader",
             "CLIPSetLastLayer",
             "UNETLoader",
             "CLIPLoader",
@@ -123,7 +135,7 @@ def render_frames(graph, lookup, models, worker=None, *, save_node="9", handlers
         cache[key] = result
         return result
 
-    output, index = graph[save_node]["inputs"]["images"]
+    output, index = graph[save_node]["inputs"][output_field]
     frames = run(output)[index]
     cache.clear()
     return frames
