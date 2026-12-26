@@ -381,3 +381,4 @@
 
 - [City96 FLUX.1 Dev Q4_K_S](city96_flux_dev_q4_k_s/)
 - [City96 FLUX.1 Lite 8B Alpha Q4_K_S](city96_flux_lite_8b_alpha_q4_k_s/)
+- [City96 FLUX.1 Schnell Q4_K_S](city96_flux_schnell_q4_k_s/)
