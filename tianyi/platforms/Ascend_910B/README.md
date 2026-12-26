@@ -167,6 +167,7 @@
 - [FLUX Film Foto](flux_film_foto/)
 - [Pola Photo FLUX](pola_photo_flux/)
 - [Softpasty FLUX Dev](softpasty_flux_dev/)
+- [FLUX The Point LoRA](the_point_flux/)
 
 ## CryptoGAN
 
