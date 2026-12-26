@@ -168,6 +168,7 @@
 - [Miorine Rembran LoRA](ikuseiso_miorine_lora/)
 - [Waifu Diffusion v1.3](waifu_diffusion_v1_3/)
 - [El Zipang](el_zipang/)
+- [DreamBooth Avatar](dreambooth_avatar/)
 
 ## FLUX.1 LoRAs
 
