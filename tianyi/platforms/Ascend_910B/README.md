@@ -23,3 +23,4 @@
 - [nftrex](huggingnft_nftrex/)
 - [theshiboshis](huggingnft_theshiboshis/)
 - [trippytoadznft](huggingnft_trippytoadznft/)
+- [alpacadabraz](huggingnft_alpacadabraz/)

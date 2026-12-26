@@ -14,8 +14,6 @@ def score(config):
         "npu:0",
         "--kid-device",
         "cpu",
-        "--batch-size",
-        str(config.get("score_batch_size", 64)),
     ]
 
 

@@ -61,7 +61,7 @@ to `outputs/crypto_gan/nouns_muxic500/metrics.json`.
 
 ## Ascend 910B
 
-The generator runs in FP32 with HF32 disabled. NumPy approximates the A100 Philox draws for seeds 42 through 10,041. Inception extracts 64 images per batch on the NPU. FID and KID run on CPU.
+The generator runs in FP32 with HF32 disabled. NumPy approximates the A100 Philox draws for seeds 42 through 10,041. Inception processes 64 images per NPU batch, including the 32 × 32 runs, as in the [A100 baseline](https://github.com/ACA-Lab/Tianyi/blob/8c3f852f384c6cad2c6a218bdf0b6194da29072c36b87efd98999e3e0c3e573e/evaluation/nouns/_score.py#L44). FID and KID run on CPU.
 
 ```sh
 python3 -m evaluation.nouns.evaluate_ascend910b --model huggingnft_boredapeyachtclub
