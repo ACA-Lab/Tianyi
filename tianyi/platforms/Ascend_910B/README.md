@@ -189,6 +189,7 @@
 - [IterComp](itercomp/)
 - [CommonCanvas XL-C](common_canvas_xl_c/)
 - [OpenDalle v1.1](open_dalle_v1_1/)
+- [Proteus RunDiffusion](proteus_rundiffusion/)
 
 ## CryptoGAN
 
