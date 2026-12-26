@@ -14,10 +14,7 @@ from tianyi.models.qwen_edit_lora import EDIT_2509, edit_rgb
 edit = partial(edit_rgb, size=(512, 512))
 
 
-def load_pipeline(config):
-    pipe = QwenImageEditPlusPipeline.from_pretrained(
-        **EDIT_2509, torch_dtype=torch.bfloat16
-    )
+def load_adapter(pipe, config):
     weights = load_file(hf_hub_download(**config["lora"]), device="cpu")
     state = {
         key.replace(".lora.down.weight", ".lora_A.weight").replace(
@@ -28,6 +25,13 @@ def load_pipeline(config):
     name = config["adapter_name"]
     pipe.load_lora_weights(state, adapter_name=name, low_cpu_mem_usage=False)
     pipe.set_adapters([name], adapter_weights=[config["adapter_weight"]])
+
+
+def load_pipeline(config):
+    pipe = QwenImageEditPlusPipeline.from_pretrained(
+        **EDIT_2509, torch_dtype=torch.bfloat16
+    )
+    load_adapter(pipe, config)
     pipe.enable_sequential_cpu_offload()
     return pipe
 

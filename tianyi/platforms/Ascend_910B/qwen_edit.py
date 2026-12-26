@@ -5,6 +5,7 @@ from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 from types import MethodType
+from unittest.mock import patch
 
 import torch
 from diffusers import (
@@ -14,6 +15,7 @@ from diffusers import (
 )
 from diffusers.models.normalization import RMSNorm
 from diffusers.models.transformers import transformer_qwenimage as qwen
+from diffusers.pipelines.qwenimage import pipeline_qwenimage_edit_plus
 
 from tianyi.models.image_to_image import read_requests, run_cli
 from tianyi.models.qwen_edit_lora import (
@@ -24,7 +26,22 @@ from tianyi.models.qwen_edit_lora import (
     _load_base,
     edit_contained,
 )
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+@contextmanager
+def edit_noise():
+    """Draw Edit Plus latents with the PyTorch 2.6 CPU generator."""
+
+    def draw(shape, generator, device, dtype):
+        return cpu_noise(worker, generator, shape, dtype).to(device)
+
+    with (
+        start_generator() as worker,
+        patch.object(pipeline_qwenimage_edit_plus, "randn_tensor", draw),
+    ):
+        yield
 
 
 def rotate(x, freqs_cis, use_real=True, use_real_unbind_dim=-1):
