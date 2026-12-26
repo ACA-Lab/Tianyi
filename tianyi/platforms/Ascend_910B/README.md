@@ -519,6 +519,7 @@
 - [LTX-2 Cakeify](ltx2_cakeify/)
 - [LTX-2 Eat](ltx2_eat/)
 - [LTX-2 Hydraulic Press](ltx2_hydraulic_press/)
+- [LTX-2 Inflate It](ltx2_inflate/)
 
 ## Wan2.1-Fun
 
