@@ -1,0 +1,19 @@
+--- a/dequant.py
++++ b/dequant.py
+@@ -121 +121 @@
+-    qs = qs.reshape((n_blocks, -1, 1, block_size // 2)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = torch.cat([qs.reshape((n_blocks, -1, 1, block_size // 2)) >> shift for shift in [0, 4]], dim=2)
+@@ -150 +150 @@
+-    ql = ql.reshape((n_blocks, -1, 1, 64)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    ql = torch.cat([ql.reshape((n_blocks, -1, 1, 64)) >> shift for shift in [0, 4]], dim=2)
+@@ -152 +152 @@
+-    qh = qh.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1))
++    qh = torch.cat([qh.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 2, 4, 6]], dim=2)
+@@ -172,2 +172,2 @@
+-    ql = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
+-    qh = qh.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([i for i in range(8)], device=d.device, dtype=torch.uint8).reshape((1, 1, 8, 1))
++    ql = torch.cat([qs.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 4]], dim=2)
++    qh = torch.cat([qh.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 1, 2, 3, 4, 5, 6, 7]], dim=2)
+@@ -192 +192 @@
+-    qs = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = torch.cat([qs.reshape((n_blocks, -1, 1, 32)) >> shift for shift in [0, 4]], dim=2)

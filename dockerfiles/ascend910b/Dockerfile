@@ -178,3 +178,8 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && cd /opt/comfy-qwen/calcuis_nodes/gguf_connector \
     && sed -i 's/\r$//' quant5a.py && patch -p1 < /tmp/calcuis.patch \
     && rm /tmp/calcuis.tar.gz /tmp/calcuis.patch
+COPY ascend910b/city96.patch /tmp/
+RUN cp -a /opt/comfy/gguf_nodes /opt/comfy-qwen/ \
+    && cd /opt/comfy-qwen/gguf_nodes \
+    && sed -i 's/\r$//' dequant.py && patch -p1 < /tmp/city96.patch \
+    && rm /tmp/city96.patch

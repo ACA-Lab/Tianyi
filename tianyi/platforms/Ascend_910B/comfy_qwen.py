@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import torch
 from PIL import Image
 
-from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.comfy_video import prepare_workspace, text_requests
 from tianyi.models.image_to_image import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render
 from tianyi.platforms.Ascend_910B.device import use_fp32
@@ -74,9 +74,14 @@ def main(
     plugin=None,
     extra_args=(),
 ):
-    requests = read_requests(
-        __doc__, image_count=len(image_nodes) if len(image_nodes) > 1 else None
-    )
+    if image_nodes:
+        requests = read_requests(
+            __doc__, image_count=len(image_nodes) if len(image_nodes) > 1 else None
+        )
+        prompt_field = "prompt"
+    else:
+        requests = text_requests(__doc__)
+        prompt_field = "text"
     configure(extra_args)
     import folder_paths
 
@@ -101,13 +106,17 @@ def main(
             )
 
         for request in requests:
-            images = request["image"] if len(image_nodes) > 1 else [request["image"]]
+            images = (
+                [request["image"]]
+                if len(image_nodes) == 1
+                else request.get("image", ())
+            )
             for key, source in zip(image_nodes, images, strict=True):
                 filename = f"input-{key}.png"
                 with Image.open(source) as image:
                     image.convert("RGB").save(work / "input" / filename)
                 graph[key]["inputs"]["image"] = filename
-            graph[prompt_node]["inputs"]["prompt"] = request["prompt"]
+            graph[prompt_node]["inputs"][prompt_field] = request["prompt"]
             graph[seed_node]["inputs"]["seed"] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
