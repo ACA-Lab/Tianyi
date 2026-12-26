@@ -401,3 +401,4 @@
 ## Qwen Image Edit
 
 - [Qwen Edit 2509 Multiple Angles](qwen_edit_multiple_angles/)
+- [Qwen Image Edit 2509 Relight](qwen_edit_relight/)
