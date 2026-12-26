@@ -390,6 +390,7 @@
 - [SD 1.5 Brightness ControlNet](sd15_brightness_controlnet/)
 - [Room Segmentation ControlNet](controlnet_seg_room/)
 - [Stable Diffusion 2 inpainting](sd2_inpainting/)
+- [SD-Turbo image-to-image](sd_turbo_img2img/)
 
 ## InstructPix2Pix
 
