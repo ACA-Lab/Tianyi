@@ -81,3 +81,4 @@
 - [Taiyi Stable Diffusion 1B Chinese-EN v0.1](taiyi_sd_1b_chinese_en/)
 - [Taiyi Stable Diffusion 1B Chinese v0.1](taiyi_sd_1b_chinese/)
 - [GTA5 Artwork Diffusion](gta5_artwork_diffusion/)
+- [Marvel What If Diffusion](marvel_what_if_diffusion/)
