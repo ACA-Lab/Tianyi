@@ -1,4 +1,4 @@
-"""Edit images with Qwen Image Edit 2509 on Ascend 910B."""
+"""Edit images with Qwen Image Edit on Ascend 910B."""
 
 import json
 from collections import deque
@@ -7,12 +7,13 @@ from pathlib import Path
 from types import MethodType
 
 import torch
-from diffusers import QwenImageEditPlusPipeline
+from diffusers import QwenImageEditPipeline, QwenImageEditPlusPipeline
 from diffusers.models.normalization import RMSNorm
 from diffusers.models.transformers import transformer_qwenimage as qwen
 
 from tianyi.models.image_to_image import read_requests, run_cli
 from tianyi.models.qwen_edit_lora import (
+    EDIT,
     EDIT_2509,
     LIGHTNING,
     _load_adapter,
@@ -56,7 +57,7 @@ class ConditioningReady(Exception):
     """The pipeline has encoded both prompts and is about to sample noise."""
 
 
-class StagedEditPipeline(QwenImageEditPlusPipeline):
+class StagedConditioning:
     @property
     def _execution_device(self):
         return torch.device("npu:0")
@@ -105,6 +106,14 @@ class StagedEditPipeline(QwenImageEditPlusPipeline):
                 raise RuntimeError("Unused Qwen prompt embeddings")
 
 
+class StagedEditPipeline(StagedConditioning, QwenImageEditPlusPipeline):
+    pass
+
+
+class StagedOriginalPipeline(StagedConditioning, QwenImageEditPipeline):
+    pass
+
+
 def rms_norm(layer, hidden_states):
     # Preserve the eager BF16 rounding point before the learned scale.
     variance = hidden_states.float().square().mean(-1, keepdim=True)
@@ -117,14 +126,25 @@ def rms_norm(layer, hidden_states):
     return output if layer.bias is None else output + layer.bias
 
 
-def main(name, edit=edit_contained, *, lightning=False, staged=False, eager_rms=False):
+def main(
+    name,
+    edit=edit_contained,
+    *,
+    lightning=False,
+    staged=False,
+    eager_rms=False,
+    base=EDIT_2509,
+    adapter_name=None,
+):
     use_fp32()
     config_path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
 
     def load_pipeline(config):
         pipeline = StagedEditPipeline if staged else QwenImageEditPlusPipeline
-        pipe = _load_base(pipeline, EDIT_2509)
-        adapter = config["adapter_name"]
+        if base == EDIT:
+            pipeline = StagedOriginalPipeline if staged else QwenImageEditPipeline
+        pipe = _load_base(pipeline, base)
+        adapter = config.get("adapter_name", adapter_name)
         _load_adapter(pipe, config["lora"], adapter)
         names = [adapter]
         weights = [config.get("adapter_weight", 1.0)]
