@@ -380,6 +380,7 @@
 - [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
 - [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
 - [DreamShaper 8 inpainting](dreamshaper_8_inpainting/)
+- [ControlNet 1.1 InstructPix2Pix](controlnet_sd15_instructpix2pix/)
 
 ## InstructPix2Pix
 
