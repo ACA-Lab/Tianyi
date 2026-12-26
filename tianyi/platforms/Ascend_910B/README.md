@@ -538,6 +538,8 @@
 - [LTX 2.3 FP8 Quants](ltx23_quants/)
 - [LTX-2.3 22B Distilled NVFP4](ltx23_distilled_nvfp4/)
 
+- [Scrappy-Doo LTX-2.3 Pixar Toon](scrappy_pixar_toon/)
+
 ## Wan2.1-Fun
 
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
