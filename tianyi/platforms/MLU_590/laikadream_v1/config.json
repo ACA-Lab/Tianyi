@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "laikastudio/laikadream-v1",
+    "revision": "9716a4fc4b3b02e1b7f7616ec43c0bbdf5836e6c",
+    "filename": "model.pth"
+  },
+  "evaluation": {
+    "reference": "commons2026_dogs",
+    "reference_count": 35,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}

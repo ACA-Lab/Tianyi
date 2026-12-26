@@ -1,0 +1,20 @@
+--- a/transformers/quantizers/quantizer_awq.py
++++ b/transformers/quantizers/quantizer_awq.py
+@@ -52,7 +52,7 @@
+         if not is_accelerate_available():
+             raise ImportError("Loading an AWQ quantized model requires accelerate (`pip install accelerate`)")
+ 
+-        if self.quantization_config.version == AWQLinearVersion.GEMM and not torch.cuda.is_available():
++        if self.quantization_config.version == AWQLinearVersion.GEMM and not (torch.cuda.is_available() or torch.mlu.is_available()):
+             logger.warning_once("No CUDA found, replace GEMM with IPEX version to support non-cuda AWQ model.")
+             self.quantization_config.version = AWQLinearVersion.IPEX
+ 
+@@ -71,7 +71,7 @@
+                     " This is not supported. Please make sure only cpu and xpu in the device_map."
+                 )
+         else:
+-            if not torch.cuda.is_available():
++            if not (torch.cuda.is_available() or torch.mlu.is_available()):
+                 raise RuntimeError(
+                     "GPU is required to run AWQ quantized model. You can use IPEX version AWQ if you have an Intel CPU"
+                 )

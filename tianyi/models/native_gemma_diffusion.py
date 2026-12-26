@@ -9,14 +9,14 @@ from PIL import Image
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
-def load_gemma(checkpoint, negative_prompt, max_length):
+def load_gemma(checkpoint, negative_prompt, max_length, *, device="cuda"):
     path = snapshot_download(**checkpoint)
     tokenizer = AutoTokenizer.from_pretrained(path)
     tokenizer.padding_side = "right"
     encoder = (
         AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16)
         .get_decoder()
-        .to("cuda")
+        .to(device)
     )
     tokens = tokenizer(
         negative_prompt,
@@ -24,7 +24,7 @@ def load_gemma(checkpoint, negative_prompt, max_length):
         padding="max_length",
         truncation=True,
         return_tensors="pt",
-    ).to("cuda")
+    ).to(device)
     return tokenizer, encoder, encoder(tokens.input_ids, tokens.attention_mask)[0]
 
 

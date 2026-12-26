@@ -3,6 +3,10 @@
     "repo_id": "skytnt/fbanime-gan",
     "revision": "79c6af6b789fb18533eb9885fc21680ee29d235e"
   },
+  "checkpoint_sha256": {
+    "g_mapping.onnx": "86871e31b5dfb26d670849aed634da03c04438a6efcdb23337a0ecbbf01c26ef",
+    "g_synthesis.onnx": "a5e60b6c132dcb610eae5b19037d84a30f23f2ddefd2535a852cae1e921dadf6"
+  },
   "sampling": {
     "first_seed": 42,
     "psi": [0.7, 0.7],

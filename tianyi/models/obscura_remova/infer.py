@@ -34,7 +34,7 @@ def make_guide(frames, count, width, height):
     return guide
 
 
-def main():
+def main(prepare_server=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -61,6 +61,8 @@ def main():
         work = Path(directory)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
         np.save(work / "input" / "guide.npy", make_guide(frames, count, width, height))
+        if prepare_server:
+            prepare_server(work, config)
         with comfy_server(work, config["server_args"]) as server:
             save_output(server, work, graph, args.output)
 

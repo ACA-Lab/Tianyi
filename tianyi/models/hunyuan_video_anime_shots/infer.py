@@ -30,8 +30,9 @@ def fuse_lora(transformer, adapter):
                 weight.add_((up @ down).to(weight.dtype), alpha=scale)
 
 
-def load_model(config):
-    base = prepare_checkpoint(config)
+def load_model(config, *, device=None, base=None):
+    if base is None:
+        base = prepare_checkpoint(config)
     # The native package resolves its encoder and VAE paths at import time.
     os.environ["MODEL_BASE"] = str(base)
     from hyvideo.config import parse_args
@@ -67,7 +68,7 @@ def load_model(config):
             "--use-cpu-offload",
         ]
     )
-    sampler = HunyuanVideoSampler.from_pretrained(base, args=args)
+    sampler = HunyuanVideoSampler.from_pretrained(base, args=args, device=device)
     fuse_lora(sampler.model, Path(snapshot_download(**config["adapter"])) / "v0.1")
     vae = sampler.pipeline.vae
     vae.enable_tiling()
@@ -78,10 +79,10 @@ def load_model(config):
     return sampler
 
 
-def main():
+def main(loader=load_model):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    sampler = load_model(config)
+    sampler = loader(config)
     from hyvideo.utils.file_utils import save_videos_grid
 
     for row in requests:

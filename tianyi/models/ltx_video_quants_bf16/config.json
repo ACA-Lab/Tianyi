@@ -18,5 +18,8 @@
     "--reserve-vram",
     "8"
   ],
+  "sampling": {
+    "num_frames": 97
+  },
   "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_97f_15fixtures"
 }

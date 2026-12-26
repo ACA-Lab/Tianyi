@@ -1,0 +1,64 @@
+--- a/modelscope/pipelines/base.py
++++ b/modelscope/pipelines/base.py
+@@ -15,3 +15,7 @@
+ from modelscope.models.base import Model
+-from modelscope.msdatasets import MsDataset
++# The M000074 offline text-to-video path accepts a text dictionary.  Keeping
++# this sentinel here avoids importing the unrelated dataset/OSS stack during
++# inference; it does not change model loading or sampling.
++class MsDataset:
++    pass
+ from modelscope.outputs import TASK_OUTPUTS, ModelOutputBase
+--- a/modelscope/models/multi_modal/video_synthesis/text_to_video_synthesis_model.py
++++ b/modelscope/models/multi_modal/video_synthesis/text_to_video_synthesis_model.py
+@@ -8,3 +8,3 @@
+ import torch
+-import torch.cuda.amp as amp
++from torch_mlu.mlu import amp
+ from einops import rearrange
+@@ -57,3 +57,3 @@
+         super().__init__(model_dir=model_dir, *args, **kwargs)
+-        self.device = torch.device('cuda') if torch.cuda.is_available() \
++        self.device = torch.device('mlu') if torch.mlu.is_available() \
+             else torch.device('cpu')
+@@ -190,3 +190,3 @@
+                  version='open_clip_pytorch_model.bin',
+-                 device='cuda',
++                 device='mlu',
+                  max_length=77,
+--- a/modelscope/utils/device.py
++++ b/modelscope/utils/device.py
+@@ -74,4 +74,4 @@
+         if device_type == Devices.gpu:
+-            if torch.cuda.is_available():
+-                torch.cuda.set_device(f'cuda:{device_id}')
++            if torch.mlu.is_available():
++                torch.mlu.set_device(f'mlu:{device_id}')
+             else:
+@@ -95,3 +95,3 @@
+         use_cuda = True
+-        if not torch.cuda.is_available():
++        if not torch.mlu.is_available():
+             logger.info('cuda is not available, using cpu instead.')
+@@ -100,3 +100,3 @@
+     if use_cuda:
+-        device = torch.device(f'cuda:{device_id}')
++        device = torch.device(f'mlu:{device_id}')
+     else:
+@@ -110,3 +110,3 @@
+     from torch import distributed as dist
+-    if torch.cuda.is_available():
++    if torch.mlu.is_available():
+         if dist.is_available() and dist.is_initialized(
+--- a/modelscope/models/multi_modal/video_synthesis/diffusion.py
++++ b/modelscope/models/multi_modal/video_synthesis/diffusion.py
+@@ -12,7 +12,7 @@
+     """
+-    tensor = tensor.to(x.device)
+     shape = (x.size(0), ) + (1, ) * (x.ndim - 1)
+-    return tensor[t].view(shape).to(x)
++    selected = tensor[t.cpu()].view(shape).to(dtype=x.dtype)
++    return selected.to(device=x.device)
+
+
+ def beta_schedule(schedule,

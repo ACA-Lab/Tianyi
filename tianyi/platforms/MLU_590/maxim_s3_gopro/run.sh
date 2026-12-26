@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+
+root=$(cd "$(dirname "$0")/../../../.." && pwd)
+exec "$root/scripts/run_mlu590.sh" --maxim -m tianyi.platforms.MLU_590.maxim_s3_gopro.infer "$@"

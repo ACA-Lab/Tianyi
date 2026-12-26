@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 from huggingface_hub import hf_hub_download
 from PIL import Image
 
@@ -11,6 +10,8 @@ from tianyi.models.image_to_image import run_cli
 
 
 def load_pipeline(config):
+    import onnxruntime as ort
+
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1

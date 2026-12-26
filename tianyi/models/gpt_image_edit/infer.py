@@ -20,7 +20,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 ROOT = Path(__file__).resolve().parent
-VLM, TEXT, DIFFUSION = map(torch.device, ("cuda:0", "cuda:1", "cuda:2"))
+DEVICES = tuple(map(torch.device, ("cuda:0", "cuda:1", "cuda:2")))
 
 
 def prepare_source(url, directory):
@@ -96,26 +96,31 @@ def load_kontext(checkpoint, model):
     return processor, pipe
 
 
-def load_pipeline(config, source_dir):
+def load_pipeline(config, source_dir, *, devices=DEVICES):
+    vlm, text_device, diffusion = devices
     prepare_source(config["source"], source_dir)
     sys.path.insert(0, str(source_dir))
 
     set_seed(42)
-    torch.cuda.manual_seed_all(42)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
+    if vlm.type == "cuda":
+        torch.cuda.manual_seed_all(42)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     checkpoint, model = load_model(config, "flash_attention_2")
     for component in vision_modules(model):
-        component.to(VLM)
-    model.denoise_tower.denoiser.to(DIFFUSION)
+        component.to(vlm)
+    model.denoise_tower.denoiser.to(diffusion)
     processor, pipe = load_kontext(checkpoint, model)
-    pipe.vae.to(DIFFUSION)
-    text_encoders = [pipe.text_encoder.to(TEXT), pipe.text_encoder_2.to(TEXT)]
+    pipe.vae.to(diffusion)
+    text_encoders = [
+        pipe.text_encoder.to(text_device),
+        pipe.text_encoder_2.to(text_device),
+    ]
     tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
     pipe.text_encoder = None
     pipe.text_encoder_2 = None
-    if pipe._execution_device != DIFFUSION:
-        raise RuntimeError("FLUX denoising must run on the third GPU")
+    if pipe._execution_device != diffusion:
+        raise RuntimeError("FLUX denoising must run on the third device")
     return model, processor, pipe, text_encoders, tokenizers
 
 
@@ -168,28 +173,29 @@ def condition_image(path, device):
 
 
 @torch.inference_mode()
-def edit(components, request, sampling):
+def edit(components, request, sampling, *, devices=DEVICES):
+    vlm, text_device, diffusion = devices
     from univa.utils.denoiser_prompt_embedding_flux import encode_prompt
 
     model, processor, pipe, text_encoders, tokenizers = components
     prompt = request["prompt"]
     path = str(request["image"])
-    vlm_embeddings = vision_embeddings(model, processor, prompt, path, VLM)
+    vlm_embeddings = vision_embeddings(model, processor, prompt, path, vlm)
     prompt_embeddings, pooled = encode_prompt(
-        text_encoders, tokenizers, prompt, 256, TEXT, 1
+        text_encoders, tokenizers, prompt, 256, text_device, 1
     )
     prompt_embeddings = torch.cat(
-        [vlm_embeddings.to(DIFFUSION), prompt_embeddings.to(DIFFUSION)], dim=1
+        [vlm_embeddings.to(diffusion), prompt_embeddings.to(diffusion)], dim=1
     )
 
-    image, height, width = condition_image(path, DIFFUSION)
+    image, height, width = condition_image(path, diffusion)
     result = pipe(
         image=image,
         prompt_embeds=prompt_embeddings,
-        pooled_prompt_embeds=pooled.to(DIFFUSION),
+        pooled_prompt_embeds=pooled.to(diffusion),
         height=height,
         width=width,
-        generator=torch.Generator(DIFFUSION).manual_seed(request["seed"]),
+        generator=torch.Generator(diffusion).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     target = Path(request["output"])

@@ -11,10 +11,10 @@ def generate(pipe, prompt, **sampling):
 
 
 def main():
-    from tianyi.models.flux_lora_fused import load_pipeline
+    from tianyi.models.diffusion_lora import load_fused_flux_cuda
 
     run_cli(
-        load_pipeline,
+        load_fused_flux_cuda,
         Path(__file__).with_name("config.json"),
         __doc__,
         generate=generate,

@@ -1,0 +1,26 @@
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -29,5 +29,7 @@
+     def register_buffer(self, name, attr):
+-        if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++        if isinstance(attr, torch.Tensor):
++            if attr.dtype == torch.float64 and self.model.device.type == "mlu":
++                attr = attr.cpu()
++            else:
++                attr = attr.to(self.model.device)
+         setattr(self, name, attr)
+--- a/ldm/models/diffusion/plms.py
++++ b/ldm/models/diffusion/plms.py
+@@ -19,5 +19,7 @@
+     def register_buffer(self, name, attr):
+-        if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++        if isinstance(attr, torch.Tensor):
++            if attr.dtype == torch.float64 and self.model.device.type == "mlu":
++                attr = attr.cpu()
++            else:
++                attr = attr.to(self.model.device)
+         setattr(self, name, attr)

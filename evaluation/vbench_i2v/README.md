@@ -55,3 +55,11 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vace_wan21_1_3b_previ
 ```
 
 The model README specifies the conditioning images and number of GPUs. See the [model-specific C500 commands and results](MUXI_C500.md).
+
+## MLU590
+
+```bash
+python3 evaluation/vbench_i2v/evaluate_MLU590.py --model wan21_vace_14b
+```
+
+Build the [MLU590 image](../../dockerfiles/README.md#mlu590-images) before running. The same 15 fixtures are scored on MLU and saved under `outputs/<model>/vbench-i2v15-mlu590/`.

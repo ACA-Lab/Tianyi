@@ -1,0 +1,18 @@
+{
+  "geneval_disable_matmul_tf32": true,
+  "lora": {
+    "repo_id": "seawolf2357/ntower",
+    "revision": "286feaf49a72bb784f3c5889aa56439aff248474",
+    "filename": "ntower.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  },
+  "prompt_suffix": " namsan tower"
+}

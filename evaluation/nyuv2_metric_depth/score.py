@@ -31,7 +31,7 @@ def depth_metrics(prediction, target):
     }
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["da3_nested_giant_large"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -40,7 +40,7 @@ def main():
     response = requests.get(SPLIT_URL, timeout=60)
     response.raise_for_status()
     indices = loadmat(io.BytesIO(response.content))["testNdxs"].ravel()[:100] - 1
-    model = load_model()
+    model = loader()
     scores = []
     with (
         labeled_frames() as dataset,

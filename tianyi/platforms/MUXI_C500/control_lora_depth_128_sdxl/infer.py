@@ -4,6 +4,7 @@ from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
+import torch
 from PIL import Image
 
 from evaluation.geneval.prepare_midas_MUXIC500 import condition_path
@@ -28,7 +29,7 @@ def cached_depth(source):
     return estimate
 
 
-def comfy_server(work, args):
+def comfy_server(work, args, *, server_module=None):
     return comfy_video.comfy_server(
         work,
         [
@@ -37,6 +38,7 @@ def comfy_server(work, args):
             "--whitelist-custom-nodes",
             "ancestral.py",
         ],
+        server_module=server_module,
     )
 
 
@@ -44,8 +46,9 @@ if __name__ == "__main__":
     nodes = Path(__file__).resolve().parents[1] / "ltx2_fluid_burst/nodes"
     prepare = partial(infer.prepare_workspace, custom_nodes=[nodes])
     with (
-        patch.object(infer, "MidasDepth", cached_depth),
         patch.object(infer, "prepare_workspace", prepare),
         patch.object(infer, "comfy_server", comfy_server),
     ):
-        infer.main()
+        infer.run(
+            __doc__, depth_factory=cached_depth, empty_cache=torch.cuda.empty_cache
+        )

@@ -12,15 +12,21 @@ from tianyi.models.flux_controlnet import (
 from tianyi.models.image_to_image import run_cli
 
 
-def load_normals_pipeline(config):
-    return load_pipeline(load_controlnet(config["controlnet"]))
+def load_normals_pipeline(config, *, offload_device=None):
+    return load_pipeline(
+        load_controlnet(config["controlnet"]), offload_device=offload_device
+    )
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         condition = source.convert("RGB")
     image = generate_with_condition(
-        (pipe, condition), request["prompt"], seed=request["seed"], **sampling
+        (pipe, condition),
+        request["prompt"],
+        seed=request["seed"],
+        device=device,
+        **sampling,
     )
     output = Path(request["output"])
     output.parent.mkdir(parents=True, exist_ok=True)

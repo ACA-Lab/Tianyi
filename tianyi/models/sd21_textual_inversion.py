@@ -11,7 +11,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.textual_inversion import load_embedding
 
 
-def load_pipeline(config, *, upcast_vae=False, scheduler_class=None):
+def load_pipeline(config, *, device="cuda:0", upcast_vae=False, scheduler_class=None):
     weight_format = config.get("base_weight_format", "bin")
     if "base" in config:
         snapshot = download_files(**config["base"])
@@ -49,6 +49,6 @@ def load_pipeline(config, *, upcast_vae=False, scheduler_class=None):
     )
     if upcast_vae:
         pipe.vae.float()
-    pipe.to("cuda:0")
+    pipe.to(device)
     load_embedding(pipe, config["embedding"], config["token"])
     return pipe

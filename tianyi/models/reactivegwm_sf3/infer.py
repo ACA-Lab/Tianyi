@@ -39,8 +39,8 @@ def download_source(source, work):
     return package
 
 
-def generate(config, output, positions, work):
-    package = download_source(config["source"], work)
+def generate(config, output, positions, work, device, prepare_source):
+    package = prepare_source(config["source"], work)
     sys.path.insert(0, str(work))
     from ReactiveGWM_Code.inference import NEG_PROMPT, SFPipeline
     from ReactiveGWM_Code.inference.utils import save_mp4
@@ -64,7 +64,7 @@ def generate(config, output, positions, work):
         checkpoint_path=hf_hub_download(**config["checkpoint"]),
         variant="sf3",
         torch_dtype=torch.bfloat16,
-    ).to("cuda")
+    ).to(device)
     with Image.open(examples / "SF3.png") as image, torch.inference_mode():
         image = image.convert("RGB")
         for position in positions:
@@ -82,7 +82,7 @@ def generate(config, output, positions, work):
             )
 
 
-def main():
+def main(*, device="cuda", prepare_source=download_source):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
@@ -94,7 +94,9 @@ def main():
         args.positions if args.positions is not None else range(len(config["cases"]))
     )
     with TemporaryDirectory(prefix="reactivegwm-") as directory:
-        generate(config, args.output_dir, positions, Path(directory))
+        generate(
+            config, args.output_dir, positions, Path(directory), device, prepare_source
+        )
 
 
 if __name__ == "__main__":

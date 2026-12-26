@@ -10,7 +10,7 @@ from tianyi.models.qwen_edit_encoder import load_encoder
 from tianyi.models.qwen_edit_lora import edit_rgb
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     repo, revision = config["repo_id"], config["revision"]
     encoder = load_encoder(repo, subfolder="text_encoder", revision=revision)
     # This release stores its vision token IDs inside the text config.
@@ -25,7 +25,8 @@ def load_pipeline(config):
     pipe = QwenImageEditPlusPipeline.from_pretrained(
         repo, revision=revision, text_encoder=encoder, torch_dtype=torch.bfloat16
     )
-    pipe.enable_sequential_cpu_offload()
+    offload = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**offload)
     return pipe
 
 

@@ -11,4 +11,4 @@ bash tianyi/models/ic_custom/run.sh --image /workspace/tianyi/models/ic_custom/m
 python3 evaluation/imgedit/evaluate.py --model ic_custom
 ```
 
-The archived ImgEdit50 score was **0.502** (2.51 ÷ 5). Downloading FLUX.1 Fill and Redux requires Hugging Face access. [Author code and license](https://github.com/TencentARC/IC-Custom/tree/660fd76463651420633c822ac117df0c9d55a31a) · [IC-Custom weights](https://huggingface.co/TencentARC/IC-Custom/tree/bdf818a39c045bfedacf8d12d97d99a291860ee8)
+The VAE draws noise twice per edit. Both platforms start that stream at seed 342463755988717 and process the 50 requests in dataset order. Downloading FLUX.1 Fill and Redux requires Hugging Face access. [Author code and license](https://github.com/TencentARC/IC-Custom/tree/660fd76463651420633c822ac117df0c9d55a31a) · [IC-Custom weights](https://huggingface.co/TencentARC/IC-Custom/tree/bdf818a39c045bfedacf8d12d97d99a291860ee8)

@@ -54,12 +54,12 @@ def prepare(output):
             yield row, directory
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/gso_triposr"))
     output = parser.parse_args().output_dir
     fixtures = list(prepare(output))
-    model = load_model()
+    model = load_model(device)
     scores = []
     for row, directory in fixtures:
         mesh = directory / "mesh.obj"

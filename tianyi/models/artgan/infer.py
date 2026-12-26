@@ -49,7 +49,7 @@ def load_generator(checkpoint):
 
 
 @torch.inference_mode()
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -64,8 +64,9 @@ def main():
         revision="6fdbe9b277300fee0b593cdfb1f68a7b8ca6d627",
     )
     torch.set_num_threads(4)
-    torch.backends.cuda.matmul.allow_tf32 = True
-    model = load_generator(checkpoint).cuda()
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+    model = load_generator(checkpoint).to(device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for start in range(0, args.count, 128):
         indices = range(start, min(start + 128, args.count))
@@ -75,7 +76,7 @@ def main():
             )
             for i in indices
         ]
-        images = model(torch.stack(noise).cuda()).float().clamp(-1, 1)
+        images = model(torch.stack(noise).to(device)).float().clamp(-1, 1)
         pixels = ((images + 1) * 127.5).clamp(0, 255).byte().permute(0, 2, 3, 1)
         for index, image in zip(indices, pixels.cpu().numpy(), strict=True):
             Image.fromarray(image).save(args.output_dir / f"{index:05d}.png")

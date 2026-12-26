@@ -16,7 +16,7 @@ from tianyi.models.image_to_image import run_cli
 SIZE = (768, 1024)
 
 
-def load_pipeline(config):
+def load_pipeline(config, **inference_options):
     weights = Path(
         snapshot_download(
             **config["checkpoint"],
@@ -39,7 +39,7 @@ def load_pipeline(config):
         pretrained_model=str(weights / "pose_transfer.pth"),
         dtype="float16",
     )
-    return LeffaInference(model=model), LeffaTransform(), pose
+    return LeffaInference(model=model, **inference_options), LeffaTransform(), pose
 
 
 def edit(components, request, sampling):

@@ -12,13 +12,15 @@ REVISION = "262e0e67c0101cd4989d7c2f66f16d6d54756e70"
 
 
 @torch.inference_mode()
-def generate(generator, seed):
+def generate(generator, seed, device="cuda", seed_device=None):
     torch.manual_seed(seed)
-    noise = torch.empty((1, 8, 5000), device="cuda").uniform_(-1, 1)
+    if seed_device is not None:
+        seed_device(seed)
+    noise = torch.empty((1, 8, 5000), device=device).uniform_(-1, 1)
     return (generator(noise) * 6000).int()[0].T.cpu().numpy()
 
 
-def main():
+def main(device="cuda", seed_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)
@@ -29,12 +31,12 @@ def main():
 
     model = (
         AutoModel.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
-        .cuda()
+        .to(device)
         .eval()
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for position in range(args.start, args.start + args.count):
-        signal = generate(model.model, 42 + position)
+        signal = generate(model.model, 42 + position, device, seed_device)
         np.save(args.output_dir / f"{position:04d}.npy", signal)
 
 

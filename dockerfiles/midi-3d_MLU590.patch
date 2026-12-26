@@ -1,0 +1,44 @@
+--- a/midi/pipelines/pipeline_midi.py
++++ b/midi/pipelines/pipeline_midi.py
+@@ -228,4 +228,10 @@
+         latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
+
++        if generator is not None:
++            from tianyi.platforms.MLU_590.cuda_numpy_noise import normal_noise
++
++            # Advance the MLU generator above, then use the A100 Philox layout.
++            noise = normal_noise(generator.initial_seed(), 0, latents.numel())
++            latents = torch.from_numpy(noise).view(shape).to(latents)
+         return latents
+
+--- a/midi/models/autoencoders/autoencoder_kl_triposg.py
++++ b/midi/models/autoencoders/autoencoder_kl_triposg.py
+@@ -13,5 +13,4 @@
+ from diffusers.utils.accelerate_utils import apply_forward_hook
+ from einops import repeat
+-from torch_cluster import fps
+ from tqdm import tqdm
+
+@@ -416,5 +415,6 @@
+         )
+
+-        # fps sampling
++        from torch_cluster import fps
++
+         sampling_ratio = 1.0 / 4
+         sampled_indices = fps(
+--- a/scripts/inference_midi.py
++++ b/scripts/inference_midi.py
+@@ -4,5 +4,4 @@
+ from typing import Any, List, Union
+
+-import gradio as gr
+ import numpy as np
+ import torch
+@@ -151,5 +150,5 @@
+         grid_logits = logits_.view(grid_size)
+         grid_logits = smooth_gpu(grid_logits, method="gaussian", sigma=1)
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         vertices, faces, normals, _ = measure.marching_cubes(
+             grid_logits.float().cpu().numpy(), 0, method="lewiner"

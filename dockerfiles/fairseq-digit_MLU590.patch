@@ -1,0 +1,140 @@
+--- a/setup.py
++++ b/setup.py
+@@ -193,6 +193 @@
+-        setup_requires=[
+-            "cython",
+-            'numpy<1.20.0; python_version<"3.7"',
+-            'numpy; python_version>="3.7"',
+-            "setuptools>=18.0",
+-        ],
++        setup_requires=[],
+@@ -227 +222 @@
+-        ext_modules=extensions,
++        ext_modules=extensions[:2],
+@@ -241 +236 @@
+-        cmdclass=cmdclass,
++        cmdclass={},
+--- a/fairseq/dataclass/configs.py
++++ b/fairseq/dataclass/configs.py
+@@ -258 +258 @@
+-        default=max(1, torch.cuda.device_count()),
++        default=max(1, torch.mlu.device_count()),
+@@ -264 +264 @@
+-        default=max(1, torch.cuda.device_count()),
++        default=max(1, torch.mlu.device_count()),
+@@ -369 +369 @@
+-        default=max(1, torch.cuda.device_count()),
++        default=max(1, torch.mlu.device_count()),
+@@ -1106,10 +1106,10 @@
+-    common: CommonConfig = CommonConfig()
+-    common_eval: CommonEvalConfig = CommonEvalConfig()
+-    distributed_training: DistributedTrainingConfig = DistributedTrainingConfig()
+-    dataset: DatasetConfig = DatasetConfig()
+-    optimization: OptimizationConfig = OptimizationConfig()
+-    checkpoint: CheckpointConfig = CheckpointConfig()
+-    bmuf: FairseqBMUFConfig = FairseqBMUFConfig()
+-    generation: GenerationConfig = GenerationConfig()
+-    eval_lm: EvalLMConfig = EvalLMConfig()
+-    interactive: InteractiveConfig = InteractiveConfig()
++    common: CommonConfig = field(default_factory=CommonConfig)
++    common_eval: CommonEvalConfig = field(default_factory=CommonEvalConfig)
++    distributed_training: DistributedTrainingConfig = field(default_factory=DistributedTrainingConfig)
++    dataset: DatasetConfig = field(default_factory=DatasetConfig)
++    optimization: OptimizationConfig = field(default_factory=OptimizationConfig)
++    checkpoint: CheckpointConfig = field(default_factory=CheckpointConfig)
++    bmuf: FairseqBMUFConfig = field(default_factory=FairseqBMUFConfig)
++    generation: GenerationConfig = field(default_factory=GenerationConfig)
++    eval_lm: EvalLMConfig = field(default_factory=EvalLMConfig)
++    interactive: InteractiveConfig = field(default_factory=InteractiveConfig)
+@@ -1124 +1124 @@
+-    ema: EMAConfig = EMAConfig()
++    ema: EMAConfig = field(default_factory=EMAConfig)
+--- a/fairseq/models/transformer/transformer_config.py
++++ b/fairseq/models/transformer/transformer_config.py
+@@ -114 +114 @@
+-    encoder: EncDecBaseConfig = EncDecBaseConfig()
++    encoder: EncDecBaseConfig = field(default_factory=EncDecBaseConfig)
+@@ -120 +120 @@
+-    decoder: DecoderConfig = DecoderConfig()
++    decoder: DecoderConfig = field(default_factory=DecoderConfig)
+@@ -192 +192 @@
+-    quant_noise: QuantNoiseConfig = field(default=QuantNoiseConfig())
++    quant_noise: QuantNoiseConfig = field(default_factory=QuantNoiseConfig)
+--- a/fairseq/modules/sinusoidal_positional_embedding.py
++++ b/fairseq/modules/sinusoidal_positional_embedding.py
+@@ -10 +9,0 @@
+-import torch.onnx.operators
+@@ -68 +67 @@
+-        bspair = torch.onnx.operators.shape_as_tensor(input)
++        bspair = _shape_as_tensor(input)
+@@ -97 +96 @@
+-            embeddings = torch.onnx.operators.reshape_from_tensor_shape(
++            embeddings = _reshape_from_tensor_shape(
+@@ -105,0 +105,7 @@
++
++
++def _shape_as_tensor(tensor):
++    return torch.tensor(tuple(tensor.shape), dtype=torch.long, device=tensor.device)
++
++def _reshape_from_tensor_shape(tensor, shape):
++    return tensor.reshape(tuple(int(value) for value in shape.tolist()))
+--- a/fairseq/utils.py
++++ b/fairseq/utils.py
+@@ -108 +108 @@
+-    device = device or torch.cuda.current_device()
++    device = device or torch.mlu.current_device()
+@@ -335 +335 @@
+-            with torch.cuda.device(device):
++            with torch.mlu.device(device):
+@@ -339 +339 @@
+-            norms.append(norm[0].to(torch.cuda.current_device()))
++            norms.append(norm[0].to(torch.mlu.current_device()))
+@@ -373 +373 @@
+-            if torch.cuda.is_available():
++            if torch.mlu.is_available():
+@@ -378 +378 @@
+-                device = torch.cuda.current_device()
++                device = torch.mlu.current_device()
+@@ -606,2 +606,2 @@
+-    if torch.cuda.is_available():
+-        state["cuda_rng_state"] = torch.cuda.get_rng_state()
++    if torch.mlu.is_available():
++        state["cuda_rng_state"] = torch.mlu.get_rng_state()
+@@ -615,2 +615,2 @@
+-    if torch.cuda.is_available():
+-        torch.cuda.set_rng_state(state["cuda_rng_state"])
++    if torch.mlu.is_available():
++        torch.mlu.set_rng_state(state["cuda_rng_state"])
+@@ -627,2 +627,2 @@
+-        if torch.cuda.is_available():
+-            torch.cuda.manual_seed(seed)
++        if torch.mlu.is_available():
++            torch.mlu.manual_seed(seed)
+@@ -756,2 +756,2 @@
+-        cur_device = torch.cuda.current_device()
+-        prop = torch.cuda.get_device_properties("cuda:{}".format(cur_device))
++        cur_device = torch.mlu.current_device()
++        prop = torch.mlu.get_device_properties("cuda:{}".format(cur_device))
+--- a/fairseq_cli/generate.py
++++ b/fairseq_cli/generate.py
+@@ -80 +80 @@
+-    use_cuda = torch.cuda.is_available() and not cfg.common.cpu
++    use_cuda = torch.mlu.is_available() and not cfg.common.cpu
+@@ -133 +133 @@
+-            model.cuda()
++            model.mlu()
+@@ -376,2 +376,2 @@
+-            num_sentences / gen_timer.sum,
+-            1.0 / gen_timer.avg,
++            num_sentences / gen_timer.sum if gen_timer.sum else 0.0,
++            1.0 / gen_timer.avg if gen_timer.avg else 0.0,
+@@ -380 +380 @@
+-    if has_target:
++    if has_target and num_sentences:
+--- a/fairseq/dataclass/initialize.py
++++ b/fairseq/dataclass/initialize.py
+@@ -20,0 +21 @@
++    defaults = FairseqConfig()
+@@ -22 +23 @@
+-        v = FairseqConfig.__dataclass_fields__[k].default
++        v = getattr(defaults, k)

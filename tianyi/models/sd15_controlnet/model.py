@@ -11,13 +11,16 @@ from PIL import Image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config, *, pipeline_class, scheduler_class, configure_offload=None):
+def load_pipeline(
+    config, *, pipeline_class, scheduler_class, configure_offload=None, variant=None
+):
     source = json.loads(Path(__file__).with_name("base.json").read_text())
     base = download_files(**source["base"])
     metadata = snapshot_download(**source["config"])
     control = ControlNetModel.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
+        variant=variant,
         torch_dtype=torch.float16,
         use_safetensors=True,
     )

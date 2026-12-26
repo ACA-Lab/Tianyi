@@ -1,0 +1,17 @@
+--- a/fast3r/croco/models/blocks.py
++++ b/fast3r/croco/models/blocks.py
+@@ -162 +162 @@
+-            with torch.autocast("cuda", dtype=torch.bfloat16):
++            with torch.autocast(q.device.type, dtype=torch.bfloat16):
+@@ -172 +172,4 @@
+-            with torch.nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
++            backend = SDPBackend.FLASH_ATTENTION
++            if q.device.type == "mlu" and any(t.stride(-1) != 1 for t in (q, k, v)):
++                backend = SDPBackend.MATH
++            with torch.nn.attention.sdpa_kernel(backend):
+@@ -174 +177 @@
+-                with torch.autocast("cuda", dtype=torch.bfloat16):
++                with torch.autocast(q.device.type, dtype=torch.bfloat16):
+@@ -184 +187 @@
+-                with torch.autocast("cuda", dtype=torch.bfloat16):
++                with torch.autocast(q.device.type, dtype=torch.bfloat16):

@@ -1,0 +1,43 @@
+--- a/craftsman/models/autoencoders/michelangelo_autoencoder.py
++++ b/craftsman/models/autoencoders/michelangelo_autoencoder.py
+@@ -2,0 +3 @@
++import time
+--- a/craftsman/models/conditional_encoders/clip_dinov2_encoder.py
++++ b/craftsman/models/conditional_encoders/clip_dinov2_encoder.py
+@@ -64 +64 @@
+-                    "openai/clip-vit-large-patch14",
++                    "openai/clip-vit-large-patch14", revision="32bd64288804d66eefd0ccbe215aa642df71cc41",
+@@ -70 +70 @@
+-                    "facebook/dinov2-base",
++                    "facebook/dinov2-base", revision="f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+@@ -102,0 +103 @@
++            revision="f9e44c814b77203eaa57a6bdbbd535f21ede1415" if self.cfg.pretrained_dino_name_or_path is None else None,
+--- a/craftsman/pipeline.py
++++ b/craftsman/pipeline.py
+@@ -6 +5,0 @@
+-import rembg
+@@ -61 +60 @@
+-        device = kwargs.get("device", "cuda" if torch.cuda.is_available() else "cpu")
++        device = kwargs["device"]
+@@ -124 +123 @@
+-                image = rembg.remove(image)
++                image = image.convert("RGBA")
+--- a/craftsman/systems/shape_diffusion.py
++++ b/craftsman/systems/shape_diffusion.py
+@@ -262 +262 @@
+-            generator = torch.Generator(device="cuda").manual_seed(seed)
++            generator = torch.Generator(device=self.device).manual_seed(seed)
+--- a/craftsman/systems/utils.py
++++ b/craftsman/systems/utils.py
+@@ -163,6 +163,5 @@
+-    latents = torch.randn(
+-        (bsz, *shape),
+-        generator=generator,
+-        device=cond.device,
+-        dtype=cond.dtype,
+-    )
++    from tianyi.platforms.MLU_590.cuda_numpy_noise import normal_noise
++
++    size = (bsz, *shape)
++    values = normal_noise(generator.initial_seed(), 0, int(np.prod(size)), round_words=True)
++    latents = torch.from_numpy(values).reshape(size).to(cond)

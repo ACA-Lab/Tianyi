@@ -46,10 +46,10 @@ def generate(sampler, image, controls, output, seed):
     )
     initial = initial.repeat(1 + sampler.args.num_pre_frames, 1, 1, 1)
     keyboard = torch.tensor(controls["keyboard"], dtype=torch.float32).to(
-        "cuda", torch.bfloat16
+        sampler.device, torch.bfloat16
     )[None]
     mouse = torch.tensor(controls["mouse"], dtype=torch.float32).to(
-        "cuda", torch.bfloat16
+        sampler.device, torch.bfloat16
     )[None]
     video = sampler.predict(
         prompt="N.o.n.e.",

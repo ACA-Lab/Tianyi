@@ -1,0 +1,281 @@
+--- a/fastvideo/__init__.py
++++ b/fastvideo/__init__.py
+@@ -1,3 +1,8 @@
++import sys
++
++for backend in ("deepspeed", "transformer_engine", "xformers", "flash_attn"):
++    sys.modules[backend] = None
++
+ from fastvideo.configs.pipelines import PipelineConfig
+ from fastvideo.api.sampling_param import SamplingParam
+ from fastvideo.entrypoints.video_generator import VideoGenerator
+--- a/fastvideo/distributed/parallel_state.py
++++ b/fastvideo/distributed/parallel_state.py
+@@ -733,7 +733,9 @@
+     # Determine the appropriate backend based on the platform
+     from fastvideo.platforms import current_platform
+     backend = "nccl"
+-    if current_platform.is_cuda_alike():
++    if current_platform.device_type == "mlu":
++        backend = "cncl"
++    elif current_platform.is_cuda_alike():
+         logger.info("Using nccl backend for CUDA platform")
+     elif current_platform.is_npu():
+         backend = "hccl"
+@@ -883,7 +885,9 @@
+ def get_local_torch_device() -> torch.device:
+     """Return the torch device for the current rank."""
+     from fastvideo.platforms import current_platform
+-    if current_platform.is_npu():
++    if current_platform.device_type == "mlu":
++        device = torch.device(f"mlu:{envs.LOCAL_RANK}")
++    elif current_platform.is_npu():
+         device = torch.device(f"npu:{envs.LOCAL_RANK}")
+     elif current_platform.is_cuda_alike() or current_platform.is_cuda():
+         device = torch.device(f"cuda:{envs.LOCAL_RANK}")
+--- a/fastvideo/layers/layernorm.py
++++ b/fastvideo/layers/layernorm.py
+@@ -34,7 +34,7 @@
+
+         from fastvideo.platforms import current_platform
+
+-        self.weight = torch.ones(hidden_size) if current_platform.is_cuda_alike() else torch.ones(hidden_size,
++        self.weight = torch.ones(hidden_size) if (current_platform.is_cuda_alike() or current_platform.device_type == "mlu") else torch.ones(hidden_size,
+                                                                                                   dtype=dtype)
+         if self.has_weight:
+             self.weight = nn.Parameter(self.weight)
+--- a/fastvideo/layers/linear.py
++++ b/fastvideo/layers/linear.py
+@@ -150,7 +150,7 @@
+         bias: torch.Tensor | None = None,
+     ) -> torch.Tensor:
+         output = (
+-            F.linear(x, layer.weight, bias) if torch.cuda.is_available() or bias is None else F.linear(
++            F.linear(x, layer.weight, bias) if (torch.cuda.is_available() or x.device.type == "mlu") or bias is None else F.linear(
+                 x, layer.weight, bias.to(x.dtype))
+         )  # NOTE: this line assumes that we are using amp when using cuda and is needed to account for the fact that amp isn't supported in mps
+         return output
+--- a/fastvideo/models/loader/component_loader.py
++++ b/fastvideo/models/loader/component_loader.py
+@@ -469,7 +469,7 @@
+
+             from fastvideo.platforms import current_platform
+
+-            if use_cpu_offload:
++            if use_cpu_offload and current_platform.device_type != "mlu":
+                 pin_cpu_memory = fastvideo_args.pin_cpu_memory and is_pin_memory_available()
+                 # Disable FSDP for MPS as it's not compatible
+                 if current_platform.is_mps():
+--- a/fastvideo/models/loader/weight_utils.py
++++ b/fastvideo/models/loader/weight_utils.py
+@@ -174,7 +174,7 @@
+             disable=not enable_tqdm,
+             bar_format=_BAR_FORMAT,
+     ):
+-        with safe_open(st_file, framework="pt", device=device) as f:
++        with safe_open(st_file, framework="pt", device="cpu" if device.startswith("mlu") else device) as f:
+             for name in f.keys():  # noqa: SIM118
+                 if to_cpu:
+                     param = f.get_tensor(name)
+--- a/fastvideo/models/utils.py
++++ b/fastvideo/models/utils.py
+@@ -165,14 +165,17 @@
+     # timestep shape should be [B]
+     dtype = pred_noise.dtype
+     device = pred_noise.device
+-    pred_noise = pred_noise.double().to(device)
+-    noise_input_latent = noise_input_latent.double().to(device)
+-    sigmas = scheduler.sigmas.double().to(device)
+-    timesteps = scheduler.timesteps.double().to(device)
++    algebra_device = torch.device("cpu") if device.type == "mlu" else device
++    if device.type == "mlu":
++        timestep = timestep.to("cpu")
++    pred_noise = pred_noise.to(algebra_device).double()
++    noise_input_latent = noise_input_latent.to(algebra_device).double()
++    sigmas = scheduler.sigmas.to(algebra_device).double()
++    timesteps = scheduler.timesteps.to(algebra_device).double()
+     timestep_id = torch.argmin((timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
+     sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+     pred_video = noise_input_latent - sigma_t * pred_noise
+-    return pred_video.to(dtype)
++    return pred_video.to(dtype).to(device)
+
+
+ def pred_noise_to_x_bound(pred_noise: torch.Tensor, noise_input_latent: torch.Tensor, timestep: torch.Tensor,
+--- a/fastvideo/models/wan/transformer.py
++++ b/fastvideo/models/wan/transformer.py
+@@ -684,7 +684,7 @@
+                                                     rope_dim_list,
+                                                     dtype=torch.float32 if current_platform.is_mps() else torch.float64,
+                                                     rope_theta=10000)
+-        freqs_cis = (freqs_cos.to(hidden_states.device).float(), freqs_sin.to(hidden_states.device).float())
++        freqs_cis = (freqs_cos.float().to(hidden_states.device), freqs_sin.float().to(hidden_states.device))
+
+         hidden_states = self.patch_embedding(hidden_states)
+         hidden_states = hidden_states.flatten(2).transpose(1, 2)
+--- a/fastvideo/pipelines/basic/wan/stages/dmd.py
++++ b/fastvideo/pipelines/basic/wan/stages/dmd.py
+@@ -113,7 +113,7 @@
+                 ).to(target_dtype) * 1000.0 if fastvideo_args.pipeline_config.embedded_cfg_scale is not None else None)
+
+                 # Predict noise residual
+-                with torch.autocast(device_type="cuda", dtype=target_dtype, enabled=autocast_enabled):
++                with torch.autocast(device_type=get_local_torch_device().type, dtype=target_dtype, enabled=autocast_enabled):
+                     if (vsa_available and self.attn_backend == VideoSparseAttentionBackend):
+                         self.attn_metadata_builder_cls = self.attn_backend.get_builder_cls()
+
+--- a/fastvideo/pipelines/stages/base.py
++++ b/fastvideo/pipelines/stages/base.py
+@@ -107,7 +107,8 @@
+     @property
+     def device(self) -> torch.device:
+         """Get the device for this stage."""
+-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
++        from fastvideo.distributed.parallel_state import get_local_torch_device
++        return get_local_torch_device()
+
+     def set_logging(self, enable: bool):
+         """
+@@ -180,12 +181,12 @@
+         """Run forward, with the optional timing and logging wrapper."""
+         if envs.FASTVIDEO_STAGE_LOGGING:
+             logger.info("[%s] Starting execution", stage_name)
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             start_time = time.perf_counter()
+
+             try:
+                 result = self.forward(batch, fastvideo_args)
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 execution_time = time.perf_counter() - start_time
+                 logger.info("[%s] Execution completed in %s ms", stage_name, execution_time * 1000)
+                 batch.logging_info.add_stage_execution_time(stage_key, execution_time)
+@@ -194,7 +195,7 @@
+                 if component_metric is not None:
+                     batch.logging_info.add_stage_metric(stage_key, "component_metric", component_metric)
+             except Exception as e:
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 execution_time = time.perf_counter() - start_time
+                 logger.error("[%s] Error during execution after %s ms: %s", stage_name, execution_time * 1000, e)
+                 logger.error("[%s] Traceback: %s", stage_name, traceback.format_exc())
+--- a/fastvideo/pipelines/stages/decoding.py
++++ b/fastvideo/pipelines/stages/decoding.py
+@@ -177,7 +177,7 @@
+             latents = latents.contiguous(memory_format=torch.channels_last_3d)
+
+         # Decode latents
+-        with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled):
++        with torch.autocast(device_type=get_local_torch_device().type, dtype=vae_dtype, enabled=vae_autocast_enabled):
+             if fastvideo_args.pipeline_config.vae_tiling:
+                 self.vae.enable_tiling()
+             # if fastvideo_args.vae_sp:
+@@ -246,7 +246,7 @@
+             cache = self.vae.get_streaming_cache()
+
+         # Decode latents with streaming
+-        with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled):
++        with torch.autocast(device_type=get_local_torch_device().type, dtype=vae_dtype, enabled=vae_autocast_enabled):
+             if fastvideo_args.pipeline_config.vae_tiling:
+                 self.vae.enable_tiling()
+             if not vae_autocast_enabled:
+--- a/fastvideo/pipelines/stages/text_encoding.py
++++ b/fastvideo/pipelines/stages/text_encoding.py
+@@ -217,11 +217,15 @@
+             first_param = next(text_encoder.parameters(), None)
+             encoder_device = first_param.device if first_param is not None else torch.device(target_device)
+             moved_for_forward = False
++            keep_resident = False
+             if (first_param is not None and not isinstance(first_param, DTensor)
+                     and encoder_device.type != torch.device(target_device).type):
+                 text_encoder = text_encoder.to(target_device)
+                 encoder_device = torch.device(target_device)
+                 moved_for_forward = True
++                if encoder_device.type == "mlu":
++                    free_memory, _ = torch.mlu.mem_get_info(encoder_device)
++                    keep_resident = free_memory >= 44 * 1024**3
+
+             # An explicit `device=` wins. Otherwise follow the encoder's real
+             # param device. Once it has been moved for the forward that is the
+@@ -331,7 +335,9 @@
+             embeds_list.append(prompt_embeds)
+             if return_attention_mask:
+                 attn_masks_list.append(attention_mask.to(device=target_device))
+-            if moved_for_forward and fastvideo_args.text_encoder_cpu_offload:
++            if keep_resident and hasattr(text_encoder, "_fastvideo_input_device"):
++                text_encoder._fastvideo_input_device = encoder_device
++            if moved_for_forward and not keep_resident and fastvideo_args.text_encoder_cpu_offload:
+                 text_encoder.to("cpu")
+         self._last_audio_embeds = audio_embeds_list if is_ltx2 else None
+         return self.return_embeds(embeds_list, attn_masks_list, return_type, return_attention_mask, indices)
+--- a/fastvideo/platforms/__init__.py
++++ b/fastvideo/platforms/__init__.py
+@@ -121,6 +121,10 @@
+     # TODO(will): if we need to support other platforms, we should consider if
+     # vLLM's plugin architecture is suitable for our needs.
+
++    import os
++    if os.environ.get("FASTVIDEO_TARGET_PLATFORM") == "mlu":
++        return "fastvideo.platforms.mlu.MluPlatform"
++
+     # Try MPS first on macOS
+     platform_cls_qualname = mps_platform_plugin()
+     if platform_cls_qualname is not None:
+--- /dev/null
++++ b/fastvideo/platforms/mlu.py
+@@ -0,0 +1,25 @@
++import torch
++import torch_mlu
++from fastvideo.platforms.cpu import CpuPlatform
++from fastvideo.platforms.interface import PlatformEnum, AttentionBackendEnum
++
++
++class MluPlatform(CpuPlatform):
++    _enum = PlatformEnum.OOT
++    device_name = "MLU"
++    device_type = "mlu"
++    dispatch_key = "PrivateUse1"
++    device_control_env_var = "MLU_VISIBLE_DEVICES"
++
++    @classmethod
++    def get_attn_backend_cls(cls, selected_backend, head_size, dtype):
++        assert selected_backend in (None, AttentionBackendEnum.TORCH_SDPA)
++        return "fastvideo.attention.backends.sdpa.SDPABackend"
++
++    @classmethod
++    def get_device_total_memory(cls, device_id=0):
++        return torch.mlu.get_device_properties(device_id).total_memory
++
++    @classmethod
++    def get_device_name(cls, device_id=0):
++        return torch.mlu.get_device_name(device_id)
+--- a/fastvideo/worker/gpu_worker.py
++++ b/fastvideo/worker/gpu_worker.py
+@@ -70,7 +70,14 @@
+         from fastvideo.platforms import current_platform
+
+         # Set the CUDA device BEFORE any CUDA calls
+-        if current_platform.is_cuda_alike():
++        if current_platform.device_type == "mlu":
++            from tianyi.platforms.MLU_590.precision import set_precision
++
++            set_precision()
++            torch.set_num_threads(8)
++            torch.mlu.set_device(self.device)
++            self.init_gpu_memory = torch.mlu.mem_get_info(self.device)[0]
++        elif current_platform.is_cuda_alike():
+             torch.cuda.set_device(self.device)
+             self.init_gpu_memory = torch.cuda.mem_get_info(self.device)[0]
+             if current_platform.is_cuda():
+--- a/fastvideo/worker/multiproc_executor.py
++++ b/fastvideo/worker/multiproc_executor.py
+@@ -748,7 +748,7 @@
+                         # result tensor shared by CUDA IPC to avoid serialization overhead
+                         result = output_batch.output
+                         extra = output_batch.extra or {}
+-                        extra["peak_memory_mb"] = (torch.cuda.max_memory_allocated() / (1024 * 1024))
++                        extra["peak_memory_mb"] = (torch.mlu.max_memory_allocated() / (1024 * 1024))
+                         self.pipe.send({
+                             "output_batch": result,
+                             "logging_info": logging_info,

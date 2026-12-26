@@ -16,7 +16,7 @@ from tianyi.models.docugan.infer import generate, load_model
 
 @torch.inference_mode()
 def extract(images, model):
-    device = "cuda:0"
+    device = next(model.parameters()).device
     mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
     std = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
     tensors = []
@@ -59,7 +59,7 @@ def polynomial_kid(x, y):
     )
 
 
-def main():
+def main(*, generation_device="cuda:0", feature_device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["docugan"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -67,7 +67,7 @@ def main():
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     references = load_references(config)
-    generator = load_model()
+    generator = load_model(generation_device)
     generated = [
         generate(generator, config["seed"] + index) for index in range(config["count"])
     ]
@@ -80,7 +80,7 @@ def main():
     model = inception_v3(weights=Inception_V3_Weights.IMAGENET1K_V1)
     model.transform_input = False
     model.fc = torch.nn.Identity()
-    model.eval().to("cuda:0")
+    model.eval().to(feature_device)
     real = extract(references, model)
     fake = extract(generated, model)
     np.savez_compressed(

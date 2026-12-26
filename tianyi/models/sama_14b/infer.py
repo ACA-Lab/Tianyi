@@ -14,7 +14,7 @@ HEIGHT = 480
 WIDTH = 832
 
 
-def load_pipeline():
+def load_pipeline(device):
     checkpoint = hf_hub_download(
         "syxbb/SAMA-14B",
         "sama_14b_ema.safetensors",
@@ -30,7 +30,7 @@ def load_pipeline():
             "google/umt5-xxl/*",
         ],
     )
-    return sama.init_pipeline("cuda:0", "", checkpoint, base)
+    return sama.init_pipeline(device, "", checkpoint, base)
 
 
 def generate(pipe, source, prompt, seed, output):
@@ -64,7 +64,7 @@ def generate(pipe, source, prompt, seed, output):
     sama.save_video(video, str(output), fps=fps, quality=5)
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -93,10 +93,11 @@ def main():
             )
         ]
 
-    pipe = load_pipeline()
+    pipe = load_pipeline(device)
     for request in requests:
         generate(pipe, **request)
-        torch.cuda.empty_cache()
+        if device.startswith("cuda"):
+            torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":

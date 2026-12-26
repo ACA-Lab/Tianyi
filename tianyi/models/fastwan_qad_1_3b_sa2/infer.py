@@ -11,8 +11,8 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
-    requests = read_requests(__doc__)
+def main(description=__doc__):
+    requests = read_requests(description)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     base = Path(snapshot_download(**config["base"]))
     weights = Path(hf_hub_download(**config["checkpoint"]))

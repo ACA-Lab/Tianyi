@@ -12,7 +12,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     bases = json.loads(
         Path(__file__).resolve().parents[1].joinpath("lora_bases.json").read_text()
     )
@@ -25,7 +25,7 @@ def load_pipeline(config):
     pipeline.scheduler = FlowMatchEulerDiscreteScheduler.from_config(
         config["scheduler"]
     )
-    pipeline.to("cuda:0")
+    pipeline.to(device)
     pipeline.vae.float()
     return pipeline
 

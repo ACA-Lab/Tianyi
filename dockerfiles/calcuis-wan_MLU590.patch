@@ -1,0 +1,43 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1975,7 +1975,6 @@
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+--- a/comfy/extra_samplers/uni_pc.py
++++ b/comfy/extra_samplers/uni_pc.py
+@@ -642,3 +642,3 @@
+                 else:
+-                    rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1])
++                    rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu()).to(b.device)
+         else:
+--- a/comfy/extra_samplers/uni_pc.py
++++ b/comfy/extra_samplers/uni_pc.py
+@@ -652,3 +652,3 @@
+             else:
+-                rhos_c = torch.linalg.solve(R, b)
++                rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(b.device)
+
+--- a/comfy/ldm/modules/attention.py
++++ b/comfy/ldm/modules/attention.py
+@@ -599,3 +599,12 @@
+     if SDP_BATCH_LIMIT >= b:
+-        out = comfy.ops.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False, **sdpa_extra)
++        if mask is None and q.shape[-2] == k.shape[-2] == 32760:
++            # Split Wan's 81-frame queries without cutting the key/value context.
++            out = torch.empty_like(q)
++            for start in range(0, q.size(-2), 128):
++                rows = slice(start, start + 128)
++                out[..., rows, :] = comfy.ops.scaled_dot_product_attention(
++                    q[..., rows, :], k, v, **sdpa_extra
++                )
++        else:
++            out = comfy.ops.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False, **sdpa_extra)
+         if not skip_output_reshape:

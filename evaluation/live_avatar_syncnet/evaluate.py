@@ -35,7 +35,7 @@ def prepare(host_output):
     (host_output / "requests.json").write_text(json.dumps(requests, indent=2) + "\n")
 
 
-def score(output):
+def score(output, *, device="cuda"):
     from huggingface_hub import hf_hub_download
     from syncnet_pipeline import PipelineConfig, SyncNetPipeline
 
@@ -47,7 +47,7 @@ def score(output):
             ),
             s3fd_weights=hf_hub_download(**SYNCNET, filename="auxiliary/sfd_face.pth"),
         ),
-        device="cuda",
+        device=device,
     )
     samples = []
     for case in json.loads(CASES.read_text()):

@@ -1,0 +1,13 @@
+--- a/watermark_anything/models/wam.py
++++ b/watermark_anything/models/wam.py
+@@ -165 +165 @@
+-        resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR)
++        resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR, antialias=False)
+@@ -208 +208 @@
+-        resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR)
++        resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR, antialias=False)
+--- a/notebooks/inference_utils.py
++++ b/notebooks/inference_utils.py
+@@ -71 +71 @@
+-        checkpoint = torch.load(ckpt_path, map_location='cpu')
++        checkpoint = torch.load(ckpt_path, map_location='cpu', weights_only=False)

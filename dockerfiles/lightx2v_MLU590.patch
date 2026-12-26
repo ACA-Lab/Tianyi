@@ -1,0 +1,115 @@
+--- a/lightx2v/common/ops/rope/torch_rope.py
++++ b/lightx2v/common/ops/rope/torch_rope.py
+@@ -10,8 +10,12 @@
+ except ImportError:
+     magi_register_custom_op = None
+
+ from .template import RopeTemplate, broadcast_freqs
++
++
++def _pack_mlu_complex_freqs(cos: torch.Tensor, sin: torch.Tensor):
++    return torch.view_as_complex(torch.stack((cos, sin), dim=-1).contiguous())
+
+
+ @ROPE_REGISTER("torch_complex_rope")
+ class TorchComplexRope(RopeTemplate):
+@@ -43,9 +47,13 @@
+             elif cos.shape[-1] != rotary_dim // 2:
+                 raise ValueError(f"RoPE frequency width must be {rotary_dim // 2} or {rotary_dim}, got {cos.shape[-1]}.")
+         else:
+             raise TypeError(f"Unsupported RoPE frequency type: {type(freqs)!r}")
+-        return torch.complex(cos.to(self.compute_dtype), sin.to(self.compute_dtype)).contiguous()
++        cos, sin = cos.to(self.compute_dtype), sin.to(self.compute_dtype)
++        if cos.device.type == "mlu":
++            # The candidate's complex.out dispatch uses the MLU backend fallback.
++            return _pack_mlu_complex_freqs(cos, sin)
++        return torch.complex(cos, sin).contiguous()
+
+     def apply(self, q: torch.Tensor, k: torch.Tensor, freqs, **kwargs):
+         rotary_dim = kwargs.get("rotary_dim", q.shape[-1])
+         freqs = self.prepare_freqs(freqs, rotary_dim=rotary_dim)
+--- a/lightx2v/common/ops/norm/triton_ops.py
++++ b/lightx2v/common/ops/norm/triton_ops.py
+@@ -847,24 +847,32 @@
+     BLOCK_N = min(MAX_FUSED_SIZE, triton.next_power_of_2(N))
+     if N > BLOCK_N:
+         raise RuntimeError("This layer norm doesn't support feature dim >= 64KB.")
+     num_warps = min(max(BLOCK_N // 256, 1), 8)
+-    _norm_infer_kernel[(M,)](
+-        x,
+-        out,
+-        weight if weight is not None else x,  # dummy when HAS_WEIGHT=False
+-        bias if bias is not None else x,  # dummy when HAS_BIAS=False
+-        x.stride(0),
+-        out.stride(0),
+-        M,
+-        N,
+-        eps,
+-        IS_RMS_NORM=is_rms_norm,
+-        HAS_WEIGHT=weight is not None,
+-        HAS_BIAS=bias is not None,
+-        BLOCK_N=BLOCK_N,
+-        num_warps=num_warps,
+-    )
++    rows_per_launch = max(M, 1)
++    if x.device.type == "mlu":
++        # BANG checks grid_x * compiled num_warps. The pinned compiler
++        # maps 1/2 requested warps to 1 and 4/8 requested warps to 4.
++        rows_per_launch = 65535 // (4 if num_warps >= 4 else 1)
++    for start in range(0, max(M, 1), rows_per_launch):
++        stop = min(start + rows_per_launch, M)
++        x_rows, out_rows = (x, out) if start == 0 and stop == M else (x[start:stop], out[start:stop])
++        _norm_infer_kernel[(stop - start,)](
++            x_rows,
++            out_rows,
++            weight if weight is not None else x_rows,  # dummy when HAS_WEIGHT=False
++            bias if bias is not None else x_rows,  # dummy when HAS_BIAS=False
++            x.stride(0),
++            out.stride(0),
++            M,
++            N,
++            eps,
++            IS_RMS_NORM=is_rms_norm,
++            HAS_WEIGHT=weight is not None,
++            HAS_BIAS=bias is not None,
++            BLOCK_N=BLOCK_N,
++            num_warps=num_warps,
++        )
+     return out
+
+
+ if magi_register_custom_op is not None:
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -7,6 +7,13 @@
+ from lightx2v.models.schedulers.scheduler import BaseScheduler
+ from lightx2v.utils.utils import masks_like
+ from lightx2v_platform.base.global_var import AI_DEVICE
++
++
++def _solve_coefficients(matrix, rhs):
++    if matrix.device.type == "mlu":
++        # The small UniPC coefficient solve is unsupported on MLU.
++        return torch.linalg.solve(matrix.cpu(), rhs.cpu())
++    return torch.linalg.solve(matrix, rhs)
+ 
+ 
+ class WanScheduler(BaseScheduler):
+@@ -266,7 +273,7 @@
+             if order == 2:
+                 rhos_p = torch.tensor([0.5], dtype=x.dtype, device=device)
+             else:
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = _solve_coefficients(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
+         else:
+             D1s = None
+ 
+@@ -368,7 +375,7 @@
+         if order == 1:
+             rhos_c = torch.tensor([0.5], dtype=x.dtype, device=device)
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = _solve_coefficients(R, b).to(device).to(x.dtype)
+ 
+         x_t_ = sigma_t / sigma_s0 * x - alpha_t * h_phi_1 * m0
+         if D1s is not None:

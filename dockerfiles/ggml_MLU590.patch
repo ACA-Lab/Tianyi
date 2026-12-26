@@ -1,0 +1,1093 @@
+diff --git a/ggml/CMakeLists.txt b/ggml/CMakeLists.txt
+index 4af7fc8..c6c4efa 100644
+--- a/ggml/CMakeLists.txt
++++ b/ggml/CMakeLists.txt
+@@ -84,6 +84,7 @@ endif()
+
+ option(BUILD_SHARED_LIBS           "ggml: build shared libraries" ${BUILD_SHARED_LIBS_DEFAULT})
+ option(GGML_BACKEND_DL             "ggml: build backends as dynamic libraries (requires BUILD_SHARED_LIBS)" OFF)
++option(GGML_MLU                    "ggml: build the Cambricon MLU backend module" OFF)
+ set(GGML_BACKEND_DIR "" CACHE PATH "ggml: directory to load dynamic backends from (requires GGML_BACKEND_DL")
+
+ #
+diff --git a/ggml/src/CMakeLists.txt b/ggml/src/CMakeLists.txt
+index 9477320..abacda3 100644
+--- a/ggml/src/CMakeLists.txt
++++ b/ggml/src/CMakeLists.txt
+@@ -593,6 +593,7 @@ ggml_add_backend(ET)
+ ggml_add_backend(HIP)
+ ggml_add_backend(METAL)
+ ggml_add_backend(MUSA)
++ggml_add_backend(MLU)
+ ggml_add_backend(RPC)
+ ggml_add_backend(VirtGPU)
+ ggml_add_backend(SYCL)
+diff --git a/ggml/src/ggml-mlu/CMakeLists.txt b/ggml/src/ggml-mlu/CMakeLists.txt
+new file mode 100644
+index 0000000..7e9ab3b
+--- /dev/null
++++ b/ggml/src/ggml-mlu/CMakeLists.txt
+@@ -0,0 +1,32 @@
++if (NOT GGML_BACKEND_DL OR NOT BUILD_SHARED_LIBS OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
++    message(FATAL_ERROR "GGML_MLU requires Linux, BUILD_SHARED_LIBS, and GGML_BACKEND_DL")
++endif()
++
++set(GGML_MLU_PYTHON "/torch/venv3/pytorch/bin/python3" CACHE FILEPATH "Pinned torch_mlu interpreter")
++set(GGML_MLU_SITE "/torch/venv3/pytorch/lib/python3.12/site-packages" CACHE PATH "Pinned torch_mlu site-packages")
++set(GGML_MLU_NEUWARE "/usr/local/neuware" CACHE PATH "Cambricon Neuware SDK")
++
++find_package(Python3 3.12 EXACT REQUIRED COMPONENTS Development.Embed)
++find_library(MLU_CNRT cnrt PATHS "${GGML_MLU_NEUWARE}/lib64" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_CNNL cnnl PATHS "${GGML_MLU_NEUWARE}/lib64" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_CNNL_EXTRA cnnl_extra PATHS "${GGML_MLU_NEUWARE}/lib64" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_TORCH_CPU torch_cpu PATHS "${GGML_MLU_SITE}/torch/lib" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_TORCH_PYTHON torch_python PATHS "${GGML_MLU_SITE}/torch/lib" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_C10 c10 PATHS "${GGML_MLU_SITE}/torch/lib" NO_DEFAULT_PATH REQUIRED)
++find_library(MLU_TORCH_MLU torch_mlu PATHS "${GGML_MLU_SITE}/torch_mlu/csrc/lib" NO_DEFAULT_PATH REQUIRED)
++
++ggml_add_backend_library(ggml-mlu
++    ggml-mlu.cpp mlu-ops.cpp mlu-rope.cpp mlu-half-matmul.cpp mlu-flash-attn.cpp)
++target_compile_features(ggml-mlu PRIVATE cxx_std_17)
++target_compile_definitions(ggml-mlu PRIVATE
++    GGML_MLU_PYTHON="${GGML_MLU_PYTHON}"
++    GGML_MLU_TORCH_MODULE="${GGML_MLU_SITE}/torch_mlu/__init__.py")
++target_include_directories(ggml-mlu SYSTEM PRIVATE
++    "${GGML_MLU_SITE}/torch/include"
++    "${GGML_MLU_SITE}/torch/include/torch/csrc/api/include"
++    "${GGML_MLU_SITE}/torch_mlu/csrc/include"
++    "${GGML_MLU_NEUWARE}/include")
++target_link_libraries(ggml-mlu PRIVATE
++    "${MLU_CNRT}" "${MLU_CNNL}" "${MLU_CNNL_EXTRA}" "${MLU_TORCH_PYTHON}" "${MLU_TORCH_CPU}"
++    "${MLU_TORCH_MLU}" "${MLU_C10}" Python3::Python)
++target_link_options(ggml-mlu PRIVATE "-Wl,--no-undefined")
+diff --git a/ggml/src/ggml-mlu/ggml-mlu.cpp b/ggml/src/ggml-mlu/ggml-mlu.cpp
+new file mode 100644
+index 0000000..dad6518
+--- /dev/null
++++ b/ggml/src/ggml-mlu/ggml-mlu.cpp
+@@ -0,0 +1,286 @@
++// Register one logical Cambricon device. The launcher maps the selected
++// physical card to MLU0 for both the projector and the language model.
++#include "ggml-backend-impl.h"
++#include "ggml-impl.h"
++#include "mlu-ops.h"
++
++#include <Python.h>
++#include <cnrt.h>
++
++#include <cinttypes>
++#include <cstdlib>
++#include <cstring>
++#include <exception>
++#include <mutex>
++#include <new>
++#include <stdexcept>
++
++namespace {
++
++static_assert(GGML_BACKEND_API_VERSION == 3);
++constexpr int logical_device = 0;
++constexpr char backend_name[] = "MLU0";
++constexpr char backend_description[] = "Cambricon MLU logical device 0";
++ggml_guid backend_guid{0x5b, 0x40, 0x1d, 0x80, 0x96, 0xc8, 0x4c, 0xaf,
++                       0x91, 0x4f, 0xcf, 0x95, 0xdc, 0x48, 0x3d, 0x09};
++
++ggml_backend_reg_t registry();
++ggml_backend_dev_t device();
++ggml_backend_buffer_type_t device_buffer();
++
++bool select_device() {
++    return cnrtSetDevice(logical_device) == cnrtSuccess;
++}
++
++void check(cnrtRet_t result, const char * operation) {
++    if (result != cnrtSuccess) {
++        GGML_ABORT("GGML MLU %s failed: CNRT status %d", operation, static_cast<int>(result));
++    }
++}
++
++void free_buffer(ggml_backend_buffer_t buffer) {
++    if (buffer->context && select_device()) {
++        const auto status = cnrtFree(buffer->context);
++        if (status != cnrtSuccess) {
++            GGML_LOG_ERROR("GGML MLU free failed: CNRT status %d\n", static_cast<int>(status));
++        }
++    }
++}
++
++void * buffer_base(ggml_backend_buffer_t buffer) {
++    return buffer->context;
++}
++
++void set_tensor(ggml_backend_buffer_t, ggml_tensor * tensor, const void * src, size_t offset, size_t size) {
++    check(cnrtSetDevice(logical_device), "select device");
++    check(cnrtMemcpy(static_cast<char *>(tensor->data) + offset, const_cast<void *>(src),
++                     size, cnrtMemcpyHostToDev), "copy to device");
++}
++
++void get_tensor(ggml_backend_buffer_t, const ggml_tensor * tensor, void * dst, size_t offset, size_t size) {
++    check(cnrtSetDevice(logical_device), "select device");
++    check(cnrtMemcpy(dst, static_cast<char *>(tensor->data) + offset, size, cnrtMemcpyDevToHost), "copy to host");
++}
++
++void memset_tensor(ggml_backend_buffer_t, ggml_tensor * tensor, uint8_t value, size_t offset, size_t size) {
++    check(cnrtSetDevice(logical_device), "select device");
++    check(cnrtMemset(static_cast<char *>(tensor->data) + offset, value, size), "set tensor bytes");
++}
++
++bool copy_tensor(ggml_backend_buffer_t, const ggml_tensor * src, ggml_tensor * dst) {
++    const auto buffer = src->view_src ? src->view_src->buffer : src->buffer;
++    if (!buffer || buffer->buft != device_buffer() || !ggml_are_same_layout(src, dst) ||
++        !ggml_is_contiguous(src)) {
++        return false;
++    }
++    if (src->data == dst->data) {
++        return true;
++    }
++    check(cnrtSetDevice(logical_device), "select device");
++    check(cnrtMemcpy(dst->data, src->data, ggml_nbytes(src), cnrtMemcpyDevToDev), "copy within device");
++    return true;
++}
++
++void clear_buffer(ggml_backend_buffer_t buffer, uint8_t value) {
++    check(cnrtSetDevice(logical_device), "select device");
++    check(cnrtMemset(buffer->context, value, buffer->size), "clear buffer");
++}
++
++ggml_backend_buffer_t alloc_buffer(ggml_backend_buffer_type_t type, size_t size) {
++    void * ptr = nullptr;
++    if (!select_device() || cnrtMalloc(&ptr, size) != cnrtSuccess) {
++        return nullptr;
++    }
++    ggml_backend_buffer_i iface{};
++    iface.free_buffer = free_buffer;
++    iface.get_base = buffer_base;
++    iface.memset_tensor = memset_tensor;
++    iface.set_tensor = set_tensor;
++    iface.get_tensor = get_tensor;
++    iface.cpy_tensor = copy_tensor;
++    iface.clear = clear_buffer;
++    return ggml_backend_buffer_init(type, iface, ptr, size);
++}
++
++ggml_backend_buffer_type_t device_buffer() {
++    static ggml_backend_buffer_type buffer = [] {
++        ggml_backend_buffer_type value{};
++        value.device = device();
++        value.iface.get_name = [](ggml_backend_buffer_type_t) { return backend_name; };
++        value.iface.alloc_buffer = alloc_buffer;
++        value.iface.get_alignment = [](ggml_backend_buffer_type_t) -> size_t { return 256; };
++        return value;
++    }();
++    return &buffer;
++}
++
++// The torch_mlu Python extension registers the PrivateUse1 kernels.
++// Keep the interpreter alive for the lifetime of the process.
++bool register_aten() {
++    static std::once_flag once;
++    static bool registered = false;
++    std::call_once(once, [] {
++        if (!Py_IsInitialized()) {
++            PyConfig config;
++            PyConfig_InitIsolatedConfig(&config);
++            config.install_signal_handlers = 0;
++            config.write_bytecode = 0;
++            auto status = PyConfig_SetBytesString(&config, &config.program_name, GGML_MLU_PYTHON);
++            if (!PyStatus_Exception(status)) {
++                status = Py_InitializeFromConfig(&config);
++            }
++            if (PyStatus_Exception(status)) {
++                GGML_LOG_ERROR("GGML MLU Python bootstrap failed: %s\n", status.err_msg ? status.err_msg : "unknown");
++                PyConfig_Clear(&config);
++                return;
++            }
++            PyConfig_Clear(&config);
++            PyEval_SaveThread();
++        }
++        const auto gil = PyGILState_Ensure();
++        auto * module = PyImport_ImportModule("torch_mlu");
++        auto * origin = module ? PyObject_GetAttrString(module, "__file__") : nullptr;
++        registered = origin && PyUnicode_Check(origin) &&
++                     PyUnicode_CompareWithASCIIString(origin, GGML_MLU_TORCH_MODULE) == 0;
++        if (PyErr_Occurred()) {
++            PyErr_Print();
++        }
++        Py_XDECREF(origin);
++        Py_XDECREF(module);
++        PyGILState_Release(gil);
++        if (!registered) {
++            GGML_LOG_ERROR("GGML MLU requires torch_mlu from %s\n", GGML_MLU_TORCH_MODULE);
++        }
++    });
++    return registered;
++}
++
++void trace_operand(const char * role, const ggml_tensor & tensor) {
++    GGML_LOG_DEBUG("ggml_mlu: %s name=%s type=%s ne=[%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64
++                   "] nb=[%zu,%zu,%zu,%zu]\n", role, tensor.name, ggml_type_name(tensor.type),
++                   tensor.ne[0], tensor.ne[1], tensor.ne[2], tensor.ne[3],
++                   tensor.nb[0], tensor.nb[1], tensor.nb[2], tensor.nb[3]);
++}
++
++enum ggml_status graph_compute(ggml_backend_t, ggml_cgraph * graph) {
++    if (!select_device()) {
++        return GGML_STATUS_FAILED;
++    }
++    const ggml_tensor * current = nullptr;
++    const auto belongs_to_device = [](const ggml_tensor * tensor) {
++        const auto buffer = tensor->view_src ? tensor->view_src->buffer : tensor->buffer;
++        return buffer && buffer->buft == device_buffer();
++    };
++    const auto * trace_setting = std::getenv("GGML_MLU_TRACE");
++    const bool trace = trace_setting && std::strcmp(trace_setting, "1") == 0;
++    bool succeeded = true;
++    try {
++        for (int index = 0; index < ggml_graph_n_nodes(graph); ++index) {
++            auto * node = ggml_graph_node(graph, index);
++            if (!(node->flags & GGML_TENSOR_FLAG_COMPUTE) || ggml_mlu::is_view(node->op)) {
++                continue;
++            }
++            if (ggml_is_empty(node)) {
++                if (trace) {
++                    GGML_LOG_DEBUG("ggml_mlu: elide empty index=%d op=%s name=%s ne=[%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64 "]\n",
++                                   index, ggml_op_name(node->op), node->name,
++                                   node->ne[0], node->ne[1], node->ne[2], node->ne[3]);
++                }
++                continue;
++            }
++            current = node;
++            if (!ggml_mlu::supports(*node) || !belongs_to_device(node)) {
++                throw std::runtime_error("unsupported node or destination outside the MLU buffer");
++            }
++            for (const auto * src : node->src) {
++                if (src && !belongs_to_device(src)) {
++                    throw std::runtime_error("input outside the MLU buffer");
++                }
++            }
++            if (trace) {
++                GGML_LOG_DEBUG("ggml_mlu: dispatch index=%d op=%s params32=[%d,%d,%d,%d,%d]\n",
++                               index, ggml_op_name(node->op), node->op_params[0], node->op_params[1],
++                               node->op_params[2], node->op_params[3], node->op_params[4]);
++                trace_operand("dst", *node);
++                for (const auto * src : node->src) {
++                    if (src) {
++                        trace_operand("src", *src);
++                    }
++                }
++            }
++            ggml_mlu::compute(*node);
++        }
++    } catch (const std::exception & error) {
++        GGML_LOG_ERROR("GGML MLU compute failed for %s (%s): %s\n",
++                       current ? current->name : "(no node)", current ? ggml_op_name(current->op) : "-", error.what());
++        succeeded = false;
++    }
++    const auto status = cnrtSyncDevice();
++    return succeeded && status == cnrtSuccess ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
++}
++
++ggml_backend_t init_device(ggml_backend_dev_t dev, const char *) {
++    if (!select_device() || !register_aten()) {
++        return nullptr;
++    }
++    ggml_backend_i iface{};
++    iface.get_name = [](ggml_backend_t) { return backend_name; };
++    iface.free = [](ggml_backend_t backend) { delete backend; };
++    iface.graph_compute = graph_compute;
++    return new (std::nothrow) ggml_backend{&backend_guid, iface, dev, nullptr};
++}
++
++void memory(ggml_backend_dev_t, size_t * available, size_t * total) {
++    if (!select_device() || cnrtMemGetInfo(available, total) != cnrtSuccess) {
++        *available = *total = 0;
++    }
++}
++
++ggml_backend_dev_t device() {
++    static ggml_backend_device dev = [] {
++        ggml_backend_device value{};
++        value.reg = registry();
++        auto & iface = value.iface;
++        iface.get_name = [](ggml_backend_dev_t) { return backend_name; };
++        iface.get_description = [](ggml_backend_dev_t) { return backend_description; };
++        iface.get_memory = memory;
++        iface.get_type = [](ggml_backend_dev_t) { return GGML_BACKEND_DEVICE_TYPE_GPU; };
++        iface.get_props = [](ggml_backend_dev_t registered_device, ggml_backend_dev_props * props) {
++            *props = {};
++            props->name = backend_name;
++            props->description = backend_description;
++            props->type = GGML_BACKEND_DEVICE_TYPE_GPU;
++            memory(registered_device, &props->memory_free, &props->memory_total);
++        };
++        iface.init_backend = init_device;
++        iface.get_buffer_type = [](ggml_backend_dev_t) { return device_buffer(); };
++        iface.supports_op = [](ggml_backend_dev_t, const ggml_tensor * op) { return op && ggml_mlu::supports(*op); };
++        iface.supports_buft = [](ggml_backend_dev_t, ggml_backend_buffer_type_t buf) { return buf == device_buffer(); };
++        return value;
++    }();
++    return &dev;
++}
++
++ggml_backend_reg_t registry() {
++    static ggml_backend_reg reg = [] {
++        ggml_backend_reg value{};
++        value.api_version = GGML_BACKEND_API_VERSION;
++        value.iface.get_name = [](ggml_backend_reg_t) { return "MLU"; };
++        value.iface.get_device_count = [](ggml_backend_reg_t) -> size_t {
++            unsigned int count = 0;
++            return cnrtGetDeviceCount(&count) == cnrtSuccess && count == 1 ? 1 : 0;
++        };
++        value.iface.get_device = [](ggml_backend_reg_t, size_t index) -> ggml_backend_dev_t {
++            if (index != 0) {
++                return nullptr;
++            }
++            return device();
++        };
++        return value;
++    }();
++    return &reg;
++}
++
++}  // namespace
++
++GGML_BACKEND_DL_IMPL(registry)
+diff --git a/ggml/src/ggml-mlu/mlu-cnnl.h b/ggml/src/ggml-mlu/mlu-cnnl.h
+new file mode 100644
+index 0000000..71132e2
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-cnnl.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include <cnnl.h>
++
++#include <stdexcept>
++#include <string>
++
++namespace ggml_mlu {
++
++inline void check_cnnl(cnnlStatus_t status, const char * operation) {
++    if (status != CNNL_STATUS_SUCCESS) {
++        throw std::runtime_error(std::string(operation) + ": " + cnnlGetErrorString(status));
++    }
++}
++
++template<class T, cnnlStatus_t (*Create)(T *), cnnlStatus_t (*Destroy)(T)>
++class cnnl_descriptor {
++public:
++    cnnl_descriptor() { check_cnnl(Create(&value_), "create CNNL descriptor"); }
++    ~cnnl_descriptor() { Destroy(value_); }
++    cnnl_descriptor(const cnnl_descriptor &) = delete;
++    cnnl_descriptor & operator=(const cnnl_descriptor &) = delete;
++    T get() const { return value_; }
++
++private:
++    T value_ = nullptr;
++};
++
++using tensor_desc = cnnl_descriptor<cnnlTensorDescriptor_t, cnnlCreateTensorDescriptor, cnnlDestroyTensorDescriptor>;
++
++}  // namespace ggml_mlu
+diff --git a/ggml/src/ggml-mlu/mlu-flash-attn.cpp b/ggml/src/ggml-mlu/mlu-flash-attn.cpp
+new file mode 100644
+index 0000000..a45401d
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-flash-attn.cpp
+@@ -0,0 +1,133 @@
++// CNNL's fused primitive preserves the grouped heads and additive mask in
++// the pinned GGML graph. The sm_80 MMA query preparation is explicit.
++#include "mlu-ops.h"
++#include "mlu-cnnl.h"
++#include "ggml-impl.h"
++
++#include <aten/cnnl/cnnlHandle.h>
++#include <cnnl_extra.h>
++
++#include <limits>
++
++namespace ggml_mlu {
++namespace {
++
++using flash_desc =
++    cnnl_descriptor<cnnlFlashAttentionDescriptor_t, cnnlCreateFlashAttentionDescriptor,
++                    cnnlDestroyFlashAttentionDescriptor>;
++
++constexpr int64_t cuda_fattn_kq_stride = 256;
++
++bool cuda_gqa_layout(const ggml_tensor & q, const ggml_tensor & k,
++                     const ggml_tensor & v, const ggml_tensor & mask) {
++    if (k.ne[1] % cuda_fattn_kq_stride != 0) {
++        return false;
++    }
++    for (const auto * tensor : {&q, &k, &v, &mask}) {
++        for (int dim = 1; dim < GGML_MAX_DIMS; ++dim) {
++            if (tensor->nb[dim] % 16 != 0) {
++                return false;
++            }
++        }
++    }
++    return true;
++}
++
++void set_float_descriptor(const tensor_desc & desc, const at::Tensor & tensor) {
++    check_cnnl(cnnlSetTensorDescriptor_v2(desc.get(), CNNL_LAYOUT_ARRAY, CNNL_DTYPE_FLOAT,
++                                         static_cast<int>(tensor.dim()), tensor.sizes().data()),
++               "set CNNL flash tensor descriptor");
++}
++
++}  // namespace
++
++bool supports_flash_attention(const ggml_tensor & op) {
++    const auto * q = op.src[0];
++    const auto * k = op.src[1];
++    const auto * v = op.src[2];
++    const auto * mask = op.src[3];
++    const float scale = ggml_get_op_params_f32(&op, 0);
++    const int64_t int_limit = std::numeric_limits<int>::max();
++    if (!q || !k || !v || op.src[4] || op.type != GGML_TYPE_F32 ||
++        q->type != GGML_TYPE_F32 || k->type != GGML_TYPE_F16 || v->type != GGML_TYPE_F16 ||
++        q->ne[3] != 1 || k->ne[3] != 1 || v->ne[3] != 1 ||
++        q->ne[0] != k->ne[0] || !ggml_are_same_shape(k, v) ||
++        q->ne[1] <= 0 || k->ne[1] < q->ne[1] || q->ne[1] > int_limit || k->ne[1] > int_limit ||
++        op.ne[0] != v->ne[0] || op.ne[1] != q->ne[2] || op.ne[2] != q->ne[1] ||
++        op.ne[3] != 1 || !ggml_is_contiguous(&op) ||
++        !(scale > 0.0f && scale <= 1.0f) ||
++        ggml_get_op_params_f32(&op, 1) != 0.0f || ggml_get_op_params_f32(&op, 2) != 0.0f ||
++        ggml_flash_attn_ext_get_prec(&op) != GGML_PREC_F32) {
++        return false;
++    }
++    if (mask && (mask->type != GGML_TYPE_F16 || mask->ne[0] != k->ne[1] ||
++                 mask->ne[1] < q->ne[1] || mask->ne[2] != 1 || mask->ne[3] != 1 ||
++                 !ggml_is_contiguous(mask))) {
++        return false;
++    }
++
++    if (q->ne[0] == 80) {
++        return q->ne[2] == 16 && k->ne[2] == 16 && q->ne[1] == k->ne[1];
++    }
++    // The traced single-token graph uses GQA. If the source would dispatch
++    // its CUDA vector kernel instead, do not apply the MMA query policy.
++    return q->ne[0] == 128 && q->ne[2] == 28 && k->ne[2] == 4 && mask &&
++           (q->ne[1] != 1 || cuda_gqa_layout(*q, *k, *v, *mask) ||
++            k->ne[1] % cuda_fattn_kq_stride != 0);
++}
++
++void flash_attention(const ggml_tensor & op, const at::Tensor & q, const at::Tensor & k,
++                     const at::Tensor & v, const at::Tensor & mask, const at::Tensor & output) {
++    // CUDA fattn-mma-f16.cuh uses half2(scale) * half2(q), rounded to
++    // half before multiplication by K. Widen only the prepared values.
++    const float scale = ggml_get_op_params_f32(&op, 0);
++    const float half_scale = ggml_fp16_to_fp32(ggml_fp32_to_fp16(scale));
++    const auto q_half = q.to(at::kHalf).to(at::kFloat) * half_scale;
++    const auto query = q_half.to(at::kHalf).to(at::kFloat).transpose(1, 2).contiguous();
++    const auto key = k.to(at::kFloat).transpose(1, 2).contiguous();
++    const auto value = v.to(at::kFloat).transpose(1, 2).contiguous();
++    const auto bias = mask.defined() ? mask.narrow(-2, 0, query.size(1)).to(at::kFloat).contiguous() : at::Tensor{};
++    const auto lse = at::empty({query.size(2), query.size(1)}, query.options());
++    const auto handle = torch_mlu::getCurrentHandle(query.device().index());
++
++    flash_desc descriptor;
++    check_cnnl(cnnlSetFlashAttentionDescriptor_v2(descriptor.get(), CNNL_DTYPE_FLOAT,
++                                                 CNNL_COMPUTATION_HIGH_PRECISION, CNNL_ATTN_MASK_NONE,
++                                                 CNNL_ATTN_TENSOR_LAYOUT_B_S_HN_HS, false, false, false,
++                                                 static_cast<int>(query.size(1)), static_cast<int>(key.size(1)),
++                                                 0.0f, 1.0f), "configure CNNL flash attention");
++    check_cnnl(cnnlSetFlashAttentionAllowTf32(descriptor.get(), false), "disable CNNL flash TF32");
++
++    tensor_desc q_desc;
++    tensor_desc k_desc;
++    tensor_desc v_desc;
++    tensor_desc mask_desc;
++    tensor_desc lse_desc;
++    tensor_desc output_desc;
++    set_float_descriptor(q_desc, query);
++    set_float_descriptor(k_desc, key);
++    set_float_descriptor(v_desc, value);
++    set_float_descriptor(lse_desc, lse);
++    set_float_descriptor(output_desc, output);
++    if (bias.defined()) {
++        set_float_descriptor(mask_desc, bias);
++    }
++    const auto bias_desc = bias.defined() ? mask_desc.get() : nullptr;
++    const void * bias_data = bias.defined() ? bias.data_ptr() : nullptr;
++    size_t bytes = 0;
++    check_cnnl(cnnlGetFlashAttentionForwardWorkspaceSize_v3(
++                   handle, descriptor.get(), q_desc.get(), k_desc.get(), v_desc.get(),
++                   nullptr, nullptr, nullptr, bias_desc, nullptr, lse_desc.get(), output_desc.get(), &bytes),
++               "query CNNL flash workspace");
++    const auto workspace = at::empty({static_cast<int64_t>(bytes)}, query.options().dtype(at::kByte));
++    const size_t rng_state[2] = {0, 0};
++    check_cnnl(cnnlFlashAttentionForward_v2(
++                   handle, descriptor.get(), q_desc.get(), query.data_ptr(), k_desc.get(), key.data_ptr(),
++                   v_desc.get(), value.data_ptr(), nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
++                   bias_desc, bias_data, nullptr, nullptr, rng_state,
++                   bytes ? workspace.data_ptr() : nullptr, bytes, nullptr, nullptr,
++                   lse_desc.get(), lse.data_ptr(), output_desc.get(), output.data_ptr()),
++               "execute CNNL flash attention");
++}
++
++}  // namespace ggml_mlu
+diff --git a/ggml/src/ggml-mlu/mlu-half-matmul.cpp b/ggml/src/ggml-mlu/mlu-half-matmul.cpp
+new file mode 100644
+index 0000000..0c212d0
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-half-matmul.cpp
+@@ -0,0 +1,169 @@
++// Use FP16 for CNNL inputs, accumulation and intermediate output.
++// GGML expects a final FP32 destination.
++#include "mlu-ops.h"
++#include "mlu-cnnl.h"
++#include "ggml-impl.h"
++
++#include <aten/cnnl/cnnlHandle.h>
++
++#include <algorithm>
++#include <cstdint>
++#include <stdexcept>
++
++namespace ggml_mlu {
++namespace {
++
++enum class matrix_route { unsupported, half_cublas, float_mmf, half_mmvf };
++
++bool single_matrix(const ggml_tensor & tensor) {
++    return tensor.ne[2] == 1 && tensor.ne[3] == 1;
++}
++
++bool aligned_half_rows(const ggml_tensor & tensor) {
++    return tensor.nb[0] == sizeof(ggml_fp16_t) &&
++           tensor.nb[1] % (2 * sizeof(ggml_fp16_t)) == 0 &&
++           tensor.nb[2] % (2 * sizeof(ggml_fp16_t)) == 0 &&
++           tensor.nb[3] % (2 * sizeof(ggml_fp16_t)) == 0;
++}
++
++matrix_route classify(const ggml_tensor & op) {
++    const auto * lhs = op.src[0];
++    const auto * rhs = op.src[1];
++    if (!lhs || !rhs || lhs->type != GGML_TYPE_F16 || op.type != GGML_TYPE_F32 ||
++        !single_matrix(*lhs) || !single_matrix(*rhs) || !single_matrix(op) ||
++        !ggml_is_contiguous(&op) || lhs->ne[0] != rhs->ne[0] ||
++        op.ne[0] != lhs->ne[1] || op.ne[1] != rhs->ne[1] ||
++        ggml_get_op_params_i32(&op, 0) != GGML_PREC_DEFAULT) {
++        return matrix_route::unsupported;
++    }
++    if (rhs->type == GGML_TYPE_F16) {
++        // The pinned CUDA code sends this patch projection to cuBLAS.
++        return lhs->ne[0] == 588 && rhs->ne[1] == 1280
++            ? matrix_route::half_cublas : matrix_route::unsupported;
++    }
++    if (rhs->type != GGML_TYPE_F32 || lhs->view_src) {
++        return matrix_route::unsupported;
++    }
++
++    const auto columns = rhs->ne[1];
++    // Match sm_80 precedence: MMVF first, then MMF, then cuBLAS.
++    if (columns == 1 && lhs->ne[0] % 2 == 0 && aligned_half_rows(*lhs)) {
++        return (lhs->ne[0] == 3584 || lhs->ne[0] == 18944) && ggml_is_contiguous(lhs)
++            ? matrix_route::half_mmvf : matrix_route::unsupported;
++    }
++    if (columns <= 16 && lhs->ne[0] % 64 == 0 && lhs->ne[1] % 32 == 0 && aligned_half_rows(*lhs)) {
++        return matrix_route::float_mmf;
++    }
++    return matrix_route::half_cublas;
++}
++
++using matmul_desc = cnnl_descriptor<cnnlMatMulDescriptor_t, cnnlCreateMatMulDescriptor, cnnlDestroyMatMulDescriptor>;
++using matmul_algo = cnnl_descriptor<cnnlMatMulAlgo_t, cnnlCreateMatMulAlgo, cnnlDestroyMatMulAlgo>;
++using heuristic =
++    cnnl_descriptor<cnnlMatMulHeuristicResult_t, cnnlCreateMatMulHeuristicResult, cnnlDestroyMatMulHeuristicResult>;
++
++void set_matrix(const tensor_desc & desc, const at::Tensor & matrix, cnnlDataType_t dtype) {
++    const int64_t dimensions[] = {matrix.size(0), matrix.size(1)};
++    check_cnnl(cnnlSetTensorDescriptor_v2(desc.get(), CNNL_LAYOUT_ARRAY, dtype, 2, dimensions),
++               "set CNNL matrix descriptor");
++}
++
++at::Tensor cnnl_half_matmul(const at::Tensor & weights, const at::Tensor & activations, bool accumulate_f32) {
++    const auto accumulation = accumulate_f32 ? CNNL_DTYPE_FLOAT : CNNL_DTYPE_HALF;
++    const auto options = activations.options().dtype(accumulate_f32 ? at::kFloat : at::kHalf);
++    const auto result = at::empty({activations.size(0), weights.size(0)}, options);
++    tensor_desc a;
++    tensor_desc b;
++    tensor_desc c;
++    set_matrix(a, activations, CNNL_DTYPE_HALF);
++    set_matrix(b, weights, CNNL_DTYPE_HALF);
++    set_matrix(c, result, accumulation);
++
++    matmul_desc matmul;
++    const int32_t transpose_weights = 1;
++    const bool use_beta = false;
++    check_cnnl(cnnlSetMatMulDescAttr(matmul.get(), CNNL_MATMUL_DESC_COMPUTE_TYPE, &accumulation, sizeof(accumulation)),
++               "set CNNL accumulation");
++    check_cnnl(cnnlSetMatMulDescAttr(matmul.get(), CNNL_MATMUL_DESC_TRANSB, &transpose_weights, sizeof(transpose_weights)),
++               "set weight transpose");
++    check_cnnl(cnnlSetMatMulDescAttr(matmul.get(), CNNL_MATMUL_USE_BETA, &use_beta, sizeof(use_beta)),
++               "set beta policy");
++
++    const auto handle = torch_mlu::getCurrentHandle(activations.device().index());
++    heuristic hint;
++    auto raw_hint = hint.get();
++    int algorithms = 0;
++    check_cnnl(cnnlGetMatMulAlgoHeuristic(handle, matmul.get(), a.get(), b.get(), c.get(), c.get(),
++                                         nullptr, 1, &raw_hint, &algorithms), "select half matmul algorithm");
++    if (algorithms != 1) {
++        throw std::runtime_error("CNNL did not provide a half-input algorithm with the required accumulation");
++    }
++    matmul_algo algorithm;
++    size_t bytes = 0;
++    check_cnnl(cnnlGetMatMulHeuristicResult(hint.get(), algorithm.get(), &bytes), "query CNNL workspace");
++    const auto workspace = at::empty({static_cast<int64_t>(bytes)}, activations.options().dtype(at::kByte));
++    // CNNL consumes FP32 host scalars for this half descriptor.
++    const float alpha = 1.0f;
++    const float beta = 0.0f;
++    check_cnnl(cnnlMatMul_v2(handle, matmul.get(), algorithm.get(), &alpha, a.get(), activations.data_ptr(),
++                             b.get(), weights.data_ptr(), &beta, c.get(), result.data_ptr(),
++                             bytes ? workspace.data_ptr() : nullptr, bytes, c.get(), result.data_ptr()),
++               "execute CNNL half matmul");
++    return result;
++}
++
++at::Tensor xor_sum_lane_zero(at::Tensor values) {
++    // Keep the lane-zero dependency tree of shfl_xor, offset width/2 down to 1.
++    for (int64_t half = values.size(-1) / 2; half > 0; half /= 2) {
++        values = values.narrow(-1, 0, half) + values.narrow(-1, half, half);
++    }
++    return values.squeeze(-1);
++}
++
++at::Tensor mmvf(const at::Tensor & weights, const at::Tensor & activations) {
++    constexpr int64_t warp = 32;
++    constexpr int64_t lanes = 256;  // sm_80 heuristic for both contract widths.
++    constexpr int64_t row_chunk = 4096;
++    const int64_t width = weights.size(1);
++    const int64_t iterations = width / (lanes * 2);
++    const auto vector = activations.reshape({1, iterations, lanes, 2});
++    const auto options = weights.options().dtype(at::kFloat);
++    auto output = at::empty({weights.size(0)}, options);
++    for (int64_t start = 0; start < weights.size(0); start += row_chunk) {
++        const auto rows = std::min(row_chunk, weights.size(0) - start);
++        const auto matrix = weights.narrow(0, start, rows).reshape({rows, iterations, lanes, 2});
++        const auto products_half = matrix * vector;
++        auto sums_half = at::zeros({rows, lanes, 2}, weights.options());
++        for (int64_t iteration = 0; iteration < iterations; ++iteration) {
++            sums_half = sums_half + products_half.select(1, iteration);
++        }
++        const auto lanes_f32 = sums_half.select(2, 0).to(at::kFloat) + sums_half.select(2, 1).to(at::kFloat);
++        const auto warp_sums = xor_sum_lane_zero(lanes_f32.reshape({rows, lanes / warp, warp}));
++        const auto block_sums = xor_sum_lane_zero(at::cat({warp_sums, at::zeros({rows, warp - lanes / warp}, options)}, -1));
++        output.narrow(0, start, rows).copy_(block_sums);
++    }
++    return output;
++}
++
++}  // namespace
++
++bool supports_half_matmul(const ggml_tensor & op) {
++    return classify(op) != matrix_route::unsupported;
++}
++
++at::Tensor half_matmul(const ggml_tensor & op, const at::Tensor & lhs, const at::Tensor & rhs) {
++    const auto weights = lhs.contiguous().view({lhs.size(-2), lhs.size(-1)});
++    const auto activations = rhs.to(at::kHalf).contiguous().view({rhs.size(-2), rhs.size(-1)});
++    switch (classify(op)) {
++        case matrix_route::half_cublas:
++            return cnnl_half_matmul(weights, activations, false);
++        case matrix_route::float_mmf:
++            return cnnl_half_matmul(weights, activations, true);
++        case matrix_route::half_mmvf:
++            return mmvf(weights, activations);
++        default:
++            throw std::runtime_error("unsupported MLU half matmul geometry");
++    }
++}
++
++}  // namespace ggml_mlu
+diff --git a/ggml/src/ggml-mlu/mlu-ops.cpp b/ggml/src/ggml-mlu/mlu-ops.cpp
+new file mode 100644
+index 0000000..a208393
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-ops.cpp
+@@ -0,0 +1,239 @@
++// This backend handles dense F16 and F32 operations for the vision model
++// and the language model. Quantized weights need separate kernels.
++#include "mlu-ops.h"
++#include "ggml-impl.h"
++
++#include <array>
++#include <stdexcept>
++
++namespace ggml_mlu {
++namespace {
++
++bool floating(enum ggml_type type) {
++    return type == GGML_TYPE_F32 || type == GGML_TYPE_F16;
++}
++
++bool can_view(const ggml_tensor * tensor) {
++    if (!tensor || (!floating(tensor->type) && tensor->type != GGML_TYPE_I32 && tensor->type != GGML_TYPE_I64)) {
++        return false;
++    }
++    const auto width = ggml_type_size(tensor->type);
++    for (int dim = 0; dim < GGML_MAX_DIMS; ++dim) {
++        if (tensor->ne[dim] <= 0 || tensor->nb[dim] % width != 0) {
++            return false;
++        }
++    }
++    return true;
++}
++
++at::Tensor view(const ggml_tensor & tensor) {
++    at::ScalarType type = at::kFloat;
++    switch (tensor.type) {
++        case GGML_TYPE_F32: break;
++        case GGML_TYPE_F16: type = at::kHalf; break;
++        case GGML_TYPE_I32: type = at::kInt; break;
++        case GGML_TYPE_I64: type = at::kLong; break;
++        default: throw std::runtime_error("unsupported GGML view type");
++    }
++    if (!tensor.data) {
++        throw std::runtime_error("GGML tensor has no data");
++    }
++    const auto width = ggml_type_size(tensor.type);
++    std::array<int64_t, 4> strides;
++    for (int dim = 0; dim < 4; ++dim) {
++        strides[3 - dim] = static_cast<int64_t>(tensor.nb[dim] / width);
++    }
++    auto options = at::TensorOptions().dtype(type).device(c10::Device(c10::DeviceType::PrivateUse1, 0));
++    return at::from_blob(tensor.data, {tensor.ne[3], tensor.ne[2], tensor.ne[1], tensor.ne[0]}, strides, options);
++}
++
++at::Tensor repeat(const at::Tensor & src, const at::Tensor & dst) {
++    if (src.sizes() == dst.sizes()) {
++        return src;
++    }
++    std::array<int64_t, 4> factors;
++    for (int dim = 0; dim < 4; ++dim) {
++        factors[dim] = dst.size(dim) / src.size(dim);
++    }
++    return src.repeat(factors);
++}
++
++bool is_2d(const ggml_tensor & tensor) {
++    return tensor.ne[2] == 1 && tensor.ne[3] == 1;
++}
++
++bool is_vector(const ggml_tensor & tensor) {
++    return tensor.ne[1] == 1 && is_2d(tensor);
++}
++
++bool vision_patch_im2col(const ggml_tensor & op, const ggml_tensor & kernel, const ggml_tensor & input) {
++    const int stride_w = ggml_get_op_params_i32(&op, 0);
++    const int stride_h = ggml_get_op_params_i32(&op, 1);
++    return op.type == GGML_TYPE_F16 && kernel.type == GGML_TYPE_F16 && input.type == GGML_TYPE_F32 &&
++           kernel.ne[0] == 14 && kernel.ne[1] == 14 && kernel.ne[2] == 3 && kernel.ne[3] == 1280 &&
++           input.ne[2] == kernel.ne[2] && input.ne[3] == 1 &&
++           stride_w == 14 && stride_h == 14 && input.ne[0] % stride_w == 0 && input.ne[1] % stride_h == 0 &&
++           ggml_get_op_params_i32(&op, 2) == 0 && ggml_get_op_params_i32(&op, 3) == 0 &&
++           ggml_get_op_params_i32(&op, 4) == 1 && ggml_get_op_params_i32(&op, 5) == 1 &&
++           ggml_get_op_params_i32(&op, 6) == 1 && ggml_is_contiguous(&op) &&
++           op.ne[0] == 588 && op.ne[1] == input.ne[0] / stride_w &&
++           op.ne[2] == input.ne[1] / stride_h && op.ne[3] == 1;
++}
++
++}  // namespace
++
++bool is_view(enum ggml_op op) {
++    return op == GGML_OP_NONE || op == GGML_OP_VIEW || op == GGML_OP_RESHAPE ||
++           op == GGML_OP_PERMUTE || op == GGML_OP_TRANSPOSE;
++}
++
++bool supports(const ggml_tensor & op) {
++    // Zero-output ubatches still contain the final FFN and logits nodes.
++    // As on the pinned CPU and CUDA backends, empty destinations are no-ops.
++    if (is_view(op.op) || ggml_is_empty(&op)) {
++        return true;
++    }
++    const auto * a = op.src[0];
++    const auto * b = op.src[1];
++    const auto * c = op.src[2];
++    if (!can_view(&op) || !can_view(a) || (b && !can_view(b)) || (c && !can_view(c))) {
++        return false;
++    }
++
++    switch (op.op) {
++        case GGML_OP_CPY:
++        case GGML_OP_CONT:
++        case GGML_OP_DUP:
++            return (op.type == a->type || (floating(op.type) && floating(a->type))) &&
++                   ggml_nelements(a) == ggml_nelements(&op);
++        case GGML_OP_ADD:
++        case GGML_OP_SUB:
++        case GGML_OP_MUL:
++        case GGML_OP_DIV:
++            return b && a->type == GGML_TYPE_F32 && b->type == GGML_TYPE_F32 && op.type == GGML_TYPE_F32 &&
++                   ggml_are_same_shape(a, &op) && ggml_can_repeat(b, a);
++        case GGML_OP_MUL_MAT:
++            return supports_half_matmul(op);
++        case GGML_OP_IM2COL:
++            return b && vision_patch_im2col(op, *a, *b);
++        case GGML_OP_RMS_NORM:
++        case GGML_OP_NORM:
++            return a->type == GGML_TYPE_F32 && op.type == GGML_TYPE_F32 &&
++                   ggml_are_same_shape(a, &op) && ggml_get_op_params_f32(&op, 0) >= 0.0f;
++        case GGML_OP_SCALE:
++            return a->type == GGML_TYPE_F32 && op.type == GGML_TYPE_F32 && ggml_are_same_shape(a, &op);
++        case GGML_OP_GET_ROWS:
++            return b && floating(a->type) && b->type == GGML_TYPE_I32 && op.type == GGML_TYPE_F32 &&
++                   is_2d(*a) && is_vector(*b) && is_2d(op) &&
++                   op.ne[0] == a->ne[0] && op.ne[1] == b->ne[0];
++        case GGML_OP_SET_ROWS:
++            return b && c && floating(a->type) && floating(op.type) && c->type == op.type &&
++                   (b->type == GGML_TYPE_I64 || b->type == GGML_TYPE_I32) && is_vector(*b) &&
++                   is_2d(*a) && is_2d(op) && ggml_are_same_layout(c, &op) &&
++                   op.view_src && a->ne[0] == op.ne[0] && a->ne[1] == b->ne[0];
++        case GGML_OP_ROPE:
++            return supports_rope(op);
++        case GGML_OP_FLASH_ATTN_EXT:
++            return (!op.src[3] || can_view(op.src[3])) && supports_flash_attention(op);
++        case GGML_OP_UNARY: {
++            const auto unary = ggml_get_unary_op(&op);
++            return a->type == GGML_TYPE_F32 && op.type == GGML_TYPE_F32 && ggml_are_same_shape(a, &op) &&
++                   (unary == GGML_UNARY_OP_SILU || unary == GGML_UNARY_OP_GELU || unary == GGML_UNARY_OP_GELU_ERF);
++        }
++        case GGML_OP_GLU:
++            return b && ggml_get_glu_op(&op) == GGML_GLU_OP_SWIGLU &&
++                   op.type == GGML_TYPE_F32 && a->type == op.type && b->type == op.type &&
++                   ggml_are_same_shape(a, &op) && ggml_are_same_shape(b, &op);
++        case GGML_OP_SOFT_MAX:
++            return op.type == GGML_TYPE_F32 && a->type == GGML_TYPE_F32 && ggml_are_same_shape(a, &op) &&
++                   !c && ggml_get_op_params_f32(&op, 1) == 0.0f &&
++                   (!b || (floating(b->type) && b->ne[0] == a->ne[0] && b->ne[1] >= a->ne[1] &&
++                           a->ne[2] % b->ne[2] == 0 && a->ne[3] % b->ne[3] == 0));
++        default:
++            return false;
++    }
++}
++
++void compute(ggml_tensor & op) {
++    const auto & a = *op.src[0];
++    auto output = view(op);
++    auto input = view(a);
++    switch (op.op) {
++        case GGML_OP_CPY:
++        case GGML_OP_CONT:
++        case GGML_OP_DUP:
++            output.copy_(input.reshape(output.sizes()));
++            break;
++        case GGML_OP_ADD:
++            output.copy_(input + repeat(view(*op.src[1]), input));
++            break;
++        case GGML_OP_SUB:
++            output.copy_(input - repeat(view(*op.src[1]), input));
++            break;
++        case GGML_OP_MUL:
++            output.copy_(input * repeat(view(*op.src[1]), input));
++            break;
++        case GGML_OP_DIV:
++            output.copy_(input / repeat(view(*op.src[1]), input));
++            break;
++        case GGML_OP_MUL_MAT:
++            output.copy_(half_matmul(op, input, view(*op.src[1])).reshape(output.sizes()));
++            break;
++        case GGML_OP_IM2COL: {
++            const auto cols = at::im2col(view(*op.src[1]), {14, 14}, {1, 1}, {0, 0}, {14, 14});
++            output.copy_(cols.transpose(1, 2).reshape(output.sizes()));
++            break;
++        }
++        case GGML_OP_RMS_NORM:
++            output.copy_(input * at::rsqrt(input.square().mean(-1, true) + ggml_get_op_params_f32(&op, 0)));
++            break;
++        case GGML_OP_NORM: {
++            const auto centered = input - input.mean(-1, true);
++            output.copy_(centered * at::rsqrt(centered.square().mean(-1, true) + ggml_get_op_params_f32(&op, 0)));
++            break;
++        }
++        case GGML_OP_SCALE:
++            output.copy_(input * ggml_get_op_params_f32(&op, 0) + ggml_get_op_params_f32(&op, 1));
++            break;
++        case GGML_OP_GET_ROWS: {
++            const auto rows = view(*op.src[1]).reshape({-1}).to(at::kLong);
++            output.copy_(input.index_select(-2, rows));
++            break;
++        }
++        case GGML_OP_SET_ROWS: {
++            const auto rows = view(*op.src[1]).reshape({-1}).to(at::kLong);
++            output.index_copy_(-2, rows, input.to(output.scalar_type()));
++            break;
++        }
++        case GGML_OP_ROPE:
++            output.copy_(rope(op, input, view(*op.src[1])));
++            break;
++        case GGML_OP_FLASH_ATTN_EXT:
++            flash_attention(op, input, view(*op.src[1]), view(*op.src[2]),
++                            op.src[3] ? view(*op.src[3]) : at::Tensor{}, output);
++            break;
++        case GGML_OP_UNARY:
++            if (ggml_get_unary_op(&op) == GGML_UNARY_OP_SILU) {
++                output.copy_(at::silu(input));
++            } else {
++                output.copy_(at::gelu(input, ggml_get_unary_op(&op) == GGML_UNARY_OP_GELU ? "tanh" : "none"));
++            }
++            break;
++        case GGML_OP_GLU:
++            output.copy_(at::silu(input) * view(*op.src[1]));
++            break;
++        case GGML_OP_SOFT_MAX: {
++            auto values = input * ggml_get_op_params_f32(&op, 0);
++            if (op.src[1]) {
++                const auto mask = view(*op.src[1]).slice(-2, 0, input.size(-2)).to(at::kFloat);
++                values = values + repeat(mask, input);
++            }
++            output.copy_(at::softmax(values, -1));
++            break;
++        }
++        default:
++            throw std::runtime_error("GGML MLU compute received an unimplemented op");
++    }
++}
++
++}  // namespace ggml_mlu
+diff --git a/ggml/src/ggml-mlu/mlu-ops.h b/ggml/src/ggml-mlu/mlu-ops.h
+new file mode 100644
+index 0000000..ae0052a
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-ops.h
+@@ -0,0 +1,22 @@
++#pragma once
++
++#include "ggml.h"
++
++#include <ATen/ATen.h>
++
++namespace ggml_mlu {
++
++bool is_view(enum ggml_op op);
++bool supports(const ggml_tensor & op);
++void compute(ggml_tensor & op);
++
++bool supports_rope(const ggml_tensor & op);
++at::Tensor rope(const ggml_tensor & op, const at::Tensor & input, const at::Tensor & positions);
++bool supports_half_matmul(const ggml_tensor & op);
++at::Tensor half_matmul(const ggml_tensor & op, const at::Tensor & lhs, const at::Tensor & rhs);
++
++bool supports_flash_attention(const ggml_tensor & op);
++void flash_attention(const ggml_tensor & op, const at::Tensor & q, const at::Tensor & k,
++                     const at::Tensor & v, const at::Tensor & mask, const at::Tensor & output);
++
++}  // namespace ggml_mlu
+diff --git a/ggml/src/ggml-mlu/mlu-rope.cpp b/ggml/src/ggml-mlu/mlu-rope.cpp
+new file mode 100644
+index 0000000..031ad5a
+--- /dev/null
++++ b/ggml/src/ggml-mlu/mlu-rope.cpp
+@@ -0,0 +1,109 @@
++// Language tokens use M-RoPE. For vision tokens, follow
++// the independent sections and full-head pairing in ggml-cpu/ops.cpp.
++#include "mlu-ops.h"
++#include "ggml-impl.h"
++
++#include <array>
++#include <cmath>
++#include <numeric>
++#include <vector>
++
++namespace ggml_mlu {
++namespace {
++
++struct rope_parameters {
++    int dims;
++    int mode;
++    int offset;
++    float base;
++    float frequency_scale;
++    float extension;
++    float attention_scale;
++    std::array<int, 4> sections;
++};
++
++rope_parameters read_parameters(const ggml_tensor & op) {
++    return {
++        ggml_get_op_params_i32(&op, 1), ggml_get_op_params_i32(&op, 2), ggml_get_op_params_i32(&op, 15),
++        ggml_get_op_params_f32(&op, 5), ggml_get_op_params_f32(&op, 6), ggml_get_op_params_f32(&op, 7),
++        ggml_get_op_params_f32(&op, 8),
++        {ggml_get_op_params_i32(&op, 11), ggml_get_op_params_i32(&op, 12),
++         ggml_get_op_params_i32(&op, 13), ggml_get_op_params_i32(&op, 14)},
++    };
++}
++
++}  // namespace
++
++bool supports_rope(const ggml_tensor & op) {
++    const auto * x = op.src[0];
++    const auto * pos = op.src[1];
++    const auto p = read_parameters(op);
++    if (!x || !pos || op.src[2] || pos->type != GGML_TYPE_I32 ||
++        !ggml_is_contiguous(pos) || ggml_nelements(pos) != 4 * x->ne[2] ||
++        x->type != op.type || (op.type != GGML_TYPE_F32 && op.type != GGML_TYPE_F16) ||
++        !ggml_are_same_shape(x, &op) || p.extension != 0.0f ||
++        !std::isfinite(p.base) || p.base <= 0.0f ||
++        !std::isfinite(p.frequency_scale) || p.frequency_scale <= 0.0f ||
++        !std::isfinite(p.attention_scale) || p.dims <= 0 || p.dims % 2 ||
++        p.offset < 0 || p.offset % 2 || static_cast<int64_t>(p.dims) + p.offset > x->ne[0]) {
++        return false;
++    }
++    if (p.mode == GGML_ROPE_TYPE_VISION) {
++        // The exact Qwen2.5-VL vision graph provides four positive sections.
++        return p.offset == 0 && static_cast<int64_t>(p.dims) * 2 == x->ne[0] &&
++               p.sections[0] > 0 && p.sections[1] > 0 && p.sections[2] > 0 && p.sections[3] > 0 &&
++               std::accumulate(p.sections.begin(), p.sections.end(), int64_t{0}) <= x->ne[0];
++    }
++    const auto sections = std::accumulate(p.sections.begin(), p.sections.end(), int64_t{0});
++    return p.mode == GGML_ROPE_TYPE_MROPE && p.sections[0] > 0 &&
++           p.sections[1] >= 0 && p.sections[2] >= 0 && p.sections[3] >= 0 &&
++           sections <= x->ne[0];
++}
++
++at::Tensor rope(const ggml_tensor & op, const at::Tensor & input, const at::Tensor & positions) {
++    const auto p = read_parameters(op);
++    const bool vision = p.mode == GGML_ROPE_TYPE_VISION;
++    const int pairs = vision ? p.dims : p.dims / 2;
++    const auto step = std::pow(p.base, -2.0f / static_cast<float>(p.dims));
++    const int sectors = std::accumulate(p.sections.begin(), p.sections.end(), 0);
++    std::vector<int64_t> axes;
++    std::vector<float> frequencies;
++    axes.reserve(pairs);
++    frequencies.reserve(pairs);
++    float frequency = 1.0f;
++    int64_t previous_axis = -1;
++    for (int pair = 0; pair < pairs; ++pair) {
++        const int sector = pair % sectors;
++        int64_t axis = 0;
++        int limit = p.sections[0];
++        while (axis < 3 && sector >= limit) {
++            limit += p.sections[++axis];
++        }
++        if (vision && (axis != previous_axis || sector == 0)) {
++            frequency = 1.0f;
++        }
++        axes.push_back(axis);
++        frequencies.push_back(frequency);
++        previous_axis = axis;
++        frequency *= step;
++    }
++
++    const auto options = input.options().dtype(at::kFloat);
++    const auto selector = at::tensor(axes).to(options.dtype(at::kLong));
++    const auto frequency_device = at::tensor(frequencies).to(options);
++    auto phase = positions.reshape({4, input.size(1)}).index_select(0, selector).transpose(0, 1).to(at::kFloat);
++    phase = (phase * frequency_device * p.frequency_scale).reshape({1, input.size(1), 1, pairs});
++    const auto cosine = phase.cos() * p.attention_scale;
++    const auto sine = phase.sin() * p.attention_scale;
++    const auto first = input.slice(-1, p.offset, p.offset + pairs).to(at::kFloat);
++    const auto second = input.slice(-1, p.offset + pairs, p.offset + 2 * pairs).to(at::kFloat);
++    const auto result = at::cat({first * cosine - second * sine, first * sine + second * cosine}, -1);
++    if (vision || (p.offset == 0 && p.dims == input.size(-1))) {
++        return result;
++    }
++    auto output = input.clone();
++    output.slice(-1, p.offset, p.offset + p.dims).copy_(result);
++    return output;
++}
++
++}  // namespace ggml_mlu

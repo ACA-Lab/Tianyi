@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import torch
+import torch_mlu.utils.gpu_migration  # noqa: F401
 from huggingface_hub import snapshot_download
 from PIL import Image
 from sam2.build_sam import build_sam2, build_sam2_video_predictor
@@ -30,8 +31,8 @@ def sam_models():
         download_url_to_file(SAM2_WEIGHT, str(weights))
     config = "sam2_hiera_l.yaml"
     return (
-        SAM2ImagePredictor(build_sam2(config, str(weights), device="cuda")),
-        build_sam2_video_predictor(config, str(weights), device="cuda"),
+        SAM2ImagePredictor(build_sam2(config, str(weights), device="mlu:0")),
+        build_sam2_video_predictor(config, str(weights), device="mlu:0"),
     )
 
 
@@ -156,6 +157,7 @@ def prepare(dataset, spec, outputs, cache):
 
 @torch.inference_mode()
 def main():
+    torch.mlu.set_device(0)
     spec = json.loads(FIXTURES.read_text())
     dataset = Path(
         snapshot_download(**spec["dataset"], allow_patterns=list(spec["files"]))

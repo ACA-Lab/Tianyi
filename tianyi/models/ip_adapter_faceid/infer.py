@@ -15,10 +15,7 @@ def load_pipeline(
     face_context=0,
 ):
     import torch
-    from diffusers import AutoencoderKL, DDIMScheduler, StableDiffusionPipeline
-    from huggingface_hub import hf_hub_download, snapshot_download
     from insightface.app import FaceAnalysis
-    from ip_adapter.ip_adapter_faceid import IPAdapterFaceID
 
     from tianyi.models.insightface_models import extract_pack
 
@@ -30,7 +27,16 @@ def load_pipeline(
         providers=list(providers),
         allowed_modules=["detection", "recognition"],
     )
-    detector.prepare(ctx_id=face_context, det_size=(640, 640))
+    detector.prepare(ctx_id=0, det_size=(640, 640))
+    return load_adapter(config, device="cuda:0"), detector
+
+
+def load_adapter(config, *, device):
+    import torch
+    from diffusers import AutoencoderKL, DDIMScheduler, StableDiffusionPipeline
+    from huggingface_hub import hf_hub_download, snapshot_download
+    from ip_adapter.ip_adapter_faceid import IPAdapterFaceID
+
     base = snapshot_download(**config["base"])
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]), torch_dtype=torch.float16
@@ -49,13 +55,12 @@ def load_pipeline(
         timestep_spacing="linspace",
         steps_offset=1,
     )
-    adapter = IPAdapterFaceID(
+    return IPAdapterFaceID(
         pipeline,
         hf_hub_download(**config["adapter"]),
-        device="cuda:0",
+        device=device,
         torch_dtype=torch.float16,
     )
-    return adapter, detector
 
 
 @lru_cache(maxsize=1)

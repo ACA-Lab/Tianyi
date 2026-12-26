@@ -6,7 +6,7 @@ import torch
 from diffusers import TextToVideoSDPipeline
 
 from tianyi.models.diffusers_video_checkpoint import load_pipeline as load_checkpoint
-from tianyi.models.video_diffusion import run_cli
+from tianyi.models.video_diffusion import run_cli, write_rounded_video
 
 
 def load_pipeline(config):
@@ -15,4 +15,8 @@ def load_pipeline(config):
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"))
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        save_video=write_rounded_video,
+    )

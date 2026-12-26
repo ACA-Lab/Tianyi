@@ -76,10 +76,10 @@ def average(values):
     return sum(finite) / len(finite) if finite else None
 
 
-def score():
+def score(device="cuda"):
     torch.set_num_threads(8)
     torch.backends.cuda.enable_cudnn_sdp(False)
-    raft = load_raft().cuda()
+    raft = load_raft().to(device)
     results = []
     for line in REQUESTS.read_text().splitlines():
         row = json.loads(line)
@@ -105,7 +105,14 @@ def score():
     print(summary)
 
 
-if __name__ == "__main__":
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("prepare", "score"))
-    {"prepare": prepare, "score": score}[parser.parse_args().stage]()
+    if parser.parse_args().stage == "prepare":
+        prepare()
+    else:
+        score(device)
+
+
+if __name__ == "__main__":
+    main()

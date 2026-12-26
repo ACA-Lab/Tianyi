@@ -16,7 +16,7 @@ FIXTURE = Path(__file__).with_name("fixture.json")
 
 def prepare(source, output, count):
     output.mkdir(parents=True, exist_ok=True)
-    detector = load_detector()
+    detector = load_detector(num_threads=8)
     with av.open(str(source)) as clip:
         frames = list(itertools.islice(clip.decode(video=0), count))
     if len(frames) != count:

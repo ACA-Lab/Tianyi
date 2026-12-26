@@ -1,0 +1,12 @@
+{
+  "vbench_decoded_frames": 33,
+  "vbench_metric": "vbench_16d_macro_mean_b1_15prompt_proxy",
+  "vbench_cpu_dimensions": [
+    "subject_consistency",
+    "object_class",
+    "multiple_objects",
+    "color",
+    "spatial_relationship",
+    "motion_smoothness"
+  ]
+}

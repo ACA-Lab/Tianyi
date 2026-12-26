@@ -1,0 +1,93 @@
+--- a/pyramid_dit/pyramid_dit_for_video_gen_pipeline.py
++++ b/pyramid_dit/pyramid_dit_for_video_gen_pipeline.py
+@@ -203 +203 @@
+-        torch_device = torch.device("cuda")
++        torch_device = torch.device("mlu")
+@@ -814 +814 @@
+-        device = self.device if not cpu_offloading else torch.device("cuda")
++        device = self.device if not cpu_offloading else torch.device("mlu")
+@@ -822 +822 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -826 +826 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -848 +848 @@
+-            self.text_encoder.to("cuda") 
++            self.text_encoder.to("mlu")
+@@ -855,2 +855,2 @@
+-            self.vae.to("cuda")
+-            torch.cuda.empty_cache()
++            self.vae.to("mlu")
++            torch.mlu.empty_cache()
+@@ -925,2 +925,2 @@
+-                self.dit.to("cuda")
+-            torch.cuda.empty_cache()
++                self.dit.to("mlu")
++            torch.mlu.empty_cache()
+@@ -930 +930 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -995,2 +995,2 @@
+-                self.vae.to("cuda")
+-                torch.cuda.empty_cache()
++                self.vae.to("mlu")
++                torch.mlu.empty_cache()
+@@ -1000 +1000 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -1031 +1031 @@
+-        device = self.device if not cpu_offloading else torch.device("cuda")
++        device = self.device if not cpu_offloading else torch.device("mlu")
+@@ -1039 +1039 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -1043 +1043 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -1066 +1066 @@
+-            self.text_encoder.to("cuda")
++            self.text_encoder.to("mlu")
+@@ -1072,2 +1072,2 @@
+-                self.dit.to("cuda")
+-            torch.cuda.empty_cache()
++                self.dit.to("mlu")
++            torch.mlu.empty_cache()
+@@ -1128 +1128 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -1211,2 +1211,2 @@
+-                self.vae.to("cuda")
+-                torch.cuda.empty_cache()
++                self.vae.to("mlu")
++                torch.mlu.empty_cache()
+@@ -1216 +1216 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+--- /dev/null
++++ b/trainer_misc.py
+@@ -0,0 +1,24 @@
++"""Sequence-parallel interface for the single-card inference runtime."""
++
++
++def all_to_all(*args, **kwargs):
++    raise RuntimeError("Pyramid-Flow runs with a single MLU device")
++
++
++def is_sequence_parallel_initialized():
++    return False
++
++
++def get_sequence_parallel_group():
++    return None
++
++
++def get_sequence_parallel_rank():
++    return 0
++
++
++def get_sequence_parallel_world_size():
++    return 1
++
++
++get_rank = get_sequence_parallel_group_rank = get_sequence_parallel_rank

@@ -1,0 +1,44 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+    "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00007.safetensors",
+      "diffusion_pytorch_model-00002-of-00007.safetensors",
+      "diffusion_pytorch_model-00003-of-00007.safetensors",
+      "diffusion_pytorch_model-00004-of-00007.safetensors",
+      "diffusion_pytorch_model-00005-of-00007.safetensors",
+      "diffusion_pytorch_model-00006-of-00007.safetensors",
+      "diffusion_pytorch_model-00007-of-00007.safetensors",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "xlm-roberta-large/sentencepiece.bpe.model",
+      "xlm-roberta-large/special_tokens_map.json",
+      "xlm-roberta-large/tokenizer.json",
+      "xlm-roberta-large/tokenizer_config.json"
+    ]
+  },
+  "multitalk": {
+    "repo_id": "MeiGen-AI/MeiGen-MultiTalk",
+    "revision": "b3ccbea2f68c89fafb277b9bd907905fff7a9337",
+    "allow_patterns": [
+      "diffusion_pytorch_model.safetensors.index.json",
+      "multitalk.safetensors"
+    ]
+  },
+  "wav2vec": {
+    "repo_id": "TencentGameMate/chinese-wav2vec2-base",
+    "revision": "3991242c806928916fff4a8c0e4f76acf661b743",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "pytorch_model.bin"
+    ]
+  }
+}

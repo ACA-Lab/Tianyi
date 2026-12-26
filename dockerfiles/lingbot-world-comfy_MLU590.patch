@@ -1,0 +1,117 @@
+--- a/lbworld_nodes.py
++++ b/lbworld_nodes.py
+@@ -279,8 +279,8 @@
+                 continue
+             oshape = orig_shapes.get(name) or [int(d) for d in reversed(t.shape)]
+             qtype = t.tensor_type
+-            qhist[str(qtype).split(".")[-1]] += 1
+-            qbytes_by_type[str(qtype).split(".")[-1]] += t.data.nbytes
++            qhist[ggufpkg.GGMLQuantizationType(qtype).name] += 1
++            qbytes_by_type[ggufpkg.GGMLQuantizationType(qtype).name] += t.data.nbytes
+             # from_numpy on the reader's memmap SHARES the file mapping: no RAM copy.
+             # Only pinning (below) copies - and only within the pin budget.
+             data = torch.from_numpy(t.data)
+@@ -334,7 +334,7 @@
+
+         # ---- VAE ----
+         vae_path = _resolve(("vae",), vae_name)
+-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
++        device = torch.device("cuda:0")
+         # build the VAE on CPU: loading it straight onto CUDA was the first device
+         # allocation and died on Windows commit exhaustion before sampling even began
+         vae = Wan2_1_VAE(vae_pth=vae_path, device=torch.device("cpu"))
+--- a/wan/modules/vae2_1.py
++++ b/wan/modules/vae2_1.py
+@@ -1,7 +1,6 @@
+ import logging
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from einops import rearrange
+@@ -646,14 +645,14 @@
+         """
+         videos: A list of videos each with shape [C, T, H, W].
+         """
+-        with amp.autocast(dtype=self.dtype):
++        with torch.amp.autocast('mlu', dtype=self.dtype):
+             return [
+                 self.model.encode(u.unsqueeze(0), self.scale).float().squeeze(0)
+                 for u in videos
+             ]
+
+     def decode(self, zs):
+-        with amp.autocast(dtype=self.dtype):
++        with torch.amp.autocast('mlu', dtype=self.dtype):
+             return [
+                 self.model.decode(u.unsqueeze(0),
+                                   self.scale).float().clamp_(-1, 1).squeeze(0)
+--- a/wan/modules/model_fast.py
++++ b/wan/modules/model_fast.py
+@@ -20,6 +20,9 @@
+
+
+ def causal_rope_apply(x, grid_sizes, freqs, start_frame=0):
++    # RoPE uses complex128 frequencies. Keep the rotation on the host.
++    device = x.device
++    x = x.cpu()
+     n, c = x.size(2), x.size(3) // 2
+
+     # split freqs
+@@ -47,7 +50,7 @@
+
+         # append to collection
+         output.append(x_i)
+-    return torch.stack(output).type_as(x)
++    return torch.stack(output).type_as(x).to(device)
+
+
+ class CausalWanSelfAttention(nn.Module):
+@@ -539,11 +542,6 @@
+         if self.model_type == 'i2v':
+             assert y is not None
+
+-        # params
+-        device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+-
+         if y is not None:
+             x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+
+@@ -563,8 +561,8 @@
+             bt = t.size(0)
+             t = t.flatten()
+             e = self.time_embedding(
+-                sinusoidal_embedding_1d(self.freq_dim,
+-                                        t).unflatten(0, (bt, seq_lens)).float())
++                sinusoidal_embedding_1d(self.freq_dim, t.cpu())
++                .unflatten(0, (bt, seq_lens)).float().to(t.device))
+             e0 = self.time_projection(e).unflatten(2, (6, self.dim))
+             assert e.dtype == torch.float32 and e0.dtype == torch.float32
+
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -371,16 +371,17 @@
+         x_t = (1-sigma_t) * x0 + sigma_t * noise
+         we have x0 = x_t - sigma_t * pred
+         """
+-        # use higher precision for calculations
+-        original_dtype = flow_pred.dtype
++        # Compute the FP64 flow conversion before returning to the denoiser.
++        device, original_dtype = flow_pred.device, flow_pred.dtype
++        timestep = timestep.cpu()
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt, scheduler.sigmas, scheduler.timesteps]
++            lambda x: x.cpu().double(), [flow_pred, xt, scheduler.sigmas, scheduler.timesteps]
+         )
+         timestep_id = torch.argmin((timesteps - timestep).abs())
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         x0_pred = xt - sigma_t * flow_pred
+
+-        return x0_pred.to(original_dtype)
++        return x0_pred.to(original_dtype).to(device)
+
+
+     def generate(self,

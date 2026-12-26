@@ -27,18 +27,18 @@ def test_captions():
         yield row["structure_id"], row["captions"][caption_index]
 
 
-def main():
+def main(*, device=None, generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/stable_text2brick")
     )
     output = parser.parse_args().output_dir
     captions = list(test_captions())
-    model = load_model()
+    model = load_model(device=device)
     scores = []
     for position, (structure_id, prompt) in enumerate(captions):
         seed = 42 + position
-        bricks = generate(model, prompt, seed, output / f"sample_{position:04d}")
+        bricks = generate_fn(model, prompt, seed, output / f"sample_{position:04d}")
         valid = bool(len(bricks)) and not (
             bricks.has_out_of_bounds_bricks()
             or bricks.has_collisions()

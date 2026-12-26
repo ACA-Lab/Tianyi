@@ -1,0 +1,228 @@
+--- a/inference.py
++++ b/inference.py
+@@ -7,19 +7,15 @@
+ from omegaconf import OmegaConf
+ import PIL.Image
+ from PIL import Image
+-import rembg
+-
+-from dva.ray_marcher import RayMarcher
+ from dva.io import load_from_config
+ from dva.utils import to_device
+-from dva.visualize import visualize_primvolume, visualize_video_primvolume
+ from models.diffusion import create_diffusion
+ import logging
+ from tqdm import tqdm
+
+ import mcubes
+ import xatlas
+-import nvdiffrast.torch as dr
++from tianyi.platforms.MLU_590.threedtopia_xl import uv_raster
+ import cv2
+ from scipy.ndimage import binary_dilation, binary_erosion
+ from sklearn.neighbors import NearestNeighbors
+@@ -27,21 +23,6 @@
+ from utils.mesh import Mesh
+ from utils.uv_unwrap import box_projection_uv_unwrap, compute_vertex_normal
+ logger = logging.getLogger("inference.py")
+-
+-glctx = dr.RasterizeCudaContext()
+-
+-def remove_background(image: PIL.Image.Image,
+-    rembg_session = None,
+-    force: bool = False,
+-    **rembg_kwargs,
+-) -> PIL.Image.Image:
+-    do_remove = True
+-    if image.mode == "RGBA" and image.getextrema()[3][0] < 255:
+-        do_remove = False
+-    do_remove = do_remove or force
+-    if do_remove:
+-        image = rembg.remove(image, session=rembg_session, **rembg_kwargs)
+-    return image
+
+ def resize_foreground(
+     image: PIL.Image.Image,
+@@ -169,9 +150,9 @@
+     else:
+         h, w = h0, w0
+
+-    rast, _ = dr.rasterize(glctx, uv.unsqueeze(0), ft, (h, w)) # [1, h, w, 4]
+-    xyzs, _ = dr.interpolate(v.unsqueeze(0), rast, f.int()) # [1, h, w, 3]
+-    mask, _ = dr.interpolate(torch.ones_like(v[:, :1]).unsqueeze(0), rast, f.int()) # [1, h, w, 1]
++    rast, _ = uv_raster.rasterize(uv.unsqueeze(0), ft, (h, w)) # [1, h, w, 4]
++    xyzs, _ = uv_raster.interpolate(v.unsqueeze(0), rast, f.int()) # [1, h, w, 3]
++    mask, _ = uv_raster.interpolate(torch.ones_like(v[:, :1]).unsqueeze(0), rast, f.int()) # [1, h, w, 1]
+     # masked query
+     xyzs = xyzs.view(-1, 3)
+     mask = (mask > 0).view(-1)
+@@ -185,7 +166,7 @@
+         chunk_size = args.batch_size
+         while head < xyzs.shape[0]:
+             tail = min(head + chunk_size, xyzs.shape[0])
+-            with torch.cuda.amp.autocast(enabled=fp16):
++            with torch.autocast(device_type="mlu", dtype=torch.float16, enabled=fp16):
+                 preds = model(xyzs[head:tail])
+                 # [R, G, B, NA, roughness, metallic]
+                 all_feats.append(torch.concat([preds['tex'].float(), torch.zeros_like(preds['tex'])[..., 0:1].float(), preds['mat'].float()], dim=-1))
+@@ -219,7 +200,7 @@
+     cv2.imwrite(os.path.join(ins_dir, f'texture.jpg'), feats0)
+     cv2.imwrite(os.path.join(ins_dir, f'roughness_metallic.jpg'), feats1)
+
+-    target_mesh = Mesh(v=torch.from_numpy(v_np).contiguous(), f=torch.from_numpy(f_np).contiguous(), ft=ft.contiguous(), vt=torch.from_numpy(vt_np).contiguous(), albedo=torch.from_numpy(feats[..., :3]) / 255, metallicRoughness=torch.from_numpy(feats[..., 3:]) / 255)
++    target_mesh = Mesh(v=torch.from_numpy(v_np).contiguous(), f=torch.from_numpy(f_np).contiguous(), ft=ft.contiguous(), vt=torch.from_numpy(vt_np).contiguous(), albedo=torch.from_numpy(feats[..., :3]) / 255, metallicRoughness=torch.from_numpy(feats[..., 3:]) / 255).to(device)
+     target_mesh.write(os.path.join(ins_dir, f'pbr_mesh.glb'))
+     model.srt_param.data = raw_srt_param
+     model.feat_param.data = raw_feat_param
+@@ -246,10 +227,10 @@
+     else:
+        raise NotImplementedError("{} precision is not supported".format(precision))
+
+-    device = torch.device(f"cuda:{0}")
++    device = torch.device("mlu:0")
+     seed = config.inference.seed
+     torch.manual_seed(seed)
+-    torch.cuda.set_device(device)
++    torch.mlu.set_device(device)
+
+     model = load_from_config(config.model.generator)
+     vae = load_from_config(config.model.vae)
+@@ -279,12 +260,6 @@
+     else:
+         fwd_fn = model.forward
+
+-    rm = RayMarcher(
+-        config.image_height,
+-        config.image_width,
+-        **config.rm,
+-    ).to(device)
+-
+     perchannel_norm = False
+     if "latent_mean" in config.model:
+         latent_mean = torch.Tensor(config.model.latent_mean)[None, None, :].to(device)
+@@ -295,7 +270,6 @@
+     model.eval()
+     examples_dir = config.inference.input_dir
+     img_list = os.listdir(examples_dir)
+-    rembg_session = rembg.new_session()
+     logger.info(f"Starting Inference...")
+     for img_path in img_list:
+         full_img_path = os.path.join(examples_dir, img_path)
+@@ -303,7 +277,6 @@
+         current_output_dir = os.path.join(inference_dir, img_name)
+         os.makedirs(current_output_dir, exist_ok=True)
+         input_image = Image.open(full_img_path)
+-        input_image = remove_background(input_image, rembg_session)
+         input_image = resize_foreground(input_image, 0.85)
+         raw_image = np.array(input_image)
+         mask = (raw_image[..., -1][..., None] > 0) * 1
+@@ -346,8 +319,6 @@
+                     recon_feat_param[:, 1:, ...] = (recon_feat_param[:, 1:, ...] + 1) / 2.
+                     recon_feat_param = recon_feat_param.reshape(inf_bs, config.model.num_prims, -1)
+                     recon_param = torch.concat([recon_srt_param, recon_feat_param], dim=-1)
+-                    visualize_primvolume("{}/dstep{:04d}_recon.jpg".format(current_output_dir, sampled_count), batch, recon_param, rm, device)
+-            visualize_video_primvolume(current_output_dir, batch, recon_param, 60, rm, device)
+             prim_params = {'srt_param': recon_srt_param[0].detach().cpu(), 'feat_param': recon_feat_param[0].detach().cpu()}
+             torch.save({'model_state_dict': prim_params}, "{}/denoised.pt".format(current_output_dir))
+
+@@ -374,10 +345,6 @@
+                 extract_texmesh(config.inference, model_primx, output_path, device)
+
+ if __name__ == "__main__":
+-    torch.backends.cudnn.benchmark = True
+-    # manually enable tf32 to get speedup on A100 GPUs
+-    torch.backends.cuda.matmul.allow_tf32 = True
+-    torch.backends.cudnn.allow_tf32 = True
+     # set config
+     config = OmegaConf.load(str(sys.argv[1]))
+     config_cli = OmegaConf.from_cli(args_list=sys.argv[2:])
+--- a/models/primsdf.py
++++ b/models/primsdf.py
+@@ -2,8 +2,6 @@
+ import trimesh
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from simple_knn._C import distCUDA2
+-from pytorch3d.ops import sample_farthest_points
+
+ import logging
+
+@@ -49,6 +47,8 @@
+
+     @torch.no_grad()
+     def _init_param(self, init_scale, geo_fn, asset_list, sampling="uniform"):
++        from simple_knn._C import distCUDA2
++        from pytorch3d.ops import sample_farthest_points
+         if sampling == 'uniform':
+             sampled_point, _ = trimesh.sample.sample_surface(self.mesh_obj, 500000)
+             sampled_point = torch.from_numpy(sampled_point).float()
+--- a/models/attention.py
++++ b/models/attention.py
+@@ -14,7 +14,7 @@
+ from torch import nn
+ from torch.utils.checkpoint import checkpoint
+
+-from xformers.ops import memory_efficient_attention, unbind
++from tianyi.platforms.MLU_590.threedtopia_xl.ops import memory_efficient_attention, unbind
+
+
+ class MemEffAttention(nn.Module):
+--- a/models/conditioner/image.py
++++ b/models/conditioner/image.py
+@@ -3,7 +3,6 @@
+ import torch.nn.functional as F
+ from torchvision.transforms import Compose, Resize, CenterCrop, Normalize, InterpolationMode
+
+-import open_clip
+ from dva.io import load_from_config
+
+ def sample_orbit_traj(radius, height, start_theta, end_theta, num_points, world_up=torch.Tensor([0, 1, 0])):
+@@ -244,6 +243,8 @@
+     ):
+         super().__init__()
+
++        import open_clip
++
+         self.model, _, _ = open_clip.create_model_and_transforms(model_spec, pretrained=pretrained_path)
+         self.model_resolution = self.model.visual.image_size
+         self.preprocess = Compose([
+@@ -271,6 +272,8 @@
+     ):
+         super().__init__()
+
++        import open_clip
++
+         self.model, _, _ = open_clip.create_model_and_transforms(model_spec, pretrained=pretrained_path)
+         self.model.visual.output_tokens = True
+         self.model_resolution = self.model.visual.image_size
+--- a/models/dit_crossattn.py
++++ b/models/dit_crossattn.py
+@@ -194,7 +194,7 @@
+             drop_mask = torch.rand(y.shape[0], device=y.device) < self.cond_drop_prob
+             null_cond_embed = self.null_cond_embedding[None, None, :]
+             y = torch.where(drop_mask[:, None, None], null_cond_embed, y)
+-        with torch.autocast(device_type='cuda', dtype=precision_dtype, enabled=enable_amp):
++        with torch.autocast(device_type='mlu', dtype=precision_dtype, enabled=enable_amp):
+             for block in self.blocks:
+                 x = block(x=x, cross_attn_cond=y, mod_cond=t)                      # (N, T, D)
+             #TODO: final layer only has timestep conditions, no sure if could be better
+@@ -293,7 +293,7 @@
+         point_emb = self.point_emb(point)
+         x = self.x_embedder(x) + point_emb
+         t = self.t_embedder(t)                   # (N, D)
+-        with torch.autocast(device_type='cuda', dtype=precision_dtype, enabled=enable_amp):
++        with torch.autocast(device_type='mlu', dtype=precision_dtype, enabled=enable_amp):
+             for block in self.blocks:
+                 x = block(x=x, cross_attn_cond=y, mod_cond=t)                      # (N, T, D)
+             #TODO: final layer only has timestep conditions, no sure if could be better
+--- a/models/diffusion/gaussian_diffusion.py
++++ b/models/diffusion/gaussian_diffusion.py
+@@ -886,7 +886,7 @@
+                             dimension equal to the length of timesteps.
+     :return: a tensor of shape [batch_size, 1, ...] where the shape has K dims.
+     """
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+     while len(res.shape) < len(broadcast_shape):
+         res = res[..., None]
+     return res + th.zeros(broadcast_shape, device=timesteps.device)

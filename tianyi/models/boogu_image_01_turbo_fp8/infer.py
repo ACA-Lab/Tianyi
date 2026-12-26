@@ -83,7 +83,7 @@ def load_mllm(directory):
     return model
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(8)
     root = Path(
         snapshot_download(
@@ -104,11 +104,11 @@ def load_pipeline(config):
         ),
     )
     pipe.enable_model_cpu_offload_flag = True
-    pipe.enable_model_cpu_offload(device="cuda:0")
+    pipe.enable_model_cpu_offload(device=device)
 
     def generate(prompt, *, generator, **sampling):
         return pipe(
-            instruction=[prompt], generator=generator, device="cuda:0", **sampling
+            instruction=[prompt], generator=generator, device=device, **sampling
         )
 
     return generate

@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Flux-Cute-3D-Kawaii-LoRA",
+    "revision": "a07768e1de75fc2ef819b7230372bb32665087d9",
+    "filename": "Cute-3d-Kawaii.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  },
+  "prompt_prefix": "Cute 3d Kawaii, "
+}

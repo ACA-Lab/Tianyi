@@ -9,12 +9,12 @@ from tianyi.models.qwen_edit_lora import EDIT_2511, _load_adapter, _load_base
 from tianyi.models.qwen_image_edit_2511.infer import edit
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2511)
     pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(config["scheduler"])
     _load_adapter(pipe, config["lora"], "lightning")
     pipe.set_adapters(["lightning"], adapter_weights=[1.0])
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 

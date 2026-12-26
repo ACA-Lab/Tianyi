@@ -35,8 +35,8 @@ def main():
 
     native_load = infer.load_model
 
-    def load_model(revision):
-        pipe = native_load(revision).to(device="cuda", dtype=torch.float16)
+    def load_model(revision, device):
+        pipe = native_load(revision, device)
         for layer in pipe.text_encoder.modules():
             if isinstance(layer, torch.nn.MultiheadAttention):
                 layer.register_forward_pre_hook(masked_attention, with_kwargs=True)

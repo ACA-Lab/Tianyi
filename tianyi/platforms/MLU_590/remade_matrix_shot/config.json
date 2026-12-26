@@ -1,0 +1,8 @@
+{
+  "sampling": {
+    "num_frames": 33
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy",
+  "vbench_i2v_cpu": true,
+  "vbench_i2v_amt_memory_mib": 40960
+}

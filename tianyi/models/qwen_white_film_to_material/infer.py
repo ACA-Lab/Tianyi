@@ -14,14 +14,15 @@ from tianyi.models.qwen_edit_lora import (
 )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     pipe = _load_base(QwenImageEditPipeline, EDIT)
     _load_adapter(pipe, config["lora"], "white_to_material")
     _load_adapter(pipe, LIGHTNING, "lightning_v11")
     pipe.set_adapters(
         ["white_to_material", "lightning_v11"], adapter_weights=[1.0, 1.0]
     )
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     return pipe
 
 

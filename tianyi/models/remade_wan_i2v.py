@@ -21,7 +21,15 @@ def load_workflow(config):
     return family, graph
 
 
-def run_adapter(model_dir, description, *, server_args=None, ffmpeg=None):
+def run_adapter(
+    model_dir,
+    description,
+    *,
+    prepare_adapter=None,
+    encode=None,
+    server_args=None,
+    ffmpeg=None,
+):
     run_image_workflow(
         model_dir,
         description,
@@ -32,6 +40,7 @@ def run_adapter(model_dir, description, *, server_args=None, ffmpeg=None):
         seed_nodes=("12",),
         seed_field="seed",
         save_node="14",
-        encode=partial(encode_frames, ffmpeg=ffmpeg),
+        prepare_adapter=prepare_adapter,
+        encode=encode or partial(encode_frames, ffmpeg=ffmpeg),
         server_args=server_args,
     )

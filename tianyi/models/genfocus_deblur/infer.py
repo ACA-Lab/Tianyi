@@ -13,7 +13,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(8)
     bases = json.loads(
         Path(__file__).parents[1].joinpath("lora_bases.json").read_text()
@@ -27,13 +27,13 @@ def load_pipeline(config):
         str(weights.parent), weight_name=weights.name, adapter_name="deblurring"
     )
     pipe.set_adapters(["deblurring"])
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, set_seed=seed_everything):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    seed_everything(request["seed"])
+    set_seed(request["seed"])
     result = generate(
         pipe,
         height=image.height,

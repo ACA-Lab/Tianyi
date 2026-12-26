@@ -1,0 +1,103 @@
+--- /dev/null
++++ b/nunchaku/_C.py
+@@ -0,0 +1,9 @@
++"""Reject CUDA extension calls without an MLU implementation."""
++
++
++class CUDAOps:
++    def __getattr__(self, name):
++        raise RuntimeError(f"Nunchaku CUDA operator {name} has no MLU implementation")
++
++
++ops = CUDAOps()
+--- a/nunchaku/__init__.py
++++ b/nunchaku/__init__.py
+@@ -1,17 +0,0 @@
+-from .models import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-    NunchakuT5EncoderModel,
+-    NunchakuZImageTransformer2DModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-    "NunchakuZImageTransformer2DModel",
+-]
+--- a/nunchaku/lora/flux/__init__.py
++++ b/nunchaku/lora/flux/__init__.py
+@@ -1,5 +0,0 @@
+-from .diffusers_converter import to_diffusers
+-from .nunchaku_converter import convert_to_nunchaku_flux_lowrank_dict, to_nunchaku
+-from .utils import is_nunchaku_format
+-
+-__all__ = ["to_diffusers", "to_nunchaku", "convert_to_nunchaku_flux_lowrank_dict", "is_nunchaku_format"]
+--- a/nunchaku/models/__init__.py
++++ b/nunchaku/models/__init__.py
+@@ -1,17 +0,0 @@
+-from .text_encoders.t5_encoder import NunchakuT5EncoderModel
+-from .transformers import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-    NunchakuZImageTransformer2DModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-    "NunchakuZImageTransformer2DModel",
+-]
+--- a/nunchaku/models/transformers/__init__.py
++++ b/nunchaku/models/transformers/__init__.py
+@@ -1,13 +0,0 @@
+-from .transformer_flux import NunchakuFluxTransformer2dModel
+-from .transformer_flux_v2 import NunchakuFluxTransformer2DModelV2
+-from .transformer_qwenimage import NunchakuQwenImageTransformer2DModel
+-from .transformer_sana import NunchakuSanaTransformer2DModel
+-from .transformer_zimage import NunchakuZImageTransformer2DModel
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-    "NunchakuZImageTransformer2DModel",
+-]
+--- a/nunchaku/models/transformers/transformer_zimage.py
++++ b/nunchaku/models/transformers/transformer_zimage.py
+@@ -23 +23 @@
+-from ...utils import get_precision, pad_tensor
++from ...utils import pad_tensor
+@@ -403 +403 @@
+-        precision = get_precision()
++        precision = "int4"
+--- a/nunchaku/models/unets/__init__.py
++++ b/nunchaku/models/unets/__init__.py
+@@ -1,16 +0,0 @@
+-from .unet_sdxl import (
+-    NunchakuSDXLAttention,
+-    NunchakuSDXLConcatShiftedConv2d,
+-    NunchakuSDXLShiftedConv2d,
+-    NunchakuSDXLTransformerBlock,
+-    NunchakuSDXLUNet2DConditionModel,
+-)
+-
+-__all__ = [
+-    "NunchakuSDXLAttention",
+-    "NunchakuSDXLTransformerBlock",
+-    "NunchakuSDXLShiftedConv2d",
+-    "NunchakuSDXLConcatShiftedConv2d",
+-    "NunchakuSDXLUNet2DConditionModel",
+-    "NunchakuSDXLFeedForward",
+-]

@@ -15,6 +15,7 @@
     }
   },
   "fp8_checkpoint": true,
+  "output_size": [1024, 1024],
   "sampling": {
     "width": 1024,
     "height": 1024,

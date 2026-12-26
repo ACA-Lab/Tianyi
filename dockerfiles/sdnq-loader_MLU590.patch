@@ -1,0 +1,14 @@
+--- a/loader.py
++++ b/loader.py
+@@ -33,9 +33,9 @@
+             nbits = new_sd[base+".nbits"] = new_sd.get(base+"nbits", torch.tensor((4,)))
+             new_sd.pop(base + ".shape", None)
+             bias = (base + ".bias") in new_sd
+-            sdnq_linear = HQQSVDLinear(in_features, out_features, svd_rank, n_groups, nbits.item(), int8_matmul, bias, "cuda", dtype=compute_dtype)
++            sdnq_linear = HQQSVDLinear(in_features, out_features, svd_rank, n_groups, nbits.item(), int8_matmul, bias, model_management.get_torch_device(), dtype=compute_dtype)
+             setattr(model, name, sdnq_linear)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         else:
+             if name == "diffusion_model":
+                 sub_prefix = ""

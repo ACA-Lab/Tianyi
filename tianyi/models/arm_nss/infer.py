@@ -28,15 +28,21 @@ def load_config(path, dataset):
     return params
 
 
-@torch.no_grad()
-def restore_frames(params):
-    checkpoint = hf_hub_download(
-        "Arm/neural-super-sampling",
-        "nss_v1_0_1_high_fp32.pt",
-        revision="3dd6c4f054827a3d018330d5dfcd0b92e7d37974",
+def download_checkpoint():
+    return Path(
+        hf_hub_download(
+            "Arm/neural-super-sampling",
+            "nss_v1_0_1_high_fp32.pt",
+            revision="3dd6c4f054827a3d018330d5dfcd0b92e7d37974",
+        )
     )
+
+
+@torch.no_grad()
+def restore_frames(params, *, device="cuda"):
+    checkpoint = download_checkpoint()
     fix_randomness(params.train.seed)
-    model = load_checkpoint(Path(checkpoint), params, torch.device("cuda")).eval()
+    model = load_checkpoint(checkpoint, params, torch.device(device)).eval()
     loader = get_dataloader(
         params,
         num_workers=params.dataset.num_workers,
@@ -56,7 +62,7 @@ def write_frame(output, index, prediction):
     save_image(prediction[0], output / f"frame_{index:04d}_pred.png")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--test-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=CONFIG)
@@ -65,7 +71,7 @@ def main():
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     params = load_config(args.config, args.test_dir)
-    for index, (prediction, _, _) in enumerate(restore_frames(params)):
+    for index, (prediction, _, _) in enumerate(restore_frames(params, device=device)):
         write_frame(args.output_dir, index, prediction)
 
 

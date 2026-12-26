@@ -1,0 +1,149 @@
+--- a/nunchaku/__init__.py
++++ b/nunchaku/__init__.py
+@@ -1,15 +1 @@
+-from .models import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-    NunchakuT5EncoderModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++from .models.transformers.transformer_flux_v2 import NunchakuFluxTransformer2DModelV2
+--- a/nunchaku/models/__init__.py
++++ b/nunchaku/models/__init__.py
+@@ -1,15 +1 @@
+-from .text_encoders.t5_encoder import NunchakuT5EncoderModel
+-from .transformers import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++"""FLUX V2 modules for MLU590."""
+--- a/nunchaku/models/transformers/__init__.py
++++ b/nunchaku/models/transformers/__init__.py
+@@ -1,11 +1 @@
+-from .transformer_flux import NunchakuFluxTransformer2dModel
+-from .transformer_flux_v2 import NunchakuFluxTransformer2DModelV2
+-from .transformer_qwenimage import NunchakuQwenImageTransformer2DModel
+-from .transformer_sana import NunchakuSanaTransformer2DModel
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++"""FLUX V2 modules for MLU590."""
+--- a/nunchaku/models/embeddings.py
++++ b/nunchaku/models/embeddings.py
+@@ -92,0 +93,2 @@
++        device = ids.device
++        ids = ids.cpu()
+@@ -97 +99 @@
+-        return emb.unsqueeze(1)
++        return emb.unsqueeze(1).to(device)
+--- a/nunchaku/models/attention.py
++++ b/nunchaku/models/attention.py
+@@ -10 +10 @@
+-from ..ops.fused import fused_gelu_mlp
++from tianyi.platforms.MLU_590.cenkrechro_svdq.ops import fused_gelu_mlp
+--- a/nunchaku/models/attention_processors/flux.py
++++ b/nunchaku/models/attention_processors/flux.py
+@@ -11,2 +11 @@
+-from ..._C.ops import attention_fp16
+-from ...ops.fused import fused_qkv_norm_rottary
++from tianyi.platforms.MLU_590.cenkrechro_svdq.ops import project_qkv
+@@ -71 +70 @@
+-        qkv = fused_qkv_norm_rottary(
++        qkv = project_qkv(
+@@ -82 +81 @@
+-            qkv_context = fused_qkv_norm_rottary(
++            qkv_context = project_qkv(
+@@ -171,0 +171 @@
++        from ...ops.fused import fused_qkv_norm_rottary
+@@ -252,0 +253 @@
++        from ..._C.ops import attention_fp16
+--- a/nunchaku/models/linear.py
++++ b/nunchaku/models/linear.py
+@@ -8,3 +8 @@
+-from ..ops.gemm import svdq_gemm_w4a4_cuda
+-from ..ops.gemv import awq_gemv_w4a16_cuda
+-from ..ops.quantize import svdq_quantize_w4a4_act_fuse_lora_cuda
++from tianyi.platforms.MLU_590.cenkrechro_svdq.ops import awq_linear, svdq_linear
+@@ -181,8 +179,5 @@
+-        batch_size, seq_len, channels = x.shape
+-        x = x.reshape(batch_size * seq_len, channels)
+-        if output is None:
+-            output = torch.empty(batch_size * seq_len, self.out_features, dtype=x.dtype, device=x.device)
+-        quantized_x, ascales, lora_act_out = self.quantize(x)
+-        output = self.forward_quant(quantized_x, ascales, lora_act_out, output)
+-        output = output.reshape(batch_size, seq_len, -1)
+-        return output
++        result = svdq_linear(self, x)
++        if output is not None:
++            output.copy_(result.reshape_as(output))
++            return output
++        return result
+@@ -213,0 +209 @@
++        from ..ops.quantize import svdq_quantize_w4a4_act_fuse_lora_cuda
+@@ -253,0 +250 @@
++        from ..ops.gemm import svdq_gemm_w4a4_cuda
+@@ -362,14 +359 @@
+-        output = awq_gemv_w4a16_cuda(
+-            in_feats=x,
+-            kernel=self.qweight,
+-            scaling_factors=self.wscales,
+-            zeros=self.wzeros,
+-            m=x.shape[0],
+-            n=self.out_features,
+-            k=self.in_features,
+-            group_size=self.group_size,
+-        )
+-        if self.bias is not None:
+-            view_shape = [1] * (output.ndim - 1) + [-1]
+-            output.add_(self.bias.view(view_shape))
+-        return output
++        return awq_linear(self, x)
+--- a/nunchaku/models/transformers/transformer_flux_v2.py
++++ b/nunchaku/models/transformers/transformer_flux_v2.py
+@@ -21,2 +21,2 @@
+-from ...ops.fused import fused_gelu_mlp
+-from ...utils import get_precision, pad_tensor
++from tianyi.platforms.MLU_590.cenkrechro_svdq.ops import fused_gelu_mlp
++from ...utils import pad_tensor
+@@ -416,4 +416 @@
+-        precision = get_precision()
+-        if precision == "fp4":
+-            precision = "nvfp4"
+-        transformer._patch_model(precision=precision, rank=rank)
++        transformer._patch_model(precision="int4", rank=rank)
+--- a/diffusers_mlu/quantizers/quantization_config.py
++++ b/diffusers_mlu/quantizers/quantization_config.py
+@@ -228,6 +228,7 @@
+ MluHijackObject.add_hijack_object(TorchAoConfig,
+                                   TorchAoConfig.post_init,
+                                   diffusers__quantizers__quantization_config__TorchAoConfig__post_init)
+-MluHijackObject.add_hijack_object(TorchAoConfig,
+-                                  TorchAoConfig._get_torchao_quant_type_to_method,
+-                                  diffusers__quantizers__quantization_config__TorchAoConfig___get_torchao_quant_type_to_method)
++if hasattr(TorchAoConfig, "_get_torchao_quant_type_to_method"):
++    MluHijackObject.add_hijack_object(TorchAoConfig,
++                                      TorchAoConfig._get_torchao_quant_type_to_method,
++                                      diffusers__quantizers__quantization_config__TorchAoConfig___get_torchao_quant_type_to_method)

@@ -25,7 +25,7 @@ CLIP_FILES = [
 ]
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, *, device="cuda"):
     torch.set_num_threads(4)
     model = Path(
         snapshot_download(**checkpoint, allow_patterns=["pipeline.json", "ckpts/*"])
@@ -61,7 +61,7 @@ def load_pipeline(checkpoint):
         settings["text_cond_model"] = str(clip_stage)
         (stage / "pipeline.json").write_text(json.dumps(config))
         pipe = TrellisTextTo3DPipeline.from_pretrained(str(stage))
-    pipe.cuda()
+    pipe.to(torch.device(device))
     return pipe
 
 

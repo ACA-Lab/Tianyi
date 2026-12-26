@@ -11,7 +11,7 @@ from evaluation.hy3d_test_object.score import score_mesh
 from tianyi.models.ultrashape.infer import refine
 
 
-def main():
+def main(*, reuse_coarse=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["ultrashape"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -21,7 +21,7 @@ def main():
     images, reference = prepare({"front": "000.png"}, output / "inputs")
     coarse = args.coarse or output / "coarse.glb"
     refined = output / "refined.glb"
-    if args.coarse is None:
+    if not reuse_coarse:
         subprocess.run(
             [
                 sys.executable,

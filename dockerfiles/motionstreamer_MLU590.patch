@@ -1,0 +1,129 @@
+diff --git a/models/diffusion/gaussian_diffusion.py b/models/diffusion/gaussian_diffusion.py
+index c03301b..5ad385c 100644
+--- a/models/diffusion/gaussian_diffusion.py
++++ b/models/diffusion/gaussian_diffusion.py
+@@ -525 +525 @@ class GaussianDiffusion:
+-            img = th.randn(*shape).cuda()
++            img = th.randn(*shape).to(device=device or "mlu")
+@@ -535 +535 @@ class GaussianDiffusion:
+-            t = th.tensor([i] * shape[0]).cuda()
++            t = th.tensor([i] * shape[0]).to(device=img.device)
+@@ -692 +692 @@ class GaussianDiffusion:
+-            img = th.randn(*shape).cuda()
++            img = th.randn(*shape).to(device=device or "mlu")
+@@ -702 +702 @@ class GaussianDiffusion:
+-            t = th.tensor([i] * shape[0]).cuda()
++            t = th.tensor([i] * shape[0]).to(device=img.device)
+@@ -914 +914 @@ def _extract_into_tensor(arr, timesteps, broadcast_shape):
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+diff --git a/models/llama_model.py b/models/llama_model.py
+index 1ec3cce..6c107d6 100644
+--- a/models/llama_model.py
++++ b/models/llama_model.py
+@@ -11,0 +12,4 @@ from torch.distributions import Categorical
++
++from tianyi.platforms.MLU_590.motionstreamer.ops import (
++    apply_rope, build_rope_cache, load_scale_bits, scale_value,
++)
+@@ -34 +38 @@ class LLaMAHF(nn.Module):
+-    def __init__(self, config: LLaMAHFConfig, num_diffusion_head_layers=9, input_token_dim=16, device=torch.device('cuda'), width=1792) -> None:
++    def __init__(self, config: LLaMAHFConfig, num_diffusion_head_layers=9, input_token_dim=16, device=torch.device('mlu'), width=1792) -> None:
+@@ -123 +127 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG(self, text, length=196, tokenize_model=None, device=torch.device('cuda'), unit_length=4, cfg=4.0):
++    def sample_for_eval_CFG(self, text, length=196, tokenize_model=None, device=torch.device('mlu'), unit_length=4, cfg=4.0):
+@@ -164 +168 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_inference(self, text, length=312, tokenizer=None, device=torch.device('cuda'), unit_length=4, reference_end_latent=None, threshold=0.1, cfg=4.0, temperature=1.0):
++    def sample_for_eval_CFG_inference(self, text, length=312, tokenizer=None, device=torch.device('mlu'), unit_length=4, reference_end_latent=None, threshold=0.1, cfg=4.0, temperature=1.0):
+@@ -200 +204 @@ class LLaMAHF(nn.Module):
+-                print(distance_l2)
++                print(distance_l2.item())
+@@ -212 +216 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_inference2(self, feat_clip_text, empty_feat_clip_text, if_categorial=False, length=312, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, threshold=3, cfg=4.5, temperature=1.0):
++    def sample_for_eval_CFG_inference2(self, feat_clip_text, empty_feat_clip_text, if_categorial=False, length=312, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, threshold=3, cfg=4.5, temperature=1.0):
+@@ -249 +253 @@ class LLaMAHF(nn.Module):
+-                print(distance_l2)
++                print(distance_l2.item())
+@@ -260 +264 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_inference_next_one(self, current_token=[], feat_clip_text=None, empty_feat_clip_text=None, if_categorial=False, length=312, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, threshold=3, cfg=4.5, temperature=1.0):
++    def sample_for_eval_CFG_inference_next_one(self, current_token=[], feat_clip_text=None, empty_feat_clip_text=None, if_categorial=False, length=312, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, threshold=3, cfg=4.5, temperature=1.0):
+@@ -307 +311 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_babel(self, A_text, B_text, A_motion, if_categorial=False, length=6400, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=7.0, threshold=3):
++    def sample_for_eval_CFG_babel(self, A_text, B_text, A_motion, if_categorial=False, length=6400, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=7.0, threshold=3):
+@@ -383 +387 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_babel_inference(self, A_text, B_text, A_motion, if_categorial=False, length=6400, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=7.0, threshold=3):
++    def sample_for_eval_CFG_babel_inference(self, A_text, B_text, A_motion, if_categorial=False, length=6400, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=7.0, threshold=3):
+@@ -457 +461 @@ class LLaMAHF(nn.Module):
+-                print(distance_l2)
++                print(distance_l2.item())
+@@ -471 +475 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_babel_inference_new(self, B_text, A_motion, if_categorial=False, length=78, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=4.5, threshold=3):
++    def sample_for_eval_CFG_babel_inference_new(self, B_text, A_motion, if_categorial=False, length=78, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=4.5, threshold=3):
+@@ -540 +544 @@ class LLaMAHF(nn.Module):
+-                print(distance_l2)
++                print(distance_l2.item())
+@@ -554 +558 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_babel_inference_new_demo(self, B_text, A_motion, if_categorial=False, length=312, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=4.5, threshold=3, temperature=1.0):
++    def sample_for_eval_CFG_babel_inference_new_demo(self, B_text, A_motion, if_categorial=False, length=312, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4, reference_end_token=None, cfg=4.5, threshold=3, temperature=1.0):
+@@ -624 +628 @@ class LLaMAHF(nn.Module):
+-                print(distance_l2)
++                print(distance_l2.item())
+@@ -640 +644 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_classification(self, clip_text, if_categorial=False, length=196, clip_model=None, device=torch.device('cuda'), tokenizer='clip', unit_length=4):
++    def sample_for_eval_classification(self, clip_text, if_categorial=False, length=196, clip_model=None, device=torch.device('mlu'), tokenizer='clip', unit_length=4):
+@@ -705 +709 @@ class LLaMAHF(nn.Module):
+-    def sample_for_eval_CFG_test(self, clip_text, if_categorial=False, length=196, clip_model=None, cfg=1, device=torch.device('cuda'), tokenizer='clip', unit_length=4):
++    def sample_for_eval_CFG_test(self, clip_text, if_categorial=False, length=196, clip_model=None, cfg=1, device=torch.device('mlu'), tokenizer='clip', unit_length=4):
+@@ -1337 +1341,2 @@ class CausalSelfAttention(nn.Module):
+-        self.scale = nn.Parameter(torch.tensor(scale_init))
++        self.scale = nn.Parameter(torch.tensor(scale_init).view(torch.int64), requires_grad=False)
++        self.register_load_state_dict_pre_hook(load_scale_bits)
+@@ -1391 +1396 @@ class CausalSelfAttention(nn.Module):
+-        y = F.scaled_dot_product_attention(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=True, scale=self.scale.item())
++        y = F.scaled_dot_product_attention(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=True, scale=scale_value(self.scale))
+@@ -1559,44 +1563,0 @@ class RMSNorm(nn.Module):
+-
+-
+-def build_rope_cache(seq_len: int, n_elem: int, dtype: torch.dtype, device: torch.device, base: int = 10000) -> torch.Tensor:
+-    """Enhanced Transformer with Rotary Position Embedding.
+-
+-    Derived from: https://github.com/labmlai/annotated_deep_learning_paper_implementations/blob/master/labml_nn/
+-    transformers/rope/__init__.py. MIT License:
+-    https://github.com/labmlai/annotated_deep_learning_paper_implementations/blob/master/license.
+-    """
+-    # $\Theta = {\theta_i = 10000^{\frac{2(i-1)}{d}}, i \in [1, 2, ..., \frac{d}{2}]}$
+-    theta = 1.0 / (base ** (torch.arange(0, n_elem, 2, dtype=dtype, device=device) / n_elem))
+-
+-    # Create position indexes `[0, 1, ..., seq_len - 1]`
+-    seq_idx = torch.arange(seq_len, dtype=dtype, device=device)
+-
+-    # Calculate the product of position index and $\theta_i$
+-    idx_theta = torch.outer(seq_idx, theta)
+-
+-    # Compute cache. Because polar only takes float32 or float64, we need to cast
+-    # when working with 16 bit floats (float16 or bfloat16)
+-    dtypes_requiring_casting = [torch.float16, torch.bfloat16, torch.int8]
+-    working_dtype = (
+-        torch.float32 if dtype in dtypes_requiring_casting else dtype
+-    )
+-    complex_dtype = (
+-        torch.complex32 if dtype in dtypes_requiring_casting else torch.complex64
+-    )
+-    cache = torch.polar(
+-        torch.ones_like(idx_theta).to(working_dtype), idx_theta.to(working_dtype)
+-    ).to(complex_dtype)
+-    return cache
+-
+-
+-def apply_rope(x: torch.Tensor, rope_cache: torch.Tensor) -> torch.Tensor:
+-    x = x.transpose(1, 2)
+-
+-    # truncate to support variable sizes
+-    T = x.size(1)
+-    rope_cache = rope_cache[:T]
+-    # cast because `view_as_complex` does not support 16 bit tensors
+-    xc = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-    rope_cache = rope_cache.view(1, xc.size(1), 1, xc.size(3))
+-    x_out = torch.view_as_real(xc * rope_cache).flatten(3)
+-    return x_out.transpose(1, 2).type_as(x)
+\ No newline at end of file

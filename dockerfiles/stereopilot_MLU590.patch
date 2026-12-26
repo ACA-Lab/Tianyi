@@ -1,0 +1,338 @@
+--- a/models/StereoPilot.py
++++ b/models/StereoPilot.py
+@@ -22,8 +22,7 @@
+                 domain_label: Domain label (0=stereo4d, 1=3dmovie)
+             """
+             device = self.patch_embedding.weight.device
+-            if self.freqs.device != device:
+-                self.freqs = self.freqs.to(device)
++            # Keep exact complex128 frequencies on CPU; rope_apply bridges per call.
+
+             if y is not None:
+                 x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+@@ -38,7 +37,7 @@
+             ])
+
+             # Time embedding
+-            with amp.autocast(dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+                 e = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t).float())
+                 e0 = self.time_projection(e).unflatten(1, (6, self.dim))
+
+@@ -110,8 +109,8 @@
+                     p.data = p.data.to(transformer_dtype)
+
+         # Add domain embedding parameters
+-        self.transformer.parall_embedding = torch.nn.Parameter(torch.zeros(6, 1536, device="cuda", dtype=dtype))
+-        self.transformer.converge_embedding = torch.nn.Parameter(torch.zeros(6, 1536, device="cuda", dtype=dtype))
++        self.transformer.parall_embedding = torch.nn.Parameter(torch.zeros(6, 1536, device="mlu:0", dtype=dtype))
++        self.transformer.converge_embedding = torch.nn.Parameter(torch.zeros(6, 1536, device="mlu:0", dtype=dtype))
+
+         # Load pretrained weights
+         if pretrained_path := self.model_config.get('pretrained_path', None):
+@@ -144,7 +143,7 @@
+             seed: Random seed
+             domain_label: Domain label
+         """
+-        device = 'cuda'
++        device = 'mlu:0'
+         self.transformer.eval()
+         self.vae.scale = [self.vae.mean, 1.0 / self.vae.std]
+
+@@ -180,7 +179,7 @@
+
+         no_sync = getattr(self.transformer, 'no_sync', noop_no_sync)
+
+-        with amp.autocast(dtype=self.model_config['dtype']), torch.no_grad(), no_sync():
++        with torch.amp.autocast('mlu', dtype=self.model_config['dtype']), torch.no_grad(), no_sync():
+             latents = noise
+             arg_c = {'context': context, 'seq_len': seq_len}
+
+--- a/models/wan.py
++++ b/models/wan.py
+@@ -24,7 +24,6 @@
+ from wan.utils.fm_solvers_unipc import FlowUniPCMultistepScheduler
+ import random
+ from contextlib import contextmanager
+-import torch.cuda.amp as amp
+ from safetensors.torch import load_file
+
+ from utils.common import cache_video
+@@ -251,7 +250,7 @@
+         self.modulation = nn.Parameter(torch.randn(1, 2, dim) / dim**0.5)
+
+     def forward(self, x, e):
+-        with torch.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+             x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+         return x
+@@ -304,8 +303,8 @@
+             vae_pth=os.path.join(ckpt_dir, wan_config.vae_checkpoint),
+             device='cpu',
+         )
+-        self.vae.mean = self.vae.mean.to('cuda')
+-        self.vae.std = self.vae.std.to('cuda')
++        self.vae.mean = self.vae.mean.to('mlu:0')
++        self.vae.std = self.vae.std.to('mlu:0')
+         self.vae.scale = [self.vae.mean, 1.0 / self.vae.std]
+
+         self.vae_stride = wan_config.vae_stride
+--- a/submodules/Wan2_1/wan/modules/attention.py
++++ b/submodules/Wan2_1/wan/modules/attention.py
+@@ -19,6 +19,49 @@
+     'flash_attention',
+     'attention',
+ ]
++
++
++def _mlu_sdpa_attention(
++    q,
++    k,
++    v,
++    k_lens=None,
++    dropout_p=0.,
++    softmax_scale=None,
++    q_scale=None,
++    causal=False,
++    window_size=(-1, -1),
++    dtype=torch.bfloat16,
++):
++    """Device-safe equivalent for the unmasked FlashAttention route used here."""
++    if window_size != (-1, -1):
++        raise RuntimeError('MLU SDPA route does not implement a sliding window mask')
++
++    out_dtype = q.dtype
++    query = q.transpose(1, 2).to(dtype)
++    key = k.transpose(1, 2).to(dtype)
++    value = v.transpose(1, 2).to(dtype)
++    if q_scale is not None:
++        query = query * q_scale
++
++    mask = None
++    if k_lens is not None:
++        lengths = torch.as_tensor(k_lens, device=q.device).reshape(-1)
++        if lengths.numel() != k.size(0):
++            raise ValueError('k_lens must contain one length per batch item')
++        positions = torch.arange(k.size(1), device=q.device)
++        mask = positions[None, None, None, :] < lengths[:, None, None, None]
++
++    out = torch.nn.functional.scaled_dot_product_attention(
++        query,
++        key,
++        value,
++        attn_mask=mask,
++        is_causal=causal,
++        dropout_p=dropout_p,
++        scale=softmax_scale,
++    )
++    return out.transpose(1, 2).contiguous().to(out_dtype)
+
+
+ def flash_attention(
+@@ -51,6 +94,21 @@
+     """
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
++
++    if q.device.type == 'mlu':
++        return _mlu_sdpa_attention(
++            q=q,
++            k=k,
++            v=v,
++            k_lens=k_lens,
++            dropout_p=dropout_p,
++            softmax_scale=softmax_scale,
++            q_scale=q_scale,
++            causal=causal,
++            window_size=window_size,
++            dtype=dtype,
++        )
++
+     assert q.device.type == 'cuda' and q.size(-1) <= 256
+
+     # params
+@@ -145,6 +203,19 @@
+     dtype=torch.bfloat16,
+     fa_version=None,
+ ):
++    if q.device.type == 'mlu':
++        return _mlu_sdpa_attention(
++            q=q,
++            k=k,
++            v=v,
++            k_lens=k_lens,
++            dropout_p=dropout_p,
++            softmax_scale=softmax_scale,
++            q_scale=q_scale,
++            causal=causal,
++            window_size=window_size,
++            dtype=dtype,
++        )
+     if FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE:
+         return flash_attention(
+             q=q,
+--- a/submodules/Wan2_1/wan/modules/model.py
++++ b/submodules/Wan2_1/wan/modules/model.py
+@@ -2,7 +2,6 @@
+ import math
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+@@ -16,16 +15,21 @@
+     # preprocess
+     assert dim % 2 == 0
+     half = dim // 2
++    device = position.device
++    if device.type == 'mlu':
++        position = position.detach().cpu()
+     position = position.type(torch.float64)
+
+     # calculation
+     sinusoid = torch.outer(
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
++    if device.type == 'mlu':
++        return x.float().to(device)
+     return x
+
+
+-@amp.autocast(enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+     assert dim % 2 == 0
+     freqs = torch.outer(
+@@ -36,8 +40,7 @@
+     return freqs
+
+
+-@amp.autocast(enabled=False)
+-def rope_apply(x, grid_sizes, freqs):
++def _rope_apply_impl(x, grid_sizes, freqs):
+     n, c = x.size(2), x.size(3) // 2
+
+     # split freqs
+@@ -65,6 +68,19 @@
+         # append to collection
+         output.append(x_i)
+     return torch.stack(output).float()
++
++
++@torch.amp.autocast('mlu', enabled=False)
++def rope_apply(x, grid_sizes, freqs):
++    """Keep the original FP64/complex128 arithmetic on CPU for MLU inputs."""
++    if x.device.type == 'mlu':
++        result = _rope_apply_impl(
++            x.detach().cpu(),
++            grid_sizes.detach().cpu(),
++            freqs.detach().cpu(),
++        )
++        return result.to(x.device)
++    return _rope_apply_impl(x, grid_sizes, freqs)
+
+
+ class WanRMSNorm(nn.Module):
+@@ -290,7 +306,7 @@
+             freqs(Tensor): Rope freqs, shape [1024, C / num_heads / 2]
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+             e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+
+@@ -298,14 +314,14 @@
+         y = self.self_attn(
+             self.norm1(x).float() * (1 + e[1]) + e[0], seq_lens, grid_sizes,
+             freqs)
+-        with amp.autocast(dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+             x = x + y * e[2]
+
+         # cross-attention & ffn function
+         def cross_attn_ffn(x, context, context_lens, e):
+             x = x + self.cross_attn(self.norm3(x), context, context_lens)
+             y = self.ffn(self.norm2(x).float() * (1 + e[4]) + e[3])
+-            with amp.autocast(dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+                 x = x + y * e[5]
+             return x
+
+@@ -337,7 +353,7 @@
+             e(Tensor): Shape [B, C]
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+             x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+         return x
+@@ -514,7 +530,8 @@
+         # params
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            # Keep exact complex128 frequencies on CPU; rope_apply bridges per call.
++            pass
+
+         if y is not None:
+             x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+@@ -531,7 +548,7 @@
+         ])
+
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+             e = self.time_embedding(
+                 sinusoidal_embedding_1d(self.freq_dim, t).float())
+             e0 = self.time_projection(e).unflatten(1, (6, self.dim))
+--- a/submodules/Wan2_1/wan/modules/t5.py
++++ b/submodules/Wan2_1/wan/modules/t5.py
+@@ -475,7 +475,7 @@
+         self,
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=torch.device('mlu:0'),
+         checkpoint_path=None,
+         tokenizer_path=None,
+         shard_fn=None,
+--- a/submodules/Wan2_1/wan/modules/vae.py
++++ b/submodules/Wan2_1/wan/modules/vae.py
+@@ -2,7 +2,6 @@
+ import logging
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from einops import rearrange
+@@ -622,7 +621,7 @@
+                  z_dim=16,
+                  vae_pth='cache/vae_step_411000.pth',
+                  dtype=torch.float,
+-                 device="cuda"):
++                 device="mlu:0"):
+         self.dtype = dtype
+         self.device = device
+
+@@ -648,14 +647,14 @@
+         """
+         videos: A list of videos each with shape [C, T, H, W].
+         """
+-        with amp.autocast(dtype=self.dtype):
++        with torch.amp.autocast('mlu', dtype=self.dtype):
+             return [
+                 self.model.encode(u.unsqueeze(0), self.scale).float().squeeze(0)
+                 for u in videos
+             ]
+
+     def decode(self, zs):
+-        with amp.autocast(dtype=self.dtype):
++        with torch.amp.autocast('mlu', dtype=self.dtype):
+             return [
+                 self.model.decode(u.unsqueeze(0),
+                                   self.scale).float().clamp_(-1, 1).squeeze(0)

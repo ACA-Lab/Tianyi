@@ -1,0 +1,29 @@
+--- a/models/gs_core/stable_diffusion.py
++++ b/models/gs_core/stable_diffusion.py
+@@ -1,8 +1,2 @@
+-from audioop import mul
+-from transformers import CLIPTextModel, CLIPTokenizer, logging
+-from diffusers import StableDiffusionPipeline, DiffusionPipeline, DDPMScheduler, DDIMScheduler, EulerDiscreteScheduler, \
+-                      EulerAncestralDiscreteScheduler, DPMSolverMultistepScheduler, ControlNetModel, \
+-                      DDIMInverseScheduler, UNet2DConditionModel,AutoencoderKL
+-from diffusers.utils.import_utils import is_xformers_available
+-from os.path import isfile
+-from pathlib import Path
++from diffusers import AutoencoderKL, UNet2DConditionModel
++from diffusers.models.attention_processor import XFormersAttnProcessor
+@@ -10,3 +3,0 @@
+-import random
+-
+-from torchvision.utils import save_image
+@@ -28,2 +19,2 @@
+-        self.unet.enable_xformers_memory_efficient_attention()
+-        self.vae.enable_xformers_memory_efficient_attention()
++        self.unet.set_attn_processor(XFormersAttnProcessor())
++        self.vae.set_attn_processor(XFormersAttnProcessor())
+@@ -35 +26,5 @@
+-        self.embeddings = torch.load(os.path.join(model_key,'embeddings/embeddings.pt')).to(self.device)
++        self.embeddings = torch.load(
++            os.path.join(model_key, 'embeddings/embeddings.pt'),
++            map_location='cpu',
++            weights_only=True,
++        ).to(self.device)

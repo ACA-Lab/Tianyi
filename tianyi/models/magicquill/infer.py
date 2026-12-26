@@ -64,15 +64,19 @@ def generate(model, config, request):
     Image.fromarray((pixels * 255).astype(np.uint8)).save(output)
 
 
-def main():
-    requests = read_requests()
+def load_model(config):
     from MagicQuill import scribble_color_edit
 
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
     weights = snapshot_download(**config["weights"])
     root = Path(scribble_color_edit.__file__).resolve().parents[1]
     (root / "models").symlink_to(weights, target_is_directory=True)
-    model = scribble_color_edit.ScribbleColorEditModel()
+    return scribble_color_edit.ScribbleColorEditModel()
+
+
+def main():
+    requests = read_requests()
+    config = json.loads(Path(__file__).with_name("config.json").read_text())
+    model = load_model(config)
     for request in requests:
         generate(model, config, request)
 

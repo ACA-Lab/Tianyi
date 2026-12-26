@@ -1,0 +1,69 @@
+--- a/infer_shape.py
++++ b/infer_shape.py
+@@ -21,0 +22 @@
++import torch_mlu
+@@ -51,0 +52,6 @@
++    import random
++
++    random.seed(613)
++    np.random.seed(613)
++    torch.manual_seed(613)
++    torch.mlu.manual_seed_all(613)
+@@ -111 +112,5 @@
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = torch.device("mlu:0")
++    torch.mlu.set_device(0)
++    torch.set_num_threads(4)
++    torch.backends.mlu.matmul.allow_tf32 = False
++    torch.backends.cnnl.allow_tf32 = False
+--- a/dataset/point_cloud.py
++++ b/dataset/point_cloud.py
+@@ -17,2 +17,2 @@
+-import torchsparse
+-from torchsparse.utils.collate import sparse_collate
++from tianyi.platforms.MLU_590.shaper import sparse as torchsparse
++from tianyi.platforms.MLU_590.shaper.sparse import sparse_collate
+--- a/dataset/shaper_dataset.py
++++ b/dataset/shaper_dataset.py
+@@ -12 +12 @@
+-import torchsparse
++from tianyi.platforms.MLU_590.shaper import sparse as torchsparse
+--- a/model/__init__.py
++++ b/model/__init__.py
+@@ -8,5 +8 @@
+-FA3_FOUND = True
+-try:
+-    from flash_attn_interface import flash_attn_func  # noqa: F401
+-except ImportError:
+-    FA3_FOUND = False
++FA3_FOUND = False
+--- a/model/flow_matching/shaper_denoiser.py
++++ b/model/flow_matching/shaper_denoiser.py
+@@ -31 +31 @@
+-from torchsparse import SparseTensor
++from tianyi.platforms.MLU_590.shaper.sparse import SparseTensor
+@@ -201 +201,3 @@
+-            x_0 = torch.randn(
++            from tianyi.platforms.MLU_590.shaper.infer import initial_noise
++
++            x_0 = initial_noise(
+--- a/model/pointcloud_encoder.py
++++ b/model/pointcloud_encoder.py
+@@ -9,2 +9,2 @@
+-import torchsparse
+-import torchsparse.nn as spnn
++from tianyi.platforms.MLU_590.shaper import sparse as torchsparse
++from tianyi.platforms.MLU_590.shaper.sparse import spnn
+--- a/model/vae3d/autoencoder.py
++++ b/model/vae3d/autoencoder.py
+@@ -35 +34,0 @@
+-from torch_cluster import fps
+@@ -144,0 +144 @@
++            from torch_cluster import fps
+--- a/preprocessing/helper.py
++++ b/preprocessing/helper.py
+@@ -17,2 +17,2 @@
+-import torchsparse
+-from torchsparse.utils.collate import sparse_collate
++from tianyi.platforms.MLU_590.shaper import sparse as torchsparse
++from tianyi.platforms.MLU_590.shaper.sparse import sparse_collate

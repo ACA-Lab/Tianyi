@@ -66,7 +66,7 @@ def configure_attention(unet):
     unet.set_attn_processor(processors)
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, device):
     base = checkpoint / "stable-video-diffusion-img2vid-xt"
     feature_extractor = CLIPImageProcessor.from_pretrained(
         base, subfolder="feature_extractor"
@@ -106,7 +106,7 @@ def load_pipeline(checkpoint):
         pose_net=pose_net,
         face_encoder=face_encoder,
     )
-    return pipe.to(device="cuda", dtype=torch.float16), face_model
+    return pipe.to(device=device, dtype=torch.float16), face_model
 
 
 def face_embedding(face_model, source):
@@ -150,7 +150,7 @@ def load_poses(args, checkpoint, size):
     return [Image.open(path).convert("RGB").resize(size) for path in files]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -173,7 +173,9 @@ def main():
     poses = load_poses(
         args, config["checkpoint"], (sampling["width"], sampling["height"])
     )
-    pipe, face_model = load_pipeline(Path(snapshot_download(**config["checkpoint"])))
+    pipe, face_model = load_pipeline(
+        Path(snapshot_download(**config["checkpoint"])), device
+    )
     for request in requests:
         source = request["image"]
         with Image.open(source) as image:
@@ -182,7 +184,7 @@ def main():
             image=reference,
             image_pose=poses,
             num_frames=len(poses),
-            generator=torch.Generator("cuda").manual_seed(request["seed"]),
+            generator=torch.Generator(device).manual_seed(request["seed"]),
             validation_image_id_ante_embedding=face_embedding(face_model, source),
             **sampling,
         ).frames[0]

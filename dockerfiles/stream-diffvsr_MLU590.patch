@@ -1,0 +1,53 @@
+--- a/pipeline/stream_diffvsr_pipeline.py
++++ b/pipeline/stream_diffvsr_pipeline.py
+@@ -217,7 +217,7 @@
+         else:
+             raise ImportError("`enable_model_cpu_offload` requires `accelerate v0.17.0` or higher.")
+ 
+-        device = torch.device(f"cuda:{gpu_id}")
++        device = torch.device(f"mlu:{gpu_id}")
+ 
+         hook = None
+         for cpu_offloaded_model in [self.text_encoder, self.unet, self.vae]:
+@@ -1066,7 +1066,7 @@
+         if hasattr(self, "final_offload_hook") and self.final_offload_hook is not None:
+             self.unet.to("cpu")
+             self.controlnet.to("cpu")
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+ 
+         # Offload last model to CPU
+         if hasattr(self, "final_offload_hook") and self.final_offload_hook is not None:
+--- a/util/flow_utils.py
++++ b/util/flow_utils.py
+@@ -60,10 +60,10 @@
+     H = flow.shape[1]
+     W = flow.shape[2]
+ 
+-    flow_x_du = torch.zeros((B, H, W)).to('cuda')
+-    flow_x_dv = torch.zeros((B, H, W)).to('cuda')
+-    flow_y_du = torch.zeros((B, H, W)).to('cuda')
+-    flow_y_dv = torch.zeros((B, H, W)).to('cuda')
++    flow_x_du = torch.zeros((B, H, W), device=fw_flow.device)
++    flow_x_dv = torch.zeros((B, H, W), device=fw_flow.device)
++    flow_y_du = torch.zeros((B, H, W), device=fw_flow.device)
++    flow_y_dv = torch.zeros((B, H, W), device=fw_flow.device)
+     
+     flow_x = flow[:, :, :, 0]
+     flow_y = flow[:, :, :, 1]
+@@ -104,7 +104,7 @@
+ 
+     ## combine mask
+     mask = torch.logical_or(mask1, mask2)
+-    occlusion = torch.ones((fw_flow.shape[0], fw_flow.shape[1], fw_flow.shape[2])).to('cuda')
++    occlusion = torch.ones((fw_flow.shape[0], fw_flow.shape[1], fw_flow.shape[2]), device=fw_flow.device)
+     occlusion[mask == 1] = 0
+ 
+     return occlusion
+@@ -135,4 +135,4 @@
+ def get_flow_forward_backward(net, current, prev, rescale_factor=1):
+     flow_forward = get_flow(net, current, prev, rescale_factor=rescale_factor)
+     flow_backward = get_flow(net, prev, current, rescale_factor=rescale_factor)
+-    return flow_forward, flow_backward
+\ No newline at end of file
++    return flow_forward, flow_backward

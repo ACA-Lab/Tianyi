@@ -1,0 +1,100 @@
+--- a/hy3dgen/shapegen/models/autoencoders/model.py
++++ b/hy3dgen/shapegen/models/autoencoders/model.py
+@@ -83,7 +83,7 @@
+         cls,
+         ckpt_path,
+         config_path,
+-        device='cuda',
++        device='mlu',
+         dtype=torch.float16,
+         use_safetensors=None,
+         **kwargs,
+@@ -117,7 +117,7 @@
+     def from_pretrained(
+         cls,
+         model_path,
+-        device='cuda',
++        device='mlu',
+         dtype=torch.float16,
+         use_safetensors=True,
+         variant='fp16',
+--- a/hy3dgen/shapegen/models/denoisers/hunyuandit.py
++++ b/hy3dgen/shapegen/models/denoisers/hunyuandit.py
+@@ -199,7 +199,7 @@
+         q = self.q_norm(q)
+         k = self.k_norm(k)
+ 
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+             enable_flash=True,
+             enable_math=False,
+             enable_mem_efficient=True
+@@ -210,7 +210,7 @@
+             ).transpose(1, 2).reshape(b, s1, -1)
+ 
+         if self.with_dca:
+-            with torch.backends.cuda.sdp_kernel(
++            with torch.backends.mlu.sdp_kernel(
+                 enable_flash=True,
+                 enable_math=False,
+                 enable_mem_efficient=True
+@@ -276,7 +276,7 @@
+         q = self.q_norm(q)  # [b, h, s, d]
+         k = self.k_norm(k)  # [b, h, s, d]
+ 
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+             enable_flash=True,
+             enable_math=False,
+             enable_mem_efficient=True
+--- a/hy3dgen/shapegen/pipelines.py
++++ b/hy3dgen/shapegen/pipelines.py
+@@ -142,7 +142,7 @@
+         cls,
+         ckpt_path,
+         config_path,
+-        device='cuda',
++        device='mlu',
+         dtype=torch.float16,
+         use_safetensors=None,
+         **kwargs,
+@@ -201,7 +201,7 @@
+     def from_pretrained(
+         cls,
+         model_path,
+-        device='cuda',
++        device='mlu',
+         dtype=torch.float16,
+         use_safetensors=True,
+         variant='fp16',
+@@ -238,7 +238,7 @@
+         scheduler,
+         conditioner,
+         image_processor,
+-        device='cuda',
++        device='mlu',
+         dtype=torch.float16,
+         **kwargs
+     ):
+--- a/hy3dgen/shapegen/utils.py
++++ b/hy3dgen/shapegen/utils.py
+@@ -60,8 +60,8 @@
+     def __enter__(self):
+         """Context manager entry: start timing."""
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+-            self.start = torch.cuda.Event(enable_timing=True)
+-            self.end = torch.cuda.Event(enable_timing=True)
++            self.start = torch.mlu.Event(enable_timing=True)
++            self.end = torch.mlu.Event(enable_timing=True)
+             self.start.record()
+             return lambda: self.time
+ 
+@@ -69,7 +69,7 @@
+         """Context manager exit: stop timing and log results."""
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+             self.end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             self.time = self.start.elapsed_time(self.end)
+             if self.name is not None:
+                 logger.info(f'{self.name} takes {self.time} ms')

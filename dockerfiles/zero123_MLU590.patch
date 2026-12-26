@@ -1,0 +1,13 @@
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -29,5 +29,7 @@
+     def register_buffer(self, name, attr):
+-        if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++        if isinstance(attr, torch.Tensor):
++            if attr.dtype == torch.float64 and self.model.betas.device.type == "mlu":
++                attr = attr.cpu()
++            else:
++                attr = attr.to(self.model.betas.device)
+         setattr(self, name, attr)

@@ -10,8 +10,8 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.video_diffusion import run_cli
 
 
-def load_pipeline(config):
-    torch.set_num_threads(4)
+def load_pipeline(config, *, threads=4):
+    torch.set_num_threads(threads)
     checkpoint = snapshot_download(**config["checkpoint"])
     pipe = WanPipeline.from_pretrained(
         checkpoint, torch_dtype=torch.bfloat16, local_files_only=True

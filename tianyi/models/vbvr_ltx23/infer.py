@@ -13,7 +13,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = download_files(**config["base"])
     gemma = download_files(**config["gemma"])
     placement = {
@@ -22,9 +22,9 @@ def load_pipeline(config):
         "onload_dtype": torch.bfloat16,
         "onload_device": "cpu",
         "preparing_dtype": torch.bfloat16,
-        "preparing_device": "cuda",
+        "preparing_device": device,
         "computation_dtype": torch.bfloat16,
-        "computation_device": "cuda",
+        "computation_device": device,
     }
     shards = [
         str(gemma / filename)
@@ -38,7 +38,7 @@ def load_pipeline(config):
     )
     pipe = LTX2AudioVideoPipeline.from_pretrained(
         torch_dtype=torch.bfloat16,
-        device="cuda",
+        device=device,
         model_configs=models,
         tokenizer_config=ModelConfig(path=str(gemma)),
         vram_limit=35.0,
@@ -47,12 +47,12 @@ def load_pipeline(config):
     return pipe
 
 
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
     size = (sampling["width"], sampling["height"])
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     with torch.inference_mode():
         for request in requests:
             with Image.open(request["image"]) as source:

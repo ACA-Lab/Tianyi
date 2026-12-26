@@ -1,0 +1,111 @@
+{
+  "repo_id": "lxxiao/272-dim-HumanML3D",
+  "revision": "a8787eaac0b2247e26f1e58ef824cd8c0c3351fc",
+  "motions": [
+    {
+      "id": "M011694",
+      "offset": 4585866212,
+      "length": 191356,
+      "stored": false,
+      "sha256": "7a067af3c43b78b473f0f6c342abe89b9378674d92ab0792a3136319e78c1b23"
+    },
+    {
+      "id": "M010795",
+      "offset": 7510808839,
+      "length": 244582,
+      "stored": false,
+      "sha256": "fa8c41e955251fd8436ad082a1df2639d3cdea19bd5d3728e7c2b335bf1842ca"
+    },
+    {
+      "id": "001281",
+      "offset": 7544502278,
+      "length": 158823,
+      "stored": false,
+      "sha256": "a0cbfa236b167abe61da01e5aeb0b92dbfc3d45216ab4ebc0bf0e73a3f45174f"
+    },
+    {
+      "id": "M007975",
+      "offset": 6014253195,
+      "length": 175678,
+      "stored": false,
+      "sha256": "1dcfb0208c29f3daa4b4874e61ba1ef8c64073eaccd94e8d637d366ebcb33a79"
+    },
+    {
+      "id": "M009289",
+      "offset": 3244803980,
+      "length": 409217,
+      "stored": false,
+      "sha256": "9355bb2715e2a293e378aa9c637cbc84fb8d3db4095062450d7fd2ddcf209762"
+    },
+    {
+      "id": "M008936",
+      "offset": 2739341366,
+      "length": 141572,
+      "stored": false,
+      "sha256": "8598a2c49a9792cab545ed406eb4cfc04a83899e5f8abb131ce74bf83a38de0e"
+    },
+    {
+      "id": "M011767",
+      "offset": 3365442976,
+      "length": 249734,
+      "stored": false,
+      "sha256": "c782875a64a8f0a9634909f104dae9a95106e77d29d48136c9759920e3c8574d"
+    },
+    {
+      "id": "003463",
+      "offset": 986833767,
+      "length": 338654,
+      "stored": false,
+      "sha256": "d8f4c4edb7b8be312ea2477ba0b15ec0d78940a94aaaab15eec0e22bfef37dd2"
+    },
+    {
+      "id": "M006212",
+      "offset": 8109324092,
+      "length": 187426,
+      "stored": false,
+      "sha256": "736583234ff3a00afc931f9303594b2b2f2dde9f82278425fc0e9b9fd3f606fc"
+    },
+    {
+      "id": "M007820",
+      "offset": 5869667258,
+      "length": 192324,
+      "stored": false,
+      "sha256": "b038c2de18dc81b1b458c3e80a47c61b9cb4fd8b2913c897750edf4a4e059c63"
+    },
+    {
+      "id": "006630",
+      "offset": 6968817830,
+      "length": 358101,
+      "stored": false,
+      "sha256": "f428c2fa2a46fda6ef1d267d6d23039ad725458f52db3409add404acf2e58170"
+    },
+    {
+      "id": "003227",
+      "offset": 3448237017,
+      "length": 380220,
+      "stored": false,
+      "sha256": "c4443d0f3315e6252a6a42a905a5270bb56b2b9e42fb05d73b9ce01857562235"
+    },
+    {
+      "id": "M009302",
+      "offset": 2439688823,
+      "length": 243337,
+      "stored": false,
+      "sha256": "f0ec77ab6be79f01bccf6311f12d1f2602fa40ebc9659c0b451c4066afc17c0d"
+    },
+    {
+      "id": "M008009",
+      "offset": 5135005292,
+      "length": 157225,
+      "stored": false,
+      "sha256": "88efc7b9c19a8d57f737f2ba6509394b9c1bb3193b290423d8341265c3987afe"
+    },
+    {
+      "id": "M004432",
+      "offset": 4900352441,
+      "length": 405545,
+      "stored": false,
+      "sha256": "1395b85541b2baddfc3303bdbd853ab4f6b8dc04449a6c118e50ed69df687730"
+    }
+  ]
+}

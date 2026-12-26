@@ -11,7 +11,9 @@ from ultraflux.transformer_flux import FluxTransformer2DModel
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(
+    config, *, offload_device="cuda", prepare_pipeline=None, scheduler_class=None
+):
     torch.set_num_threads(4)
     source = snapshot_download(**config["checkpoint"])
     options = {
@@ -23,12 +25,18 @@ def load_pipeline(config):
     transformer = FluxTransformer2DModel.from_pretrained(
         source, subfolder="transformer", **options
     )
+    if scheduler_class is not None:
+        options["scheduler"] = scheduler_class.from_pretrained(
+            source, subfolder="scheduler", local_files_only=True
+        )
     pipe = FluxPipeline.from_pretrained(
         source, vae=vae, transformer=transformer, **options
     )
     pipe.scheduler.config.use_dynamic_shifting = False
     pipe.scheduler.config.time_shift = 4
-    pipe.enable_model_cpu_offload()
+    if prepare_pipeline is not None:
+        prepare_pipeline(pipe)
+    pipe.enable_model_cpu_offload(device=offload_device)
     pipe.vae.enable_tiling()
     return pipe
 

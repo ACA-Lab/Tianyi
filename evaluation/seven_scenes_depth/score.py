@@ -33,14 +33,15 @@ def score_depth(prediction, target):
     }
 
 
-def main():
+def main(inference=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     ids = (0, 10)
     inputs = frames(ids, args.output_dir / "inputs")
-    inference = import_module(f"tianyi.models.{args.model}.infer")
+    if inference is None:
+        inference = import_module(f"tianyi.models.{args.model}.infer")
     arrays = inference.infer_scene(inference.load_model(), [rgb for rgb, _ in inputs])
     np.savez_compressed(args.output_dir / "geometry.npz", **arrays)
     predictions = inference.depth_maps(arrays)

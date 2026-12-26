@@ -1,0 +1,153 @@
+--- a/fancyvideo/models/unet.py
++++ b/fancyvideo/models/unet.py
+@@ -589,14 +589,22 @@
+             "CrossAttnUpBlock3D",
+             "CrossAttnUpBlock3D"
+         ]
++        if config.get("mid_block_type") == "UNetMidBlock2DCrossAttn":
++            config["mid_block_type"] = "UNetMidBlock3DCrossAttn"
+
+         from diffusers.utils import WEIGHTS_NAME
+         model = cls.from_config(config, **unet_additional_kwargs,cross_frame_txtattn=cross_frame_txtattn,part_module=part_module,text_attn_mode=text_attn_mode,)
+
+         model_file = os.path.join(pretrained_model_path, WEIGHTS_NAME)
+         if not os.path.isfile(model_file):
++            model_file = os.path.join(pretrained_model_path, "diffusion_pytorch_model.safetensors")  # MLU adaptation: AOSS checkpoint format
++        if not os.path.isfile(model_file):
+             raise RuntimeError(f"{model_file} does not exist")
+-        state_dict = torch.load(model_file, map_location="cpu")
++        if model_file.endswith(".safetensors"):
++            from safetensors.torch import load_file
++            state_dict = load_file(model_file, device="cpu")
++        else:
++            state_dict = torch.load(model_file, map_location="cpu")
+         if unet_additional_kwargs["emu_mask"]:
+             # load non-conv_in parameters first
+             new_state_dict = {}
+--- a/fancyvideo/pipelines/fancyvideo_infer_pipeline.py
++++ b/fancyvideo/pipelines/fancyvideo_infer_pipeline.py
+@@ -117,7 +117,7 @@
+                  common_negative_prompt="",
+                  ):
+         print ("Start loading infer pipeline...")
+-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++        device = torch.device("mlu" if torch.mlu.is_available() else "cpu")  # MLU adaptation
+         self.device = device
+         print ("device = ", device)
+         self.trained_keys=trained_keys
+@@ -167,7 +167,7 @@
+             vae.requires_grad_(False)
+         else:
+             vae_path = "{}/CV-VAE/vae3d".format(model_path)
+-            vae = CVVAEModel.from_pretrained(vae_path, subfolder="vae3d", torch_dtype=torch.float16)
++            vae = CVVAEModel.from_pretrained(vae_path, torch_dtype=torch.float16)  # MLU adaptation: resolved local directory
+             vae_2d = AutoencoderKL.from_pretrained(pretrained_model_path, subfolder="vae")
+             vae.requires_grad_(False)
+             vae_2d.requires_grad_(False)
+@@ -310,7 +310,7 @@
+             text_to_video_unet.conv_in.weight.data[:,:4,:,:] = base_conv_in_weight
+             text_to_video_unet.conv_in.bias.data = base_conv_in_bias
+
+-        text_to_video_unet.enable_xformers_memory_efficient_attention()
++        # MLU adaptation: keep native attention / MLU SDPA in place of CUDA xformers.
+         text_to_video_unet.requires_grad_(False)
+         print ("text_to_video_unet init done\n")
+
+@@ -368,7 +368,7 @@
+         writer.close()
+         print ("save {} done".format(dst_path))
+
+-    def t2v_process_one_prompt(self, prompt, reference_image_path, seed=None, video_length=16, resolution=(512, 512), use_noise_scheduler_snr=True, fps=None, motion_score=None):
++    def t2v_process_one_prompt(self, prompt, reference_image_path, seed=None, video_length=16, resolution=(512, 512), use_noise_scheduler_snr=True, fps=None, motion_score=None, num_inference_steps=25):
+         generator = torch.Generator(device=self.device)
+
+         prompt = prompt + ',' + self.common_positive_prompt
+@@ -391,7 +391,7 @@
+                 prompt = prompt,
+                 negative_prompt = self.common_negative_prompt,
+                 generator = generator,
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+                 guidance_scale = 7.5,
+                 video_length = 1,
+                 height = resolution[0],
+@@ -417,7 +417,7 @@
+                 prompt = prompt,
+                 negative_prompt = self.common_negative_prompt,
+                 generator = generator,
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+                 guidance_scale = 7.5,
+                 video_length = video_length,
+                 height = resolution[0],
+@@ -436,7 +436,7 @@
+                 prompt = prompt,
+                 negative_prompt = self.common_negative_prompt,
+                 generator = generator,
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+                 guidance_scale = 7.5,
+                 video_length = video_length,
+                 height = resolution[0],
+--- a/fancyvideo/pipelines/pipeline_animation_vae_2d.py
++++ b/fancyvideo/pipelines/pipeline_animation_vae_2d.py
+@@ -49,11 +49,10 @@
+
+
+ class AnimationPipeline(DiffusionPipeline):
+-    _optional_components = []
++    _optional_components = ["long_clip_model"]  # MLU adaptation: current Diffusers constructor validation
+
+     def __init__(
+         self,
+-        long_clip_model,
+         vae: AutoencoderKL,
+         text_encoder: CLIPTextModel,
+         tokenizer: CLIPTokenizer,
+@@ -67,6 +66,7 @@
+             DPMSolverMultistepScheduler,
+         ],
+         use_fp16: bool = False,
++        long_clip_model=None,  # MLU adaptation: optional under current Diffusers
+     ):
+         super().__init__()
+
+@@ -119,6 +119,7 @@
+             unet._internal_dict = FrozenDict(new_config)
+
+         self.register_modules(
++            long_clip_model=long_clip_model,  # MLU adaptation: current Diffusers component registry
+             vae=vae,
+             text_encoder=text_encoder,
+             tokenizer=tokenizer,
+--- a/fancyvideo/pipelines/pipeline_animation_vae_3d.py
++++ b/fancyvideo/pipelines/pipeline_animation_vae_3d.py
+@@ -49,11 +49,10 @@
+
+
+ class AnimationPipeline(DiffusionPipeline):
+-    _optional_components = []
++    _optional_components = ["long_clip_model"]  # MLU adaptation: current Diffusers constructor validation
+
+     def __init__(
+         self,
+-        long_clip_model,
+         #vae: AutoencoderKL,
+         vae: CVVAEModel,
+         text_encoder: CLIPTextModel,
+@@ -68,6 +67,7 @@
+             DPMSolverMultistepScheduler,
+         ],
+         use_fp16: bool = False,
++        long_clip_model=None,  # MLU adaptation: optional under current Diffusers
+     ):
+         super().__init__()
+
+@@ -120,6 +120,7 @@
+             unet._internal_dict = FrozenDict(new_config)
+
+         self.register_modules(
++            long_clip_model=long_clip_model,  # MLU adaptation: current Diffusers component registry
+             vae=vae,
+             text_encoder=text_encoder,
+             tokenizer=tokenizer,

@@ -65,7 +65,7 @@ def merge_scores(results, sample_ids):
     }
 
 
-def main():
+def main(device="cuda:0"):
     output = Path("/outputs")
     work = output / "vbench"
     prepare_judges(work / "judge_cache")
@@ -74,7 +74,7 @@ def main():
 
     prompts = json.loads(Path(__file__).with_name("prompts.json").read_text())
     info = Path(vbench.__file__).with_name("VBench_full_info.json")
-    judge = VBench(torch.device("cuda:0"), str(info), str(work))
+    judge = VBench(torch.device(device), str(info), str(work))
     results = []
     for shard in range(2):
         videos = output / "videos" / f"shard{shard}"

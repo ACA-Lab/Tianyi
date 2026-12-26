@@ -1,0 +1,26 @@
+--- a/diffsynth/core/device/npu_compatible_device.py
++++ b/diffsynth/core/device/npu_compatible_device.py
+@@ -20 +20,2 @@
+-    """Get device type based on current machine, currently only support CPU, CUDA, NPU."""
++    if torch.mlu.is_available():
++        return "mlu"
+@@ -86,0 +88,2 @@
++        if device.split(":")[0] == "mlu":
++            return "mlu"
+--- a/diffsynth/models/ltx2_video_vae.py
++++ b/diffsynth/models/ltx2_video_vae.py
+@@ -1,0 +2 @@
++from tianyi.platforms.MLU_590.ltx23_iced_insight.spatial import SpatialReflectConv3d
+@@ -384 +385,4 @@
+-        self.conv = nn.Conv3d(
++        conv = nn.Conv3d
++        if spatial_padding_mode == PaddingModeType.REFLECT and padding == (0, 1, 1):
++            conv = SpatialReflectConv3d
++        self.conv = conv(
+@@ -1477 +1481,5 @@
+-            repeated_logvar = logvar.repeat(*repeat_shape)  # (B, N, ...)
++            if logvar.device.type == "mlu" and logvar.ndim == 5 and num_channels > 1:
++                indices = torch.zeros(num_channels, device=logvar.device, dtype=torch.long)
++                repeated_logvar = logvar.index_select(1, indices)
++            else:
++                repeated_logvar = logvar.repeat(*repeat_shape)

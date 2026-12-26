@@ -1,0 +1,102 @@
+--- a/src/inference_pretrained_model.py
++++ b/src/inference_pretrained_model.py
+@@ -72,7 +72,7 @@
+ 
+ def encode_step(vae, batch_size: int, h: int, w: int, dtype: torch.dtype, device: torch.device):
+     x = torch.randn(batch_size, 3, 1, h, w, dtype=dtype, device=device)
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         #print('x.shape', x.shape)
+         latent = vae.encode(x)
+         
+@@ -84,7 +84,7 @@
+                     dtype=dtype, device=device)
+     
+     
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         output = model.denoise(xt_B_C_T_H_W = x, 
+                                sigma = sigma_B_T,
+                                condition = condition).x0
+@@ -93,7 +93,7 @@
+ def decode_step(vae, batch_size: int, h: int, w: int, dtype: torch.dtype, device: torch.device):
+     compression = 8
+     latent = torch.randn(batch_size, 16, 1, h // compression, w // compression, dtype=dtype, device=device)
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         y = vae.decode(latent)
+ 
+ 
+@@ -102,7 +102,7 @@
+     if x is None:
+         x = torch.randn(batch_size, 3,  h, w, dtype=dtype, device=device)
+         
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         output = model(x)
+         return output
+ 
+@@ -402,7 +402,7 @@
+     parser.add_argument('--warmup-iters', type=int, default=50, help='Number of warmup iterations')
+     
+     torch.set_grad_enabled(False)
+-    device = torch.device("cuda")
++    device = torch.device(os.environ.get("FIXER_DEVICE", "mlu"))
+     dtype = torch.bfloat16
+     
+     print('dtype', dtype)
+--- a/src/pix2pix_turbo_nocond_cosmos_base_faster_tokenizer.py
++++ b/src/pix2pix_turbo_nocond_cosmos_base_faster_tokenizer.py
+@@ -50,7 +50,7 @@
+ 
+ 
+ def load_ckpt_from_state_dict(net_pix2pix, net_disc, optimizer, optimizer_disc, pretrained_path):
+-    sd = torch.load(pretrained_path, map_location="cpu")
++    sd = torch.load(pretrained_path, map_location="cpu", weights_only=False)
+         
+     net_pix2pix.unet.load_state_dict(sd["state_dict_unet"])
+     net_pix2pix.vae.load_state_dict(sd["state_dict_vae"])
+@@ -222,7 +222,7 @@
+         self.batch_size = batch_size
+ 
+         
+-        self.timesteps = torch.tensor([timestep], device="cuda")#.half()#.long()
++        self.timesteps = torch.tensor([timestep], device=torch.device("mlu"))#.half()#.long()
+         self.timesteps = torch.cat([self.timesteps] * batch_size, 0)
+         
+         self.timesteps_int =  timestep
+@@ -242,7 +242,7 @@
+ 
+         if pretrained_path is not None:
+             print('loading from', pretrained_path)
+-            sd = torch.load(pretrained_path, map_location="cpu")
++            sd = torch.load(pretrained_path, map_location="cpu", weights_only=False)
+ 
+             self.unet.load_state_dict(sd["state_dict_unet"], strict=False)
+             self.vae.load_state_dict(sd["state_dict_vae"], strict=False)
+@@ -262,10 +262,10 @@
+         batch_size = self.batch_size
+         data_batch = {
+             "dataset_name": "image_data",
+-            "images": torch.zeros(batch_size, 3, h, w).cuda(),
+-            "t5_text_embeddings": torch.zeros(batch_size, 512, 1024).cuda(),
+-            "fps": torch.ones((batch_size,)).cuda() * 24,
+-            "padding_mask": torch.zeros(batch_size, 1, h, w).cuda(),
++            "images": torch.zeros(batch_size, 3, h, w, device="mlu"),
++            "t5_text_embeddings": torch.zeros(batch_size, 512, 1024, device="mlu"),
++            "fps": torch.ones((batch_size,), device="mlu") * 24,
++            "padding_mask": torch.zeros(batch_size, 1, h, w, device="mlu"),
+         }
+         return data_batch
+ 
+@@ -304,8 +304,8 @@
+         print(f"Number of parameters in VAE: {sum(p.numel() for p in self.vae.parameters()) / 1e6:.2f}M")
+         print('=' * 50)
+ 
+-        self.unet.to("cuda")
+-        self.vae.to("cuda")
++        self.unet.to("mlu")
++        self.vae.to("mlu")
+         
+     def vae_encode(self, state: torch.Tensor) -> torch.Tensor:
+         return self.vae.encode(state) * self.sigma_data        

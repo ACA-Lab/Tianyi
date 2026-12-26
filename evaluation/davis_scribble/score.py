@@ -76,7 +76,12 @@ def score_clip(path, refs, *, ffmpeg="ffmpeg"):
     }
 
 
-def main():
+def main(device="cuda"):
+    from tianyi.models.animatediff_sparsectrl_scribble.infer import (
+        animate,
+        load_pipeline,
+    )
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model", choices=["animatediff_sparsectrl_scribble"], required=True
@@ -85,25 +90,12 @@ def main():
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    if not args.score_only:
-        from tianyi.models.animatediff_sparsectrl_scribble.infer import (
-            animate,
-            load_pipeline,
-        )
-
-        pipe, config = load_pipeline()
+    pipe, config = load_pipeline(device)
     rows = []
     for i, (seq, prompt, refs, scribbles) in enumerate(cases()):
         output = args.output_dir / f"{i:02d}-{seq}.mp4"
-        if not args.score_only:
-            animate(pipe, config, scribbles, prompt, 42 + i, output)
-        rows.append(
-            {
-                "sequence": seq,
-                "seed": 42 + i,
-                **score_clip(output, refs, ffmpeg=args.ffmpeg),
-            }
-        )
+        animate(pipe, config, scribbles, prompt, 42 + i, output, device)
+        rows.append({"sequence": seq, "seed": 42 + i, **score_clip(output, refs)})
     scores = {
         name: float(np.mean([r[name] for r in rows]))
         for name in (

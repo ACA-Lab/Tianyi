@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.stable_diffusion import load_single_file
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     vae_config = hf_hub_download(**config["vae_config"])
     vae = AutoencoderKL.from_single_file(
         hf_hub_download(**config["vae"]),
@@ -28,7 +28,9 @@ def load_pipeline(config):
             "feature_extractor/preprocessor_config.json",
         ),
     )
-    pipe = load_single_file(config, pipeline_config=pipeline_config, vae=vae)
+    pipe = load_single_file(
+        config, device=device, pipeline_config=pipeline_config, vae=vae
+    )
     pipe.scheduler = UniPCMultistepScheduler.from_config(
         pipe.scheduler.config, timestep_spacing="linspace"
     )

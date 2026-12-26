@@ -11,7 +11,7 @@ from models.aim import AiM
 from PIL import Image
 
 
-def main(config_file):
+def main(config_file, *, device="cuda", prepare_label=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -25,7 +25,7 @@ def main(config_file):
             )
         )
         .eval()
-        .cuda()
+        .to(device)
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with (
@@ -35,7 +35,9 @@ def main(config_file):
         for i in range(args.count):
             seed = args.seed + i
             torch.manual_seed(seed)
-            label = torch.randint(model.num_classes, (1, 1), device="cuda")
+            label = torch.randint(model.num_classes, (1, 1), device=device)
+            if prepare_label is not None:
+                prepare_label(seed, label, model.num_classes)
             decoded = model.generate(
                 c=label, batch=1, temperature=1.0, top_p=0.98, top_k=600, cfg_scale=5.0
             )

@@ -1,0 +1,230 @@
+--- a/diffsynth/core/device/npu_compatible_device.py
++++ b/diffsynth/core/device/npu_compatible_device.py
+@@ -1,6 +1,11 @@
+ import importlib
+ import torch
+ from typing import Any
++
++try:
++    import torch_mlu
++except ImportError:
++    torch_mlu = None
+ 
+ 
+ def is_torch_npu_available():
+@@ -9,6 +14,7 @@
+ 
+ IS_CUDA_AVAILABLE = torch.cuda.is_available()
+ IS_NPU_AVAILABLE = is_torch_npu_available() and torch.npu.is_available()
++IS_MLU_AVAILABLE = getattr(torch, "mlu", None) is not None and torch.mlu.is_available()
+ 
+ if IS_NPU_AVAILABLE:
+     import torch_npu
+@@ -18,7 +24,9 @@
+ 
+ def get_device_type() -> str:
+     """Get device type based on current machine, currently only support CPU, CUDA, NPU."""
+-    if IS_CUDA_AVAILABLE:
++    if IS_MLU_AVAILABLE:
++        device = "mlu"
++    elif IS_CUDA_AVAILABLE:
+         device = "cuda"
+     elif IS_NPU_AVAILABLE:
+         device = "npu"
+@@ -61,6 +69,8 @@
+ 
+ def get_nccl_backend() -> str:
+     """Return distributed communication backend type based on device type."""
++    if IS_MLU_AVAILABLE:
++        return "cncl"
+     if IS_CUDA_AVAILABLE:
+         return "nccl"
+     elif IS_NPU_AVAILABLE:
+@@ -84,6 +94,8 @@
+ 
+ def parse_device_type(device):
+     if isinstance(device, str):
++        if device.startswith("mlu"):
++            return "mlu"
+         if device.startswith("cuda"):
+             return "cuda"
+         elif device.startswith("npu"):
+@@ -95,6 +107,8 @@
+ 
+ 
+ def parse_nccl_backend(device_type):
++    if device_type == "mlu":
++        return "cncl"
+     if device_type == "cuda":
+         return "nccl"
+     elif device_type == "npu":
+--- a/diffsynth/core/loader/config.py
++++ b/diffsynth/core/loader/config.py
+@@ -1,7 +1,10 @@
+ import torch, glob, os
+ from typing import Optional, Union
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
++try:
++    from modelscope import snapshot_download
++except ImportError:
++    snapshot_download = None
+ from huggingface_hub import snapshot_download as hf_snapshot_download
+ from typing import Optional
+ 
+@@ -62,6 +65,8 @@
+         downloaded_files = glob.glob(origin_file_pattern, root_dir=os.path.join(self.local_model_path, self.model_id))
+         download_source = self.parse_download_source()
+         if download_source.lower() == "modelscope":
++            if snapshot_download is None:
++                raise RuntimeError("modelscope is unavailable; supply a local ModelConfig.path for offline inference")
+             snapshot_download(
+                 self.model_id,
+                 local_dir=os.path.join(self.local_model_path, self.model_id),
+--- a/utils/media.py
++++ b/utils/media.py
+@@ -5,12 +5,15 @@
+ 
+ import cv2
+ import imageio
+-import Imath
++try:
++    import Imath
++    import OpenEXR
++except ImportError:
++    Imath = OpenEXR = None
+ from matplotlib import colormaps
+ from natsort import natsorted
+ import numpy as np
+ import numpy.typing as npt
+-import OpenEXR
+ from PIL import Image
+ import torch
+ import torch.nn.functional as F
+--- a/scripts/inference/inference_eval.py
++++ b/scripts/inference/inference_eval.py
+@@ -7,6 +7,7 @@
+ import numpy as np
+ from PIL import Image
+ import torch
++import torch_mlu
+ from tqdm.auto import tqdm
+ import yaml
+ 
+@@ -26,7 +27,7 @@
+             offload_device="cpu", offload_dtype=torch.bfloat16,
+             onload_device="cpu", onload_dtype=torch.bfloat16,
+             preparing_device="cpu", preparing_dtype=torch.bfloat16,
+-            computation_device="cuda", computation_dtype=torch.bfloat16,
++            computation_device="mlu:0", computation_dtype=torch.bfloat16,
+         )
+         for id in model_id_with_origin_paths
+     ]
+@@ -40,7 +41,7 @@
+     )
+     pipe = Vista4DPipeline.from_pretrained(
+         torch_dtype=torch.bfloat16,
+-        device="cuda",
++        device="mlu:0",
+         model_configs=model_configs,
+         tokenizer_config=tokenizer_config,
+         vista4d_config=vista4d_config,
+@@ -207,7 +208,7 @@
+     parser.add_argument("--cfg_merge", action="store_true", default=False)
+     parser.add_argument("--tile_vae", action="store_true", default=False)
+     parser.add_argument(
+-        "--vram_limit", type=float, default=torch.cuda.mem_get_info("cuda")[1] / (1024 ** 3) - 2,
++        "--vram_limit", type=float, default=20.0,
+     )  # Can set default to None if VRAM is not a problem
+ 
+     parser.add_argument("--num_shards", type=int, default=None)
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -4,4 +4,4 @@
+ 
+ def cleanup():
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -1,3 +1,4 @@
++import os
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+@@ -6,18 +7,24 @@
+ from einops import rearrange
+ from .wan_video_camera_controller import SimpleAdapter
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     import flash_attn_interface
+     FLASH_ATTN_3_AVAILABLE = True
+ except ModuleNotFoundError:
+     FLASH_ATTN_3_AVAILABLE = False
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     import flash_attn
+     FLASH_ATTN_2_AVAILABLE = True
+ except ModuleNotFoundError:
+     FLASH_ATTN_2_AVAILABLE = False
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     from sageattention import sageattn
+     SAGE_ATTN_AVAILABLE = True
+ except ModuleNotFoundError:
+--- a/diffsynth/core/attention/attention.py
++++ b/diffsynth/core/attention/attention.py
+@@ -3,24 +3,32 @@
+ 
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     import flash_attn_interface
+     FLASH_ATTN_3_AVAILABLE = True
+ except ModuleNotFoundError:
+     FLASH_ATTN_3_AVAILABLE = False
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     import flash_attn
+     FLASH_ATTN_2_AVAILABLE = True
+ except ModuleNotFoundError:
+     FLASH_ATTN_2_AVAILABLE = False
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     from sageattention import sageattn
+     SAGE_ATTN_AVAILABLE = True
+ except ModuleNotFoundError:
+     SAGE_ATTN_AVAILABLE = False
+ 
+ try:
++    if os.environ.get("DIFFSYNTH_ATTENTION_IMPLEMENTATION") == "torch":
++        raise ModuleNotFoundError("CUDA attention disabled by the historical torch SDPA selection")
+     import xformers.ops as xops
+     XFORMERS_AVAILABLE = True
+ except ModuleNotFoundError:
+--- a/diffsynth/diffusion/__init__.py
++++ b/diffsynth/diffusion/__init__.py
+@@ -1,6 +1,5 @@
++# Keep optional training dependencies out of the inference image.
+ from .flow_match import FlowMatchScheduler
+-from .training_module import DiffusionTrainingModule
+ from .logger import ModelLogger
+-from .runner import launch_training_task, launch_data_process_task
+ from .parsers import *
+ from .loss import *
+--- a/scripts/preprocess/render_eval.py
++++ b/scripts/preprocess/render_eval.py
+@@ -48 +48 @@
+-    device = "cuda"
++    device = "cpu"

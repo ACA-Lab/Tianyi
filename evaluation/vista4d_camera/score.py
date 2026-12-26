@@ -34,7 +34,7 @@ def sample_frames(video):
 
 
 @torch.no_grad()
-def main():
+def main(device="cuda"):
     output = Path("/outputs")
     with (output / "dataset/metadata.csv").open(encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
@@ -42,7 +42,7 @@ def main():
         raise ValueError(f"Expected 15 camera requests, got {len(rows)}")
 
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
-    model = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+    model = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to(device)
     samples = []
     for row in rows:
         video = output / "videos" / row["name"] / f"video_seed={row['seed']}.mp4"
@@ -54,7 +54,7 @@ def main():
             padding=True,
             truncation=True,
             max_length=77,
-        ).to("cuda")
+        ).to(device)
         logits = model(**inputs).logits_per_image[:, 0]
         scores = (logits / model.logit_scale.exp()).float().cpu().tolist()
         samples.append(

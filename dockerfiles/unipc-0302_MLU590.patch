@@ -1,0 +1,7 @@
+--- a/scheduling_unipc_multistep_mlu.py
++++ b/scheduling_unipc_multistep_mlu.py
+@@ -26,0 +27 @@
++from tianyi.platforms.MLU_590.unipc import solve
+@@ -768 +769 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = solve(R, b).to(device).to(x.dtype)

@@ -6,6 +6,13 @@ from pathlib import Path
 from evaluation.xdance_video_control.pose_pairs import prepare
 
 
+def check_video(path):
+    from evaluation.vbench_i2v._score import decode_all_frames
+
+    if decode_all_frames(path) != 32:
+        raise ValueError(f"Expected 32 frames in {path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare-only", action="store_true")
@@ -16,7 +23,7 @@ def main():
     else:
         from evaluation.xdance_video_control._score import score
 
-        score(args.output_dir, expected_frames=32)
+        score(args.output_dir, check_video=check_video)
 
 
 if __name__ == "__main__":

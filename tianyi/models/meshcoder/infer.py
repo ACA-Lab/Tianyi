@@ -17,7 +17,7 @@ from transformers import AutoTokenizer
 POINT_COUNT = 16_384
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = Path(
         snapshot_download(
@@ -46,14 +46,14 @@ def load_pipeline():
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    return model.eval().cuda(), shape_tokenizer.eval().cuda(), tokenizer
+    return model.eval().to(device), shape_tokenizer.eval().to(device), tokenizer
 
 
 @torch.inference_mode()
-def generate(points_file, seed=910):
+def generate(points_file, seed=910, *, device="cuda"):
     torch.manual_seed(seed)
-    torch.cuda.manual_seed(seed)
-    model, shape_tokenizer, tokenizer = load_pipeline()
+    torch.get_device_module(device).manual_seed(seed)
+    model, shape_tokenizer, tokenizer = load_pipeline(device)
     points = np.asarray(
         GeneralNpzDataset(str(points_file), rank=0, world_size=1)[0]["points"]
     )
@@ -62,7 +62,7 @@ def generate(points_file, seed=910):
     xyz = points[:, :3]
     point_input = np.concatenate((xyz, np.zeros_like(xyz)), axis=1)
     shape = shape_tokenizer(
-        torch.from_numpy(point_input).float().cuda()[None], mask=None
+        torch.from_numpy(point_input).float().to(device)[None], mask=None
     )
 
     prefix = tokenizer.encode(
@@ -72,10 +72,10 @@ def generate(points_file, seed=910):
     )
     suffix = tokenizer.encode("\n---\nCode:\n", add_special_tokens=False)
     prompt = model(
-        input_ids=torch.tensor([prefix], device="cuda"), only_return_inputs_embeds=True
+        input_ids=torch.tensor([prefix], device=device), only_return_inputs_embeds=True
     )
     response = model(
-        input_ids=torch.tensor([suffix], device="cuda"), only_return_inputs_embeds=True
+        input_ids=torch.tensor([suffix], device=device), only_return_inputs_embeds=True
     )
     output = model.generate(
         inputs_embeds=torch.cat((prompt, shape, response), dim=1),
@@ -86,13 +86,13 @@ def generate(points_file, seed=910):
     return tokenizer.batch_decode(output, skip_special_tokens=True)[0]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--points", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=910)
     args = parser.parse_args()
-    code = generate(args.points, args.seed)
+    code = generate(args.points, args.seed, device=device)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(code)
 

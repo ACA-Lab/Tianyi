@@ -52,11 +52,12 @@ def summarize(rows):
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda"):
     torch.set_num_threads(8)
-    torch.backends.cudnn.enabled = False
-    torch.backends.cudnn.benchmark = False
-    torch.backends.cudnn.deterministic = True
+    if device == "cuda":
+        torch.backends.cudnn.enabled = False
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
     output = Path("/outputs")
     fixture = json.loads(CONFIG.read_text())
     requests = [
@@ -68,7 +69,7 @@ def main():
         DPTForDepthEstimation.from_pretrained(
             **fixture["metric_model"], use_safetensors=True
         )
-        .to("cuda")
+        .to(device)
         .eval()
     )
     rows = []
@@ -79,7 +80,7 @@ def main():
         for group in range(fixture["generations_per_row"]):
             with Image.open(folder / f"{group}.png") as image:
                 images.append(image.convert("RGB"))
-        inputs = processor(images=images, return_tensors="pt").to("cuda")
+        inputs = processor(images=images, return_tensors="pt").to(device)
         depths = dpt(**inputs).predicted_depth
         scores = []
         for group, depth in enumerate(depths):

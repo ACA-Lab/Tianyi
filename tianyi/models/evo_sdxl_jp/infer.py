@@ -19,8 +19,9 @@ from tianyi.models.text_to_image import run_cli
 
 
 def load_pipeline(config, device="cuda:0"):
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = True
+    if device.startswith("cuda"):
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = True
     base = snapshot_download(**config["base"])
     japanese = download_files(**config["japanese"])
     architecture = UNet2DConditionModel.load_config(base, subfolder="unet")

@@ -37,5 +37,7 @@
     "offload": false
   },
   "fps": 16,
+  "writer": "videox",
+  "vbench_background_frame_batch": 1,
   "camera_trajectory": "asset/Pan_Left.txt"
 }

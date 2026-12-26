@@ -36,6 +36,7 @@
     "num_skip_start_steps": 5,
     "offload": false
   },
+  "writer": "videox",
   "fps": 8,
   "lora": {
     "repo_id": "alibaba-pai/Wan2.1-Fun-Reward-LoRAs",

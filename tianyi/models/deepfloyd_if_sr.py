@@ -10,13 +10,13 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 
 
-def load(config_file):
+def load(config_file, *, device="cuda:0"):
     config = json.loads(config_file.read_text())
     path = snapshot_download(**config["snapshot"])
     pipe = IFSuperResolutionPipeline.from_pretrained(
         path, variant="fp16", torch_dtype=torch.float16
     )
-    pipe.enable_model_cpu_offload(gpu_id=0)
+    pipe.enable_model_cpu_offload(device=torch.device(device))
     return pipe
 
 

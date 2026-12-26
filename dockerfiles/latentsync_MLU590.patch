@@ -1,0 +1,70 @@
+--- a/latentsync/models/attention.py
++++ b/latentsync/models/attention.py
+@@ -2,5 +2,4 @@
+ 
+ from dataclasses import dataclass
+-from turtle import forward
+ from typing import Optional
+ 
+--- a/latentsync/utils/image_processor.py
++++ b/latentsync/utils/image_processor.py
+@@ -16,5 +16,4 @@
+ import cv2
+ from einops import rearrange
+-import mediapipe as mp
+ import torch
+ import numpy as np
+@@ -47,4 +46,6 @@
+ 
+         if mask in ["mouth", "face", "eye"]:
++            import mediapipe as mp
++
+             self.face_mesh = mp.solutions.face_mesh.FaceMesh(static_image_mode=True)  # Process single image
+         if mask == "fix_mask":
+--- a/latentsync/pipelines/lipsync_pipeline.py
++++ b/latentsync/pipelines/lipsync_pipeline.py
+@@ -284,5 +284,7 @@
+             height = int(y2 - y1)
+             width = int(x2 - x1)
+-            face = torchvision.transforms.functional.resize(face, size=(height, width), antialias=True)
++            face = torchvision.transforms.functional.resize(
++                face.cpu(), size=(height, width), antialias=True
++            ).to(face.device)
+             face = rearrange(face, "c h w -> h w c")
+             face = (face / 2 + 0.5).clamp(0, 1)
+@@ -323,5 +325,5 @@
+         batch_size = 1
+         device = self._execution_device
+-        self.image_processor = ImageProcessor(height, mask=mask, device="cuda")
++        self.image_processor = ImageProcessor(height, mask=mask, device=str(device))
+         self.set_progress_bar_config(desc=f"Sample frames: {num_frames}")
+ 
+@@ -472,4 +474,9 @@
+         sf.write(os.path.join(temp_dir, "audio.wav"), audio_samples, audio_sample_rate)
+ 
+-        command = f"ffmpeg -y -loglevel error -nostdin -i {os.path.join(temp_dir, 'video.mp4')} -i {os.path.join(temp_dir, 'audio.wav')} -c:v libx264 -c:a aac -q:v 0 -q:a 0 {video_out_path}"
+-        subprocess.run(command, shell=True)
++        subprocess.run(
++            ["ffmpeg", "-y", "-loglevel", "error", "-nostdin",
++             "-i", os.path.join(temp_dir, "video.mp4"),
++             "-i", os.path.join(temp_dir, "audio.wav"), "-c:v", "libx264",
++             "-c:a", "aac", "-q:v", "0", "-q:a", "0", video_out_path],
++            check=True,
++        )
+--- a/latentsync/utils/util.py
++++ b/latentsync/utils/util.py
+@@ -51,9 +51,10 @@
+             shutil.rmtree(temp_dir)
+         os.makedirs(temp_dir, exist_ok=True)
+-        command = (
+-            f"ffmpeg -loglevel error -y -nostdin -i {video_path} -r 25 -crf 18 {os.path.join(temp_dir, 'video.mp4')}"
++        target_video_path = os.path.join(temp_dir, "video.mp4")
++        subprocess.run(
++            ["ffmpeg", "-loglevel", "error", "-y", "-nostdin",
++             "-i", video_path, "-r", "25", "-crf", "18", target_video_path],
++            check=True,
+         )
+-        subprocess.run(command, shell=True)
+-        target_video_path = os.path.join(temp_dir, "video.mp4")
+     else:
+         target_video_path = video_path

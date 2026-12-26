@@ -30,10 +30,10 @@ def load_pipeline(config):
     return pipe
 
 
-def generate(pipe, prompt, seed, sampling):
+def generate(pipe, prompt, generator, sampling):
     # Restart the first two attention blocks for each clip in a request file.
     rgba_utils.F = RGBAAttention()
-    return generate_video(pipe, prompt, seed, sampling)
+    return generate_video(pipe, prompt, generator, sampling)
 
 
 if __name__ == "__main__":

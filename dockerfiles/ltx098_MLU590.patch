@@ -1,0 +1,19 @@
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -337 +337 @@
+-    indices = theta ** (
++    indices = torch.tensor(theta, device=device, dtype=dtype) ** (
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -239,2 +239,4 @@
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
++                # TorchMLU 5D Tile rejects this native channel repetition.
++                # Concatenation copies the identical source channel bits in identical order.
++                repeated_last_channel = torch.cat(
++                    [last_channel] * (sample.shape[1] - 2), dim=1
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1251 +1251 @@
+-    props = torch.cuda.get_device_properties(device)
++    props = torch.mlu.get_device_properties(device) if is_mlu() else torch.cuda.get_device_properties(device)

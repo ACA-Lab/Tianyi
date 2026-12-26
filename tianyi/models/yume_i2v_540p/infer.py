@@ -62,7 +62,7 @@ def generate(requests, config):
             shutil.move(videos / f"{index:03d}_rank{index % ranks}.mp4", output)
 
 
-def main():
+def main(*, gpu_count=None):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -85,6 +85,8 @@ def main():
         requests = [vars(args)]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
+    if gpu_count is not None:
+        config["gpu_count"] = gpu_count
     generate(requests, config)
 
 

@@ -21,11 +21,11 @@ WAN = {
 }
 
 
-def run_cli(config_path, description, *, image_conditioned=False):
+def run_cli(config_path, description, *, image_conditioned=False, source=SOURCE):
     requests = read_requests(description, image_conditioned=image_conditioned)
     config = json.loads(config_path.read_text())
     base = Path(snapshot_download(**WAN))
-    command = [sys.executable, SOURCE / config["entrypoint"]]
+    command = [sys.executable, source / config["entrypoint"]]
     for flag, filename in config["checkpoints"].items():
         path = hf_hub_download(**config["model"], filename=filename)
         command.extend([flag, path])

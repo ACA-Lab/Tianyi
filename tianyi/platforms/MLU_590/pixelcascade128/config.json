@@ -1,0 +1,6 @@
+{
+  "geneval_device": "cpu",
+  "sampling": {
+    "generator_device": "cpu"
+  }
+}

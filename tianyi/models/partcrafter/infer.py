@@ -12,19 +12,18 @@ from src.pipelines.pipeline_partcrafter import PartCrafterPipeline
 
 
 @torch.inference_mode()
-def reconstruct(images, output):
-    torch.set_num_threads(4)
+def reconstruct(images, output, *, device="cuda", pipeline=PartCrafterPipeline):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
-    model = PartCrafterPipeline.from_pretrained(
-        checkpoint, torch_dtype=torch.float16
-    ).to("cuda", torch.float16)
+    model = pipeline.from_pretrained(checkpoint, torch_dtype=torch.float16).to(
+        device, torch.float16
+    )
     with Image.open(images["front"]) as image:
         meshes = model(
             image=[image] * 3,
             attention_kwargs={"num_parts": 3},
             num_tokens=1024,
-            generator=torch.Generator(device="cuda").manual_seed(2239),
+            generator=torch.Generator(device=device).manual_seed(2239),
             num_inference_steps=50,
             guidance_scale=7.0,
             max_num_expanded_coords=1_000_000_000,
@@ -40,12 +39,12 @@ def reconstruct(images, output):
     trimesh.util.concatenate(geometry).export(output)
 
 
-def main():
+def main(generate=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    reconstruct({"front": args.image}, args.output)
+    generate({"front": args.image}, args.output)
 
 
 if __name__ == "__main__":

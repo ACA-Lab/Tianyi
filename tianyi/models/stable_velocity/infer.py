@@ -13,7 +13,7 @@ from samplers import euler_maruyama_sampler
 CLASSES = 1000
 
 
-def load_model():
+def load_model(*, device="cuda", checkpoint_device="cuda:0"):
     checkpoint = hf_hub_download(
         "linYD0718/stable-velocity",
         "checkpoints/3000000.pt",
@@ -24,7 +24,8 @@ def load_model():
         revision="f04b2c4b98319346dad8c65879f680b1997b204a",
         allow_patterns=["config.json", "diffusion_pytorch_model.safetensors"],
     )
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     model = SiT_models["SiT-XL/2"](
         input_size=32,
         num_classes=CLASSES,
@@ -35,20 +36,28 @@ def load_model():
         use_irepa=False,
         fused_attn=False,
         qk_norm=False,
-    ).cuda()
+    ).to(device)
     model.load_state_dict(
-        torch.load(checkpoint, map_location="cuda:0", weights_only=False)["ema"]
+        torch.load(checkpoint, map_location=checkpoint_device, weights_only=False)[
+            "ema"
+        ]
     )
-    decoder = AutoencoderKL.from_pretrained(vae, local_files_only=True).cuda().eval()
+    decoder = (
+        AutoencoderKL.from_pretrained(vae, local_files_only=True).to(device).eval()
+    )
     return model.eval(), decoder
 
 
 @torch.inference_mode()
-def generate(model, decoder, class_id, seed):
+def generate(
+    model, decoder, class_id, seed, *, device="cuda", sampler=euler_maruyama_sampler
+):
     torch.manual_seed(seed)
-    noise = torch.randn(1, model.in_channels, 32, 32, device="cuda")
-    label = torch.tensor([class_id], dtype=torch.long, device="cuda")
-    sample = euler_maruyama_sampler(
+    if device == "mlu:0":
+        torch.mlu.manual_seed_all(seed)
+    noise = torch.randn(1, model.in_channels, 32, 32, device=device)
+    label = torch.tensor([class_id], dtype=torch.long, device=device)
+    sample = sampler(
         model=model,
         latents=noise,
         y=label,
@@ -59,7 +68,8 @@ def generate(model, decoder, class_id, seed):
         prediction_type="v",
         path_type="linear",
         edm_schedule=False,
-    ).float()
+    )
+    sample = sample.float().to(device)
     scale = sample.new_full((1, 4, 1, 1), 0.18215)
     decoded = decoder.decode(sample / scale).sample
     pixels = (255 * ((decoded + 1) / 2)).clamp(0, 255)
@@ -68,7 +78,7 @@ def generate(model, decoder, class_id, seed):
     )
 
 
-def main():
+def main(*, load=load_model, render=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)
@@ -78,10 +88,10 @@ def main():
     if args.start < 0 or args.count < 1:
         parser.error("--start must be nonnegative and --count must be positive")
 
-    model, decoder = load_model()
+    model, decoder = load()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for position in range(args.start, args.start + args.count):
-        image = generate(model, decoder, position % CLASSES, args.seed_base + position)
+        image = render(model, decoder, position % CLASSES, args.seed_base + position)
         image.save(args.output_dir / f"{position:06d}.png")
 
 

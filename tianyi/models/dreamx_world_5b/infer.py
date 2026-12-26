@@ -8,7 +8,7 @@ from tianyi.models.video_diffusion import read_requests, write_rounded_video
 SOURCE = Path("/opt/tianyi/dreamx-world")
 
 
-def load_pipeline(recipe, device, latent_frames):
+def load_pipeline(recipe, device, latent_frames, *, swap_text=False):
     import torch
     from huggingface_hub import hf_hub_download
     from omegaconf import OmegaConf
@@ -40,7 +40,7 @@ def load_pipeline(recipe, device, latent_frames):
     )
     del weights
     pipeline.to(dtype=torch.bfloat16)
-    if get_cuda_free_memory_gb(device) < 40:
+    if swap_text or get_cuda_free_memory_gb(device) < 40:
         DynamicSwapInstaller.install_model(pipeline.text_encoder, device=device)
     else:
         pipeline.text_encoder.to(device)
@@ -49,7 +49,7 @@ def load_pipeline(recipe, device, latent_frames):
     return pipeline
 
 
-def generate(pipeline, request, sampling, device, latent_frames):
+def generate(pipeline, request, sampling, device, latent_frames, noise_factory=None):
     import torch
     from inference_ar_forcing import cam_params_to_prope_dict
     from PIL import Image
@@ -76,6 +76,9 @@ def generate(pipeline, request, sampling, device, latent_frames):
     noise = torch.randn(
         (1, latent_frames, *latent.shape[2:]), device=device, dtype=torch.bfloat16
     )
+    if noise_factory is not None:
+        pipeline.noise_sequence = noise_factory(request["seed"])
+        noise = pipeline.noise_sequence(noise)
     noise[:, 0] = latent
     _, camera_params, _ = generate_trajectory_from_json(
         trajectory_spec=sampling["trajectory"],
@@ -102,17 +105,17 @@ def generate(pipeline, request, sampling, device, latent_frames):
     write_rounded_video(pixels[0].float().numpy() / 255.0, output, fps=sampling["fps"])
 
 
-def main():
+def main(*, device="cuda:0", noise_factory=None, swap_text=False):
     requests = read_requests(__doc__, image_conditioned=True)
     import torch
 
     recipe = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = recipe["sampling"]
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     latent_frames = (sampling["frames"] - 1) // 4 + 1
-    pipeline = load_pipeline(recipe, device, latent_frames)
+    pipeline = load_pipeline(recipe, device, latent_frames, swap_text=swap_text)
     for request in requests:
-        generate(pipeline, request, sampling, device, latent_frames)
+        generate(pipeline, request, sampling, device, latent_frames, noise_factory)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+{
+  "checkpoint": {
+    "repo_id": "LanguageBind/Open-Sora-Plan-v1.3.0",
+    "revision": "cd3b49a3500b98724bd01eb00bdae59f1c247750",
+    "allow_patterns": [
+      "any93x640x640/*",
+      "vae/config.json",
+      "vae/merged.ckpt"
+    ]
+  },
+  "text_encoder": {
+    "repo_id": "google/mt5-xxl",
+    "revision": "e07c395916dfbc315d4e5e48b4a54a1e8821b5c0",
+    "allow_patterns": [
+      "config.json",
+      "pytorch_model.bin",
+      "spiece.model",
+      "tokenizer_config.json",
+      "special_tokens_map.json"
+    ]
+  },
+  "sampling": {
+    "width": 640,
+    "height": 352,
+    "num_frames": 33,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "num_samples_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": "\n    nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, \n    low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry.\n    "
+  },
+  "fps": 18,
+  "scheduler": {
+    "sample_method": "EulerAncestralDiscrete",
+    "prediction_type": "v_prediction",
+    "rescale_betas_zero_snr": true,
+    "v1_5_scheduler": false
+  },
+  "vbench_decoded_frames": 33,
+  "vbench_metric": "vbench_macro_mean_16_proxy_33f_1of5"
+}

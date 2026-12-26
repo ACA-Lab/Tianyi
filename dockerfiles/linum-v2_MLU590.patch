@@ -1,0 +1,230 @@
+--- a/linum_v2/models/attention.py
++++ b/linum_v2/models/attention.py
+@@ -61,4 +61,7 @@
+             Output tensor of shape [B, L1, num_heads, head_dim]
+     """
++    # The author's masked SDPA implementation uses native MLU attention.
++    if q.device.type == 'mlu':
++        return sdpa_attention(q, k, v, mask_q, mask_k)
+     if FLASH_ATTN_AVAILABLE:
+         return flash_attention(q, k, v, mask_q, mask_k)
+--- a/linum_v2/models/dit.py
++++ b/linum_v2/models/dit.py
+@@ -196,6 +196,5 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++        # Keep the author's complex128 frequency table on CPU.
+
+         # Pad input if H or W are not divisible by patch size
+@@ -921,5 +920,5 @@
+     assert dim % 2 == 0
+     embedding_dim_half = dim // 2
+-    positions_float = position.to(torch.float64)
++    positions_float = position.cpu().to(torch.float64)
+
+     # Compute inverse frequencies: 1/10000^(2i/d) for dimension indices i
+@@ -929,8 +928,8 @@
+     # Concatenate cos and sin components
+     pos_encoding = torch.cat([torch.cos(angle_rads), torch.sin(angle_rads)], dim=1)
+-    return pos_encoding.to(dtype)
+-
+-
+-@amp.autocast(enabled=False, device_type='cuda')
++    return pos_encoding.to(dtype).to(position.device)
++
++
++@amp.autocast(enabled=False, device_type='mlu')
+ def compute_rotary_frequencies(max_seq_len: int, dim: int, theta: float = 10000) -> torch.Tensor:
+     """
+@@ -965,76 +964,11 @@
+
+
+-@amp.autocast(enabled=False, device_type='cuda')
+-def apply_rope_embeddings(x: torch.Tensor, f_s: int, h_s: int, w_s: int, freqs: torch.Tensor) -> torch.Tensor:
+-    """
+-    Apply rotary positional embeddings to the input tensor.
+-
+-    This version assumes all samples in a batch share the same patch dimensions (f_s, h_s, w_s).
+-    These dimensions can vary between batches, and torch.compile handles this by creating
+-    specializations based on the sequence length derived from f_s * h_s * w_s.
+-
+-    Args:
+-        x (torch.Tensor):
+-            Input tensor of shape [B, S, num_heads, head_dim].
+-            S is assumed to be common_seq_len.
+-        f_s (int): # SymInt
+-            Grid dimension F (frames/time) common to all samples.
+-        h_s (int): # SymInt
+-            Grid dimension H (height) common to all samples.
+-        w_s (int): # SymInt
+-            Grid dimension W (width) common to all samples.
+-        freqs (torch.Tensor):
+-            Precomputed rotary embedding frequencies of shape [max_rope_len, head_dim/2].
+-            (Where head_dim/2 is the complex dimension for frequencies).
+-
+-    Returns:
+-        torch.Tensor:
+-            Tensor with rotary positional embeddings applied, shape [B, S, num_heads, head_dim].
+-    """
+-    b, _, n, d_head = x.shape
+-
+-    # f_s, h_s, w_s are already SymInts if shapes are dynamic
+-    common_seq_len = f_s * h_s * w_s  # This will be a SymInt or int
+-    head_dim_half = d_head // 2  # Dimension for complex numbers (freqs are defined over this)
+-
+-    # Split frequencies into temporal, height, and width components
+-    # RoPE encodes 3D position (frame, height, width) using separate frequency bands
+-    temporal_freq_dim = head_dim_half - 2 * (head_dim_half // 3)
+-    spatial_freq_dim = head_dim_half // 3
+-    freq_temporal, freq_height, freq_width = freqs.split(
+-        [temporal_freq_dim, spatial_freq_dim, spatial_freq_dim], dim=1)
+-
+-    # Build 3D frequency grid by broadcasting each component along its axis
+-    # Shape for each: [f_s, h_s, w_s, freq_dim_for_that_axis]
+-    freq_t_grid = freq_temporal.narrow(0, 0, f_s).view(f_s, 1, 1, -1).expand(f_s, h_s, w_s, -1)
+-    freq_h_grid = freq_height.narrow(0, 0, h_s).view(1, h_s, 1, -1).expand(f_s, h_s, w_s, -1)
+-    freq_w_grid = freq_width.narrow(0, 0, w_s).view(1, 1, w_s, -1).expand(f_s, h_s, w_s, -1)
+-
+-    # Concatenate along the last dimension to get [f_s, h_s, w_s, head_dim_half]
+-    freqs_volume = torch.cat([freq_t_grid, freq_h_grid, freq_w_grid], dim=-1)
+-
+-    # Reshape to [common_seq_len, head_dim_half] and add unsqueeze for num_heads broadcasting
+-    # Final shape for broadcasting: [common_seq_len, 1, head_dim_half]
+-    freqs_for_broadcast = freqs_volume.reshape(common_seq_len, head_dim_half).unsqueeze(1)
+-
+-    # Prepare input tensor x for complex multiplication
+-    # x original shape: [B, common_seq_len, N, D_head]
+-    # Reshape to [B, common_seq_len, N, D_head_half, 2] for view_as_complex
+-    x_reshaped_for_complex = x.to(torch.float64).reshape(b, common_seq_len, n, head_dim_half, 2)
+-    x_complex = torch.view_as_complex(x_reshaped_for_complex)
+-    # x_complex shape: [B, common_seq_len, N, D_head_half]
+-
+-    # Apply rotary embedding (element-wise multiplication, broadcasting freqs)
+-    # x_complex:        [B, common_seq_len, N, D_head_half]
+-    # freqs_for_broadcast: [1, common_seq_len, 1, D_head_half] (after implicit broadcasting for batch dim)
+-    # Result:           [B, common_seq_len, N, D_head_half]
+-    x_rotated_complex = x_complex * freqs_for_broadcast.unsqueeze(0)  # Add batch dim to freqs
+-
+-    # Convert back to real representation
+-    # Output shape: [B, common_seq_len, N, D_head_half, 2]
+-    x_rotated_real_pairs = torch.view_as_real(x_rotated_complex)
+-
+-    # Flatten the last two dimensions to get back to [B, common_seq_len, N, D_head]
+-    output = x_rotated_real_pairs.flatten(3)
+-
+-    return output.to(x.dtype)
++from tianyi.platforms.MLU_590.wan_rotary import phases
++from tianyi.platforms.MLU_590.wan_rotary_stream import streamed_rotation
++
++rotate = streamed_rotation()
++
++
++@amp.autocast(enabled=False, device_type="mlu")
++def apply_rope_embeddings(x, f_s, h_s, w_s, freqs):
++    return rotate(x, phases(freqs, f_s, h_s, w_s), 32768 // x.shape[2])
+--- a/linum_v2/models/t5.py
++++ b/linum_v2/models/t5.py
+@@ -30,5 +30,5 @@
+             tokenizer_path: str,
+             dtype=torch.bfloat16,
+-            device=torch.cuda.current_device(),
++            device='mlu',
+             max_length: int = 256,
+     ):
+--- a/linum_v2/models/text2video.py
++++ b/linum_v2/models/text2video.py
+@@ -36,5 +36,5 @@
+ from linum_v2.models.vae import VideoVAE
+ from linum_v2.utils.guidance import MomentumBuffer, adaptive_projected_guidance
+-from linum_v2.utils.random import StackedRandomGenerator
++from tianyi.platforms.MLU_590.linum_v2_720p.noise import initial_latents
+
+
+@@ -187,5 +187,5 @@
+         apg_eta: float = 0.0,
+         apg_rescale: float = 20.0,
+-        device: str = 'cuda',
++        device: str = 'mlu',
+         quiet: bool = False,
+         text_encoder: Optional[LinumT5EncoderModel] = None,
+@@ -223,5 +223,5 @@
+                 Rescaling factor for APG. Default 20.0
+             device (str):
+-                Device to run generation on. Default 'cuda'.
++                Device to run generation on. Default 'mlu'.
+             quiet (bool):
+                 Whether to suppress progress output. Default False.
+@@ -308,13 +308,8 @@
+         # ------------------------------------------------------------------------------------------
+         # Generate x_t (t=1.0) (sample from multivariate gaussian distribution)
+-        stacked_generator = StackedRandomGenerator(device, seeds)
+-        x_t = stacked_generator.randn(
+-            (batch_size, target_shape[0], target_shape[1], target_shape[2], target_shape[3]),
+-            dtype=torch.bfloat16,
+-            device=device,
+-        )
++        x_t = initial_latents(seeds, target_shape, device)
+
+         # Generate Samples in Parallel
+-        with amp.autocast(device_type='cuda', dtype=torch.bfloat16):
++        with amp.autocast(device_type='mlu', dtype=torch.bfloat16):
+             # Set Sampling Schedule and get timesteps (always shift=3.0, velocity prediction)
+             sample_scheduler = FlowMatchEulerDiscreteScheduler(
+@@ -367,5 +362,5 @@
+             self.model.cpu()
+             text_encoder.model.cpu()
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+
+             # Decode Latents + Normalize to 0-255 (RGB)
+@@ -383,7 +378,6 @@
+             del text_input, text_input_null
+             del x_t, sample_scheduler, timesteps
+-            del stacked_generator
+             gc.collect()
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+
+             return [s for s in samples]
+--- a/linum_v2/models/vae.py
++++ b/linum_v2/models/vae.py
+@@ -611,5 +611,5 @@
+                  vae_pth='cache/vae_step_411000.pth',
+                  dtype=torch.float,
+-                 device="cuda",
++                 device="mlu",
+                  normalize_latents=True):
+         self.dtype = dtype
+@@ -639,5 +639,5 @@
+         videos: A list of videos each with shape [C, T, H, W].
+         """
+-        with amp.autocast(device_type='cuda', dtype=self.dtype):
++        with amp.autocast(device_type='mlu', dtype=self.dtype):
+             return [
+                 self.model.encode(x=u.unsqueeze(0),
+@@ -650,5 +650,5 @@
+             self, zs: Union[torch.Tensor,
+                             List[torch.Tensor]]) -> Union[torch.Tensor, List[torch.Tensor]]:
+-        with amp.autocast(device_type='cuda', dtype=self.dtype):
++        with amp.autocast(device_type='mlu', dtype=self.dtype):
+             results = [
+                 self.model.decode(z=u.unsqueeze(0),
+--- a/linum_v2/utils/guidance.py
++++ b/linum_v2/utils/guidance.py
+@@ -69,11 +69,12 @@
+         Tuple[torch.Tensor, torch.Tensor]: Parallel and orthogonal components of v0.
+     """
+     dtype = v0.dtype
+-    v0, v1 = v0.double(), v1.double()
++    target = v0.device
++    v0, v1 = v0.cpu().double(), v1.cpu().double()
+     v1 = torch.nn.functional.normalize(v1, dim=list(range(1, v1.ndim)))  # Normalize v1
+     v0_parallel = (v0 * v1).sum(dim=list(range(1, v1.ndim)), keepdim=True) * v1
+     v0_orthogonal = v0 - v0_parallel
+-    return v0_parallel.to(dtype), v0_orthogonal.to(dtype)
++    return v0_parallel.to(dtype).to(target), v0_orthogonal.to(dtype).to(target)
+
+
+ # ----------------------------------------------------------------------------

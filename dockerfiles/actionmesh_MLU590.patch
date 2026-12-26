@@ -1,0 +1,92 @@
+--- a/actionmesh/utils.py
++++ b/actionmesh/utils.py
+@@ -21,3 +21,3 @@
+-    if torch.cuda.is_available():
+-        torch.cuda.synchronize()
+-        torch.cuda.empty_cache()
++    if torch.mlu.is_available():
++        torch.mlu.synchronize()
++        torch.mlu.empty_cache()
+--- a/actionmesh/model/temporal_autoencoder.py
++++ b/actionmesh/model/temporal_autoencoder.py
+@@ -240 +240 @@
+-        with torch.amp.autocast(device_type="cuda", enabled=False):
++        with torch.amp.autocast(device_type="mlu", enabled=False):
+@@ -266 +266 @@
+-            with torch.amp.autocast(device_type="cuda", enabled=False):
++            with torch.amp.autocast(device_type="mlu", enabled=False):
+--- a/actionmesh/pipeline.py
++++ b/actionmesh/pipeline.py
+@@ -298 +298 @@
+-            1.0 - cond_mask[..., None, None]
++            torch.tensor(1.0, device=cond_mask.device) - cond_mask[..., None, None]
+@@ -671 +671 @@
+-            with torch.autocast(device_type="cuda", dtype=self._dtype):
++            with torch.autocast(device_type="mlu", dtype=self._dtype):
+@@ -679 +679 @@
+-            with torch.autocast(device_type="cuda", dtype=self._dtype):
++            with torch.autocast(device_type="mlu", dtype=self._dtype):
+--- a/actionmesh/model/utils/rotary_embedding.py
++++ b/actionmesh/model/utils/rotary_embedding.py
+@@ -42,11 +42,5 @@
+-    inv_freq = (
+-        1.0
+-        / (
+-            base_freq
+-            ** (
+-                torch.arange(0, embed_dim, 2, dtype=dtype, device=positions.device)
+-                / embed_dim
+-            )
+-        )
+-        / freq_scale
+-    )
++    exponent = torch.arange(0, embed_dim, 2, dtype=dtype, device=positions.device) / embed_dim
++    base = torch.tensor(base_freq, dtype=dtype, device=positions.device)
++    one = torch.tensor(1.0, dtype=dtype, device=positions.device)
++    scale = torch.tensor(freq_scale, dtype=dtype, device=positions.device)
++    inv_freq = one / (base**exponent) / scale
+--- a/actionmesh/scheduler/scheduler.py
++++ b/actionmesh/scheduler/scheduler.py
+@@ -20,0 +21 @@
++from tianyi.platforms.MLU_590.actionmesh.noise import randn
+@@ -123 +124 @@
+-        same_noise = torch.randn(
++        same_noise = randn(
+@@ -129 +130 @@
+-        indpt_noise = torch.randn(
++        indpt_noise = randn(
+--- a/triposg/pipelines/pipeline_triposg.py
++++ b/triposg/pipelines/pipeline_triposg.py
+@@ -14 +14 @@
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.MLU_590.actionmesh.noise import randn as randn_tensor
+--- a/triposg/inference_utils.py
++++ b/triposg/inference_utils.py
+@@ -195 +195 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -204 +204 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -467 +467 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -472 +472 @@
+-        from diso import DiffDMC
++        from tianyi.platforms.MLU_590.actionmesh.surface import DiffDMC
+@@ -484 +484 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/actionbench/icp.py
++++ b/actionbench/icp.py
+@@ -8 +8 @@
+-from pytorch3d.loss import chamfer_distance
++from evaluation.actionmesh_actionbench.icp import alignment_loss
+@@ -95 +95 @@
+-        loss = chamfer_distance(pc_transformed, pc_gt, batch_reduction=None)[0]
++        loss = alignment_loss(pc_transformed, pc_gt)
+--- a/actionbench/sample_mesh.py
++++ b/actionbench/sample_mesh.py
+@@ -88 +88 @@
+-        with torch.random.fork_rng(devices=[verts.device], enabled=True):
++        with torch.random.fork_rng(devices=[], device_type="cpu"):

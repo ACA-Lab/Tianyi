@@ -1,0 +1,21 @@
+--- a/model_jit.py
++++ b/model_jit.py
+@@ -303,3 +303,3 @@
+-    attn_bias = torch.zeros(query.size(0), 1, L, S, dtype=query.dtype).cuda()
+-
+-    with torch.cuda.amp.autocast(enabled=False):
++    attn_bias = torch.zeros(query.size(0), 1, L, S, dtype=query.dtype, device=query.device)
++
++    with torch.autocast(query.device.type, enabled=False):
+--- a/util/model_util.py
++++ b/util/model_util.py
+@@ -128,2 +128,2 @@
+-            self.freqs_cos = torch.cat([cos_pad, cos_img], dim=0).cuda()  # [N_cls+N_img, D]
+-            self.freqs_sin = torch.cat([sin_pad, sin_img], dim=0).cuda()
++            self.freqs_cos = torch.cat([cos_pad, cos_img], dim=0).mlu()  # [N_cls+N_img, D]
++            self.freqs_sin = torch.cat([sin_pad, sin_img], dim=0).mlu()
+@@ -131,2 +131,2 @@
+-            self.freqs_cos = freqs.cos().view(-1, freqs.shape[-1]).cuda()
+-            self.freqs_sin = freqs.sin().view(-1, freqs.shape[-1]).cuda()
++            self.freqs_cos = freqs.cos().view(-1, freqs.shape[-1]).mlu()
++            self.freqs_sin = freqs.sin().view(-1, freqs.shape[-1]).mlu()

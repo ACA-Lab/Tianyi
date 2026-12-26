@@ -11,13 +11,13 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.sdxl_controlnet import load_pipeline
 
 
-def load_anime_painter(config):
+def load_anime_painter(config, *, device="cuda:0", upcast_vae=True):
     base = download_files(**config["base"])
     pipeline_config = {
         "base": {"pretrained_model_name_or_path": base, "variant": "fp16"},
         "controlnet": config["controlnet"],
     }
-    pipe = load_pipeline(pipeline_config, upcast_vae=True)
+    pipe = load_pipeline(pipeline_config, device=device, upcast_vae=upcast_vae)
     pipe.scheduler = EulerDiscreteScheduler.from_config(config["scheduler"])
     return pipe
 

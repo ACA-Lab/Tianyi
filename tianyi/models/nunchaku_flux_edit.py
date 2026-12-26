@@ -7,12 +7,12 @@ from nunchaku import NunchakuFluxTransformer2dModel
 from transformers import CLIPTextModel, T5EncoderModel
 
 
-def load_flux(checkpoint, base, pipeline_class):
+def load_flux(checkpoint, base, pipeline_class, *, device="cuda"):
     torch.set_num_threads(8)
     dtype = torch.bfloat16
     weight = hf_hub_download(**checkpoint)
     transformer = NunchakuFluxTransformer2dModel.from_pretrained(
-        weight, device="cuda", torch_dtype=dtype
+        weight, device=device, torch_dtype=dtype
     )
     components = {}
     for name, cls in (
@@ -33,4 +33,4 @@ def load_flux(checkpoint, base, pipeline_class):
         torch_dtype=dtype,
         local_files_only=True,
         **components,
-    ).to("cuda")
+    ).to(device)

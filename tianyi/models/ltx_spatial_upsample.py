@@ -10,7 +10,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import read_requests, write_video
 
 
-def load_pipelines(config):
+def load_pipelines(config, *, device="cuda", prepare=None):
     checkpoint = snapshot_download(**config["checkpoint"])
     pipe = LTXConditionPipeline.from_pretrained(
         checkpoint, torch_dtype=torch.bfloat16, local_files_only=True
@@ -21,8 +21,10 @@ def load_pipelines(config):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe.enable_model_cpu_offload()
-    upscaler.to("cuda")
+    if prepare is not None:
+        prepare(pipe)
+    pipe.enable_model_cpu_offload(device=device)
+    upscaler.to(device)
     pipe.vae.enable_tiling()
     return pipe, upscaler
 
@@ -53,10 +55,10 @@ def generate_video(pipe, upscaler, request, config):
     return (frame.resize(size) for frame in frames)
 
 
-def run_cli(config_path, description):
+def run_cli(config_path, description, *, device="cuda", prepare=None):
     requests = read_requests(description)
     config = json.loads(config_path.read_text())
-    pipe, upscaler = load_pipelines(config)
+    pipe, upscaler = load_pipelines(config, device=device, prepare=prepare)
     for request in requests:
         frames = generate_video(pipe, upscaler, request, config)
         output = Path(request["output"])

@@ -1,0 +1,106 @@
+--- a/sample_stage1.py
++++ b/sample_stage1.py
+@@ -46,3 +46,3 @@
+
+-def main():
++def main(argv=None):
+     parser = argparse.ArgumentParser()
+@@ -63,3 +63,3 @@
+     parser.add_argument("--cfg_scale", type=float, default=1)
+-    args = parser.parse_args()
++    args = parser.parse_args(argv)
+
+@@ -85,2 +85,3 @@
+         pl.seed_everything(args.seed)
++        torch.mlu.manual_seed_all(args.seed)
+
+@@ -102,3 +103,3 @@
+         raise NotImplementedError
+-    device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++    device = torch.device("mlu:0")
+     model = model.to(device)
+@@ -132,3 +133,3 @@
+
+-    pose_folder = 'assets/sample_data/pose'
++    pose_folder = os.path.join(os.path.dirname(__file__), 'assets/sample_data/pose')
+     poses_fname = sorted([os.path.join(pose_folder, f) for f in os.listdir(pose_folder)])
+@@ -163,3 +164,3 @@
+     for text_idx, text_i in enumerate(text):
+-        text_connect = '_'.join(text_i.split(' '))
++        text_connect = 'sample'
+         for s in range(args.samples):
+@@ -229,3 +230,4 @@
+                         vertices = vertices / (res - 1) * (max_bound - min_bound)[None, :] + min_bound[None, :]
+-                        pt_vertices = torch.from_numpy(vertices).to(device)
++                        # Keep marching-cubes ray coordinates in FP64 until projection.
++                        pt_vertices = torch.from_numpy(vertices)
+
+@@ -253,3 +255,3 @@
+                         for rays_o in tqdm(rays_o_list):
+-                            rays_o = torch.from_numpy(rays_o.reshape(1, 3)).repeat(vertices.shape[0], 1).float().to(device)
++                            rays_o = torch.from_numpy(rays_o.reshape(1, 3)).repeat(vertices.shape[0], 1).float()
+                             rays_d = pt_vertices.reshape(-1, 3) - rays_o
+--- a/ldm/modules/encoders/modules.py
++++ b/ldm/modules/encoders/modules.py
+@@ -168,3 +168,3 @@
+ from typing import Any, Union, List
+-from pkg_resources import packaging
++import packaging
+
+@@ -233,5 +233,6 @@
+     """
+-    def __init__(self, version='ViT-L/14', device="cuda", max_length=77, n_repeat=1, normalize=True):
+-        super().__init__()
+-        self.model, _ = clip.load(version, jit=False, device="cpu")
++    def __init__(self, version='ViT-L/14', device="mlu:0", max_length=77, n_repeat=1, normalize=True):
++        super().__init__()
++        self.model, _ = clip.load(version, jit=False, device="cpu",
++                                  download_root=os.path.join(torch.hub.get_dir(), "checkpoints", "clip"))
+         self.device = device
+@@ -302,3 +303,2 @@
+ ############### OPENCLIP #################
+-import open_clip
+
+@@ -312,2 +312,3 @@
+         super().__init__()
++        import open_clip
+         self.model, _, _ = open_clip.create_model_and_transforms(model, pretrained=pretrained, device='cpu')
+@@ -344,2 +345,3 @@
+         super().__init__()
++        import open_clip
+         self.model, _, _ = open_clip.create_model_and_transforms(model, pretrained=pretrained, device=device)
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -20,4 +20,3 @@
+         if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            attr = attr.to(self.model.device)
+         setattr(self, name, attr)
+--- a/utility/triplane_renderer/eg3d_renderer.py
++++ b/utility/triplane_renderer/eg3d_renderer.py
+@@ -196,3 +196,3 @@
+
+-    output_features = torch.nn.functional.grid_sample(plane_features, projected_coordinates.float(), mode=mode, padding_mode=padding_mode, align_corners=False).permute(0, 3, 2, 1).reshape(N, n_planes, M, C)
++    output_features = torch.nn.functional.grid_sample(plane_features, projected_coordinates.float().to(plane_features.device), mode=mode, padding_mode=padding_mode, align_corners=False).permute(0, 3, 2, 1).reshape(N, n_planes, M, C)
+     return output_features
+@@ -568,2 +568,19 @@
+     def run_model(self, planes, decoder, sample_coordinates, sample_directions, options):
++        # CNNL grid_sample addresses its output with signed 32-bit indices.
++        batch, count, channels = planes.shape[:3]
++        points = sample_coordinates.shape[1]
++        if batch * count * channels * points > 2_000_000_000:
++            if options.get("density_noise", 0):
++                raise ValueError("Point chunks require deterministic density")
++            chunks = []
++            for start in range(0, points, 1_048_576):
++                block = slice(start, start + 1_048_576)
++                chunks.append(self.decode_points(planes, decoder, sample_coordinates[:, block].contiguous(),
++                                                 sample_directions[:, block].contiguous(), options))
++            result = {name: torch.cat([part[name] for part in chunks], dim=1) for name in ("rgb", "sigma")}
++        else:
++            result = self.decode_points(planes, decoder, sample_coordinates, sample_directions, options)
++        return {name: value.to(sample_coordinates.device) for name, value in result.items()}
++
++    def decode_points(self, planes, decoder, sample_coordinates, sample_directions, options):
+         sampled_features = sample_from_planes(self.plane_axes, planes, sample_coordinates, padding_mode='zeros', box_warp=options['box_warp'])

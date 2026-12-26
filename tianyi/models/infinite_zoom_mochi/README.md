@@ -1,6 +1,6 @@
 # InfiniteZoom Mochi
 
-The native Genmo transformer applies the rank-16 InfiniteZoom LoRA. It uses BF16, SDPA, CPU offload and tiled spatial decoding on one A100. The sampler runs 64 steps with a linear-quadratic noise schedule and guidance 6. [Adapter](https://huggingface.co/martintomov/InfiniteZoom-Mochi/tree/322e30915794f9f8069eaf1aecec53a987516750) · [Native DiT and decoder](https://huggingface.co/genmo/mochi-1-preview/tree/14be5fcea23095ed330cb214647916a451e38b6e) · [Genmo implementation](https://github.com/genmoai/mochi/tree/0c86aebf386e6622deadfb47ff1996878cefc0ac)
+The native Genmo transformer applies the rank-16 InfiniteZoom LoRA. It uses BF16, SDPA, CPU offload and tiled spatial decoding on one A100. The sampler runs 64 steps with a linear-quadratic noise schedule and guidance 6. [Adapter](https://huggingface.co/martintomov/InfiniteZoom-Mochi/tree/322e30915794f9f8069eaf1aecec53a987516750) · [Native DiT and decoder](https://modelscope.cn/models/genmo/mochi-1-preview/files?Revision=b787c57b457105ed50e7637c74527c502be9f333) · [Genmo implementation](https://github.com/pixillab/mochi-models/tree/0c86aebf386e6622deadfb47ff1996878cefc0ac)
 
 ```sh
 bash tianyi/models/infinite_zoom_mochi/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/infinite-zoom.mp4

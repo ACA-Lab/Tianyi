@@ -11,7 +11,7 @@ from tianyi.models.text_to_image import run_cli
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config, *, before_offload=None):
+def load_pipeline(config, *, before_offload=None, offload_device="cuda"):
     checkpoint = snapshot_download(**config["checkpoint"])
     pipe = QwenImagePipeline.from_pretrained(
         checkpoint,
@@ -21,7 +21,7 @@ def load_pipeline(config, *, before_offload=None):
     )
     if before_offload is not None:
         before_offload(pipe)
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=offload_device)
     return pipe
 
 

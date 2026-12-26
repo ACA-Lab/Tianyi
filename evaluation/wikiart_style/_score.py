@@ -31,7 +31,7 @@ def fetch_references(style):
         return torch.stack(list(executor.map(fetch, rows)))
 
 
-def main():
+def main(compute=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     scheme = json.loads(parser.parse_args().config.read_text())["evaluation"]
@@ -54,7 +54,11 @@ def main():
         "style": scheme["style"],
         "generated_count": len(generated),
         "reference_count": len(reference),
-        **score(reference, torch.stack(generated), device=scheme["device"]),
+        **(
+            compute(reference, torch.stack(generated))
+            if compute
+            else score(reference, torch.stack(generated), device=scheme["device"])
+        ),
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 

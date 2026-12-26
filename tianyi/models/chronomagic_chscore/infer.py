@@ -15,7 +15,7 @@ REVISION = "8ed0746ec6b8a54901e13d103a47ee3fcbcbed13"
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda", setup=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -24,11 +24,13 @@ def main():
 
     checkpoint = hf_hub_download(MODEL, "CHScore/cotracker2.pth", revision=REVISION)
     torch.manual_seed(args.seed)
-    tracker = CoTrackerPredictor(checkpoint=checkpoint).cuda().eval()
+    tracker = CoTrackerPredictor(checkpoint=checkpoint).to(device).eval()
+    if setup is not None:
+        setup(tracker)
     scores = {}
     for path in args.videos:
         _, video = process_video(str(path), size=None)
-        score = get_score(tracker, video.cuda(), grid_size=30, threshold=0.1)
+        score = get_score(tracker, video.to(device), grid_size=30, threshold=0.1)
         if not all(math.isfinite(value) for value in score.values()):
             raise ValueError(f"Non-finite CHScore for {path}")
         scores[str(path)] = score

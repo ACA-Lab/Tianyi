@@ -15,8 +15,9 @@ from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
 FIXTURES = Path(__file__).with_name("gso_triposr") / "fixtures.json"
 
 
-def rendering_archive():
-    cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
+def rendering_archive(cache=None):
+    if cache is None:
+        cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     return gdown.cached_download(
         GSO_URL,
@@ -39,7 +40,7 @@ def fetch_reference(row, directory):
     return path
 
 
-def prepare_rgb(output, fixtures):
+def prepare_rgb(output, fixtures, *, cache=None):
     with ExitStack() as stack:
         archive = None
         for row in fixtures:
@@ -53,7 +54,7 @@ def prepare_rgb(output, fixtures):
                 or hashlib.sha256(image.read_bytes()).hexdigest() != digest
             ):
                 if archive is None:
-                    archive = stack.enter_context(ZipFile(rendering_archive()))
+                    archive = stack.enter_context(ZipFile(rendering_archive(cache)))
                 rgb = archive.read(f"{key}/rgb/000000.png")
                 save_checked(image, rgb, digest)
             yield row, directory

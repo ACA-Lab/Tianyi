@@ -1,0 +1,9 @@
+{
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10",
+  "vbench_decoded_frames": 321,
+  "vbench_i2v_amt_memory_mib": 40960,
+  "vbench_i2v_inference_args": [
+    "--author-audio",
+    "--vbench-modes"
+  ]
+}

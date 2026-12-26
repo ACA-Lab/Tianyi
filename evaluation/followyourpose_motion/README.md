@@ -28,3 +28,11 @@ The command writes `generated.gif` and `metrics.json` to
 the original GIF on CPU. The primary correlation (`primary_7.pearson_r`)
 uses the first eight frames and the seven transitions defined above.
 `diagnostic_31` covers all 32 frames of the same GIF.
+
+## MLU590
+
+[Build the MLU590 image](../../dockerfiles/README.md#mlu590-images) and run the [model example](../../tianyi/platforms/MLU_590/followyourpose/README.md) from the repository root.
+
+```bash
+python3 evaluation/followyourpose_motion/evaluate_MLU590.py --model followyourpose
+```

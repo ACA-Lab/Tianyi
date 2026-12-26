@@ -1,0 +1,106 @@
+--- a/scripts_infer/anidoc_inference.py
++++ b/scripts_infer/anidoc_inference.py
+@@ -88,2 +88,5 @@
+ if __name__ == "__main__":
++
++    from tianyi.platforms.MLU_590.anidoc.diffusion import denoising
++    from tianyi.platforms.MLU_590.anidoc.reference import select_tracks
+
+@@ -257,3 +260,3 @@
+                                 )
+-                                pred_tracks_sampled, pred_visibility_sampled,points0_sampled = sample_trajectories_with_ref(
++                                pred_tracks_sampled, pred_visibility_sampled,points0_sampled = select_tracks(
+                                     pred_tracks.cpu(), pred_visibility.cpu(), torch.from_numpy(points0).unsqueeze(0).cpu(),
+@@ -282,3 +285,3 @@
+
+-                            conditional_pixel_values_repeat=conditional_pixel_values.repeat(1,14,1,1,1)
++                            conditional_pixel_values_repeat=torch.cat([conditional_pixel_values] * 14, dim=1)
+
+@@ -333,3 +336,3 @@
+
+-        with torch.inference_mode():
++        with torch.inference_mode(), denoising(pipe):
+             video_frames = pipe(
+--- a/pipelines/AniDoc.py
++++ b/pipelines/AniDoc.py
+@@ -21,2 +21,6 @@
+ import torch
++from unittest.mock import patch
++from tianyi.platforms.MLU_590.anidoc.diffusion import encoder_norm
++from tianyi.platforms.MLU_590.anidoc.euler import coefficient
++from tianyi.platforms.MLU_590.anidoc.sampling import clip_softmax
+ from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
+@@ -175,3 +179,4 @@
+         image = image.to(device=device, dtype=dtype)
+-        image_embeddings = self.image_encoder(image).image_embeds
++        with patch.object(torch.nn.functional, "softmax", clip_softmax):
++            image_embeddings = self.image_encoder(image).image_embeds
+         image_embeddings = image_embeddings.unsqueeze(1)
+@@ -201,3 +206,4 @@
+         image = image.to(device=device)
+-        image_latents = self.vae.encode(image).latent_dist.mode()
++        with patch.object(torch.nn.functional, "group_norm", encoder_norm):
++            image_latents = self.vae.encode(image).latent_dist.mode()
+
+@@ -317,3 +323,3 @@
+         # scale the initial noise by the standard deviation required by the scheduler
+-        latents = latents * self.scheduler.init_noise_sigma
++        latents = latents * coefficient(self.scheduler.init_noise_sigma, latents)
+         return latents
+--- a/cotracker/predictor.py
++++ b/cotracker/predictor.py
+@@ -308,3 +308,4 @@
+         video = video.reshape(B * T, C, H, W)
+-        video = F.interpolate(video, tuple(self.interp_shape), mode="bilinear", align_corners=True)
++        from tianyi.platforms.MLU_590.anidoc.sampling import resize_video
++        video = resize_video(video, self.interp_shape)
+         video = video.reshape(B, T, 3, self.interp_shape[0], self.interp_shape[1])
+--- a/cotracker/models/core/model_utils.py
++++ b/cotracker/models/core/model_utils.py
+@@ -202,2 +202,5 @@
+
++    if padding_mode == "border" and align_corners:
++        from tianyi.platforms.MLU_590.anidoc.sampling import sample_border
++        return sample_border(input, coords)
+     return F.grid_sample(input, coords, align_corners=align_corners, padding_mode=padding_mode)
+--- a/cotracker/models/core/cotracker/blocks.py
++++ b/cotracker/models/core/cotracker/blocks.py
+@@ -199,8 +199,4 @@
+         def _bilinear_intepolate(x):
+-            return F.interpolate(
+-                x,
+-                (H // self.stride, W // self.stride),
+-                mode="bilinear",
+-                align_corners=True,
+-            )
++            from tianyi.platforms.MLU_590.anidoc.sampling import resize_video
++            return resize_video(x, (H // self.stride, W // self.stride))
+
+--- a/cotracker/models/core/cotracker/cotracker.py
++++ b/cotracker/models/core/cotracker/cotracker.py
+@@ -137,3 +137,3 @@
+             flows = (coords - coords[:, 0:1]).permute(0, 2, 1, 3).reshape(B * N, S, 2)
+-            flow_emb = get_2d_embedding(flows, 64, cat_coords=True)  # N S E
++            flow_emb = get_2d_embedding(flows.cpu(), 64, cat_coords=True).to(flows.device)
+
+--- a/LightGlue/lightglue/lightglue.py
++++ b/LightGlue/lightglue/lightglue.py
+@@ -108,3 +108,3 @@
+             return q.new_zeros((*q.shape[:-1], v.shape[-1]))
+-        if self.enable_flash and q.device.type == "cuda":
++        if self.enable_flash and q.device.type in ("cuda", "mlu"):
+             # use torch 2.0 scaled_dot_product_attention with flash
+@@ -202,3 +202,3 @@
+         )
+-        if self.flash is not None and qk0.device.type == "cuda":
++        if self.flash is not None and qk0.device.type in ("cuda", "mlu"):
+             m0 = self.flash(qk0, qk1, v1, mask)
+@@ -335,2 +335,3 @@
+         "cuda": 1024,
++        "mlu": 1024,
+         "flash": 1536,
+@@ -651,3 +652,3 @@
+     def pruning_min_kpts(self, device: torch.device):
+-        if self.conf.flash and FLASH_AVAILABLE and device.type == "cuda":
++        if self.conf.flash and FLASH_AVAILABLE and device.type in ("cuda", "mlu"):
+             return self.pruning_keypoint_thresholds["flash"]

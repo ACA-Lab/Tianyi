@@ -20,7 +20,7 @@ def load_sdxl(base, **components):
     return pipe
 
 
-def edit(pipe, request, sampling, *, size):
+def edit(pipe, request, sampling, *, size, generator_device="cuda:0"):
     with Image.open(request["image"]) as original:
         image = original.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)

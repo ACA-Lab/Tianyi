@@ -8,7 +8,7 @@ Example input · [bear.jpg](bear.jpg)
 bash tianyi/models/wan22_animate_q6_k/run.sh --image /workspace/tianyi/models/wan22_animate_q6_k/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/wan22_animate_q6_k/sample.mp4
 ```
 
-The 15 videos from `M001648-i2v-04` decoded successfully. The mean over the 10 VBench dimensions was **0.747532451237077**. [Evaluation](../../../evaluation/vbench_i2v/README.md)
+With TF32 disabled in the sampler, the 15 videos scored **0.747349** across the 10 [VBench I2V dimensions](../../../evaluation/vbench_i2v/README.md).
 
 ```sh
 python3 evaluation/vbench_i2v/evaluate.py --model wan22_animate_q6_k

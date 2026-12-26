@@ -14,6 +14,7 @@ DATASET = {
 }
 ROOT = Path(__file__).resolve().parent
 MEMBERS = "Benchmark/singleturn"
+EXCLUSIONS = {"flux1_kontext_dev": (1020, 1026, 433)}
 LABELS = re.compile(r"^\s*([^:\n]+):\s*A number from 1 to 5\.", re.MULTILINE)
 
 
@@ -36,9 +37,18 @@ def judge_prompt(original, schema):
 
 
 def prepare(
-    archive, output, ids, instructions=None, source_descriptions=None, *, exclude=()
+    archive,
+    output,
+    ids,
+    instructions=None,
+    source_descriptions=None,
+    *,
+    exclude=(),
+    v2_2=False,
 ):
     schema = json.loads((ROOT / "response_schema.json").read_text())
+    if v2_2:
+        schema["last"] = ""
     output.mkdir(parents=True, exist_ok=True)
     (output / "inputs").mkdir(exist_ok=True)
     with tarfile.open(archive) as data:
@@ -87,6 +97,7 @@ if __name__ == "__main__":
     parser.add_argument("count", type=int)
     parser.add_argument("instructions", type=Path, nargs="?")
     parser.add_argument("--source-descriptions", type=Path)
+    parser.add_argument("--v2-2", action="store_true")
     parser.add_argument("--exclude", nargs="+", type=int, default=())
     args = parser.parse_args()
     archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
@@ -106,4 +117,5 @@ if __name__ == "__main__":
         instructions,
         descriptions,
         exclude=args.exclude,
+        v2_2=args.v2_2,
     )

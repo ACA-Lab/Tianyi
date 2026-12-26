@@ -11,8 +11,8 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    torch.cuda.set_per_process_memory_fraction(0.22, 0)
+def load_pipeline(config, *, device="cuda"):
+    getattr(torch, device).set_per_process_memory_fraction(0.22, 0)
     source = snapshot_download(**config["text_encoder"])
     encoder = Qwen3ForCausalLM.from_pretrained(
         source, dtype=torch.bfloat16, local_files_only=True
@@ -25,7 +25,7 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe.enable_sequential_cpu_offload(gpu_id=0)
+    pipe.enable_sequential_cpu_offload(gpu_id=0, device=device)
     return pipe
 
 

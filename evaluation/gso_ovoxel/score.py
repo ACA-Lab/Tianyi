@@ -8,9 +8,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from evaluation.gso_tableware.data import prepare
 from evaluation.gso_tableware.score import normalize, sampled_surface
-from tianyi.models.trellis2_4b.infer import generate, load_model
 
 
 def score(vertices, reference, transform):
@@ -37,6 +35,9 @@ def score(vertices, reference, transform):
 
 
 def main():
+    from evaluation.gso_tableware.data import prepare
+    from tianyi.models.trellis2_4b.infer import generate, load_model
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["trellis2_4b"])
     parser.add_argument("--output-dir", required=True, type=Path)

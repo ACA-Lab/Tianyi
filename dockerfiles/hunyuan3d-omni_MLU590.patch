@@ -1,0 +1,39 @@
+--- a/hy3dshape/models/autoencoders/inference_utils/extract_geometry_base.py
++++ b/hy3dshape/models/autoencoders/inference_utils/extract_geometry_base.py
+@@ -38 +38 @@
+-        self.device = device or torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++        self.device = device or torch.device('mlu')
+--- a/hy3dshape/models/autoencoders/inference_utils/extract_geometry_fast_v1.py
++++ b/hy3dshape/models/autoencoders/inference_utils/extract_geometry_fast_v1.py
+@@ -243 +243 @@
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = torch.device("mlu")
+--- a/hy3dshape/models/autoencoders/inference_utils/extract_geometry_fast_v2.py
++++ b/hy3dshape/models/autoencoders/inference_utils/extract_geometry_fast_v2.py
+@@ -206 +206 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+--- a/hy3dshape/models/autoencoders/inference_utils/extract_geometry_vanilla.py
++++ b/hy3dshape/models/autoencoders/inference_utils/extract_geometry_vanilla.py
+@@ -228 +228 @@
+-        device=torch.device('cuda' if torch.cuda.is_available() else 'cpu'),
++        device=torch.device('mlu'),
+--- a/hy3dshape/models/denoisers/hunyuandit.py
++++ b/hy3dshape/models/denoisers/hunyuandit.py
+@@ -215 +215 @@
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+@@ -226 +226 @@
+-            with torch.backends.cuda.sdp_kernel(
++            with torch.backends.mlu.sdp_kernel(
+@@ -292 +292 @@
+-        with torch.backends.cuda.sdp_kernel(
++        with torch.backends.mlu.sdp_kernel(
+--- a/hy3dshape/models/modules/transformer_blocks.py
++++ b/hy3dshape/models/modules/transformer_blocks.py
+@@ -117 +117 @@
+-            with torch.backends.cuda.sdp_kernel(
++            with torch.backends.mlu.sdp_kernel(
+@@ -311 +311 @@
+-            with torch.backends.cuda.sdp_kernel(enable_flash=True,
++            with torch.backends.mlu.sdp_kernel(enable_flash=True,

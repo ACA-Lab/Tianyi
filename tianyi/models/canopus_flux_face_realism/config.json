@@ -1,5 +1,9 @@
 {
   "base": "flux_1_dev",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "prompt_prefix": "Realism, ",
   "lora": {
     "repo_id": "prithivMLmods/Canopus-LoRA-Flux-FaceRealism",
     "revision": "4eda8ba56ceaac22dee09ceb07aa5cb224d0f379",

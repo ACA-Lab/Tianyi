@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-import tensorflow as tf
 from huggingface_hub import snapshot_download
 
 
 def generate(latents, batch_size):
+    import tensorflow as tf
+
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(
         **config["checkpoint"], allow_patterns=["saved_model.pb", "variables/*"]

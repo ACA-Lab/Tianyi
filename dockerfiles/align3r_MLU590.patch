@@ -1,0 +1,22 @@
+--- a/dust3r/inference.py
++++ b/dust3r/inference.py
+@@ -44 +44 @@
+-    with torch.cuda.amp.autocast(enabled=bool(use_amp)):
++    with torch.autocast(device_type='mlu', enabled=bool(use_amp)):
+@@ -48 +48 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type='mlu', enabled=False):
+--- a/dust3r/model.py
++++ b/dust3r/model.py
+@@ -96 +96 @@
+-            self.zero_convs.append(self.make_zero_conv(self.dec_embed_dim).cuda())
++            self.zero_convs.append(self.make_zero_conv(self.dec_embed_dim).to('mlu'))
+@@ -252 +252 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type='mlu',enabled=False):
+--- a/croco/models/pos_embed.py
++++ b/croco/models/pos_embed.py
+@@ -120 +120,2 @@
+-                inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
++                base = torch.tensor(self.base, device=device, dtype=torch.float32)
++                inv_freq = 1.0 / (base ** (torch.arange(0, D, 2).float().to(device) / D))

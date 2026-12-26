@@ -11,6 +11,8 @@ from tianyi.models.kontext_dev.model import load_base
 
 def load_pipeline(config):
     torch.set_num_threads(4)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
     pipe = load_base()
     pipe.enable_model_cpu_offload()
     return pipe

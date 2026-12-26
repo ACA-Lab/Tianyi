@@ -12,7 +12,7 @@ from vggttt.nets.vggt.img import load_and_preprocess_images
 from vggttt.nets.vggt.models.vggt import VGGT
 
 
-def load_model():
+def load_model(device="cuda"):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
     ]
@@ -31,11 +31,12 @@ def load_model():
         key = f"aggregator.global_blocks.{i}.attn.short_conv_qkv.2"
         weights[f"{key}.conv.weight"] = weights[f"{key}.conf.weight"]
     model.load_state_dict(weights, strict=True)
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 def infer_scene(model, paths):
-    images = load_and_preprocess_images([str(path) for path in paths]).cuda()
+    device = next(model.parameters()).device
+    images = load_and_preprocess_images([str(path) for path in paths]).to(device)
     predictions = model.infer(images, num_ttt_steps=1)
     return {
         name: value.detach().float().cpu().numpy()
@@ -49,13 +50,13 @@ def depth_maps(arrays):
     return arrays["depth"][..., 0]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", nargs="+", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     torch.manual_seed(42)
-    arrays = infer_scene(load_model(), args.images)
+    arrays = infer_scene(load_model(device), args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, **arrays)
 

@@ -27,11 +27,12 @@ def generate(pipe, prompt, *, seed, generator_device, negative_prompt, **samplin
         ).images[0]
 
 
-def main():
+def main(device="cuda:0"):
     run_cli(
         partial(
             load_embedded_single_file,
             scheduler_class=DPMSolverMultistepScheduler,
+            device=device,
             upcast_vae=True,
         ),
         Path(__file__).with_name("config.json"),

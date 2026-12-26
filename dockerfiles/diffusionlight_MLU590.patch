@@ -1,0 +1,23 @@
+--- a/relighting/dist_utils.py
++++ b/relighting/dist_utils.py
+@@ -108,6 +108,6 @@
+     Get the device to use for torch.distributed.
+     """
+-    if th.cuda.is_available():
+-        return th.device(f"cuda")
++    if th.mlu.is_available():
++        return th.device("mlu:0")
+     return th.device("cpu")
+
+--- a/relighting/inpainter.py
++++ b/relighting/inpainter.py
+@@ -46,8 +46,5 @@
+     def process_sdxl_depth(self, input_image, normal_ball=None, mask_ball=None, x=None, y=None, r=None):
+         if getattr(self, 'depth_estimator', None) is None:
+-            depth_device = self.device.index
+-            if self.device.type == "cuda" and depth_device is None:
+-                depth_device = torch.cuda.current_device()
+-            self.depth_estimator = transformers_pipeline("depth-estimation", model=DEPTH_ESTIMATOR, device=depth_device)
++            self.depth_estimator = transformers_pipeline("depth-estimation", model=DEPTH_ESTIMATOR, device=self.device)
+
+         control_image = estimate_scene_depth(input_image, depth_estimator=self.depth_estimator)

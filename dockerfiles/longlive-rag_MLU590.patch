@@ -1,0 +1,51 @@
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -674,7 +674,7 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
++        if device.type != "mlu" and self.freqs.device != device:
+             self.freqs = self.freqs.to(device)
+
+         if y is not None:
+@@ -807,7 +807,7 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
++        if device.type != "mlu" and self.freqs.device != device:
+             self.freqs = self.freqs.to(device)
+
+         if y is not None:
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -475,7 +475,7 @@
+         self,
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device="cpu",
+         checkpoint_path=None,
+         tokenizer_path=None,
+         shard_fn=None,
+--- a/wan/modules/causal_model_latentmem.py
++++ b/wan/modules/causal_model_latentmem.py
+@@ -1030,7 +1030,7 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
++        if device.type != "mlu" and self.freqs.device != device:
+             self.freqs = self.freqs.to(device)
+
+         if y is not None:
+@@ -1180,7 +1180,7 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
++        if device.type != "mlu" and self.freqs.device != device:
+             self.freqs = self.freqs.to(device)
+
+         # Construct blockwise causal attn mask

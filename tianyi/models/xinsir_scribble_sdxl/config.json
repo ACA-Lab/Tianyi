@@ -3,10 +3,6 @@
     "pretrained_model_name_or_path": "xinsir/controlnet-scribble-sdxl-1.0",
     "revision": "0bed4973b80c2329f76e0abf4196c51dfbf9108c"
   },
-  "base": {
-    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
-    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
-  },
   "geneval_references": "coco_val2014.jsonl",
   "sampling": {
     "width": 1024,

@@ -11,7 +11,7 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).parent
 
 
-def upscale(requests, scale):
+def upscale(requests, scale, prepare_server=None):
     config = json.loads((MODEL / "config.json").read_text())
     variant = config["variants"][f"x{scale}"]
     graph = json.loads((MODEL / "workflow.json").read_text())
@@ -27,6 +27,8 @@ def upscale(requests, scale):
             [*config["models"], variant["adapter"]],
             custom_nodes=config["custom_nodes"],
         )
+        if prepare_server is not None:
+            prepare_server(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
                 guide = f"guide-{index:03d}"
@@ -40,7 +42,7 @@ def upscale(requests, scale):
                 save_output(server, work, graph, request["output"], save_node="21")
 
 
-def main():
+def main(prepare_server=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--guides", type=Path)
@@ -53,7 +55,7 @@ def main():
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     else:
         requests = [vars(args)]
-    upscale(requests, args.scale)
+    upscale(requests, args.scale, prepare_server)
 
 
 if __name__ == "__main__":

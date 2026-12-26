@@ -53,6 +53,10 @@ def judge(
     packed_vision=False,
     sdpa=False,
     fast_processor=False,
+    prepare_model=None,
+    processor_options=None,
+    processor_loader=None,
+    attention="flash_attention_2",
 ):
     import torch
     from huggingface_hub import snapshot_download
@@ -84,12 +88,13 @@ def judge(
             / "ImgEdit_Judge"
         )
     cpu_judge = device_map == "cpu"
-    processor_options = (
+    processor_options = processor_options or (
         {"use_fast": fast_processor} if cpu_judge or fast_processor else {}
     )
     if cpu_judge:
         torch.set_num_threads(24)
-    processor = AutoProcessor.from_pretrained(
+    load = processor_loader or AutoProcessor.from_pretrained
+    processor = load(
         model_dir,
         min_pixels=MIN_PIXELS,
         max_pixels=MAX_PIXELS,
@@ -99,12 +104,12 @@ def judge(
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         model_dir,
         torch_dtype=torch.bfloat16,
-        attn_implementation="sdpa"
-        if cpu_judge or packed_vision or sdpa
-        else "flash_attention_2",
+        attn_implementation="sdpa" if cpu_judge or packed_vision or sdpa else attention,
         device_map=device_map,
         local_files_only=True,
     ).eval()
+    if prepare_model is not None:
+        prepare_model(model)
     if packed_vision:
         from ._packed_vision import use_packed_attention
 

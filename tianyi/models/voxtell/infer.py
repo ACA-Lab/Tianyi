@@ -13,7 +13,7 @@ REPO_ID = "mrokuss/VoxTell"
 REVISION = "0809ac94c5ed594198bf4e85d63245cf222464d7"
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -40,7 +40,7 @@ def main():
     )
     predictor = VoxTellPredictor(
         model_dir=str(snapshot / "voxtell_v1.1"),
-        device=torch.device("cuda"),
+        device=torch.device(device),
         embedding_bank=str(snapshot / "embeddings/voxtell_v1.1/text_embeddings.npz"),
         use_precomputed_embeddings=False,
     )

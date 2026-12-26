@@ -32,9 +32,9 @@ def generate(pipe, prompt, *, seed, **sampling):
     return generate_image(pipe, prompt, seed=seed, **sampling)
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     return load_sd15_single_file(
-        config, scheduler_class=KarrasScheduler, upcast_vae=False
+        config, device=device, scheduler_class=KarrasScheduler, upcast_vae=False
     )
 
 

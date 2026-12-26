@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "LeoXie/WorldGen",
+    "revision": "2e2b2cb4dc3144a65481f0ca26b892584436868c",
+    "filename": "models--WorldGen-Flux-Lora/worldgen_text2scene.safetensors"
+  },
+  "sampling": {
+    "generator_device": "mlu:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}

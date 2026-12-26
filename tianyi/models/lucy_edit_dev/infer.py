@@ -14,7 +14,7 @@ from PIL import Image
 CONFIG = json.loads(Path(__file__).with_name("config.json").read_text())
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     weights = snapshot_download(
         **CONFIG["model"],
         allow_patterns=[
@@ -32,7 +32,7 @@ def load_pipeline():
     pipeline = LucyEditPipeline.from_pretrained(
         weights, vae=vae, torch_dtype=torch.bfloat16
     )
-    pipeline.enable_model_cpu_offload()
+    pipeline.enable_model_cpu_offload(device=device)
     return pipeline
 
 
@@ -69,7 +69,7 @@ def edit_video(pipeline, source, prompt, negative_prompt, seed, output, fps=16):
     export_to_video(result, str(output), fps=fps)
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
@@ -79,7 +79,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     edit_video(
-        load_pipeline(),
+        load_pipeline(device),
         args.video,
         args.prompt,
         args.negative_prompt,

@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -74,7 +75,7 @@ def main():
     output = Path("/outputs")
     (output / "inputs").mkdir(exist_ok=True)
     (output / "references").mkdir(exist_ok=True)
-    cache = Path.home() / ".cache/torch/gso"
+    cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     filename = gdown.cached_download(
         GSO_URL,

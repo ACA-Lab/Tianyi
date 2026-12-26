@@ -29,6 +29,7 @@ def run_cli(
     generate=generate_image,
     request_inputs=None,
     allow_negative_prompt=False,
+    sampling_overrides=None,
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -66,11 +67,14 @@ def run_cli(
 
     config = json.loads(config_path.read_text())
     sampling = config["sampling"]
+    if sampling_overrides:
+        sampling.update(sampling_overrides)
     if args.negative_prompt is not None:
         sampling["negative_prompt"] = args.negative_prompt
     pipe = load_pipeline(config)
     for request in requests:
         prompt = config.get("prompt_prefix", "") + request["prompt"]
+        prompt += config.get("prompt_suffix", "")
         inputs = request_inputs(request) if request_inputs else {}
         image = generate(pipe, prompt, seed=request["seed"], **sampling, **inputs)
         output = Path(request["output"])

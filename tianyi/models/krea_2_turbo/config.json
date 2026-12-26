@@ -31,6 +31,7 @@
     ]
   },
   "dtype": "bfloat16",
+  "vae_dtype": "float32",
   "distilled": true,
   "sampling": {
     "width": 1024,

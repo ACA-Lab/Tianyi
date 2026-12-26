@@ -1,0 +1,65 @@
+--- a/diffnext/models/embeddings.py
++++ b/diffnext/models/embeddings.py
+@@ -36 +36 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=True)  # MLU eager RoPE
+@@ -40 +40 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=True)  # MLU eager RoPE
+@@ -88 +88 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=True)  # MLU eager RoPE
+--- a/diffnext/models/flash_attention.py
++++ b/diffnext/models/flash_attention.py
+@@ -22 +22 @@
+-    from flash_attn.layers.rotary import apply_rotary_emb
++    raise ImportError("Use the PyTorch RoPE path for MLU tensors")
+@@ -59,2 +59,5 @@
+-swiglu_fwd = torch.cuda.jiterator._create_jit_fn(swiglu_fwd_codestring)
+-swiglu_bwd = torch.cuda.jiterator._create_multi_output_jit_fn(swiglu_bwd_codestring, num_outputs=2)
++def swiglu_fwd(x, y):
++    # Original CUDA Jiterator evaluates the entire expression in float, then casts once.
++    xf, yf = x.float(), y.float()
++    return (xf * yf / (1.0 + torch.exp(-xf))).to(x.dtype)
++swiglu_bwd = None  # Inference uses torch autograd's native SwiGLU expression below.
+@@ -76 +79 @@
+-swiglu = SwiGLUFunction.apply
++swiglu = swiglu_fwd
+@@ -80 +83 @@
+-    from flash_attn.ops.triton.layer_norm import RMSNorm
++    raise ImportError("Use the PyTorch RMSNorm path for MLU tensors")
+@@ -97 +100 @@
+-    from flash_attn.ops.triton.cross_entropy import cross_entropy_loss
++    raise ImportError("Use the PyTorch cross-entropy path for MLU tensors")
+--- a/diffnext/models/flex_attention.py
++++ b/diffnext/models/flex_attention.py
+@@ -80,0 +81,17 @@
++        if q.device.type == "mlu":
++            # Preserve the author's block-causal mask while executing SDPA on MLU.
++            lengths = [b - a for a, b in zip(self.offsets[:-1], self.offsets[1:])]
++            block_ids = torch.arange(len(lengths), device=q.device).repeat_interleave(
++                torch.as_tensor(lengths, device=q.device)
++            )
++            positions = torch.arange(q.shape[-2], device=q.device)
++            mask = positions[:, None] >= positions[None, :]
++            if self.flags is None:
++                mask |= block_ids[:, None] == block_ids[None, :]
++            else:
++                flags = list(self.flags) + [-1] * (len(lengths) - len(self.flags))
++                row_flags = torch.as_tensor(flags, device=q.device).repeat_interleave(
++                    torch.as_tensor(lengths, device=q.device)
++                )
++                mask |= block_ids[:, None] * row_flags[:, None] == block_ids[None, :]
++            return nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, enable_gqa=True)
+--- a/diffnext/models/text_encoders/qwen3.py
++++ b/diffnext/models/text_encoders/qwen3.py
+@@ -133 +133,8 @@
+-        o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)
++        if q.device.type == "mlu":
++            # Existing aligned49-frame path exceeded80GB when automatic SDPA selected math.
++            # Unit head-dimension strides permit native fused attention; all logits/scale/mask retained.
++            q, k, v = (t.contiguous() for t in (q, k, v))
++            with torch.backends.mlu.sdp_kernel(enable_flash=True, enable_math=False, enable_mem_efficient=True, enable_cudnn=False):
++                o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)
++        else:
++            o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)

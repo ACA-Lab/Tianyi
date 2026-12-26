@@ -8,9 +8,9 @@ from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     scheduler = PNDMScheduler.from_config(config["scheduler"])
-    return load_sd_pipeline(config, scheduler=scheduler)
+    return load_sd_pipeline(config, device=device, scheduler=scheduler)
 
 
 if __name__ == "__main__":

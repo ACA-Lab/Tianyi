@@ -15,7 +15,7 @@ TAG_FIELDS = re.compile(
 )
 
 
-def load_model():
+def load_model(*, device="cuda:0"):
     config = json.loads(CONFIG.read_text())
     checkpoint = config["checkpoint"].copy()
     model_id = checkpoint.pop("repo_id")
@@ -23,7 +23,7 @@ def load_model():
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         model_id,
         torch_dtype=torch.float16,
-        device_map={"": "cuda:0"},
+        device_map={"": device},
         low_cpu_mem_usage=True,
         **checkpoint,
     ).eval()
@@ -58,7 +58,7 @@ def parse_tags(response):
     return tags
 
 
-def main():
+def main(load_model=load_model, generate=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)

@@ -1,0 +1,75 @@
+--- a/model/dit.py
++++ b/model/dit.py
+@@ -224 +224 @@
+-@amp.autocast(enabled=False, device_type="cuda")
++@amp.autocast(enabled=False, device_type="mlu")
+@@ -235 +235 @@
+-@amp.autocast(enabled=False, device_type="cuda")
++@amp.autocast(enabled=False, device_type="mlu")
+@@ -236,0 +237,2 @@
++    device = x.device
++    x = x.cpu()
+@@ -258,0 +261,2 @@
++                if isinstance(sequence_cond_compressed_index, torch.Tensor):
++                    sequence_cond_compressed_index = sequence_cond_compressed_index.cpu()
+@@ -271 +275 @@
+-    return torch.stack(output).float()
++    return torch.stack(output).float().to(device)
+@@ -493 +497 @@
+-        with amp.autocast(dtype=torch.float32, device_type="cuda"):
++        with amp.autocast(dtype=torch.float32, device_type="mlu"):
+@@ -504 +508 @@
+-        with amp.autocast(dtype=torch.float32, device_type="cuda"):
++        with amp.autocast(dtype=torch.float32, device_type="mlu"):
+@@ -510 +514 @@
+-            with amp.autocast(dtype=torch.float32, device_type="cuda"):
++            with amp.autocast(dtype=torch.float32, device_type="mlu"):
+@@ -537 +541 @@
+-        with amp.autocast(dtype=torch.float32, device_type="cuda"):
++        with amp.autocast(dtype=torch.float32, device_type="mlu"):
+@@ -739,4 +743 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+-        if self.dera_freqs is not None and self.dera_freqs.device != device:
+-            self.dera_freqs = self.dera_freqs.to(device)
++        # Rotary tables stay on CPU for complex128 multiplication.
+@@ -769 +769 @@
+-        with amp.autocast(dtype=torch.float32, device_type="cuda"):
++        with amp.autocast(dtype=torch.float32, device_type="mlu"):
+--- a/model/dera.py
++++ b/model/dera.py
+@@ -33 +33 @@
+-    @amp.autocast(enabled=False, device_type="cuda")
++    @amp.autocast(enabled=False, device_type="mlu")
+@@ -34,0 +35,2 @@
++        device = x.device
++        x = x.cpu()
+@@ -48 +50 @@
+-        return x_i.float()
++        return x_i.float().to(device)
+--- a/model/prompter.py
++++ b/model/prompter.py
+@@ -98 +98 @@
+-    def encode_prompt(self, prompt, positive=True, device="cuda"):
++    def encode_prompt(self, prompt, positive=True, device="mlu"):
+--- a/pipeline/i2v_pipeline.py
++++ b/pipeline/i2v_pipeline.py
+@@ -2 +1,0 @@
+-from diffsynth import ModelManager
+@@ -33 +32 @@
+-    def __init__(self, device="cuda", torch_dtype=torch.float16, tokenizer_path=None):
++    def __init__(self, device="mlu", torch_dtype=torch.float16, tokenizer_path=None):
+@@ -134 +133 @@
+-    def fetch_models_from_model_manager(self, model_manager: ModelManager):
++    def fetch_models_from_model_manager(self, model_manager):
+@@ -219 +218 @@
+-    def from_model_manager(model_manager: ModelManager, torch_dtype=None, device=None):
++    def from_model_manager(model_manager, torch_dtype=None, device=None):
+--- a/tooncomposer.py
++++ b/tooncomposer.py
+@@ -1 +1 @@
+-import os, torch, lightning, imageio
++import os, torch, imageio
+@@ -41 +41 @@
+-class ToonComposer(lightning.LightningModule):
++class ToonComposer(torch.nn.Module):

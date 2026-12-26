@@ -1,0 +1,23 @@
+--- a/src/models/models/worldmirror.py
++++ b/src/models/models/worldmirror.py
+@@ -162 +162 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast(imgs.device.type, enabled=False):
+--- a/src/models/models/visual_transformer.py
++++ b/src/models/models/visual_transformer.py
+@@ -275 +275 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast(images.device.type, dtype=torch.bfloat16):
+@@ -309 +309 @@
+-        with torch.amp.autocast('cuda', dtype=torch.bfloat16):
++        with torch.amp.autocast(images.device.type, dtype=torch.bfloat16):
+--- a/src/models/utils/grid.py
++++ b/src/models/utils/grid.py
+@@ -19,0 +20,4 @@
++    output_device = pos_grid.device
++    # MLU does not implement the FP64 operations used to build this table.
++    if output_device.type == "mlu":
++        pos_grid = pos_grid.cpu()
+@@ -43 +47 @@
+-    return emb.float().view(H, W, embed_dim)  # [H, W, D]
++    return emb.float().view(H, W, embed_dim).to(output_device)  # [H, W, D]

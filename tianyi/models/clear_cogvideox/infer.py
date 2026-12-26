@@ -20,7 +20,7 @@ PROMPT = "Please remove the subtitle text from the video while preserving the or
 
 
 @torch.no_grad()
-def load_model():
+def load_model(device="cuda"):
     base = snapshot_download(
         "zai-org/CogVideoX-2b",
         revision="1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
@@ -41,8 +41,8 @@ def load_model():
     tokenizer = AutoTokenizer.from_pretrained(base, subfolder="tokenizer")
     encoder = T5EncoderModel.from_pretrained(
         base, subfolder="text_encoder", torch_dtype=dtype
-    ).to("cuda")
-    prompt = clear.encode_prompt(tokenizer, encoder, PROMPT, "cuda", dtype)
+    ).to(device)
+    prompt = clear.encode_prompt(tokenizer, encoder, PROMPT, device, dtype)
     del encoder
     transformer = CogVideoXTransformer3DModel.from_pretrained(
         base, subfolder="transformer", torch_dtype=dtype
@@ -57,10 +57,10 @@ def load_model():
         )
     )
     clear.load_checkpoint(transformer, adapter)
-    transformer.eval().to("cuda", dtype=dtype)
+    transformer.eval().to(device, dtype=dtype)
     vae = AutoencoderKLCogVideoX.from_pretrained(
         base, subfolder="vae", torch_dtype=dtype
-    ).to("cuda")
+    ).to(device)
     vae.enable_slicing()
     vae.enable_tiling()
     scheduler = CogVideoXDPMScheduler.from_pretrained(base, subfolder="scheduler")
@@ -68,15 +68,16 @@ def load_model():
 
 
 @torch.no_grad()
-def remove_subtitles(model, video, seed):
+def remove_subtitles(model, video, seed, device="cuda"):
     vae, transformer, scheduler, prompt = model
     frames, _, count, _, _ = clear.load_video_frames(str(video), height=480, width=720)
     if count != 49:
         raise ValueError(f"CLEAR expects one 49-frame clip, received {count} frames")
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    inputs = frames.unsqueeze(0).permute(0, 2, 1, 3, 4).to("cuda", dtype=torch.float16)
+    torch.get_device_module(device).manual_seed_all(seed)
+    inputs = frames.unsqueeze(0).permute(0, 2, 1, 3, 4).to(device, dtype=torch.float16)
     latent = vae.encode(inputs).latent_dist.sample() * vae.config.scaling_factor
+    del inputs, frames
     latent = clear.denoise_chunk(
         transformer,
         scheduler,
@@ -84,7 +85,7 @@ def remove_subtitles(model, video, seed):
         prompt,
         50,
         seed,
-        "cuda",
+        device,
         torch.float16,
     )
     decoded = vae.decode(
@@ -123,13 +124,14 @@ def save_output(frames, output):
     )
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    save_output(remove_subtitles(load_model(), args.video, args.seed), args.output)
+    model = load_model(device)
+    save_output(remove_subtitles(model, args.video, args.seed, device), args.output)
 
 
 if __name__ == "__main__":

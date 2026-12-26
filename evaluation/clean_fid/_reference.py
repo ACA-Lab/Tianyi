@@ -11,7 +11,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-import lmdb
 import numpy as np
 import torch
 from huggingface_hub import hf_hub_download
@@ -42,6 +41,19 @@ def cifar_test_batch():
         )
 
 
+def cifar_class_test(directory, protocol):
+    class_index = protocol.get("class_index")
+    batch = cifar_test_batch()
+    count = 0
+    for index, (flat, label) in enumerate(zip(batch[b"data"], batch[b"labels"])):
+        if class_index is not None and label != class_index:
+            continue
+        rgb = np.asarray(flat, dtype=np.uint8).reshape(3, 32, 32).transpose(1, 2, 0)
+        Image.fromarray(rgb).save(directory / f"{index:05d}.png")
+        count += 1
+    return count
+
+
 def cifar_test(directory):
     batch = cifar_test_batch()
     counts = [0] * 10
@@ -56,6 +68,8 @@ def cifar_test(directory):
 
 
 def lsun_validation(directory, category, working):
+    import lmdb
+
     archive = hf_hub_download(
         "RichardErkhov/LSUN",
         f"scenes/{category}_val_lmdb.zip",

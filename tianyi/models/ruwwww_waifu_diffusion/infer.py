@@ -11,7 +11,7 @@ from PIL import Image
 from waifu_jit import JiTInference
 
 
-def main():
+def main(*, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -21,7 +21,7 @@ def main():
 
     torch.set_num_threads(4)
     checkpoint = hf_hub_download(**config["checkpoint"])
-    generator = JiTInference(checkpoint, torch.device("cuda:0"))
+    generator = JiTInference(checkpoint, torch.device(device))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
         rgb = generator.generate(

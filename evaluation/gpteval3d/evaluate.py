@@ -16,13 +16,13 @@ def load_prompts():
         return json.load(response)
 
 
-def requests():
+def requests(seed=1457):
     prompts = load_prompts()
     indices = Path(__file__).with_name("prompt_indices.txt").read_text().splitlines()
     return [
         {
             "prompt": prompts[int(index)],
-            "seed": 1457,
+            "seed": seed,
             "output": f"/outputs/gpteval3d_tournament_v0_{int(index):03d}",
         }
         for index in indices

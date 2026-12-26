@@ -1,0 +1,32 @@
+--- a/vggt/models/vggt.py
++++ b/vggt/models/vggt.py
+@@ -63,7 +63,7 @@
+
+         predictions = {}
+
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=images.device.type, enabled=False):
+             if self.camera_head is not None:
+                 pose_enc_list = self.camera_head(aggregated_tokens_list)
+                 predictions["pose_enc"] = pose_enc_list[-1]  # pose encoding of the last iteration
+--- a/vggt/heads/utils.py
++++ b/vggt/heads/utils.py
+@@ -45,6 +45,9 @@
+     - emb: The generated 1D positional embedding.
+     """
+     assert embed_dim % 2 == 0
++    device = pos.device
++    if device.type == 'mlu':
++        pos = pos.cpu()
+     omega = torch.arange(embed_dim // 2, dtype=torch.double, device=pos.device)
+     omega /= embed_dim / 2.0
+     omega = 1.0 / omega_0**omega  # (D/2,)
+@@ -56,7 +59,7 @@
+     emb_cos = torch.cos(out)  # (M, D/2)
+
+     emb = torch.cat([emb_sin, emb_cos], dim=1)  # (M, D)
+-    return emb.float()
++    return emb.float().to(device=device)
+
+
+ # Inspired by https://github.com/microsoft/moge

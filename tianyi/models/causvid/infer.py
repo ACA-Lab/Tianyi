@@ -15,16 +15,16 @@ from omegaconf import OmegaConf
 SOURCE = Path("/opt/tianyi/causvid")
 
 
-def generate(pipeline, sampling, prompt, seed, output):
+def generate(pipeline, sampling, prompt, seed, output, device="cuda"):
     torch.manual_seed(seed)
-    noise = torch.randn(sampling["noise_shape"], device="cuda", dtype=torch.bfloat16)
+    noise = torch.randn(sampling["noise_shape"], device=device, dtype=torch.bfloat16)
     video = pipeline.inference(noise=noise, text_prompts=[prompt])
     frames = video[0].permute(0, 2, 3, 1).cpu().numpy()
     output.parent.mkdir(parents=True, exist_ok=True)
     export_to_video(frames, str(output), fps=sampling["fps"])
 
 
-def generate_requests(recipe, requests):
+def generate_requests(recipe, requests, device="cuda"):
     checkpoint = hf_hub_download(**recipe["checkpoint"])
     wan = Path(snapshot_download(**recipe["wan"])).resolve()
     sampling = recipe["sampling"]
@@ -38,11 +38,15 @@ def generate_requests(recipe, requests):
         (work / "wan_models/Wan2.1-T2V-1.3B").symlink_to(wan, target_is_directory=True)
         os.chdir(work)
         try:
-            pipeline = InferencePipeline(config, device="cuda")
-            pipeline.to(device="cuda", dtype=torch.bfloat16)
-            state = torch.load(checkpoint, map_location="cpu")["generator"]
+            pipeline = InferencePipeline(config, device=device)
+            pipeline.to(device=device, dtype=torch.bfloat16)
+            state = torch.load(checkpoint, map_location="cpu", weights_only=False)[
+                "generator"
+            ]
             pipeline.generator.load_state_dict(state, strict=True)
             del state
+            if torch.device(device).type == "mlu":
+                pipeline.eval()
         finally:
             os.chdir(cwd)
         for request in requests:
@@ -52,11 +56,12 @@ def generate_requests(recipe, requests):
                 request["prompt"],
                 request["seed"],
                 Path(request["output"]),
+                device,
             )
 
 
 @torch.no_grad()
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt")
@@ -70,10 +75,12 @@ def main():
 
     if args.requests:
         with args.requests.open(encoding="utf-8") as file:
-            generate_requests(recipe, (json.loads(line) for line in file))
+            generate_requests(recipe, (json.loads(line) for line in file), device)
     else:
         generate_requests(
-            recipe, [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
+            recipe,
+            [{"prompt": args.prompt, "seed": args.seed, "output": args.output}],
+            device,
         )
 
 

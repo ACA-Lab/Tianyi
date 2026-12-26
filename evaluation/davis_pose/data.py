@@ -15,8 +15,8 @@ from PIL import Image
 from evaluation.davis_video_vae.data import validation_archive
 
 
-def load_detector():
-    torch.set_num_threads(4)
+def load_detector(*, num_threads=4):
+    torch.set_num_threads(num_threads)
     cv2.setNumThreads(1)
     yolo = hf_hub_download(
         "yzd-v/DWPose",

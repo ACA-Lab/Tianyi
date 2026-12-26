@@ -1,0 +1,47 @@
+--- a/diffloss.py
++++ b/diffloss.py
+@@ -38 +38 @@
+-            noise = torch.randn(z.shape[0] // 2, self.in_channels).cuda()
++            noise = torch.randn(z.shape[0] // 2, self.in_channels).to(z.device)
+@@ -43 +43 @@
+-            noise = torch.randn(z.shape[0], self.in_channels).cuda()
++            noise = torch.randn(z.shape[0], self.in_channels).to(z.device)
+--- a/gaussian_diffusion.py
++++ b/gaussian_diffusion.py
+@@ -494 +494 @@
+-            img = th.randn(*shape).cuda()
++            img = th.randn(*shape).to(device or model_kwargs['c'].device)
+@@ -504 +504 @@
+-            t = th.tensor([i] * shape[0]).cuda()
++            t = th.tensor([i] * shape[0], device=img.device)
+@@ -661 +661 @@
+-            img = th.randn(*shape).cuda()
++            img = th.randn(*shape).to(device or model_kwargs['c'].device)
+@@ -671 +671 @@
+-            t = th.tensor([i] * shape[0]).cuda()
++            t = th.tensor([i] * shape[0], device=img.device)
+--- a/mar.py
++++ b/mar.py
+@@ -17,2 +17,2 @@
+-    masking = torch.zeros(bsz, seq_len).cuda()
+-    masking = torch.scatter(masking, dim=-1, index=order[:, :mask_len.long()], src=torch.ones(bsz, seq_len).cuda()).bool()
++    masking = torch.zeros(bsz, seq_len, device=order.device)
++    masking = torch.scatter(masking, dim=-1, index=order[:, :mask_len.long()], src=torch.ones(bsz, seq_len, device=order.device)).bool()
+@@ -159 +159 @@
+-        orders = torch.Tensor(np.array(orders)).cuda().long()
++        orders = torch.as_tensor(np.array(orders), device=self.class_emb.weight.device, dtype=torch.long)
+@@ -183 +183 @@
+-            drop_latent_mask = drop_latent_mask.unsqueeze(-1).cuda().to(x.dtype)
++            drop_latent_mask = drop_latent_mask.unsqueeze(-1).to(device=x.device, dtype=x.dtype)
+@@ -265,2 +265,3 @@
+-        mask = torch.ones(bsz, self.seq_len).cuda()
+-        tokens = torch.zeros(bsz, self.seq_len, self.token_embed_dim).cuda()
++        device = self.class_emb.weight.device
++        mask = torch.ones(bsz, self.seq_len, device=device)
++        tokens = torch.zeros(bsz, self.seq_len, self.token_embed_dim, device=device)
+@@ -294 +295 @@
+-            mask_len = torch.Tensor([np.floor(self.seq_len * mask_ratio)]).cuda()
++            mask_len = torch.tensor([float(np.floor(self.seq_len * mask_ratio))], device=device, dtype=torch.float32)
+@@ -297 +298 @@
+-            mask_len = torch.maximum(torch.Tensor([1]).cuda(),
++            mask_len = torch.maximum(torch.tensor([1.0], device=device, dtype=torch.float32),

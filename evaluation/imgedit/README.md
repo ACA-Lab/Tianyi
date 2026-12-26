@@ -40,3 +40,11 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model whitebox_cartoonizer
 ```
 
 For models scored on A100, follow the model README to run generation and judging on separate hosts. See the [model-specific C500 commands and results](MUXI_C500.md).
+
+## MLU590
+
+```bash
+python3 evaluation/imgedit/evaluate_MLU590.py --model anime_background_gan_hosoda
+```
+
+Build the [shared MLU590 image](../../dockerfiles/README.md#mlu590-images) before the first run. The Judge runs on MLU with Cambricon FlashAttention 2. Results go to `outputs/<model>/imgedit50-mlu590/`.

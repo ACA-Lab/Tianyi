@@ -87,7 +87,10 @@ def main(size, device="cuda", batch_size=64, kid_device=None):
     generated = embed(
         model, generated_images(OUTPUT / "generated", size), size, batch_size
     )
-    reference = reference_features(model, size, batch_size)
+    if device.startswith("mlu"):
+        reference = embed(model, reference_images(size), size, batch_size)
+    else:
+        reference = reference_features(model, size, batch_size)
     mean, std = polynomial_kid(generated, reference, device=kid_device or device)
     result = {
         "fid": frechet_distance(generated, reference),

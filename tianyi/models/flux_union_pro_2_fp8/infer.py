@@ -14,14 +14,20 @@ from tianyi.models.flux_controlnet import (
 from tianyi.models.text_to_image import run_cli
 
 
-def load_components(config, *, offload="sequential"):
+def load_components(config, *, offload="sequential", offload_device=None, prepare=None):
     torch.set_num_threads(4)
     source = config["controlnet"]
     path = hf_hub_download(**source, filename=config["condition_file"])
     size = (config["sampling"]["width"], config["sampling"]["height"])
     with Image.open(path) as image:
         condition = image.convert("RGB").resize(size, Image.Resampling.BICUBIC)
-    return load_pipeline(load_controlnet(source), offload=offload), condition
+    pipe = load_pipeline(
+        load_controlnet(source),
+        offload=offload,
+        offload_device=offload_device,
+        prepare=prepare,
+    )
+    return pipe, condition
 
 
 if __name__ == "__main__":

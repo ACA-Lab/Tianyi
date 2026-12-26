@@ -71,7 +71,7 @@ class FluxMiniAdapter(nn.Module):
         return (prediction,)
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     base = download_files(**config["base"])
     # The architecture distributed with the checkpoint imports its sibling layers.py.
@@ -81,7 +81,7 @@ def load_pipeline(config):
     core.load_state_dict(
         load_file(str(checkpoint / "flux-mini.safetensors")), strict=True
     )
-    core.to(device="cuda", dtype=torch.bfloat16).eval()
+    core.to(device=device, dtype=torch.bfloat16).eval()
 
     options = {"torch_dtype": torch.bfloat16, "local_files_only": True}
     pipe = FluxPipeline(
@@ -99,7 +99,7 @@ def load_pipeline(config):
         tokenizer_2=T5TokenizerFast.from_pretrained(base, subfolder="tokenizer_2"),
         transformer=FluxMiniAdapter(core),
     )
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

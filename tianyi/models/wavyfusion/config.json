@@ -18,7 +18,6 @@
     "vae/diffusion_pytorch_model.safetensors"
   ],
   "load_options": {
-    "use_safetensors": true,
     "safety_checker": null
   },
   "sampling": {

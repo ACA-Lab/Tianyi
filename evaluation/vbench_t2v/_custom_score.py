@@ -46,6 +46,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--framewise-background", action="store_true")
+    parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
     output = Path("/outputs")
     videos = output / "videos"
@@ -68,7 +69,7 @@ def main():
     if args.framewise_background:
         framewise_background()
     info = Path(vbench.__file__).with_name("VBench_full_info.json")
-    judge = VBench(torch.device("cuda:0"), str(info), str(work))
+    judge = VBench(torch.device(args.device), str(info), str(work))
     per_video = {}
     means = {}
     for dimension in DIMENSIONS:

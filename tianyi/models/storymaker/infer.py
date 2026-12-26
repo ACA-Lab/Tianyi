@@ -19,7 +19,7 @@ from tianyi.models.insightface_models import extract_pack
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda", face_files=None):
     torch.set_num_threads(8)
     base_config = Path(__file__).resolve().parent.parent / "photomaker_sdxl.json"
     base = download_files(**json.loads(base_config.read_text()))
@@ -29,7 +29,7 @@ def load_pipeline(config):
         base,
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).cuda()
+    ).to(device, dtype=torch.float16)
     sampling = config["sampling"]
     pipe.load_storymaker_adapter(
         encoder,
@@ -41,12 +41,12 @@ def load_pipeline(config):
 
     pack = config["face_model"]
     with TemporaryDirectory() as directory:
-        extract_pack(Path(directory), pack)
+        extract_pack(Path(directory), pack, filenames=face_files)
         detector = FaceAnalysis(
             name=pack,
             root=directory,
             providers=["CPUExecutionProvider"],
-            allowed_modules=["detection", "recognition"],
+            allowed_modules=None if face_files else ["detection", "recognition"],
         )
         detector.prepare(ctx_id=-1, det_size=(640, 640))
     return pipe, detector
@@ -64,7 +64,7 @@ def face_reference(detector, path):
 
 
 @torch.inference_mode()
-def generate(runtime, request, sampling):
+def generate(runtime, request, sampling, *, device="cuda"):
     pipe, detector = runtime
     image, face = face_reference(detector, request["image"])
     with Image.open(request["mask"]) as source:
@@ -74,7 +74,7 @@ def generate(runtime, request, sampling):
         mask_image=mask,
         face_info=face,
         prompt=request["prompt"],
-        generator=torch.Generator("cuda").manual_seed(request["seed"]),
+        generator=torch.Generator(device).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     output = Path(request["output"])

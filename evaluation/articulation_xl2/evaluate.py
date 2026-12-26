@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tianyi.models.make_it_animatable.infer import load_model, predict
+
 SEED = 923
 
 
@@ -52,18 +54,16 @@ def score_joints(pairs, joints, bones):
     }
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
 
     import numpy as np
 
-    from tianyi.models.make_it_animatable.infer import load_model, predict
-
     fixture = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     split = read_split(fixture)
-    model = load_model(SEED)
+    model = loader(SEED)
     rows, predictions = [], {}
     for index, sample in enumerate(fixture["samples"]):
         item = split[sample["index"]]

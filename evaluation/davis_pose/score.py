@@ -85,9 +85,13 @@ def main():
     detector = load_detector()
     cases = prepare_cases(detector, args.output_dir)
     generate(cases)
-    rows = [score_video(detector, case, args.output_dir) for case in cases]
+    score_cases(detector, cases, args.output_dir)
+
+
+def score_cases(detector, cases, output):
+    rows = [score_video(detector, case, output) for case in cases]
     score = sum(row["score"] for row in rows) / len(rows)
-    (args.output_dir / "metrics.json").write_text(
+    (output / "metrics.json").write_text(
         json.dumps(
             {"davis_primary_pose_similarity_proxy": score, "videos": rows}, indent=2
         )

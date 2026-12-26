@@ -1,6 +1,7 @@
 """Animate an image with the HunyuanVideo-I2V 720p sampler."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,7 @@ def main():
                     *config["arguments"],
                 ],
                 cwd=work,
+                env={**os.environ, "MODEL_BASE": str(models)},
                 check=True,
             )
             (clip,) = sample.glob("*.mp4")

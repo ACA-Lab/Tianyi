@@ -34,12 +34,12 @@ def references(cache):
         yield ref.name, target
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     output = args.output_dir / "reconstructions"
     output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(4)

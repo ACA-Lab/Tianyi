@@ -16,7 +16,7 @@ from PIL import Image
 FIXTURE = Path(__file__).with_name("fixture.json")
 
 
-def main():
+def main(device="cuda"):
     fixture = json.loads(FIXTURE.read_text())
     output = Path("/outputs")
     video = output / "buildings.mp4"
@@ -46,13 +46,13 @@ def main():
         variant="fp16",
     )
     pipeline.enable_attention_slicing()
-    pipeline.enable_model_cpu_offload()
+    pipeline.enable_model_cpu_offload(device=device)
 
     images = torch.from_numpy(np.stack(frames)).permute(0, 3, 1, 2)
-    generator = torch.Generator(device="cuda").manual_seed(fixture["seed"])
+    generator = torch.Generator(device=device).manual_seed(fixture["seed"])
     with torch.inference_mode():
         depth = pipeline(
-            images.to("cuda", dtype=torch.float16),
+            images.to(device, dtype=torch.float16),
             height=512,
             width=896,
             guidance_scale=1.0,

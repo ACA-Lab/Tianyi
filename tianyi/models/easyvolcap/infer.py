@@ -12,7 +12,9 @@ from huggingface_hub import hf_hub_download
 SOURCE = Path("/opt/tianyi/easyvolcap")
 
 
-def render(scene, output, source_count, target_index, ratio):
+def render(scene, output, source_count, target_index, ratio, *, render_command=None):
+    if render_command is None:
+        render_command = [str(Path(__file__).with_name("_render.py"))]
     weights = hf_hub_download(
         "dylanebert/EasyVolcap",
         "enerfi_dtu.npz",
@@ -29,7 +31,7 @@ def render(scene, output, source_count, target_index, ratio):
         subprocess.run(
             [
                 sys.executable,
-                str(Path(__file__).with_name("_render.py")),
+                *render_command,
                 "-t",
                 "test",
                 "-c",
@@ -61,7 +63,7 @@ def render(scene, output, source_count, target_index, ratio):
         shutil.copyfile(result / "render_arrays.npz", output / "render_arrays.npz")
 
 
-def main():
+def main(*, render_command=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--scene", type=Path, required=True, help="Prepared EasyVolcap scene"
@@ -79,6 +81,7 @@ def main():
         args.source_count,
         args.target_index,
         args.ratio,
+        render_command=render_command,
     )
 
 

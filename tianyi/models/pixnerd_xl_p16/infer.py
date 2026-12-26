@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download
 SOURCE = Path("/opt/tianyi/pixnerd")
 
 
-def main():
+def main(configure_prediction=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -44,6 +44,8 @@ def main():
         prediction["data"]["pred_dataset"]["init_args"] = {
             "manifest_path": str(manifest)
         }
+        if configure_prediction:
+            configure_prediction(prediction)
         settings = run / "predict.yaml"
         settings.write_text(yaml.safe_dump(prediction, sort_keys=False))
         subprocess.run(

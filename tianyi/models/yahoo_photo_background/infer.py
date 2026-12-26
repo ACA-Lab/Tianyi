@@ -10,7 +10,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.yahoo_photo_background.images import mask_path, prepare_image
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     pipe = DiffusionPipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
@@ -20,11 +20,11 @@ def load_pipeline(config):
         torch_dtype=torch.float32,
         use_safetensors=True,
     )
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     image = prepare_image(request["image"])
     with Image.open(mask_path(request)) as background:
         mask = background.convert("L")
@@ -33,7 +33,7 @@ def edit(pipe, request, sampling):
         image=image,
         mask_image=mask,
         control_image=mask,
-        generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+        generator=torch.Generator(generator_device).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     path = Path(request["output"])

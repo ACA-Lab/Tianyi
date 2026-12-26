@@ -39,13 +39,14 @@ def _load_adapter(pipe, snapshot, name=None):
     pipe.load_lora_weights(str(path.parent), weight_name=path.name, adapter_name=name)
 
 
-def load_lightning(config):
+def load_lightning(config, *, offload_device=None):
     pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
     name = config["adapter_name"]
     _load_adapter(pipe, config["lora"], name)
     _load_adapter(pipe, LIGHTNING, "lightning_v11")
     pipe.set_adapters([name, "lightning_v11"], adapter_weights=[1.0, 1.0])
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     return pipe
 
 
@@ -59,9 +60,10 @@ def edit_contained(pipe, request, sampling, *, size=None):
     sample_image(pipe, request, sampling, image, generator_device="cpu")
 
 
-def load_light_restoration(config):
+def load_light_restoration(config, *, offload_device=None):
     pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     name = config["adapter_name"]
     _load_adapter(pipe, config["lora"], name)
     pipe.set_adapters([name], adapter_weights=[1.0])
@@ -75,18 +77,29 @@ def load_single(
     pipeline_class=QwenImageEditPlusPipeline,
     cpu_threads=4,
     load_adapter=_load_adapter,
+    offload_device=None,
+    device=None,
 ):
     pipe = _load_base(pipeline_class, base, cpu_threads)
     name = config.get("adapter_name")
     load_adapter(pipe, config["lora"], name)
     if "adapter_weight" in config:
         pipe.set_adapters([name], adapter_weights=[config["adapter_weight"]])
-    pipe.enable_sequential_cpu_offload()
+    if device is not None:
+        return pipe.to(device)
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     return pipe
 
 
-def load_original(config):
-    return load_single(config, base=EDIT, pipeline_class=QwenImageEditPipeline)
+def load_original(config, *, offload_device=None, device=None):
+    return load_single(
+        config,
+        base=EDIT,
+        pipeline_class=QwenImageEditPipeline,
+        offload_device=offload_device,
+        device=device,
+    )
 
 
 def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None, image_list=False):

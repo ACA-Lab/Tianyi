@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from tianyi.models.diffusion_lora import load_pipeline
-from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.models.text_to_image import run_cli
 
 
 def group_norm(layer, eps, x):
@@ -37,13 +37,8 @@ def load(config):
             layer.forward = partial(group_norm, layer, eps)
         elif isinstance(layer, torch.nn.Conv2d) and layer.bias is not None:
             layer.forward = partial(convolution, layer)
-    return pipe, config["prompt_suffix"]
-
-
-def generate(model, prompt, **sampling):
-    pipe, suffix = model
-    return generate_image(pipe, prompt + suffix, **sampling)
+    return pipe
 
 
 if __name__ == "__main__":
-    run_cli(load, Path(__file__).with_name("config.json"), __doc__, generate=generate)
+    run_cli(load, Path(__file__).with_name("config.json"), __doc__)

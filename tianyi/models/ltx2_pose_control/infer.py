@@ -22,7 +22,7 @@ def guide_batch(directory, count, size):
     return np.stack(batch)
 
 
-def main(*, server_args=None):
+def main(*, server_args=None, prepare_server=None, server_module=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--guide-dir", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
@@ -42,9 +42,11 @@ def main(*, server_args=None):
         work = Path(temp)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
         np.save(work / "input" / "guide.npy", guides)
+        if prepare_server:
+            prepare_server(work, config)
         if server_args is None:
             server_args = config["server_args"]
-        with comfy_server(work, server_args) as server:
+        with comfy_server(work, server_args, server_module=server_module) as server:
             save_output(server, work, graph, args.output)
 
 

@@ -16,8 +16,10 @@ def generate(pipe, prompt, *, seed, negative_prompt, clip_skip, **sampling):
     return pipe(**inputs, **sampling).images[0]
 
 
-def main():
-    load = partial(load_pipeline, scheduler_class=DPMSolverMultistepScheduler)
+def main(device="cuda:0"):
+    load = partial(
+        load_pipeline, scheduler_class=DPMSolverMultistepScheduler, device=device
+    )
     run_cli(load, Path(__file__).with_name("config.json"), __doc__, generate=generate)
 
 

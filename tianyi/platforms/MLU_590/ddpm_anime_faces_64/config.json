@@ -1,0 +1,10 @@
+{
+  "evaluation": {
+    "reference": "few_shot_anime_faces",
+    "reference_size": 64,
+    "reference_count": 120,
+    "generated_count": 100,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}

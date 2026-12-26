@@ -12,7 +12,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     controlnet = ControlNetModel.from_pretrained(
         **config["controlnet"], torch_dtype=torch.float16, variant="fp16"
     )
@@ -20,7 +20,8 @@ def load_pipeline(config):
     pipe = StableDiffusionXLControlNetPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.float16
     )
-    pipe.enable_model_cpu_offload()
+    offload_args = {"device": offload_device} if offload_device is not None else {}
+    pipe.enable_model_cpu_offload(**offload_args)
     return pipe
 
 

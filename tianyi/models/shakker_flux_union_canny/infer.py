@@ -39,12 +39,16 @@ def offload_mode(request):
     return request.get("offload", "model")
 
 
-def main():
+def main(*, offload_device=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
     for mode, batch in groupby(sorted(requests, key=offload_mode), key=offload_mode):
-        pipe = load_pipeline(load_controlnet(config["controlnet"]), offload=mode)
+        pipe = load_pipeline(
+            load_controlnet(config["controlnet"]),
+            offload=mode,
+            offload_device=offload_device,
+        )
         for request in batch:
             generate(pipe, request, config["sampling"])
         pipe.remove_all_hooks()

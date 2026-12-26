@@ -13,7 +13,7 @@ from tsr.system import TSR
 from tsr.utils import resize_foreground
 
 
-def load_model():
+def load_model(device="cuda:0"):
     settings = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**settings["checkpoint"])
     image_encoder = snapshot_download(**settings["image_encoder"])
@@ -24,7 +24,7 @@ def load_model():
         image_encoder=image_encoder,
     )
     model.renderer.set_chunk_size(8192)
-    return model.to("cuda:0").eval()
+    return model.to(device).eval()
 
 
 def foreground_on_gray(image):
@@ -40,14 +40,15 @@ def export_mesh(model, image, output, seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    scene = model([image], device="cuda:0")
+    device = next(model.parameters()).device
+    torch.get_device_module(device).manual_seed_all(seed)
+    scene = model([image], device=device)
     mesh = model.extract_mesh(scene, True, resolution=128)[0]
     output.parent.mkdir(parents=True, exist_ok=True)
     mesh.export(str(output))
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -59,7 +60,7 @@ def main():
             if source.mode == "RGBA"
             else source.convert("RGB")
         )
-    export_mesh(load_model(), image, args.output, args.seed)
+    export_mesh(load_model(device), image, args.output, args.seed)
 
 
 if __name__ == "__main__":

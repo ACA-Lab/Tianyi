@@ -1,0 +1,184 @@
+--- a/opensora/acceleration/checkpoint.py
++++ b/opensora/acceleration/checkpoint.py
+@@ -7 +6,0 @@
+-from colossalai.utils import get_current_device
+@@ -50 +49 @@
+-        x.data = x.data.to(get_current_device(), non_blocking=True)
++        x.data = x.data.to("mlu:0", non_blocking=True)
+--- a/opensora/datasets/dataloader.py
++++ b/opensora/datasets/dataloader.py
+@@ -29 +28,0 @@
+-from opensora.utils.train import setup_device
+@@ -33 +32 @@
+-from .sampler import DistributedSampler, VariableVideoBatchSampler
++from torch.utils.data import DistributedSampler
+@@ -249,0 +249,2 @@
++        from .sampler import VariableVideoBatchSampler
++
+@@ -370,0 +372,2 @@
++    from opensora.utils.train import setup_device
++
+--- a/opensora/models/__init__.py
++++ b/opensora/models/__init__.py
+@@ -1 +0,0 @@
+-from .dc_ae import *
+--- a/opensora/models/mmdit/layers.py
++++ b/opensora/models/mmdit/layers.py
+@@ -25 +24,0 @@
+-from liger_kernel.ops.rms_norm import LigerRMSNormFunction
+@@ -68 +66,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -114,12 +111,0 @@
+-class FusedRMSNorm(RMSNorm):
+-    def forward(self, x: Tensor):
+-        return LigerRMSNormFunction.apply(
+-            x,
+-            self.scale,
+-            1e-6,
+-            0.0,
+-            "llama",
+-            False,
+-        )
+-
+-
+@@ -129,2 +115,2 @@
+-        self.query_norm = FusedRMSNorm(dim)
+-        self.key_norm = FusedRMSNorm(dim)
++        self.query_norm = RMSNorm(dim)
++        self.key_norm = RMSNorm(dim)
+--- a/opensora/models/mmdit/math.py
++++ b/opensora/models/mmdit/math.py
+@@ -4 +4 @@
+-from liger_kernel.ops.rope import LigerRopeFunction
++from tianyi.platforms.MLU_590.opensora_v2.infer import rotate
+@@ -7,14 +6,0 @@
+-
+-try:
+-    from flash_attn_interface import flash_attn_func as flash_attn_func_v3
+-
+-    SUPPORT_FA3 = True
+-except:
+-    SUPPORT_FA3 = False
+-
+-
+-def flash_attn_func(q: Tensor, k: Tensor, v: Tensor) -> Tensor:
+-    if SUPPORT_FA3:
+-        return flash_attn_func_v3(q, k, v)[0]
+-    return flash_attn_func_v2(q, k, v)
+-
+@@ -27 +13 @@
+-        q, k = LigerRopeFunction.apply(q, k, cos, sin)
++        q, k = rotate(q, cos, sin), rotate(k, cos, sin)
+@@ -33 +19 @@
+-    x = flash_attn_func(q, k, v)
++    x = flash_attn_func_v2(q, k, v)
+@@ -52 +38,4 @@
+-    scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
++    # FLUX forms its rotation matrix in FP64 before narrowing to FP32.
++    device = pos.device
++    pos = pos.cpu()
++    scale = torch.arange(0, dim, 2, dtype=torch.float64) / dim
+@@ -57 +46 @@
+-    return out.float()
++    return out.float().to(device)
+--- a/opensora/models/text/conditioner.py
++++ b/opensora/models/text/conditioner.py
+@@ -1 +0,0 @@
+-from colossalai.shardformer import ShardConfig, ShardFormer
+@@ -5 +3,0 @@
+-from opensora.acceleration.shardformer.policy.t5_encoder import T5EncoderPolicy
+@@ -56,0 +55,2 @@
++    from colossalai.shardformer import ShardConfig, ShardFormer
++    from opensora.acceleration.shardformer.policy.t5_encoder import T5EncoderPolicy
+--- a/opensora/models/vae/__init__.py
++++ b/opensora/models/vae/__init__.py
+@@ -2 +1,0 @@
+-from .discriminator import N_LAYER_DISCRIMINATOR_3D
+--- a/opensora/models/vae/utils.py
++++ b/opensora/models/vae/utils.py
+@@ -193 +192,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -253 +251,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+--- a/opensora/utils/ckpt.py
++++ b/opensora/utils/ckpt.py
+@@ -0,0 +1,2 @@
++from __future__ import annotations
++
+@@ -13,3 +14,0 @@
+-from colossalai.booster import Booster
+-from colossalai.checkpoint_io import GeneralCheckpointIO
+-from colossalai.zero.low_level import LowLevelZeroOptimizer
+@@ -130 +129,2 @@
+-        print_load_warning(missing, unexpected)
++        if missing or unexpected:
++            raise ValueError((path, missing, unexpected))
+--- a/opensora/utils/misc.py
++++ b/opensora/utils/misc.py
+@@ -0,0 +1,2 @@
++from __future__ import annotations
++
+@@ -12 +14 @@
+-from colossalai.cluster.dist_coordinator import DistCoordinator
++
+@@ -54 +56 @@
+-    log_message(text + ": %.1f GB", torch.cuda.memory_allocated() / GIGABYTE)
++    log_message(text + ": %.1f GB", torch.mlu.memory_allocated() / GIGABYTE)
+@@ -64,3 +66,3 @@
+-    torch.cuda.synchronize()
+-    max_memory_allocated = torch.cuda.max_memory_allocated()
+-    max_memory_reserved = torch.cuda.max_memory_reserved()
++    torch.mlu.synchronize()
++    max_memory_allocated = torch.mlu.max_memory_allocated()
++    max_memory_reserved = torch.mlu.max_memory_reserved()
+@@ -274 +276 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -283 +285 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+--- a/opensora/utils/sampling.py
++++ b/opensora/utils/sampling.py
+@@ -10 +9,0 @@
+-from peft import PeftModel
+@@ -543,0 +543,2 @@
++        from peft import PeftModel
++
+@@ -712 +713 @@
+-        if opt.num_frames > 1 and next(model.parameters()).device.type == "cuda":
++        if opt.num_frames > 1 and next(model.parameters()).device.type == "mlu":
+@@ -714 +715 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/scripts/diffusion/inference.py
++++ b/scripts/diffusion/inference.py
+@@ -11 +11,3 @@
+-from colossalai.utils import set_seed
++from tianyi.platforms.MLU_590.opensora_v2.infer import initialize, prepare_runtime, set_seed
++
++prepare_runtime()
+@@ -17,5 +18,0 @@
+-from opensora.utils.cai import (
+-    get_booster,
+-    get_is_saving_process,
+-    init_inference_environment,
+-)
+@@ -53 +50 @@
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    device = "mlu:0"
+@@ -60 +57 @@
+-    init_inference_environment()
++    initialize()
+@@ -63,3 +60 @@
+-    is_saving_process = get_is_saving_process(cfg)
+-    booster = get_booster(cfg)
+-    booster_ae = get_booster(cfg, ae=True)
++    is_saving_process = True
+@@ -131,7 +125,0 @@
+-
+-    if booster:
+-        model, _, _, _, _ = booster.boost(model=model)
+-        model = model.unwrap()
+-    if booster_ae:
+-        model_ae, _, _, _, _ = booster_ae.boost(model=model_ae)
+-        model_ae = model_ae.unwrap()

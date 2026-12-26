@@ -4,7 +4,6 @@
   "component_layout": "flat",
   "num_inference_steps": 1000,
   "batch_size": 1,
-  "generator_device": "cuda",
   "evaluation": {
     "profile": "a100-cu124-py310",
     "reference": "commons_aurora",

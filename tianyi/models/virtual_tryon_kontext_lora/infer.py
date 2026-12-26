@@ -22,7 +22,12 @@ def edit(model, request, sampling):
     pipe, prefix = model
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    request = {**request, "prompt": prefix + request["prompt"]}
+    prompt = request["prompt"]
+    if not prompt:
+        prompt = prefix.rstrip()
+    elif prompt != prefix.rstrip():
+        prompt = prefix + prompt
+    request = {**request, "prompt": prompt}
     sampling = {**sampling, "width": image.width, "height": image.height}
     sample_image(pipe, request, sampling, image, generator_device="cpu")
 

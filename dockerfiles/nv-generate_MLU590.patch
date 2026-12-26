@@ -1,0 +1,134 @@
+--- a/scripts/diff_model_infer.py
++++ b/scripts/diff_model_infer.py
+@@ -15,6 +15,7 @@
+ import logging
+ import os
+ import random
++from contextlib import contextmanager
+ from datetime import datetime
+ 
+ import nibabel as nib
+@@ -31,6 +32,28 @@
+ from .utils import define_instance, dynamic_infer
+ 
+ 
++@contextmanager
++def maisi_attention_device(args):
++    unet = args.diffusion_unet_def
++    cuda_available = torch.cuda.is_available
++    if (
++        unet["_target_"]
++        != "monai.apps.generation.maisi.networks.diffusion_model_unet_maisi.DiffusionModelUNetMaisi"
++        or not unet.get("use_flash_attention")
++        or cuda_available()
++        or not torch.mlu.is_available()
++    ):
++        yield
++        return
++
++    # MONAI 1.5 checks CUDA availability while constructing the SDPA blocks.
++    torch.cuda.is_available = torch.mlu.is_available
++    try:
++        yield
++    finally:
++        torch.cuda.is_available = cuda_available
++
++
+ def set_random_seed(seed: int) -> int:
+     """
+     Set random seed for reproducibility.
+@@ -43,6 +66,9 @@
+     """
+     random_seed = random.randint(0, 99999) if seed is None else seed
+     set_determinism(random_seed)
++    torch.mlu.manual_seed_all(random_seed)
++    torch.backends.cnnl.deterministic = True
++    torch.backends.cnnl.benchmark = False
+     return random_seed
+ 
+ 
+@@ -59,13 +85,15 @@
+         tuple: Loaded autoencoder, UNet model, and scale factor.
+     """
+     autoencoder = define_instance(args, "autoencoder_def").to(device)
+-    checkpoint_autoencoder = torch.load(args.trained_autoencoder_path)
++    checkpoint_autoencoder = torch.load(args.trained_autoencoder_path, map_location=device)
+     if "unet_state_dict" in checkpoint_autoencoder.keys():
+         checkpoint_autoencoder = checkpoint_autoencoder["unet_state_dict"]
+     autoencoder.load_state_dict(checkpoint_autoencoder)
+     logger.info(f"checkpoints {args.trained_autoencoder_path} loaded.")
+ 
+-    unet = define_instance(args, "diffusion_unet_def").to(device)
++    with maisi_attention_device(args):
++        unet = define_instance(args, "diffusion_unet_def")
++    unet = unet.to(device)
+     checkpoint = torch.load(f"{args.model_dir}/{args.model_filename}", map_location=device, weights_only=False)
+     unet.load_state_dict(checkpoint["unet_state_dict"], strict=False)
+     logger.info(f"checkpoints {args.model_dir}/{args.model_filename} loaded.")
+@@ -169,7 +197,7 @@
+         total=min(len(all_timesteps), len(all_next_timesteps)),
+     )
+     cfg_guidance_scale = args.cfg_guidance_scale
+-    with torch.amp.autocast("cuda", enabled=True):
++    with torch.amp.autocast("mlu", enabled=True):
+         for t, next_t in progress_bar:
+             # Create a dictionary to store the inputs
+             unet_inputs = {
+--- a/scripts/diff_model_setting.py
++++ b/scripts/diff_model_setting.py
+@@ -83,15 +83,15 @@
+     Returns:
+         tuple: local_rank, world_size, and device.
+     """
+-    if torch.cuda.is_available() and num_gpus > 1:
+-        dist.init_process_group(backend="nccl", init_method="env://")
++    if torch.mlu.is_available() and num_gpus > 1:
++        dist.init_process_group(backend="cncl", init_method="env://")
+         local_rank = dist.get_rank()
+         world_size = dist.get_world_size()
+     else:
+         local_rank = 0
+         world_size = 1
+-    device = torch.device("cuda", local_rank)
+-    torch.cuda.set_device(device)
++    device = torch.device("mlu", local_rank)
++    torch.mlu.set_device(device)
+     return local_rank, world_size, device
+ 
+ 
+--- a/scripts/sample.py
++++ b/scripts/sample.py
+@@ -283,7 +283,7 @@
+                     combine_label_or = augmentation(combine_label_or, self.output_size, self.random_seed)
+             end_time = time.time()
+             logging.info(f"---- Mask preparation time: {end_time - start_time} seconds ----")
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             # start generation
+             synthetic_images, synthetic_labels = self.sample_one_pair(
+                 combine_label_or,
+--- a/radimagenet/radimagenet_models/models/resnet.py
++++ b/radimagenet/radimagenet_models/models/resnet.py
+@@ -3,7 +3,6 @@
+ import os
+ from typing import Optional
+ 
+-import gdown
+ import torch
+ import torch.nn as nn
+ from torch import Tensor
+@@ -143,12 +142,8 @@
+     filename = file_name
+     cached_file = os.path.join(model_dir, filename)
+     if not os.path.exists(cached_file):
+-        gdown.download(
+-            url="https://drive.google.com/uc?export=download&id=1VOWHgOq0rm7OkE_JxlWXhMAH4CvcXUHT",
+-            output=cached_file,
+-            quiet=not progress,
+-        )
++        raise FileNotFoundError(cached_file)
+ 
+     model = ResNet50()
+-    model.load_state_dict(torch.load(cached_file))
++    model.load_state_dict(torch.load(cached_file, map_location="cpu"))
+     return model

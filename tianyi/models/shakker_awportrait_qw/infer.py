@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     base = snapshot_download(**config["base"])
     pipe = QwenImagePipeline.from_pretrained(
@@ -20,7 +20,11 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="indexed"
     )
     pipe.set_adapters(["indexed"], adapter_weights=[1.0])
-    pipe.enable_sequential_cpu_offload()
+    if device is None:
+        pipe.enable_sequential_cpu_offload()
+    else:
+        for module in (pipe.vae, pipe.text_encoder, pipe.transformer):
+            module.to(device)
     return pipe
 
 

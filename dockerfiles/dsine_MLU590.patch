@@ -1,0 +1,8 @@
+--- a/models/dsine/v02.py
++++ b/models/dsine/v02.py
+@@ -38 +38 @@
+-        self.encoder = Encoder(B=B, pretrained=True)
++        self.encoder = Encoder(B=B, pretrained=False)
+@@ -53 +53 @@
+-        self.pixel_coords = get_pixel_coords(h=2000, w=2000).to(0)
++        self.pixel_coords = get_pixel_coords(h=2000, w=2000).to("mlu:0")

@@ -16,9 +16,6 @@ import numpy as np
 import torch
 from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
-from torchmetrics.image import PeakSignalNoiseRatio, StructuralSimilarityIndexMeasure
-from torchmetrics.multimodal import CLIPScore
-from torchmetrics.regression import MeanSquaredError
 
 from evaluation.zip_members import file_hash
 from tianyi.models.lucy_edit_dev.infer import CONFIG, edit_video, load_pipeline
@@ -51,8 +48,8 @@ def load_samples():
         yield {**row, **fixture, "index": index}
 
 
-def generate(samples, predictions):
-    pipeline = load_pipeline()
+def generate(samples, predictions, device="cuda"):
+    pipeline = load_pipeline(device)
     with ZipFile(dataset_file("videos.zip")) as videos, TemporaryDirectory() as tmp:
         source = Path(tmp) / "source.mp4"
         for sample in samples:
@@ -73,7 +70,7 @@ def generate(samples, predictions):
             )
     del pipeline
     gc.collect()
-    torch.cuda.empty_cache()
+    torch.get_device_module(torch.device(device)).empty_cache()
 
 
 def frame_pairs(prediction, name, images, masks, source_members):
@@ -132,7 +129,9 @@ def score_video(frames, prompt, metrics, device):
             scores[METRICS[1]].append(
                 mse(source.contiguous(), target.contiguous()).item()
             )
-            scores[METRICS[2]].append(ssim(source[None], target[None]).item())
+            scores[METRICS[2]].append(
+                ssim(source[None].to(ssim.device), target[None].to(ssim.device)).item()
+            )
     return {
         metric: mean(valid)
         if (valid := [value for value in values if not math.isnan(value)])
@@ -142,18 +141,22 @@ def score_video(frames, prompt, metrics, device):
 
 
 @torch.inference_mode()
-def evaluate(samples, predictions, output, device):
+def evaluate(samples, predictions, output, device, *, ssim_device=None):
+    from torchmetrics.image import (
+        PeakSignalNoiseRatio,
+        StructuralSimilarityIndexMeasure,
+    )
+    from torchmetrics.multimodal import CLIPScore
+    from torchmetrics.regression import MeanSquaredError
+
     clip_dir = snapshot_download(
         **FIXTURE["clip"], ignore_patterns=["*.h5", "*.msgpack", "*.ot"]
     )
-    metrics = tuple(
-        metric.to(device)
-        for metric in (
-            PeakSignalNoiseRatio(data_range=1.0),
-            MeanSquaredError(),
-            StructuralSimilarityIndexMeasure(data_range=1.0),
-            CLIPScore(clip_dir),
-        )
+    metrics = (
+        PeakSignalNoiseRatio(data_range=1.0).to(device),
+        MeanSquaredError().to(device),
+        StructuralSimilarityIndexMeasure(data_range=1.0).to(ssim_device or device),
+        CLIPScore(clip_dir).to(device),
     )
     records = []
     with (

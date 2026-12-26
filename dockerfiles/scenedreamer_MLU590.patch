@@ -1,0 +1,144 @@
+--- a/gridencoder/grid.py
++++ b/gridencoder/grid.py
+@@ -5,3 +4,0 @@
+-from torch.autograd import Function
+-from torch.autograd.function import once_differentiable
+-from torch.cuda.amp import custom_bwd, custom_fwd
+@@ -9,4 +6 @@
+-try:
+-    import _gridencoder as _backend
+-except ImportError:
+-    from .backend import _backend
++from tianyi.platforms.MLU_590.scenedreamer.kernels import grid_encode
+@@ -18,74 +11,0 @@
+-
+-class _grid_encode(Function):
+-    @staticmethod
+-    @custom_fwd
+-    def forward(ctx, inputs, embeddings, offsets, per_level_scale, base_resolution, calc_grad_inputs=False, gridtype=0, align_corners=False):
+-        # inputs: [B, D], float in [0, 1]
+-        # embeddings: [sO, C], float
+-        # offsets: [L + 1], int
+-        # RETURN: [B, F], float
+-
+-        inputs = inputs.contiguous()
+-
+-        B, D = inputs.shape # batch size, coord dim
+-        L = offsets.shape[0] - 1 # level
+-        C = embeddings.shape[1] # embedding dim for each level
+-        S = np.log2(per_level_scale) # resolution multiplier at each level, apply log2 for later CUDA exp2f
+-        H = base_resolution # base resolution
+-
+-        # manually handle autocast (only use half precision embeddings, inputs must be float for enough precision)
+-        # if C % 2 != 0, force float, since half for atomicAdd is very slow.
+-        if torch.is_autocast_enabled() and C % 2 == 0:
+-            embeddings = embeddings.to(torch.half)
+-
+-        # L first, optimize cache for cuda kernel, but needs an extra permute later
+-        outputs = torch.empty(L, B, C, device=inputs.device, dtype=embeddings.dtype)
+-
+-        if calc_grad_inputs:
+-            dy_dx = torch.empty(B, L * D * C, device=inputs.device, dtype=embeddings.dtype)
+-        else:
+-            dy_dx = torch.empty(1, device=inputs.device, dtype=embeddings.dtype) # placeholder... TODO: a better way?
+-
+-        _backend.grid_encode_forward(inputs, embeddings, offsets, outputs, B, D, C, L, S, H, calc_grad_inputs, dy_dx, gridtype, align_corners)
+-
+-        # permute back to [B, L * C]
+-        outputs = outputs.permute(1, 0, 2).reshape(B, L * C)
+-
+-        ctx.save_for_backward(inputs, embeddings, offsets, dy_dx)
+-        ctx.dims = [B, D, C, L, S, H, gridtype]
+-        ctx.calc_grad_inputs = calc_grad_inputs
+-        ctx.align_corners = align_corners
+-
+-        return outputs
+-
+-    @staticmethod
+-    #@once_differentiable
+-    @custom_bwd
+-    def backward(ctx, grad):
+-
+-        inputs, embeddings, offsets, dy_dx = ctx.saved_tensors
+-        B, D, C, L, S, H, gridtype = ctx.dims
+-        calc_grad_inputs = ctx.calc_grad_inputs
+-        align_corners = ctx.align_corners
+-
+-        # grad: [B, L * C] --> [L, B, C]
+-        grad = grad.view(B, L, C).permute(1, 0, 2).contiguous()
+-
+-        grad_embeddings = torch.zeros_like(embeddings)
+-
+-        if calc_grad_inputs:
+-            grad_inputs = torch.zeros_like(inputs, dtype=embeddings.dtype)
+-        else:
+-            grad_inputs = torch.zeros(1, device=inputs.device, dtype=embeddings.dtype)
+-
+-        _backend.grid_encode_backward(grad, inputs, embeddings, offsets, grad_embeddings, B, D, C, L, S, H, calc_grad_inputs, dy_dx, grad_inputs, gridtype, align_corners)
+-
+-        if calc_grad_inputs:
+-            grad_inputs = grad_inputs.to(inputs.dtype)
+-            return grad_inputs, grad_embeddings, None, None, None, None, None, None
+-        else:
+-            return None, grad_embeddings, None, None, None, None, None, None
+-
+-
+-grid_encode = _grid_encode.apply
+-
+--- a/imaginaire/config.py
++++ b/imaginaire/config.py
+@@ -7,0 +8 @@
++import collections.abc
+--- a/imaginaire/generators/scenedreamer.py
++++ b/imaginaire/generators/scenedreamer.py
+@@ -235 +235 @@
+-        device = torch.device('cuda')
++        device = torch.device('mlu')
+@@ -435 +435 @@
+-        device = torch.device('cuda')
++        device = torch.device('mlu')
+@@ -528 +528 @@
+-        device = torch.device('cuda')
++        device = torch.device('mlu')
+@@ -685 +685 @@
+-        device = torch.device('cuda')
++        device = torch.device('mlu')
+--- a/imaginaire/model_utils/gancraft/voxlib/__init__.py
++++ b/imaginaire/model_utils/gancraft/voxlib/__init__.py
+@@ -5,3 +5,4 @@
+-from .positional_encoding import positional_encoding
+-from .sp_trilinear import sparse_trilinear_interp_worldcoord
+-from voxlib import ray_voxel_intersection_perspective
++from tianyi.platforms.MLU_590.scenedreamer.kernels import (
++    positional_encoding,
++    ray_voxel_intersection_perspective,
++)
+--- a/imaginaire/third_party/bias_act/bias_act.py
++++ b/imaginaire/third_party/bias_act/bias_act.py
+@@ -8 +7,0 @@
+-import bias_act_cuda
+--- a/imaginaire/third_party/upfirdn2d/upfirdn2d.py
++++ b/imaginaire/third_party/upfirdn2d/upfirdn2d.py
+@@ -17 +16,0 @@
+-import upfirdn2d_cuda
+--- a/imaginaire/utils/logging.py
++++ b/imaginaire/utils/logging.py
+@@ -10 +9,0 @@
+-from imaginaire.utils.meters import set_summary_writer
+@@ -50,0 +50 @@
++    from imaginaire.utils.meters import set_summary_writer
+--- a/imaginaire/utils/trainer.py
++++ b/imaginaire/utils/trainer.py
+@@ -33,2 +33,2 @@
+-    torch.cuda.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed(seed)
++    torch.mlu.manual_seed_all(seed)
+@@ -96 +96 @@
+-        net_G = net_G.to('cuda')
++        net_G = net_G.to('mlu')
+@@ -116,2 +116,2 @@
+-        net_G = net_G.to('cuda')
+-        net_D = net_D.to('cuda')
++        net_G = net_G.to('mlu')
++        net_D = net_D.to('mlu')

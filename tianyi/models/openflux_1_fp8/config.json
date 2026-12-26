@@ -19,10 +19,11 @@
       "folder": "text_encoders"
     },
     {
-      "repo_id": "black-forest-labs/FLUX.1-dev",
-      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "repo_id": "AI-ModelScope/FLUX.1-dev",
+      "modelscope_revision": "a23b462e3c4e0923fa80e4a077d0f60c42825316",
       "filename": "ae.safetensors",
-      "folder": "vae"
+      "folder": "vae",
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
     }
   ],
   "server_args": [

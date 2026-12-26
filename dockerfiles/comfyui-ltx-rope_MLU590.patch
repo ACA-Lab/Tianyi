@@ -1,0 +1,29 @@
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -4,4 +4,5 @@
+ import logging
+ import math
++import os
+ from typing import Dict, Optional, Tuple
+
+@@ -654,5 +655,8 @@
+     n_elem = 2 * positional_embedding_max_pos_count
+
+-    indices = theta ** (
++    base = theta
++    if os.environ.get("TIANYI_MLU_LTX_ROPE") == "1" and device is not None and torch.device(device).type == "mlu":
++        base = torch.tensor(theta, device=device, dtype=torch.float32)
++    indices = base ** (
+         torch.linspace(
+             math.log(start, theta),
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -553,5 +553,7 @@
+             if flux2_qwen:
+                 base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
+-            if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1":
++            if exponent.device.type == "mlu" and (
++                os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1" or os.environ.get("TIANYI_MLU_LTX_ROPE") == "1"
++            ):
+                 base = torch.as_tensor(t, dtype=exponent.dtype, device=exponent.device)
+             inv_freq = 1.0 / (base ** exponent)

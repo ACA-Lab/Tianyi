@@ -31,24 +31,27 @@ def download_model(spec, *, work):
     return base
 
 
-def prepare_depths(requests, directory, source):
-    estimate = MidasDepth(source)
+def prepare_depths(requests, directory, estimate):
     for index, request in enumerate(requests):
         with Image.open(request["image"]) as image:
             estimate(image.convert("RGB")).save(directory / f"depth_{index:04d}.png")
 
 
-def main():
-    requests = image_requests(__doc__)
+def run(description, *, depth_factory, empty_cache, server_module=None):
+    requests = image_requests(description)
     model_dir = Path(__file__).resolve().parent
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory() as temp:
         work = Path(temp)
         prepare_workspace(work, config["models"], partial(download_model, work=work))
-        prepare_depths(requests, work / "input", config["depth_estimator"])
-        torch.cuda.empty_cache()
-        with comfy_server(work, config["server_args"]) as server:
+        prepare_depths(
+            requests, work / "input", depth_factory(config["depth_estimator"])
+        )
+        empty_cache()
+        with comfy_server(
+            work, config["server_args"], server_module=server_module
+        ) as server:
             for index, request in enumerate(requests):
                 graph["3"]["inputs"]["text"] = request["prompt"]
                 graph["11"]["inputs"]["image"] = f"depth_{index:04d}.png"
@@ -58,4 +61,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run(
+        __doc__,
+        depth_factory=partial(MidasDepth, attn_implementation="eager"),
+        empty_cache=torch.cuda.empty_cache,
+    )

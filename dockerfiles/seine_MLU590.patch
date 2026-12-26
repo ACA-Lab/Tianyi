@@ -1,0 +1,16 @@
+--- a/sample_scripts/with_mask_sample.py
++++ b/sample_scripts/with_mask_sample.py
+@@ -176 +176 @@
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    device = "mlu"
+--- a/models/clip.py
++++ b/models/clip.py
+@@ -35 +35 @@
+-    def __init__(self, path, device="cuda", max_length=77):
++    def __init__(self, path, device="mlu", max_length=77):
+--- a/deps/diffusers/utils/dynamic_modules_utils.py
++++ b/deps/diffusers/utils/dynamic_modules_utils.py
+@@ -29 +29,2 @@
+-from huggingface_hub import HfFolder, cached_download, hf_hub_download, model_info
++from huggingface_hub import HfFolder, hf_hub_download, model_info
++from huggingface_hub import hf_hub_download as cached_download

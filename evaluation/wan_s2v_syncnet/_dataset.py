@@ -15,7 +15,12 @@ FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
 def prepare(
-    output, fixtures=FIXTURES, *, initial_noise_dir=None, synthetic_portrait=False
+    output,
+    fixtures=FIXTURES,
+    *,
+    ffmpeg="ffmpeg",
+    initial_noise_dir=None,
+    synthetic_portrait=False,
 ):
     fixture = json.loads(fixtures.read_text())
     cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
@@ -52,7 +57,7 @@ def prepare(
             audio = inputs / f"speech-{position:02d}.wav"
             subprocess.run(
                 [
-                    "ffmpeg",
+                    ffmpeg,
                     "-v",
                     "error",
                     "-y",
@@ -95,6 +100,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
     parser.add_argument("--initial-noise-dir", type=Path)
     parser.add_argument("--synthetic-portrait", action="store_true")
@@ -102,6 +108,7 @@ if __name__ == "__main__":
     prepare(
         Path("/outputs"),
         args.fixtures,
+        ffmpeg=args.ffmpeg,
         initial_noise_dir=args.initial_noise_dir,
         synthetic_portrait=args.synthetic_portrait,
     )

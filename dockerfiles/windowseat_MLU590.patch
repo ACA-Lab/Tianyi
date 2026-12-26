@@ -1,0 +1,10 @@
+--- a/windowseat_inference.py
++++ b/windowseat_inference.py
+@@ -213 +213 @@
+-    with torch.amp.autocast("cuda", dtype=torch.bfloat16):
++    with torch.amp.autocast("mlu", dtype=torch.bfloat16):
+--- a/windowseat_reproducibility.py
++++ b/windowseat_reproducibility.py
+@@ -391 +391 @@
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = torch.device("mlu")

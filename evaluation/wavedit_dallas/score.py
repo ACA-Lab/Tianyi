@@ -16,13 +16,13 @@ DIMENSIONS = (182, 218, 182)
 
 
 @torch.inference_mode()
-def features(model, paths):
+def features(model, paths, device="cuda"):
     vectors = []
     for path in paths:
         data = nib.load(path).get_fdata(dtype=np.float32)
         if data.shape != DIMENSIONS or not np.isfinite(data).all():
             raise ValueError(f"Unexpected MRI geometry or values in {path}")
-        x = torch.from_numpy(data.copy())[None, None].cuda()
+        x = torch.from_numpy(data.copy())[None, None].to(device)
         x = F.interpolate(
             x, size=(128, 128, 128), mode="trilinear", align_corners=False
         )
@@ -34,10 +34,9 @@ def features(model, paths):
     return np.stack(vectors)
 
 
-def main():
+def score(output, device="cuda"):
     torch.set_num_threads(4)
     torch.manual_seed(42)
-    torch.backends.cudnn.benchmark = False
     checkpoint = hf_hub_download(
         "TencentMedicalNet/MedicalNet-Resnet50",
         "resnet_50_23dataset.pth",
@@ -61,9 +60,8 @@ def main():
     missing, unexpected = model.load_state_dict(state, strict=False)
     if unexpected or any(not key.startswith("conv_seg.") for key in missing):
         raise ValueError("MedicalNet checkpoint does not cover the scored backbone")
-    model = model.cuda().eval()
+    model = model.to(device).eval()
 
-    output = Path("/outputs")
     generated = [
         output
         / "generated"
@@ -75,7 +73,7 @@ def main():
         output / "reference" / f"{row['participant']}_mni_normalized.nii.gz"
         for row in subjects
     ]
-    x, y = features(model, generated), features(model, reference)
+    x, y = features(model, generated, device), features(model, reference, device)
     np.savez_compressed(output / "features.npz", generated=x, reference=y)
     metrics = {
         "fid": frechet(x, y),
@@ -87,4 +85,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    torch.backends.cudnn.benchmark = False
+    score(Path("/outputs"))

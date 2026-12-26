@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Ghibli-Flux-Cartoon-LoRA",
+    "revision": "0c85dfc42654cc2af03d25b2ae9a9cdeef4b9f96",
+    "filename": "Ghibili-Cartoon-Art.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1280,
+    "height": 832,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  }
+}

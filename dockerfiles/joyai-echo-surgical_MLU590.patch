@@ -1,0 +1,86 @@
+--- a/nodes.py
++++ b/nodes.py
+@@ -27,2 +27,2 @@
+-    if torch.cuda.is_available():
+-        torch.cuda.empty_cache()
++    if torch.mlu.is_available():
++        torch.mlu.empty_cache()
+@@ -121,2 +121,2 @@
+-                if torch.cuda.is_available():
+-                    torch.cuda.current_stream().synchronize()
++                if torch.mlu.is_available():
++                    torch.mlu.synchronize()
+@@ -552 +552 @@
+-        device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++        device = torch.device("mlu:0")
+@@ -1061 +1061 @@
+-        if getattr(device, "type", "") == "cuda" and torch.cuda.is_available():
++        if device.type == "mlu":
+@@ -1069 +1069 @@
+-                free = torch.cuda.mem_get_info(device)[0]
++                free = torch.mlu.mem_get_info(device.index)[0]
+@@ -1105 +1105 @@
+-                _is_oom = (isinstance(_e, torch.cuda.OutOfMemoryError)
++                _is_oom = (isinstance(_e, torch.OutOfMemoryError)
+@@ -1664 +1664 @@
+-        elif device.type == "cuda":
++        elif device.type == "mlu":
+@@ -1671 +1671 @@
+-                _free, _total = torch.cuda.mem_get_info()
++                _free, _total = torch.mlu.mem_get_info()
+@@ -1958 +1958 @@
+-            with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
++            with torch.random.fork_rng(devices=[device], device_type="mlu"):
+@@ -1960,2 +1960,2 @@
+-                if device.type == "cuda":
+-                    torch.cuda.manual_seed(prompt_seed)
++                if device.type == "mlu":
++                    torch.mlu.manual_seed(prompt_seed)
+@@ -2054,2 +2054,2 @@
+-            if device.type == "cuda":
+-                torch.cuda.synchronize()
++            if device.type == "mlu":
++                torch.mlu.synchronize()
+@@ -2088,2 +2088,2 @@
+-            if device.type == "cuda":
+-                torch.cuda.synchronize()
++            if device.type == "mlu":
++                torch.mlu.synchronize()
+@@ -3084 +3084 @@
+-        with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
++        with torch.random.fork_rng(devices=[device], device_type="mlu"):
+@@ -3086,2 +3086,2 @@
+-            if device.type == "cuda":
+-                torch.cuda.manual_seed(seed)
++            if device.type == "mlu":
++                torch.mlu.manual_seed(seed)
+@@ -3126,2 +3126,2 @@
+-        if device.type == "cuda":
+-            torch.cuda.synchronize()
++        if device.type == "mlu":
++            torch.mlu.synchronize()
+@@ -3153,2 +3153,2 @@
+-        if device.type == "cuda":
+-            torch.cuda.synchronize()
++        if device.type == "mlu":
++            torch.mlu.synchronize()
+--- a/libs/ltx_distillation/utils.py
++++ b/libs/ltx_distillation/utils.py
+@@ -133,2 +133,2 @@
+-        if torch.cuda.is_available():
+-            torch.cuda.empty_cache()
++        if torch.mlu.is_available():
++            torch.mlu.empty_cache()
+--- a/libs/ltx_core/model/transformer/attention.py
++++ b/libs/ltx_core/model/transformer/attention.py
+@@ -10,10 +9,0 @@
+-try:
+-    from xformers.ops import memory_efficient_attention
+-except ImportError:
+-    memory_efficient_attention = None
+-try:
+-    # FlashAttention3 and XFormersAttention cannot be used together
+-    if memory_efficient_attention is None:
+-        import flash_attn_interface
+-except ImportError:
+-    flash_attn_interface = None

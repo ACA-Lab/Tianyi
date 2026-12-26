@@ -11,8 +11,10 @@ from tianyi.models.text_to_image import run_cli
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config):
-    return load_sd15_single_file(config, scheduler_class=DDIMScheduler, upcast_vae=True)
+def load_pipeline(config, device="cuda:0"):
+    return load_sd15_single_file(
+        config, scheduler_class=DDIMScheduler, upcast_vae=True, device=device
+    )
 
 
 def main():

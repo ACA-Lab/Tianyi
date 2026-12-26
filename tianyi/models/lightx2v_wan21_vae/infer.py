@@ -14,11 +14,11 @@ from safetensors.torch import load_file
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(config):
+def load_model(config, *, device="cuda"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     model = WanVAE(dim=96, z_dim=16, temperal_downsample=[False, True, True])
     model.load_state_dict(load_file(checkpoint))
-    return model.eval().to("cuda", dtype=torch.float32)
+    return model.eval().to(device, dtype=torch.float32)
 
 
 def read_frames(video, frame_count, size):
@@ -42,7 +42,8 @@ def read_frames(video, frame_count, size):
 @torch.inference_mode()
 def reconstruct(model, frames):
     pixels = torch.from_numpy(frames).permute(3, 0, 1, 2).unsqueeze(0)
-    pixels = pixels.to("cuda", dtype=torch.float32).div(127.5).sub(1)
+    device = next(model.parameters()).device
+    pixels = pixels.to(device, dtype=torch.float32).div(127.5).sub(1)
     decoded = model.decode(model.encode(pixels))
     if decoded.shape != pixels.shape or not torch.isfinite(decoded).all():
         raise ValueError("Invalid VAE reconstruction")
@@ -59,7 +60,7 @@ def reconstruct(model, frames):
     )
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -67,7 +68,7 @@ def main():
 
     config = json.loads(CONFIG.read_text())
     frames = read_frames(args.video, **config["input"])
-    result = reconstruct(load_model(config), frames)
+    result = reconstruct(load_model(config, device=device), frames)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, reconstruction=result)
 

@@ -30,11 +30,7 @@ def features(model, paths, device):
     return np.concatenate(vectors)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
-    args = parser.parse_args()
-
+def main(device="cuda", kid_device="cuda"):
     output = Path("/outputs")
     generated_paths = [
         output / "generated" / str(shard) / f"{index:04d}.png"
@@ -42,12 +38,12 @@ def main():
         for index in range(SHARD_SIZE)
     ]
     reference_paths = fetch_full_test_a(output / "references")
-    model = load_inception(args.device)
-    fake = features(model, generated_paths, args.device)
-    real = features(model, reference_paths, args.device)
+    model = load_inception(device)
+    fake = features(model, generated_paths, device)
+    real = features(model, reference_paths, device)
     np.savez_compressed(output / "features.npz", generated=fake, reference=real)
     fid = frechet_distance(fake, real)
-    kid, kid_std = polynomial_kid(fake, real, subset_size=400, device=args.device)
+    kid, kid_std = polynomial_kid(fake, real, subset_size=400, device=kid_device)
     result = {
         "fid": fid,
         "kid": kid,
@@ -60,4 +56,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    args = parser.parse_args()
+    main(args.device, args.device)

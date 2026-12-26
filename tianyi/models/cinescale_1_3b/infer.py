@@ -9,7 +9,7 @@ from diffsynth import ModelManager, WanVideoPipeline, save_video
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     components = config["components"]
     base = Path(
         snapshot_download(
@@ -23,14 +23,14 @@ def load_pipeline(config):
     )
     manager.load_lora(lora, lora_alpha=config["lora_alpha"])
     pipeline = WanVideoPipeline.from_model_manager(
-        manager, torch_dtype=torch.bfloat16, device="cuda"
+        manager, torch_dtype=torch.bfloat16, device=device
     )
     pipeline.enable_vram_management(num_persistent_param_in_dit=None)
     pipeline.dit.set_ntk(config["ntk"])
     return pipeline
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt")
@@ -47,7 +47,7 @@ def main():
         requests = [vars(args)]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipeline = load_pipeline(config)
+    pipeline = load_pipeline(config, device)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)

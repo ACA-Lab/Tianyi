@@ -1,0 +1,19 @@
+--- a/segment_anything/automatic_mask_generator.py
++++ b/segment_anything/automatic_mask_generator.py
+@@ -276,4 +276,7 @@
+         transformed_points = self.predictor.transform.apply_coords(points, im_size)
+-        in_points = torch.as_tensor(transformed_points, device=self.predictor.device)
+-        in_labels = torch.ones(in_points.shape[0], dtype=torch.int, device=in_points.device)
++        device = self.predictor.device
++        # Keep the FP64 point coordinates on CPU through their normalization.
++        point_device = "cpu" if device.type == "mlu" else device
++        in_points = torch.as_tensor(transformed_points, device=point_device)
++        in_labels = torch.ones(in_points.shape[0], dtype=torch.int, device=device)
+         masks, iou_preds, _ = self.predictor.predict_torch(
+--- a/segment_anything/modeling/prompt_encoder.py
++++ b/segment_anything/modeling/prompt_encoder.py
+@@ -213,2 +213,3 @@
+         coords[:, :, 1] = coords[:, :, 1] / image_size[0]
+-        return self._pe_encoding(coords.to(torch.float))  # B x N x C
++        coords = coords.to(torch.float)
++        return self._pe_encoding(coords.to(self.positional_encoding_gaussian_matrix.device))

@@ -3,18 +3,16 @@
 import argparse
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import torch
-import yaml
 from huggingface_hub import hf_hub_download
 from models.lightningdit import LightningDiT_models
 from PIL import Image
-from tokenizer.vavae import VA_VAE
+from tokenizer.autoencoder import AutoencoderKL
 from transport import Sampler, create_transport
 
 
-def load_model(config):
+def load_model(config, device):
     checkpoint = hf_hub_download(**config["checkpoint"])
     model = LightningDiT_models["LightningDiT-XL/1"](
         input_size=16,
@@ -29,30 +27,27 @@ def load_model(config):
     )
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(state.get("ema", state))
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
-def load_vae(source):
+def load_vae(source, device):
     checkpoint = hf_hub_download(**source)
     stats_path = hf_hub_download(
         repo_id=source["repo_id"],
         revision=source["revision"],
         filename="latents_stats.pt",
     )
-    with TemporaryDirectory() as tmp:
-        path = Path(tmp) / "vae.yaml"
-        path.write_text(
-            yaml.safe_dump(
-                {"ckpt_path": checkpoint, "model": {"params": {"embed_dim": 32}}}
-            )
-        )
-        vae = VA_VAE(str(path))
+    vae = (
+        AutoencoderKL(embed_dim=32, ch_mult=(1, 1, 2, 2, 4), ckpt_path=checkpoint)
+        .eval()
+        .to(device)
+    )
     stats = torch.load(stats_path, map_location="cpu", weights_only=True)
-    return vae, stats["mean"].cuda(), stats["std"].cuda()
+    return vae, stats["mean"].to(device), stats["std"].to(device)
 
 
 @torch.no_grad()
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -66,9 +61,10 @@ def main():
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
-    torch.backends.cuda.matmul.allow_tf32 = True
-    model = load_model(config)
-    vae, latent_mean, latent_std = load_vae(config["vae"])
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+    model = load_model(config, device)
+    vae, latent_mean, latent_std = load_vae(config["vae"], device)
     transport = create_transport(
         "Linear", "velocity", None, None, None, use_cosine_loss=True, use_lognorm=True
     )
@@ -88,14 +84,14 @@ def main():
             [
                 torch.randn(
                     (1, model.in_channels, 16, 16),
-                    generator=torch.Generator(device="cuda").manual_seed(args.seed + i),
-                    device="cuda",
+                    generator=torch.Generator(device=device).manual_seed(args.seed + i),
+                    device=device,
                 )
                 for i in positions
             ]
         )
         labels = [i if args.label is None else args.label for i in positions]
-        labels = torch.tensor(labels + [1000] * len(positions), device="cuda")
+        labels = torch.tensor(labels + [1000] * len(positions), device=device)
         images = solve(
             torch.cat((latent, latent)),
             model.forward_with_cfg,
@@ -104,7 +100,9 @@ def main():
             cfg_interval=True,
             cfg_interval_start=sampling["guidance_start"],
         )[-1]
-        images = vae.decode_to_images(images.chunk(2)[0] * latent_std + latent_mean)
+        decoded = vae.decode(images.chunk(2)[0] * latent_std + latent_mean)
+        images = (127.5 * decoded + 128.0).clamp(0, 255)
+        images = images.permute(0, 2, 3, 1).to("cpu", dtype=torch.uint8).numpy()
         for position, image in zip(positions, images):
             Image.fromarray(image).save(args.output_dir / f"{position:06d}.png")
 

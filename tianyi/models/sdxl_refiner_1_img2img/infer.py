@@ -9,14 +9,14 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     return StableDiffusionXLImg2ImgPipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
         torch_dtype=torch.float16,
         variant="fp16",
         use_safetensors=True,
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()

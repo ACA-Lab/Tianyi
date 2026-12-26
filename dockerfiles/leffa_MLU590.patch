@@ -1,0 +1,16 @@
+--- a/leffa/inference.py
++++ b/leffa/inference.py
+@@ -18,0 +19,2 @@
++        *,
++        device: str | torch.device | None = None,
+@@ -20 +22 @@
+-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
++        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+@@ -25 +27 @@
+-        self.pipe = LeffaPipeline(model=self.model)
++        self.pipe = LeffaPipeline(model=self.model, device=device or "cuda")
+--- a/leffa_utils/densepose_predictor.py
++++ b/leffa_utils/densepose_predictor.py
+@@ -22 +22 @@
+-        cfg.MODEL.DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
++        cfg.MODEL.DEVICE = "cpu"

@@ -1,0 +1,25 @@
+--- a/tools/run_megasam.py
++++ b/tools/run_megasam.py
+@@ -141,6 +141,11 @@
+             if has_taskset and cpu_list:
+                 cmd = ["taskset", "-c", cpu_list] + cmd
+-            subprocess.run(cmd, cwd=str(MEGASAM_ROOT), env=env, check=True,
+-                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++            try:
++                subprocess.run(cmd, cwd=str(MEGASAM_ROOT), env=env, check=True,
++                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++            except subprocess.CalledProcessError as exc:
++                detail = exc.stderr.decode(errors="replace") if exc.stderr else "<no stderr>"
++                print(f"[SUBPROCESS ERROR] {cmd}:\n{detail}", file=sys.stderr, flush=True)
++                raise
+
+         run_cmd([sys.executable, "Depth-Anything/run_videos.py",
+@@ -149,7 +154,5 @@
+                  "--localhub"])
+
+-        # Wrapper puts UniDepth in eval mode; the pinned script never calls eval().
+-        run_cmd([sys.executable, str(PROJECT_ROOT / "tools" / "megasam_unidepth_eval.py"),
+-                 "UniDepth/scripts/demo_mega-sam.py",
++        run_cmd([sys.executable, "UniDepth/scripts/demo_mega-sam.py",
+                  "--scene-name", scene_name, "--img-path", str(frames_dir),
+                  "--outdir", str(metric_root)])

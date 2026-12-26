@@ -1,0 +1,59 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1248,11 +1248,12 @@
+                 return True
+             return False
+ 
+-    props = torch.cuda.get_device_properties(device)
+-
+     if is_mlu():
+-        if props.major > 3:
++        if torch.mlu.get_device_properties(device).major > 3:
+             return True
++        return False
++
++    props = torch.cuda.get_device_properties(device)
+ 
+     if props.major >= 8:
+         return True
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -59,3 +59,4 @@
+         generator.manual_seed(seed)
+-        output = torch.empty_like(value, dtype=dtype)
++        storage_dtype = torch.uint8 if value.device.type == "mlu" else dtype
++        output = torch.empty_like(value, dtype=storage_dtype)
+         num_slices = max(1, (value.numel() / (4096 * 4096)))
+@@ -63,4 +64,7 @@
+         for i in range(0, value.shape[0], slice_size):
+-            output[i:i+slice_size].copy_(manual_stochastic_round_to_float8(value[i:i+slice_size], dtype, generator=generator))
+-        return output
++            rounded = manual_stochastic_round_to_float8(value[i:i+slice_size], dtype, generator=generator)
++            if storage_dtype == torch.uint8:
++                rounded = rounded.cpu().to(dtype).contiguous().view(torch.uint8)
++            output[i:i+slice_size].copy_(rounded)
++        return output.view(dtype)
+ 
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -30,2 +30,10 @@
+     return comfy.model_management.cast_to(weight, input.dtype, input.device, non_blocking=non_blocking, copy=copy)
++
++def cast_parameter(weight, dtype, device, **kwargs):
++    if weight.device.type == "mlu" and dtype == torch.bfloat16 and weight.dtype in (
++        torch.float8_e4m3fn, torch.float8_e5m2
++    ):
++        packed = weight.detach().view(torch.uint8).cpu().view(weight.dtype)
++        return packed.to(dtype).contiguous().to(device or weight.device)
++    return comfy.model_management.cast_to(weight, dtype, device, **kwargs)
+ 
+@@ -50,3 +58,3 @@
+         has_function = len(s.bias_function) > 0
+-        bias = comfy.model_management.cast_to(s.bias, bias_dtype, device, non_blocking=non_blocking, copy=has_function, stream=offload_stream)
++        bias = cast_parameter(s.bias, bias_dtype, device, non_blocking=non_blocking, copy=has_function, stream=offload_stream)
+ 
+@@ -58,3 +66,3 @@
+     has_function = len(s.weight_function) > 0
+-    weight = comfy.model_management.cast_to(s.weight, dtype, device, non_blocking=non_blocking, copy=has_function, stream=offload_stream)
++    weight = cast_parameter(s.weight, dtype, device, non_blocking=non_blocking, copy=has_function, stream=offload_stream)
+     if has_function:

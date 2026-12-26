@@ -1,0 +1,19 @@
+--- a/uso/flux/pipeline.py
++++ b/uso/flux/pipeline.py
+@@ -29,7 +29,8 @@
+     SingleStreamBlockLoraProcessor,
+     SingleStreamBlockProcessor,
+ )
+-from uso.flux.sampling import denoise, get_noise, get_schedule, prepare_multi_ip, unpack
++from uso.flux.sampling import denoise, get_schedule, prepare_multi_ip, unpack
++from tianyi.platforms.MLU_590.uno_uso import get_noise
+ from uso.flux.util import (
+     get_lora_rank,
+     load_ae,
+@@ -388,5 +389,4 @@
+             return
+         for model in models:
+             model.cpu()
+-        if torch.cuda.is_available():
+-            torch.cuda.empty_cache()
++        torch.mlu.empty_cache()

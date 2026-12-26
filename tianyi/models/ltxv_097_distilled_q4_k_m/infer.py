@@ -8,9 +8,9 @@ from PIL import Image
 from tianyi.models.comfy_video import run_image_to_video
 
 
-def encode_frames(frames, output):
+def encode_frames(frames, output, *, ffmpeg="ffmpeg"):
     command = [
-        "ffmpeg",
+        ffmpeg,
         "-hide_banner",
         "-loglevel",
         "error",

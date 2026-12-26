@@ -1,0 +1,8 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1976 +1976 @@
+-    props = torch.cuda.get_device_properties(device)
++    props = torch.mlu.get_device_properties(device) if is_mlu() else torch.cuda.get_device_properties(device)
+@@ -2041,0 +2042,2 @@
++    if is_mlu() and (device is None or torch.device(device).type == "mlu"):
++        return False

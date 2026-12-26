@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import requests
 
 MANIFEST = Path(__file__).with_name("fixtures.json")
-BLENDER = "/opt/blender-4.0.2/blender"
+BLENDER = "/opt/tianyi/blender/blender"
 
 
 def prepare(output, row):

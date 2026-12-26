@@ -1,0 +1,19 @@
+{
+  "geneval_device": "cpu",
+  "sources": {
+    "text_encoders/text_encoder_2/model.safetensors": {
+      "folder": "text_encoders",
+      "repo_id": "AI-ModelScope/stable-diffusion-3.5-large",
+      "modelscope_revision": "fb4d51964b8960db21fe289a1bd2cf9da513d6a5",
+      "filename": "text_encoder_2/model.safetensors",
+      "sha256": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4"
+    },
+    "vae/vae/diffusion_pytorch_model.safetensors": {
+      "folder": "vae",
+      "repo_id": "AI-ModelScope/stable-diffusion-3.5-large",
+      "modelscope_revision": "fb4d51964b8960db21fe289a1bd2cf9da513d6a5",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "sha256": "8f53304a79335b55e13ec50f63e5157fee4deb2f30d5fae0654e2b2653c109dc"
+    }
+  }
+}

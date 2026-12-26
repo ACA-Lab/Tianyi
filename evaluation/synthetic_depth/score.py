@@ -29,7 +29,7 @@ def rank_correlation(target, prediction):
 
 
 @torch.inference_mode()
-def score(output, *, zoe=False):
+def score(output, *, zoe=False, device="cuda:0"):
     options = {"use_fast": False} if zoe else {}
     processor = AutoImageProcessor.from_pretrained(
         ESTIMATOR, revision=REVISION, **options
@@ -38,7 +38,7 @@ def score(output, *, zoe=False):
         AutoModelForDepthEstimation.from_pretrained(
             ESTIMATOR, revision=REVISION, use_safetensors=True
         )
-        .to("cuda:0")
+        .to(device)
         .eval()
     )
     predictions = output / "estimated_depth"
@@ -49,7 +49,7 @@ def score(output, *, zoe=False):
         scene_id = scene["id"]
         with Image.open(output / "generated" / f"{scene_id}.png") as image:
             inputs = processor(images=image.convert("RGB"), return_tensors="pt")
-        prediction = model(**inputs.to("cuda:0")).predicted_depth
+        prediction = model(**inputs.to(device)).predicted_depth
         prediction = (
             interpolate(
                 prediction.unsqueeze(1),

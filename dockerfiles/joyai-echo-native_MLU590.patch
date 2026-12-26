@@ -1,0 +1,77 @@
+--- a/inference.py
++++ b/inference.py
+@@ -20,3 +20,3 @@
+ import torch
+-import torchaudio
++from tianyi.platforms.MLU_590.joyai_echo_native.audio import save_combined_wav
+ import yaml
+@@ -223,4 +223,4 @@
+         gc.collect()
+-        if self.device.type == "cuda":
+-            torch.cuda.empty_cache()
++        if self.device.type == "mlu":
++            torch.mlu.empty_cache()
+         print(f"[Stage 1] Text encoder released.", flush=True)
+@@ -297,4 +297,4 @@
+     def _empty(self) -> None:
+-        if self.device.type == "cuda":
+-            torch.cuda.empty_cache()
++        if self.device.type == "mlu":
++            torch.mlu.empty_cache()
+
+@@ -407,6 +407,6 @@
+             denoise_started = time.perf_counter()
+-            with torch.random.fork_rng(devices=[device]):
++            with torch.random.fork_rng(devices=[device], device_type="mlu"):
+                 torch.manual_seed(prompt_seed)
+-                if device.type == "cuda":
+-                    torch.cuda.manual_seed(prompt_seed)
++                if device.type == "mlu":
++                    torch.mlu.manual_seed(prompt_seed)
+
+@@ -447,4 +447,4 @@
+                     )
+-            if device.type == "cuda":
+-                torch.cuda.synchronize()
++            if device.type == "mlu":
++                torch.mlu.synchronize()
+             denoise_elapsed = time.perf_counter() - denoise_started
+@@ -469,4 +469,4 @@
+             )
+-            if device.type == "cuda":
+-                torch.cuda.synchronize()
++            if device.type == "mlu":
++                torch.mlu.synchronize()
+             decode_elapsed = time.perf_counter() - decode_started
+@@ -544,4 +544,4 @@
+             del audio_memory_latent, memory_frames_for_bank
+-            if device.type == "cuda":
+-                torch.cuda.empty_cache()
++            if device.type == "mlu":
++                torch.mlu.empty_cache()
+
+@@ -569,3 +569,3 @@
+             combined_audio_path = output_dir / "combined_shots.wav"
+-            torchaudio.save(str(combined_audio_path), combined_audio, sample_rate=int(self.audio_sample_rate))
++            save_combined_wav(str(combined_audio_path), combined_audio, sample_rate=int(self.audio_sample_rate))
+
+--- a/ltx-distillation/src/ltx_distillation/inference/bidirectional_pipeline.py
++++ b/ltx-distillation/src/ltx_distillation/inference/bidirectional_pipeline.py
+@@ -186,4 +186,7 @@
+         # Initialize with noise
+-        video = torch.randn(video_shape, device=device, dtype=dtype)
+-        audio = torch.randn(audio_shape, device=device, dtype=dtype)
++        from tianyi.platforms.MLU_590.joyai_echo_gguf.noise import AudioVideoNoise
++
++        noise = AudioVideoNoise(seed)
++        video = noise.sample(torch.randn, video_shape, device=device, dtype=dtype)
++        audio = noise.sample(torch.randn, audio_shape, device=device, dtype=dtype)
+
+@@ -208,5 +211,5 @@
+                 # Euler step or re-corruption
+-                fresh_noise_video = torch.randn_like(video)
+-                fresh_noise_audio = torch.randn_like(audio)
++                fresh_noise_video = noise.sample(torch.randn_like, video)
++                fresh_noise_audio = noise.sample(torch.randn_like, audio)
+
+                 next_video_sigma = next_sigma * torch.ones([B, F_v], device=device)

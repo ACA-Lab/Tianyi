@@ -1,7 +1,10 @@
 {
   "reference": "https://media.githubusercontent.com/media/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/assets/ingredients_input.jpg",
+  "reference_sha256": "6666a36c4acf4ac1b1f0e85df38551ab51616593b4b93d08502f08223d18f307",
   "prompt": "A cinematic two-shot sequence with a clear hard cut. Shot 1, from 0 to 2 seconds: close-up of the braided woman in an olive green shirt smiling and touching the white yak's colorful saddle blanket. Her blue backpack is visible. At exactly 2 seconds, an abrupt hard cut changes the camera viewpoint and shot size. Shot 2, from 2 to 3.88 seconds: a very wide establishing shot from the opposite side, showing the same woman and white yak standing full-body beside the stone mountain shrine with blue windows and a red door. The woman, yak, backpack and colorful saddle remain consistent. This is two separate camera shots, with a visible edit between them.",
   "seed": 1154,
+  "fps": 25,
+  "size": [768, 512],
   "frames": [
     0,
     8,

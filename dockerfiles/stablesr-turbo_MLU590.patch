@@ -1,0 +1,23 @@
+--- a/scripts/sr_val_ddpm_text_T_vqganfin_old.py
++++ b/scripts/sr_val_ddpm_text_T_vqganfin_old.py
+@@ -5,0 +6 @@
++import torch_mlu
+@@ -97 +98 @@
+-	model.cuda()
++	model.to("mlu:0")
+@@ -205 +206 @@
+-	device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++	device = torch.device("mlu:0")
+@@ -221,0 +223 @@
++	torch.mlu.manual_seed_all(opt.seed)
+@@ -302 +304 @@
+-	precision_scope = autocast if opt.precision == "autocast" else nullcontext
++	precision_scope = autocast("mlu", dtype=torch.float16) if opt.precision == "autocast" else nullcontext()
+@@ -305 +307 @@
+-		with precision_scope("cuda"):
++		with precision_scope:
+--- a/ldm/modules/encoders/modules.py
++++ b/ldm/modules/encoders/modules.py
+@@ -149 +149 @@
+-    def __init__(self, arch="ViT-H-14", version="laion2b_s32b_b79k", device="cuda", max_length=77,
++    def __init__(self, arch="ViT-H-14", version="laion2b_s32b_b79k", device="mlu:0", max_length=77,

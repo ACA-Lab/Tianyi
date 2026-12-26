@@ -11,7 +11,7 @@ from evaluation.hy3d_test_object.data import prepare
 from evaluation.hy3d_test_object.score import score_mesh
 
 
-def main():
+def main(*, device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["hunyuan3d_omni"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -27,7 +27,9 @@ def main():
     mesh = trimesh.load(reference, force="mesh", process=False)
     bbox = mesh.extents / mesh.extents.max()
     output = args.output_dir / "generated.glb"
-    inference.reconstruct(images["front"], bbox, output)
+    inference.reconstruct(
+        images["front"], bbox, output, **({"device": device} if device else {})
+    )
     metrics = {
         "metric": "GT-bbox-conditioned bbox-normalized ICP Chamfer-L1",
         "samples": 1,

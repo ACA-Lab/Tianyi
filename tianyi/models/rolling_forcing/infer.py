@@ -49,7 +49,7 @@ def generate(work, checkpoint, sampling, requests):
         shutil.move(videos / f"{index}-0_regular.mp4", output)
 
 
-def main():
+def main(*, per_prompt=False):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt")
@@ -79,6 +79,11 @@ def main():
         (work / "configs").symlink_to(AUTHOR / "configs", target_is_directory=True)
         (work / "wan_models").mkdir()
         (work / "wan_models/Wan2.1-T2V-1.3B").symlink_to(wan, target_is_directory=True)
+        if per_prompt:
+            for request in requests:
+                generate(work, checkpoint, config["sampling"], [request])
+            return
+
         # The author CLI increments its starting seed once per prompt.
         groups = groupby(enumerate(requests), key=lambda row: row[1]["seed"] - row[0])
         for _, group in groups:

@@ -1,0 +1,61 @@
+--- a/transformers/utils/import_utils.py
++++ b/transformers/utils/import_utils.py
+@@ -724,11 +724,21 @@
+     if not _is_package_available("flash_attn"):
+         return False
+ 
+-    # Let's add an extra check to see if cuda is available
++    # MLU vendor port exposes the FlashAttention 2 API through torch_mlu while
++    # torch.cuda is intentionally unavailable. Keep the upstream CUDA checks
++    # untouched and add an explicit, feature-gated MLU branch.
+     import torch
+ 
+     if not torch.cuda.is_available():
+-        return False
++        if not (hasattr(torch, "mlu") and torch.mlu.is_available()):
++            return False
++        import flash_attn
++
++        return (
++            hasattr(flash_attn, "__mlu_version__")
++            and hasattr(flash_attn, "flash_attn_func")
++            and version.parse(importlib.metadata.version("flash_attn")) >= version.parse("2.1.0")
++        )
+ 
+     if torch.version.cuda:
+         return version.parse(importlib.metadata.version("flash_attn")) >= version.parse("2.1.0")
+--- a/transformers/modeling_utils.py
++++ b/transformers/modeling_utils.py
+@@ -1502,13 +1502,15 @@
+                 ' or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`'
+             )
+ 
+-        # The check `torch.empty(0).device.type != "cuda"` is needed as the model may be initialized after `torch.set_default_device` has been called,
+-        # or the model may be initialized under the context manager `with torch.device("cuda"):`.
+-        if check_device_map and device_map is None and torch.empty(0).device.type != "cuda":
+-            if torch.cuda.is_available():
++        # Keep the upstream CUDA behavior and add the explicitly feature-gated MLU
++        # target. The model is initialized on CPU and moved to MLU by the caller.
++        target_device_type = torch.empty(0).device.type
++        mlu_available = hasattr(torch, "mlu") and torch.mlu.is_available()
++        if check_device_map and device_map is None and target_device_type not in ("cuda", "mlu"):
++            if torch.cuda.is_available() or mlu_available:
+                 logger.warning_once(
+-                    "You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU"
+-                    " after initializing it on CPU with `model.to('cuda')`."
++                    "You are attempting to use Flash Attention 2.0 with a model not initialized on an accelerator. Make sure to move the model to the target device"
++                    " after initializing it on CPU."
+                 )
+             else:
+                 raise ValueError(
+--- a/accelerate/utils/imports.py
++++ b/accelerate/utils/imports.py
+@@ -86,6 +86,8 @@
+ 
+ 
+ def is_transformer_engine_available():
++    if parse_flag_from_env("TIANYI_DISABLE_TRANSFORMER_ENGINE", default=False):
++        return False
+     return _is_package_available("transformer_engine")
+ 
+ 

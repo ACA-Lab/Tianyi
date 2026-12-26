@@ -1,0 +1,14 @@
+--- a/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter.py
++++ b/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter.py
+@@ -227 +227 @@
+-        device = torch.device(f"cuda:{gpu_id}")
++        device = torch.device(f"mlu:{gpu_id}")
+@@ -231 +231 @@
+-            torch.cuda.empty_cache()  # otherwise we don't see the memory savings (but they probably exist)
++            torch.mlu.empty_cache()
+@@ -342 +342 @@
+-                ).to('cuda')
++                ).to(device)
+@@ -398 +398 @@
+-                ).to('cuda')
++                ).to(device)

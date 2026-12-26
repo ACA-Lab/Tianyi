@@ -11,13 +11,14 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import apply_lora
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     torch.set_num_threads(4)
     pipe = Flux2Pipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
     )
     apply_lora(pipe, config["lora"])
-    pipe.enable_sequential_cpu_offload()
+    offload = {"device": offload_device} if offload_device is not None else {}
+    pipe.enable_sequential_cpu_offload(**offload)
     return pipe
 
 

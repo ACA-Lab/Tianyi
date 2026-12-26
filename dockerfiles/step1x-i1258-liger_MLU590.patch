@@ -1,0 +1,66 @@
+--- a/liger_kernel/utils.py
++++ b/liger_kernel/utils.py
+@@ -7,3 +7,5 @@
+     """
+-    if torch.cuda.is_available():
++    if hasattr(torch, "mlu") and torch.mlu.is_available():
++        return "mlu"
++    elif torch.cuda.is_available():
+         return "cuda"
+--- a/liger_kernel/ops/rms_norm.py
++++ b/liger_kernel/ops/rms_norm.py
+@@ -38,2 +38,7 @@
+ _CASTING_MODE_GEMMA: tl.constexpr = tl.constexpr(1)
++
++# MLU Triton's _check_valid_grid compares `grid_0 * num_warps` against the
++# physical limit while the launch itself keeps the logical grid.  Keep that
++# multiplication intact and express the row cap in logical rows instead.
++MAX_PHYSICAL_GRID = 65535
+
+@@ -215,2 +220,6 @@
+     BLOCK_SIZE, num_warps = calculate_settings(n_cols)
++    # _check_valid_grid multiplies only grid dimension zero by num_warps.
++    # Keep the original num_warps and convert the physical ceiling back to
++    # logical rows for this launch configuration.
++    max_rows_per_launch = max(1, MAX_PHYSICAL_GRID // num_warps)
+
+@@ -225,18 +234,23 @@
+
+-    _rms_norm_forward_kernel[(n_rows,)](
+-        Y,
+-        Y.stride(0),
+-        X,
+-        X.stride(0),
+-        W,
+-        W.stride(0),
+-        RSTD,
+-        RSTD.stride(0),
+-        n_cols,
+-        eps,
+-        offset,
+-        casting_mode,
+-        BLOCK_SIZE=BLOCK_SIZE,
+-        num_warps=num_warps,
+-    )
++    # Same kernel, dtype, casting_mode, eps and offset; only the row range of
++    # each launch changes.  Slice bases are full-row views, so both row
++    # strides and row alignment remain those of the original tensor.
++    for row_start in range(0, n_rows, max_rows_per_launch):
++        row_end = min(row_start + max_rows_per_launch, n_rows)
++        _rms_norm_forward_kernel[(row_end - row_start,)](
++            Y[row_start:row_end],
++            Y.stride(0),
++            X[row_start:row_end],
++            X.stride(0),
++            W,
++            W.stride(0),
++            RSTD[row_start:row_end],
++            RSTD.stride(0),
++            n_cols,
++            eps,
++            offset,
++            casting_mode,
++            BLOCK_SIZE=BLOCK_SIZE,
++            num_warps=num_warps,
++        )
+     return Y.view(*shape), X, RSTD, BLOCK_SIZE, num_warps, casting_mode

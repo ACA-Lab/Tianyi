@@ -40,3 +40,11 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_1_3b
 ```
 
 Use the model’s recorded frame count and scoring settings for comparisons. See the [model-specific C500 commands and results](MUXI_C500.md).
+
+## MLU590
+
+[Build the MLU590 image](../../dockerfiles/README.md#mlu590-images) and run the [model example](../../tianyi/platforms/MLU_590/bernini_r_1_3b/README.md) from the repository root.
+
+```bash
+python3 evaluation/vbench_t2v/evaluate_MLU590.py --model bernini_r_1_3b
+```

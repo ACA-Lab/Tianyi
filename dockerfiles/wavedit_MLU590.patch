@@ -1,0 +1,102 @@
+--- a/scripts/generate.py
++++ b/scripts/generate.py
+@@ -103,13 +103,17 @@
+     output_dir = Path(args.output_dir)
+     output_dir.mkdir(parents=True, exist_ok=True)
+     setup_logging(output_dir, "wavedit_generate")
++    if args.device.startswith("mlu"):
++        from tianyi.platforms.MLU_590.precision import set_precision
++
++        set_precision()
+     set_seed(args.seed)
+
+     device = resolve_device(args.device)
+     if not Path(args.checkpoint).exists():
+         raise SystemExit(f"Checkpoint not found: {args.checkpoint}")
+     logger.info("Loading checkpoint %s", args.checkpoint)
+-    checkpoint = torch.load(args.checkpoint, map_location=device)
++    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
+
+     try:
+         cfg = Config.from_dict(checkpoint["config"])
+--- a/wavedit/generation/generator.py
++++ b/wavedit/generation/generator.py
+@@ -93,7 +93,7 @@
+     model.eval()
+     device = next(model.parameters()).device
+     amp_dtype = autocast_dtype if autocast_dtype is not None else torch.bfloat16
+-    amp_enabled = device.type == "cuda" and amp_dtype != torch.float32
++    amp_enabled = device.type in ("cuda", "mlu") and amp_dtype != torch.float32
+
+     crop_bounds = None
+     if tuple(save_size) != tuple(model_output_size):
+--- a/wavedit/models/wavelet_flow_matching.py
++++ b/wavedit/models/wavelet_flow_matching.py
+@@ -23,7 +23,10 @@
+ import numpy as np
+ import torch
+ import torch.nn as nn
+-import wandb
++try:
++    import wandb
++except ImportError:
++    wandb = None
+
+ from ..utils import get_logger
+ from ..wavelets import dwt_3d, idwt_3d
+@@ -235,7 +238,7 @@
+         # fall back to autocast's fp16 default, which under/overflows on the
+         # heavy-tailed high-frequency wavelet bands.
+         amp_dtype = autocast_dtype if autocast_dtype is not None else torch.bfloat16
+-        amp_enabled = device.type == "cuda" and amp_dtype != torch.float32
++        amp_enabled = device.type in ("cuda", "mlu") and amp_dtype != torch.float32
+
+         cond, uncond = self._build_sampling_conditions(raw_conditions, num_samples, device)
+         z0 = torch.randn((num_samples, *self.backbone.latent_shape), device=device)
+--- a/wavedit/models/hdit/transformer.py
++++ b/wavedit/models/hdit/transformer.py
+@@ -89,7 +89,7 @@
+     if bias is not None:
+         x = x + bias
+     x, gate = x.chunk(2, dim=-1)
+-    return x * F.gelu(gate)
++    return x * F.gelu(gate.contiguous())
+
+
+ @flags.compile_wrap
+--- a/wavedit/training/trainer.py
++++ b/wavedit/training/trainer.py
+@@ -7,7 +7,10 @@
+ from typing import Callable
+
+ import torch
+-import wandb
++try:
++    import wandb
++except ImportError:
++    wandb = None
+ from torch.optim.lr_scheduler import CosineAnnealingLR
+ from tqdm import tqdm
+
+--- a/wavedit/utils/seed.py
++++ b/wavedit/utils/seed.py
+@@ -23,3 +23,5 @@
+     torch.manual_seed(seed)
+     if torch.cuda.is_available():
+         torch.cuda.manual_seed_all(seed)
++    if torch.mlu.is_available():
++        torch.mlu.manual_seed_all(seed)
+--- a/wavedit/evaluation/visualization.py
++++ b/wavedit/evaluation/visualization.py
+@@ -10,7 +10,10 @@
+ import matplotlib.pyplot as plt
+ import numpy as np
+ import torch
+-import wandb
++try:
++    import wandb
++except ImportError:
++    wandb = None
+
+ from ..utils import get_logger
+ from ..wavelets import dwt_3d, idwt_3d

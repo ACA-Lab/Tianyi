@@ -1,6 +1,7 @@
 """Sample DiP's class-conditioned 256-pixel ImageNet checkpoint."""
 
 import json
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -13,10 +14,10 @@ from src.models.autoencoder.base import fp2uint8
 from src.models.autoencoder.pixel import PixelAE
 from src.models.transformer.dip import DiP
 
-from tianyi.models.imagenet_sampling import main
+from tianyi.models.imagenet_sampling import main as sample_classes
 
 
-def load_model():
+def load_model(*, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     path = hf_hub_download(**config["model"])
     checkpoint = torch.load(path, map_location="cpu", mmap=True, weights_only=True)
@@ -27,7 +28,7 @@ def load_model():
     }
     model = DiP(**config["architecture"])
     model.load_state_dict(ema, strict=True)
-    model.cuda().float().eval()
+    model.to(device=device, dtype=torch.float32).eval()
     sampler = EulerSampler(
         scheduler=LinearScheduler(),
         w_scheduler=LinearScheduler(),
@@ -39,13 +40,13 @@ def load_model():
 
 
 @torch.inference_mode()
-def generate(model, sampler, decoder, *, label, seed):
+def generate(model, sampler, decoder, *, label, seed, device="cuda"):
     generator = torch.Generator(device="cpu").manual_seed(seed)
-    noise = torch.randn(
-        (1, 3, 256, 256), generator=generator, dtype=torch.float32
-    ).cuda()
-    condition = torch.tensor([label], device="cuda", dtype=torch.long)
-    unconditional = torch.tensor([1000], device="cuda", dtype=torch.long)
+    noise = torch.randn((1, 3, 256, 256), generator=generator, dtype=torch.float32).to(
+        device
+    )
+    condition = torch.tensor([label], device=device, dtype=torch.long)
+    unconditional = torch.tensor([1000], device=device, dtype=torch.long)
     sample = sampler(model, noise, condition, unconditional)
     return fp2uint8(decoder.decode(sample).float())[0].permute(1, 2, 0).cpu().numpy()
 
@@ -54,5 +55,14 @@ def save(image, output):
     Image.fromarray(image).save(output)
 
 
+def main(device="cuda"):
+    sample_classes(
+        partial(load_model, device=device),
+        partial(generate, device=device),
+        __doc__,
+        save=save,
+    )
+
+
 if __name__ == "__main__":
-    main(load_model, generate, __doc__, save=save)
+    main()

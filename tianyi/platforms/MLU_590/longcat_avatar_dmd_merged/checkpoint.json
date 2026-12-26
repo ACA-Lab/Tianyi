@@ -1,0 +1,29 @@
+{
+  "source": {
+    "repo_id": "mlx-community/LongCat-Video-Avatar-1.5-bf16-dmd-merged",
+    "revision": "e80d3712658fc91e2f2a0a8a3b5d7a6230ca9ab3"
+  },
+  "support": {
+    "repo_id": "meituan-longcat/LongCat-Video-Avatar-1.5",
+    "revision": "92016c71d5d318d0f5d84e4db30015a571484ab6"
+  },
+  "sha256": {
+    "audio_encoder/model.safetensors": "98c4d9383b36b2680ffb2c23cb151ec40b2ecb5cd88d015b4c9eeb2f5e6c49f4",
+    "dit/diffusion_pytorch_model-00001-of-00007.safetensors": "03fd1270c102966e20fd860948312056cbe1180410bfb2175b6d0cccdb1ee0ca",
+    "dit/diffusion_pytorch_model-00002-of-00007.safetensors": "775bf1676b810f50ba16a119cc6fd738a2d598d453de880b2950c33856f973a5",
+    "dit/diffusion_pytorch_model-00003-of-00007.safetensors": "d4e778976fc7d80d9aab4aab8499a467fc26f6ca55da279d55652ab35412c6b8",
+    "dit/diffusion_pytorch_model-00004-of-00007.safetensors": "440cfaa0064ac209dfaa7fe3be3f10fcb574e490ca293651424f734d1d5e9b35",
+    "dit/diffusion_pytorch_model-00005-of-00007.safetensors": "ffe7e731f301b3fda3f56ee4b5988c3e5a490379a7fd4f6d0930c780cc59752f",
+    "dit/diffusion_pytorch_model-00006-of-00007.safetensors": "abd1635e7ddb17fdf4964ec801c54984ede72591189887e366083d29c2dc97b4",
+    "dit/diffusion_pytorch_model-00007-of-00007.safetensors": "5b81961c3b642c18d4c446442703e1051b12b597bbdcbd01322ee09debcfc3d0",
+    "text_encoder/model-00001-of-00003.safetensors": "1fd77f642f83e4a0fb45113b5699b28eb619bdb9298d7016c7e617c7f50a523a",
+    "text_encoder/model-00002-of-00003.safetensors": "931572113c2377e77d0e2111dac0f4b32d3eb5d350566dc1b20e8f7555e8e777",
+    "text_encoder/model-00003-of-00003.safetensors": "c4b520e7d61ef20bf74674cd3f3edb9038ba8f257c8355f3121e2801a2a6869b",
+    "tokenizer/tokenizer.json": "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef",
+    "vae/diffusion_pytorch_model.safetensors": "8a176c483e04f38e2886aece4f8354f7b00665f7dd7e3dce6a733a4a2c65fa07"
+  },
+  "support_sha256": {
+    "whisper-large-v3/preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+    "vocal_separator/Kim_Vocal_2.onnx": "ce74ef3b6a6024ce44211a07be9cf8bc6d87728cc852a68ab34eb8e58cde9c8b"
+  }
+}

@@ -15,18 +15,20 @@ from evaluation.clean_fid.paired import score_paired_files
 from evaluation.div2k_sr.score import archive
 
 
-def main():
+def main(model_package="tianyi.models", *, use_dataparallel=True):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     references = args.output_dir / "reference"
     generated = args.output_dir / "reconstructions"
     references.mkdir(exist_ok=True)
     generated.mkdir(exist_ok=True)
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    config_path = Path(__file__).resolve().parents[2]
+    config_path = config_path / "tianyi/models" / args.model / "config.json"
+    config = json.loads(config_path.read_text())
     scores = []
     with (
         archive("DIV2K_valid_HR.zip") as source,
@@ -65,7 +67,13 @@ def main():
     else:
         torch.set_num_threads(4)
         prepare_inception()
-        fid, kid = score_folders(generated, references, batch_size=16, kid_seed=0)
+        fid, kid = score_folders(
+            generated,
+            references,
+            batch_size=16,
+            kid_seed=0,
+            use_dataparallel=use_dataparallel,
+        )
         metrics.update(fid=fid, kid=kid)
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))

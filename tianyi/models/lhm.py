@@ -1,6 +1,7 @@
 """Run the native LHM single-image pipeline with its licensed human-model priors."""
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -11,7 +12,6 @@ from tempfile import TemporaryDirectory
 
 def checkpoint(config):
     import requests
-    from filelock import FileLock
     from huggingface_hub import constants, hf_hub_url, snapshot_download
 
     hub = {"repo_id": config["repo"], "revision": config["revision"]}
@@ -25,9 +25,13 @@ def checkpoint(config):
     # The indexed native release stores its checkpoint inside an uncompressed
     # 11.6 GB tar. Fetch the two frozen members without storing a second copy.
     directory = Path(constants.HF_HUB_CACHE) / "tianyi-lhm" / config["revision"]
+    if all((directory / name).is_file() for name in config["members"]):
+        return directory
     directory.mkdir(parents=True, exist_ok=True)
     url = hf_hub_url(**hub, filename="LHM-1B.tar")
-    with FileLock(str(directory / "download.lock")):
+    # Keep the lock file in place so the shared cache always locks the same inode.
+    with (directory / "download.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
         for name, member in config["members"].items():
             destination = directory / name
             if destination.exists():
@@ -66,7 +70,7 @@ def checkpoint(config):
     return directory
 
 
-def load_native(directory, allowed_missing):
+def load_native(directory, allowed_missing, *, device="cuda:0"):
     import torch
     from LHM.models.encoders.dinov2_fusion_wrapper import Dinov2FusionWrapper
     from LHM.models.modeling_human_lrm import ModelHumanLRMSapdinoBodyHeadSD3_5
@@ -104,10 +108,10 @@ def load_native(directory, allowed_missing):
         )
     # This upstream class changes mode in-place and returns None from train().
     model.train(False)
-    return model.to(device="cuda:0", dtype=torch.float32)
+    return model.to(device=device, dtype=torch.float32)
 
 
-def reconstruct(config, image, work, weights):
+def reconstruct(config, image, work, weights, *, device="cuda:0"):
     import torch
     from LHM.runners.infer import human_lrm
     from LHM.runners.infer.base_inferrer import Inferrer
@@ -149,8 +153,8 @@ def reconstruct(config, image, work, weights):
                     device=human_lrm.avaliable_device(),
                 )
             self.parsingnet = human_lrm.SAM2Seg()
-            self.model = load_native(weights, config["external_prefixes"]).to(
-                self.device
+            self.model = load_native(
+                weights, config["external_prefixes"], device=device
             )
             self.motion_dict = {}
 
@@ -192,7 +196,7 @@ def run(config, image, output, source, seed):
         reconstruct(config, image, Path(temporary), weights).replace(output)
 
 
-def run_cli(config_path):
+def run_cli(config_path, run_model=run):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument(
@@ -200,7 +204,7 @@ def run_cli(config_path):
     )
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    run(
+    run_model(
         json.loads(config_path.read_text()),
         args.image,
         args.output,

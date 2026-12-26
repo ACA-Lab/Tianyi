@@ -17,12 +17,14 @@ HERE = Path(__file__).parent
 ARCHITECTURE = Path("/opt/tianyi/imagedream/imagedream/configs/sd_v2_base_ipmv.yaml")
 
 
-def load_model(config):
+def load_model(config, device="cuda"):
     torch.set_num_threads(4)
     checkpoint = hf_hub_download(**config["checkpoint"])
     encoder = hf_hub_download(**config["image_encoder"])
     architecture = OmegaConf.load(ARCHITECTURE)
-    architecture.model.params.clip_config.params.version = encoder
+    clip = architecture.model.params.clip_config.params
+    clip.version = encoder
+    clip.device = device
     with TemporaryDirectory() as directory:
         architecture_path = Path(directory) / "sd_v2_base_ipmv.yaml"
         OmegaConf.save(architecture, architecture_path)
@@ -31,7 +33,7 @@ def load_model(config):
             num_frames=5,
             seed=42,
             fp16=True,
-            device="cuda",
+            device=device,
             model_name=Path(checkpoint).stem,
             config_path=str(architecture_path),
             ckpt_path=checkpoint,
@@ -68,7 +70,7 @@ def generate(model, image, prompt, seed, size, step, scale):
     return condition, views[:4]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image", type=Path)
@@ -92,7 +94,7 @@ def main():
         ]
     )
     config = json.loads((HERE / "config.json").read_text())
-    model = load_model(config)
+    model = load_model(config, device)
     for request in requests:
         condition, views = generate(
             model,

@@ -1,0 +1,25 @@
+--- a/allegro/models/transformers/block.py
++++ b/allegro/models/transformers/block.py
+@@ -820,3 +820,12 @@
+         # TODO: add support for attn.scale when we move to Torch 2.1
+-        if self.attention_mode == 'flash':
++        if query.device.type == "mlu" and self.attention_mode in ("flash", "xformers"):
++            mask = attention_mask if self.attention_mode == "xformers" else None
++            with torch.backends.mlu.sdp_kernel(
++                enable_flash=True, enable_math=False, enable_mem_efficient=True, enable_cudnn=False,
++            ):
++                hidden_states = F.scaled_dot_product_attention(
++                    query.contiguous(), key.contiguous(), value.contiguous(),
++                    attn_mask=mask, dropout_p=0.0, is_causal=False,
++                )
++        elif self.attention_mode == 'flash':
+                 # assert attention_mask is None, 'flash-attn do not support attention_mask'
+--- a/allegro/models/transformers/rope.py
++++ b/allegro/models/transformers/rope.py
+@@ -46,3 +46,5 @@
+         if (D, seq_len, device, dtype) not in self.cache:
+-            inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
++            frequency_device = torch.device("cpu") if torch.device(device).type == "mlu" else device
++            inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(frequency_device) / D))
++            inv_freq = inv_freq.to(device)
+             t = torch.arange(seq_len, device=device, dtype=inv_freq.dtype) / interpolation_scale

@@ -1,0 +1,268 @@
+--- a/run.py
++++ b/run.py
+@@ -15 +15 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -32,5 +32 @@
+-    try:
+-        polar_angle = int(estimate_elev(exp_dir))
+-    except:
+-        print("Failed to estimate polar angle")
+-        polar_angle = 90
++    polar_angle = int(estimate_elev(exp_dir))
+@@ -45 +41 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -80 +76 @@
+-    device = f"cuda:{args.gpu_idx}"
++    device = "mlu:0"
+@@ -109 +105 @@
+-    assert(torch.cuda.is_available())
++    assert torch.mlu.is_available()
+--- a/utils/zero123_utils.py
++++ b/utils/zero123_utils.py
+@@ -5 +4,0 @@
+-from diffusers.pipelines.stable_diffusion import StableDiffusionSafetyChecker
+@@ -12 +10,0 @@
+-from transformers import CLIPImageProcessor
+@@ -19 +17,3 @@
+-    pl_sd = torch.load(ckpt, map_location='cpu')
++    # The upstream checkpoint contains Lightning objects; PyTorch 2.6 changed
++    # the default to weights_only=True. This is the exact published checkpoint.
++    pl_sd = torch.load(ckpt, map_location='cpu', weights_only=False)
+@@ -22,0 +23,2 @@
++    from tianyi.models.zero123_clip import download_clip
++    config.model.params.cond_stage_config.params = {"model": download_clip()}
+@@ -24,7 +26 @@
+-    m, u = model.load_state_dict(sd, strict=False)
+-    if len(m) > 0 and verbose:
+-        print('missing keys:')
+-        print(m)
+-    if len(u) > 0 and verbose:
+-        print('unexpected keys:')
+-        print(u)
++    model.load_state_dict(sd, strict=True)
+@@ -45 +41 @@
+-        models['turncam'] = torch.compile(load_model_from_config(config, ckpt, device=device)).half()
++        models['turncam'] = load_model_from_config(config, ckpt, device=device).half()
+@@ -47,9 +43 @@
+-        models['turncam'] = torch.compile(load_model_from_config(config, ckpt, device=device))
+-    print('Instantiating StableDiffusionSafetyChecker...')
+-    models['nsfw'] = StableDiffusionSafetyChecker.from_pretrained(
+-        'CompVis/stable-diffusion-safety-checker').to(device)
+-    models['clip_fe'] = CLIPImageProcessor.from_pretrained(
+-        "openai/clip-vit-large-patch14")
+-    # We multiply all by some factor > 1 to make them less likely to be triggered.
+-    models['nsfw'].concept_embeds_weights *= 1.2
+-    models['nsfw'].special_care_embeds_weights *= 1.2
++        models['turncam'] = load_model_from_config(config, ckpt, device=device)
+@@ -61,2 +49,2 @@
+-    precision_scope = autocast if precision == 'autocast' else nullcontext
+-    with precision_scope("cuda"):
++    precision_scope = (lambda: autocast(device_type="mlu", dtype=torch.float16)) if precision == 'autocast' else nullcontext
++    with precision_scope():
+@@ -97 +85 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -133 +121 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -160 +148 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/utils/sam_utils.py
++++ b/utils/sam_utils.py
+@@ -10 +10 @@
+-    sam_checkpoint = os.path.join(os.path.dirname(__file__), "../sam_vit_h_4b8939.pth")
++    sam_checkpoint = os.environ.get("SAM_CHECKPOINT", os.path.join(os.path.dirname(__file__), "../sam_vit_h_4b8939.pth"))
+@@ -13 +13 @@
+-    device = "cuda:{}".format(device_id) if torch.cuda.is_available() else "cpu"
++    device = "mlu:0"
+@@ -36 +36 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/utils/utils.py
++++ b/utils/utils.py
+@@ -6 +5,0 @@
+-from rembg import remove
+@@ -11 +10,2 @@
+-    image_nobg = remove(image.convert('RGBA'), alpha_matting=True)
++    from rembg import new_session, remove
++    image_nobg = remove(image.convert('RGBA'), alpha_matting=True, session=new_session("u2net", providers=["CPUExecutionProvider"]))
+@@ -80 +80 @@
+-def calc_pose(phis, thetas, size, radius = 1.2, device='cuda'):
++def calc_pose(phis, thetas, size, radius = 1.2, device=None):
+@@ -81,0 +82,2 @@
++    if device is None:
++        device = "mlu"
+--- a/elevation_estimate/loftr/utils/fine_matching.py
++++ b/elevation_estimate/loftr/utils/fine_matching.py
+@@ -6 +6 @@
+-from kornia.utils.grid import create_meshgrid
++from kornia.utils import create_meshgrid
+--- a/elevation_estimate/utils/elev_est_api.py
++++ b/elevation_estimate/utils/elev_est_api.py
+@@ -30 +30 @@
+-            ckpt_path = os.path.join(current_dir, "weights/indoor_ds_new.ckpt")
++            ckpt_path = os.environ.get("ELEVATION_CHECKPOINT", os.path.join(current_dir, "weights/indoor_ds_new.ckpt"))
+@@ -38 +38 @@
+-            matcher = matcher.eval().cuda()
++            matcher = matcher.eval().to("mlu:0")
+@@ -76,2 +76,2 @@
+-            img0 = torch.from_numpy(img0_raw_resized)[None][None].cuda() / 255.
+-            img1 = torch.from_numpy(img1_raw_resized)[None][None].cuda() / 255.
++            img0 = torch.from_numpy(img0_raw_resized)[None][None].to("mlu:0") / 255.
++            img1 = torch.from_numpy(img1_raw_resized)[None][None].to("mlu:0") / 255.
+@@ -110 +110 @@
+-def gen_pose_hypothesis(center_elevation):
++def gen_pose_hypothesis(center_elevation, device="mlu:0"):
+@@ -114 +114 @@
+-    input_poses = calc_pose(elevations, azimuths, len(azimuths))
++    input_poses = calc_pose(elevations, azimuths, len(azimuths), device=device)
+@@ -131 +131 @@
+-    Xref = torch.from_numpy(Xref).cuda().float()
++    Xref = torch.from_numpy(Xref).to("mlu:0").float()
+@@ -148 +148 @@
+-def find_optim_elev(elevs, nimgs, matches, K, dbg=False):
++def find_optim_elev(elevs, nimgs, matches, K, device="mlu:0", dbg=False):
+@@ -152 +152 @@
+-        cam_poses = gen_pose_hypothesis(elev)
++        cam_poses = gen_pose_hypothesis(elev, device=device)
+@@ -172 +172 @@
+-def get_elev_est(feature_matching, min_elev=30, max_elev=150, K=None, dbg=False):
++def get_elev_est(feature_matching, min_elev=30, max_elev=150, K=None, device="mlu:0", dbg=False):
+@@ -181,2 +181,2 @@
+-            matches[f"{i}_{j}"] = torch.from_numpy(match_ij).float().cuda()
+-            matches[f"{j}_{i}"] = torch.from_numpy(match_ji).float().cuda()
++            matches[f"{i}_{j}"] = torch.from_numpy(match_ij).float().to(device)
++            matches[f"{j}_{i}"] = torch.from_numpy(match_ji).float().to(device)
+@@ -188 +188 @@
+-    optim_elev1 = find_optim_elev(elevs, 4, matches, K)
++    optim_elev1 = find_optim_elev(elevs, 4, matches, K, device=device)
+@@ -191 +191 @@
+-    optim_elev2 = find_optim_elev(elevs, 4, matches, K)
++    optim_elev2 = find_optim_elev(elevs, 4, matches, K, device=device)
+@@ -203,2 +203,2 @@
+-    K = torch.from_numpy(K).cuda().float()
+-    elev = get_elev_est(feature_matching, min_elev, max_elev, K, dbg=dbg)
++    K = torch.from_numpy(K).to("mlu:0").float()
++    elev = get_elev_est(feature_matching, min_elev, max_elev, K, device="mlu:0", dbg=dbg)
+--- a/elevation_estimate/utils/utils3d.py
++++ b/elevation_estimate/utils/utils3d.py
+@@ -36 +36 @@
+-def calc_pose(phis, thetas, size, radius=1.2):
++def calc_pose(phis, thetas, size, radius=1.2, device="mlu:0"):
+@@ -41 +41 @@
+-    device = torch.device('cuda')
++    device = torch.device(device)
+--- a/reconstruction/exp_runner_generic_blender_val.py
++++ b/reconstruction/exp_runner_generic_blender_val.py
+@@ -6,0 +7 @@
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -25,0 +27,13 @@
++
++def _move_tensor_tree(value, device):
++    """Replicate single-device DataParallel scatter without splitting the batch."""
++    if torch.is_tensor(value):
++        return value.to(device)
++    if isinstance(value, dict):
++        return type(value)((key, _move_tensor_tree(item, device)) for key, item in value.items())
++    if isinstance(value, list):
++        return [_move_tensor_tree(item, device) for item in value]
++    if isinstance(value, tuple):
++        return tuple(_move_tensor_tree(item, device) for item in value)
++    return value
++
+@@ -31 +45 @@
+-        self.device = torch.device('cuda:%d' % local_rank)
++        self.device = torch.device("mlu:0")
+@@ -33 +47 @@
+-        self.num_devices = torch.cuda.device_count()
++        self.num_devices = torch.mlu.device_count()
+@@ -453,2 +467,3 @@
+-        checkpoint = torch.load(os.path.join(self.base_exp_dir, 'checkpoints', checkpoint_name),
+-                                map_location=self.device)
++        path = os.path.join(self.base_exp_dir, "checkpoints", checkpoint_name)
++        with torch.serialization.safe_globals([np.core.multiarray.scalar, np.dtype, np.dtypes.Float64DType]):
++            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+@@ -578,2 +593,8 @@
+-        self.trainer(
+-            batch,
++        trainer_call = self.trainer
++        call_batch = batch
++        # A single MLU needs a device copy when DataParallel has no scatter kernel.
++        if self.num_devices == 1 and not hasattr(torch._C, '_scatter'):
++            trainer_call = self.trainer.module
++            call_batch = _move_tensor_tree(batch, self.device)
++        trainer_call(
++            call_batch,
+@@ -612,2 +633,4 @@
+-    torch.cuda.set_device(args.local_rank)
+-    torch.backends.cudnn.benchmark = True  # ! make training 2x faster
++    set_precision()
++    torch.mlu.set_device(args.local_rank)
++    if hasattr(torch.backends, "cudnn"):
++        torch.backends.cudnn.benchmark = True
+--- a/reconstruction/models/rays.py
++++ b/reconstruction/models/rays.py
+@@ -316,2 +316,2 @@
+-    rot = torch.from_numpy(pose[:3, :3]).cuda()
+-    trans = torch.from_numpy(pose[:3, 3]).cuda()
++    rot = torch.from_numpy(pose[:3, :3]).to("mlu:0")
++    trans = torch.from_numpy(pose[:3, 3]).to("mlu:0")
+--- a/reconstruction/models/render_utils.py
++++ b/reconstruction/models/render_utils.py
+@@ -79,0 +80,4 @@
++    # Preserve voxel centers with the MLU kernel's align_corners=False convention.
++    lengths = reversed(featureVolume.shape[-3:])
++    scale = pts_normalized.new_tensor([(n - 1) / n for n in lengths])
++    pts_normalized = pts_normalized * scale
+@@ -82 +86 @@
+-                                align_corners=True).view(-1, N_rays, n_samples)  # [C, N_rays, n_samples]
++                                align_corners=False).view(-1, N_rays, n_samples)  # [C, N_rays, n_samples]
+--- a/reconstruction/models/rendering_network.py
++++ b/reconstruction/models/rendering_network.py
+@@ -19 +18,0 @@
+-@torch.jit.script
+--- a/reconstruction/models/trainer_generic.py
++++ b/reconstruction/models/trainer_generic.py
+@@ -324 +324 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -333 +333 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -604 +604 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -612 +612 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -622 +622 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -791 +791 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -800 +800 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -937 +937 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -957 +957 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -979 +979 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -8,0 +9 @@
++from tianyi.platforms.MLU_590.one2345.noise import randn
+@@ -140 +141 @@
+-            img = torch.randn(shape, device=device)
++            img = randn(shape, device)
+@@ -239 +240 @@
+-        noise = sigma_t * noise_like(x.shape, device, repeat_noise) * temperature
++        noise = sigma_t * randn(x.shape, device, repeat_noise) * temperature

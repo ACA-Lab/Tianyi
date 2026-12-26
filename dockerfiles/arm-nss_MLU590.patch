@@ -1,0 +1,207 @@
+--- a/ng_model_gym/api.py
++++ b/ng_model_gym/api.py
+@@ -9,7 +9,6 @@
+ import torch
+ from torch.profiler import schedule
+
+-import ng_model_gym.core.utils.patch.torchao_patch  # pylint: disable=unused-import # isort: split
+ from ng_model_gym import download_pretrained_model
+ from ng_model_gym.core.config.config_model import ConfigModel
+ from ng_model_gym.core.evaluator import NGModelEvaluator
+@@ -163,6 +162,11 @@
+
+     fix_randomness(params.train.seed)
+
++    # TorchAO/PT2E patching is required only by QAT. Keeping the archived eager
++    # import here causes its unused inductor lowering module to load on the
++    # selected FP32 path under Torch 2.9. Import it at the QAT/training boundary.
++    import ng_model_gym.core.utils.patch.torchao_patch  # pylint: disable=unused-import
++
+     trainer = Trainer(params)
+
+     # Train the model (with optional profiling)
+--- a/ng_model_gym/core/evaluator/metrics.py
++++ b/ng_model_gym/core/evaluator/metrics.py
+@@ -6,7 +6,6 @@
+ from functools import cache
+ from typing import Literal
+
+-import pyiqa
+ import torch
+ from torchmetrics import Metric
+ from torchmetrics.functional.image import peak_signal_noise_ratio
+@@ -118,6 +117,8 @@
+ @cache
+ def _get_stlpips_metric(device):
+     """Gets the STLPIPS metric for a given device"""
++    import pyiqa
++
+     with suspend_tqdm_bar():
+         return pyiqa.create_metric("stlpips-vgg", device=device)
+
+--- a/ng_model_gym/core/model/base_ng_model.py
++++ b/ng_model_gym/core/model/base_ng_model.py
+@@ -7,34 +7,11 @@
+ from typing import Any, Dict, Optional, Tuple
+
+ import torch
+-from executorch.backends.arm.quantizer.arm_quantizer import (
+-    QuantizationConfig,
+-    TOSAQuantizer,
+-)
+-from executorch.backends.arm.tosa.specification import TosaSpecification
+ from torch import nn
+ from torch.fx import GraphModule
+ from torch.nn.modules.module import T
+-from torchao.quantization.pt2e import (
+-    FusedMovingAvgObsFakeQuantize,
+-    move_exported_model_to_eval,
+-    move_exported_model_to_train,
+-    MovingAverageMinMaxObserver,
+-    MovingAveragePerChannelMinMaxObserver,
+-)
+-from torchao.quantization.pt2e.quantize_pt2e import prepare_qat_pt2e
+-from torchao.quantization.pt2e.quantizer import (
+-    FixedQParamsQuantizationSpec,
+-    QuantizationSpec,
+-)
+
+ from ng_model_gym.core.config.config_model import ConfigModel
+-from ng_model_gym.core.quantization.observers import (
+-    enable_all_observers,
+-    freeze_all_observers,
+-    FusedMovingAvgObsFakeQuantizeFix,
+-    replace_fixed_qparams_fake_quant,
+-)
+ from ng_model_gym.core.utils.enum_definitions import ExportSpec
+ from ng_model_gym.core.utils.torch_utils import TensorData
+
+@@ -161,6 +138,9 @@
+             )
+         self.training = mode
+         if mode:
++            from torchao.quantization.pt2e import move_exported_model_to_train
++            from ng_model_gym.core.quantization.observers import enable_all_observers
++
+             current_network = self.get_neural_network()
+             move_exported_model_to_train(current_network)
+             enable_all_observers(current_network)
+@@ -176,6 +156,9 @@
+                 "Something went wrong. "
+                 "Internal quantize_modules method not called on QAT model before eval"
+             )
++        from torchao.quantization.pt2e import move_exported_model_to_eval
++        from ng_model_gym.core.quantization.observers import freeze_all_observers
++
+         current_network = self.get_neural_network()
+         freeze_all_observers(current_network)
+         move_exported_model_to_eval(current_network)
+@@ -198,6 +181,29 @@
+         """
+
+         logger.info("Preparing model for QAT")
++
++        # These QAT/ExecuTorch/TorchAO imports are unused by the selected FP32
++        # evaluation path. Keep them at the QAT boundary, matching the original
++        # A100 sitecustomize policy without altering FP32 model math.
++        from executorch.backends.arm.quantizer.arm_quantizer import (
++            QuantizationConfig,
++            TOSAQuantizer,
++        )
++        from executorch.backends.arm.tosa.specification import TosaSpecification
++        from torchao.quantization.pt2e import (
++            FusedMovingAvgObsFakeQuantize,
++            MovingAverageMinMaxObserver,
++            MovingAveragePerChannelMinMaxObserver,
++        )
++        from torchao.quantization.pt2e.quantize_pt2e import prepare_qat_pt2e
++        from torchao.quantization.pt2e.quantizer import (
++            FixedQParamsQuantizationSpec,
++            QuantizationSpec,
++        )
++        from ng_model_gym.core.quantization.observers import (
++            FusedMovingAvgObsFakeQuantizeFix,
++            replace_fixed_qparams_fake_quant,
++        )
+
+         # Check layer has not already been quantized
+         current_network = self.get_neural_network()
+--- a/ng_model_gym/core/model/checkpoint_loader.py
++++ b/ng_model_gym/core/model/checkpoint_loader.py
+@@ -2,6 +2,7 @@
+ # its affiliates <open-source-office@arm.com></text>
+ # SPDX-License-Identifier: Apache-2.0
+ import logging
++import os
+ from pathlib import Path
+ from typing import Any, Tuple
+
+@@ -81,7 +82,11 @@
+ def load_checkpoint(model_path: Path, params: ConfigModel, device: torch.device = None):
+     """Create a model from checkpoint"""
+     if device is None:
+-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++        requested = os.environ.get("NSS_TARGET_DEVICE")
++        if requested:
++            device = torch.device(requested)
++        else:
++            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+     if not model_path.exists() or not model_path.is_file():
+         raise FileNotFoundError(f"Weight file not found: {model_path}")
+--- a/ng_model_gym/core/utils/logging_utils.py
++++ b/ng_model_gym/core/utils/logging_utils.py
+@@ -7,7 +7,6 @@
+ import warnings
+ from pathlib import Path
+
+-import GPUtil
+ import psutil
+
+ from ng_model_gym.core.config.config_model import ConfigModel
+@@ -250,6 +249,8 @@
+     logger.info("\n".join(sys_lines))
+
+     try:
++        import GPUtil
++
+         gpus = GPUtil.getGPUs()
+         if gpus:
+             for i, gpu in enumerate(gpus):
+--- a/ng_model_gym/core/utils/system_usage_decorators.py
++++ b/ng_model_gym/core/utils/system_usage_decorators.py
+@@ -6,7 +6,11 @@
+ from functools import wraps
+
+ import torch
+-from memory_profiler import memory_usage
++
++try:
++    from memory_profiler import memory_usage
++except ModuleNotFoundError:  # diagnostic-only dependency on the selected FP32 path
++    memory_usage = None
+
+ try:
+     from gpustat import GPUStatCollection
+@@ -88,6 +92,8 @@
+
+     @wraps(func)
+     def wrapper(*args, **kwargs):
++        if memory_usage is None:
++            return func(*args, **kwargs)
+         mem_start = memory_usage(-1, interval=0.1, timeout=1)
+         res = func(*args, **kwargs)
+         mem_end = memory_usage(-1, interval=0.1, timeout=1)
+--- a/ng_model_gym/core/utils/torch_utils.py
++++ b/ng_model_gym/core/utils/torch_utils.py
+@@ -20,6 +20,10 @@
+         torch.cuda.manual_seed(seed)
+         torch.cuda.manual_seed_all(seed)  # for multi-GPU
+
++    if hasattr(torch, "mlu") and torch.mlu.is_available():
++        torch.mlu.manual_seed(seed)
++        torch.mlu.manual_seed_all(seed)
++
+     # Deterministic CUDA operations  (may reduce training performance)
+     if torch.cuda.is_available() and use_deterministic_cuda:
+         torch.backends.cudnn.deterministic = True

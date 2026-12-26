@@ -1,0 +1,99 @@
+--- a/inference.py
++++ b/inference.py
+@@ -12,0 +13 @@
++import torch_mlu
+@@ -55,2 +56,2 @@
+-    if not torch.cuda.is_available():
+-        return torch.device('cpu')
++    if not torch.mlu.is_available() or torch.mlu.device_count() != 4:
++        raise RuntimeError('This run requires four visible MLU devices')
+@@ -58,2 +59,2 @@
+-    torch.cuda.set_device(local_rank)
+-    return torch.device(f'cuda:{local_rank}')
++    torch.mlu.set_device(local_rank)
++    return torch.device(f'mlu:{local_rank}')
+--- a/src/infer_runtime/model.py
++++ b/src/infer_runtime/model.py
+@@ -87,2 +87 @@
+-        generator_device = 'cuda' if self.device.type == 'cuda' else 'cpu'
+-        generator = torch.Generator(device=generator_device).manual_seed(int(params.seed))
++        generator = torch.Generator(device=self.device).manual_seed(int(params.seed))
+@@ -159 +158 @@
+-        device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
++        device = torch.device('mlu', torch.mlu.current_device())
+--- a/src/modules/models/attention.py
++++ b/src/modules/models/attention.py
+@@ -55 +55 @@
+-                             dtype=torch.int32, device="cuda")
++                             dtype=torch.int32, device=text_mask.device)
+--- a/src/modules/models/flash_attn_utils.py
++++ b/src/modules/models/flash_attn_utils.py
+@@ -31,0 +32,2 @@
++    """
++    from flash_attn.flash_attn_interface import flash_attn_varlen_func
+@@ -33,14 +35 @@
+-    Resolution order:
+-      1. Pre-built FA3 binaries via the ``kernels`` library (no compilation).
+-      2. A source build / local installation of Flash Attention
+-         (the original behaviour, including the ``FLASH_ATTN3_PATH`` override).
+-    """
+-    symbols = _load_from_kernels()
+-    if symbols is not None:
+-        return symbols
+-
+-    symbols = _load_from_source()
+-    if symbols is not None:
+-        return symbols
+-
+-    return {}
++    return {'flash_attn_varlen_func': flash_attn_varlen_func}
+--- a/src/modules/models/mmdit/vae/wanvae.py
++++ b/src/modules/models/mmdit/vae/wanvae.py
+@@ -2,0 +3 @@
++from contextlib import contextmanager
+@@ -5 +5,0 @@
+-import torch.cuda.amp as amp
+@@ -14,0 +15,9 @@
++
++
++@contextmanager
++def vae_autocast():
++    # Keep the outer BF16 scope intact while the VAE runs in FP32.
++    with torch.autocast(device_type='mlu', enabled=False):
++        torch.set_autocast_dtype('mlu', torch.float32)
++        torch.set_autocast_enabled('mlu', True)
++        yield
+@@ -644 +653 @@
+-                 device='cuda'
++                 device='mlu'
+@@ -681 +690 @@
+-        with amp.autocast(dtype=torch.float):
++        with vae_autocast():
+@@ -691 +700 @@
+-        with amp.autocast(dtype=torch.float):
++        with vae_autocast():
+--- a/src/modules/models/pipeline.py
++++ b/src/modules/models/pipeline.py
+@@ -547 +547,2 @@
+-                noise = randn_tensor(
++                from tianyi.platforms.MLU_590.joyai_image_edit_native.noise import dedicated_noise
++                noise = dedicated_noise(
+@@ -880 +881 @@
+-                    device_type="cuda", dtype=target_dtype, enabled=autocast_enabled
++                    device_type="mlu", dtype=target_dtype, enabled=autocast_enabled
+@@ -942 +943 @@
+-                device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled
++                device_type="mlu", dtype=vae_dtype, enabled=vae_autocast_enabled
+--- a/src/modules/utils/__init__.py
++++ b/src/modules/utils/__init__.py
+@@ -17 +17 @@
+-        torch.cuda.manual_seed_all(seed)
++        torch.mlu.manual_seed_all(seed)
+@@ -30 +30 @@
+-    dist.init_process_group(backend='nccl', world_size=world_size, rank=rank)
++    dist.init_process_group(backend='cncl', world_size=world_size, rank=rank)
+--- a/src/modules/utils/fsdp_load.py
++++ b/src/modules/utils/fsdp_load.py
+@@ -120 +120 @@
+-            "cuda",
++            "mlu",

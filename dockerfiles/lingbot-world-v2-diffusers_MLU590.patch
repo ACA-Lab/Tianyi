@@ -1,0 +1,57 @@
+--- a/wan/distributed/sequence_parallel.py
++++ b/wan/distributed/sequence_parallel.py
+@@ -248,0 +249,10 @@
++def project_fp32(layers, x):
++    # FSDP supplies BF16 parameters even in the FP32 time path.
++    for layer in layers:
++        if isinstance(layer, torch.nn.Linear):
++            x = torch_F.linear(x, layer.weight.float(), layer.bias.float())
++        else:
++            x = layer(x)
++    return x
++
++
+@@ -317,5 +327,7 @@
+-    # Each chunk uses a single timestep. Keep the FP64 sinusoid on the CPU.
+-    row = sinusoidal_embedding_1d(self.freq_dim, t.cpu().long()).float().to(device)
+-    with torch.amp.autocast('mlu', dtype=torch.float32):
+-        e = self.time_embedding(row[:, None].expand(-1, padded_seq_lens, -1))
+-        e0 = self.time_projection(e).unflatten(2, (6, self.dim))
++    if t.dim() == 1:
++        t = t.expand(t.size(0), padded_seq_lens)
++    with torch.amp.autocast('mlu', enabled=False):
++        emb = sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu())
++        emb = emb.unflatten(0, t.shape).float().to(device)
++        e = project_fp32(self.time_embedding, emb)
++        e0 = project_fp32(self.time_projection, e).unflatten(2, (6, self.dim))
+--- a/wan/modules/model_fast.py
++++ b/wan/modules/model_fast.py
+@@ -287 +287 @@
+-        with torch.amp.autocast('mlu', dtype=torch.float32):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -295 +295 @@
+-        with torch.amp.autocast('mlu', dtype=torch.float32):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -315 +315 @@
+-            with torch.amp.autocast('mlu', dtype=torch.float32):
++            with torch.amp.autocast('mlu', enabled=False):
+@@ -348 +348 @@
+-        with torch.amp.autocast('mlu', dtype=torch.float32):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -350,3 +350,2 @@
+-            x = (
+-                self.head(
+-                    self.norm(x) * (1 + e[1].squeeze(2)) + e[0].squeeze(2)))
++            x = self.norm(x) * (1 + e[1].squeeze(2)) + e[0].squeeze(2)
++            x = torch_F.linear(x, self.head.weight.float(), self.head.bias.float())
+@@ -562 +561 @@
+-        with torch.amp.autocast('mlu', dtype=torch.float32):
++        with torch.amp.autocast('mlu', enabled=False):
+--- a/wan/modules/vae2_1.py
++++ b/wan/modules/vae2_1.py
+@@ -648 +648 @@
+-        with torch.amp.autocast('mlu', dtype=self.dtype):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -655 +655 @@
+-        with torch.amp.autocast('mlu', dtype=self.dtype):
++        with torch.amp.autocast('mlu', enabled=False):

@@ -13,19 +13,19 @@ from evaluation.davis_video_vae.data import input_clips
 from tianyi.models.video_vae import read_clip, save_clip
 
 
-def main():
+def main(*, model_package="tianyi.models", device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     scores = []
     with (args.output_dir / "clips.jsonl").open("w") as stream:
         for position, (name, path) in enumerate(input_clips()):
             seed = 42 + position
             torch.manual_seed(seed)
-            torch.cuda.manual_seed_all(seed)
+            getattr(torch, device).manual_seed_all(seed)
             reference = read_clip(path, infer.SIZE)
             output = infer.reconstruct(model, reference)
             mse = float(np.mean((output - reference.astype(np.float32)) ** 2))

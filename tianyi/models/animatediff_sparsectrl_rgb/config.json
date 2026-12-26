@@ -11,6 +11,7 @@
     ]
   },
   "generator_device": "cpu",
+  "posterior_seed": 342979648214654,
   "placement": "model",
   "fps": 10,
   "vbench_i2v_expected_frames": 16,

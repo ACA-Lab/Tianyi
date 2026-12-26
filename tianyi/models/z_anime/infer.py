@@ -11,7 +11,7 @@ from transformers import AutoModelForCausalLM
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     source = Path(snapshot_download(**config["checkpoint"]))
     pipeline = source / "diffusers"
     options = {"torch_dtype": torch.bfloat16, "local_files_only": True}
@@ -24,7 +24,7 @@ def load_pipeline(config):
         )
         encoder = AutoModelForCausalLM.from_pretrained(encoder_dir, **options)
     return ZImagePipeline.from_pretrained(pipeline, text_encoder=encoder, **options).to(
-        "cuda"
+        device
     )
 
 

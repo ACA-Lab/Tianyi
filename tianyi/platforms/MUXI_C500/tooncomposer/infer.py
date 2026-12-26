@@ -74,8 +74,8 @@ def encode(vae_encode, *args, **kwargs):
         return vae_encode(*args, **kwargs)
 
 
-def load_model(load):
-    model = load()
+def load_model(load, device):
+    model = load(device)
     pipe = model.pipe
     attention = pipe.dit.blocks[0].cross_attn
     attention.k.register_forward_hook(text_projection())

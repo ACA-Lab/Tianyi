@@ -1,0 +1,42 @@
+--- a/demo_utils/memory.py
++++ b/demo_utils/memory.py
+@@ -9 +9 @@
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device("mlu")
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -39 +39 @@
+-        return torch.cuda.current_device()
++        return next(self.parameters()).device
+@@ -73 +73 @@
+-        return torch.cuda.current_device()
++        return next(self.parameters()).device
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device("mlu"),
+--- a/model/causal_wan_video_dit_omniavatar.py
++++ b/model/causal_wan_video_dit_omniavatar.py
+@@ -32,3 +32,2 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++if torch.distributed.is_initialized():
++    from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size, get_sp_group
+--- a/model/wan_video_dit_omniavatar.py
++++ b/model/wan_video_dit_omniavatar.py
+@@ -13,3 +13,2 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++if torch.distributed.is_initialized():
++    from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size, get_sp_group
+--- a/OmniAvatar/OmniAvatar/models/wan_video_dit.py
++++ b/OmniAvatar/OmniAvatar/models/wan_video_dit.py
+@@ -10,3 +10,2 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++if torch.distributed.is_initialized():
++    from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size, get_sp_group

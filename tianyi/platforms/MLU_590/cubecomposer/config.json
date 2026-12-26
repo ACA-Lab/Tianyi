@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/CubeComposer",
+    "revision": "79f68ca2c7ee161ee0b33419cc0a5d9f300201a9",
+    "allow_patterns": ["cubecomposer-3k/*"]
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "allow_patterns": [
+      "diffusion_pytorch_model-*.safetensors",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.2_VAE.pth",
+      "google/umt5-xxl/*"
+    ]
+  }
+}

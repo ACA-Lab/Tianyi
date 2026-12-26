@@ -15,7 +15,7 @@ def generate(request, checkpoint, geometry, sampling):
 
     output = Path(request["output"])
     renderer = DiffusionAsShaderPipeline(output_dir=str(output.parent))
-    image = renderer.transform(load_image(request["image"]))
+    image = renderer.transform(load_image(str(request["image"])))
     moge = MoGeModel.from_pretrained(geometry).to(renderer.device)
     scene = moge.infer(image.to(renderer.device))
 

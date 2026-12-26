@@ -31,7 +31,7 @@ PROMPTS = [
 
 def cubemap(image, size, *, clip):
     return equilib.equi2cube(
-        image.to("cuda"),
+        image,
         rots={"yaw": 0.0, "pitch": 0.0, "roll": 0.0},
         w_face=size,
         cube_format="dict",
@@ -39,7 +39,7 @@ def cubemap(image, size, *, clip):
     )
 
 
-def prepare(rgb_path, depth_path):
+def prepare(rgb_path, depth_path, device):
     rgb = cv2.cvtColor(cv2.imread(str(rgb_path)), cv2.COLOR_BGR2RGB)
     rgb = cv2.resize(rgb, (1024, 512), interpolation=cv2.INTER_AREA)
     depth = cv2.resize(
@@ -56,16 +56,18 @@ def prepare(rgb_path, depth_path):
         )
         filled = depth[tuple(indices)]
     front = (
-        cubemap(torch.from_numpy(rgb).permute(2, 0, 1), 512, clip=True)["F"]
+        cubemap(torch.from_numpy(rgb).permute(2, 0, 1).to(device), 512, clip=True)["F"]
         .permute(1, 2, 0)
         .cpu()
         .numpy()
         .astype(np.uint8)
     )
     front_depth = (
-        cubemap(torch.from_numpy(filled)[None], 512, clip=False)["F"][0].cpu().numpy()
+        cubemap(torch.from_numpy(filled)[None].to(device), 512, clip=False)["F"][0]
+        .cpu()
+        .numpy()
     )
-    target = cubemap(torch.from_numpy(depth)[None], 256, clip=False)
+    target = cubemap(torch.from_numpy(depth)[None].to(device), 256, clip=False)
     return (
         front,
         front_depth,
@@ -118,13 +120,13 @@ def score(predicted, ground_truth):
     }
 
 
-def main():
+def main(load=load_model, predict=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["dreamcube"])
     parser.add_argument("--output-dir", required=True, type=Path)
     output = parser.parse_args().output_dir
     fixture = json.loads(Path(__file__).with_name("frames.json").read_text())
-    model = load_model()
+    model = load()
     results = []
     with requests.Session() as session:
         for sample in fixture["samples"]:
@@ -138,8 +140,8 @@ def main():
                 )
                 for spec in (sample["rgb"], sample["depth"])
             ]
-            front, depth, target = prepare(*paths)
-            rgb, z_faces = generate(model, front, depth, PROMPTS)
+            front, depth, target = prepare(*paths, device=model.device)
+            rgb, z_faces = predict(model, front, depth, PROMPTS)
             predicted = radial_depth(z_faces)
             np.savez_compressed(
                 output / f"{sample['stem']}.npz",

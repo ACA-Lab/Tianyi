@@ -13,7 +13,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     fill = config["fill"]
     checkpoint = config["checkpoint"]
     clip = download_files(**config["clip"])
@@ -40,7 +40,7 @@ def load_pipeline(config):
             task_register_embeddings_path=hf_hub_download(
                 **checkpoint, filename="dit_task_register_embeddings_0x1561.safetensors"
             ),
-            device=torch.device("cuda"),
+            device=torch.device(device),
             weight_dtype=torch.bfloat16,
             offload=True,
             show_progress=True,
@@ -48,7 +48,11 @@ def load_pipeline(config):
             **config["network"],
         )
     pipe.set_pipeline_offload(True)
-    reduce_workspace(pipe.ae)
+    cuda = torch.device(device).type == "cuda"
+    reduce_workspace(pipe.ae, inplace_swish=cuda)
+    if cuda:
+        # The author uses randn_like in both VAE encodes, outside the prompt generator.
+        torch.cuda.manual_seed(config["vae_seed"])
     return pipe
 
 

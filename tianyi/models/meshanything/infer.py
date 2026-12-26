@@ -47,7 +47,7 @@ def native_bert_state(checkpoint):
     return state
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     opt = hf_hub_download(
         "facebook/opt-350m",
         "config.json",
@@ -69,16 +69,21 @@ def load_pipeline():
         )
     )
     # The released BERT encoder has fused QKV tensors from BetterTransformer.
-    model.load_state_dict(native_bert_state(load_file(checkpoint, device="cuda:0")))
-    return model.cuda().eval()
+    model.load_state_dict(
+        native_bert_state(
+            load_file(checkpoint, device="cpu" if device.startswith("mlu") else device)
+        )
+    )
+    return model.to(device).eval()
 
 
 def generate(model, input_path, seed):
     set_seed(seed)
     dataset = Dataset("pc_normal", [str(input_path)], seed=seed)
     loader = torch.utils.data.DataLoader(dataset, batch_size=1)
-    points = next(iter(loader))["pc_normal"].cuda()
-    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
+    device = next(model.parameters()).device
+    points = next(iter(loader))["pc_normal"].to(device)
+    with torch.inference_mode(), torch.autocast(device.type, dtype=torch.float16):
         triangles = model(points, sampling=False)[0]
     vertices = triangles[~torch.isnan(triangles[:, 0, 0])].reshape(-1, 3).cpu()
     faces = torch.arange(len(vertices)).reshape(-1, 3).numpy()
@@ -89,7 +94,7 @@ def generate(model, input_path, seed):
     return mesh
 
 
-def main():
+def main(load_model=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--input", type=Path, required=True, help="NumPy array of XYZ and normals"
@@ -98,7 +103,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    mesh = generate(load_pipeline(), args.input, args.seed)
+    mesh = generate(load_model(), args.input, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     mesh.export(args.output)
 

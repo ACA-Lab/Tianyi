@@ -33,10 +33,7 @@ def embed(model, images, device):
     return np.concatenate(vectors)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
-    device = parser.parse_args().device
+def main(device="cuda", kid_device="cuda"):
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     expected = [f"{position:08d}.png" for position in range(10000)]
@@ -48,7 +45,7 @@ def main():
     reference_images = (Image.fromarray(image) for image in test)
     generated = embed(model, generated_images(paths), device)
     reference = embed(model, reference_images, device)
-    kid, kid_std = polynomial_kid(generated, reference, device=device)
+    kid, kid_std = polynomial_kid(generated, reference, device=kid_device)
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": kid,
@@ -60,4 +57,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    device = parser.parse_args().device
+    main(device, device)

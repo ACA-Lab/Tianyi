@@ -19,10 +19,10 @@ def load_pipeline(config):
     return pipeline
 
 
-def edit(pipeline, request, sampling):
+def edit(pipeline, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    sample_image(pipeline, request, sampling, image)
+    sample_image(pipeline, request, sampling, image, generator_device=generator_device)
 
 
 if __name__ == "__main__":

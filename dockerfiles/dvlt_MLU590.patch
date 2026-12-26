@@ -1,0 +1,25 @@
+--- a/src/dvlt/common/amp.py
++++ b/src/dvlt/common/amp.py
+@@ -11 +11 @@
+-def force_fp32(func, device_type: str = "cuda") -> callable:
++def force_fp32(func, device_type: str = "mlu") -> callable:
+--- a/src/dvlt/model/dvlt/heads.py
++++ b/src/dvlt/model/dvlt/heads.py
+@@ -248 +248 @@
+-            with torch.amp.autocast("cuda", enabled=False):
++            with torch.amp.autocast(x.device.type, enabled=False):
+@@ -251 +251 @@
+-            with torch.amp.autocast("cuda", enabled=False):
++            with torch.amp.autocast(x.device.type, enabled=False):
+@@ -274 +274 @@
+-        with torch.amp.autocast("cuda", enabled=False):
++        with torch.amp.autocast(x.device.type, enabled=False):
+--- a/src/dvlt/common/rays.py
++++ b/src/dvlt/common/rays.py
+@@ -245,2 +245,4 @@
+-    _, _, Vh = torch.linalg.svd(A)
+-    H = Vh[-1].reshape(3, 3)
++    # CNNL rejects SVD when either matrix dimension reaches 150.
++    svd_input = A.cpu() if A.device.type == "mlu" and max(A.shape[-2:]) >= 150 else A
++    _, _, Vh = torch.linalg.svd(svd_input)
++    H = Vh[-1].to(A.device).reshape(3, 3)

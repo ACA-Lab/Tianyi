@@ -15,7 +15,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0", variant="fp16", add_watermarker=None):
     root = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
@@ -26,13 +26,13 @@ def load_pipeline(config):
     }
     # The published model index contains invalid JSON.
     vae = Float32Decoder.from_pretrained(
-        root, subfolder="vae", variant="fp16", **weights
+        root, subfolder="vae", variant=variant, **weights
     ).float()
     vae.register_to_config(force_upcast=False)
     return StableDiffusionXLPipeline(
         vae=vae,
         unet=UNet2DConditionModel.from_pretrained(
-            root, subfolder="unet", variant="fp16", **weights
+            root, subfolder="unet", variant=variant, **weights
         ),
         text_encoder=CLIPTextModel.from_pretrained(
             root, subfolder="text_encoder", **weights
@@ -51,7 +51,8 @@ def load_pipeline(config):
         ),
         feature_extractor=None,
         image_encoder=None,
-    ).to("cuda:0")
+        add_watermarker=add_watermarker,
+    ).to(device)
 
 
 if __name__ == "__main__":

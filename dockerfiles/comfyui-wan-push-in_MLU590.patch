@@ -1,0 +1,56 @@
+diff --git a/comfy/ldm/flux/math.py b/comfy/ldm/flux/math.py
+index f5ac1bc..6a59509 100644
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -0,0 +1,2 @@
++import os
++
+@@ -9,0 +12,3 @@ import comfy.quant_ops
++wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++
++
+@@ -22 +27,4 @@ def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
+-    if not comfy.model_management.supports_fp64(pos.device):
++    mlu = wan_push_in and pos.device.type == "mlu"
++    if mlu:
++        device = pos.device
++    elif not comfy.model_management.supports_fp64(pos.device):
+@@ -27 +35,2 @@ def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
+-    scale = torch.linspace(0, (dim - 2) / dim, steps=dim//2, dtype=torch.float64, device=device)
++    dtype = torch.float32 if mlu else torch.float64
++    scale = torch.linspace(0, (dim - 2) / dim, steps=dim // 2, dtype=dtype, device=device)
+@@ -51 +60,3 @@ def apply_rope(xq, xk, freqs_cis):
+-    if comfy.model_management.in_training:
++    if comfy.model_management.in_training or (
++        wan_push_in and (xq.device.type == "mlu" or xk.device.type == "mlu")
++    ):
+@@ -58 +69,3 @@ def apply_rope1(x, freqs_cis):
+-    if comfy.model_management.in_training:
++    if comfy.model_management.in_training or (
++        wan_push_in and x.device.type == "mlu"
++    ):
+diff --git a/comfy/ops.py b/comfy/ops.py
+index cdbc3f8..5550878 100644
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -18,0 +19,2 @@
++import os
++
+@@ -59,0 +62,3 @@ def repeat_kv_for_gqa(k, v, query_heads, head_dim):
++wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++
++
+@@ -65,0 +71,13 @@ def scaled_dot_product_attention(q, k, v, *args, **kwargs):
++    if (
++        wan_push_in
++        and q.device.type == "mlu"
++        and q.shape[-2] >= 8192
++        and q.shape[-1] <= 256
++        and q.dtype in (torch.float16, torch.bfloat16)
++    ):
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )

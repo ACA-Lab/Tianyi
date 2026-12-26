@@ -7,7 +7,9 @@ from PIL import Image
 
 from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
-from tianyi.models.sdxl_controlnet import load_pipeline
+from tianyi.models.sdxl_controlnet import load_archive_pipeline
+
+CONFIG = Path(__file__).with_name("config.json")
 
 
 def tile_condition(image):
@@ -22,4 +24,4 @@ def generate(pipe, request, sampling):
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, generate, Path(__file__).with_name("config.json"), __doc__)
+    run_cli(load_archive_pipeline, generate, CONFIG, __doc__)

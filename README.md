@@ -37,6 +37,13 @@ bash tianyi/platforms/MUXI_C500/quantstack_qwen_image_q6_k/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
+On a Cambricon MLU590 host, [build the image and select a card](tianyi/platforms/MLU_590/README.md#setup). Run the same example with the [MLU590 launcher](tianyi/platforms/MLU_590/quantstack_qwen_image_q6_k/README.md).
+
+```bash
+bash tianyi/platforms/MLU_590/quantstack_qwen_image_q6_k/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+```
+
 <img src="docs/examples/bench.jpg" width="280" alt="Qwen-Image example of a wooden bench in a park">
 
 ### Image editing
@@ -103,6 +110,12 @@ On MetaX C500, evaluate the same 100 prompts with the [C500 GenEval runner](eval
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_q6_k
 ```
 
+On Cambricon MLU590, evaluate the same 100 prompts with the [MLU590 GenEval runner](evaluation/geneval/README.md#mlu590).
+
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model quantstack_qwen_image_q6_k
+```
+
 <a name="supported-model-ecosystem"></a>
 
 ## 🧩 Supported Model Ecosystem
@@ -145,7 +158,7 @@ The [A100 catalog](docs/a100/model-catalog.csv) links each archived result to th
 | --- | --- |
 | NVIDIA A100 | [Docker images](dockerfiles/README.md) · [Runtime inventory](docs/a100/models.csv) |
 | MetaX C500 | [Setup and model launchers](tianyi/platforms/MUXI_C500/README.md) |
-| Cambricon MLU590 | [MLU_590 branch](https://github.com/ACA-Lab/Tianyi/tree/MLU_590) |
+| Cambricon MLU590 | [Setup and model launchers](tianyi/platforms/MLU_590/README.md) |
 
 ## Contributing
 

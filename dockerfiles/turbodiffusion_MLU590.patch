@@ -1,0 +1,386 @@
+--- a/turbodiffusion/inference/wan2.1_t2v_infer.py
++++ b/turbodiffusion/inference/wan2.1_t2v_infer.py
+@@ -29,6 +29,8 @@
+ 
+ from modify_model import tensor_kwargs, create_model
+ 
++from tianyi.platforms.MLU_590.precision import set_precision
++
+ torch._dynamo.config.suppress_errors = True
+ 
+ 
+@@ -57,6 +59,7 @@
+ 
+ if __name__ == "__main__":
+     args = parse_arguments()
++    set_precision()
+ 
+     # Handle serve mode
+     if args.serve:
+@@ -73,15 +76,15 @@
+ 
+     log.info(f"Computing embedding for prompt: {args.prompt}")
+     with torch.no_grad():
+-        text_emb = get_umt5_embedding(checkpoint_path=args.text_encoder_path, prompts=args.prompt).to(**tensor_kwargs)
++        text_emb = get_umt5_embedding(checkpoint_path=args.text_encoder_path, prompts=args.prompt, device=tensor_kwargs["device"]).to(**tensor_kwargs)
+     clear_umt5_memory()
+ 
+     log.info(f"Loading DiT model from {args.dit_path}")
+     net = create_model(dit_path=args.dit_path, args=args).cpu()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     log.success("Successfully loaded DiT model.")
+     
+-    tokenizer = Wan2pt1VAEInterface(vae_pth=args.vae_path)
++    tokenizer = Wan2pt1VAEInterface(vae_pth=args.vae_path, device=tensor_kwargs["device"])
+ 
+     w, h = VIDEO_RES_SIZE_INFO[args.resolution][args.aspect_ratio]
+ 
+@@ -115,31 +118,31 @@
+     t_steps = torch.tensor(
+         [math.atan(args.sigma_max), *mid_t, 0],
+         dtype=torch.float64,
+-        device=init_noise.device,
++        device="cpu",
+     )
+ 
+     # Convert TrigFlow timesteps to RectifiedFlow
+     t_steps = torch.sin(t_steps) / (torch.cos(t_steps) + torch.sin(t_steps))
+ 
+-    # Sampling steps
+-    x = init_noise.to(torch.float64) * t_steps[0]
++    # Keep the original FP64 TrigFlow update on CPU.
++    x = init_noise.cpu().to(torch.float64) * t_steps[0]
+     ones = torch.ones(x.size(0), 1, device=x.device, dtype=x.dtype)
+     total_steps = t_steps.shape[0] - 1
+-    net.cuda()
+-    for i, (t_cur, t_next) in enumerate(tqdm(list(zip(t_steps[:-1], t_steps[1:])), desc="Sampling", total=total_steps)):
++    net.to(tensor_kwargs["device"])
++    for t_cur, t_next in tqdm(zip(t_steps[:-1], t_steps[1:]), desc="Sampling", total=total_steps):
+         with torch.no_grad():
+-            v_pred = net(x_B_C_T_H_W=x.to(**tensor_kwargs), timesteps_B_T=(t_cur.float() * ones * 1000).to(**tensor_kwargs), **condition).to(
+-                torch.float64
+-            )
++            model_input = x.to(dtype=tensor_kwargs["dtype"]).to(device=tensor_kwargs["device"])
++            model_time = (t_cur.float() * ones * 1000).to(dtype=tensor_kwargs["dtype"]).to(device=tensor_kwargs["device"])
++            v_pred = net(x_B_C_T_H_W=model_input, timesteps_B_T=model_time, **condition).cpu().to(torch.float64)
+             x = (1 - t_next) * (x - t_cur * v_pred) + t_next * torch.randn(
+                 *x.shape,
+                 dtype=torch.float32,
+                 device=tensor_kwargs["device"],
+                 generator=generator,
+-            )
+-    samples = x.float()
++            ).cpu()
++    samples = x.float().to(device=tensor_kwargs["device"])
+     net.cpu()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+ 
+     with torch.no_grad():
+         video = tokenizer.decode(samples)
+--- a/turbodiffusion/inference/modify_model.py
++++ b/turbodiffusion/inference/modify_model.py
+@@ -81,7 +81,7 @@
+     return model
+ 
+ 
+-tensor_kwargs = {"device": "cuda", "dtype": torch.bfloat16}
++tensor_kwargs = {"device": "mlu:0", "dtype": torch.bfloat16}
+ 
+ def select_model(model_name: str) -> torch.nn.Module:
+     if model_name == "Wan2.1-1.3B":
+--- a/turbodiffusion/ops/core.py
++++ b/turbodiffusion/ops/core.py
+@@ -6,23 +6,11 @@
+ import torch.nn.functional as F
+ import triton
+ import triton.language as tl
+-from turbo_diffusion_ops import quant_cuda, gemm_cuda
++from tianyi.platforms.MLU_590.turbowan21_14b_480p.ops import gemm_int8, linear_token_chunks, norm_rows, quantize_int8
+ 
+ 
+ def int8_quant(x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+-    """
+-    Quantize a floating-point tensor to int8 using a custom CUDA kernel.
+-
+-    Args:
+-        x (torch.Tensor): Input tensor of type float16/bfloat16.
+-
+-    Returns:
+-        Tuple[torch.Tensor, torch.Tensor]:
+-            - x_q: Quantized int8 tensor.
+-            - x_scale: Per-block scale tensor used for quantization.
+-    """
+-    x_q, x_scale = quant_cuda(x, None, None)
+-    return x_q, x_scale
++    return quantize_int8(x)
+ 
+ 
+ def int8_linear(
+@@ -31,29 +19,18 @@
+     w_s: torch.Tensor,
+     **kwargs,
+ ) -> torch.Tensor:
+-    """
+-    Perform an int8 GEMM (matrix multiplication) using quantized weights and a
+-    quantized version of the input. The underlying compute is performed by a
+-    custom CUDA kernel.
+-
+-    Args:
+-        x (torch.Tensor): Input activation of shape (M, K) in float32.
+-        w_q (torch.Tensor): Quantized int8 weight tensor of shape (N, K).
+-        w_s (torch.Tensor): Scale tensor associated with w_q.
+-        **kwargs: Additional options (reserved for future use).
+-
+-    Returns:
+-        torch.Tensor: Output tensor of shape (M, N) in float32.
+-    """
++    """Apply block-scaled int8 weights to BF16 activations."""
+     assert w_q.dtype == torch.int8, "Weight tensor must be int8."
+     shape = x.shape
+     x = x.reshape(-1, shape[-1])
+     m = x.shape[0]
++    if m > 512:
++        return linear_token_chunks(int8_linear, x.reshape(shape), w_q, w_s)
+     n = w_q.shape[0]
+     y = torch.zeros(m, n, dtype=x.dtype, device=x.device)
+ 
+     x_q, x_s = int8_quant(x)
+-    gemm_cuda(x_q, x_s, w_q, w_s, y)
++    gemm_int8(x_q, x_s, w_q, w_s, y)
+     return y.reshape(*shape[:-1], n)
+ 
+ def flatten_if_batched(*tensors):
+@@ -439,7 +416,7 @@
+         self.register_buffer("weight", torch.ones(dim))
+ 
+     def forward(self, x):
+-        return rmsnorm(x.float(), self.weight, self.eps).to(x.dtype)
++        return norm_rows(lambda t: rmsnorm(t.float(), self.weight, self.eps).to(t.dtype), x)
+ 
+     @classmethod
+     def from_rmsnorm(cls, original_rmsnorm):
+@@ -475,7 +452,7 @@
+             self.register_parameter("bias", None)
+ 
+     def forward(self, x):
+-        return layernorm(x.float(), self.weight, self.bias, self.eps, self.elementwise_affine).to(x.dtype)
++        return norm_rows(lambda t: layernorm(t.float(), self.weight, self.bias, self.eps, self.elementwise_affine).to(t.dtype), x)
+     
+     @classmethod
+     def from_layernorm(cls, original_layernorm):
+--- a/turbodiffusion/SLA/core.py
++++ b/turbodiffusion/SLA/core.py
+@@ -109,7 +109,7 @@
+             return (q @ kvsum) / (1e-5 + (q * ksum).sum(dim=-1, keepdim=True))
+         o_l = calc_linear(q, k, v)
+ 
+-        with torch.amp.autocast('cuda', dtype=self.dtype):
++        with torch.amp.autocast('mlu', dtype=self.dtype):
+             o_l = self.proj_l(o_l)
+         o = (o_s + o_l).to(dtype).transpose(1, 2)
+ 
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -36,7 +36,7 @@
+     x = tl.load(X + x_offset + offs_l[:, None] * D + offs_d[None, :], mask=offs_l[:, None] < L)
+ 
+     nx = min(BLOCK_L, L - idx_l * BLOCK_L)
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx
+     tl.store(XM + xm_offset + idx_l * D + offs_d, x_mean.to(XM.dtype.element_ty))
+ 
+ 
+@@ -69,4 +69,4 @@
+ 
+ def get_cuda_arch(device_index):
+     major, minor = torch.cuda.get_device_capability(device_index)
+-    return f"sm{major}{minor}"
+\ No newline at end of file
++    return f"sm{major}{minor}"
+--- a/turbodiffusion/rcm/networks/wan2pt1.py
++++ b/turbodiffusion/rcm/networks/wan2pt1.py
+@@ -23,11 +23,7 @@
+ import torch.nn as nn
+ from einops import rearrange, repeat
+ 
+-try:
+-    from flash_attn.layers.rotary import apply_rotary_emb as flash_apply_rotary_emb
+-except ImportError:
+-    flash_apply_rotary_emb = None
+-    print("flash_attn is not installed.")
++from tianyi.platforms.MLU_590.turbowan21_14b_480p.ops import rotary_fp32
+ 
+ from torch.distributed import ProcessGroup, get_process_group_ranks
+ from torch.distributed._composable.fsdp import fully_shard
+@@ -40,6 +36,12 @@
+ 
+ T5_CONTEXT_TOKEN_NUMBER = 512
+ FIRST_LAST_FRAME_CONTEXT_TOKEN_NUMBER = 257 * 2
++
++
++def _linear_fp32(module: nn.Linear, x: torch.Tensor) -> torch.Tensor:
++    """Evaluate the time projection and output head in FP32."""
++    bias = module.bias.float() if module.bias is not None else None
++    return nn.functional.linear(x.float(), module.weight.float(), bias)
+ 
+ 
+ class VideoRopePosition3DEmb(nn.Module):
+@@ -78,9 +80,9 @@
+         dim_h = self._dim_h
+         dim_t = self._dim_t
+ 
+-        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().cuda()
+-        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().cuda() / dim_h
+-        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().cuda() / dim_t
++        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t), device="cpu").float()
++        self.dim_spatial_range = torch.arange(0, dim_h, 2, device="cpu")[: (dim_h // 2)].float() / dim_h
++        self.dim_temporal_range = torch.arange(0, dim_t, 2, device="cpu")[: (dim_t // 2)].float() / dim_t
+         self._is_initialized = True
+ 
+     def generate_embeddings(
+@@ -173,7 +175,7 @@
+     sin = torch.sin(freqs).to(torch.float32)
+ 
+     # Apply the rotation
+-    rotated = flash_apply_rotary_emb(x.to(torch.float32), cos, sin, interleaved=True, inplace=False)
++    rotated = rotary_fp32(x.to(torch.float32), cos, sin)
+ 
+     return rotated.to(x.dtype)
+ 
+@@ -208,7 +210,7 @@
+         Args:
+             x(Tensor): Shape [B, L, C]
+         """
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+             return super().forward(x.float()).type_as(x)
+ 
+ 
+@@ -396,20 +398,20 @@
+             freqs(Tensor): Rope freqs, shape [1024, C / num_heads / 2]
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+             e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+ 
+         # self-attention
+         y = self.self_attn((self.norm1(x).float() * (1 + e[1]) + e[0]).type_as(x), seq_lens, freqs)
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+             x = x + y * e[2].type_as(x)
+ 
+         # cross-attention & ffn function
+         def cross_attn_ffn(x, context, context_lens, e):
+             x = x + self.cross_attn(self.norm3(x), context, context_lens)
+             y = self.ffn((self.norm2(x).float() * (1 + e[4]) + e[3]).type_as(x))
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", enabled=False):
+                 x = x + y * e[5].type_as(x)
+             return x
+ 
+@@ -448,9 +450,9 @@
+             e(Tensor): Shape [B, C]
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+-            x = self.head(self.norm(x) * (1 + e[1]) + e[0])
++            x = _linear_fp32(self.head, self.norm(x) * (1 + e[1]) + e[0])
+         return x
+ 
+ 
+@@ -668,9 +670,12 @@
+         seq_lens = torch.tensor([u.size(0) for u in x_B_L_D], dtype=torch.long)
+ 
+         # time embeddings
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e_B_D = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t_B).float())
+-            e0_B_6_D = self.time_projection(e_B_D).unflatten(1, (6, self.dim))
++        with amp.autocast("mlu", enabled=False):
++            time_input = sinusoidal_embedding_1d(self.freq_dim, t_B.cpu()).float().to(t_B.device)
++            embed_in, embed_silu, embed_out = self.time_embedding
++            project_silu, project = self.time_projection
++            e_B_D = _linear_fp32(embed_out, embed_silu(_linear_fp32(embed_in, time_input)))
++            e0_B_6_D = _linear_fp32(project, project_silu(e_B_D)).unflatten(1, (6, self.dim))
+         assert e_B_D.dtype == torch.float32 and e0_B_6_D.dtype == torch.float32
+ 
+         # context
+@@ -681,7 +686,7 @@
+             context_clip = self.img_emb(frame_cond_crossattn_emb_B_L_D)  # bs x 257 (x2) x dim
+             context_B_L_D = torch.concat([context_clip, context_B_L_D], dim=1)
+ 
+-        freqs = self.rope_position_embedding.generate_embeddings(torch.Size([B, T, H, W, self.dim])).contiguous()
++        freqs = self.rope_position_embedding.generate_embeddings(torch.Size([B, T, H, W, self.dim])).contiguous().to(x_B_L_D.device)
+         if cp_enabled:
+             freqs = split_inputs_cp(freqs, seq_dim=self.rope_position_embedding.seq_dim, cp_group=cp_group)
+ 
+--- a/turbodiffusion/rcm/utils/umt5.py
++++ b/turbodiffusion/rcm/utils/umt5.py
+@@ -465,11 +465,11 @@
+     return _t5("umt5-xxl", **cfg)
+ 
+ 
+-def load_model_torch(model, ckpt_path):
++def load_model_torch(model, ckpt_path, device):
+     if distributed.is_rank0():
+         ckpt = easy_io.load(
+             ckpt_path,
+-            map_location="cuda",
++            map_location=device,
+         )
+         model.load_state_dict(ckpt, assign=True)
+ 
+@@ -482,19 +482,20 @@
+         self,
+         text_len=512,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=None,
+         checkpoint_path="models_t5_umt5-xxl-enc-bf16.pth",
+         tokenizer_path="google/umt5-xxl",
+     ):
+         self.text_len = text_len
+         self.dtype = dtype
+-        self.device = device
++        self.device = torch.device("mlu:0") if device is None else device
++        device = self.device
+ 
+         # init model
+         model = umt5_xxl(encoder_only=True, dtype=dtype, device='meta')
+         log.info(f"loading {checkpoint_path}")
+         assert checkpoint_path.endswith(".pth")
+-        self.model = load_model_torch(model, checkpoint_path).to(device).eval()
++        self.model = load_model_torch(model, checkpoint_path, device).to(device).eval()
+         # init tokenizer
+         self.tokenizer = HuggingfaceTokenizer(name=tokenizer_path, seq_len=text_len, clean="whitespace")
+ 
+@@ -524,7 +525,7 @@
+ def get_umt5_embedding(
+     checkpoint_path: str,
+     prompts: Union[str, List[str]],
+-    device: str = "cuda",
++    device: str = "mlu:0",
+     max_length: int = 512,
+ ) -> torch.Tensor:
+     global t5_encoder
+@@ -542,4 +543,4 @@
+         del t5_encoder
+         t5_encoder = None
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/turbodiffusion/rcm/tokenizers/wan2pt1.py
++++ b/turbodiffusion/rcm/tokenizers/wan2pt1.py
+@@ -687,6 +687,7 @@
+             dtype=torch.bfloat16,
+             is_amp=False,
+             vae_pth=kwargs.get("vae_pth", ""),
++            device=kwargs["device"],
+             temporal_window=kwargs.get("temporal_window", 4),
+         )
+         del kwargs

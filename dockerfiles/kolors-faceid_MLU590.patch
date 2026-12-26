@@ -1,0 +1,55 @@
+--- a/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID.py
++++ b/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID.py
+@@ -215,7 +215,7 @@
+         for cpu_offloaded_model in [self.unet, self.text_encoder, self.vae]:
+             cpu_offload(cpu_offloaded_model, device)
+
+-    def enable_model_cpu_offload(self, gpu_id=0):
++    def enable_model_cpu_offload(self, gpu_id=0, device=None):
+         r"""
+         Offloads all models to CPU using accelerate, reducing memory usage with a low impact on performance. Compared
+         to `enable_sequential_cpu_offload`, this method moves one whole model at a time to the GPU when its `forward`
+@@ -227,11 +227,14 @@
+         else:
+             raise ImportError("`enable_model_cpu_offload` requires `accelerate v0.17.0` or higher.")
+
+-        device = torch.device(f"cuda:{gpu_id}")
++        device = torch.device(device) if device is not None else torch.device(f"cuda:{gpu_id}")
+
+         if self.device.type != "cpu":
+             self.to("cpu", silence_dtype_warnings=True)
+-            torch.cuda.empty_cache()  # otherwise we don't see the memory savings (but they probably exist)
++            if device.type == "mlu":
++                torch.mlu.empty_cache()
++            elif device.type == "cuda":
++                torch.cuda.empty_cache()
+
+         model_sequence = (
+             [self.text_encoder, self.face_clip_encoder]
+@@ -342,7 +345,7 @@
+                     max_length=256,
+                     truncation=True,
+                     return_tensors="pt",
+-                ).to('cuda')
++                ).to(device)
+                 output = text_encoder(
+                         input_ids=text_inputs['input_ids'] ,
+                         attention_mask=text_inputs['attention_mask'],
+@@ -398,7 +401,7 @@
+                     max_length=max_length,
+                     truncation=True,
+                     return_tensors="pt",
+-                ).to('cuda')
++                ).to(device)
+                 output = text_encoder(
+                         input_ids=uncond_input['input_ids'] ,
+                         attention_mask=uncond_input['attention_mask'],
+@@ -564,7 +567,7 @@
+         )
+         # if xformers or torch_2_0 is used attention block does not need
+         # to be in float32 which can save lots of memory
+-        if use_torch_2_0_or_xformers:
++        if use_torch_2_0_or_xformers and self.vae.device.type != 'mlu':
+             self.vae.post_quant_conv.to(dtype)
+             self.vae.decoder.conv_in.to(dtype)
+             self.vae.decoder.mid_block.to(dtype)

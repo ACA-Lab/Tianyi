@@ -52,7 +52,7 @@ def summarize(rows):
 
 
 @torch.inference_mode()
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -60,11 +60,12 @@ def main():
     recordings = Path(__file__).with_name("recordings.txt").read_text().splitlines()
     torch.set_num_threads(4)
     torch.manual_seed(42)
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
+    if model_package == "tianyi.models":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     np.random.seed(42)
-    inference = import_module(f"tianyi.models.{args.model}.infer")
+    inference = import_module(f"{model_package}.{args.model}.infer")
     extractor, model = inference.load()
     rows = []
     for recording in recordings:
@@ -79,9 +80,9 @@ def main():
         mask, negatives = sample_masks(length, model.config)
         result = model(
             input_values=inputs,
-            mask_time_indices=torch.as_tensor(mask, device="cuda"),
+            mask_time_indices=torch.as_tensor(mask, device=inputs.device),
             sampled_negative_indices=torch.as_tensor(
-                negatives, dtype=torch.long, device="cuda"
+                negatives, dtype=torch.long, device=inputs.device
             ),
         )
         rows.append(

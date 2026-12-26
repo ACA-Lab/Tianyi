@@ -13,7 +13,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import download_component
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     unet_path = download_component(
         config["checkpoint"],
         "unet",
@@ -42,4 +42,4 @@ def load_pipeline(config):
         safety_checker=None,
         feature_extractor=None,
         requires_safety_checker=False,
-    ).to("cuda:0")
+    ).to(device)

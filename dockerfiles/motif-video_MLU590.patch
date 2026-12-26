@@ -1,0 +1,19 @@
+--- a/diffusers/guiders/adaptive_projected_guidance.py
++++ b/diffusers/guiders/adaptive_projected_guidance.py
+@@ -239 +239 @@
+-    if diff.device.type in {"mps", "npu"}:
++    if diff.device.type in {"mps", "npu", "mlu"}:
+--- a/diffusers/models/transformers/transformer_motif_video.py
++++ b/diffusers/models/transformers/transformer_motif_video.py
+@@ -487 +487,4 @@
+-        freqs_dtype = maybe_adjust_dtype_for_device(torch.float64, hidden_states.device)
++        # Compute MLU rotary coefficients in FP64 without moving the latents.
++        device = hidden_states.device
++        freq_device = torch.device("cpu") if device.type == "mlu" else device
++        freqs_dtype = maybe_adjust_dtype_for_device(torch.float64, freq_device)
+@@ -491 +494 @@
+-                pos=grid[i].reshape(-1),
++                pos=grid[i].reshape(-1).to(freq_device),
+@@ -500 +503 @@
+-        return freqs_cos, freqs_sin
++        return freqs_cos.to(device), freqs_sin.to(device)

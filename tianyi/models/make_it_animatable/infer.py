@@ -9,16 +9,17 @@ CHECKPOINT = "output/best/new/joints.pth"
 SURFACE_POINTS = 32768
 
 
-def load_model(seed):
+def load_model(seed, *, device="cuda"):
     import torch
     from huggingface_hub import hf_hub_download
     from model import PCAE
     from util.dataset_mixamo import JOINTS_NUM, KINEMATIC_TREE
 
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
+    if device == "cuda":
+        torch.cuda.manual_seed_all(seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
 
     model = PCAE(
         N=SURFACE_POINTS,
@@ -33,7 +34,7 @@ def load_model(seed):
         joints_attn_causal=True,
     )
     model.load(hf_hub_download(MODEL, CHECKPOINT, revision=REVISION))
-    return model.cuda().eval()
+    return model.to(device).eval()
 
 
 def predict(model, vertices, faces, seed):
@@ -51,14 +52,15 @@ def predict(model, vertices, faces, seed):
     points, _ = trimesh.sample.sample_surface(mesh, SURFACE_POINTS)
     points = np.asarray((points - center) / scale, dtype=np.float32)
     with torch.inference_mode():
-        joints = model(torch.from_numpy(points).unsqueeze(0).cuda()).joints
+        device = next(model.parameters()).device
+        joints = model(torch.from_numpy(points).unsqueeze(0).to(device)).joints
     pairs = joints[0].float().cpu().numpy()
     if pairs.shape != (52, 6) or not np.isfinite(pairs).all():
         raise ValueError("Expected 52 finite joint head and tail pairs.")
     return pairs, center, scale
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--mesh", required=True, type=Path, help="NPZ with vertices and faces"
@@ -72,7 +74,7 @@ def main():
     with np.load(args.mesh) as mesh:
         vertices = np.asarray(mesh["vertices"], dtype=np.float32)
         faces = np.asarray(mesh["faces"], dtype=np.int64)
-    pairs, center, scale = predict(load_model(args.seed), vertices, faces, args.seed)
+    pairs, center, scale = predict(loader(args.seed), vertices, faces, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         args.output, heads=pairs[:, :3], tails=pairs[:, 3:], center=center, scale=scale

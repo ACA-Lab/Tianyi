@@ -31,7 +31,7 @@ def read_image(path, view):
 
 
 @torch.inference_mode()
-def extract(inception, paths, view=None, device="cuda"):
+def extract(inception, paths, view=None, *, device="cuda"):
     features = []
     for offset in range(0, len(paths), 8):
         batch = [read_image(path, view) for path in paths[offset : offset + 8]]

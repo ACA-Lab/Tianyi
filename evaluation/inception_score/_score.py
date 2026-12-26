@@ -46,20 +46,20 @@ def score(paths, device="cuda:0"):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
-    args = parser.parse_args()
+def main(device="cuda:0"):
     output = Path("/outputs")
     images = [
         output / "generated" / str(shard) / f"{index:04d}.png"
         for shard in range(2)
         for index in range(50)
     ]
-    metrics = json.dumps(score(images, args.device), indent=2)
+    metrics = json.dumps(score(images, device), indent=2)
     (output / "metrics.json").write_text(metrics + "\n")
     print(metrics)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
+    args = parser.parse_args()
+    main(args.device)

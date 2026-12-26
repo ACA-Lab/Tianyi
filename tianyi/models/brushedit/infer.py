@@ -16,7 +16,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     root = Path(snapshot_download(**config["checkpoint"]))
     brushnet = BrushNetModel.from_pretrained(
         root / "brushnetX", torch_dtype=torch.float16
@@ -28,12 +28,12 @@ def load_pipeline(config):
         low_cpu_mem_usage=False,
     )
     pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda"):
     with Image.open(request["image"]) as image:
         original = np.array(image.convert("RGB"))
     height, width = original.shape[:2]
@@ -45,8 +45,8 @@ def edit(pipe, request, sampling):
     else:
         mask = np.full((height, width), 255, dtype=np.uint8)
 
-    generator = torch.Generator("cuda").manual_seed(request["seed"])
-    with torch.autocast("cuda"):
+    generator = torch.Generator(device).manual_seed(request["seed"])
+    with torch.autocast(device, dtype=torch.float16):
         images, _, _, _ = BrushEdit_Pipeline(
             pipe, request["prompt"], mask, original, generator, **sampling
         )

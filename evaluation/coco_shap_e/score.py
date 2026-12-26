@@ -18,14 +18,14 @@ def read_view(path):
 
 
 @torch.inference_mode()
-def score(rows):
-    torch.cuda.empty_cache()
+def score(rows, *, device="cuda"):
+    torch.get_device_module(torch.device(device)).empty_cache()
     clip = (
         CLIPModel.from_pretrained(
             CLIP, revision=REVISION, torch_dtype=torch.float16, use_safetensors=True
         )
         .eval()
-        .to("cuda")
+        .to(device)
     )
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     tokens = processor(
@@ -33,7 +33,7 @@ def score(rows):
         return_tensors="pt",
         padding=True,
         truncation=True,
-    ).to("cuda")
+    ).to(device)
     text = normalize(clip.get_text_features(**tokens).float(), dim=-1)
     paths = [
         row["output"] / f"frame_{index:02d}.png"
@@ -45,7 +45,7 @@ def score(rows):
         images = [read_view(path) for path in paths[start : start + 32]]
         pixels = processor(images=images, return_tensors="pt")["pixel_values"]
         features = clip.get_image_features(
-            pixel_values=pixels.to("cuda", torch.float16)
+            pixel_values=pixels.to(device, torch.float16)
         )
         embeddings.append(normalize(features.float(), dim=-1))
     views = torch.cat(embeddings).reshape(len(rows), VIEW_COUNT, -1)

@@ -1,0 +1,59 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -54,6 +54,7 @@
+ fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+ neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+ flux2_edit = os.environ.get("TIANYI_MLU_FLUX2_EDIT") == "1"
++flux2_lcs = os.environ.get("TIANYI_MLU_FLUX2_LCS") == "1"
+ self_forcing = os.environ.get("TIANYI_MLU_SELF_FORCING") == "1"
+ if TYPE_CHECKING:
+     from comfy.model_patcher import ModelPatcher
+@@ -1450,7 +1451,7 @@
+         return torch.cuda.current_stream()
+     elif is_device_xpu(device):
+         return torch.xpu.current_stream()
+-    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit):
++    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit or flux2_lcs):
+         return torch.mlu.current_stream(device)
+     else:
+         return None
+@@ -1574,7 +1575,7 @@
+         s = ss[stream_counter]
+         stream_counters[device] = stream_counter
+         return s
+-    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit)):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit or flux2_lcs)):
+         accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+         ss = []
+         for k in range(NUM_STREAMS):
+@@ -1921,7 +1922,9 @@
+ 
+ def set_torch_device(device):
+     """Set the current device for the given torch device. Supports CUDA and XPU."""
+-    if is_device_cuda(device):
++    if flux2_lcs and is_device_type(device, "mlu"):
++        torch.mlu.set_device(device)
++    elif is_device_cuda(device):
+         torch.cuda.set_device(device)
+     elif is_device_xpu(device):
+         torch.xpu.set_device(device)
+@@ -2001,6 +2004,8 @@
+     return True
+ 
+ def should_use_bf16(device=None, model_params=0, prioritize_performance=True, manual_cast=False):
++    if device is None and flux2_lcs and is_mlu():
++        device = get_torch_device()
+     if device is not None:
+         if is_device_cpu(device): #TODO ? bf16 works on CPU but is extremely slow
+             return False
+@@ -2166,7 +2171,9 @@
+ def synchronize():
+     if cpu_mode():
+         return
+-    if is_intel_xpu():
++    if flux2_lcs and is_mlu():
++        torch.mlu.synchronize()
++    elif is_intel_xpu():
+         torch.xpu.synchronize()
+     elif torch.cuda.is_available():
+         torch.cuda.synchronize()

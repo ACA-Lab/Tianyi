@@ -7,16 +7,13 @@
       "scheduler/scheduler_config.json",
       "text_encoder/config.json",
       "text_encoder/model.safetensors",
-      "text_encoder/pytorch_model.bin",
       "tokenizer/merges.txt",
       "tokenizer/special_tokens_map.json",
       "tokenizer/tokenizer_config.json",
       "tokenizer/vocab.json",
       "unet/config.json",
-      "unet/diffusion_pytorch_model.bin",
       "unet/diffusion_pytorch_model.safetensors",
       "vae/config.json",
-      "vae/diffusion_pytorch_model.bin",
       "vae/diffusion_pytorch_model.safetensors"
     ]
   },

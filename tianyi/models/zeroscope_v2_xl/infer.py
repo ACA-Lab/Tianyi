@@ -19,21 +19,25 @@ from PIL import Image
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(checkpoint, pipeline_class):
+def load_pipeline(checkpoint, pipeline_class, prepare):
     pipe = pipeline_class.from_pretrained(
         snapshot_download(**checkpoint),
         torch_dtype=torch.float16,
         local_files_only=True,
     )
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
+    return prepare(pipe)
+
+
+def prepare_pipeline(pipe):
     pipe.enable_model_cpu_offload()
     pipe.enable_vae_slicing()
     pipe.unet.enable_forward_chunking(chunk_size=1, dim=1)
     return pipe
 
 
-def base_videos(requests, directory, config):
-    pipe = load_pipeline(config["base"], TextToVideoSDPipeline)
+def base_videos(requests, directory, config, prepare):
+    pipe = load_pipeline(config["base"], TextToVideoSDPipeline, prepare)
     for index, row in enumerate(requests):
         generator = torch.Generator("cpu").manual_seed(row["seed"])
         frames = pipe(
@@ -42,8 +46,8 @@ def base_videos(requests, directory, config):
         export_to_video(frames, str(directory / f"{index}.mp4"))
 
 
-def refine_videos(requests, directory, config):
-    pipe = load_pipeline(config["xl"], VideoToVideoSDPipeline)
+def refine_videos(requests, directory, config, prepare):
+    pipe = load_pipeline(config["xl"], VideoToVideoSDPipeline, prepare)
     for index, row in enumerate(requests):
         clip = VideoReader(str(directory / f"{index}.mp4"), ctx=cpu(0), num_threads=1)
         video = [
@@ -60,15 +64,15 @@ def refine_videos(requests, directory, config):
 
 
 @torch.inference_mode()
-def main():
+def main(prepare=prepare_pipeline, backend=torch.cuda):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     with TemporaryDirectory() as folder:
         directory = Path(folder)
-        base_videos(requests, directory, config)
+        base_videos(requests, directory, config, prepare)
         gc.collect()
-        torch.cuda.empty_cache()
-        refine_videos(requests, directory, config)
+        backend.empty_cache()
+        refine_videos(requests, directory, config, prepare)
 
 
 if __name__ == "__main__":

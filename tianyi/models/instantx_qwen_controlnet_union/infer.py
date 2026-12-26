@@ -10,7 +10,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, device=None):
     controlnet = QwenImageControlNetModel.from_pretrained(
         config["controlnet"]["repo_id"],
         revision=config["controlnet"]["revision"],
@@ -22,7 +22,7 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 

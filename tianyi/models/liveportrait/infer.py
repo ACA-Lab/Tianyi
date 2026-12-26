@@ -54,8 +54,8 @@ def load_pipeline(args):
     return LivePortraitPipeline(inference_cfg=inference, crop_cfg=crop)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument(
         "--driving",

@@ -1,0 +1,31 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -149,6 +149,13 @@
+     mlu_available = torch.mlu.is_available()
+ except:
+     mlu_available = False
++
++if mlu_available and os.environ.get("TIANYI_MLU_COMFY_DEFAULT_PRECISION") != "1":
++    from tianyi.platforms.MLU_590.precision import set_precision
++
++    set_precision(
++        convolution_tf32=os.environ.get("TIANYI_MLU_QUANTSTACK_NO_TF32") != "1"
++    )
+
+ try:
+     ixuca_available = hasattr(torch, "corex")
+@@ -1973,11 +1980,10 @@
+                 return True
+             return False
+
++    if is_mlu():
++        return True
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+     if props.major >= 8:
+         return True

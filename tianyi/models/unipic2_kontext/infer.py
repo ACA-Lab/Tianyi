@@ -1,5 +1,6 @@
 """Edit with the author UniPic-2 SD3.5 Medium Kontext pipeline."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -19,7 +20,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     snapshot = snapshot_download(**config["checkpoint"])
     options = dict(
@@ -27,8 +28,8 @@ def load_pipeline(config):
     )
     transformer = SD3Transformer2DKontextModel.from_pretrained(
         snapshot, subfolder="transformer", torch_dtype=torch.bfloat16
-    ).cuda()
-    vae = AutoencoderKL.from_pretrained(snapshot, subfolder="vae", **options).cuda()
+    ).to(device)
+    vae = AutoencoderKL.from_pretrained(snapshot, subfolder="vae", **options).to(device)
     components = {}
     for suffix, encoder, tokenizer in (
         ("", CLIPTextModelWithProjection, CLIPTokenizer),
@@ -38,7 +39,7 @@ def load_pipeline(config):
         key = f"text_encoder{suffix}"
         components[key] = encoder.from_pretrained(
             snapshot, subfolder=key, **options
-        ).cuda()
+        ).to(device)
         key = f"tokenizer{suffix}"
         components[key] = tokenizer.from_pretrained(snapshot, subfolder=key)
     return StableDiffusion3KontextPipeline(
@@ -51,7 +52,7 @@ def load_pipeline(config):
     )
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         width, height = source.size
         if width >= height:
@@ -60,9 +61,22 @@ def edit(pipe, request, sampling):
             size = (32 * round(width * 512 / height / 32), 512)
         image = source.convert("RGB").resize(size)
     sample_image(
-        pipe, request, {**sampling, "width": image.width, "height": image.height}, image
+        pipe,
+        request,
+        {**sampling, "width": image.width, "height": image.height},
+        image,
+        generator_device=device,
+    )
+
+
+def main(device="cuda:0"):
+    run_cli(
+        partial(load_pipeline, device=device),
+        partial(edit, device=device),
+        Path(__file__).with_name("config.json"),
+        __doc__,
     )
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
+    main()

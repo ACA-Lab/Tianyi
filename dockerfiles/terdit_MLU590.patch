@@ -1,0 +1,56 @@
+diff --git a/models.py b/models.py
+index eee541f..e0a3abc 100644
+--- a/models.py
++++ b/models.py
+@@ -14 +14 @@ import math
+-from typing import Optional, Tuple, List
++from typing import Optional, List
+@@ -16 +15,0 @@ from typing import Optional, Tuple, List
+-from torch.nn import RMSNorm
+@@ -21 +19,0 @@ from fairscale.nn.model_parallel.layer_inference import (
+-from flash_attn import flash_attn_func
+@@ -26,0 +25,4 @@ import torch.nn.functional as F
++from tianyi.platforms.MLU_590.terdit_600m.ops import (
++    RMSNorm, apply_rotary_emb, flash_attn_func,
++)
++
+@@ -109 +110,0 @@ class ParallelLabelEmbedder(nn.Module):
+-            drop_ids = drop_ids.cuda()
+@@ -218,33 +219 @@ class Attention(nn.Module):
+-    @staticmethod
+-    def apply_rotary_emb(
+-        xq: torch.Tensor,
+-        xk: torch.Tensor,
+-        freqs_cis: torch.Tensor,
+-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+-        """
+-        Apply rotary embeddings to input tensors using the given frequency
+-        tensor.
+-
+-        This function applies rotary embeddings to the given query 'xq' and
+-        key 'xk' tensors using the provided frequency tensor 'freqs_cis'. The
+-        input tensors are reshaped as complex numbers, and the frequency tensor
+-        is reshaped for broadcasting compatibility. The resulting tensors
+-        contain rotary embeddings and are returned as real tensors.
+-
+-        Args:
+-            xq (torch.Tensor): Query tensor to apply rotary embeddings.
+-            xk (torch.Tensor): Key tensor to apply rotary embeddings.
+-            freqs_cis (torch.Tensor): Precomputed frequency tensor for complex
+-                exponentials.
+-
+-        Returns:
+-            Tuple[torch.Tensor, torch.Tensor]: Tuple of modified query tensor
+-                and key tensor with rotary embeddings.
+-        """
+-        with torch.cuda.amp.autocast(enabled=False):
+-            xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+-            xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+-            freqs_cis = Attention.reshape_for_broadcast(freqs_cis, xq_)
+-            xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+-            xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+-            return xq_out.type_as(xq), xk_out.type_as(xk)
++    apply_rotary_emb = staticmethod(apply_rotary_emb)
+@@ -624 +593 @@ class DiT_Llama(nn.Module):
+-        return freqs_cis
++        return torch.view_as_real(freqs_cis)

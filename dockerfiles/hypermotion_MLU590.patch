@@ -1,0 +1,55 @@
+--- a/hyper/dist/__init__.py
++++ b/hyper/dist/__init__.py
+@@ -39 +39 @@
+-        device = "cuda"
++        device = "mlu" if hasattr(torch, "mlu") and torch.mlu.is_available() else "cuda"
+--- a/hyper/models/wan_image_encoder.py
++++ b/hyper/models/wan_image_encoder.py
+@@ -526 +526 @@
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast(device_type=videos.device.type, dtype=self.dtype, enabled=videos.device.type != "cpu"):
+--- a/hyper/models/wan_transformer3d.py
++++ b/hyper/models/wan_transformer3d.py
+@@ -203 +203,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.to(device="cpu", dtype=torch.float64)
+@@ -209 +210 @@
+-    return x
++    return x.float().to(device)
+@@ -455,8 +456,4 @@
+-        x = attention(
+-            #q=rope_apply(q, grid_sizes, freqs).to(dtype),
+-            #k=rope_apply(k, grid_sizes, freqs).to(dtype),
+-            q=rope_apply_with_alllens(q, grid_sizes, freqs, self.motion_scale, self.space_scale_factor).to(dtype), # use SLF_ROPE You can try not applying low-frequency enhancement in inference
+-            k=rope_apply_with_alllens(k, grid_sizes, freqs, self.motion_scale, self.space_scale_factor).to(dtype), # use SLF_ROPE
+-            v=v.to(dtype),
+-            k_lens=seq_lens,
+-            window_size=self.window_size)
++        from tianyi.platforms.MLU_590.hypermotion.attention import self_attention
++
++        x = self_attention(q, k, v, grid_sizes, seq_lens, freqs,
++                           self.motion_scale, self.space_scale_factor, dtype)
+@@ -915 +912,2 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
++        # Original complex128 coefficients stay on CPU for the MLU RoPE.
++        if device.type != "mlu" and self.freqs.device != device and torch.device(type="meta") != device:
+@@ -936 +934 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast(device_type=device.type, dtype=dtype, enabled=device.type != "cpu"):
+@@ -938 +936 @@
+-                sinusoidal_embedding_1d(self.freq_dim, t).float())
++                sinusoidal_embedding_1d(self.freq_dim, t).to(dtype))
+--- a/hyper/pipeline/pipeline_wan_hyper.py
++++ b/hyper/pipeline/pipeline_wan_hyper.py
+@@ -345,0 +346 @@
++        vae_dtype = self.vae.dtype
+@@ -347 +348 @@
+-            control = control.to(device=device, dtype=dtype)
++            control = control.to(device=device, dtype=vae_dtype)
+@@ -358 +359 @@
+-            control_image = control_image.to(device=device, dtype=dtype)
++            control_image = control_image.to(device=device, dtype=vae_dtype)
+@@ -688 +689 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype):
++                with torch.autocast(device_type=device.type, dtype=weight_dtype, enabled=device.type != "cpu"):

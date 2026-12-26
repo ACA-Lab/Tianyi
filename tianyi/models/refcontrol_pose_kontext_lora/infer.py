@@ -9,8 +9,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import edit, load_pipeline
 
 
-def prepare_pose(config):
-    model = load_pipeline(config)
+def draw_pose(config):
     pose = Image.new("RGB", (512, 512), "black")
     draw = ImageDraw.Draw(pose)
     points = config["pose"]["points"]
@@ -19,7 +18,11 @@ def prepare_pose(config):
         draw.line((*points[a], *points[b]), fill=color, width=10)
     for x, y in points.values():
         draw.ellipse((x - 7, y - 7, x + 7, y + 7), fill="white")
-    return model, pose
+    return pose
+
+
+def prepare_pose(config):
+    return load_pipeline(config), draw_pose(config)
 
 
 def combine(image, size, *, pose):
@@ -29,9 +32,15 @@ def combine(image, size, *, pose):
     return combined
 
 
-def edit_pose(model, request, sampling):
+def edit_pose(model, request, sampling, *, generator_device="cuda:0"):
     pipeline, pose = model
-    edit(pipeline, request, sampling, prepare_image=partial(combine, pose=pose))
+    edit(
+        pipeline,
+        request,
+        sampling,
+        prepare_image=partial(combine, pose=pose),
+        generator_device=generator_device,
+    )
 
 
 if __name__ == "__main__":

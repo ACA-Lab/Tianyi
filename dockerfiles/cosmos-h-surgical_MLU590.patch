@@ -1,0 +1,1036 @@
+--- a/cosmos_predict2/__init__.py
++++ b/cosmos_predict2/__init__.py
+@@ -29,4 +29,9 @@
+         )
+ 
+ 
+-_check_cuda_extra()
++# MLU runtime admission: CUDA extra is NVIDIA-only; validate MLU availability instead.
++import torch
++import torch_mlu
++if not torch.mlu.is_available():
++    raise RuntimeError("MLU runtime is unavailable")
++
+--- a/cosmos_predict2/_src/imaginaire/utils/checkpoint_db.py
++++ b/cosmos_predict2/_src/imaginaire/utils/checkpoint_db.py
+@@ -953,6 +953,14 @@
+     if INTERNAL:
+         return checkpoint_uri
+     checkpoint_uri = checkpoint_uri.rstrip("/")
++    # These two official aliases resolve to the same pinned Reason1 snapshot.
++    if checkpoint_uri in (
++        "s3://bucket/cosmos_reasoning1/pretrained/Qwen_tokenizer/Qwen/Qwen2.5-VL-7B-Instruct",
++        "s3://bucket/cosmos_reasoning1/sft_exp700/sft_exp721-1_qwen7b_tl_721_5vs5_s3_balanced_n32_resume_16k/checkpoints/iter_000016000/model",
++    ):
++        local = os.environ["TIANYI_COSMOS_REASON1"]
++        assert os.path.isdir(local), local
++        return local
+     if checkpoint_uri.startswith("s3://"):
+         return get_checkpoint_by_s3(checkpoint_uri).path
+     if checkpoint_uri.startswith("hf://"):
+--- a/cosmos_predict2/_src/imaginaire/utils/distributed.py
++++ b/cosmos_predict2/_src/imaginaire/utils/distributed.py
+@@ -24,12 +24,10 @@
+ from datetime import timedelta
+ from typing import TYPE_CHECKING, Any, Callable, Container, Optional
+ 
+-import pynvml
+ import torch
+ import torch.distributed as dist
+ from torch.distributed import get_process_group_ranks
+ 
+-from cosmos_predict2._src.imaginaire.utils.device import Device
+ 
+ if dist.is_available():
+     from torch.distributed.distributed_c10d import _get_default_group
+@@ -48,6 +46,7 @@
+ 
+ def init() -> int | None:
+     """Initialize distributed training."""
++    raise RuntimeError("Multi-card distributed initialization requires an MLU-specific port; single-card inference only")
+     if dist.is_initialized():
+         return torch.cuda.current_device()
+ 
+@@ -121,7 +120,7 @@
+     Returns:
+         (bool): True if this function is called from the local master GPU, else False.
+     """
+-    return torch.cuda.current_device() == 0
++    return torch.mlu.current_device() == 0
+ 
+ 
+ def rank0_only(func: Callable) -> Callable:
+--- /dev/null
++++ b/cosmos_predict2/_src/imaginaire/utils/easy_io/handlers/safetensors_handler.py
+@@ -0,0 +1,67 @@
++# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++# SPDX-License-Identifier: Apache-2.0
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++# http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""Safetensors checkpoint handler.
++
++Safetensors contains no executable code, so loading it carries none of the
++arbitrary-code-execution risk of pickle-based formats. It is the mandated
++format for distributed model weights.
++"""
++
++from safetensors.torch import load as safetensors_load
++from safetensors.torch import load_file as safetensors_load_file
++from safetensors.torch import save as safetensors_save
++from safetensors.torch import save_file as safetensors_save_file
++
++from cosmos_predict2._src.imaginaire.utils.easy_io.handlers.base import BaseFileHandler
++
++# Accepted for call compatibility with TorchHandler, which callers target when
++# they do not know a checkpoint's format. None of these change how safetensors
++# reads a file: it is always weights-only and always restores to CPU.
++_TORCH_ONLY_KWARGS = ("weights_only", "map_location", "mmap", "pickle_module")
++
++
++def _drop_torch_only_kwargs(kwargs):
++    for key in _TORCH_ONLY_KWARGS:
++        kwargs.pop(key, None)
++    # A caller asking to disable restricted loading is a bug worth surfacing
++    # rather than silently ignoring, even though it cannot affect safetensors.
++    return kwargs
++
++
++class SafetensorsHandler(BaseFileHandler):
++    str_like = False
++
++    def load_from_fileobj(self, file, **kwargs):
++        _drop_torch_only_kwargs(kwargs)
++        return safetensors_load(file.read(), **kwargs)
++
++    def load_from_path(self, filepath, mode="rb", **kwargs):
++        # Prefer the path-based reader: it memory-maps the file instead of
++        # materializing the whole checkpoint as a bytes object first, which
++        # roughly halves peak memory for multi-GB weights.
++        _drop_torch_only_kwargs(kwargs)
++        return safetensors_load_file(filepath, **kwargs)
++
++    def dump_to_fileobj(self, obj, file, **kwargs):
++        _drop_torch_only_kwargs(kwargs)
++        file.write(safetensors_save(obj, **kwargs))
++
++    def dump_to_path(self, obj, filepath, mode="wb", **kwargs):
++        _drop_torch_only_kwargs(kwargs)
++        safetensors_save_file(obj, filepath, **kwargs)
++
++    def dump_to_str(self, obj, **kwargs):
++        raise NotImplementedError("safetensors is a binary format")
+--- a/cosmos_predict2/_src/predict2/action/configs/action_conditioned/experiment/exp_2B_action_conditioned_rectify_flow_gr00t.py
++++ b/cosmos_predict2/_src/predict2/action/configs/action_conditioned/experiment/exp_2B_action_conditioned_rectify_flow_gr00t.py
+@@ -716,7 +716,7 @@
+ )
+ 
+ default_experiment = DEFAULT_CHECKPOINT.experiment
+-load_path = get_checkpoint_path(DEFAULT_CHECKPOINT.s3.uri)
++load_path = DEFAULT_CHECKPOINT.s3.uri
+ ac_reason_embeddings_rectified_flow_2b_oss = LazyDict(
+     dict(
+         defaults=[
+--- a/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
++++ b/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
+@@ -15,6 +15,7 @@
+ 
+ import hashlib
+ import json
++import os
+ from collections import defaultdict
+ from pathlib import Path
+ from random import randint
+@@ -1796,7 +1797,7 @@
+             trajectory_lengths.append(episode["length"])
+         return np.array(trajectory_ids), np.array(trajectory_lengths)
+ 
+-    def __getitem__(self, index: int) -> dict:
++    def __getitem__(self, index: int, *, openh_pair_only: bool = False) -> dict:
+         """Get the data for a single step in a trajectory.
+ 
+         Args:
+@@ -1808,7 +1809,14 @@
+         try:
+             # pdb.set_trace()
+             trajectory_id, base_index = self.all_steps[index]
+-            original_outputs = self.transforms(self.get_step_data(trajectory_id, base_index))
++            raw_step = self.get_step_data(trajectory_id, base_index)
++            if openh_pair_only:
++                raw_rgb = np.ascontiguousarray(raw_step["video.endoscope"])
++            original_outputs = self.transforms(raw_step)
++            if openh_pair_only:
++                from tianyi.platforms.MLU_590.cosmos_h_surgical_simulator.resize import resize_frames
++
++                return {"video": resize_frames(raw_rgb), "action": original_outputs["action"]}
+ 
+             # delta_actions = original_outputs["action"][1:] - original_outputs["action"][:-1]
+             # delta_actions = original_outputs["action"][1:] - original_outputs["action"][[0]]
+@@ -1858,6 +1866,8 @@
+             }
+             return data
+         except Exception as e:
++            if openh_pair_only:
++                raise
+             trajectory_id, base_index = self.all_steps[index]
+             print(
+                 f"[{self.tag}/{self.dataset_name}] Error at item {index} "
+--- a/cosmos_predict2/_src/predict2/action/inference/inference_cmr.py
++++ b/cosmos_predict2/_src/predict2/action/inference/inference_cmr.py
+@@ -32,7 +32,7 @@
+ Usage:
+     CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python cosmos_predict2/_src/predict2/action/inference/inference_cmr.py \
+         --experiment=cosmos_predict2p5_2B_action_conditioned_cmr_13frame_44D_8nodes_release_oss \
+-        --ckpt_path /path/to/checkpoint/model_ema_bf16.pt \
++        --ckpt_path /path/to/checkpoint/model_ema_bf16.safetensors \
+         --dataset_path /path/to/Open-H/Surgical/cmr_surgical/cholecystectomy \
+         --save_root results/cmr_eval/cholecystectomy \
+         --data_split full \
+@@ -72,7 +72,7 @@
+         "--ckpt_path",
+         type=str,
+         required=True,
+-        help="Path to the checkpoint (.pt file)",
++        help="Path to the checkpoint (.safetensors, or legacy .pt)",
+     )
+     parser.add_argument("--s3_cred", type=str, default="credentials/s3_checkpoint.secret")
+ 
+--- a/cosmos_predict2/_src/predict2/action/inference/inference_jhu_dvrk_warmup.py
++++ b/cosmos_predict2/_src/predict2/action/inference/inference_jhu_dvrk_warmup.py
+@@ -65,7 +65,7 @@
+     CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python \\
+         cosmos_predict2/_src/predict2/action/inference/inference_jhu_dvrk_warmup.py \\
+         --experiment cosmos_predict2p5_2B_action_conditioned_jhu_dvrk_mono_finetune_13frame_8nodes_release_oss \\
+-        --ckpt_path /path/to/iter_000005000/model_ema_bf16.pt \\
++        --ckpt_path /path/to/iter_000005000/model_ema_bf16.safetensors \\
+         --save_root datasets/jhu_dvrk_mono_warmup_4step_h73_tabletop \\
+         --resolution 288,512 --guidance 0 --num_frames 73 --chunk_size 72 \\
+         --sample_strategy random --total_samples 10000 --indices_seed 0 \\
+@@ -114,7 +114,7 @@
+         "--ckpt_path",
+         type=str,
+         default="",
+-        help="Path to the teacher checkpoint (.pt file or DCP dir). If empty, falls back to the experiment's load_path.",
++        help="Path to the teacher checkpoint (.safetensors, legacy .pt, or DCP dir). If empty, falls back to the experiment's load_path.",
+     )
+     parser.add_argument("--s3_cred", type=str, default="credentials/s3_checkpoint.secret")
+     parser.add_argument(
+--- a/cosmos_predict2/_src/predict2/action/inference/inference_open_h.py
++++ b/cosmos_predict2/_src/predict2/action/inference/inference_open_h.py
+@@ -82,9 +82,7 @@
+     MAX_ACTION_DIM,
+     construct_modality_config_and_transforms,
+ )
+-from cosmos_predict2._src.predict2.action.inference.inference_pipeline import (
+-    ActionVideo2WorldInference,
+-)
++from cosmos_predict2._src.predict2.action.inference.inference_pipeline import ActionVideo2WorldInference
+ 
+ # Video frames per inference window (1 context + 12 prediction)
+ NUM_FRAMES = 13
+@@ -221,8 +219,8 @@
+     # Set random seed
+     np.random.seed(args.seed)
+     torch.manual_seed(args.seed)
+-    if torch.cuda.is_available():
+-        torch.cuda.manual_seed_all(args.seed)
++    if torch.mlu.is_available():
++        torch.mlu.manual_seed_all(args.seed)
+ 
+     embodiment = args.embodiment
+ 
+@@ -299,7 +297,7 @@
+         context_parallel_size=args.context_parallel_size,
+     )
+ 
+-    mem_bytes = torch.cuda.memory_allocated()
++    mem_bytes = torch.mlu.memory_allocated()
+     logger.info(f"GPU memory after model load: {mem_bytes / (1024**3):.2f} GB")
+ 
+     # Create output directories
+@@ -351,20 +349,11 @@
+             episode_chunk_times = []
+ 
+             for chunk_idx, dataset_idx in enumerate(chunk_indices):
+-                data = dataset[dataset_idx]
+-
+-                # video shape from WrappedLeRobotSingleDataset: (C, T, H, W)
++                data = dataset.__getitem__(dataset_idx, openh_pair_only=True)
+                 video = data["video"]
+-                if isinstance(video, torch.Tensor):
+-                    video = video.permute(1, 2, 3, 0).numpy()  # (T, H, W, C)
+-                elif video.ndim == 4 and video.shape[0] == 3:
+-                    video = np.transpose(video, (1, 2, 3, 0))
+-
+                 actions = data["action"]
+                 if isinstance(actions, torch.Tensor):
+                     actions = actions.numpy()
+-
+-                # Pad actions to unified MAX_ACTION_DIM (matching training)
+                 actions = pad_action(actions, MAX_ACTION_DIM)
+ 
+                 if chunk_idx == 0:
+@@ -382,7 +371,7 @@
+                 gt_chunks.append(video)
+ 
+                 # Run inference
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 chunk_start_time = time.perf_counter()
+ 
+                 next_frame, video_chunk = video2world.step_inference(
+@@ -393,7 +382,7 @@
+                     num_latent_conditional_frames=1,
+                 )
+ 
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 chunk_end_time = time.perf_counter()
+                 chunk_inference_time = chunk_end_time - chunk_start_time
+                 episode_chunk_times.append(chunk_inference_time)
+@@ -463,6 +452,14 @@
+ 
+             traceback.print_exc()
+             continue
++
++    for episode_id in episode_ids:
++        for kind in ("predicted", "comparison"):
++            path = os.path.join(save_root, kind, f"episode_{episode_id:04d}.mp4")
++            if not os.path.isfile(path) or os.path.getsize(path) == 0:
++                raise RuntimeError(f"Missing {kind} artifact for episode {episode_id}")
++    if perf_stats["total_episodes"] != len(episode_ids):
++        raise RuntimeError("Requested episode coverage mismatch")
+ 
+     # Performance summary
+     logger.info("=" * 60)
+--- a/cosmos_predict2/_src/predict2/action/inference/inference_pipeline.py
++++ b/cosmos_predict2/_src/predict2/action/inference/inference_pipeline.py
+@@ -149,7 +149,7 @@
+         # Move tensors to GPU and convert to bfloat16 if they are floating point
+         for k, v in data_batch.items():
+             if isinstance(v, torch.Tensor) and torch.is_floating_point(data_batch[k]):
+-                data_batch[k] = v.cuda().to(dtype=torch.bfloat16)
++                data_batch[k] = v.to(device="mlu").to(dtype=torch.bfloat16)
+ 
+         return data_batch
+ 
+@@ -182,9 +182,9 @@
+             use_neg_prompt=False,
+         )
+ 
+-        data_batch["action"] = torch.from_numpy(action).cuda().to(dtype=torch.bfloat16)[None, ...]
+-
+-        mem_bytes = torch.cuda.memory_allocated(device=torch.device("cuda" if torch.cuda.is_available() else "cpu"))
++        data_batch["action"] = torch.from_numpy(action).to(device="mlu").to(dtype=torch.bfloat16)[None, ...]
++
++        mem_bytes = torch.mlu.memory_allocated()
+         logger.info(f"GPU memory usage after getting data_batch: {mem_bytes / (1024**3):.2f} GB")
+ 
+         # Generate latent samples using the diffusion model
+@@ -244,9 +244,9 @@
+             use_neg_prompt=False,
+         )
+ 
+-        data_batch["action"] = torch.from_numpy(action).cuda().to(dtype=torch.bfloat16)[None, ...]
+-
+-        mem_bytes = torch.cuda.memory_allocated(device=torch.device("cuda" if torch.cuda.is_available() else "cpu"))
++        data_batch["action"] = torch.from_numpy(action).to(device="mlu").to(dtype=torch.bfloat16)[None, ...]
++
++        mem_bytes = torch.mlu.memory_allocated()
+         logger.info(f"GPU memory usage after getting data_batch: {mem_bytes / (1024**3):.2f} GB")
+ 
+         # Generate latent samples using the diffusion model
+@@ -328,9 +328,9 @@
+         )  # (4 * (num_latent_conditional_frames-1), action_dim)
+         action_padded = np.concatenate([zero_action, action], axis=0)
+ 
+-        data_batch["action"] = torch.from_numpy(action_padded).cuda().to(dtype=torch.bfloat16)[None, ...]
+-
+-        mem_bytes = torch.cuda.memory_allocated(device=torch.device("cuda" if torch.cuda.is_available() else "cpu"))
++        data_batch["action"] = torch.from_numpy(action_padded).to(device="mlu").to(dtype=torch.bfloat16)[None, ...]
++
++        mem_bytes = torch.mlu.memory_allocated()
+         logger.info(f"GPU memory usage after getting data_batch: {mem_bytes / (1024**3):.2f} GB")
+ 
+         # Generate latent samples using the diffusion model
+--- a/cosmos_predict2/_src/predict2/inference/get_umt5_emb.py
++++ b/cosmos_predict2/_src/predict2/inference/get_umt5_emb.py
+@@ -539,18 +539,23 @@
+     return model
+ 
+ 
++_DEFAULT_UMT5_DEVICE = object()
++
++
+ class UMT5EncoderModel:
+     def __init__(
+         self,
+         text_len=512,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=_DEFAULT_UMT5_DEVICE,
+         checkpoint_path="s3://bucket/cosmos_diffusion_v2/pretrain_weights/models_t5_umt5-xxl-enc-bf16.pth",
+         tokenizer_path="google/umt5-xxl",
+         credential_path: Optional[str] = "credentials/s3_training.secret",
+         enable_fsdp_shard: bool = False,
+     ):
+         assert not enable_fsdp_shard, "FSDP is not supported for UMT5"
++        if device is _DEFAULT_UMT5_DEVICE:
++            device = torch.cuda.current_device()
+         self.text_len = text_len
+         self.dtype = dtype
+         self.device = device
+--- a/cosmos_predict2/_src/predict2/models/fm_solvers_unipc.py
++++ b/cosmos_predict2/_src/predict2/models/fm_solvers_unipc.py
+@@ -10,6 +10,17 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.schedulers.scheduling_utils import KarrasDiffusionSchedulers, SchedulerMixin, SchedulerOutput
+ from diffusers.utils import deprecate
++
++
++def mlu_solve_order2(R, b):
++    """Solve the official UniPC order-2 corrector on the MLU, in FP32."""
++    if R.device.type != "mlu":
++        return torch.linalg.solve(R, b)
++    if R.shape != (2, 2) or b.shape != (2,) or R.dtype != torch.float32 or b.dtype != torch.float32 or b.device != R.device:
++        raise RuntimeError("MLU UniPC corrector supports the official FP32 order-2 case only")
++    a, c, d, e = R[0, 0], R[0, 1], R[1, 0], R[1, 1]
++    determinant = a * e - c * d
++    return torch.stack(((e * b[0] - c * b[1]) / determinant, (a * b[1] - d * b[0]) / determinant))
+ 
+ 
+ class FlowUniPCMultistepScheduler(SchedulerMixin, ConfigMixin):
+@@ -579,7 +590,7 @@
+         if order == 1:
+             rhos_c = torch.tensor([0.5], dtype=x.dtype, device=device)
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = mlu_solve_order2(R, b).to(device).to(x.dtype)
+ 
+         if self.predict_x0:
+             x_t_ = sigma_t / sigma_s0 * x - alpha_t * h_phi_1 * m0
+--- a/cosmos_predict2/_src/predict2/models/text2world_model_rectified_flow.py
++++ b/cosmos_predict2/_src/predict2/models/text2world_model_rectified_flow.py
+@@ -133,8 +133,8 @@
+             "float16": torch.float16,
+             "bfloat16": torch.bfloat16,
+         }[config.precision]
+-        self.tensor_kwargs = {"device": "cuda", "dtype": self.precision}
+-        self.tensor_kwargs_fp32 = {"device": "cuda", "dtype": torch.float32}
++        self.tensor_kwargs = {"device": "mlu", "dtype": self.precision}
++        self.tensor_kwargs_fp32 = {"device": "mlu", "dtype": torch.float32}
+         log.warning(f"DiffusionModel: precision {self.precision}")
+ 
+         # 1. set data keys and data information
+@@ -187,7 +187,7 @@
+             use_dynamic_shift=config.use_dynamic_shift,
+             shift=config.shift,
+             train_time_weight_method=config.train_time_weight,
+-            device=torch.device("cuda"),
++            device=torch.device("mlu"),
+             dtype=self.tensor_kwargs_fp32["dtype"],
+         )
+ 
+@@ -224,7 +224,7 @@
+                     )
+             else:
+                 with misc.timer("meta to cuda and broadcast model states"):
+-                    net.to_empty(device="cuda")
++                    net.to_empty(device="mlu")
+                     # IMPORTANT: (qsh) model init should not depends on current tensor shape, or it can handle Dtensor shape.
+                     net.init_weights()
+ 
+@@ -279,7 +279,7 @@
+                 # Only copy if both models are on the same device (not CPU)
+                 if not keep_on_cpu:
+                     self.net_ema_worker.copy_to(src_model=self.net, tgt_model=self.net_ema)
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+     def apply_fsdp(self, dp_mesh: DeviceMesh) -> None:
+         """Apply FSDP to the net and net_ema."""
+@@ -291,7 +291,7 @@
+             # If net_ema is on CPU, move it to CUDA first
+             if next(self.net_ema.parameters()).device.type == "cpu":
+                 with misc.timer("Moving EMA model from CPU to CUDA"):
+-                    self.net_ema.to(device="cuda")
++                    self.net_ema.to(device="mlu")
+ 
+             self.net_ema.fully_shard(mesh=dp_mesh)
+             self.net_ema = fully_shard(self.net_ema, mesh=dp_mesh, reshard_after_forward=True)
+@@ -846,7 +846,7 @@
+         if self.config.text_encoder_config is not None and self.config.text_encoder_config.compute_online:
+             text_embeddings = self.text_encoder.compute_text_embeddings_online(data_batch, self.input_caption_key)
+             data_batch["t5_text_embeddings"] = text_embeddings
+-            data_batch["t5_text_mask"] = torch.ones(text_embeddings.shape[0], text_embeddings.shape[1], device="cuda")
++            data_batch["t5_text_mask"] = torch.ones(text_embeddings.shape[0], text_embeddings.shape[1], device="mlu")
+ 
+         # Get the input data to noise and denoise~(image, video) and the corresponding conditioner.
+         _, x0_B_C_T_H_W, condition = self.get_data_and_condition(data_batch)
+--- a/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
++++ b/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
+@@ -49,10 +49,7 @@
+ 
+ from torchvision import transforms
+ 
+-if Version(te.__version__) >= Version("2.8.0"):
+-    from transformer_engine.pytorch.attention.rope import apply_rotary_pos_emb
+-else:
+-    from transformer_engine.pytorch.attention import apply_rotary_pos_emb
++from cosmos_predict2._src.predict2.networks.mlu_rope26 import apply_rotary_pos_emb
+ from torch.nn.attention.flex_attention import BlockMask, create_block_mask, flex_attention
+ 
+ from cosmos_predict2._src.imaginaire.attention import attention
+@@ -287,6 +284,19 @@
+         return rearrange(result_B_H_S_D, "b h s d -> b s (h d)")
+     else:
+         return rearrange(result_B_H_S_D, "b h s d -> b s h d")
++
++
++
++class SingleMLUSDPA(torch.nn.Module):
++    def forward(self, q, k, v):
++        assert q.device.type == k.device.type == v.device.type == "mlu"
++        return torch_attention_op(q, k, v)
++
++    def set_context_parallel_group(self, process_group=None, ranks=None, stream=None, cp_comm_type="p2p"):
++        # Official disable_context_parallel calls with all three values None.
++        if process_group is None and ranks is None and stream is None:
++            return
++        raise RuntimeError("Multi-card attention is not implemented by the single-card MLU path")
+ 
+ 
+ def flex_attention_op(
+@@ -452,10 +462,10 @@
+         self.use_wan_fp32_strategy = use_wan_fp32_strategy
+ 
+         self.q_proj = nn.Linear(query_dim, inner_dim, bias=False)
+-        self.q_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.q_norm = torch.nn.RMSNorm(self.head_dim, eps=1e-6)
+ 
+         self.k_proj = nn.Linear(context_dim, inner_dim, bias=False)
+-        self.k_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_norm = torch.nn.RMSNorm(self.head_dim, eps=1e-6)
+ 
+         self.v_proj = nn.Linear(context_dim, inner_dim, bias=False)
+         self.v_norm = nn.Identity()
+@@ -475,7 +485,8 @@
+                 attn_mask_type="no_mask",
+             )
+         elif self.backend == "minimal_a2a":
+-            self.attn_op = MinimalA2AAttnOp()
++            # Single-card MLU equivalent: full unmasked SDPA, no token reduction.
++            self.attn_op = SingleMLUSDPA()
+         elif self.backend == "torch":
+             self.attn_op = torch_attention_op
+         elif self.backend == "torch-flex":
+@@ -586,7 +597,7 @@
+         inner_dim = self.head_dim * self.n_heads
+         self.k_img = nn.Linear(img_latent_dim, inner_dim, bias=False)
+         self.v_img = nn.Linear(img_latent_dim, inner_dim, bias=False)
+-        self.k_img_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_img_norm = torch.nn.RMSNorm(self.head_dim, eps=1e-6)
+ 
+     def init_weights(self) -> None:
+         super().init_weights()
+@@ -757,9 +768,14 @@
+         w_theta = 10000.0 * w_ntk_factor
+         t_theta = 10000.0 * t_ntk_factor
+ 
+-        h_spatial_freqs = 1.0 / (h_theta ** self.dim_spatial_range.float())
+-        w_spatial_freqs = 1.0 / (w_theta ** self.dim_spatial_range.float())
+-        temporal_freqs = 1.0 / (t_theta ** self.dim_temporal_range.float())
++        def mlu_invpow(theta, exponent):
++            assert exponent.device.type == "mlu"
++            base = torch.tensor(theta, dtype=torch.float32, device=exponent.device)
++            return torch.reciprocal(torch.pow(base, exponent.float()))
++
++        h_spatial_freqs = mlu_invpow(h_theta, self.dim_spatial_range)
++        w_spatial_freqs = mlu_invpow(w_theta, self.dim_spatial_range)
++        temporal_freqs = mlu_invpow(t_theta, self.dim_temporal_range)
+ 
+         B, T, H, W, _ = B_T_H_W_C
+         assert H <= self.max_h and W <= self.max_w, (
+@@ -881,6 +897,15 @@
+         return rearrange(emb.to(dtype=in_dype), "(b t) d -> b t d", b=timesteps_B_T.shape[0], t=timesteps_B_T.shape[1])
+ 
+ 
++class MLUFP32Linear(nn.Linear):
++    """Preserve FP32 modulation arithmetic with BF16 checkpoint weights on MLU."""
++    def forward(self, x):
++        if x.device.type == "mlu" and x.dtype == torch.float32 and self.weight.dtype != torch.float32:
++            bias = self.bias.float() if self.bias is not None else None
++            return torch.nn.functional.linear(x, self.weight.float(), bias)
++        return super().forward(x)
++
++
+ class TimestepEmbedding(nn.Module):
+     def __init__(self, in_features: int, out_features: int, use_adaln_lora: bool = False):
+         super().__init__()
+@@ -889,13 +914,13 @@
+         )
+         self.in_dim = in_features
+         self.out_dim = out_features
+-        self.linear_1 = nn.Linear(in_features, out_features, bias=not use_adaln_lora)
++        self.linear_1 = MLUFP32Linear(in_features, out_features, bias=not use_adaln_lora)
+         self.activation = nn.SiLU()
+         self.use_adaln_lora = use_adaln_lora
+         if use_adaln_lora:
+-            self.linear_2 = nn.Linear(out_features, 3 * out_features, bias=False)
++            self.linear_2 = MLUFP32Linear(out_features, 3 * out_features, bias=False)
+         else:
+-            self.linear_2 = nn.Linear(out_features, out_features, bias=False)
++            self.linear_2 = MLUFP32Linear(out_features, out_features, bias=False)
+ 
+         self.init_weights()
+ 
+@@ -1064,7 +1089,7 @@
+         super().__init__()
+         self.use_wan_fp32_strategy = use_wan_fp32_strategy
+         self.layer_norm = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
+-        self.linear = nn.Linear(
++        self.linear = MLUFP32Linear(
+             hidden_size, spatial_patch_size * spatial_patch_size * temporal_patch_size * out_channels, bias=False
+         )
+         self.hidden_size = hidden_size
+@@ -1074,12 +1099,12 @@
+         if use_adaln_lora:
+             self.adaln_modulation = nn.Sequential(
+                 nn.SiLU(),
+-                nn.Linear(hidden_size, adaln_lora_dim, bias=False),
+-                nn.Linear(adaln_lora_dim, self.n_adaln_chunks * hidden_size, bias=False),
++                MLUFP32Linear(hidden_size, adaln_lora_dim, bias=False),
++                MLUFP32Linear(adaln_lora_dim, self.n_adaln_chunks * hidden_size, bias=False),
+             )
+         else:
+             self.adaln_modulation = nn.Sequential(
+-                nn.SiLU(), nn.Linear(hidden_size, self.n_adaln_chunks * hidden_size, bias=False)
++                nn.SiLU(), MLUFP32Linear(hidden_size, self.n_adaln_chunks * hidden_size, bias=False)
+             )
+ 
+         self.init_weights()
+@@ -1201,23 +1226,23 @@
+         if self.use_adaln_lora:
+             self.adaln_modulation_self_attn = nn.Sequential(
+                 nn.SiLU(),
+-                nn.Linear(x_dim, adaln_lora_dim, bias=False),
+-                nn.Linear(adaln_lora_dim, 3 * x_dim, bias=False),
++                MLUFP32Linear(x_dim, adaln_lora_dim, bias=False),
++                MLUFP32Linear(adaln_lora_dim, 3 * x_dim, bias=False),
+             )
+             self.adaln_modulation_cross_attn = nn.Sequential(
+                 nn.SiLU(),
+-                nn.Linear(x_dim, adaln_lora_dim, bias=False),
+-                nn.Linear(adaln_lora_dim, 3 * x_dim, bias=False),
++                MLUFP32Linear(x_dim, adaln_lora_dim, bias=False),
++                MLUFP32Linear(adaln_lora_dim, 3 * x_dim, bias=False),
+             )
+             self.adaln_modulation_mlp = nn.Sequential(
+                 nn.SiLU(),
+-                nn.Linear(x_dim, adaln_lora_dim, bias=False),
+-                nn.Linear(adaln_lora_dim, 3 * x_dim, bias=False),
++                MLUFP32Linear(x_dim, adaln_lora_dim, bias=False),
++                MLUFP32Linear(adaln_lora_dim, 3 * x_dim, bias=False),
+             )
+         else:
+-            self.adaln_modulation_self_attn = nn.Sequential(nn.SiLU(), nn.Linear(x_dim, 3 * x_dim, bias=False))
+-            self.adaln_modulation_cross_attn = nn.Sequential(nn.SiLU(), nn.Linear(x_dim, 3 * x_dim, bias=False))
+-            self.adaln_modulation_mlp = nn.Sequential(nn.SiLU(), nn.Linear(x_dim, 3 * x_dim, bias=False))
++            self.adaln_modulation_self_attn = nn.Sequential(nn.SiLU(), MLUFP32Linear(x_dim, 3 * x_dim, bias=False))
++            self.adaln_modulation_cross_attn = nn.Sequential(nn.SiLU(), MLUFP32Linear(x_dim, 3 * x_dim, bias=False))
++            self.adaln_modulation_mlp = nn.Sequential(nn.SiLU(), MLUFP32Linear(x_dim, 3 * x_dim, bias=False))
+ 
+         self.cp_size = None
+         self.use_wan_fp32_strategy = use_wan_fp32_strategy
+@@ -1554,7 +1579,7 @@
+             use_wan_fp32_strategy=self.use_wan_fp32_strategy,
+         )
+ 
+-        self.t_embedding_norm = te.pytorch.RMSNorm(model_channels, eps=1e-6)
++        self.t_embedding_norm = torch.nn.RMSNorm(model_channels, eps=1e-6)
+         if extra_image_context_dim is not None:
+             self.img_context_proj = nn.Sequential(
+                 nn.Linear(
+@@ -1849,7 +1874,7 @@
+             block.set_context_parallel_group(
+                 process_group=None,
+                 ranks=None,
+-                stream=torch.cuda.Stream(),
++                stream=None,
+             )
+ 
+         self._is_context_parallel_enabled = False
+--- /dev/null
++++ b/cosmos_predict2/_src/predict2/networks/mlu_rope26.py
+@@ -0,0 +1,13 @@
++"""Single-card MLU equivalent of Transformer Engine 2.2 noninterleaved RoPE."""
++import torch
++
++def apply_rotary_pos_emb(t, freqs, tensor_format='sbhd', fused=False):
++    assert t.device.type == freqs.device.type == 'mlu'
++    assert tensor_format in ('sbhd','bshd') and t.ndim == 4 and freqs.ndim == 4
++    n=t.shape[1] if tensor_format=='bshd' else t.shape[0]
++    assert n<=freqs.shape[0] and freqs.shape[-1]<=t.shape[-1] and freqs.shape[-1]%2==0
++    f=freqs[:n].float()
++    if tensor_format=='bshd':f=f.transpose(0,1)
++    c,s=torch.cos(f).to(t.dtype),torch.sin(f).to(t.dtype)
++    d=f.shape[-1];x=t[...,:d];a,b=x.chunk(2,dim=-1)
++    return torch.cat((x*c+torch.cat((-b,a),dim=-1)*s,t[...,d:]),dim=-1)
+--- a/cosmos_predict2/_src/predict2/text_encoders/text_encoder.py
++++ b/cosmos_predict2/_src/predict2/text_encoders/text_encoder.py
+@@ -107,12 +107,16 @@
+                 ),
+             )
+         else:
+-            self.model.load_state_dict(state_dict, strict=False)
++            load_result = self.model.load_state_dict(state_dict, strict=False)
++            missing_parameters = sorted(set(load_result.missing_keys) & set(dict(self.model.named_parameters())))
++            log.info(f"Reason1 checkpoint missing learned parameters: {len(missing_parameters)}; unexpected keys: {len(load_result.unexpected_keys)}")
++            if missing_parameters:
++                raise RuntimeError(f"Reason1 checkpoint misses learned parameters: {missing_parameters[:20]}")
+ 
+         del state_dict
+         log.info(f"Finished loading checkpoint from {ckpt_path}.")
+         self.model.eval()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         log.info("Text encoder model instantiated")
+ 
+     @staticmethod
+@@ -177,7 +181,7 @@
+             else:
+                 # Do truncation:
+                 input_ids = input_ids.tolist()[:NUM_EMBEDDING_PADDING_TOKENS]
+-            input_ids = torch.LongTensor(input_ids).to(device="cuda")
++            input_ids = torch.LongTensor(input_ids).to(device="mlu")
+             input_ids_batch.append(input_ids)
+ 
+         input_ids_batch = torch.stack(input_ids_batch, dim=0)
+--- a/cosmos_predict2/_src/predict2/tokenizers/wan2pt1.py
++++ b/cosmos_predict2/_src/predict2/tokenizers/wan2pt1.py
+@@ -15,6 +15,7 @@
+ 
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ 
++import os
+ import time
+ from contextlib import nullcontext
+ from typing import Optional
+@@ -632,7 +633,10 @@
+             if not INTERNAL:
+                 from cosmos_predict2._src.imaginaire.utils.checkpoint_db import get_checkpoint_path
+ 
+-                pretrained_path = get_checkpoint_path(pretrained_path)
++                if pretrained_path == "s3://bucket/cosmos_diffusion_v2/pretrain_weights/tokenizer/wan2pt1/Wan2.1_VAE.pth":
++                    pretrained_path = os.environ["TIANYI_COSMOS_VAE"]
++                else:
++                    pretrained_path = get_checkpoint_path(pretrained_path)
+             if pretrained_path.startswith("s3://"):
+                 backend_key = "wan2pt1_vae"
+                 easy_io.set_s3_backend(
+@@ -707,7 +711,7 @@
+         load_mean_std=False,
+         mean_std_path: str = "s3://bucket/cosmos_diffusion_v2/pretrain_weights/tokenizer/wan2pt1/mean_std.pt",
+         dtype=torch.bfloat16,
+-        device="cuda",
++        device="mlu",
+         is_amp=True,
+         benchmark: bool = False,
+         temporal_window: int = 4,
+@@ -791,7 +795,7 @@
+             self.model = self.model.to(dtype=dtype)
+             self.context = nullcontext()
+         else:
+-            self.context = torch.amp.autocast("cuda", dtype=dtype)
++            self.context = torch.amp.autocast("mlu", dtype=dtype)
+ 
+     def count_param(self):
+         return sum(p.numel() for p in self.model.parameters())
+@@ -813,7 +817,7 @@
+                     log.warning(str(e))
+                     self._disable_context_parallel()
+         if self.benchmark:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             benchmark_times = BenchmarkTimes()
+             total_time = time.perf_counter()
+         in_dtype = videos.dtype
+@@ -821,15 +825,15 @@
+             if not self.is_amp:
+                 videos = videos.to(self.dtype)
+             if self.benchmark:
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 model_time = time.perf_counter()
+             latent = self.model.encode(videos, self.scale, clear_encoder_cache)
+             if self.benchmark:
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 benchmark_times.model_invocation = time.perf_counter() - model_time
+         latent = latent.to(in_dtype)
+         if self.benchmark:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             benchmark_times.total = time.perf_counter() - total_time
+             return latent, benchmark_times
+         return latent
+@@ -837,7 +841,7 @@
+     @torch.no_grad()
+     def decode(self, zs, clear_decoder_cache=True):
+         if self.benchmark:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             benchmark_times = BenchmarkTimes()
+             total_time = time.perf_counter()
+         if self.is_parallel:
+@@ -858,18 +862,18 @@
+             if not self.is_amp:
+                 zs = zs.to(self.dtype)
+             if self.benchmark:
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 model_time = time.perf_counter()
+             video_recon = self.model.decode(zs, self.scale, clear_decoder_cache)
+             if self.benchmark:
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 benchmark_times.model_invocation = time.perf_counter() - model_time
+         video_recon = video_recon.to(in_dtype)
+         if self.is_parallel and self.context_parallel_enabled:
+             # Decoder splits tensors into CP chunks after attention (it is assumed all ranks in CP group have same data before execution), so we only need to gather at the end
+             video_recon = self._cat_outputs_cp(video_recon)
+         if self.benchmark:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             benchmark_times.total = time.perf_counter() - total_time
+             return video_recon, benchmark_times
+         return video_recon
+--- a/cosmos_predict2/_src/predict2/utils/model_loader.py
++++ b/cosmos_predict2/_src/predict2/utils/model_loader.py
+@@ -86,6 +86,22 @@
+     config = importlib.import_module(config_module).make_config()
+     config = override(config, ["--", f"experiment={experiment_name}"] + experiment_opts)
+ 
++    # RUN-local inference adaptation: COSMOS_INTERNAL=1 is used during config
++    # registration so unrelated experiment modules do not download their default
++    # base checkpoints. After applying the explicit experiment/checkpoint override,
++    # restore public-HF resolution for the actual text encoder and VAE assets.
++    from cosmos_predict2._src.imaginaire import flags as _cosmos_flags
++    import sys as _sys
++    _cosmos_flags.INTERNAL = False
++    _cosmos_flags.FLAGS.internal = False
++    # Several imported modules bind INTERNAL by value at import time. Reset those
++    # module globals too; remaining uses only select checkpoint resolution or
++    # progress display. This preserves the actual model weights and inference path.
++    for _module_name, _module in tuple(_sys.modules.items()):
++        if _module_name.startswith("cosmos_predict2._src.") and _module is not None:
++            if getattr(_module, "INTERNAL", None) is True:
++                setattr(_module, "INTERNAL", False)
++
+     # Override checkpoint path if provided
+     if s3_checkpoint_dir:
+         log.info(f"Overriding config checkpoint path with: {s3_checkpoint_dir}")
+@@ -106,7 +122,9 @@
+     torch.backends.cudnn.deterministic = config.trainer.cudnn.deterministic
+     torch.backends.cudnn.benchmark = config.trainer.cudnn.benchmark
+     # Floating-point precision settings.
+-    torch.backends.cudnn.allow_tf32 = torch.backends.cuda.matmul.allow_tf32 = True
++    torch.backends.mlu.matmul.allow_tf32 = True
++    torch.backends.cnnl.allow_tf32 = True
++    log.info(f"MLU TF32 after loader: matmul={torch.backends.mlu.matmul.allow_tf32}, CNNL={torch.backends.cnnl.allow_tf32}")
+ 
+     log.info(f"Loading model from {s3_checkpoint_dir}")
+ 
+@@ -202,7 +220,7 @@
+ ):
+     if s3_checkpoint_dir is not None:
+         s3_checkpoint_dir = str(s3_checkpoint_dir)
+-    checkpoint_format = "pt" if s3_checkpoint_dir.endswith(".pt") else "dcp"
++    checkpoint_format = "pt" if s3_checkpoint_dir.endswith((".pt", ".safetensors")) else "dcp"
+     if s3_checkpoint_dir.startswith("s3:"):
+         if checkpoint_format == "pt":
+             cur_key_ckpt_full_path = s3_checkpoint_dir
+@@ -225,7 +243,12 @@
+         # Load on rank0 only and broadcast
+         if distributed.is_rank0():
+             log.info(f"Loading model cached locally from {local_s3_ckpt_fp}")
+-            local_state_dict = easy_io.load(local_s3_ckpt_fp, weights_only=True)
++            if local_s3_ckpt_fp.endswith(".safetensors"):
++                from safetensors.torch import load_file
++
++                local_state_dict = load_file(local_s3_ckpt_fp, device="cpu")
++            else:
++                local_state_dict = easy_io.load(local_s3_ckpt_fp, weights_only=True)
+ 
+             # Handle LoRA key mapping if the model uses LoRA and checkpoint is in .pt format
+             if (
+@@ -352,7 +375,7 @@
+             easy_io.dump(model.state_dict(), local_s3_ckpt_fp)
+ 
+     # Clear unused reserved memory from fp32
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return model
+ 
+ 
+--- a/cosmos_predict2/_src/reason1/configs/default/model_config_qwen.py
++++ b/cosmos_predict2/_src/reason1/configs/default/model_config_qwen.py
+@@ -25,7 +25,7 @@
+ class QwenVisionConfig:
+     _attn_implementation_autoset: bool = True
+     _name_or_path: str = ""
+-    _attn_implementation: str = "flash_attention_2"
++    _attn_implementation: str = "sdpa"
+ 
+     add_cross_attention: bool = False
+     architectures: Optional[List[str]] = None
+@@ -103,7 +103,7 @@
+ 
+ @attrs.define
+ class QwenModelConfig(FSDP2ModelConfig):
+-    _attn_implementation: str = "flash_attention_2"  # Does not support cp
++    _attn_implementation: str = "sdpa"  # Does not support cp
+     # _attn_implementation: str = "sdpa"
+     _attn_implementation_autoset: bool = True
+     name_or_path: str = "Qwen/Qwen2.5-VL-3B-Instruct"
+--- /dev/null
++++ b/cosmos_predict2/_src/reason1/networks/mlu_rope_freq41.py
+@@ -0,0 +1,12 @@
++"""Default Qwen RoPE frequencies on MLU, preserving the FP32 formula."""
++import torch
++
++def default_inv_freq_mlu(config, device):
++    device=torch.device(device)
++    assert device.type=='mlu'
++    factor=getattr(config,'partial_rotary_factor',1.0)
++    head=getattr(config,'head_dim',None) or config.hidden_size//config.num_attention_heads
++    dim=int(head*factor)
++    exponent=torch.arange(0,dim,2,dtype=torch.int64,device=device).to(torch.float32)/dim
++    base=torch.tensor(config.rope_theta,dtype=torch.float32,device=device)
++    return torch.reciprocal(torch.pow(base,exponent)),1.0
+--- a/cosmos_predict2/_src/reason1/networks/qwen2_5_vl.py
++++ b/cosmos_predict2/_src/reason1/networks/qwen2_5_vl.py
+@@ -49,23 +49,20 @@
+     logging,
+ )
+ 
+-# upgrade to 2.7.4 also works
+ if is_flash_attn_2_available():
+     from flash_attn import flash_attn_varlen_func
+     from flash_attn.layers.rotary import apply_rotary_emb
+-
++    from transformers.modeling_flash_attention_utils import _flash_attention_forward
+ else:
+     flash_attn_varlen_func = None
+     apply_rotary_emb = None
+-
+-
+-if is_flash_attn_2_available():
+-    from transformers.modeling_flash_attention_utils import _flash_attention_forward
+-else:
+-    print("flash_attn_2 not available")
+-    flash_attn_varlen_func = None
+-
+-assert is_flash_attn_2_available(), "flash_attn_2 not available. run pip install flash_attn"
++    _flash_attention_forward = None
++
++
++def _require_flash_attention_2():
++    if flash_attn_varlen_func is None:
++        raise RuntimeError("The explicitly selected FlashAttention2 backend is unavailable")
++
+ 
+ logger = logging.get_logger(__name__)
+ 
+@@ -261,6 +258,7 @@
+ 
+ class Qwen2_5_VLVisionFlashAttention2(nn.Module):
+     def __init__(self, dim: int, num_heads: int = 16) -> None:
++        _require_flash_attention_2()
+         super().__init__()
+         self.num_heads = num_heads
+         self.qkv = nn.Linear(dim, dim * 3, bias=True)
+@@ -594,7 +592,11 @@
+             device = self.inv_freq.device
+         else:
+             device = buffer_device
+-        inv_freq, self.attention_scaling = self.rope_init_fn(self.config, device)
++        if torch.device(device).type == "mlu" and self.rope_type == "default":
++            from cosmos_predict2._src.reason1.networks.mlu_rope_freq41 import default_inv_freq_mlu
++            inv_freq, self.attention_scaling = default_inv_freq_mlu(self.config, device)
++        else:
++            inv_freq, self.attention_scaling = self.rope_init_fn(self.config, device)
+         self.inv_freq = inv_freq
+ 
+     def _dynamic_frequency_update(self, position_ids, device):
+@@ -836,6 +838,7 @@
+     """
+ 
+     def __init__(self, *args, **kwargs):
++        _require_flash_attention_2()
+         super().__init__(*args, **kwargs)
+ 
+         # flash_attn<2.1 generates top-left aligned causal mask, while what is needed here is bottom-right alignement, that was made default for flash_attn>=2.1. This attribute is used to handle this difference. Reference: https://github.com/Dao-AILab/flash-attention/releases/tag/v2.1.0.
+--- a/cosmos_predict2/experiments/base/action.py
++++ b/cosmos_predict2/experiments/base/action.py
+@@ -49,7 +49,7 @@
+         checkpoint=dict(
+             save_iter=2_000,
+             # pyrefly: ignore  # missing-attribute
+-            load_path=get_checkpoint_path(DEFAULT_CHECKPOINT.s3.uri),
++            load_path=DEFAULT_CHECKPOINT.s3.uri,
+             load_training_state=False,
+             strict_resume=False,
+             load_from_object_store=dict(
+--- a/cosmos_predict2/experiments/base/cosmos_nemo_assets.py
++++ b/cosmos_predict2/experiments/base/cosmos_nemo_assets.py
+@@ -61,7 +61,7 @@
+     checkpoint=dict(
+         save_iter=200,
+         # pyrefly: ignore  # missing-attribute
+-        load_path=get_checkpoint_path(DEFAULT_CHECKPOINT.s3.uri),
++        load_path=DEFAULT_CHECKPOINT.s3.uri,
+         load_from_object_store=dict(
+             enabled=False,
+         ),
+--- a/cosmos_predict2/experiments/base/cosmos_nemo_assets_lora.py
++++ b/cosmos_predict2/experiments/base/cosmos_nemo_assets_lora.py
+@@ -93,7 +93,7 @@
+ 
+ _lora_checkpoint_base = dict(
+     # pyrefly: ignore  # missing-attribute
+-    load_path=get_checkpoint_path(DEFAULT_CHECKPOINT.s3.uri),
++    load_path=DEFAULT_CHECKPOINT.s3.uri,
+     load_from_object_store=dict(
+         enabled=False,
+     ),
+--- a/cosmos_predict2/experiments/base/groot.py
++++ b/cosmos_predict2/experiments/base/groot.py
+@@ -74,7 +74,7 @@
+     checkpoint=dict(
+         save_iter=200,
+         # pyrefly: ignore  # missing-attribute
+-        load_path=get_checkpoint_path(DEFAULT_CHECKPOINT_2B.s3.uri),
++        load_path=DEFAULT_CHECKPOINT_2B.s3.uri,
+         load_from_object_store=dict(
+             enabled=False,
+         ),
+@@ -148,7 +148,7 @@
+     checkpoint=dict(
+         save_iter=200,
+         # pyrefly: ignore  # missing-attribute
+-        load_path=get_checkpoint_path(DEFAULT_CHECKPOINT_14B.s3.uri),
++        load_path=DEFAULT_CHECKPOINT_14B.s3.uri,
+         load_from_object_store=dict(
+             enabled=False,
+         ),

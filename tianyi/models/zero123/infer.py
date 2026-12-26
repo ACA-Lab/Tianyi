@@ -22,7 +22,7 @@ DEFAULT_SEED = 428
 NOMINAL_DISTANCE = 0.0
 
 
-def load_model(seed):
+def load_model(seed, *, device=DEVICE):
     config = json.loads(CONFIG.read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     model_config = OmegaConf.load(NETWORK).model
@@ -31,23 +31,23 @@ def load_model(seed):
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     model = instantiate_from_config(model_config)
     model.load_state_dict(state["state_dict"], strict=True)
-    model.eval().to(DEVICE)
+    model.eval().to(device)
     return model, DDIMSampler(model), config["sampling"]
 
 
-def prepare_source(path):
+def prepare_source(path, *, device=DEVICE):
     with Image.open(path) as image:
         rgba = image.convert("RGBA").resize((256, 256), Image.Resampling.LANCZOS)
     white = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
     rgb = Image.alpha_composite(white, rgba).convert("RGB")
     pixels = np.asarray(rgb, dtype=np.float32) / 255
-    return torch.from_numpy(pixels).permute(2, 0, 1)[None].to(DEVICE) * 2 - 1
+    return torch.from_numpy(pixels).permute(2, 0, 1)[None].to(device) * 2 - 1
 
 
 @torch.no_grad()
 def generate_views(model_bundle, source, angles):
     model, sampler, sampling = model_bundle
-    pixels = prepare_source(source)
+    pixels = prepare_source(source, device=model.device)
     with model.ema_scope():
         encoded = model.get_learned_conditioning(pixels)
         for elevation, azimuth, distance in angles:
@@ -84,7 +84,7 @@ def generate_views(model_bundle, source, angles):
             yield Image.fromarray(rgb[0].permute(1, 2, 0).cpu().numpy())
 
 
-def main():
+def main(*, loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -93,7 +93,7 @@ def main():
     parser.add_argument("--distance", type=float, default=NOMINAL_DISTANCE)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
-    model = load_model(args.seed)
+    model = loader(args.seed)
     angles = [(args.elevation, args.azimuth, args.distance)]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     next(generate_views(model, args.image, angles)).save(args.output)

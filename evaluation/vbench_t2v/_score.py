@@ -104,21 +104,24 @@ def framewise_background():
     module.background_consistency = chunked
 
 
-def main(*, configure=None):
+def main(device="cuda", *, configure=None, incomplete_metric=None):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric-name", default="vbench_macro_mean_16")
+    parser.add_argument("--device", default=device)
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--match-color-boxes", action="store_true")
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--grit-device", choices=("cuda", "cpu"))
     parser.add_argument("--scene-device", choices=("cuda", "cpu"))
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--omit-undefined-color", action="store_true")
-    parser.add_argument("--clip-on-cuda", action="store_true")
+    parser.add_argument(
+        "--clip-on-cuda", "--clip-on-mlu", dest="clip_only", action="store_true"
+    )
     parser.add_argument("--dynamic-degree-dir", type=Path)
+    parser.add_argument("--cpu-dimensions", nargs="+", default=())
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"
@@ -171,7 +174,8 @@ def main(*, configure=None):
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
-        device = "cpu" if args.clip_on_cuda and dim not in CLIP else args.device
+        use_cpu = dim in args.cpu_dimensions or (args.clip_only and dim not in CLIP)
+        device = "cpu" if use_cpu else args.device
         if dim in GRIT:
             device = torch.device(args.grit_device or device)
         elif dim == "scene" and args.scene_device:
@@ -199,9 +203,14 @@ def main(*, configure=None):
     if len(scores) != 16 or (args.fixtures is None and len(fixtures) != 15):
         raise ValueError("Incomplete VBench coverage for the frozen protocol")
     defined = [score for score in scores.values() if score is not None]
+    metric = (
+        incomplete_metric
+        if len(defined) < 16 and incomplete_metric
+        else args.metric_name
+    )
     metrics = {
         **{"vbench_" + k: v for k, v in scores.items()},
-        args.metric_name: sum(defined) / len(defined),
+        metric: sum(defined) / len(defined),
         "videos": len(fixtures),
         "decodable_rate": 1.0,
         "dimension_sample_counts": {dim: len(rows) for dim, rows in groups.items()},

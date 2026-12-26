@@ -1,5 +1,6 @@
 """Recreate the 15 X-Dance driving clips and corresponding first-frame references."""
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -11,7 +12,7 @@ FFMPEG = "/opt/tianyi/xdance/bin/ffmpeg"
 FILTER = "fps=16,scale=480:832:force_original_aspect_ratio=decrease,pad=480:832:(ow-iw)/2:(oh-ih)/2:color=black"
 
 
-def prepare(output):
+def prepare(output, *, ffmpeg=FFMPEG):
     fixture = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     dataset = dict(
         repo_id=fixture["repo_id"], repo_type="dataset", revision=fixture["revision"]
@@ -29,7 +30,7 @@ def prepare(output):
         )
         control = inputs / f"control_{i:02d}.mp4"
         ref = inputs / f"reference_{i:02d}.png"
-        cmd = [FFMPEG, "-v", "error", "-y"]
+        cmd = [ffmpeg, "-v", "error", "-y"]
         subprocess.run(
             [
                 *cmd,
@@ -78,4 +79,6 @@ def prepare(output):
 
 
 if __name__ == "__main__":
-    prepare(Path("/outputs"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ffmpeg", default=FFMPEG)
+    prepare(Path("/outputs"), ffmpeg=parser.parse_args().ffmpeg)

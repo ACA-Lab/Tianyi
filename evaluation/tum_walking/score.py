@@ -79,7 +79,7 @@ def score(predicted, truth):
     }
 
 
-def main():
+def main(predict=predict):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["human3r"], required=True)
     parser.add_argument("--output-dir", required=True, type=Path)

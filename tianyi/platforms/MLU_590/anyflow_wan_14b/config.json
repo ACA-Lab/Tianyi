@@ -1,0 +1,11 @@
+{
+  "vbench_decoded_frames": 81,
+  "vbench_background_frame_batch": 0,
+  "vbench_cpu_dimensions": [
+    "subject_consistency",
+    "object_class",
+    "multiple_objects",
+    "color",
+    "spatial_relationship"
+  ]
+}

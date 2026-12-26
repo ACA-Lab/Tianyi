@@ -29,8 +29,11 @@ def main(
         "evaluation.vbench_t2v.score_clip",
     ),
     output_name="vbench",
+    model=None,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
+    if model:
+        parser.add_argument("--model", choices=[model], default=model)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/bernini_r_s2v") / output_name
     )

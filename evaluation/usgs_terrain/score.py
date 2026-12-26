@@ -27,6 +27,11 @@ def metrics(reference, generated):
 
 
 def score(output, device="cuda"):
+    if str(device).split(":", 1)[0] == "mlu":
+        from tianyi.platforms.MLU_590.precision import set_precision
+
+        set_precision()
+    device = torch.device(device)
     prepare_references(output / "references")
     names = range(100)
     reference = [output / "references" / f"reference_{i:03d}.png" for i in names]
@@ -35,7 +40,6 @@ def score(output, device="cuda"):
     ]
 
     prepare_inception()
-    device = torch.device(device)
     model = build_feature_extractor("clean", device, use_dataparallel=False)
     kwargs = dict(
         model=model, batch_size=16, num_workers=2, device=device, mode="clean"

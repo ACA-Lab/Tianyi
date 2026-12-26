@@ -1,0 +1,130 @@
+--- a/src/models/__init__.py
++++ b/src/models/__init__.py
+@@ -52,7 +52,7 @@
+         disable=not enable_tqdm,
+         bar_format=_BAR_FORMAT,
+     ):
+-        state = torch.load(bin_file, map_location=device, weights_only=True)
++        state = torch.load(bin_file, map_location=device, weights_only=True, mmap=True)
+         yield from state.items()
+         del state
+
+--- a/src/models/common/diffusion/pipelines/pipeline.py
++++ b/src/models/common/diffusion/pipelines/pipeline.py
+@@ -368,6 +368,11 @@
+                 Pre-generated text embeddings. Can be used to easily tweak text inputs, *e.g.* prompt weighting. If not
+                 provided, text embeddings will be generated from `prompt` input argument.
+         """
++        # The multi-GPU A100 runner computes Qwen embeddings before placing
++        # the DiT blocks on the two GPUs. Reuse those exact embeddings here.
++        if prompt_embeds is not None:
++            target = device or self.transformer.device
++            return prompt_embeds.to(target), prompt_embeds_mask.to(target)
+         if images is not None:
+             ##################################################
+             # from PIL import Image
+@@ -829,6 +834,7 @@
+         else:
+             batch_size = prompt_embeds.shape[0]
+
++        # The model-parallel DiT begins on GPU 0 and finishes there.
+         device = self.transformer.device
+
+         # 3. Encode input prompt
+@@ -955,7 +961,7 @@
+
+                 # predict the noise residual
+                 with torch.autocast(
+-                    device_type="cuda", dtype=target_dtype, enabled=autocast_enabled
++                    device_type=device.type, dtype=target_dtype, enabled=autocast_enabled
+                 ):
+                     noise_pred = self.transformer(  # For an input image (129, 192, 336) (1, 256, 256)
+                         # [2, 16, 33, 24, 42]
+@@ -1033,7 +1039,7 @@
+                 # import ipdb; ipdb.set_trace()
+
+             with torch.autocast(
+-                device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled
++                device_type=device.type, dtype=vae_dtype, enabled=vae_autocast_enabled
+             ):
+                 if enable_tiling:
+                     self.vae.enable_tiling()
+--- a/src/models/mmdit/dit/models.py
++++ b/src/models/mmdit/dit/models.py
+@@ -515,6 +515,14 @@
+         img_hidden_states = []
+         txt_hidden_states = []
+         for _, block in enumerate(self.double_blocks):
++            block_device = next(block.parameters()).device
++            if img.device != block_device:
++                img = img.to(block_device)
++                txt = txt.to(block_device)
++                vec = vec.to(block_device)
++                vis_freqs_cis = tuple(value.to(block_device) for value in vis_freqs_cis)
++                if txt_freqs_cis is not None:
++                    txt_freqs_cis = tuple(value.to(block_device) for value in txt_freqs_cis)
+             double_block_args = [
+                 img,
+                 txt,
+@@ -525,14 +533,15 @@
+             ]
+
+             img, txt = block(*double_block_args)
+-            img_hidden_states.append(img)
+-            txt_hidden_states.append(txt)
++            if self.args.is_repa:
++                img_hidden_states.append(img)
+
+         img_len = img.shape[1]
+         x = torch.cat((img, txt), 1)
+         img = x[:, :img_len, ...]
+
+         # ---------------------------- Final layer ------------------------------
++        img = img.to(self.proj_out.weight.device)
+         img = self.proj_out(self.norm_out(img))
+
+         if sp_enabled():
+--- a/src/models/mmdit/vae/wanvae.py
++++ b/src/models/mmdit/vae/wanvae.py
+@@ -2,7 +2,6 @@
+ import logging
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from einops import rearrange
+@@ -679,7 +678,11 @@
+         """
+         videos: A list of videos each with shape [C, T, H, W].
+         """
+-        with amp.autocast(dtype=torch.float):
++        # The author's mean/std are plain tensors, so Module.to() does not
++        # move them with the VAE during CPU offload setup.
++        input_device = videos.device if isinstance(videos, torch.Tensor) else videos[0].device
++        self.scale = [value.to(input_device) for value in self.scale]
++        with torch.autocast(device_type=input_device.type, dtype=torch.bfloat16):
+             if return_posterior:
+                 mus, log_vars = self.model.encode(
+                     videos, scale=self.scale, return_posterior=True)
+@@ -689,7 +692,8 @@
+                 return latents
+
+     def decode(self, zs, **kwargs):
+-        with amp.autocast(dtype=torch.float):
++        self.scale = [value.to(zs.device) for value in self.scale]
++        with torch.autocast(device_type=zs.device.type, dtype=torch.bfloat16):
+             videos = [
+                 self.model.decode(u.unsqueeze(0), scale=self.scale).clamp_(-1, 1).squeeze(0)
+                 for u in zs
+--- a/src/utils/__init__.py
++++ b/src/utils/__init__.py
+@@ -16,7 +16,7 @@
+         random.seed(seed)
+         np.random.seed(seed)
+         torch.manual_seed(seed)
+-        torch.cuda.manual_seed_all(seed)
++        torch.mlu.manual_seed_all(seed)
+
+
+ def get_current_device() -> torch.device:

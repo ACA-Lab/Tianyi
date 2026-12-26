@@ -1,0 +1,26 @@
+--- a/i1_generate.py
++++ b/i1_generate.py
+@@ -21,4 +21,6 @@
+ from PIL import Image
+ from tqdm import tqdm
++
++from tianyi.platforms.MLU_590.a100_noise import normal_noise
+
+ PROMPT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "jax", "inference", "prompts"))
+@@ -763,11 +765,14 @@
+     shape = (text.shape[0], 32, model.input_size, model.input_size)
+     gen = torch.Generator(device=device).manual_seed(args.seed)
+-    latents = torch.randn(shape, generator=gen, device=device, dtype=torch.bfloat16)
++    torch.randn(shape, generator=gen, device=device, dtype=torch.bfloat16)
++    noise, _ = normal_noise(gen.initial_seed(), math.prod(shape))
++    # Adding the zero mean also clears the sign bit of negative zero.
++    latents = torch.from_numpy(noise + np.float32(0)).reshape(shape).bfloat16().to(device)
+     text = text.to(dtype=torch.bfloat16)
+
+     cfg_text, cfg_mask = prepare_cfg_conditioning(model, text, mask)
+     forward_cache = model.prepare_forward_cache(cfg_text, cfg_mask, model.hw * model.hw)
+-    times = time_grid(args.num_steps, args.inference_timestep_shift, device)
++    times = time_grid(args.num_steps, args.inference_timestep_shift, torch.device("cpu")).to(device)
+     guidance = torch.full((text.shape[0], 1, 1, 1), args.cfg_scale, device=device, dtype=torch.bfloat16)
+
+     for idx in tqdm(range(args.num_steps), desc="Denoising"):

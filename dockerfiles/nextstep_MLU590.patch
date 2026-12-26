@@ -1,0 +1,35 @@
+--- a/models/nextstep_model.py
++++ b/models/nextstep_model.py
+@@ -235,3 +235,3 @@
+             and attention_mask is not None
+-            and attention_mask.device.type == "cuda"
++            and attention_mask.device.type in ("cuda", "mlu")
+             and not output_attentions
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -11,3 +11,6 @@
+     torch.manual_seed(seed + rank)
+-    torch.cuda.manual_seed_all(seed + rank)
++    if hasattr(torch, 'mlu') and hasattr(torch.mlu, 'manual_seed_all'):
++        torch.mlu.manual_seed_all(seed + rank)
++    elif hasattr(torch, 'cuda') and hasattr(torch.cuda, 'manual_seed_all'):
++        torch.cuda.manual_seed_all(seed + rank)
+     torch.backends.cudnn.deterministic = True
+--- a/vae/nextstep_ae.py
++++ b/vae/nextstep_ae.py
+@@ -518,10 +518,5 @@
+         model = cls(params)
+-        try:
+-            msg = model.load_state_dict(state_dict, strict=False)
+-            logger.info(f"Loaded state_dict from {ckpt_path}")
+-            logger.info(f"Missing keys:\n{msg.missing_keys}")
+-            logger.info(f"Unexpected keys:\n{msg.unexpected_keys}")
+-        except Exception as e:
+-            logger.error(e)
+-            logger.warning(f"Failed to load state_dict from {ckpt_path}, using random initialization")
+-        return model
+\ No newline at end of file
++        msg = model.load_state_dict(state_dict, strict=False)
++        if msg.missing_keys or msg.unexpected_keys:
++            raise RuntimeError(f"Incomplete VAE checkpoint {ckpt_path}: {msg}")
++        return model

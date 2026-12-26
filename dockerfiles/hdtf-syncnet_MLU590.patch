@@ -1,0 +1,11 @@
+--- a/SyncNetInstance.py
++++ b/SyncNetInstance.py
+@@ -77,7 +77,7 @@
+         flist.sort()
+
+         for fname in flist:
+-            images.append(cv2.imread(fname))
++            images.append(cv2.resize(cv2.imread(fname), (224, 224)))
+
+         im = numpy.stack(images,axis=3)
+         im = numpy.expand_dims(im,axis=0)

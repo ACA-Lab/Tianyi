@@ -30,7 +30,9 @@ def prepare(detector, request, sampling):
         array = np.asarray(image.convert("RGB"), dtype=np.float32)
     tensor = torch.from_numpy(array / 255.0).unsqueeze(0)
     pixels = (tensor[0].numpy() * 255.0).astype(np.uint8)
-    depth = detector(pixels, detect_resolution=512, max_depth=1, output_type="pil")
+    depth = detector(pixels, detect_resolution=512, max_depth=1, output_type="np")
+    # The archived RefControl inputs encode nonzero depth pixels as a binary mask.
+    depth = Image.fromarray((depth != 0).astype(np.uint8) * 255)
     target = Path(request["output"])
     path = target.parent / "depth" / (target.name + ".png")
     path.parent.mkdir(parents=True, exist_ok=True)

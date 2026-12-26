@@ -42,7 +42,7 @@ def chamfer(predicted_mesh, reference_mesh, gt_transform):
     }
 
 
-def main():
+def main(platform="models"):
     from evaluation.gso_tableware.data import prepare
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -50,18 +50,25 @@ def main():
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--platform", choices=("A100", "MUXI_C500"), default="A100")
     args = parser.parse_args()
+    if args.platform == "MUXI_C500":
+        platform = "platforms.MUXI_C500"
     image, reference, transform = prepare(
         args.output_dir / "inputs",
-        with_alpha=args.model.startswith("openlrm_")
-        or args.model in ("hunyuan3d_2_shape", "hunyuan3d_21_shape"),
+        with_alpha=platform != "platforms.MLU_590"
+        and (
+            args.model.startswith("openlrm_")
+            or args.model in ("hunyuan3d_2_shape", "hunyuan3d_21_shape")
+        ),
     )
-    reference_inference = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(
-        Path(reference_inference.__file__).with_name("config.json").read_text()
+    inference = import_module(f"tianyi.{platform}.{args.model}.infer")
+    config_path = (
+        Path(__file__).resolve().parents[2]
+        / "tianyi"
+        / "models"
+        / args.model
+        / "config.json"
     )
-    inference = reference_inference
-    if args.platform == "MUXI_C500":
-        inference = import_module(f"tianyi.platforms.MUXI_C500.{args.model}.infer")
+    config = json.loads(config_path.read_text())
     predicted = args.output_dir / ("tableware." + config.get("mesh_format", "ply"))
     inference.load_model().export(image, predicted)
     metrics = chamfer(predicted, reference, transform)

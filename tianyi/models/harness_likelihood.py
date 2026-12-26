@@ -8,7 +8,7 @@ from lm_eval.api.instance import Instance
 from lm_eval.models.huggingface import HFLM
 
 
-def main(config_path):
+def main(config_path, *, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--continuation", required=True)
@@ -19,7 +19,7 @@ def main(config_path):
         dtype="bfloat16",
         max_length=config["max_length"],
         batch_size=1,
-        device="cuda:0",
+        device=device,
         **config.get("model_args", {}),
     )
     request = Instance(

@@ -1,0 +1,207 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <stdint.h>
+// Align each group of eight BF16 products to a shared exponent and truncate.
+
+constexpr int W = 256, B = 64;
+__mlu_global__ void linear(const bfloat16_t *x, const bfloat16_t *wt,
+                           bfloat16_t *y, int rows, int K, int N) {
+  __nram__ bfloat16_t wb[B * W], xr[10240], rounded[W];
+  __nram__ float xf[10240], we[B * W], w[B * W], p[8 * W], e[W], mx[W], acc[W],
+      prior[W], inv[W], unit[W];
+  __nram__ int32_t bias[W], low[W], z[W], t[W];
+  __bang_write_value(bias, W, (int32_t)(278u << 23));
+  __bang_write_value(low, W, (int32_t)(24u << 23));
+  for (int tile = taskId; tile < rows * (N / W); tile += taskDim) {
+    int r = tile / (N / W), col = (tile % (N / W)) * W;
+    __memcpy(xr, x + r * K, K * 2, GDRAM2NRAM);
+    __bang_bfloat162float(xf, xr, K);
+    __bang_write_value(acc, W, 0.f);
+    for (int j = 0; j < K; j += B) {
+      __memcpy(wb, wt + j * N + col, W * 2, GDRAM2NRAM, W * 2, N * 2, B - 1);
+      __bang_bfloat162float(w, wb, W * B);
+      __bang_band_scalar((int *)we, (int *)w, 0x7f800000, B * W);
+      for (int u = 0; u < B; u += 8) {
+        __bang_band_scalar((int *)mx, (int *)acc, 0x7f800000, W);
+        __bang_maximum_scalar(mx, mx, 8.271806125530277e-25f, W);
+        for (int i = 0; i < 8; ++i) {
+          float a = xf[j + u + i];
+          union {
+            float f;
+            int i;
+          } tmp;
+          tmp.f = a;
+          tmp.i &= 0x7f800000;
+          __bang_mul_scalar(e, we + (u + i) * W, tmp.f, W);
+          __bang_maximum(mx, mx, e, W);
+          __bang_mul_scalar(p + i * W, w + (u + i) * W, a, W);
+        }
+        __bang_sub((int *)inv, bias, (int *)mx, W);
+        __bang_sub((int *)unit, (int *)mx, low, W);
+        __bang_mul(e, acc, inv, W);
+        __bang_float2int32_tz(z, e, W, 0);
+        for (int i = 0; i < 8; i++) {
+          __bang_mul(e, p + i * W, inv, W);
+          __bang_float2int32_tz(t, e, W, 0);
+          __bang_add(z, z, t, W);
+        }
+        __bang_int322float_tz(acc, z, W, 0);
+        __bang_mul(acc, acc, unit, W);
+      }
+      if (K == 10240 && (j + B == 3456 || j + B == 6912 || j + B == K)) {
+        if (j + B > 3456) __bang_add(acc, acc, prior, W);
+        if (j + B < K) {
+          __bang_float2bfloat16_rn(rounded, acc, W);
+          __bang_bfloat162float(prior, rounded, W);
+          __bang_write_value(acc, W, 0.f);
+        }
+      }
+    }
+    __bang_float2bfloat16_rn(rounded, acc, W);
+    __memcpy(y + r * N + col, rounded, W * 2, NRAM2GDRAM);
+  }
+}
+extern "C" int launch_dot(void *x, void *w, void *y, int m, int k, int n) {
+  if (m < 1 || m > 256 || k % 64 || k > 10240 || n % W) return -1;
+  cnrtQueue_t q;
+  cnrtRet_t rc = cnrtQueueCreate(&q);
+  if (rc != cnrtSuccess) return (int)rc;
+  cnrtDim3_t dim = {128, 1, 1};
+  linear<<<dim, cnrtFuncTypeBlock, q>>>(
+      (const bfloat16_t *)x, (const bfloat16_t *)w, (bfloat16_t *)y, m, k, n);
+  rc = cnrtQueueSync(q);
+  cnrtQueueDestroy(q);
+  return (int)rc;
+}
+
+__mlu_global__ void query(const bfloat16_t *x, const bfloat16_t *wt,
+                          bfloat16_t *y, int rows, int K, int N) {
+  constexpr int W = 256;
+  __nram__ bfloat16_t wb[B * W], xr[10240], rounded[W];
+  __nram__ float xf[10240], we[B * W], w[B * W], p[8 * W], e[W], mx[W], acc[W],
+      inv[W], unit[W];
+  __nram__ int32_t bias[W], low[W], z[W], t[W];
+  __bang_write_value(bias, W, (int32_t)(278u << 23));
+  __bang_write_value(low, W, (int32_t)(24u << 23));
+  for (int tile = taskId; tile < 64 * rows * (N / W); tile += taskDim) {
+    int r = tile / (N / W), col = (tile % (N / W)) * W;
+    int head = r / rows;
+    __memcpy(xr, x + r * K, K * 2, GDRAM2NRAM);
+    __bang_bfloat162float(xf, xr, K);
+    __bang_write_value(acc, W, 0.f);
+    for (int j = 0; j < K; j += B) {
+      __memcpy(wb, wt + head * K * N + j * N + col, W * 2, GDRAM2NRAM, W * 2,
+               N * 2, B - 1);
+      __bang_bfloat162float(w, wb, W * B);
+      __bang_band_scalar((int *)we, (int *)w, 0x7f800000, B * W);
+      for (int u = 0; u < B; u += 8) {
+        __bang_band_scalar((int *)mx, (int *)acc, 0x7f800000, W);
+        __bang_maximum_scalar(mx, mx, 8.271806125530277e-25f, W);
+        for (int i = 0; i < 8; ++i) {
+          float a = xf[j + u + i];
+          union {
+            float f;
+            int i;
+          } tmp;
+          tmp.f = a;
+          tmp.i &= 0x7f800000;
+          __bang_mul_scalar(e, we + (u + i) * W, tmp.f, W);
+          __bang_maximum(mx, mx, e, W);
+          __bang_mul_scalar(p + i * W, w + (u + i) * W, a, W);
+        }
+        __bang_sub((int *)inv, bias, (int *)mx, W);
+        __bang_sub((int *)unit, (int *)mx, low, W);
+        __bang_mul(e, acc, inv, W);
+        __bang_float2int32_tz(z, e, W, 0);
+        for (int i = 0; i < 8; i++) {
+          __bang_mul(e, p + i * W, inv, W);
+          __bang_float2int32_tz(t, e, W, 0);
+          __bang_add(z, z, t, W);
+        }
+        __bang_int322float_tz(acc, z, W, 0);
+        __bang_mul(acc, acc, unit, W);
+      }
+      if (K == 10240 && (j + B == 3456 || j + B == 6912)) {
+        __bang_float2bfloat16_rn(rounded, acc, W);
+        __bang_bfloat162float(acc, rounded, W);
+      }
+    }
+    __bang_float2bfloat16_rn(rounded, acc, W);
+    __memcpy(y + r * N + col, rounded, W * 2, NRAM2GDRAM);
+  }
+}
+
+__mlu_global__ void value(const bfloat16_t *x, const bfloat16_t *wt,
+                          bfloat16_t *y, int rows, int K, int N) {
+  constexpr int W = 64;
+  __nram__ bfloat16_t wb[B * W], xr[10240], rounded[W];
+  __nram__ float xf[10240], we[B * W], w[B * W], p[8 * W], e[W], mx[W], acc[W],
+      inv[W], unit[W];
+  __nram__ int32_t bias[W], low[W], z[W], t[W];
+  __bang_write_value(bias, W, (int32_t)(278u << 23));
+  __bang_write_value(low, W, (int32_t)(24u << 23));
+  for (int tile = taskId; tile < 64 * rows * (N / W); tile += taskDim) {
+    int r = tile / (N / W), col = (tile % (N / W)) * W;
+    int head = r / rows;
+    __memcpy(xr, x + r * K, K * 2, GDRAM2NRAM);
+    __bang_bfloat162float(xf, xr, K);
+    __bang_write_value(acc, W, 0.f);
+    for (int j = 0; j < K; j += B) {
+      __memcpy(wb, wt + head * K * N + j * N + col, W * 2, GDRAM2NRAM, W * 2,
+               N * 2, B - 1);
+      __bang_bfloat162float(w, wb, W * B);
+      __bang_band_scalar((int *)we, (int *)w, 0x7f800000, B * W);
+      for (int u = 0; u < B; u += 8) {
+        __bang_band_scalar((int *)mx, (int *)acc, 0x7f800000, W);
+        __bang_maximum_scalar(mx, mx, 8.271806125530277e-25f, W);
+        for (int i = 0; i < 8; ++i) {
+          float a = xf[j + u + i];
+          union {
+            float f;
+            int i;
+          } tmp;
+          tmp.f = a;
+          tmp.i &= 0x7f800000;
+          __bang_mul_scalar(e, we + (u + i) * W, tmp.f, W);
+          __bang_maximum(mx, mx, e, W);
+          __bang_mul_scalar(p + i * W, w + (u + i) * W, a, W);
+        }
+        __bang_sub((int *)inv, bias, (int *)mx, W);
+        __bang_sub((int *)unit, (int *)mx, low, W);
+        __bang_mul(e, acc, inv, W);
+        __bang_float2int32_tz(z, e, W, 0);
+        for (int i = 0; i < 8; i++) {
+          __bang_mul(e, p + i * W, inv, W);
+          __bang_float2int32_tz(t, e, W, 0);
+          __bang_add(z, z, t, W);
+        }
+        __bang_int322float_tz(acc, z, W, 0);
+        __bang_mul(acc, acc, unit, W);
+      }
+      if (K == 10240 && (j + B == 3456 || j + B == 6912)) {
+        __bang_float2bfloat16_rn(rounded, acc, W);
+        __bang_bfloat162float(acc, rounded, W);
+      }
+    }
+    __bang_float2bfloat16_rn(rounded, acc, W);
+    __memcpy(y + r * N + col, rounded, W * 2, NRAM2GDRAM);
+  }
+}
+
+extern "C" int launch_heads(void *x, void *w, void *y, int m, int k, int n) {
+  if (m < 1 || m > 256 || !((k == 64 && n == 256) || (k == 256 && n == 64)))
+    return -1;
+  cnrtQueue_t q;
+  cnrtRet_t rc = cnrtQueueCreate(&q);
+  if (rc != cnrtSuccess) return (int)rc;
+  cnrtDim3_t dim = {128, 1, 1};
+  if (n == 256)
+    query<<<dim, cnrtFuncTypeBlock, q>>>(
+        (const bfloat16_t *)x, (const bfloat16_t *)w, (bfloat16_t *)y, m, k, n);
+  else
+    value<<<dim, cnrtFuncTypeBlock, q>>>(
+        (const bfloat16_t *)x, (const bfloat16_t *)w, (bfloat16_t *)y, m, k, n);
+  rc = cnrtQueueSync(q);
+  cnrtQueueDestroy(q);
+  return (int)rc;
+}

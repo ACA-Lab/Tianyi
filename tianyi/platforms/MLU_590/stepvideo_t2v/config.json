@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "stepfun-ai/stepvideo-t2v",
+    "revision": "7a2b639ca2685350e87a4df7e4026285309f7fb6",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "transformer/*",
+      "step_llm/*",
+      "hunyuan_clip/*",
+      "vae/vae_v2.safetensors"
+    ]
+  },
+  "sampling": {
+    "num_frames": 34,
+    "height": 544,
+    "width": 992,
+    "num_inference_steps": 50,
+    "guidance_scale": 9.0,
+    "time_shift": 13.0,
+    "pos_magic": "超高清、HDR 视频、环境光、杜比全景声、画面稳定、流畅动作、逼真的细节、专业级构图、超现实主义、自然、生动、超细节、清晰。",
+    "neg_magic": "画面暗、低分辨率、不良手、文本、缺少手指、多余的手指、裁剪、低质量、颗粒状、签名、水印、用户名、模糊。"
+  },
+  "vbench_metric": "vbench_macro_mean_16_stepvideo_t2v15_proxy",
+  "vbench_decoded_frames": 34
+}

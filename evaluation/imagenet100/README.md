@@ -34,3 +34,11 @@ Set `MUXI_RENDER_DEVICE` and run the same 100 classes and seeds with the shared 
 ```sh
 python3 -m evaluation.imagenet100.evaluate_MUXIC500
 ```
+
+## MLU590
+
+```bash
+python3 evaluation/imagenet100/evaluate_MLU590.py --model terdit_600m
+```
+
+This uses the shared MLU590 image for TerDiT sampling and CPU Clean-FID.

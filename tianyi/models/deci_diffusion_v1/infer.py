@@ -12,7 +12,7 @@ from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     weights = hf_hub_download(
         **config["checkpoint"],
         filename="flexible_unet/diffusion_pytorch_model.safetensors",
@@ -21,6 +21,7 @@ def load_pipeline(config):
     unet.load_state_dict(load_file(weights))
     return load_sd_pipeline(
         config,
+        device=device,
         upcast_vae=True,
         unet=unet.to(dtype=torch.float16),
         scheduler=DDIMScheduler.from_config(config["scheduler"]),

@@ -10,11 +10,11 @@ from tianyi.models.stable_diffusion import load_embedded_single_file
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     tokenizer_dir = download_files(**config["tokenizer"]) / "tokenizer"
     tokenizer = CLIPTokenizer.from_pretrained(tokenizer_dir, local_files_only=True)
     return load_embedded_single_file(
-        config, scheduler_class=PNDMScheduler, tokenizer=tokenizer
+        config, scheduler_class=PNDMScheduler, tokenizer=tokenizer, device=device
     )
 
 

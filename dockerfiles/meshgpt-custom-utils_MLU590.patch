@@ -1,0 +1,32 @@
+--- a/pytorch_custom_utils/module_device.py
++++ b/pytorch_custom_utils/module_device.py
+@@ -1,5 +1,4 @@
+ from functools import wraps
+ from typing import List
+-from optree import tree_flatten, tree_unflatten
+ 
+ import torch
+@@ -47,4 +46,5 @@
+             @wraps(orig_fn)
+             def fn(self, *args, **kwargs):
++                from optree import tree_flatten, tree_unflatten
+ 
+                 # determine device
+--- a/pytorch_custom_utils/save_load.py
++++ b/pytorch_custom_utils/save_load.py
+@@ -1,5 +1,5 @@
+ import pickle
+ from pathlib import Path
+-from packaging import version
++from packaging import version as packaging_version
+ 
+ import torch
+@@ -51,6 +51,6 @@
+             pkg = torch.load(str(path), map_location = 'cpu')
+ 
+-            if exists(version) and exists(pkg['version']) and version.parse(version) != version.parse(pkg['version']):
+-                self.print(f'loading saved model at version {pkg["version"]}, but current package version is {__version__}')
++            if exists(version) and exists(pkg['version']) and packaging_version.parse(version) != packaging_version.parse(pkg['version']):
++                print(f'loading saved model at version {pkg["version"]}, but current package version is {version}')
+ 
+             self.load_state_dict(pkg['model'], strict = strict)

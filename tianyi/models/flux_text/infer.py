@@ -90,7 +90,7 @@ def load_pipeline(config):
 
 
 @torch.inference_mode()
-def edit(pipeline, request, sampling):
+def edit(pipeline, request, sampling, *, generator_device="cuda"):
     pipe, model_config = pipeline
     with ExitStack() as stack:
         glyph, mask, image = [
@@ -112,7 +112,7 @@ def edit(pipeline, request, sampling):
         conditions=[condition],
         height=height,
         width=width,
-        generator=torch.Generator(device="cuda").manual_seed(request["seed"]),
+        generator=torch.Generator(device=generator_device).manual_seed(request["seed"]),
         model_config=model_config,
         default_lora=True,
         **sampling,

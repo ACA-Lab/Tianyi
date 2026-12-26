@@ -1,0 +1,10 @@
+--- a/core/models/emmdit_pipeline.py
++++ b/core/models/emmdit_pipeline.py
+@@ -208,2 +208 @@
+-            device = 'cuda'
+-        #     device = self._execution_device
++            device = self._execution_device
+@@ -688,2 +687 @@
+-        # device = self._execution_device
+-        device = torch.device('cuda')
++        device = self._execution_device

@@ -10,7 +10,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def main(module="lightx2v.infer"):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
@@ -21,7 +21,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "lightx2v.infer",
+                module,
                 "--model_cls",
                 "wan2.1_distill",
                 "--task",

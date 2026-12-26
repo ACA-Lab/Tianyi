@@ -15,7 +15,7 @@ from vidxtend.utils import fit_image
 MODEL = Path(__file__).with_name("config.json")
 
 
-def load_pipeline():
+def load_pipeline(*, device="cuda"):
     config = json.loads(MODEL.read_text())
     checkpoint = snapshot_download(**config["weights"])
     clip = hf_hub_download(**config["image_encoder"])
@@ -27,7 +27,7 @@ def load_pipeline():
     )
     pipeline.set_use_memory_efficient_attention_xformers()
     pipeline.to(torch.float16)
-    pipeline.enable_model_cpu_offload(gpu_id=0)
+    pipeline.enable_model_cpu_offload(gpu_id=0, device=device)
     pipeline.enable_vae_slicing()
     return pipeline, config["sampling"]
 
@@ -41,7 +41,7 @@ def fit_frames(paths, size):
 
 
 @torch.inference_mode()
-def extend(pipeline, settings, paths, prompt, seed):
+def extend(pipeline, settings, paths, prompt, seed, *, device="cuda"):
     if len(paths) != 8:
         raise ValueError("VidXTend requires eight conditioning frames")
     torch.manual_seed(seed)
@@ -49,7 +49,7 @@ def extend(pipeline, settings, paths, prompt, seed):
     random.seed(seed)
     size = pipeline.unet.config.sample_size * pipeline.vae_scale_factor
     conditioning = fit_frames(paths, size)
-    generator = torch.Generator(device="cuda").manual_seed(seed)
+    generator = torch.Generator(device=device).manual_seed(seed)
     result = pipeline(
         prompt=prompt,
         image=conditioning,
@@ -71,16 +71,16 @@ def save_frames(frames, output):
         frame.convert("RGB").save(output / f"{i:03d}.png")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=Path, nargs=8, required=True)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    pipeline, settings = load_pipeline()
+    pipeline, settings = load_pipeline(device=device)
     save_frames(
-        extend(pipeline, settings, args.frames, args.prompt, args.seed),
+        extend(pipeline, settings, args.frames, args.prompt, args.seed, device=device),
         args.output_dir,
     )
 

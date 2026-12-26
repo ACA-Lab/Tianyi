@@ -21,6 +21,7 @@
     "clip_l.safetensors": "clip_l.safetensors",
     "t5xxl.safetensors": "t5xxl_fp16.safetensors"
   },
+  "geneval_group_size": 25,
   "geneval_references": "coco_val2014.jsonl",
   "shift": 3.0,
   "sampling": {

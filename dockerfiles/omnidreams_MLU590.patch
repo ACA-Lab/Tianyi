@@ -1,0 +1,213 @@
+--- a/flashdreams/flashdreams/infra/encoder/text/cosmos_reason1.py
++++ b/flashdreams/flashdreams/infra/encoder/text/cosmos_reason1.py
+@@ -27,7 +27,7 @@
+ import tyro
+ from loguru import logger
+ from torch import Tensor
+-from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
++from transformers import AutoTokenizer, Qwen2_5_VLForConditionalGeneration
+
+ from flashdreams.core.io.hf import maybe_download_hf_repo_on_rank0
+ from flashdreams.infra.encoder import Encoder, EncoderConfig
+@@ -123,12 +123,12 @@
+             revision=config.revision,
+         )
+
+-        self.processor = AutoProcessor.from_pretrained(
++        # This text-only encoder needs the tokenizer without the video processor.
++        self.tokenizer = AutoTokenizer.from_pretrained(
+             config.model_name,
+             revision=config.revision,
+             local_files_only=True,
+         )
+-        self.tokenizer = self.processor.tokenizer
+
+         logger.info(
+             f"Loading Cosmos-Reason1 model from {config.model_name}"
+--- a/flashdreams/flashdreams/accelerated/multi_head_attention/optimized.py
++++ b/flashdreams/flashdreams/accelerated/multi_head_attention/optimized.py
+@@ -47,11 +47,6 @@
+     FlexAttentionOptions,
+     compiled_flex_attention,
+ )
+-from flashdreams.accelerated.multi_head_attention.triton import (
+-    flash_attention_2,
+-    flash_attention_2_tma,
+-    is_tma_flash_attention_supported,
+-)
+ from flashdreams.accelerated.quantization.linear import (
+     QuantizedNonPersistentLinear,
+     WeightGranularity,
+@@ -63,6 +58,24 @@
+ )
+ from flashdreams.core.attention import BlockKVCache
+ from flashdreams.core.attention.rope_kernel import apply_rotary_pos_emb
++
++
++def flash_attention_2(*args, **kwargs):
++    from flashdreams.accelerated.multi_head_attention.triton import flash_attention_2 as kernel
++
++    return kernel(*args, **kwargs)
++
++
++def flash_attention_2_tma(*args, **kwargs):
++    from flashdreams.accelerated.multi_head_attention.triton import flash_attention_2_tma as kernel
++
++    return kernel(*args, **kwargs)
++
++
++def is_tma_flash_attention_supported(*args, **kwargs):
++    from flashdreams.accelerated.multi_head_attention.triton import is_tma_flash_attention_supported as supported
++
++    return supported(*args, **kwargs)
+
+
+ class SDPABackend(str, Enum):
+--- a/flashdreams/flashdreams/accelerated/quantization/linear.py
++++ b/flashdreams/flashdreams/accelerated/quantization/linear.py
+@@ -29,10 +29,6 @@
+     Granularity,
+     dequantize,
+     quantize,
+-)
+-from flashdreams.accelerated.quantization.quantizer_kernel import (
+-    requires_triton_rowwise_fp8_mm,
+-    rowwise_fp8_mm_triton,
+ )
+
+
+@@ -151,6 +147,8 @@
+
+     def _refresh_rowwise_fp8_mm_backend(self) -> None:
+         """Select Triton when Windows Blackwell lacks rowwise ``_scaled_mm``."""
++        from flashdreams.accelerated.quantization.quantizer_kernel import requires_triton_rowwise_fp8_mm
++
+         self._use_triton_rowwise_fp8_mm = requires_triton_rowwise_fp8_mm(self.weight)
+
+     def _apply(
+@@ -327,6 +325,8 @@
+             # Multiply ``input_2d [R, I]`` by ``weight.T [I, O]`` and fuse both
+             # dequantization scales into the resulting ``output [R, O]``.
+             if rowwise_scaling and self._use_triton_rowwise_fp8_mm:
++                from flashdreams.accelerated.quantization.quantizer_kernel import rowwise_fp8_mm_triton
++
+                 output = rowwise_fp8_mm_triton(
+                     input_2d,
+                     self.weight.T,
+--- a/flashdreams/flashdreams/accelerated/quantization/quantizer.py
++++ b/flashdreams/flashdreams/accelerated/quantization/quantizer.py
+@@ -19,11 +19,6 @@
+
+ import torch
+ from torch import Tensor
+-
+-from flashdreams.accelerated.quantization.quantizer_kernel import (
+-    dequantize_triton,
+-    quantize_triton,
+-)
+
+ DTYPE_MAX: dict[torch.dtype, float] = {
+     torch.float8_e4m3fn: torch.finfo(torch.float8_e4m3fn).max,
+@@ -82,6 +77,8 @@
+         raise ValueError(f"unsupported quantization granularity: {granularity}")
+
+     if use_triton and original.is_cuda:
++        from flashdreams.accelerated.quantization.quantizer_kernel import quantize_triton
++
+         return quantize_triton(original, format, granularity, axis)
+
+     original_float = original.detach().to(torch.float32)
+@@ -113,6 +110,8 @@
+         Without scales, casts ``quantized`` directly to ``dtype``.
+     """
+     if use_triton and quantized.is_cuda:
++        from flashdreams.accelerated.quantization.quantizer_kernel import dequantize_triton
++
+         return dequantize_triton(quantized, *scales, dtype=dtype)
+     if not scales:
+         return quantized.to(dtype)
+--- a/flashdreams/flashdreams/infra/encoder/text/umt5.py
++++ b/flashdreams/flashdreams/infra/encoder/text/umt5.py
+@@ -22,7 +22,6 @@
+ from dataclasses import dataclass, field
+ from typing import Any, Literal, cast
+
+-import ftfy
+ import torch
+ from torch import Tensor
+
+@@ -32,6 +31,8 @@
+
+ def prompt_clean(text: str) -> str:
+     """Fix mojibake / HTML escapes / runs of whitespace in a prompt string."""
++    import ftfy
++
+     text = ftfy.fix_text(text)
+     text = html.unescape(html.unescape(text))
+     text = re.sub(r"\s+", " ", text)
+--- a/integrations_v2/omnidreams/impl/transformer/modules.py
++++ b/integrations_v2/omnidreams/impl/transformer/modules.py
+@@ -44,7 +44,23 @@
+     pack_cross_view_attention,
+     unpack_cross_view_attention,
+ )
+-from flashdreams.core.attention.rope import apply_rope_freqs
++from flashdreams.core.attention.rope import apply_rope_freqs as author_apply_rope_freqs
++from tianyi.platforms.MLU_590.omnidreams.ops import rope_in_place, single_rank_sdpa
++
++
++def apply_rope_freqs(x: Tensor, freqs: Tensor, interleaved: bool = False) -> Tensor:
++    if x.device.type == "mlu":
++        return rope_in_place(x, freqs, interleaved=interleaved)
++    return author_apply_rope_freqs(x, freqs, interleaved=interleaved)
++
++
++class _OmniDreamsContextParallelAttention(ContextParallelAttention):
++    def _impl(self, query: Tensor, key: Tensor, value: Tensor) -> Tensor:
++        if query.device.type == "mlu":
++            if self.device_mesh is not None:
++                raise ValueError("OmniDreams MLU eager attention requires a single rank")
++            return single_rank_sdpa(query, key, value)
++        return super()._impl(query, key, value)
+
+
+ class AttentionBackend(str, Enum):
+@@ -305,7 +321,7 @@
+         self.q_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
+         self.k_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
+
+-        self.attn_op = ContextParallelAttention(
++        self.attn_op = _OmniDreamsContextParallelAttention(
+             qkv_format="bshd", backend="cudnn", method=cp_method
+         )
+
+--- a/integrations_v2/omnidreams/impl/transformer/network.py
++++ b/integrations_v2/omnidreams/impl/transformer/network.py
+@@ -21,6 +21,7 @@
+ import torch
+ import torch.nn as nn
+ from einops import rearrange
++from tianyi.platforms.MLU_590.omnidreams.ops import patchify, unpatchify
+ from torch import Tensor
+ from torch.distributed import ProcessGroup
+
+@@ -349,6 +350,9 @@
+         Returns:
+             Patched tensor with shape ``[B, V, T, HW, D]`` or ``[B, V, L, D]``.
+         """
++        if x.device.type == "mlu":
++            return patchify(x, self.config, process_groups, flatten_thw)
++
+         assert x.ndim == 6, f"x must be a 6D tensor, but got shape {x.shape}"
+
+         if flatten_thw:
+@@ -395,6 +399,9 @@
+         Returns:
+             Unpatched tensor with shape ``[B, V, T, C, H, W]``.
+         """
++        if x.device.type == "mlu":
++            return unpatchify(pH, pW, x, self.config, process_groups, flatten_thw)
++
+         if flatten_thw:
+             pattern = "b v (t h w) (c kt kh kw) -> b v (t kt) c (h kh) (w kw)"
+             assert x.ndim == 4, f"x must be a 4D tensor, but got shape {x.shape}"

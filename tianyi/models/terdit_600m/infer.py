@@ -14,7 +14,7 @@ from models import DiT_models
 from tianyi.models.imagenet_sampling import main
 
 
-def load_model():
+def load_model(device="cuda"):
     root = (
         Path(
             snapshot_download(
@@ -35,7 +35,7 @@ def load_model():
             input_size=side, num_classes=args.num_classes, qk_norm=args.qk_norm
         )
         .float()
-        .cuda()
+        .to(device)
     )
     weights = torch.load(
         root / "consolidated_ema_ternary.00-of-01.pth",
@@ -47,18 +47,18 @@ def load_model():
         "stabilityai/sd-vae-ft-ema",
         revision="f04b2c4b98319346dad8c65879f680b1997b204a",
         use_safetensors=True,
-    ).cuda()
+    ).to(device)
     class_ids = json.loads(Path("/opt/tianyi/terdit/class_to_idx.json").read_text())
     return dit.eval(), vae.eval(), create_diffusion("50"), class_ids, side
 
 
 @torch.no_grad()
-def generate(dit, vae, diffusion, class_ids, side, *, label, seed):
+def generate(dit, vae, diffusion, class_ids, side, *, label, seed, device="cuda"):
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    noise = torch.randn(1, 4, side, side, device="cuda", dtype=torch.float32)
+    torch.get_device_module(device).manual_seed_all(seed)
+    noise = torch.randn(1, 4, side, side, device=device, dtype=torch.float32)
     inputs = torch.cat([noise, noise])
-    classes = torch.tensor([class_ids[str(label)], 1000], device="cuda")
+    classes = torch.tensor([class_ids[str(label)], 1000], device=device)
     result = diffusion.p_sample_loop(
         dit.forward_with_cfg,
         inputs.shape,
@@ -66,7 +66,7 @@ def generate(dit, vae, diffusion, class_ids, side, *, label, seed):
         clip_denoised=False,
         model_kwargs={"y": classes, "cfg_scale": 4.0},
         progress=False,
-        device="cuda",
+        device=device,
     )
     return vae.decode(result[:1].float() / 0.18215).sample
 

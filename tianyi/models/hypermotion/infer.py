@@ -34,7 +34,7 @@ def prepare_source(work, revision):
     )
 
 
-def load_pipeline(config):
+def load_pipeline(config, device, wrap_weights):
     from hyper.models import (
         AutoencoderKLWan,
         CLIPModel,
@@ -92,15 +92,16 @@ def load_pipeline(config):
         transformer,
         exclude_module_name=["modulation", "motion_scale", "space_scale_factor"],
     )
-    convert_weight_dtype_wrapper(transformer, dtype)
-    pipeline.enable_model_cpu_offload(device="cuda")
+    wrap = wrap_weights or convert_weight_dtype_wrapper
+    wrap(transformer, dtype)
+    pipeline.enable_model_cpu_offload(device=device)
     return pipeline
 
 
-def generate(config, requests):
+def generate(config, requests, device="cuda", wrap_weights=None):
     from hyper.utils.utils import get_video_to_video_latent, save_videos_grid
 
-    pipeline = load_pipeline(config)
+    pipeline = load_pipeline(config, device, wrap_weights)
     sampling = config["sampling"]
     fps = config["fps"]
     for request in requests:
@@ -114,7 +115,7 @@ def generate(config, requests):
         with torch.no_grad():
             video = pipeline(
                 request["prompt"],
-                generator=torch.Generator(device="cuda").manual_seed(request["seed"]),
+                generator=torch.Generator(device=device).manual_seed(request["seed"]),
                 control_video=control,
                 ref_image=reference,
                 clip_image=clip,
@@ -125,11 +126,11 @@ def generate(config, requests):
         save_videos_grid(video[:, :, 1:], str(output), fps=fps)
 
 
-def main():
+def main(*, device="cuda", wrap_weights=None, source=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--requests", type=Path)
-    source.add_argument("--image", type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--requests", type=Path)
+    inputs.add_argument("--image", type=Path)
     parser.add_argument("--control", type=Path)
     parser.add_argument("--prompt")
     parser.add_argument("--seed", type=int, default=42)
@@ -144,10 +145,15 @@ def main():
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(8)
+    if source is not None:
+        sys.path.insert(0, str(source))
+        generate(config, requests, device, wrap_weights)
+        return
+
     with TemporaryDirectory(prefix="hypermotion-") as directory:
         prepare_source(Path(directory), config["source_revision"])
         sys.path.insert(0, directory)
-        generate(config, requests)
+        generate(config, requests, device, wrap_weights)
 
 
 if __name__ == "__main__":

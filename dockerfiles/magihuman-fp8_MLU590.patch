@@ -1,0 +1,473 @@
+--- a/inference/common/arch.py
++++ b/inference/common/arch.py
+@@ -17,11 +17,11 @@
+
+ def is_hopper_arch():
+-    return torch.cuda.get_device_capability()[0] == 9
++    return False
+
+
+ def get_arch_memory(unit: str = "GB"):
+-    if not torch.cuda.is_available():
++    if not torch.mlu.is_available():
+         return 0
+-    total_bytes = torch.cuda.get_device_properties(torch.cuda.current_device()).total_memory
++    total_bytes = torch.mlu.get_device_properties(torch.mlu.current_device()).total_memory
+     if unit == "B":
+         return float(total_bytes)
+--- a/inference/common/config.py
++++ b/inference/common/config.py
+@@ -39,5 +39,5 @@
+
+     # Parallelism strategy
+-    distributed_backend: Literal["nccl", "gloo"] = Field("nccl", description="Distributed backend. Choices: ['nccl', 'gloo'].")
++    distributed_backend: Literal["nccl", "gloo"] = Field("gloo", description="Distributed backend. Choices: ['nccl', 'gloo'].")
+     distributed_timeout_minutes: int = Field(10, description="Timeout minutes for torch.distributed.")
+     sequence_parallel: bool = Field(False, description="Enable sequence parallel optimization.")
+--- a/inference/common/cpu_offload_wrapper.py
++++ b/inference/common/cpu_offload_wrapper.py
+@@ -25,5 +25,5 @@
+
+         cpu_device = torch.device("cpu")
+-        cuda_device = torch.device("cuda")
++        cuda_device = torch.device("mlu:0")
+         object.__setattr__(self, "cpu_device", cpu_device)
+         object.__setattr__(self, "cuda_device", cuda_device)
+@@ -140,6 +140,5 @@
+                 return func(*args, **kwargs)
+             finally:
+-                if torch.cuda.is_available():
+-                    torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 self._restore_cpu_state(backups)
+         else:
+--- a/inference/infra/__init__.py
++++ b/inference/infra/__init__.py
+@@ -21,5 +21,5 @@
+
+ def initialize_infra():
+-    assert torch.cuda.is_available(), "Infra requires CUDA environment."
++    assert torch.mlu.is_available(), "Infra requires an available MLU device."
+
+     # Initialize distributed environment
+--- a/inference/infra/distributed/init_dist_env.py
++++ b/inference/infra/distributed/init_dist_env.py
+@@ -28,5 +28,5 @@
+     config = parse_config()
+
+-    device_count = torch.cuda.device_count()
++    device_count = torch.mlu.device_count()
+     if torch.distributed.is_initialized():
+         if torch.distributed.get_rank() == 0:
+@@ -40,5 +40,5 @@
+         if device_count > 0:
+             device = rank % device_count
+-            torch.cuda.set_device(device)
++            torch.mlu.set_device(device)
+         # Call the init process
+         torch.distributed.init_process_group(
+--- a/inference/infra/distributed/utils.py
++++ b/inference/infra/distributed/utils.py
+@@ -36,9 +36,6 @@
+ def get_device(local_rank=None):
+     backend = torch.distributed.get_backend()
+-    if backend == "nccl":
+-        if local_rank is None:
+-            device = torch.device("cuda")
+-        else:
+-            device = torch.device(f"cuda:{local_rank}")
++    if backend in ("nccl", "cncl"):
++        device = torch.device("mlu", torch.mlu.current_device() if local_rank is None else local_rank)
+     elif backend == "gloo":
+         device = torch.device("cpu")
+--- a/inference/infra/parallelism/gather_scatter_primitive.py
++++ b/inference/infra/parallelism/gather_scatter_primitive.py
+@@ -36,9 +36,9 @@
+     world_size = dist.get_world_size(group)
+
+-    local_rank = torch.distributed.get_rank() % torch.cuda.device_count()
++    local_rank = torch.distributed.get_rank() % torch.mlu.device_count()
+     assert (
+-        local_rank == torch.cuda.current_device()
+-    ), f"local_rank {local_rank} != current_device {torch.cuda.current_device()}"
+-    device = tensor_list[0].device if len(tensor_list) > 0 else torch.device("cuda")
++        local_rank == torch.mlu.current_device()
++    ), f"local_rank {local_rank} != current_device {torch.mlu.current_device()}"
++    device = tensor_list[0].device if len(tensor_list) > 0 else torch.device("mlu:0")
+
+     # ========== Step 1: flatten local tensor list ==========
+@@ -120,9 +120,9 @@
+     world_size = dist.get_world_size(group)
+
+-    local_rank = torch.distributed.get_rank() % torch.cuda.device_count()
++    local_rank = torch.distributed.get_rank() % torch.mlu.device_count()
+     assert (
+-        local_rank == torch.cuda.current_device()
+-    ), f"local_rank {local_rank} != current_device {torch.cuda.current_device()}"
+-    device = tensor_list[0].device if len(tensor_list) > 0 else torch.device("cuda")
++        local_rank == torch.mlu.current_device()
++    ), f"local_rank {local_rank} != current_device {torch.mlu.current_device()}"
++    device = tensor_list[0].device if len(tensor_list) > 0 else torch.device("mlu:0")
+
+     # Step 1: Gather metadata
+--- a/inference/model/dit/dit_model.py
++++ b/inference/model/dit/dit_model.py
+@@ -34,9 +34,9 @@
+
+     model = load_model_checkpoint(model, engine_config)
+-    model.cuda(torch.cuda.current_device())
++    model.to("mlu:0")
+     model.eval()
+     print_mem_info_rank_0("Load model successfully")
+
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return model
+--- a/inference/model/dit/dit_module.py
++++ b/inference/model/dit/dit_module.py
+@@ -23,4 +23,5 @@
+ from inference.common import Modality, VarlenHandler, is_hopper_arch
+ from inference.infra.parallelism import ulysses_scheduler
++from tianyi.platforms.MLU_590.davinci_magihuman_fp8.operations import attention, fp8_to_bf16
+ from magi_compiler import magi_compile
+ from magi_compiler.api import magi_register_custom_op
+@@ -352,5 +353,5 @@
+             # parameter resident and dequantize only this linear's weight for
+             # the publisher's BF16 matmul, using its recorded static scale.
+-            weight = weight.to(torch.bfloat16) * self.weight_scale.to(torch.bfloat16)
++            weight = fp8_to_bf16(weight) * self.weight_scale.to(torch.bfloat16)
+         return _BF16ComputeLinear.apply(input, weight, self.bias, output_dtype, torch.bfloat16)
+
+@@ -374,5 +375,5 @@
+             weight = weight_chunked[i]
+             if weight.dtype == torch.float8_e4m3fn:
+-                weight = weight.to(torch.bfloat16) * self.weight_scale.to(torch.bfloat16)
++                weight = fp8_to_bf16(weight) * self.weight_scale.to(torch.bfloat16)
+             input_list[i] = _BF16ComputeLinear.apply(
+                 input_list[i],
+@@ -400,12 +401,5 @@
+ @magi_register_custom_op(name="infra::flash_attn_func", is_subgraph_boundary=True)
+ def flash_attn_func(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
+-    if HAS_FA3 and is_hopper_arch():
+-        from flash_attn_interface import flash_attn_func as fa3_flash_attn_func
+-
+-        return fa3_flash_attn_func(query, key, value)
+-    else:
+-        from flash_attn.flash_attn_interface import flash_attn_func as fa2_flash_attn_func
+-
+-        return fa2_flash_attn_func(query, key, value)
++    return attention(query, key, value)
+
+
+@@ -437,5 +431,4 @@
+     output_lse = torch.zeros((query.shape[0], query.shape[1]), dtype=torch.float32, device=query.device)
+
+-    from flash_attn.flash_attn_interface import flash_attn_func
+
+     for q_range, k_ranges in zip(q_ranges, k_range_list):
+@@ -444,5 +437,5 @@
+         for k_range in k_ranges:
+             k_start, k_end = k_range
+-            cur_qo_out, cur_qo_lse, _ = flash_attn_func(
++            cur_qo_out, cur_qo_lse, _ = attention(
+                 query[q_start:q_end].unsqueeze(0),
+                 key[k_start:k_end].unsqueeze(0),
+--- a/inference/model/sa_audio/sa_audio_model.py
++++ b/inference/model/sa_audio/sa_audio_model.py
+@@ -66,5 +66,5 @@
+
+                 # Load full state dict
+-                full_state_dict = load_file(weights_path, device=str(self.device))
++                full_state_dict = load_file(weights_path, device="cpu")
+
+                 # Filter VAE-related weights (prefix: pretransform.model)
+--- a/inference/model/turbo_vaed/turbo_vaed_model.py
++++ b/inference/model/turbo_vaed/turbo_vaed_model.py
+@@ -5,5 +5,5 @@
+
+
+-def get_turbo_vaed(config_path, ckpt_path, device="cuda", weight_dtype=torch.float32) -> TurboVAED:
++def get_turbo_vaed(config_path, ckpt_path, device="mlu:0", weight_dtype=torch.float32) -> TurboVAED:
+     with open(config_path, "r", encoding="utf-8") as f:
+         config = json.load(f)
+--- a/inference/model/turbo_vaed/turbo_vaed_module.py
++++ b/inference/model/turbo_vaed/turbo_vaed_module.py
+@@ -143,5 +143,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         hidden_states = self.conv(hidden_states)
+@@ -188,5 +187,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         time_kernel_size = self.kernel_size[0]
+@@ -241,5 +239,4 @@
+         self.pointwise_conv = nn.Conv3d(in_channels, out_channels, kernel_size=1)  # 1x1x1 convolution to mix channels
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         time_kernel_size = self.kernel_size[0]
+@@ -323,5 +320,4 @@
+             )
+
+-    @torch.compile
+     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+         hidden_states = inputs
+@@ -470,5 +466,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         r"""Forward method of the `LTXMidBlock3D` class."""
+@@ -569,5 +564,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor, is_first_chunk: bool) -> torch.Tensor:
+         if self.conv_in is not None:
+@@ -701,5 +695,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor, is_first_chunk: bool) -> torch.Tensor:
+         hidden_states = self.conv_in(hidden_states)
+@@ -854,5 +847,5 @@
+             ],
+             dtype=torch.float32,
+-            device="cuda",
++            device="mlu:0",
+         )
+         self.std = torch.tensor(
+@@ -908,5 +901,5 @@
+             ],
+             dtype=torch.float32,
+-            device="cuda",
++            device="mlu:0",
+         )
+         self.scale = [self.mean, 1.0 / self.std]
+--- a/inference/model/vae2_2/vae2_2_model.py
++++ b/inference/model/vae2_2/vae2_2_model.py
+@@ -6,10 +6,10 @@
+
+
+-def get_vae2_2(model_path, device="cuda", weight_dtype=torch.float32) -> Wan2_2_VAE:
++def get_vae2_2(model_path, device="mlu:0", weight_dtype=torch.float32) -> Wan2_2_VAE:
+     vae = Wan2_2_VAE(vae_pth=model_path).to(device).to(weight_dtype)
+     vae.vae.requires_grad_(False)
+     vae.vae.eval()
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return vae
+
+--- a/inference/model/vae2_2/vae2_2_module.py
++++ b/inference/model/vae2_2/vae2_2_module.py
+@@ -948,5 +948,5 @@
+         temperal_downsample=[False, True, True],
+         dtype=torch.float,
+-        device="cuda",
++        device="mlu:0",
+     ):
+         self.dtype = dtype
+--- a/inference/pipeline/data_proxy.py
++++ b/inference/pipeline/data_proxy.py
+@@ -56,6 +56,6 @@
+     at_k_ranges = torch.tensor([[0, total_tokens]])
+
+-    q_ranges = torch.cat([local_q_range, video_q_range, at_q_ranges], dim=0).to(torch.int32).to("cuda", non_blocking=True)
+-    k_ranges = torch.cat([local_k_range, video_k_range, at_k_ranges], dim=0).to(torch.int32).to("cuda", non_blocking=True)
++    q_ranges = torch.cat([local_q_range, video_q_range, at_q_ranges], dim=0).to(torch.int32).to("mlu:0", non_blocking=True)
++    k_ranges = torch.cat([local_k_range, video_k_range, at_k_ranges], dim=0).to(torch.int32).to("mlu:0", non_blocking=True)
+
+     return (q_ranges, k_ranges)
+@@ -66,5 +66,5 @@
+     max_seqlen_q = num_video_tokens + num_audio_and_txt_tokens
+     max_seqlen_k = num_video_tokens + num_audio_and_txt_tokens
+-    attn_type_map = torch.zeros([q_ranges.shape[0]], device="cuda", dtype=torch.int32)
++    attn_type_map = torch.zeros([q_ranges.shape[0]], device="mlu:0", dtype=torch.int32)
+     softmax_scale = None
+
+@@ -368,8 +368,8 @@
+
+         varlen_handler = VarlenHandler(
+-            cu_seqlens_q=simple_packed_data.cu_seqlen.to(torch.int32).cuda(),
+-            cu_seqlens_k=simple_packed_data.cu_seqlen.to(torch.int32).cuda(),
+-            max_seqlen_q=simple_packed_data.max_seqlen.to(torch.int32).cuda(),
+-            max_seqlen_k=simple_packed_data.max_seqlen.to(torch.int32).cuda(),
++            cu_seqlens_q=simple_packed_data.cu_seqlen.to(torch.int32).to("mlu:0"),
++            cu_seqlens_k=simple_packed_data.cu_seqlen.to(torch.int32).to("mlu:0"),
++            max_seqlen_q=simple_packed_data.max_seqlen.to(torch.int32).to("mlu:0"),
++            max_seqlen_k=simple_packed_data.max_seqlen.to(torch.int32).to("mlu:0"),
+         )
+
+--- a/inference/pipeline/pipeline.py
++++ b/inference/pipeline/pipeline.py
+@@ -32,5 +32,5 @@
+     """Pipeline facade for inference."""
+
+-    def __init__(self, model: DiTModel, evaluation_config: EvaluationConfig, device: str = "cuda"):
++    def __init__(self, model: DiTModel, evaluation_config: EvaluationConfig, device: str = "mlu:0"):
+         self.model = model
+         self.evaluation_config = evaluation_config
+@@ -76,10 +76,10 @@
+             save_path = f"{save_path_prefix}_{seconds}s_{br_width}x{br_height}.mp4"
+
+-        with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
++        with torch.random.fork_rng(devices=[torch.mlu.current_device()], device_type="mlu"):
+             torch.random.manual_seed(seed)
+             video_np, audio_np = self.evaluator.evaluate(
+                 prompt,
+                 image,
+-                audio,
++                seed=seed,
+                 seconds=seconds,
+                 br_width=br_width,
+--- a/inference/pipeline/video_generate.py
++++ b/inference/pipeline/video_generate.py
+@@ -29,5 +29,6 @@
+ from tqdm import tqdm
+
+-from inference.common import CPUOffloadWrapper, EvaluationConfig, get_arch_memory
++from inference.common import CPUOffloadWrapper, EvaluationConfig
++from tianyi.platforms.MLU_590.davinci_magihuman_fp8.operations import latent_noise
+ from inference.infra.distributed import get_cp_group
+ from inference.model.dit import DiTModel
+@@ -166,8 +167,8 @@
+         sr_model: Optional[DiTModel],
+         config: EvaluationConfig,
+-        device: str = "cuda",
++        device: str = "mlu:0",
+         weight_dtype: torch.dtype = torch.bfloat16,
+     ):
+-        device = f"cuda:{torch.cuda.current_device()}"
++        device = "mlu:0"
+
+         self.model = model
+@@ -205,10 +206,10 @@
+         vae_model_path = os.path.join(config.vae_model_path, "Wan2.2_VAE.pth")
+         self.vae: Wan2_2_VAE = CPUOffloadWrapper(
+-            get_vae2_2(vae_model_path, self.device, weight_dtype=weight_dtype), is_cpu_offload=get_arch_memory() <= 48
++            get_vae2_2(vae_model_path, self.device, weight_dtype=weight_dtype), is_cpu_offload=env_is_true("CPU_OFFLOAD")
+         )
+         if config.use_turbo_vae:
+             self.turbo_vae: TurboVAED = CPUOffloadWrapper(
+                 get_turbo_vaed(config.student_config_path, config.student_ckpt_path, self.device, weight_dtype=weight_dtype),
+-                is_cpu_offload=get_arch_memory() <= 48,
++                is_cpu_offload=env_is_true("CPU_OFFLOAD"),
+             )
+
+@@ -224,5 +225,5 @@
+         negative_prompt += ", emotionless, flat delivery, deadpan, lifeless, apathetic, robotic, mechanical, monotone, flat intonation, undynamic, boring, reading from a script, AI voice, synthetic, text-to-speech, TTS, insincere, fake emotion, exaggerated, overly dramatic, melodramatic, cheesy, cringey, hesitant, unconfident, tired, weak voice, stuttering, stammering, mumbling, slurred speech, mispronounced, bad articulation, lisp, vocal fry, creaky voice, mouth clicks, lip smacks, wet mouth sounds, heavy breathing, audible inhales, plosives, p-pops, coughing, clearing throat, sneezing, speaking too fast, rushed, speaking too slow, dragged out, unnatural pauses, awkward silence, choppy, disjointed, multiple speakers, two voices, background talking, out of tune, off-key, autotune artifacts"
+
+-        txt_encoder_device = "cpu" if get_arch_memory() <= 48 else self.device
++        txt_encoder_device = "cpu"
+         self.txt_model_path = config.txt_model_path
+
+@@ -255,5 +256,5 @@
+         prompt: str,
+         image: Optional[Image.Image],
+-        audio_path: Optional[str],
++        seed: int,
+         seconds: int,
+         br_width: int,
+@@ -271,20 +272,9 @@
+         br_width = br_latent_width * self.vae_stride[2]
+
+-        # init latent
+-        if audio_path is not None:
+-            latent_audio = load_audio_and_encode(self.audio_vae, audio_path, seconds)
+-            latent_audio = latent_audio.permute(0, 2, 1)
+-            num_frames = latent_audio.shape[1]
+-            is_a2v = True
+-            print_rank_0(f"Using provided audio, latent_audio: {latent_audio.shape}")
+-        else:
+-            num_frames = seconds * self.fps + 1
+-            latent_audio = torch.randn(1, num_frames, 64, dtype=torch.float32, device=self.device)
+-            is_a2v = False
+-            print_rank_0(f"Using random audio, latent_audio: {latent_audio.shape}")
++        num_frames = seconds * self.fps + 1
+         latent_length = (num_frames - 1) // 4 + 1
+-        latent_video = torch.randn(
+-            1, self.z_dim, latent_length, br_latent_height, br_latent_width, dtype=torch.float32, device=self.device
+-        )
++        video_shape = (1, self.z_dim, latent_length, br_latent_height, br_latent_width)
++        latent_audio, latent_video = latent_noise(seed, self.device, num_frames, video_shape)
++        is_a2v = False
+
+         context, original_context_len = get_padded_t5_gemma_embedding(
+@@ -506,8 +496,8 @@
+
+     def post_process(self, latent_video: torch.Tensor, latent_audio: torch.Tensor):
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         # CTHW -> THWC
+         videos_np = self.decode_video(latent_video, group=get_cp_group())
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         event_path_timer().synced_record("Step7: Decode Audio", print_fn=print_rank_last)
+
+--- a/inference/pipeline/video_process.py
++++ b/inference/pipeline/video_process.py
+@@ -22,4 +22,5 @@
+ import whisper
+ from einops import rearrange
++from imageio_ffmpeg import get_ffmpeg_exe
+ from PIL import Image
+ from scipy.signal import resample
+@@ -32,5 +33,5 @@
+     # Merge video with audio and keep the shortest stream.
+     cmd = [
+-        "ffmpeg",
++        get_ffmpeg_exe(),
+         "-i",
+         video_path,
+@@ -180,5 +181,5 @@
+     step_size = int(window_size * (1 - overlap_ratio))
+     if total_samples <= window_size:
+-        audio = torch.from_numpy(audio_full).cuda()
++        audio = torch.from_numpy(audio_full).to("mlu:0")
+         audio = audio.unsqueeze(0).expand(2, -1)
+         return audio_vae.vae_model.encode(audio)
+@@ -189,5 +190,5 @@
+         offset_end = min(offset_start + window_size, total_samples)
+         chunk = whisper.pad_or_trim(audio_full[offset_start:offset_end], length=window_size)
+-        chunk_tensor = torch.from_numpy(chunk).cuda().unsqueeze(0).expand(2, -1)
++        chunk_tensor = torch.from_numpy(chunk).to("mlu:0").unsqueeze(0).expand(2, -1)
+         encoded_chunk = audio_vae.vae_model.encode(chunk_tensor)
+
+--- a/inference/utils/logger.py
++++ b/inference/utils/logger.py
+@@ -81,8 +81,8 @@
+ def print_mem_info_rank_0(prefix: str = ""):
+     "Print the allocated and reserved GPU memory on device 0."
+-    allocated = torch.cuda.memory_allocated()
+-    max_allocated = torch.cuda.max_memory_allocated()
+-    reserved = torch.cuda.memory_reserved()
+-    max_reserved = torch.cuda.max_memory_reserved()
++    allocated = torch.mlu.memory_allocated()
++    max_allocated = torch.mlu.max_memory_allocated()
++    reserved = torch.mlu.memory_reserved()
++    max_reserved = torch.mlu.max_memory_reserved()
+
+     allocated = round(allocated / 1024 / 1024 / 1024, 2)
+--- a/inference/utils/seed.py
++++ b/inference/utils/seed.py
+@@ -31,4 +31,4 @@
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+     return seed
+--- a/inference/utils/timer.py
++++ b/inference/utils/timer.py
+@@ -61,5 +61,5 @@
+         It then logs the elapsed time along with the previous and current messages.
+         """
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         current_time = datetime.now()
+         if self.prev_message is not None:

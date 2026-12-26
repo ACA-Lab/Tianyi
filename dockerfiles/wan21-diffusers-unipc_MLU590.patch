@@ -1,0 +1,11 @@
+--- a/scheduling_unipc_multistep_wan21.py
++++ b/scheduling_unipc_multistep_wan21.py
+@@ -840 +840,2 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                coefficients = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu())
++                rhos_p = coefficients.to(device).to(x.dtype)
+@@ -978 +979,3 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            # Solve the UniPC interpolation coefficients in FP32 on CPU.
++            coefficients = torch.linalg.solve(R.cpu(), b.cpu())
++            rhos_c = coefficients.to(device).to(x.dtype)

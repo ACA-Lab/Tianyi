@@ -1,0 +1,38 @@
+--- a/diffree_sampler.py
++++ b/diffree_sampler.py
+@@ -56,0 +57,3 @@
++    # The Diffree checkpoint includes CLIP position_ids.
++    embeddings = model.cond_stage_model.transformer.text_model.embeddings
++    embeddings._non_persistent_buffers_set.discard("position_ids")
+@@ -83 +86 @@
+-        eps_0, eps_1 = self.get_eps(input_0 * c_in, self.sigma_to_t(sigma).cuda(), **kwargs)
++        eps_0, eps_1 = self.get_eps(input_0 * c_in, self.sigma_to_t(sigma).to(input_0.device), **kwargs)
+--- a/stable_diffusion/ldm/models/diffusion/ddpm_diffree.py
++++ b/stable_diffusion/ldm/models/diffusion/ddpm_diffree.py
+@@ -20 +20 @@
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+--- a/stable_diffusion/ldm/modules/encoders/modules.py
++++ b/stable_diffusion/ldm/modules/encoders/modules.py
+@@ -4 +3,0 @@
+-import clip
+@@ -7 +5,0 @@
+-import kornia
+@@ -169,0 +168,2 @@
++        import clip
++
+@@ -191,0 +192,2 @@
++        import kornia
++
+@@ -258,0 +261,2 @@
++        import clip
++
+@@ -270,0 +275,2 @@
++        import clip
++
+@@ -296,0 +303,2 @@
++        import clip
++
+@@ -304,0 +313,2 @@
++        import kornia
++

@@ -1,0 +1,85 @@
+--- a/main.py
++++ b/main.py
+@@ -2,6 +2,8 @@
+ import torch
+ import time
+ from typing import Any, Union
++
++from tianyi.platforms.MLU_590.pixnerd_xl_p16 import accelerator  # noqa: F401
+
+ from src.utils.patch_bugs import *
+ from lightning import Trainer, LightningModule
+--- a/src/callbacks/simple_ema.py
++++ b/src/callbacks/simple_ema.py
+@@ -17,7 +17,7 @@
+         super().__init__()
+         self.decay = decay
+         self.every_n_steps = every_n_steps
+-        self._stream = torch.cuda.Stream()
++        self._stream = torch.mlu.Stream()
+         self.previous_step = 0
+
+     def setup_models(self, net: nn.Module, ema_net: nn.Module):
+@@ -33,8 +33,8 @@
+             )
+
+         if self._stream is not None:
+-            self._stream.wait_stream(torch.cuda.current_stream())
+-        with torch.cuda.stream(self._stream):
++            self._stream.wait_stream(torch.mlu.current_stream())
++        with torch.mlu.stream(self._stream):
+             ema_update(self.ema_params, self.net_params, self.decay)
+         assert self.ema_params[0].dtype == torch.float32
+
+--- a/src/diffusion/base/sampling.py
++++ b/src/diffusion/base/sampling.py
+@@ -24,7 +24,7 @@
+     def _impl_sampling(self, net, noise, condition, uncondition):
+         raise NotImplementedError
+
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
++    @torch.autocast("mlu", dtype=torch.bfloat16)
+     def forward(self, net, noise, condition, uncondition, return_x_trajs=False, return_v_trajs=False):
+         x_trajs, v_trajs = self._impl_sampling(net, noise, condition, uncondition)
+         if return_x_trajs and return_v_trajs:
+--- a/src/models/autoencoder/base.py
++++ b/src/models/autoencoder/base.py
+@@ -8,11 +8,11 @@
+         self.scale = scale
+         self.shift = shift
+
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
++    @torch.autocast("mlu", dtype=torch.bfloat16)
+     def encode(self, x):
+         return self._impl_encode(x) #.to(torch.bfloat16)
+
+-    # @torch.autocast("cuda", dtype=torch.bfloat16)
++    # @torch.autocast("mlu", dtype=torch.bfloat16)
+     def decode(self, x):
+         return self._impl_decode(x) #.to(torch.bfloat16)
+
+--- a/src/models/conditioner/base.py
++++ b/src/models/conditioner/base.py
+@@ -13,7 +13,7 @@
+         raise NotImplementedError()
+
+     @torch.no_grad()
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
++    @torch.autocast("mlu", dtype=torch.bfloat16)
+     def __call__(self, y, metadata:dict={}):
+         condition = self._impl_condition(y, metadata)
+         uncondition = self._impl_uncondition(y, metadata)
+--- a/src/models/conditioner/class_label.py
++++ b/src/models/conditioner/class_label.py
+@@ -7,7 +7,7 @@
+         self.null_condition = num_classes
+
+     def _impl_condition(self, y, metadata):
+-        return torch.tensor(y).long().cuda()
++        return torch.tensor(y).to(device="mlu", dtype=torch.long)
+
+     def _impl_uncondition(self, y, metadata):
+-        return torch.full((len(y),), self.null_condition, dtype=torch.long).cuda()
+\ No newline at end of file
++        return torch.full((len(y),), self.null_condition, dtype=torch.long, device="mlu")
+\ No newline at end of file

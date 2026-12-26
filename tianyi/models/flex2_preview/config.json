@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "repo_id": "ostris/Flex.2-preview",
+      "revision": "04512ad16ef6072afba83ec30fa2f1ea95cd5636",
+      "filename": "Flex.2-preview.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "AI-ModelScope/FLUX.1-dev",
+      "modelscope_revision": "a23b462e3c4e0923fa80e4a077d0f60c42825316",
+      "filename": "ae.safetensors",
+      "folder": "vae",
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+    }
+  ],
+  "sampling": {}
+}

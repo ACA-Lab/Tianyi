@@ -15,7 +15,7 @@ from tianyi.models.modelscope_files import download_files
 MODEL = Path(__file__).resolve().parent
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     bases = json.loads((MODEL.parent / "lora_bases.json").read_text())
     base = download_files(**bases["sdxl_base_1_0"]["checkpoint"])
     controlnet = ControlNetUnionModel.from_pretrained(
@@ -24,7 +24,7 @@ def load_pipeline(config):
     pipeline = StableDiffusionXLControlNetUnionPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.float16
     )
-    pipeline.enable_model_cpu_offload(gpu_id=0)
+    pipeline.enable_model_cpu_offload(gpu_id=0, device=device)
     return pipeline
 
 

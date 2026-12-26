@@ -1,0 +1,78 @@
+--- a/hy3dshape/__init__.py
++++ b/hy3dshape/__init__.py
+@@ -15,3 +15,2 @@
+ from .pipelines import Hunyuan3DDiTPipeline, Hunyuan3DDiTFlowMatchingPipeline
+-from .postprocessors import FaceReducer, FloaterRemover, DegenerateFaceRemover, MeshSimplifier
+ from .preprocessors import ImageProcessorV2, IMAGE_PROCESSORS, DEFAULT_IMAGEPROCESSOR
+--- a/hy3dshape/models/autoencoders/model_4d.py
++++ b/hy3dshape/models/autoencoders/model_4d.py
+@@ -166,2 +166,4 @@
+     ):
++        if device == 'cuda':
++            device = 'mlu'
+         config_path, ckpt_path = smart_load_model(
+@@ -213,3 +215,3 @@
+             grid_logits = self.volume_decoder(latents, self.geo_decoder, **kwargs)
+-            print("grid_logits", grid_logits.min(), grid_logits.max())
++            print("grid_logits", grid_logits.min().item(), grid_logits.max().item())
+         with synchronize_timer('Surface extraction'):
+--- a/hy3dshape/models/conditioner.py
++++ b/hy3dshape/models/conditioner.py
+@@ -69,3 +69,3 @@
+         if config is None:
+-            self.model = AutoModel.from_pretrained(version)
++            self.model = AutoModel.from_pretrained(version, local_files_only=True)
+         else:
+--- a/hy3dshape/models/denoisers/hunyuandit_4d_blockmask.py
++++ b/hy3dshape/models/denoisers/hunyuandit_4d_blockmask.py
+@@ -35,3 +35,3 @@
+ import logging
+-from block_sparse_attn import block_sparse_attn_func
++from tianyi.platforms.MLU_590.sculpt4d.block_sparse_attn import block_sparse_attn_func
+
+@@ -909,2 +909,4 @@
+         """
++        if device == 'cuda':
++            device = 'mlu'
+         # 1. Find the pretrained 3D model's config.yaml and weight file paths
+--- a/hy3dshape/pipelines.py
++++ b/hy3dshape/pipelines.py
+@@ -245,2 +245,4 @@
+         self.kwargs = kwargs
++        if device == 'cuda':
++            device = 'mlu'
+         self.to(device, dtype)
+--- a/inference_4d.py
++++ b/inference_4d.py
+@@ -31,2 +31,3 @@
+ from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.MLU_590.cuda_numpy_noise import normal_noise
+ from omegaconf import OmegaConf
+@@ -186,3 +187,3 @@
+     args = parse_args()
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    device = "mlu:0"
+     dtype = torch.bfloat16 if args.dtype == "bf16" else torch.float32
+@@ -222,3 +223,3 @@
+     conditioner.to("cpu")
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+
+@@ -227,6 +228,6 @@
+     del cond_embeddings, uncond_embeddings, image_sequence
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+
+     vae.to("cpu")
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+
+@@ -241,3 +242,4 @@
+     elif alpha >= 1.0:
+-        single = randn_tensor((1, 1, T_tokens, C_latent), device=device, dtype=dtype)
++        noise = normal_noise(torch.initial_seed(), 0, T_tokens * C_latent)
++        single = torch.from_numpy(noise).view(1, 1, T_tokens, C_latent).to(dtype).to(device)
+         latents = single.repeat(1, seq_len, 1, 1)
+@@ -267 +269 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()

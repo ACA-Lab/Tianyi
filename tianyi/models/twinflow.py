@@ -11,12 +11,16 @@ from unified_sampler import UnifiedSampler
 from tianyi.models.video_diffusion import read_requests
 
 
-def run(load_model, config_path, description, *, float_output=False):
+def run(
+    load_model, config_path, description, *, float_output=False, sampling_loop=None
+):
     requests = read_requests(description)
     config = json.loads(config_path.read_text())
     snapshot = Path(snapshot_download(**config["checkpoint"]))
     model = load_model(snapshot / config["subfolder"])
-    sampler = partial(UnifiedSampler().sampling_loop, **config["sampler"])
+    sampler = partial(
+        sampling_loop or UnifiedSampler().sampling_loop, **config["sampler"]
+    )
     for request in requests:
         pixels = model.sample(
             [request["prompt"]],

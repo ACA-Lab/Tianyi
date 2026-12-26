@@ -1,0 +1,281 @@
+--- a/pid/_src/inference/from_clean.py
++++ b/pid/_src/inference/from_clean.py
+@@ -72,7 +72,7 @@
+     backbone_tag = args.backbone
+     rank, world_size = get_rank_and_world_size()
+     if world_size > 1:
+-        torch.cuda.set_device(rank)
++        torch.mlu.set_device(rank)
+     is_rank0 = rank == 0
+
+     tag = build_tag(args, backbone_tag)
+@@ -132,7 +132,7 @@
+         # The image is fed at its native resolution (cropped to a 16-multiple). dinov2 / siglip
+         # resize internally to their own fixed native interface, so the same preprocessing works
+         # for every backbone.
+-        input_tensor = load_input_image(image_path).to(dtype=torch.bfloat16, device="cuda")
++        input_tensor = load_input_image(image_path).to(dtype=torch.bfloat16, device="mlu")
+         clean_latent = model.encode_lq_latent(input_tensor)  # [1, C, zH, zW]
+
+         # ---- Derive VAE-native pixel size from the latent grid times the tokenizer's
+@@ -166,7 +166,7 @@
+             sigma_label = f"sigma_{sigma:.3f}"
+
+             # Per-σ deterministic noise generator (re-seeded so the same σ always gives the same noise)
+-            gen = torch.Generator(device="cuda").manual_seed(args.seed + idx)
++            gen = torch.Generator(device="mlu").manual_seed(args.seed + idx)
+             latent = add_noise(clean_latent.float(), float(sigma), gen, backbone_tag).to(dtype=torch.bfloat16)
+
+             # VAE decode (baseline)
+@@ -176,8 +176,8 @@
+             # Pixel decoder (ours). PiD conditions on LQ_latent + degrade_sigma + caption.
+             data_batch = {
+                 model.config.input_caption_key: [caption],
+-                "LQ_latent": latent.to(dtype=torch.bfloat16, device="cuda"),
+-                "degrade_sigma": torch.tensor([float(sigma)], device="cuda", dtype=torch.float32),
++                "LQ_latent": latent.to(dtype=torch.bfloat16, device="mlu"),
++                "degrade_sigma": torch.tensor([float(sigma)], device="mlu", dtype=torch.float32),
+             }
+             samples_out = model.generate_samples_from_batch(
+                 data_batch,
+--- a/pid/_src/models/pid_distill_model_infer.py
++++ b/pid/_src/models/pid_distill_model_infer.py
+@@ -170,7 +170,7 @@
+     ) -> torch.Tensor:
+         B = noise.shape[0]
+         timescale = self.fm_trainer.timescale
+-        autocast_ctx = torch.autocast("cuda", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
++        autocast_ctx = torch.autocast("mlu", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
+         x = noise
+         net = net if net is not None else self.net
+
+@@ -303,24 +303,24 @@
+
+         sigma_val = data_batch["degrade_sigma"]
+         if isinstance(sigma_val, torch.Tensor):
+-            degrade_sigma_tensor = sigma_val.to(device="cuda", dtype=torch.float32).reshape(-1)
++            degrade_sigma_tensor = sigma_val.to(device="mlu", dtype=torch.float32).reshape(-1)
+             if degrade_sigma_tensor.numel() == 1:
+                 degrade_sigma_tensor = degrade_sigma_tensor.expand(B).contiguous()
+             assert degrade_sigma_tensor.shape == (B,), (
+                 f"data_batch['degrade_sigma'] expected [B={B}], got {tuple(degrade_sigma_tensor.shape)}"
+             )
+         elif isinstance(sigma_val, (list, tuple)):
+-            degrade_sigma_tensor = torch.tensor(sigma_val, device="cuda", dtype=torch.float32)
++            degrade_sigma_tensor = torch.tensor(sigma_val, device="mlu", dtype=torch.float32)
+             assert degrade_sigma_tensor.shape == (B,), (
+                 f"data_batch['degrade_sigma'] expected length {B}, got {len(sigma_val)}"
+             )
+         else:
+-            degrade_sigma_tensor = torch.full((B,), float(sigma_val), device="cuda", dtype=torch.float32)
++            degrade_sigma_tensor = torch.full((B,), float(sigma_val), device="mlu", dtype=torch.float32)
+
+-        gen = torch.Generator(device="cuda").manual_seed(int(seed))
+-        noise = torch.randn(B, 3, img_h, img_w, device="cuda", generator=gen)
++        gen = torch.Generator(device="mlu").manual_seed(int(seed))
++        noise = torch.randn(B, 3, img_h, img_w, device="mlu", generator=gen)
+
+-        autocast_ctx = torch.autocast("cuda", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
++        autocast_ctx = torch.autocast("mlu", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
+         self.net.eval()
+         # Select the net to run: a torch.compile-wrapped net (built/cached per output
+         # resolution) when --compile is armed, else the eager net.
+@@ -330,7 +330,7 @@
+         effective_steps = num_steps if num_steps is not None else self.config.student_sample_steps
+
+         if effective_steps == 1:
+-            t_student = torch.full((B,), self.config.student_timestep, device="cuda", dtype=torch.float32)
++            t_student = torch.full((B,), self.config.student_timestep, device="mlu", dtype=torch.float32)
+             t_student_scaled = t_student * self.fm_trainer.timescale
+             with autocast_ctx:
+                 v_student = net(
+@@ -343,7 +343,7 @@
+                 )
+                 x0_student = self._velocity_to_x0(noise, v_student, t_student)
+         else:
+-            t_list = self._get_t_list(device=torch.device("cuda"), num_steps=num_steps)
++            t_list = self._get_t_list(device=torch.device("mlu"), num_steps=num_steps)
+             x0_student = self._student_sample_loop(
+                 noise,
+                 t_list,
+--- a/pid/_src/models/pixeldit_model.py
++++ b/pid/_src/models/pixeldit_model.py
+@@ -126,7 +126,7 @@
+ }
+
+
+-def _load_text_encoder(name: str, device: str = "cuda"):
++def _load_text_encoder(name: str, device: str = "mlu"):
+     """Load tokenizer and text encoder (decoder-only LM, extract decoder layers).
+
+     Only rank 0 downloads from HuggingFace; other ranks wait behind a barrier
+@@ -191,12 +191,12 @@
+         else:
+             self.autocast_dtype = None
+             self.precision = torch.float32
+-        self.tensor_kwargs = {"device": "cuda", "dtype": self.precision}
++        self.tensor_kwargs = {"device": "mlu", "dtype": self.precision}
+
+         # 2. Build network
+         with misc.timer("PixelDiTModel: build_net"):
+             self.net = lazy_instantiate(config.net)
+-            self.net = self.net.to(device="cuda", dtype=torch.float32)
++            self.net = self.net.to(device="mlu", dtype=torch.float32)
+             self.net.requires_grad_(True)
+             if hasattr(self.net, "init_weights"):
+                 self.net.init_weights()
+@@ -212,7 +212,7 @@
+         # non-picklable HuggingFace objects). We use object.__setattr__ to bypass
+         # nn.Module.__setattr__ which would register nn.Module subclasses as children.
+         with misc.timer("PixelDiTModel: load_text_encoder"):
+-            _tokenizer, _text_encoder = _load_text_encoder(config.text_encoder_name, device="cuda")
++            _tokenizer, _text_encoder = _load_text_encoder(config.text_encoder_name, device="mlu")
+             object.__setattr__(self, "tokenizer", _tokenizer)
+             object.__setattr__(self, "text_encoder", _text_encoder)
+             # Pre-compute CHI prompt token count
+@@ -236,7 +236,7 @@
+         self.repa_loss = None
+         if config.repa_config is not None:
+             self.repa_loss = PixelDiTREPALoss(self.net, **config.repa_config)
+-            self.repa_loss = self.repa_loss.to(device="cuda")
++            self.repa_loss = self.repa_loss.to(device="mlu")
+
+         # 6. Conditioner (handles caption dropout for CFG training)
+         self.conditioner = lazy_instantiate(config.conditioner)
+@@ -253,7 +253,7 @@
+         # 8. EMA
+         if config.ema.enabled:
+             self.net_ema = lazy_instantiate(config.net)
+-            self.net_ema = self.net_ema.to(device="cuda", dtype=torch.float32)
++            self.net_ema = self.net_ema.to(device="mlu", dtype=torch.float32)
+             self.net_ema.requires_grad_(False)
+             self.net_ema_worker = FastEmaModelUpdater()
+             s = config.ema.rate
+@@ -286,7 +286,7 @@
+             padding="max_length",
+             truncation=True,
+             return_tensors="pt",
+-        ).to("cuda")
++        ).to("mlu")
+
+         caption_embs = self.text_encoder(caption_token.input_ids, caption_token.attention_mask)[
+             0
+@@ -475,7 +475,7 @@
+             noise = self._broadcast_tensor_for_cp(noise)
+
+         # 4. Flow matching loss via FlowMatchingTrainer
+-        autocast_ctx = torch.autocast("cuda", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
++        autocast_ctx = torch.autocast("mlu", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
+
+         def _net_fn(x_t, t, **kwargs):
+             # velocity mode: net predicts v = noise - x0; FM trainer expects x0 - noise → negate.
+@@ -633,11 +633,11 @@
+         # Sample initial noise. Under CP, every rank must step the same z so
+         # the gathered samples agree — broadcast from CP rank 0 after the draw.
+         torch.manual_seed(seed)
+-        z = torch.randn(B, 3, img_h, img_w, device="cuda")
++        z = torch.randn(B, 3, img_h, img_w, device="mlu")
+         if cp_group is not None and cp_group.size() > 1:
+             z = self._broadcast_tensor_for_cp(z)
+
+-        autocast_ctx = torch.autocast("cuda", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
++        autocast_ctx = torch.autocast("mlu", dtype=self.autocast_dtype) if self.autocast_dtype else nullcontext()
+
+         with autocast_ctx:
+             model_kwargs = dict(mask=emb_masks)
+--- a/pid/_src/tokenizers/base_vae.py
++++ b/pid/_src/tokenizers/base_vae.py
+@@ -139,7 +139,7 @@
+             latent_mean, latent_std = load_from_s3_with_cache(
+                 mean_std_fp,
+                 f"vae/{self.name}_mean_std.{extention}",
+-                easy_io_kwargs={"map_location": torch.device(torch.cuda.current_device())},
++                easy_io_kwargs={"map_location": torch.device("mlu", torch.mlu.current_device())},
+                 backend_args=self.backend_args,
+             )
+             self.register_buffer(
+@@ -154,7 +154,7 @@
+             )
+         else:
+             # Use zeros for mean and ones for std when load_mean_std=False
+-            device = torch.device(torch.cuda.current_device()) if torch.cuda.is_available() else torch.device("cpu")
++            device = torch.device("mlu", torch.mlu.current_device()) if torch.mlu.is_available() else torch.device("cpu")
+             self.register_buffer(
+                 "latent_mean",
+                 torch.zeros(*target_shape, dtype=self.dtype, device=device),
+@@ -262,7 +262,7 @@
+         self.encoder = load_from_s3_with_cache(
+             enc_fp,
+             f"vae/{self.name}_enc.jit",
+-            easy_io_kwargs={"map_location": torch.device(torch.cuda.current_device())},
++            easy_io_kwargs={"map_location": torch.device("mlu", torch.mlu.current_device())},
+             backend_args=self.backend_args,
+         )
+         self.encoder.eval()
+@@ -280,7 +280,7 @@
+         self.decoder = load_from_s3_with_cache(
+             dec_fp,
+             f"vae/{self.name}_dec.jit",
+-            easy_io_kwargs={"map_location": torch.device(torch.cuda.current_device())},
++            easy_io_kwargs={"map_location": torch.device("mlu", torch.mlu.current_device())},
+             backend_args=self.backend_args,
+         )
+         self.decoder.eval()
+@@ -340,14 +340,14 @@
+         state_dict_enc = load_from_s3_with_cache(
+             enc_fp,
+             f"vae/{self.name}_enc.jit",
+-            easy_io_kwargs={"map_location": torch.device(torch.cuda.current_device())},
++            easy_io_kwargs={"map_location": torch.device("mlu", torch.mlu.current_device())},
+             backend_args=self.backend_args,
+         )
+
+         state_dict_dec = load_from_s3_with_cache(
+             dec_fp,
+             f"vae/{self.name}_dec.jit",
+-            easy_io_kwargs={"map_location": torch.device(torch.cuda.current_device())},
++            easy_io_kwargs={"map_location": torch.device("mlu", torch.mlu.current_device())},
+             backend_args=self.backend_args,
+         )
+
+--- a/pid/_src/tokenizers/flux_vae.py
++++ b/pid/_src/tokenizers/flux_vae.py
+@@ -470,6 +470,7 @@
+         self.model = FluxVAE(
+             dtype=torch.bfloat16,
+             is_amp=False,
++            device="mlu",
+             vae_pth=kwargs.get("vae_pth", "./checkpoints/ae.safetensors"),
+             s3_credential_path=kwargs.get("s3_credential_path", "credentials/s3_training.secret"),
+         )
+--- a/pid/_src/utils/model_loader.py
++++ b/pid/_src/utils/model_loader.py
+@@ -38,12 +38,16 @@
+     torch.backends.cudnn.deterministic = config.trainer.cudnn.deterministic
+     torch.backends.cudnn.benchmark = config.trainer.cudnn.benchmark
+     torch.backends.cudnn.allow_tf32 = torch.backends.cuda.matmul.allow_tf32 = True
++    torch.backends.cnnl.deterministic = config.trainer.cudnn.deterministic
++    torch.backends.cnnl.allow_tf32 = torch.backends.mlu.matmul.allow_tf32 = True
++    torch.backends.mlu.custom.allow_tf32 = False
++    torch.set_float32_matmul_precision("high")
+
+     if not enable_fsdp and hasattr(config.model.config, "fsdp_shard_size"):
+         config.model.config.fsdp_shard_size = 1
+
+     with misc.timer("instantiate model"):
+-        model = instantiate(config.model).cuda()
++        model = instantiate(config.model).mlu()
+         model.on_train_start()
+
+     if checkpoint_path.endswith(".pth"):
+@@ -67,9 +71,9 @@
+     if not enable_fsdp:
+         model = model.to(dtype=model.precision)
+
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+
+     return model, config
+
+
+ def create_model_from_consolidated_checkpoint(config):

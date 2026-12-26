@@ -4,6 +4,7 @@
     "revision": "e7531a7070ab263b406e6b1d746638046cde741e",
     "filename": "network-snapshot-final.pkl"
   },
+  "checkpoint_sha256": "2e8e6ba20ff42766fb21b67dd45ae865da29dc00b7dab890be16735e3fb8fc5d",
   "evaluation": {
     "profile": "a100-cu124-opencv410",
     "benchmark": "commons_event_portraits",

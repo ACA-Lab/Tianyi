@@ -35,9 +35,9 @@ def alignment(model, processor, source, output, prompts):
     images = processor(images=source + output, return_tensors="pt")
     texts = processor(text=prompts, return_tensors="pt", padding=True, truncation=True)
     result = model(
-        pixel_values=images.pixel_values.cuda(),
-        input_ids=texts.input_ids.cuda(),
-        attention_mask=texts.attention_mask.cuda(),
+        pixel_values=images.pixel_values.to(model.device),
+        input_ids=texts.input_ids.to(model.device),
+        attention_mask=texts.attention_mask.to(model.device),
     )
     before, after = normalize(result.image_embeds, dim=-1).split(16)
     edit_text, source_text = normalize(result.text_embeds, dim=-1)
@@ -48,12 +48,12 @@ def alignment(model, processor, source, output, prompts):
     }
 
 
-def main():
+def main(model_package="tianyi.models", device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     prompts = json.loads(Path(__file__).with_name("prompts.json").read_text())
     inputs = list(input_clips())
     model = infer.load_model()
@@ -68,7 +68,7 @@ def main():
         results.append(folder)
     del model
     checkpoint = infer.clip_checkpoint()
-    clip = CLIPModel.from_pretrained(checkpoint).cuda().eval()
+    clip = CLIPModel.from_pretrained(checkpoint).to(device).eval()
     processor = CLIPProcessor.from_pretrained(checkpoint)
     scores = []
     with (

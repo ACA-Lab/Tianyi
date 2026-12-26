@@ -12,7 +12,10 @@ from tianyi.models.video_diffusion import read_requests
 from tianyi.models.wan_text_to_video import load_pipeline
 
 
-def expand_prompt(model, tokenizer, system_prompt, prompt, seed):
+def expand_prompt(
+    model, tokenizer, system_prompt, prompt, seed, *, device="cuda:0", offload=True
+):
+    device = torch.device(device)
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": prompt},
@@ -20,13 +23,15 @@ def expand_prompt(model, tokenizer, system_prompt, prompt, seed):
     text = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True
     )
-    model.to("cuda:0")
+    model.to(device)
     inputs = tokenizer([text], return_tensors="pt").to(model.device)
-    with torch.random.fork_rng(devices=[0]):
+    accelerator = torch.get_device_module(device)
+    with torch.random.fork_rng(devices=[device.index], device_type=device.type):
         torch.random.default_generator.manual_seed(seed)
-        torch.cuda.default_generators[0].manual_seed(seed)
+        accelerator.default_generators[device.index].manual_seed(seed)
         tokens = model.generate(**inputs, max_new_tokens=512)
-    model.to("cpu")
+    if offload:
+        model.to("cpu")
     completion = tokens[:, inputs.input_ids.shape[1] :]
     return tokenizer.batch_decode(completion, skip_special_tokens=True)[0]
 

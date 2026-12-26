@@ -1,0 +1,58 @@
+--- a/preprocess/humanparsing/run_parsing.py
++++ b/preprocess/humanparsing/run_parsing.py
+@@ -14,7 +14,7 @@
+ class Parsing:
+     def __init__(self, gpu_id: int):
+         self.gpu_id = gpu_id
+-        torch.cuda.set_device(gpu_id)
++        torch.mlu.set_device(gpu_id)
+         session_options = ort.SessionOptions()
+         session_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+         session_options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+--- a/preprocess/openpose/annotator/openpose/body.py
++++ b/preprocess/openpose/annotator/openpose/body.py
+@@ -20,9 +20,7 @@
+ class Body(object):
+     def __init__(self, model_path):
+         self.model = bodypose_model()
+-        if torch.cuda.is_available():
+-            self.model = self.model.cuda()
+-            # print('cuda')
++        self.model = self.model.to(device=torch.device("mlu", torch.mlu.current_device()))
+         model_dict = util.transfer(self.model, torch.load(model_path))
+         self.model.load_state_dict(model_dict)
+         self.model.eval()
+@@ -48,8 +46,7 @@
+             im = np.ascontiguousarray(im)
+ 
+             data = torch.from_numpy(im).float()
+-            if torch.cuda.is_available():
+-                data = data.cuda()
++            data = data.to(device=next(self.model.parameters()).device)
+             # data = data.permute([2, 0, 1]).unsqueeze(0).float()
+             with torch.no_grad():
+                 Mconv7_stage6_L1, Mconv7_stage6_L2 = self.model(data)
+--- a/preprocess/openpose/run_openpose.py
++++ b/preprocess/openpose/run_openpose.py
+@@ -29,11 +29,11 @@
+ class OpenPose:
+     def __init__(self, gpu_id: int):
+         self.gpu_id = gpu_id
+-        torch.cuda.set_device(gpu_id)
++        torch.mlu.set_device(gpu_id)
+         self.preprocessor = OpenposeDetector()
+ 
+     def __call__(self, input_image, resolution=384):
+-        torch.cuda.set_device(self.gpu_id)
++        torch.mlu.set_device(self.gpu_id)
+         if isinstance(input_image, Image.Image):
+             input_image = np.asarray(input_image)
+         elif type(input_image) == str:
+--- a/dressing_sd/pipelines/IMAGDressing_v1_pipeline_controlnet_inpainting.py
++++ b/dressing_sd/pipelines/IMAGDressing_v1_pipeline_controlnet_inpainting.py
+@@ -1,3 +1,5 @@
++from typing import Any, Callable, Dict, List, Optional, Union
++
+ from diffusers.pipelines.controlnet.pipeline_controlnet_inpaint import *
+ from diffusers.schedulers import (
+     DDIMScheduler,

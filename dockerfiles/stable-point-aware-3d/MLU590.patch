@@ -1,0 +1,109 @@
+--- a/spar3d/models/diffusion/gaussian_diffusion.py
++++ b/spar3d/models/diffusion/gaussian_diffusion.py
+@@ -32,0 +33 @@
++from tianyi.platforms.MLU_590.stable_point_aware_3d.noise import PointNoise
+@@ -174 +175 @@
+-    if get_device() == "mps":
++    if get_device() in ("mps", "mlu"):
+@@ -196,0 +198 @@
++        self.point_noise = PointNoise()
+@@ -413 +415 @@
+-            img = th.randn(*shape, device=device)
++            img = self.point_noise(shape, device)
+@@ -478 +480 @@
+-        noise = th.randn_like(x)
++        noise = th.empty_like(x).copy_(self.point_noise(x.shape, x.device))
+--- a/spar3d/models/image_estimator/clip_based_estimator.py
++++ b/spar3d/models/image_estimator/clip_based_estimator.py
+@@ -50,2 +50,4 @@
+-            self.cfg.model, download_root=os.environ.get("ALPHA_CLIP_PATH", None)
+-        )  # change to your own ckpt path
++            self.cfg.model,
++            download_root=os.environ.get("ALPHA_CLIP_PATH", None),
++            device=get_device(),
++        )
+--- a/spar3d/models/network.py
++++ b/spar3d/models/network.py
+@@ -83 +83 @@
+-        "cuda" in get_device(),
++        get_device() in ("cuda", "mlu"),
+@@ -85 +85 @@
+-        device_type="cuda",
++        device_type=get_device(),
+@@ -92 +92 @@
+-    @conditional_decorator(custom_bwd, "cuda" in get_device())
++    @conditional_decorator(custom_bwd, get_device() in ("cuda", "mlu"))
+--- a/spar3d/models/tokenizers/dinov2.py
++++ b/spar3d/models/tokenizers/dinov2.py
+@@ -17,0 +18 @@
++from tianyi.platforms.MLU_590.stable_point_aware_3d import embedding
+@@ -99,0 +101,2 @@
++        if embeddings.device.type == "mlu":
++            return embedding.resize(self.position_embeddings)
+@@ -207,0 +211,2 @@
++        if pixel_values.device.type == "mlu":
++            return embedding.project(pixel_values, self.projection)
+--- a/spar3d/system.py
++++ b/spar3d/system.py
+@@ -128,0 +129 @@
++        image_encoder: Optional[str] = None,
+@@ -146,0 +148,3 @@
++        if image_encoder is not None:
++            cfg.image_tokenizer.pretrained_model_name_or_path = image_encoder
++            cfg.pdiff_image_tokenizer.pretrained_model_name_or_path = image_encoder
+@@ -149 +153,4 @@
+-        if os.environ.get("SPAR3D_LOW_VRAM", "0") == "1" and torch.cuda.is_available():
++        accelerator_available = torch.cuda.is_available() or (
++            hasattr(torch, "mlu") and torch.mlu.is_available()
++        )
++        if os.environ.get("SPAR3D_LOW_VRAM", "0") == "1" and accelerator_available:
+@@ -152 +159 @@
+-            cfg.low_vram_mode = low_vram_mode if torch.cuda.is_available() else False
++            cfg.low_vram_mode = low_vram_mode if accelerator_available else False
+@@ -205 +212 @@
+-        self.is_low_vram = self.cfg.low_vram_mode and get_device() == "cuda"
++        self.is_low_vram = self.cfg.low_vram_mode and get_device() in ("cuda", "mlu")
+@@ -408,0 +416,2 @@
++        elif get_device() == "mlu":
++            torch.mlu.empty_cache()
+@@ -419,0 +429,2 @@
++        elif get_device() == "mlu":
++            torch.mlu.empty_cache()
+@@ -426,0 +438,2 @@
++        elif get_device() == "mlu":
++            torch.mlu.empty_cache()
+@@ -737 +750 @@
+-                if "cuda" in device
++                if device in ("cuda", "mlu")
+--- a/spar3d/utils.py
++++ b/spar3d/utils.py
+@@ -1,0 +2 @@
++from typing import TYPE_CHECKING
+@@ -7 +7,0 @@
+-from transparent_background import Remover
+@@ -9,0 +10,3 @@
++
++if TYPE_CHECKING:
++    from transparent_background import Remover
+@@ -18,0 +22,2 @@
++    elif hasattr(torch, "mlu") and torch.mlu.is_available():
++        device = "mlu"
+@@ -93 +98 @@
+-    bg_remover: Remover = None,
++    bg_remover: "Remover" = None,
+--- a/texture_baker/texture_baker/baker.py
++++ b/texture_baker/texture_baker/baker.py
+@@ -29,2 +29,4 @@
+-            uv, face_indices.to(torch.int32), bake_resolution
+-        )
++            uv.detach().cpu().contiguous(),
++            face_indices.to(torch.int32).cpu().contiguous(),
++            bake_resolution
++        ).to(uv.device)
+@@ -63,2 +65,4 @@
+-            attr, face_indices.to(torch.int32), rast
+-        )
++            attr.detach().cpu().contiguous(),
++            face_indices.to(torch.int32).cpu().contiguous(),
++            rast.detach().cpu().contiguous()
++        ).to(attr.device)

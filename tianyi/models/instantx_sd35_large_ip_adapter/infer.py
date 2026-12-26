@@ -10,7 +10,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     from models.transformer_sd3 import SD3Transformer2DModel
     from pipeline_stable_diffusion_3_ipa import StableDiffusion3Pipeline
 
@@ -24,7 +24,7 @@ def load_pipeline(config):
     )
     pipe = StableDiffusion3Pipeline.from_pretrained(
         base, transformer=transformer, **options
-    ).to("cuda")
+    ).to(device)
     pipe.init_ipadapter(
         ip_adapter_path=str(adapter / "ip-adapter.bin"),
         image_encoder_path=encoder,
@@ -35,9 +35,9 @@ def load_pipeline(config):
     return pipe, reference
 
 
-def generate(pipeline, prompt, *, seed, **sampling):
+def generate(pipeline, prompt, *, seed, generator_device="cuda", **sampling):
     pipe, reference = pipeline
-    generator = torch.Generator("cuda").manual_seed(seed)
+    generator = torch.Generator(generator_device).manual_seed(seed)
     with torch.inference_mode():
         return pipe(
             prompt=prompt, clip_image=reference, generator=generator, **sampling

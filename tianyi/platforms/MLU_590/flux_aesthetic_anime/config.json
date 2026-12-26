@@ -1,0 +1,17 @@
+{
+  "geneval_disable_matmul_tf32": true,
+  "lora": {
+    "repo_id": "dataautogpt3/FLUX-AestheticAnime",
+    "revision": "ba98f43cf0059dc67ce2b1a7e718458bd74b9513",
+    "filename": "Flux_1_Dev_LoRA_AestheticAnime.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}

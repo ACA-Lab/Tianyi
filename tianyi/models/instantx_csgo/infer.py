@@ -37,8 +37,8 @@ class CSGOFullControlNet(CSGO):
         )
 
 
-def load_pipeline(config):
-    torch.set_num_threads(8)
+def load_pipeline(config, *, device="cuda", threads=8):
+    torch.set_num_threads(threads)
     base = download_files(**config["base"])
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]),
@@ -80,7 +80,7 @@ def load_pipeline(config):
         content_model_resampler=True,
         style_model_resampler=True,
     )
-    model.device = torch.device("cuda")
+    model.device = torch.device(device)
     pipe.to(model.device)
     for module in (
         model.content_image_encoder,

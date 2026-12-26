@@ -1,0 +1,105 @@
+--- a/scripts/image_process.py
++++ b/scripts/image_process.py
+@@ -18,5 +18,12 @@
+     return x, y, w, h
+ 
+-def load_image(img_path, bg_color=None, rmbg_net=None, padding_ratio=0.1):
++def load_image(
++    img_path,
++    bg_color=None,
++    rmbg_net=None,
++    padding_ratio=0.1,
++    device="mlu",
++):
++    device = torch.device(device)
+     img = cv2.imread(img_path, cv2.IMREAD_UNCHANGED)
+     if img is None:
+@@ -69,15 +76,17 @@
+             alpha = None
+         else:
+-            alpha_gpu = torch.from_numpy(alpha).unsqueeze(0).cuda().float() / 255.
++            alpha_gpu = torch.from_numpy(alpha).unsqueeze(0).to(device).float() / 255.
+     else:
+         return f"invalid image: channels {num_channels}"
+     
+-    rgb_image_gpu = torch.from_numpy(rgb_image).cuda().float().permute(2, 0, 1) / 255.
++    rgb_image_gpu = torch.from_numpy(rgb_image).to(device).float().permute(2, 0, 1) / 255.
+     if alpha is None:
++        if rmbg_net is None:
++            raise ValueError("Supply an RGBA foreground mask with at least 1% clear and opaque pixels.")
+         resize_transform = transforms.Resize((384, 384), antialias=True)
+         rgb_image_resized = resize_transform(rgb_image_gpu)
+         normalize_image = rgb_image_resized * 2 - 1
+ 
+-        mean_color = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1).cuda()
++        mean_color = torch.tensor([0.485, 0.456, 0.406], device=device).view(3, 1, 1)
+         resize_transform = transforms.Resize((1024, 1024), antialias=True)
+         rgb_image_resized = resize_transform(rgb_image_gpu)
+@@ -106,5 +115,5 @@
+         cleaned_alpha = (cleaned_alpha > 0).astype(np.uint8)
+         alpha = cleaned_alpha * 255
+-        alpha_gpu = torch.from_numpy(cleaned_alpha).cuda().float().unsqueeze(0)
++        alpha_gpu = torch.from_numpy(cleaned_alpha).to(device).float().unsqueeze(0)
+         x, y, w, h = find_bounding_box(alpha)
+ 
+@@ -126,5 +135,5 @@
+     
+     bg_gray = bg_color[0]
+-    bg_color = torch.from_numpy(bg_color).float().cuda().repeat(alpha_gpu.shape[1], alpha_gpu.shape[2], 1).permute(2, 0, 1)
++    bg_color = torch.from_numpy(bg_color).float().to(device).repeat(alpha_gpu.shape[1], alpha_gpu.shape[2], 1).permute(2, 0, 1)
+     rgb_image_gpu = rgb_image_gpu * alpha_gpu + bg_color * (1 - alpha_gpu)
+     padding_size = [0] * 6
+@@ -141,9 +150,14 @@
+     return padded_tensor
+ 
+-def prepare_image(image_path, bg_color, rmbg_net=None):
++def prepare_image(image_path, bg_color, rmbg_net=None, device="mlu"):
+     if os.path.isfile(image_path):
+-        img_tensor = load_image(image_path, bg_color=bg_color, rmbg_net=rmbg_net)
++        img_tensor = load_image(
++            image_path,
++            bg_color=bg_color,
++            rmbg_net=rmbg_net,
++            device=device,
++        )
+         img_np = img_tensor.permute(1,2,0).cpu().numpy()
+         img_pil = Image.fromarray((img_np*255).astype(np.uint8))
+         
+-        return img_pil
+\ No newline at end of file
++        return img_pil
+--- a/triposg/inference_utils.py
++++ b/triposg/inference_utils.py
+@@ -5,5 +5,4 @@
+ from skimage import measure
+ from einops import repeat
+-from diso import DiffDMC
+ import torch.nn.functional as F
+ 
+@@ -99,5 +98,12 @@
+ 
+ def expand_edge_region_fast(edge_coords, grid_size):
+-    expanded_tensor = torch.zeros(grid_size, grid_size, grid_size, device='cuda', dtype=torch.float16, requires_grad=False)
++    expanded_tensor = torch.zeros(
++        grid_size,
++        grid_size,
++        grid_size,
++        device=edge_coords.device,
++        dtype=torch.float16,
++        requires_grad=False,
++    )
+     expanded_tensor[edge_coords[:, 0], edge_coords[:, 1], edge_coords[:, 2]] = 1
+     if grid_size < 512:
+@@ -464,4 +470,6 @@
+     try:
+         print("final grids shape = ", grid_logits.shape)
++        from diso import DiffDMC
++
+         dmc = DiffDMC(dtype=torch.float32).to(grid_logits.device)
+         sdf = -grid_logits / octree_resolution
+@@ -477,3 +485,3 @@
+         mesh_v_f = (None, None)
+ 
+-    return [mesh_v_f]
+\ No newline at end of file
++    return [mesh_v_f]

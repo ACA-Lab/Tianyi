@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eu
+
+root=/opt/tianyi/trellis-cpp
+site=/torch/venv3/pytorch/lib/python3.12/site-packages
+export LD_LIBRARY_PATH="$root:/usr/local/neuware/lib64:$site/torch/lib:$site/torch_mlu/csrc/lib"
+export PYTHONPATH=/workspace/tianyi/platforms/MLU_590/trellis2_gguf_q4
+export TRELLIS_MLU_BACKEND_PATH="$root/libggml-mlu.so"
+export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+exec "$root/trellis-mlu" "$@" --verbose --backend MLU --sched off --no-vulkan-fallback

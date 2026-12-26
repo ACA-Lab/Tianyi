@@ -1,0 +1,54 @@
+--- a/renderformer/encodings/rope.py
++++ b/renderformer/encodings/rope.py
+@@ -47,3 +47,3 @@
+
+-@autocast("cuda", enabled=False)
++@autocast("mlu", enabled=False)
+ def apply_rotary_emb(freqs, t, start_index=0, scale=1.0, seq_dim=-2):
+@@ -105,3 +105,3 @@
+
+-@autocast("cuda", enabled=False)
++@autocast("mlu", enabled=False)
+ def apply_rotary_emb_cossin(q, k, cos, sin):
+@@ -130,3 +130,3 @@
+
+-@autocast("cuda", enabled=False)
++@autocast("mlu", enabled=False)
+ def apply_rotary_emb_one_cossin(one_tensor, cos, sin):
+@@ -200,3 +200,3 @@
+
+-    @autocast("cuda", enabled=False)
++    @autocast("mlu", enabled=False)
+     def forward(self, t: Tensor, seq_len=None, offset=0):
+--- a/renderformer/models/renderformer.py
++++ b/renderformer/models/renderformer.py
+@@ -103,3 +103,3 @@
+     @torch.no_grad()
+-    @autocast(device_type="cuda", dtype=torch.float32)  # avoid bf16 for its low precision
++    @autocast(device_type="mlu", dtype=torch.float32)  # avoid bf16 for its low precision
+     def process_tri_vpos_list(self, tri_vpos_list, valid_mask):
+--- a/renderformer/models/view_transformer.py
++++ b/renderformer/models/view_transformer.py
+@@ -118,3 +118,3 @@
+         if self.config.use_dpt_decoder:
+-            with torch.autocast(device_type="cuda", dtype=torch.float32 if tf32_mode else torch.bfloat16):
++            with torch.autocast(device_type="mlu", dtype=torch.float32 if tf32_mode else torch.bfloat16):
+                 out_features = self.transformer(ray_tokens, tri_tokens, src_key_padding_mask=valid_mask, triangle_pos=tri_pos, ray_pos=ray_token_pos, out_layers=self.out_layers, tf32_mode=tf32_mode, patch_h=patch_h, patch_w=patch_w)
+--- a/renderformer/utils/transform.py
++++ b/renderformer/utils/transform.py
+@@ -7,3 +7,3 @@
+ @torch.no_grad()
+-@autocast("cuda", enabled=False)
++@autocast("mlu", enabled=False)
+ def trans_to_cam_coord(c2w: torch.Tensor, triangles: torch.Tensor, vns: Optional[torch.Tensor] = None) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
+--- a/scene_processor/scene_mesh.py
++++ b/scene_processor/scene_mesh.py
+@@ -8,3 +8,2 @@
+ from scene_config import SceneConfig
+-from remesh import remesh
+
+@@ -30,2 +29,4 @@
+         if obj_config.remesh:
++            from remesh import remesh
++
+             new_v, new_f = remesh(mesh.vertices, mesh.faces, obj_config.remesh_target_face_num)

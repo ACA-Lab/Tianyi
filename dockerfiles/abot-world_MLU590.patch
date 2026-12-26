@@ -1,0 +1,387 @@
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -115,7 +115,7 @@
+             except StopIteration:
+                 generator_device = None
+-            if generator_device is not None and generator_device.type == "cuda":
++            if generator_device is not None and generator_device.type == "mlu":
+                 self.generator.to("cpu")
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+
+         try:
+@@ -125,5 +125,5 @@
+                 offload
+                 and generator_device is not None
+-                and generator_device.type == "cuda"
++                and generator_device.type == "mlu"
+                 and bool(getattr(self.args, "restore_generator_after_decode", False))
+             ):
+@@ -454,5 +454,5 @@
+         self.current_start_frame += F
+
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         block_diffusion_s = time.perf_counter() - t0
+         self._stream_block_diffusion_times.append(block_diffusion_s)
+@@ -465,5 +465,5 @@
+         t0 = time.perf_counter()
+         vid = self.vae.decode_to_pixel(latents_block, use_cache=True, return_in_cpu=True)
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         block_decode_s = time.perf_counter() - t0
+         self._stream_block_decode_times.append(block_decode_s)
+@@ -536,13 +536,13 @@
+         # Set up profiling if requested
+         if profile:
+-            init_start = torch.cuda.Event(enable_timing=True)
+-            init_end = torch.cuda.Event(enable_timing=True)
+-            diffusion_start = torch.cuda.Event(enable_timing=True)
+-            diffusion_end = torch.cuda.Event(enable_timing=True)
+-            vae_start = torch.cuda.Event(enable_timing=True)
+-            vae_end = torch.cuda.Event(enable_timing=True)
++            init_start = torch.mlu.Event(enable_timing=True)
++            init_end = torch.mlu.Event(enable_timing=True)
++            diffusion_start = torch.mlu.Event(enable_timing=True)
++            diffusion_end = torch.mlu.Event(enable_timing=True)
++            vae_start = torch.mlu.Event(enable_timing=True)
++            vae_end = torch.mlu.Event(enable_timing=True)
+             block_times = []
+-            block_start = torch.cuda.Event(enable_timing=True)
+-            block_end = torch.cuda.Event(enable_timing=True)
++            block_start = torch.mlu.Event(enable_timing=True)
++            block_end = torch.mlu.Event(enable_timing=True)
+             init_start.record()
+
+@@ -617,5 +617,5 @@
+         if profile:
+             init_end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             diffusion_start.record()
+
+@@ -718,5 +718,5 @@
+             if profile:
+                 block_end.record()
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+                 block_time = block_start.elapsed_time(block_end)
+                 block_times.append(block_time)
+@@ -728,5 +728,5 @@
+             # End diffusion timing and synchronize CUDA
+             diffusion_end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             diffusion_time = diffusion_start.elapsed_time(diffusion_end)
+             init_time = init_start.elapsed_time(init_end)
+@@ -744,5 +744,5 @@
+             # End VAE timing and synchronize CUDA
+             vae_end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             vae_time = vae_start.elapsed_time(vae_end)
+             total_time = init_time + diffusion_time + vae_time
+--- a/utils/memory.py
++++ b/utils/memory.py
+@@ -7,5 +7,5 @@
+
+ cpu = torch.device('cpu')
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device(f'mlu:{torch.mlu.current_device()}')
+ gpu_complete_modules = []
+
+@@ -74,8 +74,8 @@
+         device = gpu
+
+-    memory_stats = torch.cuda.memory_stats(device)
++    memory_stats = torch.mlu.memory_stats(device)
+     bytes_active = memory_stats['active_bytes.all.current']
+     bytes_reserved = memory_stats['reserved_bytes.all.current']
+-    bytes_free_cuda, _ = torch.cuda.mem_get_info(device)
++    bytes_free_cuda, _ = torch.mlu.mem_get_info(device)
+     bytes_inactive_reserved = bytes_reserved - bytes_active
+     bytes_total_available = bytes_free_cuda + bytes_inactive_reserved
+@@ -88,5 +88,5 @@
+     for m in model.modules():
+         if get_cuda_free_memory_gb(target_device) <= preserved_memory_gb:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             return
+
+@@ -95,5 +95,5 @@
+
+     model.to(device=target_device)
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return
+
+@@ -104,5 +104,5 @@
+     for m in model.modules():
+         if get_cuda_free_memory_gb(target_device) >= preserved_memory_gb:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             return
+
+@@ -111,5 +111,5 @@
+
+     model.to(device=cpu)
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return
+
+@@ -121,5 +121,5 @@
+
+     gpu_complete_modules.clear()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return
+
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -17,5 +17,5 @@
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+
+     if deterministic:
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -219,5 +219,5 @@
+         # Reset decoder state, then feed first frame as warmup
+         self.taehv.reset()
+-        with torch.no_grad(), torch.autocast(device_type="cuda", dtype=self.dtype):
++        with torch.no_grad(), torch.autocast(device_type="mlu", dtype=self.dtype):
+             # Feed the first-frame latent to populate MemBlock memory;
+             # the output (startup frames) is discarded.
+@@ -233,5 +233,5 @@
+         # use_cache=True -> parallel=False for lower memory (streaming)
+         parallel = not use_cache
+-        with torch.autocast(device_type="cuda", dtype=self.dtype):
++        with torch.autocast(device_type="mlu", dtype=self.dtype):
+             # out = self.taehv.decode_video(
+             #     latent, parallel=parallel, show_progress_bar=False
+@@ -610,7 +610,8 @@
+         """
+         # use higher precision for calculations
+-        original_dtype = flow_pred.dtype
++        device, original_dtype = flow_pred.device, flow_pred.dtype
++        timestep = timestep.cpu()
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.to(device="cpu", dtype=torch.float64), [flow_pred, xt,
+                                                         self.scheduler.sigmas,
+                                                         self.scheduler.timesteps]
+@@ -621,5 +622,5 @@
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         x0_pred = xt - sigma_t * flow_pred
+-        return x0_pred.to(original_dtype)
++        return x0_pred.to(original_dtype).to(device)
+
+     @staticmethod
+@@ -634,7 +635,8 @@
+         """
+         # use higher precision for calculations
+-        original_dtype = x0_pred.dtype
++        device, original_dtype = x0_pred.device, x0_pred.dtype
++        timestep = timestep.cpu()
+         x0_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(x0_pred.device), [x0_pred, xt,
++            lambda x: x.to(device="cpu", dtype=torch.float64), [x0_pred, xt,
+                                                       scheduler.sigmas,
+                                                       scheduler.timesteps]
+@@ -644,5 +646,5 @@
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         flow_pred = (xt - x0_pred) / sigma_t
+-        return flow_pred.to(original_dtype)
++        return flow_pred.to(original_dtype).to(device)
+
+     @staticmethod
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -16,5 +16,6 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.to(device="cpu", dtype=torch.float64)
+
+     # calculation
+@@ -22,8 +23,8 @@
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@torch.amp.autocast('cuda', enabled=False)
++    return x.to(dtype=torch.bfloat16).to(device)
++
++
++@torch.amp.autocast('mlu', enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+     assert dim % 2 == 0
+@@ -36,5 +37,5 @@
+
+
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
+     n, c = x.size(2), x.size(3) // 2
+@@ -693,5 +694,5 @@
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.cpu()
+
+         if seq_len is None:
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -476,5 +476,5 @@
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=torch.mlu.current_device(),
+         checkpoint_path=None,
+         tokenizer_path=None,
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -62,5 +62,5 @@
+ # ===== 新增：带 start_frame 的 causal_rope_apply =====
+
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+ def causal_rope_apply(x, grid_sizes, freqs, start_frame=0):
+     """
+@@ -132,5 +132,5 @@
+
+
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+ def relative_rope_apply(x, grid_sizes, freqs, frame_indices=None):
+     """
+@@ -2150,5 +2150,5 @@
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.cpu()
+
+         if seq_len is None:
+@@ -2296,5 +2296,5 @@
+             device = self.patch_embedding.weight.device
+             if self.freqs.device != device:
+-                self.freqs = self.freqs.to(device)
++                self.freqs = self.freqs.cpu()
+
+             if seq_len is None:
+--- a/wan/modules/helios_kernels/utils.py
++++ b/wan/modules/helios_kernels/utils.py
+@@ -6,5 +6,5 @@
+
+ def get_device_type():
+-    if torch.cuda.is_available():
++    if torch.mlu.is_available():
+         try:
+             if torch.version.hip is not None:
+@@ -12,5 +12,5 @@
+         except AttributeError:
+             pass
+-        return "cuda"
++        return "mlu"
+
+     try:
+@@ -24,6 +24,6 @@
+
+ def get_device_count(device_type):
+-    if device_type == "cuda" or device_type == "hip":
+-        return torch.cuda.device_count()
++    if device_type == "mlu" or device_type == "hip":
++        return torch.mlu.device_count()
+     elif device_type == "xpu":
+         try:
+@@ -40,6 +40,6 @@
+
+ if DEVICE_COUNT > 1:
+-    if DEVICE_TYPE in ("cuda", "hip"):
+-        torch_gpu_device = torch.cuda.device
++    if DEVICE_TYPE in ("mlu", "hip"):
++        torch_gpu_device = torch.mlu.device
+     elif DEVICE_TYPE == "xpu":
+         torch_gpu_device = torch.xpu.device
+--- a/wan/modules/helios_kernels/triton_rope.py
++++ b/wan/modules/helios_kernels/triton_rope.py
+@@ -39,10 +39,10 @@
+ def _make_timed_rope_apply(fn, name):
+     def timed_fn(x, grid_sizes, freqs):
+-        if x.device.type == "cuda":
+-            torch.cuda.synchronize()
++        if x.device.type == "mlu":
++            torch.mlu.synchronize()
+         t0 = time.perf_counter()
+         out = fn(x, grid_sizes, freqs)
+-        if x.device.type == "cuda":
+-            torch.cuda.synchronize()
++        if x.device.type == "mlu":
++            torch.mlu.synchronize()
+         elapsed_ms = (time.perf_counter() - t0) * 1000
+         _rope_bench_state["call_count"] += 1
+@@ -55,10 +55,10 @@
+ def _make_timed_causal_rope(fn, name):
+     def timed_fn(x, grid_sizes, freqs, start_frame=0):
+-        if x.device.type == "cuda":
+-            torch.cuda.synchronize()
++        if x.device.type == "mlu":
++            torch.mlu.synchronize()
+         t0 = time.perf_counter()
+         out = fn(x, grid_sizes, freqs, start_frame=start_frame)
+-        if x.device.type == "cuda":
+-            torch.cuda.synchronize()
++        if x.device.type == "mlu":
++            torch.mlu.synchronize()
+         elapsed_ms = (time.perf_counter() - t0) * 1000
+         _rope_bench_state["call_count"] += 1
+@@ -73,11 +73,11 @@
+     def timed_fn(*args, **kwargs):
+         x = args[0] if args else None
+-        do_sync = torch.is_tensor(x) and x.device.type == "cuda"
++        do_sync = torch.is_tensor(x) and x.device.type == "mlu"
+         if do_sync:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         t0 = time.perf_counter()
+         out = fn(*args, **kwargs)
+         if do_sync:
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         _rope_bench_state["call_count"] += 1
+         _rope_bench_state["total_ms"] += (time.perf_counter() - t0) * 1000
+@@ -215,7 +215,7 @@
+ def _get_relative_freqs_cis(freqs_split, f, h, w, frame_indices, device, dtype):
+     if frame_indices is None:
+-        t_index = torch.arange(f, device=device, dtype=torch.long)
++        t_index = torch.arange(f, device="cpu", dtype=torch.long)
+     else:
+-        t_index = frame_indices[:f].to(device=device, dtype=torch.long)
++        t_index = frame_indices[:f].to(device="cpu", dtype=torch.long)
+     # Block-relative RoPE keeps temporal ids inside the visible local window
+     # (local_attn_size=21 -> max valid id 20), matching relative_rope_apply.
+@@ -354,5 +354,5 @@
+     BLOCK_SIZE: tl.constexpr,
+ ):
+-    row_idx = tl.program_id(0)
++    row_idx = tl.program_id(0) * n_heads + tl.program_id(1)
+     freq_row_idx = row_idx // n_heads
+
+@@ -399,5 +399,5 @@
+
+         with torch_gpu_device(device):
+-            _apply_rope_transposed_kernel[(n_rows,)](
++            _apply_rope_transposed_kernel[(n_rows // n_heads, n_heads)](
+                 x_flat,
+                 out,
+@@ -437,5 +437,5 @@
+
+         with torch_gpu_device(device):
+-            _apply_rope_transposed_kernel[(n_rows,)](
++            _apply_rope_transposed_kernel[(n_rows // n_heads, n_heads)](
+                 grad_flat,
+                 grad_x,

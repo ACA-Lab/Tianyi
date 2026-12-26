@@ -19,7 +19,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, adapter_device="cuda:0", offload_device=None):
     base = download_files(**config["base"])
     weights = {"pretrained_model_name_or_path": base, "torch_dtype": torch.bfloat16}
     transformer = OmniGen2Transformer2DModel.from_pretrained(
@@ -34,7 +34,7 @@ def load_pipeline(config):
             target_modules=["to_k", "to_q", "to_v", "to_out.0"],
         )
     )
-    adapter = load_file(hf_hub_download(**config["adapter"]), device="cuda:0")
+    adapter = load_file(hf_hub_download(**config["adapter"]), device=adapter_device)
     transformer.load_state_dict(adapter, strict=False)
     transformer.fuse_lora(lora_scale=1, safe_fusing=False, adapter_names=["default"])
     transformer.unload_lora()
@@ -47,7 +47,8 @@ def load_pipeline(config):
         ),
         processor=Qwen2_5_VLProcessor.from_pretrained(base / "processor"),
     )
-    pipe.enable_model_cpu_offload()
+    offload = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_model_cpu_offload(**offload)
     return pipe
 
 

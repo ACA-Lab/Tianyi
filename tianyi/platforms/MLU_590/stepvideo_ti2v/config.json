@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "repo_id": "stepfun-ai/stepvideo-ti2v",
+    "revision": "3d7471a88c57ddc1387b2eae46cd003dafbc8c5b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "transformer/*",
+      "step_llm/*",
+      "hunyuan_clip/*",
+      "vae/vae_v2.safetensors"
+    ]
+  },
+  "sampling": {
+    "num_frames": 102,
+    "height": 544,
+    "width": 992,
+    "num_inference_steps": 50,
+    "guidance_scale": 9.0,
+    "time_shift": 13.0,
+    "pos_magic": "",
+    "neg_magic": "",
+    "motion_score": 5.0
+  },
+  "vbench_i2v_amt_memory_mib": 40960,
+  "vbench_i2v_disable_custom_tf32": true
+}

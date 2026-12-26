@@ -29,7 +29,7 @@ def encode(self, x):
     h = self.mid.block_1(h)
     h = self.mid.attn_1(h)
     h = self.mid.block_2(h)
-    return self.conv_out(chunked_swish(self.norm_out(h)))
+    return self.conv_out(autoencoder.swish(self.norm_out(h)))
 
 
 def convolve_rows(conv, x, *, scale):
@@ -70,8 +70,9 @@ def decode_upsample(self, x):
     return convolve_rows(self.conv, x, scale=2)
 
 
-def reduce_workspace(model):
-    autoencoder.swish = chunked_swish
+def reduce_workspace(model, *, inplace_swish=True):
+    if inplace_swish:
+        autoencoder.swish = chunked_swish
     model.encoder.forward = MethodType(encode, model.encoder)
     for module in model.decoder.modules():
         if isinstance(module, autoencoder.Upsample):

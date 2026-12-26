@@ -12,4 +12,4 @@ bash tianyi/models/glm_image_edit/run.sh --image /workspace/tianyi/models/glm_im
 python3 evaluation/imgedit/evaluate.py --model glm_image_edit
 ```
 
-The archived 50-image Judge mean was **2.15/5**, normalized to **0.430**. The score records retain 10 Judge score-order violations.
+The VAE uses the source grid from the vision encoder. This adjusts six source sizes in the 50-image ImgEdit set. With a distinct source per instruction the normalized Judge mean was **0.700**. The earlier run `M002328-edit-08` reused the first source image and scored **0.430**.

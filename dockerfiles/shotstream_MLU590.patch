@@ -1,0 +1,258 @@
+--- a/pipeline/causal_inference_ar.py
++++ b/pipeline/causal_inference_ar.py
+@@ -6,8 +6,6 @@
+ 
+ from einops import rearrange
+ 
+-import peft
+-# from peft import get_peft_model_state_dict
+ 
+ class CausalInferenceArPipeline(FrameConcatCausalModel):
+     def __init__(
+@@ -445,6 +443,8 @@
+ 
+     def _configure_lora_for_model(self, transformer, model_name):
+         """Configure LoRA for a WanDiffusionWrapper model"""
++        import peft
++
+         # Find all Linear modules in WanAttentionBlock modules
+         target_linear_modules = set()
+         
+@@ -490,4 +490,4 @@
+         print('peft_config', peft_config)
+         lora_model.print_trainable_parameters()
+ 
+-        return lora_model
+\ No newline at end of file
++        return lora_model
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -16,7 +16,7 @@
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+ 
+     if deterministic:
+         torch.use_deterministic_algorithms(True)
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -29,8 +29,8 @@
+         )
+         
+         # Move text encoder to GPU if available
+-        if torch.cuda.is_available():
+-            self.text_encoder = self.text_encoder.cuda()
++        if torch.mlu.is_available():
++            self.text_encoder = self.text_encoder.to("mlu:0")
+ 
+         self.tokenizer = HuggingfaceTokenizer(
+             name="wan_models/Wan2.1-T2V-1.3B/google/umt5-xxl/", seq_len=512, clean='whitespace')
+@@ -38,7 +38,7 @@
+     @property
+     def device(self):
+         # Assume we are always on GPU
+-        return torch.cuda.current_device()
++        return torch.device(f"mlu:{torch.mlu.current_device()}")
+ 
+     def forward(self, text_prompts: List[str]) -> dict:
+         ids, mask = self.tokenizer(
+@@ -137,8 +137,9 @@
+         super().__init__()
+ 
+         if is_causal:
+-            self.model = CausalWanModel.from_pretrained(
+-                f"wan_models/{model_name}/", local_attn_size=local_attn_size, sink_size=sink_size)
++            self.model = CausalWanModel.from_config(
++                CausalWanModel.load_config(f"wan_models/{model_name}/"),
++                local_attn_size=local_attn_size, sink_size=sink_size)
+         else:
+             self.model = WanModel.from_pretrained(f"wan_models/{model_name}/")
+         self.model.eval()
+@@ -196,7 +197,7 @@
+         # use higher precision for calculations
+         original_dtype = flow_pred.dtype
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.float().to(flow_pred.device), [flow_pred, xt,
+                                                         self.scheduler.sigmas,
+                                                         self.scheduler.timesteps]
+         )
+@@ -220,7 +221,7 @@
+         # use higher precision for calculations
+         original_dtype = x0_pred.dtype
+         x0_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(x0_pred.device), [x0_pred, xt,
++            lambda x: x.float().to(x0_pred.device), [x0_pred, xt,
+                                                       scheduler.sigmas,
+                                                       scheduler.timesteps]
+         )
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -57,6 +57,24 @@
+     deterministic:  bool. If True, slightly slower and uses more memory.
+     dtype:          torch.dtype. Apply when dtype of q/k/v is not float16/bfloat16.
+     """
++    if q.device.type == 'mlu':
++        if window_size != (-1, -1):
++            raise RuntimeError(f'MLU flash attention window needs explicit mask: {window_size}')
++        query = q.transpose(1, 2).to(dtype)
++        key = k.transpose(1, 2).to(dtype)
++        value = v.transpose(1, 2).to(dtype)
++        if q_scale is not None:
++            query = query * q_scale
++        mask = None
++        if k_lens is not None:
++            lengths = torch.as_tensor(k_lens, device=q.device)
++            positions = torch.arange(k.size(1), device=q.device)
++            mask = positions[None, None, None, :] < lengths[:, None, None, None]
++        out = torch.nn.functional.scaled_dot_product_attention(
++            query, key, value, attn_mask=mask, is_causal=causal,
++            dropout_p=dropout_p, scale=softmax_scale)
++        return out.transpose(1, 2).to(q.dtype)
++
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
+     assert q.device.type == 'cuda' and q.size(-1) <= 256
+@@ -151,7 +169,7 @@
+     dtype=torch.bfloat16,
+     fa_version=None,
+ ):
+-    if FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE:
++    if q.device.type != "mlu" and (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):
+         return flash_attention(
+             q=q,
+             k=k,
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -32,9 +32,8 @@
+     # flex_attention, dynamic=False, mode="max-autotune-no-cudagraphs")
+ 
+ # ----------------------------------------------
+-flex_attention = torch.compile(
+-    # flex_attention, dynamic=True, mode="max-autotune-no-cudagraphs")
+-    flex_attention, dynamic=True)
++if torch.cuda.is_available():
++    flex_attention = torch.compile(flex_attention, dynamic=True)
+ 
+ 
+ def causal_rope_apply(x, grid_sizes, freqs, start_frame=0):
+@@ -50,7 +49,7 @@
+         seq_len = f * h * w
+ 
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+         freqs_i = torch.cat([
+             freqs[0][start_frame:start_frame + f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -80,7 +79,7 @@
+         seq_len = f * h * w
+ 
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+         freqs_i = torch.cat([
+             (freqs[0][start_frame:start_frame + f].view(f, 1, 1, -1) + shot_flags_for_rope.view(f, 1, 1, -1) * theta).expand(f, h, w, -1),
+@@ -829,7 +828,7 @@
+         # params
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.to(torch.complex64).to(device)
+ 
+         d = self.d
+         if shot_flags_for_rope is not None:  # use dynamic rope
+@@ -840,7 +839,7 @@
+             ],
+                 dim=1)
+             if self.freqs_dynamic.device != device:
+-                self.freqs_dynamic = self.freqs_dynamic.to(device)
++                self.freqs_dynamic = self.freqs_dynamic.to(torch.float32).to(device)
+         else:
+             self.freqs_dynamic = None
+ 
+@@ -1018,7 +1017,7 @@
+         # params
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.to(torch.complex64).to(device)
+         
+         d = self.d
+         if shot_flags_for_rope is not None:  # use dynamic rope
+@@ -1029,7 +1028,7 @@
+             ],
+                 dim=1)
+             if self.freqs_dynamic.device != device:
+-                self.freqs_dynamic = self.freqs_dynamic.to(device)
++                self.freqs_dynamic = self.freqs_dynamic.to(torch.float32).to(device)
+         else:
+             self.freqs_dynamic = None
+ 
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -16,7 +16,7 @@
+     # preprocess
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    position = position.type(torch.float32)
+ 
+     # calculation
+     sinusoid = torch.outer(
+@@ -57,7 +57,7 @@
+         seq_len = f * h * w
+ 
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+         freqs_i = torch.cat([
+             freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -87,7 +87,7 @@
+         seq_len = f * h * w
+ 
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+         freqs_i = torch.cat([
+             (freqs[0][:f].view(f, 1, 1, -1) + shot_flags_for_rope.view(f, 1, 1, -1) * theta).expand(f, h, w, -1),
+@@ -790,7 +790,7 @@
+             self.freqs_dynamic = None
+ 
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.to(torch.complex64).to(device)
+ 
+         if y is not None:
+             x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+@@ -927,7 +927,7 @@
+         # params
+         device = self.patch_embedding.weight.device
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.to(torch.complex64).to(device)
+ 
+         if y is not None:
+             x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -475,13 +475,11 @@
+         self,
+         text_len,
+         dtype=torch.bfloat16,
+-        device=None,
++        device=torch.device("mlu:0"),
+         checkpoint_path=None,
+         tokenizer_path=None,
+         shard_fn=None,
+     ):
+-        if device is None:
+-            device = torch.cuda.current_device()
+         self.text_len = text_len
+         self.dtype = dtype
+         self.device = device

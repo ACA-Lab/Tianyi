@@ -7,12 +7,27 @@ from pathlib import Path
 import numpy as np
 
 from evaluation.gso_trellis_text.protocol import FIXTURES, chamfer, references
-from tianyi.models.trellis_text import generate, load_pipeline
 
 CONFIGS = Path(__file__).resolve().parents[2] / "tianyi/models"
 
 
+def score(fixtures, output):
+    rows = []
+    for seed, row in enumerate(fixtures, start=42):
+        mesh = output / "meshes" / f"{row['prompt']}.obj"
+        distance = chamfer(mesh, output / "reference" / row["mesh"], seed)
+        rows.append({"prompt": row["prompt"], "seed": seed, "chamfer_l1": distance})
+    result = {
+        "metric": "GSO2 class-matched proxy Chamfer-L1",
+        "value": float(np.mean([row["chamfer_l1"] for row in rows])),
+        "samples": rows,
+    }
+    (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 def main():
+    from tianyi.models.trellis_text import generate, load_pipeline
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
@@ -28,18 +43,10 @@ def main():
     fixtures = json.loads(FIXTURES.read_text())
     references(fixtures, output / "reference")
     pipe = load_pipeline(config)
-    rows = []
     for seed, row in enumerate(fixtures, start=42):
         mesh = output / "meshes" / f"{row['prompt']}.obj"
         generate(pipe, row["prompt"], seed, mesh, steps=8)
-        distance = chamfer(mesh, output / "reference" / row["mesh"], seed)
-        rows.append({"prompt": row["prompt"], "seed": seed, "chamfer_l1": distance})
-    result = {
-        "metric": "GSO2 class-matched proxy Chamfer-L1",
-        "value": float(np.mean([row["chamfer_l1"] for row in rows])),
-        "samples": rows,
-    }
-    (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    score(fixtures, output)
 
 
 if __name__ == "__main__":

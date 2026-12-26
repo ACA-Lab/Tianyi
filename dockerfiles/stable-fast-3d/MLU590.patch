@@ -1,0 +1,93 @@
+--- a/sf3d/utils.py
++++ b/sf3d/utils.py
+@@ -2,7 +2,6 @@
+ from typing import Any, Union
+
+ import numpy as np
+-import rembg
+ import torch
+ import torchvision.transforms.functional as torchvision_F
+ from PIL import Image
+@@ -17,6 +16,8 @@
+     device = "cpu"
+     if torch.cuda.is_available():
+         device = "cuda"
++    elif hasattr(torch, "mlu") and torch.mlu.is_available():
++        device = "mlu"
+     elif torch.backends.mps.is_available():
+         device = "mps"
+     return device
+@@ -60,6 +61,8 @@
+         do_remove = False
+     do_remove = do_remove or force
+     if do_remove:
++        import rembg
++
+         image = rembg.remove(image, session=rembg_session, **rembg_kwargs)
+     return image
+
+--- a/sf3d/models/mesh.py
++++ b/sf3d/models/mesh.py
+@@ -3,9 +3,7 @@
+ import math
+ from typing import Any, Dict, Optional
+
+-import gpytoolbox
+ import numpy as np
+-import pynanoinstantmeshes
+ import torch
+ import torch.nn.functional as F
+ import trimesh
+@@ -156,6 +154,8 @@
+         quad_smooth_iter: int = 2,
+         quad_align_to_boundaries: bool = False,
+     ) -> Mesh:
++        import pynanoinstantmeshes
++
+         if quad_vertex_count < 0:
+             quad_vertex_count = self.v_pos.shape[0]
+         v_pos = self.v_pos.detach().cpu().numpy().astype(np.float32)
+@@ -188,6 +188,8 @@
+         triangle_remesh_steps: int = 10,
+         triangle_vertex_count=-1,
+     ):
++        import gpytoolbox
++
+         if triangle_vertex_count > 0:
+             reduction = triangle_vertex_count / self.v_pos.shape[0]
+             print("Triangle reduction:", reduction)
+--- a/sf3d/system.py
++++ b/sf3d/system.py
+@@ -1,3 +1,5 @@
++from __future__ import annotations
++
+ import os
+ from contextlib import nullcontext
+ from dataclasses import dataclass, field
+@@ -48,7 +50,7 @@
+         isosurface_resolution: int
+         isosurface_threshold: float = 10.0
+         radius: float = 1.0
+-        background_color: list[float] = field(default_factory=lambda: [0.5, 0.5, 0.5])
++        background_color: List[float] = field(default_factory=lambda: [0.5, 0.5, 0.5])
+         default_fovy_deg: float = 40.0
+         default_distance: float = 1.6
+
+@@ -150,7 +152,7 @@
+
+     def triplane_to_meshes(
+         self, triplanes: Float[Tensor, "B 3 Cp Hp Wp"]
+-    ) -> list[Mesh]:
++    ) -> List[Mesh]:
+         meshes = []
+         for i in range(triplanes.shape[0]):
+             triplane = triplanes[i]
+@@ -342,7 +344,7 @@
+         with torch.no_grad():
+             with torch.autocast(
+                 device_type=device, enabled=False
+-            ) if "cuda" in device else nullcontext():
++            ) if device in ("cuda", "mlu") else nullcontext():
+                 meshes = self.triplane_to_meshes(scene_codes)
+
+                 rets = []

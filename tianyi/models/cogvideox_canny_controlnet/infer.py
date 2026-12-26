@@ -23,7 +23,7 @@ FRAME_COUNT = 49
 FPS = 8
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(8)
     base = Path(
         snapshot_download(
@@ -78,7 +78,7 @@ def load_pipeline(config):
     pipe = ControlnetCogVideoXPipeline(
         tokenizer=tokenizer, scheduler=scheduler, **modules
     )
-    pipe.to(device="cuda:0", dtype=torch.bfloat16)
+    pipe.to(device=device, dtype=torch.bfloat16)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
     return pipe
@@ -108,7 +108,7 @@ def generate(pipe, controls, prompt, seed, output, sampling):
     export_to_video(video, str(output), fps=FPS)
 
 
-def main():
+def main(load=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control-frames", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
@@ -116,7 +116,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = load(config)
     generate(
         pipe,
         args.control_frames,

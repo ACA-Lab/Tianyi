@@ -9,11 +9,11 @@ from tianyi.models.comfy_video import run_png_guided_workflow
 MODEL = Path(__file__).parent
 
 
-def deblur(requests):
-    run_png_guided_workflow(MODEL, requests, "deblurred")
+def deblur(requests, prepare_server=None):
+    run_png_guided_workflow(MODEL, requests, "deblurred", prepare_server)
 
 
-def main():
+def main(prepare_server=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--guides", type=Path)
@@ -28,7 +28,7 @@ def main():
         if args.prompt is None:
             parser.error("--guides requires --prompt")
         requests = [vars(args)]
-    deblur(requests)
+    deblur(requests, prepare_server)
 
 
 if __name__ == "__main__":

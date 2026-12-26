@@ -1,0 +1,6 @@
+{
+  "sampling": {
+    "num_frames": 33
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

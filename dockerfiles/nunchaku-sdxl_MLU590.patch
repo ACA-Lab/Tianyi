@@ -1,0 +1,25 @@
+--- a/nunchaku/models/unets/unet_sdxl.py
++++ b/nunchaku/models/unets/unet_sdxl.py
+@@ -26 +25,0 @@
+-from nunchaku.utils import get_precision
+@@ -513 +512 @@
+-        precision = get_precision()
++        precision = quantization_config["weight"]["dtype"]
+--- a/nunchaku/ops/gemm.py
++++ b/nunchaku/ops/gemm.py
+@@ -9 +8,0 @@
+-from .._C import ops
+@@ -129,0 +129 @@
++    from .._C import ops
+--- a/nunchaku/ops/gemv.py
++++ b/nunchaku/ops/gemv.py
+@@ -7 +6,0 @@
+-from .._C import ops
+@@ -55,0 +55 @@
++    from .._C import ops
+--- a/nunchaku/ops/quantize.py
++++ b/nunchaku/ops/quantize.py
+@@ -7 +6,0 @@
+-from .._C import ops
+@@ -79,0 +79 @@
++    from .._C import ops

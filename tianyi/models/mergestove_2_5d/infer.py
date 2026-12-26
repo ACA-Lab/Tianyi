@@ -5,34 +5,19 @@ from math import ceil
 from pathlib import Path
 
 import torch
-from diffusers import DPMSolverSDEScheduler, StableDiffusionImg2ImgPipeline
-from diffusers.schedulers.scheduling_dpmsolver_sde import BrownianTreeNoiseSampler
+from diffusers import StableDiffusionImg2ImgPipeline
 from torch.nn.functional import interpolate
 
+from tianyi.models.realvis_xl_v3_0.infer import RealVisScheduler
 from tianyi.models.stable_diffusion import load_pipeline
 from tianyi.models.text_to_image import run_cli
 
 CONFIG = Path(__file__).with_name("config.json")
 
 
-class MergeStoveScheduler(DPMSolverSDEScheduler):
-    def step(self, model_output, timestep, sample, **kwargs):
-        # The SDE sampler draws its own noise, independent of the pipeline generator.
-        if self.noise_sampler is None:
-            device = sample.device
-            noise = BrownianTreeNoiseSampler(
-                torch.empty_like(sample, device="cpu"),
-                self.sigmas[self.sigmas > 0].min(),
-                self.sigmas.max(),
-                self.noise_sampler_seed,
-            )
-            self.noise_sampler = lambda start, end: noise(start, end).to(device)
-        return super().step(model_output, timestep, sample, **kwargs)
-
-
 def load_mergestove(config, *, device):
     pipe = load_pipeline(config, device=device)
-    pipe.scheduler = MergeStoveScheduler.from_config(
+    pipe.scheduler = RealVisScheduler.from_config(
         pipe.scheduler.config, **config["scheduler"]
     )
     return pipe

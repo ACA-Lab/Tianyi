@@ -1,0 +1,35 @@
+--- a/diffsynth/core/vram/layers.py
++++ b/diffsynth/core/vram/layers.py
+@@ -64 +64 @@
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
++        gpu_mem_state = torch.mlu.mem_get_info(self.computation_device)
+--- a/diffsynth/diffusion/base_pipeline.py
++++ b/diffsynth/diffusion/base_pipeline.py
+@@ -157 +157 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -7,0 +8 @@
++from tianyi.platforms.MLU_590.wan_rotary_stream import streamed_rotation
+@@ -90,0 +92,3 @@
++rotate = streamed_rotation()
++
++
+@@ -92,5 +96,2 @@
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    values = x.unflatten(-1, (num_heads, -1)).contiguous()
++    return rotate(values, freqs, 32768 // num_heads).flatten(2)
+--- a/diffsynth/pipelines/wan_video_svi.py
++++ b/diffsynth/pipelines/wan_video_svi.py
+@@ -1236 +1236,2 @@
+-        t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep))
++        embedding = sinusoidal_embedding_1d(dit.freq_dim, timestep.cpu())
++        t = dit.time_embedding(embedding.to(timestep.device))
+@@ -1281 +1282 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)

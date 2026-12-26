@@ -15,7 +15,7 @@ from tianyi.models.image_to_image import read_requests
 from tianyi.models.qwen_image_layering import decompose
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     checkpoint = snapshot_download(
         **config["checkpoint"],
         allow_patterns=[
@@ -32,15 +32,15 @@ def load_pipeline(config):
         checkpoint, torch_dtype=torch.bfloat16, local_files_only=True
     )
     pipe._exclude_from_cpu_offload = ["text_encoder"]
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__, prompt_required=False)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
-    # Avoid emptying the CUDA allocator after each tensor move during sequential offload.
+    pipe = load_pipeline(config, device=device)
+    # Avoid emptying the device allocator after each tensor move during sequential offload.
     move = partial(accelerate.hooks.set_module_tensor_to_device, clear_cache=False)
     with patch.object(accelerate.hooks, "set_module_tensor_to_device", move):
         for request in requests:
@@ -51,6 +51,7 @@ def main():
                     source,
                     request["seed"],
                     Path(request["output"]),
+                    device=device,
                 )
 
 

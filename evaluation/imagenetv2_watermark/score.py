@@ -23,9 +23,13 @@ def score_shard(shard, groups, model_name, output, devices):
     device = torch.device("cuda", shard % devices)
     torch.cuda.set_device(device)
     infer = import_module(f"tianyi.models.{model_name}.infer")
+    score_images(groups[shard], infer, device, output, output / f"shard-{shard}.jsonl")
+
+
+def score_images(images, infer, device, output, records):
     model = infer.load_model(device)
-    with (output / f"shard-{shard}.jsonl").open("w") as results:
-        for i, path in groups[shard]:
+    with records.open("w") as results:
+        for i, path in images:
             rng = random.Random(42 + i)
             bits = [rng.getrandbits(1) for _ in range(32)]
             with Image.open(path) as source:
@@ -80,17 +84,21 @@ def summarize(rows):
     return metrics
 
 
+def prepare_images(output):
+    rows = [
+        json.loads(line)
+        for line in Path(__file__).with_name("images.jsonl").read_text().splitlines()
+    ]
+    return list(enumerate(fetch_images(ARCHIVE, rows, output / "inputs")))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--devices", type=int, choices=(1, 4), default=4)
     args = parser.parse_args()
-    rows = [
-        json.loads(line)
-        for line in Path(__file__).with_name("images.jsonl").read_text().splitlines()
-    ]
-    images = list(enumerate(fetch_images(ARCHIVE, rows, args.output_dir / "inputs")))
+    images = prepare_images(args.output_dir)
     groups = [images[i : i + 25] for i in range(0, len(images), 25)]
     scoring = (groups, args.model, args.output_dir, args.devices)
     if args.devices == 1:
@@ -101,7 +109,7 @@ def main():
     records = [
         json.loads(line)
         for gpu in range(len(groups))
-        for line in (args.output_dir / f"shard-{gpu}.jsonl").read_text().splitlines()
+        for line in (args.output_dir / f"shard-{shard}.jsonl").read_text().splitlines()
     ]
     metrics = summarize(records)
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")

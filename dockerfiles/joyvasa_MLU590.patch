@@ -1,0 +1,101 @@
+--- a/src/live_portrait_wmg_wrapper.py
++++ b/src/live_portrait_wmg_wrapper.py
+@@ -46 +46 @@
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'mlu:' + str(self.device_id)
+@@ -48 +48 @@
+-                self.device = 'cuda:' + str(self.device_id)
++                self.device = 'mlu:' + str(self.device_id)
+@@ -97 +97 @@
+-            ctx = torch.autocast(device_type=self.device[:4], dtype=torch.float16,
++            ctx = torch.autocast(device_type=self.device.split(':')[0], dtype=torch.float16,
+@@ -467 +467 @@
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'mlu:' + str(self.device_id)
+@@ -469 +469 @@
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'mlu:' + str(self.device_id)
+--- a/src/modules/common.py
++++ b/src/modules/common.py
+@@ -27 +27 @@
+-def enc_dec_mask(T, S, frame_width=2, expansion=0, device='cuda'):
++def enc_dec_mask(T, S, frame_width=2, expansion=0, device='mlu'):
+--- a/src/modules/dit_talking_head.py
++++ b/src/modules/dit_talking_head.py
+@@ -61 +61 @@
+-    def __init__(self, device='cuda', target="sample", architecture="decoder",
++    def __init__(self, device='mlu', target="sample", architecture="decoder",
+@@ -344 +344 @@
+-    def __init__(self, device='cuda', motion_feat_dim=76,
++    def __init__(self, device='mlu', motion_feat_dim=76,
+@@ -471 +471 @@
+-    device = "cuda"
++    device = "mlu"
+--- a/src/utils/cropper.py
++++ b/src/utils/cropper.py
+@@ -58,2 +58,2 @@
+-                    device = "cuda"
+-                    face_analysis_wrapper_provider = ["CUDAExecutionProvider"]
++                    device = "mlu"
++                    face_analysis_wrapper_provider = ["MLUExecutionProvider"]
+@@ -61,2 +61,2 @@
+-                    device = "cuda"
+-                    face_analysis_wrapper_provider = ["CUDAExecutionProvider"]
++                    device = "mlu"
++                    face_analysis_wrapper_provider = ["MLUExecutionProvider"]
+--- a/src/utils/human_landmark_runner.py
++++ b/src/utils/human_landmark_runner.py
+@@ -31 +31 @@
+-        onnx_provider = kwargs.get('onnx_provider', 'cuda')  # 默认用cuda
++        onnx_provider = kwargs.get('onnx_provider', 'mlu')  # 默认用cuda
+@@ -36 +36 @@
+-        if onnx_provider.lower() == 'cuda':
++        if onnx_provider.lower() == 'mlu':
+@@ -39 +39 @@
+-                    ('CUDAExecutionProvider', {'device_id': device_id})
++                    ('MLUExecutionProvider', {'device_id': device_id})
+--- a/src/utils/animal_landmark_runner.py
++++ b/src/utils/animal_landmark_runner.py
+@@ -8 +8 @@
+-import pickle
++from tianyi.platforms.MLU_590.joyvasa.embeddings import load_embeddings
+@@ -29 +29 @@
+-        self.device = f"cuda:{self.device_id}" if not cpu_only else "cpu"
++        self.device = f"mlu:{self.device_id}" if not cpu_only else "cpu"
+@@ -35 +35 @@
+-                self.ins_text_embeddings_9, self.kpt_text_embeddings_9 = pickle.load(f)
++                self.ins_text_embeddings_9, self.kpt_text_embeddings_9 = load_embeddings(f)
+@@ -37 +37 @@
+-                self.ins_text_embeddings_68, self.kpt_text_embeddings_68 = pickle.load(f)
++                self.ins_text_embeddings_68, self.kpt_text_embeddings_68 = load_embeddings(f)
+@@ -84 +84 @@
+-            with torch.autocast(device_type=self.device[:4], dtype=torch.float16, enabled=self.flag_use_half_precision):
++            with torch.autocast(device_type=self.device.split(':')[0], dtype=torch.float16, enabled=self.flag_use_half_precision):
+--- a/src/utils/filter.py
++++ b/src/utils/filter.py
+@@ -8 +8 @@
+-device = "cuda"
++device = "mlu"
+--- a/src/utils/dependencies/XPose/models/UniPose/mask_generate.py
++++ b/src/utils/dependencies/XPose/models/UniPose/mask_generate.py
+@@ -8 +8 @@
+-    attn_mask2 = torch.ones(kpt_mask.shape[0], 8, tgt_size2, tgt_size2).to('cuda') < 0
++    attn_mask2 = torch.ones(kpt_mask.shape[0], 8, tgt_size2, tgt_size2).to('mlu') < 0
+--- a/src/utils/dependencies/XPose/models/UniPose/unipose.py
++++ b/src/utils/dependencies/XPose/models/UniPose/unipose.py
+@@ -109 +109 @@
+-        device = "cuda" if torch.cuda.is_available() else "cpu"
++        device = "mlu" if torch.mlu.is_available() else "cpu"
+--- a/src/utils/dependencies/XPose/models/UniPose/deformable_transformer.py
++++ b/src/utils/dependencies/XPose/models/UniPose/deformable_transformer.py
+@@ -1052 +1052 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type='mlu', enabled=False):
+--- a/src/utils/dependencies/XPose/models/UniPose/ops/functions/ms_deform_attn_func.py
++++ b/src/utils/dependencies/XPose/models/UniPose/ops/functions/ms_deform_attn_func.py
+@@ -18 +18 @@
+-import MultiScaleDeformableAttention as MSDA
++from mmcv import _ext as MSDA
+@@ -26 +26 @@
+-            value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, ctx.im2col_step)
++            value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, im2col_step=ctx.im2col_step)

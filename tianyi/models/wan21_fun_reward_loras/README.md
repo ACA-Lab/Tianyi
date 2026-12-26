@@ -6,7 +6,7 @@ The scored checkpoint uses the 1.3B InP base and the HPS2.1 adapter at weight 0.
 bash tianyi/models/wan21_fun_reward_loras/run.sh --prompt 'a car driving down a road' --seed 42 --output /outputs/sample.mp4
 ```
 
-The archived one-A100 run generated all 15 clips. Its mean across the 16 official VBench dimensions was **0.645131**. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
+Using VideoX-Fun’s native video writer, the 15 clips scored **0.685711** across 16 VBench dimensions on one A100. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model wan21_fun_reward_loras

@@ -2,11 +2,12 @@
 
 import hashlib
 import json
+from functools import partial
 from pathlib import Path
 
 import torch
 import torch.nn.functional as F
-from huggingface_hub import hf_hub_download
+from huggingface_hub import snapshot_download
 from PIL import Image
 from safetensors.torch import load_file
 from torchvision import transforms
@@ -20,16 +21,18 @@ def mask_path(request):
     return output.parent / "rmbg2-background" / (output.name + ".png")
 
 
-def load_predictor(config):
+def load_predictor(config, verify_masks=True):
     torch.set_num_threads(8)
-    repo = config["repo_id"]
-    revision = config["revision"]
-    model_class = get_class_from_dynamic_module(
-        "birefnet.BiRefNet", repo, revision=revision, code_revision=revision
+    snapshot = Path(
+        snapshot_download(
+            config["repo_id"],
+            revision=config["revision"],
+            allow_patterns=["*.py", "config.json", "model.safetensors"],
+        )
     )
+    model_class = get_class_from_dynamic_module("birefnet.BiRefNet", str(snapshot))
     model = model_class()
-    weights = hf_hub_download(repo, "model.safetensors", revision=revision)
-    model.load_state_dict(load_file(weights))
+    model.load_state_dict(load_file(snapshot / "model.safetensors"))
     transform = transforms.Compose(
         [
             transforms.Resize((1024, 1024)),
@@ -37,7 +40,11 @@ def load_predictor(config):
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
     )
-    expected = json.loads(Path(__file__).with_name("imgedit50.json").read_text())
+    expected = (
+        json.loads(Path(__file__).with_name("imgedit50.json").read_text())
+        if verify_masks
+        else {}
+    )
     return model.eval(), transform, expected
 
 
@@ -68,5 +75,14 @@ def prepare(predictor, request, sampling):
     Image.fromarray(pixels).save(path)
 
 
+def main(verify_masks=True):
+    run_cli(
+        partial(load_predictor, verify_masks=verify_masks),
+        prepare,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
+
+
 if __name__ == "__main__":
-    run_cli(load_predictor, prepare, Path(__file__).with_name("config.json"), __doc__)
+    main()

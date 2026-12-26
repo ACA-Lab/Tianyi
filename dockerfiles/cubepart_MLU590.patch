@@ -1,0 +1,67 @@
+--- a/cube_part/pipelines/shape_denoiser.py
++++ b/cube_part/pipelines/shape_denoiser.py
+@@ -81,5 +81,5 @@
+     @torch.no_grad()
+     def encode_shape(self, surface: torch.Tensor, return_mesh: bool = False):
+-        with torch.autocast("cuda", dtype=torch.bfloat16):
++        with torch.autocast(self.device.type, dtype=torch.bfloat16):
+             _, z, _, result_dict = self.system.shape_model.encode(surface)
+             if return_mesh:
+--- a/cube_part/utils/mesh.py
++++ b/cube_part/utils/mesh.py
+@@ -180,34 +180,27 @@
+     import warp as wp
+
+-    if isinstance(device, torch.device):
+-        device = str(device)
+-
+-    assert grid_logits.ndim == 3
+-    if "cuda" in device:
+-        assert wp.is_cuda_available()
++    wp.init()
++    if isinstance(grid_logits, np.ndarray):
++        field_np = np.ascontiguousarray(grid_logits, dtype=np.float32)
+     else:
+-        raise ValueError(
+-            f"Device {device} is not supported for marching_cubes_with_warp"
++        field_np = (
++            grid_logits.detach().to(device="cpu", dtype=torch.float32).contiguous().numpy()
+         )
++    if field_np.ndim != 3:
++        raise ValueError(f"expected a 3D field, got {field_np.shape}")
+     if level is None:
+-        level = (grid_logits.max() + grid_logits.min()) / 2
+-
+-    dim = grid_logits.shape[0]
+-    if isinstance(grid_logits, np.ndarray):
+-        field = wp.from_torch(torch.tensor(grid_logits))
+-    else:
+-        field = wp.from_torch(grid_logits)
+-
+-    with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream())):
+-        iso = wp.MarchingCubes(
+-            nx=dim,
+-            ny=dim,
+-            nz=dim,
+-            max_verts=int(max_verts),
+-            max_tris=int(max_tris),
+-            device=device,
+-        )
+-        iso.surface(field=field, threshold=level)
+-    vertices = iso.verts.numpy()
+-    faces = iso.indices.numpy().reshape(-1, 3)
++        level = (field_np.max() + field_np.min()) / 2
++    nx, ny, nz = field_np.shape
++    field = wp.array(field_np, dtype=wp.float32, device="cpu")
++    iso = wp.MarchingCubes(
++        nx=nx,
++        ny=ny,
++        nz=nz,
++        max_verts=max_verts,
++        max_tris=max_tris,
++        device="cpu",
++    )
++    iso.surface(field=field, threshold=float(level))
++    vertices = iso.verts.numpy().astype(np.float32, copy=False)
++    faces = iso.indices.numpy().reshape(-1, 3).astype(np.int32, copy=False)
+     return vertices, faces

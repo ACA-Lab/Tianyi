@@ -1,0 +1,18 @@
+--- a/source/generator.py
++++ b/source/generator.py
+@@ -368 +368 @@
+-        self.pano_direction = get_original_coord(W=int(pano_size[0]),H=int(pano_size[1]),full=True).unsqueeze(0).cuda().float() # different with the original one
++        self.pano_direction = get_original_coord(W=int(pano_size[0]),H=int(pano_size[1]),full=True).unsqueeze(0).to("mlu:0").float() # different with the original one
+--- a/source/rendering/sat2density_transform_eg3d.py
++++ b/source/rendering/sat2density_transform_eg3d.py
+@@ -98 +98 @@
+-            self.sample_len = ((torch.arange(self.num_points)+1)*(self.sample_total_length/self.num_points)).cuda().float()
++            self.sample_len = ((torch.arange(self.num_points)+1)*(self.sample_total_length/self.num_points)).to("mlu:0").float()
+@@ -186,2 +186,2 @@
+-        depth = self.sample_len[None,None,None,None,:].cuda().float()
+-        sat_dir = self.sat_dir.cuda()
++        depth = self.sample_len[None,None,None,None,:].to("mlu:0").float()
++        sat_dir = self.sat_dir.to("mlu:0")
+@@ -207 +207 @@
+-        sat_ori = sat_ori.cuda()
++        sat_ori = sat_ori.to("mlu:0")

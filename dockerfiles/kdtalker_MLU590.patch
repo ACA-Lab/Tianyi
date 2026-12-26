@@ -1,0 +1,138 @@
+--- a/inference.py
++++ b/inference.py
+@@ -4 +3,0 @@
+-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+@@ -7,3 +6 @@
+-import shutil
+-import uuid
+-import os
++import subprocess
+@@ -14 +10,0 @@
+-import tyro
+@@ -19,0 +16 @@
++import torch_mlu  # noqa: F401
+@@ -30 +27 @@
+-from src.live_portrait_pipeline import LivePortraitPipeline
++from src.live_portrait_wrapper import LivePortraitWrapper
+@@ -122,5 +119,6 @@
+-def save_video_with_watermark(video, audio, save_path):
+-    temp_file = str(uuid.uuid4())+'.mp4'
+-    cmd = r'ffmpeg -y -i "%s" -i "%s" -vcodec copy "%s"' % (video, audio, temp_file)
+-    os.system(cmd)
+-    shutil.move(temp_file, save_path)
++def mux_video(video, audio, save_path):
++    subprocess.run(
++        ["ffmpeg", "-y", "-i", video, "-i", audio, "-vcodec", "copy", save_path],
++        check=True,
++    )
++
+@@ -132 +130 @@
+-        self.device = 'cuda'
++        self.device = 'mlu:0'
+@@ -136 +134 @@
+-        ckpt = torch.load('KDTalker.pth')
++        ckpt = torch.load('ckpts/KDTalker.pth', map_location='cpu', weights_only=False)
+@@ -148,2 +146,2 @@
+-        self.wav2lip_model = AudioEncoder(wav2lip_checkpoint, 'cuda')
+-        self.wav2lip_model.cuda()
++        self.wav2lip_model = AudioEncoder(wav2lip_checkpoint, 'cpu')
++        self.wav2lip_model.to(self.device)
+@@ -152,3 +150 @@
+-        # set tyro theme
+-        tyro.extras.set_accent_color("bright_cyan")
+-        args = tyro.cli(ArgumentConfig)
++        args = ArgumentConfig()
+@@ -160 +156,3 @@
+-        self.live_portrait_pipeline = LivePortraitPipeline(inference_cfg=self.inf_cfg, crop_cfg=self.crop_cfg)
++        # This inference path uses the PyTorch wrapper only; skip the unused ONNX crop pipeline.
++        self.live_portrait_pipeline = type('PortraitPipeline', (), {})()
++        self.live_portrait_pipeline.live_portrait_wrapper = LivePortraitWrapper(self.inf_cfg)
+@@ -209 +207 @@
+-        asd_mel = torch.FloatTensor(asd_mel).cuda().unsqueeze(0).unsqueeze(2)
++        asd_mel = torch.FloatTensor(asd_mel).to(self.device).unsqueeze(0).unsqueeze(2)
+@@ -228 +226 @@
+-        I_s = torch.FloatTensor(input_image.transpose((2, 0, 1))).unsqueeze(0).cuda() / 255
++        I_s = torch.FloatTensor(input_image.transpose((2, 0, 1))).unsqueeze(0).to(self.device) / 255
+@@ -243 +241 @@
+-        ori_kp = torch.cat([torch.zeros([1, 7]), torch.Tensor(kp_info['kp'])], -1).cuda()
++        ori_kp = torch.cat([torch.zeros([1, 7]), torch.Tensor(kp_info['kp'])], -1).to(self.device)
+@@ -264,2 +262,2 @@
+-            input_mel = torch.Tensor(aud_feat[i: i + sample_frame]).unsqueeze(0).cuda()
+-            kp0 = torch.Tensor(outputs[-1])[:, -1].cuda()
++            input_mel = torch.Tensor(aud_feat[i: i + sample_frame]).unsqueeze(0).to(self.device)
++            kp0 = torch.Tensor(outputs[-1])[:, -1].to(self.device)
+@@ -267,0 +266,2 @@
++            if str(pred_kp.device) != self.device or pred_kp.dtype != torch.float32:
++                raise RuntimeError(f"DDIM result device/dtype differs: {pred_kp.device}/{pred_kp.dtype}")
+@@ -277 +277 @@
+-            x_d_info[key] = torch.tensor(output_dict[key]).cuda()
++            x_d_info[key] = torch.tensor(output_dict[key]).to(self.device)
+@@ -299,5 +299,5 @@
+-        x_d_info['pitch'] = torch.Tensor(smoothed_pitch).cuda()
+-        x_d_info['yaw'] = torch.Tensor(smoothed_yaw).cuda()
+-        x_d_info['roll'] = torch.Tensor(smoothed_roll).cuda()
+-        x_d_info['t'] = torch.Tensor(smoothed_t).cuda()
+-        x_d_info['exp'] = torch.Tensor(smoothed_exp).cuda()
++        x_d_info['pitch'] = torch.Tensor(smoothed_pitch).to(self.device)
++        x_d_info['yaw'] = torch.Tensor(smoothed_yaw).to(self.device)
++        x_d_info['roll'] = torch.Tensor(smoothed_roll).to(self.device)
++        x_d_info['t'] = torch.Tensor(smoothed_t).to(self.device)
++        x_d_info['exp'] = torch.Tensor(smoothed_exp).to(self.device)
+@@ -325 +325 @@
+-                x_d_i_info[key] = torch.tensor(x_d_i_info[key]).cuda()
++                x_d_i_info[key] = torch.tensor(x_d_i_info[key]).to(self.device)
+@@ -365 +365 @@
+-        save_video_with_watermark(path, new_audio_path, save_path, watermark=False)
++        mux_video(path, new_audio_path, save_path)
+@@ -381,0 +382,2 @@
++    torch.backends.mlu.matmul.allow_tf32 = False
++    torch.backends.cnnl.allow_tf32 = True
+--- a/model/model.py
++++ b/model/model.py
+@@ -180 +180 @@
+-        aud_feat = torch.cat([torch.zeros(B, 2, 512).cuda(), aud_feat], 1)
++        aud_feat = torch.cat([torch.zeros(B, 2, 512, device=self.device), aud_feat], 1)
+--- a/model/point_model.py
++++ b/model/point_model.py
+@@ -1,0 +2 @@
++from contextlib import nullcontext
+@@ -23 +24 @@
+-            self.autocast_context = torch.autocast('cuda', dtype=torch.float32)
++            self.autocast_context = nullcontext()
+--- a/src/config/argument_config.py
++++ b/src/config/argument_config.py
+@@ -8,2 +7,0 @@
+-import tyro
+-from typing_extensions import Annotated
+@@ -17,3 +15,3 @@
+-    source_image: Annotated[str, tyro.conf.arg(aliases=["-s"])] = make_abs_path('../../assets/examples/source/s6.jpg')  # path to the source portrait
+-    driving_info:  Annotated[str, tyro.conf.arg(aliases=["-d"])] = make_abs_path('../../assets/examples/driving/d12.mp4')  # path to driving video or template (.pkl format)
+-    output_dir: Annotated[str, tyro.conf.arg(aliases=["-o"])] = 'animations/'  # directory to save output video
++    source_image: str = make_abs_path('../../assets/examples/source/s6.jpg')  # path to the source portrait
++    driving_info: str = make_abs_path('../../assets/examples/driving/d12.mp4')  # path to driving video or template (.pkl format)
++    output_dir: str = 'animations/'  # directory to save output video
+@@ -45 +43 @@
+-    server_port: Annotated[int, tyro.conf.arg(aliases=["-p"])]  = 8890 # port for gradio server
++    server_port: int = 8890 # port for gradio server
+--- a/src/config/inference_config.py
++++ b/src/config/inference_config.py
+@@ -10 +10 @@
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+@@ -49 +49 @@
+-    mask_crop: ndarray = cv2.imread(make_abs_path('../utils/resources/mask_template.png'), cv2.IMREAD_COLOR)
++    mask_crop: ndarray = field(default_factory=lambda: cv2.imread(make_abs_path('../utils/resources/mask_template.png'), cv2.IMREAD_COLOR))
+--- a/src/live_portrait_wrapper.py
++++ b/src/live_portrait_wrapper.py
+@@ -31 +31 @@
+-            self.device = 'cuda:' + str(self.device_id)
++            self.device = 'mlu:' + str(self.device_id)
+@@ -108 +108 @@
+-            with torch.autocast(device_type=self.device[:4], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):
++            with torch.autocast(device_type=self.device.split(':')[0], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):
+@@ -120 +120 @@
+-            with torch.autocast(device_type=self.device[:4], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):
++            with torch.autocast(device_type=self.device.split(':')[0], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):
+@@ -267 +267 @@
+-            with torch.autocast(device_type=self.device[:4], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):
++            with torch.autocast(device_type=self.device.split(':')[0], dtype=torch.float16, enabled=self.inference_cfg.flag_use_half_precision):

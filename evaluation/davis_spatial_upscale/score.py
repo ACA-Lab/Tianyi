@@ -42,7 +42,7 @@ def roundtrip(infer, pipe, frames):
     width, height = frames[0].size
     video = pipe.video_processor.preprocess_video(frames, height=height, width=width)
     latents = pipe.vae.encode(
-        video.to(device="cuda", dtype=pipe.vae.dtype)
+        video.to(device=pipe.vae.device, dtype=pipe.vae.dtype)
     ).latent_dist.mode()
     return infer.decode(pipe, latents)
 
@@ -51,13 +51,13 @@ def mean_metrics(rows):
     return {key: float(np.mean([row[key] for row in rows])) for key in rows[0]}
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     infer = import_module(f"tianyi.models.{args.model}.infer")
-    pipe = infer.load_model()
+    pipe = infer.load_model(device=device)
     clips = []
     with (args.output_dir / "frames.jsonl").open("w") as log:
         for index, (sequence, start, targets, low) in enumerate(windows()):

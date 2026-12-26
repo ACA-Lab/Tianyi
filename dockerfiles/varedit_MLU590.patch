@@ -1,0 +1,117 @@
+--- a/infer.py
++++ b/infer.py
+@@ -163 +163 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -182 +182 @@
+-    max_memory = torch.cuda.max_memory_allocated() / 1024 ** 3
++    max_memory = torch.mlu.max_memory_allocated() / 1024 ** 3
+--- a/infinity/models/basic.py
++++ b/infinity/models/basic.py
+@@ -18,2 +18,2 @@
+-from flash_attn import flash_attn_func                  # q, k, or v: BLHc, ret: BLHc
+-from flash_attn import flash_attn_varlen_kvpacked_func  # qkv: N3Hc, ret: NHc
++from tianyi.platforms.MLU_590.varedit.attention import flash_attn_func                  # q, k, or v: BLHc, ret: BLHc
++from tianyi.platforms.MLU_590.varedit.attention import flash_attn_varlen_kvpacked_func  # qkv: N3Hc, ret: NHc
+@@ -23,13 +23,6 @@
+-# Import flash_attn's fused ops
+-try:
+-    from flash_attn.ops.layer_norm import dropout_add_layer_norm
+-    from flash_attn.ops.rms_norm import dropout_add_rms_norm
+-    from flash_attn.ops.rms_norm import rms_norm as rms_norm_impl
+-    from flash_attn.ops.fused_dense import fused_mlp_func
+-    flash_fused_op_installed = True
+-except ImportError:
+-    dropout_add_layer_norm = dropout_add_rms_norm = fused_mlp_func = None
+-    flash_fused_op_installed = False
+-
+-    def rms_norm_impl(x, weight, epsilon):
+-        return (x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True).add_(epsilon))) * weight
++dropout_add_layer_norm = dropout_add_rms_norm = fused_mlp_func = None
++flash_fused_op_installed = False
++
++
++def rms_norm_impl(x, weight, epsilon):
++    return (x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True).add_(epsilon))) * weight
+@@ -506 +499 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.mlu.amp.autocast(enabled=False):
+@@ -566 +559 @@
+-        with torch.cuda.amp.autocast(enabled=False):    # disable half precision
++        with torch.mlu.amp.autocast(enabled=False):    # disable half precision
+--- a/infinity/models/bsq_vae/conv.py
++++ b/infinity/models/bsq_vae/conv.py
+@@ -69 +69 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+--- a/infinity/models/bsq_vae/flux_vqgan.py
++++ b/infinity/models/bsq_vae/flux_vqgan.py
+@@ -494 +494 @@
+-        with torch.amp.autocast("cuda", dtype=enc_dtype):
++        with torch.amp.autocast("mlu", dtype=enc_dtype):
+@@ -518 +518 @@
+-        with torch.amp.autocast("cuda", dtype=enc_dtype):
++        with torch.amp.autocast("mlu", dtype=enc_dtype):
+--- a/infinity/models/bsq_vae/multiscale_bsq.py
++++ b/infinity/models/bsq_vae/multiscale_bsq.py
+@@ -316 +316 @@
+-        with autocast('cuda', enabled = False):
++        with autocast('mlu', enabled = False):
+@@ -663 +663 @@
+-        quantization_context = partial(autocast, 'cuda', enabled = False) if force_f32 else nullcontext
++        quantization_context = partial(autocast, 'mlu', enabled = False) if force_f32 else nullcontext
+--- a/infinity/models/bsq_vae/vae.py
++++ b/infinity/models/bsq_vae/vae.py
+@@ -81 +81 @@
+-        device='cuda',
++        device='mlu',
+--- a/infinity/models/infinity.py
++++ b/infinity/models/infinity.py
+@@ -350 +350 @@
+-        with torch.amp.autocast('cuda', enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -395 +395 @@
+-        with torch.amp.autocast('cuda', enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -541 +541 @@
+-        with torch.amp.autocast('cuda', enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+--- a/tools/run_infinity.py
++++ b/tools/run_infinity.py
+@@ -24 +24 @@
+-from torch.cuda.amp import autocast
++from torch.mlu.amp import autocast
+@@ -49,2 +49,2 @@
+-    input_ids = tokens.input_ids.cuda(non_blocking=True)
+-    mask = tokens.attention_mask.cuda(non_blocking=True)
++    input_ids = tokens.input_ids.mlu(non_blocking=True)
++    mask = tokens.attention_mask.mlu(non_blocking=True)
+@@ -81 +81 @@
+-    with torch.amp.autocast('cuda', enabled = False):
++    with torch.amp.autocast('mlu', enabled = False):
+@@ -139 +139 @@
+-    src_img_3HW = src_img_3HW.unsqueeze(0).to('cuda', non_blocking=True)
++    src_img_3HW = src_img_3HW.unsqueeze(0).to('mlu', non_blocking=True)
+@@ -145 +145 @@
+-    with torch.cuda.amp.autocast(enabled=True, dtype=torch.bfloat16, cache_enabled=True):
++    with torch.mlu.amp.autocast(enabled=True, dtype=torch.bfloat16, cache_enabled=True):
+@@ -189 +189 @@
+-    text_encoder.to('cuda')
++    text_encoder.to('mlu')
+@@ -204 +204 @@
+-    device='cuda',
++    device='mlu',
+@@ -214 +214 @@
+-    with torch.cuda.amp.autocast(enabled=True, dtype=torch.bfloat16, cache_enabled=True), torch.no_grad():
++    with torch.mlu.amp.autocast(enabled=True, dtype=torch.bfloat16, cache_enabled=True), torch.no_grad():
+@@ -242,2 +242,2 @@
+-        infinity_test.cuda()
+-        torch.cuda.empty_cache()
++        infinity_test.mlu()
++        torch.mlu.empty_cache()
+@@ -293 +293 @@
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++    device = torch.device('mlu' if torch.mlu.is_available() else 'cpu')
+@@ -315 +315 @@
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++    device = torch.device('mlu' if torch.mlu.is_available() else 'cpu')

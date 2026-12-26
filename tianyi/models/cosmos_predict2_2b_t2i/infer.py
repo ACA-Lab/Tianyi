@@ -12,14 +12,18 @@ from tianyi.models.cosmos_predict2_guardrail import load_guardrail
 from tianyi.models.text_to_image import generate_image
 
 
-def load_pipeline(config):
+def build_pipeline(config):
     source = snapshot_download(**config["checkpoint"])
-    pipe = Cosmos2TextToImagePipeline.from_pretrained(
+    return Cosmos2TextToImagePipeline.from_pretrained(
         source,
         safety_checker=load_guardrail(),
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
+
+
+def load_pipeline(config):
+    pipe = build_pipeline(config)
     pipe.enable_model_cpu_offload()
     return pipe
 
@@ -45,7 +49,7 @@ def generate_request(pipe, request, sampling, *, record_refusals):
     refusal.unlink(missing_ok=True)
 
 
-def main():
+def main(*, load=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -62,7 +66,7 @@ def main():
         requests = [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load(config)
     for request in requests:
         generate_request(
             pipe, request, config["sampling"], record_refusals=args.requests is not None

@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "VAST-AI/MIDI-3D",
+    "revision": "194c4af7479412b28ac5d20bf2467e3c30054150"
+  },
+  "steps": 50,
+  "guidance_scale": 7.0
+}

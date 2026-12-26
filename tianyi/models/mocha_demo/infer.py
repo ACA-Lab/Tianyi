@@ -25,9 +25,8 @@ NEGATIVE_PROMPT = (
 )
 
 
-@torch.no_grad()
-def load_pipeline():
-    base = snapshot_download(
+def download_base():
+    return snapshot_download(
         "hunyuanvideo-community/HunyuanVideo",
         revision="e8c2aaa66fe3742a32c11a6766aecbf07c56e773",
         allow_patterns=[
@@ -41,11 +40,20 @@ def load_pipeline():
             "vae/*",
         ],
     )
-    checkpoint = hf_hub_download(
+
+
+def download_checkpoint():
+    return hf_hub_download(
         "CongWei1230/MoCha-Demo",
         "model.ckpt",
         revision="35850518267d7ab5ed5de5b84b8c61fee2c44191",
     )
+
+
+@torch.no_grad()
+def load_pipeline():
+    base = download_base()
+    checkpoint = download_checkpoint()
     text = HunyuanVideoPipeline.from_pretrained(
         base, transformer=None, vae=None, local_files_only=True
     )
@@ -73,14 +81,14 @@ def load_pipeline():
     )
 
 
-def load_embedder():
+def load_embedder(device="cuda:0"):
     folder = "wav2vec2-base-960h"
     base = snapshot_download(
         "FrancisRing/StableAvatar",
         revision="181c0c25d761e0bfa00290cc06f5f769b7feba2c",
         allow_patterns=[f"{folder}/*.json", f"{folder}/model.safetensors"],
     )
-    return Wav2VecEmbedder(str(Path(base) / folder), device="cuda:0")
+    return Wav2VecEmbedder(str(Path(base) / folder), device=device)
 
 
 @torch.inference_mode()

@@ -70,10 +70,11 @@ def api(path, payload=None):
 
 
 @contextmanager
-def comfy_server(work, args, *, legacy=False):
+def comfy_server(work, args, *, legacy=False, server_module=None):
+    entry = ["-m", server_module] if server_module else [COMFY / "main.py"]
     command = [
         sys.executable,
-        COMFY / "main.py",
+        *entry,
         "--disable-auto-launch",
         "--listen",
         "127.0.0.1",
@@ -181,13 +182,19 @@ def save_output(
         shutil.copyfile(files[0], dest)
 
 
-def run_png_guided_workflow(model_dir, requests, filename_prefix):
+def run_png_guided_workflow(
+    model_dir, requests, filename_prefix, prepare_server=None, *, server_module=None
+):
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-guide-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        with comfy_server(work, config["server_args"]) as server:
+        if prepare_server is not None:
+            prepare_server(work, config)
+        with comfy_server(
+            work, config["server_args"], server_module=server_module
+        ) as server:
             for index, request in enumerate(requests):
                 guide = f"guides-{index:03d}"
                 shutil.copytree(request["guides"], work / "input" / guide)
@@ -198,6 +205,23 @@ def run_png_guided_workflow(model_dir, requests, filename_prefix):
                     f"{filename_prefix}-{index:03d}"
                 )
                 save_output(server, work, graph, request["output"], save_node="21")
+
+
+def text_requests(description):
+    parser = argparse.ArgumentParser(description=description)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--requests", type=Path)
+    source.add_argument("--prompt")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.requests:
+        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    elif args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--prompt requires --output")
+    return requests
 
 
 def run_text_workflow(
@@ -218,20 +242,9 @@ def run_text_workflow(
     resolve=download_weight,
     server_args=None,
     extra_server_args=(),
+    server_module=None,
 ):
-    parser = argparse.ArgumentParser(description=description)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--requests", type=Path)
-    source.add_argument("--prompt")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    if args.requests:
-        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
-    elif args.output:
-        requests = [vars(args)]
-    else:
-        parser.error("--prompt requires --output")
+    requests = text_requests(description)
 
     config = json.loads((model_dir / "config.json").read_text())
     if load_workflow:
@@ -247,7 +260,10 @@ def run_text_workflow(
             prepare_adapter(work, config)
         args = config["server_args"] if server_args is None else server_args
         with comfy_server(
-            work, [*args, *extra_server_args], legacy=config.get("legacy_server", False)
+            work,
+            [*args, *extra_server_args],
+            server_module=server_module,
+            legacy=config.get("legacy_server", False),
         ) as server:
             for index, request in enumerate(requests):
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
@@ -318,6 +334,7 @@ def run_image_workflow(
     encode=None,
     server_args=None,
     extra_server_args=(),
+    server_module=None,
     restart_server=False,
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
@@ -358,6 +375,7 @@ def run_image_workflow(
                         comfy_server(
                             work,
                             [*args, *extra_server_args],
+                            server_module=server_module,
                             legacy=config.get("legacy_server", False),
                         )
                     )

@@ -9,8 +9,8 @@ from PIL import Image
 from tianyi.models.xlabs_controlnet.model import load_base
 
 
-def load_pipeline(config):
-    pipe = load_base()
+def load_pipeline(config, *, device="cuda"):
+    pipe = load_base(device=device)
     pipe.image_encoder_path = snapshot_download(
         **config["vision_encoder"],
         allow_patterns=["model.safetensors", "config.json", "preprocessor_config.json"],

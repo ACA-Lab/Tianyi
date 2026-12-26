@@ -1,0 +1,402 @@
+[
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_The_Power_Treatments/1/files/meshes/model.obj",
+    "mesh_sha256": "0fcb13eb94337945f672fed5a579091ebb7c138f2a0b77d4032fc6535e482809"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_No_Mascara_Mascara/1/files/meshes/model.obj",
+    "mesh_sha256": "28494573f853ef807ffd683d8d7ae411ffb44561157ad0b5c838a87ff30724fe"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Seagate_1TB_Backup_Plus_portable_drive_Blue/1/files/meshes/model.obj",
+    "mesh_sha256": "bcda9e8e1905f30dcbbc33ab7d86f83a2191725f608964e92ad1a5af7b4ce224"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Sorry_Sliders_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "a8087f2099c05b393e751770265c3a28c82424ec2dc86ee08154e90761f4910d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Seagate_1TB_Backup_Plus_portable_drive_for_Mac/1/files/meshes/model.obj",
+    "mesh_sha256": "05cd66f3e7960a127ba469279053ddd1e69eb519b16bdea8bf97b7c7df817ed4"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nintendo_Wii_Party_U_with_Controller_Wii_U_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "dc52969ce31efd8edd5eee089f91502553d20bc9f116609dcd547d03e5a48dcb"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Hypoallergenic_Firming_Eye_Cream_05_oz/1/files/meshes/model.obj",
+    "mesh_sha256": "29da700b86b6d393448c08fda4f355121777fb7c9c4a116d737e32cedbc46402"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Black_Forest_Fruit_Snacks_28_Pack_Grape/1/files/meshes/model.obj",
+    "mesh_sha256": "2b63c8ea646ebb0aa8505fb04ea085445af196c36207ce43ba954b3b9c6cef95"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mist_Wipe_Warmer/1/files/meshes/model.obj",
+    "mesh_sha256": "0404b0f752ebdc876680b81bf7eb205e758f6fbb21f9ae86b0736e491f2a2813"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/My_Monopoly_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "fa6f71ad4011915d003f395d90a6ec142854e2f3020d9511e09a458ae245ee5c"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3/1/files/meshes/model.obj",
+    "mesh_sha256": "c80d37eb8d7bb8799868df0d9e1688c2d78eec18e2ec391fed28fcabd4ce62f0"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Nutritive_Cleanser/1/files/meshes/model.obj",
+    "mesh_sha256": "b7deb1c3f7d1b7cde92aa38cccb647c847f29dd3e51ac8281d3abc1a56709e7d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Super_Berry_Powder_with_Acai_Supplements/1/files/meshes/model.obj",
+    "mesh_sha256": "743e33aff9165b03d71e08b75539ac2840f5c86596a909495a3cc203cb853055"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Lego_Friends_Advent_Calendar/1/files/meshes/model.obj",
+    "mesh_sha256": "dbabe42bb9d4d9f47a16c2451bf58047c9bb461bd03e239259691094d29387a3"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_No_Foundation_Foundation_No_1/1/files/meshes/model.obj",
+    "mesh_sha256": "9e84856dc0258486e5da1a305a8acc50460c967d6f18f3cb0ae793a55df1bb01"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_No_Foundation_Serum/1/files/meshes/model.obj",
+    "mesh_sha256": "6ac8882f868e8abaffbd99c0c02024b57c79db887deb3c1e7cd80907dc1da5fd"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mattel_SKIP_BO_Card_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "b6e7c969b097973d1b42fe3466a4ff06c8204e8bd33357c922c420e35fc82d3a"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Asus_Sabertooth_990FX_20_Motherboard_ATX_Socket_AM3/1/files/meshes/model.obj",
+    "mesh_sha256": "7ede0c5b3ec198f5f6412e0d4bbd06f779ec3e3aa891face5aea05cc4536a5a9"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/PEPSI_NEXT_CACRV/1/files/meshes/model.obj",
+    "mesh_sha256": "25990c3ac064cbf6d8629c47c0b895175d4df783f013eafcd9e02e94533445e1"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Cold_Plasma_Body/1/files/meshes/model.obj",
+    "mesh_sha256": "b123a729c62f1d252d07e1c460925fe32c56fe0b4d5738f61d30231673bc1975"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Travel_Smart_Neck_Rest_Inflatable/1/files/meshes/model.obj",
+    "mesh_sha256": "4d08538201c439ecfedfd40b5909a9fc051883717ac6ae0d3f0e771a93fa3032"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Netgear_Nighthawk_X6_AC3200_TriBand_Gigabit_Wireless_Router/1/files/meshes/model.obj",
+    "mesh_sha256": "a88370c4263bed00e69eced6bfdaaa77b63d2cb89a6b0e13be74b1f9a61e03bd"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total/1/files/meshes/model.obj",
+    "mesh_sha256": "d4cc994b353d42b4149a8ddabb76424f73e5bb5a405706af54f1ba3b92e4adef"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK/1/files/meshes/model.obj",
+    "mesh_sha256": "9a3b56b76aee3c56ef381bd1c9775a0bfcd012e16b3e615bc8728082d1fc0a05"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Just_For_Men_Shampoo_In_Haircolor_Darkest_Brown_50/1/files/meshes/model.obj",
+    "mesh_sha256": "06960460fe0aea9e6458c411ff9f4462c0be86924790f8c5427a1cfe70c2f321"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Wrigley_Orbit_Mint_Variety_18_Count/1/files/meshes/model.obj",
+    "mesh_sha256": "126e88d8ae34d5dbec082e1e44e757a4de172e1159fc892b24f5ad5df8f5871f"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Little_Debbie_Cloud_Cakes_10_ct/1/files/meshes/model.obj",
+    "mesh_sha256": "f3a35317022a9d6f7ca71e0370141362c9f73b6eabb00bada5a74ab53d29a752"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/HP_1800_Tablet_8GB_7/1/files/meshes/model.obj",
+    "mesh_sha256": "dfa21db395c6a23f436fdabcb308cd6ef436fc526a40bbf0a985d6d4ae6eeb62"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mario_Party_9_Wii_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "5a62758b8f18e1a426bfde17f3ccaf08cc1f1115b182833bfc9f447626d55074"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Seagate_1TB_Backup_Plus_portable_drive_Silver/1/files/meshes/model.obj",
+    "mesh_sha256": "5ca0cd6ec30403557043829efe39be1bb77fd456d0a6ac197c62631335f233b9"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mario_Luigi_Dream_Team_Nintendo_3DS_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "347e64ce597fe39428226fc8c9d2b2c7f6c7c39f67751659c20e0dc1f8c7ca61"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/3D_Dollhouse_Refrigerator/1/files/meshes/model.obj",
+    "mesh_sha256": "3b828014453ae6c2e2711f8622d14b6766531679e3f160a132a6be62bfad4c33"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Frozen_Scrabble_Jr/1/files/meshes/model.obj",
+    "mesh_sha256": "d408772d3886f691c62ecd5c597f034a3c8b10f21de8493c5c8786c1ae1f595c"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Room_Essentials_Salad_Plate_Turquoise/1/files/meshes/model.obj",
+    "mesh_sha256": "3b6f85abfd33ffbf09d41fda97046272ad92dbd416aedbd4691b326c969423be"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Vitamin_C_Ester_15/1/files/meshes/model.obj",
+    "mesh_sha256": "af2682fa3716492d975aa419e7bb43a103a918f21ce34c0ae6ec51d0ef3170b8"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Super_Mario_3D_World_Wii_U_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "80d05473a42459473cb8376a409f18788190700c87fec3ce85beed95bfe40d66"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Apples_to_Apples_Kids_Edition/1/files/meshes/model.obj",
+    "mesh_sha256": "b7e888418b710ef2de1ff93c2edf67ae22aaa3e44e861ec528bac42d0b118c93"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Best_of_Perricone_7Piece_Collection_MEGsO6GIsyL/1/files/meshes/model.obj",
+    "mesh_sha256": "6af8edb1fba9ec061d1d20f59174eca5779f09776ccf773db4172b19d74a47c2"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Arm_Hammer_Diaper_Pail_Refills_12_Pack_MFWkmoweejt/1/files/meshes/model.obj",
+    "mesh_sha256": "9a8fb4827da752e28d48c953358c43b8e6416f546297201e530cdc0f57908fec"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Balderdash_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "a2bd11238698ffdcc3937da9ce018d4ff551893000d14c6403d877cdc8dbe749"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/MOSAIC/1/files/meshes/model.obj",
+    "mesh_sha256": "b3ee7d6aa8b7236284bd9825e17c228d1447516eb5559234b38a80afb569e839"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Face_Finishing_Moisturizer/1/files/meshes/model.obj",
+    "mesh_sha256": "2ab43fe25e3d33acb0fd8cb7663371b5052db6bd030a5dc4357b3ba630bf3b69"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles/1/files/meshes/model.obj",
+    "mesh_sha256": "5a5a5eaf638abcb6f20aa6836ed36b4b2e4439290e49b0df28b83f48eed93b4d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crayola_Crayons_120_crayons/1/files/meshes/model.obj",
+    "mesh_sha256": "11214b09fba527836906a2393d7cff582102608edbe4458b618f043b9ebf283b"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestl_Crunch_Girl_Scouts_Cookie_Flavors_Caramel_Coconut_78_oz_box/1/files/meshes/model.obj",
+    "mesh_sha256": "6131341381232100cd992a2daf13deb76a5b644d5da42edba18d3143c32cebce"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hasbro_Life_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "689c02e958d022545177d6948370ee566196135b1e05126b70190b3a970784b0"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules/1/files/meshes/model.obj",
+    "mesh_sha256": "2a179b5bcf08387f6e38605012f093f084c4745e831952d201f414cd5bbadab9"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Winning_Moves_1180_Aggravation_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "b7da70d45f2b43b20a7b44dceb39dba8d3c6f8df6473489af34c16c9f6e1f2ef"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Animal_Crossing_New_Leaf_Nintendo_3DS_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "4674d62d143951a8529946a229012f0ea33918f228b6c0c5f472cd350dfc988e"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Health_Weight_Management_Supplements/1/files/meshes/model.obj",
+    "mesh_sha256": "a898c2b7503684d3f474dd36a0846aadfd25451d0961dfacd0925323820f03ea"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/1/files/meshes/model.obj",
+    "mesh_sha256": "e03d8d46aa9aa22df47a702a2794ff7637124665d29e7f48ab80a705eecf59a3"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Whey_Protein_3_Flavor_Variety_Pack_12_Packets/1/files/meshes/model.obj",
+    "mesh_sha256": "8cc8ec469dd240745487ff0b795f95c0174bcc2ac90dfe6e0d47e6801feaf099"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans/1/files/meshes/model.obj",
+    "mesh_sha256": "62f905660db3613f45c7ff218a137a7f58127a44be308bd620d9deb030436bd2"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Hypoallergenic_Gentle_Cleanser/1/files/meshes/model.obj",
+    "mesh_sha256": "a43cd939fa54170c72958520d1e94181d5975aad24fc8c325b8753df6f0ef10d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/HP_Card_Invitation_Kit/1/files/meshes/model.obj",
+    "mesh_sha256": "20e3fccc48f3132b9b7ec94150f5dd27d6438165ed46175e0610c1145be27fe8"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_The_Metabolic_Formula_Supplements/1/files/meshes/model.obj",
+    "mesh_sha256": "31935ad11c8c6a637437205a30eb3882a36cb50029a4111f2c599d3eeb378733"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Omega_3_Supplements/1/files/meshes/model.obj",
+    "mesh_sha256": "139b0575bb88301781bbc377e29a3a5402a57137ea4feacf16622eff1c7a4573"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hasbro_Dont_Wake_Daddy_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "9c66ed2c98dfde3aa15399741082baecc19f8f5a99c68f270f6bc1514049bb57"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Asus_X99Deluxe_Motherboard_ATX_LGA2011v3_Socket/1/files/meshes/model.obj",
+    "mesh_sha256": "600611ae8877855145e75313819bc05994cb67ddda0aba078cbd0081521d0781"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights/1/files/meshes/model.obj",
+    "mesh_sha256": "19b61ad5546688d40dbf8213753d9303517c4b96d756e2cdea59bf87e2fe3d00"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/LEGO_Creationary_Game_ZJa163wlWp2/1/files/meshes/model.obj",
+    "mesh_sha256": "e91bc815a9c2e0483181f58270a77cd8a2ea041c4bd5128387623455444145f7"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Ecoforms_Saucer_SQ3_Turquoise/1/files/meshes/model.obj",
+    "mesh_sha256": "3ec18164c88b9ae477aa552fb07274fe88ecf528240fb8ae3eb3b8ed7e1121ba"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Pure_Life_Exotics_Sparkling_Water_Strawberry_Dragon_Fruit_8_count_12_fl_oz_can_aX0ygjh3bxi/1/files/meshes/model.obj",
+    "mesh_sha256": "0359530fc69c5372a7652887f326022cb1738c0f797bcd6e75adac5f885c2a20"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Wilton_PreCut_Parchment_Sheets_10_x_15_24_sheets/1/files/meshes/model.obj",
+    "mesh_sha256": "0c967fcb5433e2697ad1f7b10feb38cc248cbd7fc4d3dfd29dc74d6da4d35d48"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hasbro_Cranium_Performance_and_Acting_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "8347461965eb47758d6991bbad05b20b862a5196844f369382d3904d5adf41a7"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Kid_Icarus_Uprising_Nintendo_3DS_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "451b71db562ec8e7649939d43a21e47d1381ee99893db9cd84b57395073b95b1"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Face_Finishing_Moisturizer_4_oz/1/files/meshes/model.obj",
+    "mesh_sha256": "e93fb6584a60f4dffd8cac1601d46e0887749d62f82f3832bc58cedcff09d364"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Connect_4_Launchers/1/files/meshes/model.obj",
+    "mesh_sha256": "41bc7e73770e623a61d2aafc4f3fbdcdf268e04189e7f98ddb27615cccf6f15d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/LEGO_Star_Wars_Advent_Calendar/1/files/meshes/model.obj",
+    "mesh_sha256": "d073d0ece7cc518be8ccc03ca9cda8cb21fabdb5fac1d3385f8d0c46658c8feb"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil/1/files/meshes/model.obj",
+    "mesh_sha256": "51db745b85ab60f67dfab79f9a2fd4b8a5ee68e4283f985322bfd5947feacc54"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_High_Potency_Evening_Repair/1/files/meshes/model.obj",
+    "mesh_sha256": "22dbc31e5891a4057637c6b59720ca848511267f1f0b892dd04af73ecc4c91c6"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Whey_Protein_Vanilla_12_Packets/1/files/meshes/model.obj",
+    "mesh_sha256": "114ec3885d8d585342deaff0d93071804e58dca7d4e1ef5a78985e29caa0b69d"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Shurtape_Gaffers_Tape_Silver_2_x_60_yd/1/files/meshes/model.obj",
+    "mesh_sha256": "fda02202f7d7979bfb9515bd0d1499a24abbb8ab02f47e0662645776bda2e76e"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Paper_Mario_Sticker_Star_Nintendo_3DS_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "b2a42086ffd7bb6460ee7aa0beb74bf97319ed6580b10e1064690018f62a7e2b"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Phillips_Colon_Health_Probiotic_Capsule/1/files/meshes/model.obj",
+    "mesh_sha256": "67acc045142364a04296679599c304cae51993f1875d682159b405ce821b0ad9"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Sony_Acid_Music_Studio/1/files/meshes/model.obj",
+    "mesh_sha256": "34d64bf0e56c85ce90a72bf21508f2f81d9eb8786c7c011cb10ef3b290299375"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/ReadytoUse_Rolled_Fondant_Pure_White_24_oz_box/1/files/meshes/model.obj",
+    "mesh_sha256": "36e50c0f12f541ec1c643f9cc011d30e0e6590294c2d73edf65f53dd97c058e3"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nightmare_Before_Christmas_Collectors_Edition_Operation/1/files/meshes/model.obj",
+    "mesh_sha256": "bea9bd704972252279cf9a5f47bb15dbf9dee52127e1e54ba13ade74b6b767da"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Design_Ideas_Drawer_Store_Organizer/1/files/meshes/model.obj",
+    "mesh_sha256": "94ff8e943b7975038add608844d0c8be957b03072a9928a63c0c40c18b742f3e"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crayola_Model_Magic_Modeling_Material_White_3_oz/1/files/meshes/model.obj",
+    "mesh_sha256": "15fd350871a6dc15751c6441f4ba7fc6f27f79062409648b0c9690f86a9ad898"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Philips_Sonicare_Tooth_Brush_2_count/1/files/meshes/model.obj",
+    "mesh_sha256": "d4c7ef6a5acca34937c4dbf1cbf11d35247c32328755ecf65e8554b77a70de48"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Pepsi_Caffeine_Free_Diet_12_CT/1/files/meshes/model.obj",
+    "mesh_sha256": "039f9768404c22318ccfc2ba2e1cd70f026de6ea59f05e0d1b1461523387cda8"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Sonicare_2_Series_Toothbrush_Plaque_Control/1/files/meshes/model.obj",
+    "mesh_sha256": "23cc0c5a6a397424debd078c6eb8cfd67f5a5ac71e4a9caead971ff17a461b99"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Tetris_Link_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "2d56118340784e80ac2a5b888bfd0bde3334eb5924b4a58d77827901e7efaa59"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Tray_Rectangle_Porcelain/1/files/meshes/model.obj",
+    "mesh_sha256": "a37913eabcfdae48d8f7f4be857ecffd914f9fe97a0c76cc2853f8fb0a8d8829"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Firming_Neck_Therapy_Treatment/1/files/meshes/model.obj",
+    "mesh_sha256": "2983f5552225c7898eb3294cadcb40825b7394f46a32b81c408e60d5f4e72985"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Marc_Anthony_True_Professional_Strictly_Curls_Curl_Defining_Lotion/1/files/meshes/model.obj",
+    "mesh_sha256": "0d7256e25f01fd7a0736a17ed05dee11af12c70bb4440d35dca6e097a963f6f3"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/LEGO_City_Advent_Calendar/1/files/meshes/model.obj",
+    "mesh_sha256": "ed64708a1f4aad8b42d9dcf23e045c91acd2cc3c6d78c948e26269b2d3087c65"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cootie_Game_tDhURNbfU5J/1/files/meshes/model.obj",
+    "mesh_sha256": "fec789928317fb24adc15e50b9cc75ae258a106a74660fe053296409e3ba3e21"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TWISTED_PUZZLE_twb4AyFtu8Q/1/files/meshes/model.obj",
+    "mesh_sha256": "31e1d22d2e60cbd586f69efe5603ca43de36929bea8220c2d40ddd92626835c4"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ/1/files/meshes/model.obj",
+    "mesh_sha256": "c507c40eff92f06752d54518e53c3d939c5560f9838b4c53d167adc27c4ed719"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/FisherPrice_Make_A_Match_Game_Thomas_Friends/1/files/meshes/model.obj",
+    "mesh_sha256": "42ce7fcbae43f7d58bfc4eb6c5e1fc2f22dc351ca2c1c8b302196791b55522d7"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Little_Debbie_Chocolate_Cupcakes_8_ct/1/files/meshes/model.obj",
+    "mesh_sha256": "629670078ac3e6d3aa5e7b730a04bc2e0f3cdd4a47c993bf93c290d561144f51"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Skin_Total_Body_Supplements/1/files/meshes/model.obj",
+    "mesh_sha256": "a1c90436e4dc0bea3b15dab6a958bdacdfcd8755506eced0d7054a62c4e76e08"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Asus_Sabertooth_Z97_MARK_1_Motherboard_ATX_LGA1150_Socket/1/files/meshes/model.obj",
+    "mesh_sha256": "2d3448fe999b5d3561b02c9ab29e95aba6259df6a293700332322d7bd3320ca5"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Vitamin_C_Ester_Serum/1/files/meshes/model.obj",
+    "mesh_sha256": "f75138373d19c7dab1dd3c0a1c62f6da19c048a7c72a7d7d9f848ebf471f5447"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Firefly_Clue_Board_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "7b386aca8b5aedd6552dd50b58afcd941dec9c6de6efbed89209199bf07fe6eb"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box/1/files/meshes/model.obj",
+    "mesh_sha256": "8e877cb87f4914f967f51b1cad73e9b83a4bfc4ee8f9cdbb31330d8f7370e3af"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Chia_Serum/1/files/meshes/model.obj",
+    "mesh_sha256": "2e36e843fbbd0b1b532a426b177e9f884f6ad11c264aad83099366fb724209bd"
+  },
+  {
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/1/files/meshes/model.obj",
+    "mesh_sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4"
+  }
+]

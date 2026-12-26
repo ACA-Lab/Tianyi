@@ -18,7 +18,7 @@ class QwenPromptEncoder(Qwen2_5_VLForConditionalGeneration):
         return False
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     source = snapshot_download(**config["base"])
     encoder = QwenPromptEncoder.from_pretrained(
@@ -35,7 +35,7 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="qwen360"
     )
     pipe.set_adapters(["qwen360"], adapter_weights=[1.0])
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     pipe.enable_vae_tiling()
     return pipe
 

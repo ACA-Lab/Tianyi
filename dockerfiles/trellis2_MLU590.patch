@@ -1,0 +1,326 @@
+--- /dev/null
++++ b/trellis2/mlu_compat.py
+@@ -0,0 +1,84 @@
++"""Portable inference mesh extraction for TRELLIS.2 on MLU590.
++
++This mirrors the official O-Voxel dual-grid equations while replacing only the
++CUDA hashmap with a CPU lookup. Neural decoder outputs are untouched.
++"""
++from __future__ import annotations
++from typing import Iterable
++import torch
++
++_EDGE_NEIGHBOUR_OFFSETS = torch.tensor([
++    [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]],
++    [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],
++    [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]],
++], dtype=torch.int64)
++_QUAD_SPLIT_1 = torch.tensor([0, 1, 2, 0, 2, 3], dtype=torch.long)
++_QUAD_SPLIT_2 = torch.tensor([0, 1, 3, 3, 1, 2], dtype=torch.long)
++
++
++def _triple(value: int | Iterable[int]) -> torch.Tensor:
++    if isinstance(value, int):
++        value = (value, value, value)
++    return torch.tensor(tuple(value), dtype=torch.int64)
++
++
++@torch.no_grad()
++def flexible_dual_grid_to_mesh(coords, dual_vertices, intersected_flag, split_weight,
++                               aabb, voxel_size=None, grid_size=None, train=False):
++    if train:
++        raise NotImplementedError("MLU inference path does not implement training extraction")
++    coords_cpu = coords.detach().to('cpu', dtype=torch.int64)
++    dual_cpu = dual_vertices.detach().to('cpu', dtype=torch.float32)
++    flags_cpu = intersected_flag.detach().to('cpu', dtype=torch.bool)
++    split_cpu = None if split_weight is None else split_weight.detach().to('cpu', dtype=torch.float32)
++    aabb_cpu = torch.as_tensor(aabb, dtype=torch.float32)
++    if voxel_size is None:
++        if grid_size is None:
++            raise ValueError('voxel_size or grid_size is required')
++        grid_cpu = _triple(grid_size)
++        voxel_cpu = (aabb_cpu[1] - aabb_cpu[0]) / grid_cpu
++    else:
++        voxel_cpu = torch.as_tensor(voxel_size, dtype=torch.float32).flatten()
++        if voxel_cpu.numel() == 1:
++            voxel_cpu = voxel_cpu.repeat(3)
++        grid_cpu = ((aabb_cpu[1] - aabb_cpu[0]) / voxel_cpu).round().to(torch.int64)
++    n_vertices = coords_cpu.shape[0]
++    if n_vertices == 0:
++        raise ValueError('decoder produced no active dual-grid vertices')
++    strides = torch.tensor([int(grid_cpu[1] * grid_cpu[2]), int(grid_cpu[2]), 1], dtype=torch.int64)
++    active_keys = (coords_cpu * strides).sum(dim=1)
++    sorted_keys, order = torch.sort(active_keys)
++    edge_neighbours = coords_cpu.reshape(n_vertices, 1, 1, 3) + _EDGE_NEIGHBOUR_OFFSETS
++    # Decoder emits three edge flags per active voxel. Normalize singleton
++    # dimensions explicitly so boolean indexing cannot broadcast into an
++    # accidental extra axis on different torch/MLU versions.
++    flags_cpu = flags_cpu.reshape(n_vertices, -1)
++    if flags_cpu.shape[1] != 3:
++        raise ValueError(f'unexpected intersected flag shape: {tuple(flags_cpu.shape)}')
++    connected = edge_neighbours[flags_cpu]
++    if connected.numel() == 0:
++        raise ValueError('decoder produced no intersected dual-grid edges')
++    query_keys = (connected.reshape(-1, 3) * strides).sum(dim=1).reshape(-1, 4)
++    positions = torch.searchsorted(sorted_keys, query_keys)
++    safe_positions = positions.clamp_max(n_vertices - 1)
++    valid = (positions < n_vertices) & (sorted_keys[safe_positions] == query_keys)
++    valid = valid.all(dim=1)
++    quad_indices = order[safe_positions][valid]
++    if quad_indices.shape[0] == 0:
++        raise ValueError('decoder produced no connected dual-grid quads')
++    mesh_vertices = (coords_cpu.float() + dual_cpu) * voxel_cpu + aabb_cpu[0]
++    attempt_0 = quad_indices[:, _QUAD_SPLIT_1]
++    attempt_1 = quad_indices[:, _QUAD_SPLIT_2]
++    if split_cpu is None:
++        normals_00 = torch.cross(mesh_vertices[attempt_0[:, 1]] - mesh_vertices[attempt_0[:, 0]], mesh_vertices[attempt_0[:, 2]] - mesh_vertices[attempt_0[:, 0]], dim=1)
++        normals_01 = torch.cross(mesh_vertices[attempt_0[:, 2]] - mesh_vertices[attempt_0[:, 1]], mesh_vertices[attempt_0[:, 3]] - mesh_vertices[attempt_0[:, 1]], dim=1)
++        normals_10 = torch.cross(mesh_vertices[attempt_1[:, 1]] - mesh_vertices[attempt_1[:, 0]], mesh_vertices[attempt_1[:, 2]] - mesh_vertices[attempt_1[:, 0]], dim=1)
++        normals_11 = torch.cross(mesh_vertices[attempt_1[:, 2]] - mesh_vertices[attempt_1[:, 1]], mesh_vertices[attempt_1[:, 3]] - mesh_vertices[attempt_1[:, 1]], dim=1)
++        align_0 = (normals_00 * normals_01).sum(dim=1, keepdim=True).abs()
++        align_1 = (normals_10 * normals_11).sum(dim=1, keepdim=True).abs()
++        triangles = torch.where(align_0 > align_1, attempt_0, attempt_1)
++    else:
++        weights = split_cpu[quad_indices].reshape(-1, 4)
++        choose_0 = (weights[:, 0] * weights[:, 2]) > (weights[:, 1] * weights[:, 3])
++        triangles = torch.where(choose_0[:, None], attempt_0, attempt_1)
++    return mesh_vertices, triangles.reshape(-1, 3).to(torch.int32)
+--- a/trellis2/models/sc_vaes/fdg_vae.py
++++ b/trellis2/models/sc_vaes/fdg_vae.py
+@@ -20 +20,5 @@
+-from o_voxel.convert import flexible_dual_grid_to_mesh
++import os
++if os.environ.get('TRELLIS2_MLU_COMPAT') == '1':
++    from ...mlu_compat import flexible_dual_grid_to_mesh
++else:
++    from o_voxel.convert import flexible_dual_grid_to_mesh
+--- a/trellis2/modules/image_feature_extractor.py
++++ b/trellis2/modules/image_feature_extractor.py
+@@ -65 +65 @@
+-        self.model = DINOv3ViTModel.from_pretrained(model_name)
++        self.model = DINOv3ViTModel.from_pretrained(model_name, local_files_only=True)
+@@ -112 +112 @@
+-            image = torch.stack(image).cuda()
++            image = torch.stack(image).to(next(self.model.parameters()).device)
+@@ -116 +116 @@
+-        image = self.transform(image).cuda()
++        image = self.transform(image).to(next(self.model.parameters()).device)
+--- a/trellis2/modules/sparse/attention/full_attn.py
++++ b/trellis2/modules/sparse/attention/full_attn.py
+@@ -213,0 +214,21 @@
++    elif config.ATTN in ('sdpa', 'naive'):
++        # MLU-safe variable-length attention: process each batch independently.
++        if num_all_args == 1:
++            q, k, v = qkv.unbind(dim=1)
++        elif num_all_args == 2:
++            k, v = kv.unbind(dim=1)
++        q_offs = [0] + list(torch.cumsum(torch.tensor(q_seqlen), dim=0).tolist())
++        kv_offs = [0] + list(torch.cumsum(torch.tensor(kv_seqlen), dim=0).tolist())
++        outs = []
++        for i in range(len(q_seqlen)):
++            qi = q[q_offs[i]:q_offs[i + 1]].unsqueeze(0).permute(0, 2, 1, 3)
++            ki = k[kv_offs[i]:kv_offs[i + 1]].unsqueeze(0).permute(0, 2, 1, 3)
++            vi = v[kv_offs[i]:kv_offs[i + 1]].unsqueeze(0).permute(0, 2, 1, 3)
++            if config.ATTN == 'sdpa':
++                from torch.nn.functional import scaled_dot_product_attention as _sdpa
++                oi = _sdpa(qi, ki, vi)
++            else:
++                scale = 1.0 / (qi.shape[-1] ** 0.5)
++                oi = torch.softmax(qi @ ki.transpose(-2, -1) * scale, dim=-1) @ vi
++            outs.append(oi.permute(0, 2, 1, 3).squeeze(0))
++        out = torch.cat(outs, dim=0)
+--- a/trellis2/modules/sparse/attention/windowed_attn.py
++++ b/trellis2/modules/sparse/attention/windowed_attn.py
+@@ -115,0 +116,16 @@
++    elif config.ATTN in ('sdpa', 'naive'):
++        q, k, v = qkv_feats.unbind(dim=1)
++        chunks = []
++        start = 0
++        for length in seq_lens.tolist():
++            qi = q[start:start + length].unsqueeze(0).permute(0, 2, 1, 3)
++            ki = k[start:start + length].unsqueeze(0).permute(0, 2, 1, 3)
++            vi = v[start:start + length].unsqueeze(0).permute(0, 2, 1, 3)
++            if config.ATTN == 'sdpa':
++                from torch.nn.functional import scaled_dot_product_attention as _sdpa
++                oi = _sdpa(qi, ki, vi)
++            else:
++                oi = torch.softmax(qi @ ki.transpose(-2, -1) / (qi.shape[-1] ** 0.5), dim=-1) @ vi
++            chunks.append(oi.permute(0, 2, 1, 3).squeeze(0))
++            start += length
++        out = torch.cat(chunks, dim=0)
+@@ -186,0 +203,17 @@
++    elif config.ATTN in ('sdpa', 'naive'):
++        k, v = kv_feats.unbind(dim=1)
++        chunks = []
++        q_start = kv_start = 0
++        for q_len, kv_len in zip(q_seq_lens.tolist(), kv_seq_lens.tolist()):
++            qi = q_feats[q_start:q_start + q_len].unsqueeze(0).permute(0, 2, 1, 3)
++            ki = k[kv_start:kv_start + kv_len].unsqueeze(0).permute(0, 2, 1, 3)
++            vi = v[kv_start:kv_start + kv_len].unsqueeze(0).permute(0, 2, 1, 3)
++            if config.ATTN == 'sdpa':
++                from torch.nn.functional import scaled_dot_product_attention as _sdpa
++                oi = _sdpa(qi, ki, vi)
++            else:
++                oi = torch.softmax(qi @ ki.transpose(-2, -1) / (qi.shape[-1] ** 0.5), dim=-1) @ vi
++            chunks.append(oi.permute(0, 2, 1, 3).squeeze(0))
++            q_start += q_len
++            kv_start += kv_len
++        out = torch.cat(chunks, dim=0)
+--- a/trellis2/modules/sparse/config.py
++++ b/trellis2/modules/sparse/config.py
+@@ -20 +20 @@
+-    if env_sparse_conv_backend is not None and env_sparse_conv_backend in ['none', 'spconv', 'torchsparse', 'flex_gemm']:
++    if env_sparse_conv_backend is not None and env_sparse_conv_backend in ['none', 'torch', 'spconv', 'torchsparse', 'flex_gemm']:
+@@ -24 +24 @@
+-    if env_sparse_attn_backend is not None and env_sparse_attn_backend in ['xformers', 'flash_attn', 'flash_attn_3']:
++    if env_sparse_attn_backend is not None and env_sparse_attn_backend in ['xformers', 'flash_attn', 'flash_attn_3', 'sdpa', 'naive']:
+@@ -33 +33 @@
+-def set_conv_backend(backend: Literal['none', 'spconv', 'torchsparse', 'flex_gemm']):
++def set_conv_backend(backend: Literal['none', 'torch', 'spconv', 'torchsparse', 'flex_gemm']):
+@@ -41 +41 @@
+-def set_attn_backend(backend: Literal['xformers', 'flash_attn']):
++def set_attn_backend(backend: Literal['xformers', 'flash_attn', 'flash_attn_3', 'sdpa', 'naive']):
+--- /dev/null
++++ b/trellis2/modules/sparse/conv/conv_torch.py
+@@ -0,0 +1,86 @@
++"""Inference-only pure PyTorch submanifold sparse convolution fallback.
++
++The official TRELLIS.2 implementation uses flex_gemm CUDA kernels.  This
++backend keeps the same active-coordinate and checkpoint weight semantics and
++performs neighbour gathering on CPU followed by GEMMs on the selected device.
++It is intentionally limited to stride-one, no-padding convolutions, which are
++the sparse layers used by the TRELLIS.2 inference checkpoints.
++"""
++from __future__ import annotations
++
++import itertools
++import math
++import torch
++import torch.nn as nn
++from .. import SparseTensor
++
++
++def _triple(value):
++    if isinstance(value, (tuple, list)):
++        return tuple(int(v) for v in value)
++    return (int(value),) * 3
++
++
++def sparse_conv3d_init(self, in_channels, out_channels, kernel_size, stride=1,
++                       dilation=1, padding=None, bias=True, indice_key=None):
++    if _triple(stride) != (1, 1, 1) or padding not in (None, 0, (0, 0, 0)):
++        raise NotImplementedError("TRELLIS.2 torch sparse backend supports stride-one submanifold convolutions only")
++    self.in_channels = int(in_channels)
++    self.out_channels = int(out_channels)
++    self.kernel_size = _triple(kernel_size)
++    self.stride = _triple(stride)
++    self.dilation = _triple(dilation)
++    self.indice_key = indice_key
++    # Same layout as flex_gemm: [out_channels, kd, kh, kw, in_channels].
++    self.weight = nn.Parameter(torch.empty((self.out_channels, *self.kernel_size, self.in_channels)))
++    self.bias = nn.Parameter(torch.empty(self.out_channels)) if bias else None
++    nn.init.kaiming_uniform_(self.weight, a=math.sqrt(5))
++    if self.bias is not None:
++        bound = 1.0 / math.sqrt(max(1, self.in_channels * math.prod(self.kernel_size)))
++        nn.init.uniform_(self.bias, -bound, bound)
++
++
++def _offsets(kernel_size, dilation):
++    ranges = [range(-(k // 2), k // 2 + 1) for k in kernel_size]
++    return [(tuple(int(v) for v in off), tuple(int(v * d) for v, d in zip(off, dilation)))
++            for off in itertools.product(*ranges)]
++
++
++def _neighbour_map(x, kernel_size, dilation):
++    # Rebuild per layer to bound the host memory used by large sparse grids.
++    coords = x.coords.detach().to("cpu", dtype=torch.int64).tolist()
++    lookup = {tuple(c): i for i, c in enumerate(coords)}
++    maps = []
++    for kernel_index, delta in _offsets(kernel_size, dilation):
++        indices = []
++        for c in coords:
++            q = (c[0], c[1] + delta[0], c[2] + delta[1], c[3] + delta[2])
++            indices.append(lookup.get(q, -1))
++        maps.append((kernel_index, torch.tensor(indices, dtype=torch.long)))
++    return maps
++
++
++def sparse_conv3d_forward(self, x: SparseTensor) -> SparseTensor:
++    features = x.feats
++    output = torch.zeros((features.shape[0], self.out_channels), dtype=features.dtype, device=features.device)
++    for (kd, kh, kw), indices_cpu in _neighbour_map(x, self.kernel_size, self.dilation):
++        valid_cpu = indices_cpu >= 0
++        if not bool(valid_cpu.any()):
++            continue
++        valid = valid_cpu.to(features.device)
++        indices = indices_cpu.clamp_min(0).to(features.device)
++        gathered = features.index_select(0, indices)
++        contrib = torch.matmul(gathered, self.weight[:, kd, kh, kw, :].transpose(0, 1))
++        contrib.mul_(valid.to(contrib.dtype).unsqueeze(1))
++        output.add_(contrib)
++    if self.bias is not None:
++        output = output + self.bias.to(output.dtype).unsqueeze(0)
++    return x.replace(output)
++
++
++def sparse_inverse_conv3d_init(self, *args, **kwargs):
++    raise NotImplementedError("TRELLIS.2 torch sparse backend has no inverse convolution")
++
++
++def sparse_inverse_conv3d_forward(self, x: SparseTensor) -> SparseTensor:
++    raise NotImplementedError("TRELLIS.2 torch sparse backend has no inverse convolution")
+--- a/trellis2/pipelines/base.py
++++ b/trellis2/pipelines/base.py
+@@ -44 +44 @@
+-                _models[k] = models.from_pretrained(f"{path}/{v}")
++                _models[k] = models.from_pretrained(os.path.join(path, v))
+--- a/trellis2/pipelines/trellis2_image_to_3d.py
++++ b/trellis2/pipelines/trellis2_image_to_3d.py
+@@ -105 +105,2 @@
+-        pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
++        if args['rembg_model'] is not None:
++            pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+@@ -141,2 +142,2 @@
+-        if has_alpha:
+-            output = input
++        if has_alpha or self.rembg_model is None:
++            output = input.convert('RGBA')
+@@ -590 +591,7 @@
+-        torch.cuda.empty_cache()
++        # The MLU runtime has no CUDA allocator; avoid touching torch.cuda when
++        # this pipeline is running on a Cambricon device.
++        if self.device.type == 'mlu':
++            if hasattr(torch, 'mlu') and torch.mlu.is_available():
++                torch.mlu.empty_cache()
++        else:
++            torch.cuda.empty_cache()
+--- a/trellis2/representations/mesh/base.py
++++ b/trellis2/representations/mesh/base.py
+@@ -4,2 +4,8 @@
+-import cumesh
+-from flex_gemm.ops.grid_sample import grid_sample_3d
++try:
++    import cumesh
++except ImportError:
++    cumesh = None
++try:
++    from flex_gemm.ops.grid_sample import grid_sample_3d
++except ImportError:
++    grid_sample_3d = None
+@@ -35,0 +42,2 @@
++        if cumesh is None:
++            return
+@@ -59,0 +68,2 @@
++        if cumesh is None:
++            return
+@@ -71,0 +82,2 @@
++        if cumesh is None:
++            return
+@@ -222,0 +235,7 @@
++        if grid_sample_3d is None:
++            # Fallback used only for optional vertex-attribute queries.  The
++            # neural mesh/voxel outputs themselves remain unchanged.
++            grid = ((xyz - self.origin) / self.voxel_size).reshape(1, -1, 1, 1, 3)
++            grid = grid / torch.tensor(self.voxel_shape[-3:], device=grid.device).reshape(1, 1, 1, 1, 3) * 2 - 1
++            attrs = self.attrs.permute(1, 0, 2, 3, 4).unsqueeze(0)
++            return torch.nn.functional.grid_sample(attrs, grid, mode='bilinear', align_corners=False)[0, :, :, 0, 0].T

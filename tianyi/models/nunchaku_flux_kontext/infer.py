@@ -12,7 +12,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.nunchaku_flux_edit import load_flux
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     manifest = Path(__file__).resolve().parents[1] / "kontext_dev" / "base.json"
     base = json.loads(manifest.read_text())
     base["files"] = {
@@ -20,13 +20,18 @@ def load_pipeline(config):
         for name, sha in base["files"].items()
         if not name.startswith("transformer/")
     }
-    return load_flux(config["transformer"], download_files(**base), FluxKontextPipeline)
+    return load_flux(
+        config["transformer"],
+        download_files(**base),
+        FluxKontextPipeline,
+        device=device,
+    )
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 if __name__ == "__main__":

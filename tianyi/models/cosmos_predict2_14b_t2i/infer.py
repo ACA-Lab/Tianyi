@@ -34,7 +34,7 @@ class TwoGPUCosmosPipeline(Cosmos2TextToImagePipeline):
         return self.transformer.device
 
 
-def load_pipeline(config, *, text_device="cuda:1"):
+def load_pipeline(config, *, device="cuda:0", text_device="cuda:1"):
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
     snapshot = download_files(**config["checkpoint"])
@@ -44,8 +44,8 @@ def load_pipeline(config, *, text_device="cuda:1"):
     )
     vae = AutoencoderKLWan.from_pretrained(snapshot / "vae", **options)
     text_encoder = T5EncoderModel.from_pretrained(snapshot / "text_encoder", **options)
-    transformer.to("cuda:0")
-    vae.to(device="cuda:0", dtype=torch.float32)
+    transformer.to(device)
+    vae.to(device=device, dtype=torch.float32)
     vae.enable_tiling()
     vae.enable_slicing()
     text_encoder.to(device=text_device, dtype=torch.float16)

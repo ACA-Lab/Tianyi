@@ -13,7 +13,7 @@ from huggingface_hub import snapshot_download
 from transformers import CLIPTextModel, CLIPTokenizer
 
 
-def load_pipeline():
+def load_pipeline(device="cuda", prepare=None):
     checkpoint = Path(
         snapshot_download(
             "YueMafighting/FollowYourPose_v1",
@@ -39,7 +39,8 @@ def load_pipeline():
             map_location="cpu",
         )
     )
-    unet.enable_xformers_memory_efficient_attention()
+    if prepare is None:
+        unet.enable_xformers_memory_efficient_attention()
     pipe = FollowYourPosePipeline(
         vae=AutoencoderKL.from_pretrained(base, subfolder="vae"),
         text_encoder=CLIPTextModel.from_pretrained(base, subfolder="text_encoder"),
@@ -48,10 +49,12 @@ def load_pipeline():
         scheduler=DDIMScheduler.from_pretrained(base, subfolder="scheduler"),
     )
     pipe.enable_vae_slicing()
-    return pipe.to("cuda")
+    if prepare is not None:
+        prepare(pipe)
+    return pipe.to(device)
 
 
-def main():
+def main(device="cuda", prepare=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-video", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
@@ -60,7 +63,7 @@ def main():
     args = parser.parse_args()
 
     set_seed(args.seed)
-    pipe = load_pipeline()
+    pipe = load_pipeline(device, prepare)
     result = pipe(
         args.prompt,
         skeleton_path=str(args.pose_video),
@@ -70,7 +73,7 @@ def main():
         width=512,
         num_inference_steps=50,
         guidance_scale=12.5,
-        generator=torch.Generator(device="cuda").manual_seed(args.seed),
+        generator=torch.Generator(device=device).manual_seed(args.seed),
     )
     save_videos_grid(result.videos, str(args.output.resolve()), fps=8)
 

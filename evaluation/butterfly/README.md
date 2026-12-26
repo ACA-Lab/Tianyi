@@ -3,7 +3,13 @@
 Generate 100 unconditional images on one accelerator, using seeds 42–141 in ascending order. The reference consists of the 70 test PNGs of *Heliconius erato* and *H. melpomene* from the Natural History Museum collection in the Imageomics release of the Hoyal Cuthill data. The dataset is distributed under CC0. [Frozen dataset](https://huggingface.co/datasets/imageomics/Curated_GoldStandard_Hoyal_Cuthill/tree/1494b74b658f2312cb342b0ff1f64eeb5ae8ac0c)
 
 ```bash
-python3 evaluation/butterfly/evaluate.py --model ffxxxx_butterflies_32
+python3 evaluation/clean_fid/evaluate.py --model ffxxxx_butterflies_32
+```
+
+On MLU590, use the same model name.
+
+```bash
+python3 evaluation/butterfly/evaluate_MLU590.py --model ffxxxx_butterflies_32
 ```
 
 On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)

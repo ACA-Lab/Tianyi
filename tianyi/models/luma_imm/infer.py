@@ -16,7 +16,7 @@ CONFIG = Path("/opt/tianyi/imm/configs/im256_generate_images.yaml")
 SAMPLER = "8_steps_cfg1.5_pushforward_uniform"
 
 
-def load_model():
+def load_model(*, device="cuda", load_checkpoint=pickle.load):
     checkpoint = hf_hub_download(
         "lumaai/imm",
         "imagenet256_s_a1.pkl",
@@ -43,11 +43,11 @@ def load_model():
         )
         .eval()
         .requires_grad_(False)
-        .cuda()
+        .to(device)
     )
     with Path(checkpoint).open("rb") as source:
         misc.copy_params_and_buffers(
-            pickle.load(source)["ema"], model, require_all=True
+            load_checkpoint(source)["ema"], model, require_all=True
         )
     encoder = dnnlib.util.construct_class_by_name(**config.encoder)
     return model, encoder, config.sampling[SAMPLER]
@@ -85,7 +85,7 @@ def generate(model, encoder, sampler, labels, seeds):
     return [Image.fromarray(image) for image in pixels]
 
 
-def main():
+def main(load=load_model, sample=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--class-id", type=int, required=True, choices=range(1000), metavar="0..999"
@@ -94,7 +94,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    (image,) = generate(*load_model(), [args.class_id], [args.seed])
+    (image,) = sample(*load(), [args.class_id], [args.seed])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
 

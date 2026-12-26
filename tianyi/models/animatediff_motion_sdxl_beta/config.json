@@ -27,6 +27,7 @@
     "pretrained_model_name_or_path": "Warvito/animatediff-motion-adapter-sdxl-v1-0-beta",
     "revision": "a5dd2689927c146ecfd51eb1b44ed307b07a4a95"
   },
+  "initialization_seed": 14803710710651871508,
   "placement": "model",
   "sampling": {
     "negative_prompt": "blurry, distorted, static",

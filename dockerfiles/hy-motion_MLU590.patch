@@ -1,0 +1,22 @@
+--- a/hymotion/utils/type_converter.py
++++ b/hymotion/utils/type_converter.py
+@@ -16,7 +16,4 @@
+     except StopIteration:
+         raise ValueError("The input module should contain parameters.")
+
+-    if next(module.parameters()).is_cuda:
+-        return torch.device(next(module.parameters()).get_device())
+-
+-    return torch.device("cpu")
++    return next(module.parameters()).device
+--- a/hymotion/pipeline/motion_diffusion.py
++++ b/hymotion/pipeline/motion_diffusion.py
+@@ -284,7 +284,7 @@
+             print(f"{self.__class__.__name__} vertices shape: {vertices.shape}, k3d shape: {k3d.shape}")
+             # align with the ground
+             min_y = vertices[..., 1].amin(dim=(1, 2), keepdim=True)  # (B, 1, 1)
+-            print(f"{self.__class__.__name__} min_y: {min_y}")
++            print(f"{self.__class__.__name__} min_y: {min_y.detach().cpu()}")
+             k3d = k3d.clone()
+             k3d[..., 1] -= min_y  # (B, L, J) - (B, 1, 1)
+             transl_smooth = transl_smooth.clone()

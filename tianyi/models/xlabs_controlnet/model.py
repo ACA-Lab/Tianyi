@@ -36,7 +36,7 @@ class TextEncoder(nn.Module):
         )[self.output_key]
 
 
-def load_base():
+def load_base(*, device="cuda"):
     torch.set_num_threads(4)
     base = json.loads(Path(__file__).with_name("base.json").read_text())
     text = download_files(**base["text"])
@@ -52,18 +52,18 @@ def load_base():
         CLIPTextModel.from_pretrained(text / "text_encoder", **options),
         77,
         "pooler_output",
-    ).to("cuda")
+    ).to(device)
     t5 = TextEncoder(
         T5Tokenizer.from_pretrained(text / "tokenizer_2", local_files_only=True),
         T5EncoderModel.from_pretrained(text / "text_encoder_2", **options),
         512,
         "last_hidden_state",
-    ).to("cuda")
-    return XFluxPipeline("flux-dev", "cuda", offload=True, clip=clip, t5=t5)
+    ).to(device)
+    return XFluxPipeline("flux-dev", device, offload=True, clip=clip, t5=t5)
 
 
-def load_pipeline(config, *, annotator=None):
-    pipe = load_base()
+def load_pipeline(config, *, annotator=None, device="cuda"):
+    pipe = load_base(device=device)
     detector = annotator(config) if annotator else None
     pipe.set_controlnet(
         config["condition"],

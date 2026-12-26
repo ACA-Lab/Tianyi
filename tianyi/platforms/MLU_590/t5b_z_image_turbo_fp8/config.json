@@ -1,0 +1,17 @@
+{
+  "fp8": {
+    "repo_id": "T5B/Z-Image-Turbo-FP8",
+    "revision": "e523072dbf1bcc797fcd1908d331a4905e278ab8",
+    "filename": "z-image-turbo-fp8-e4m3fn.safetensors"
+  },
+  "fp8_sha256": "0825d3cd7588ef1ccc5bd60c427005e407a1e2316beb00f9d58dcae1e9492462",
+  "bf16_sha256": "36057c01d5f036aac1563422236ed422d4787dfba0fb95c518d9a4c53450c42e",
+  "geneval_device": "cpu",
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}

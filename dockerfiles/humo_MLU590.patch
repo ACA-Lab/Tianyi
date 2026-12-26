@@ -1,0 +1,139 @@
+--- a/humo/common/distributed/basic.py
++++ b/humo/common/distributed/basic.py
+@@ -52 +52 @@
+-    return torch.device("cuda", get_local_rank())
++    return torch.device("mlu", get_local_rank())
+@@ -67,4 +67,5 @@
+-    torch.backends.cuda.matmul.allow_tf32 = True
+-    torch.backends.cudnn.allow_tf32 = True
+-    torch.backends.cudnn.benchmark = cudnn_benchmark
+-    torch.cuda.set_device(get_local_rank())
++    torch.mlu.set_device(get_local_rank())
++    torch.set_float32_matmul_precision("high")
++    torch.backends.mlu.matmul.allow_tf32 = True
++    torch.backends.mlu.custom.allow_tf32 = True
++    torch.backends.cnnl.allow_tf32 = True
+@@ -72 +73 @@
+-        backend="nccl",
++        backend="cncl",
+@@ -105 +106 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/humo/models/wan_modules/t5.py
++++ b/humo/models/wan_modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device="cpu",
+--- a/humo/models/wan_modules/vae.py
++++ b/humo/models/wan_modules/vae.py
+@@ -5 +5 @@
+-import torch.cuda.amp as amp
++import torch.amp as amp
+@@ -653 +653 @@
+-        with amp.autocast(dtype=self.dtype):
++        with amp.autocast("mlu", dtype=self.dtype):
+@@ -661 +661 @@
+-        with amp.autocast(dtype=self.dtype):
++        with amp.autocast("mlu", dtype=self.dtype):
+--- a/humo/models/utils/utils.py
++++ b/humo/models/utils/utils.py
+@@ -12 +11,0 @@
+-from moviepy.editor import AudioFileClip, VideoClip
+@@ -31,0 +31 @@
++    from moviepy.editor import AudioFileClip, VideoClip
+--- a/humo/models/wan_modules/model_humo.py
++++ b/humo/models/wan_modules/model_humo.py
+@@ -7 +7 @@
+-import torch.cuda.amp as amp
++import torch.amp as amp
+@@ -9 +9 @@
+-from humo.models.wan_modules.attention import flash_attention
++from tianyi.platforms.MLU_590.humo_1_7b.ops import attention as flash_attention
+@@ -18 +18,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.to("cpu", torch.float64)
+@@ -24,4 +25,4 @@
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.to(device)
++
++
++@amp.autocast("mlu", enabled=False)
+@@ -38 +39 @@
+-@amp.autocast(enabled=False)
++@amp.autocast("mlu", enabled=False)
+@@ -51,2 +52 @@
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        real, imag = x[i, :seq_len].float().reshape(seq_len, n, -1, 2).unbind(-1)
+@@ -61,2 +61,3 @@
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
++        cos, sin = freqs_i.real.float(), freqs_i.imag.float()
++        x_i = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1).flatten(2)
++        x_i = torch.cat([x_i, x[i, seq_len:].float()])
+@@ -396 +397 @@
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -404 +405 @@
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -415 +416 @@
+-            with amp.autocast(dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -448 +449 @@
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -663 +664 @@
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+--- a/humo/models/utils/fm_solvers_unipc.py
++++ b/humo/models/utils/fm_solvers_unipc.py
+@@ -8,0 +9 @@
++from tianyi.platforms.MLU_590.humo_1_7b.ops import solve_2x2
+@@ -607 +608 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = solve_2x2(R, b).to(device).to(x.dtype)
+--- a/humo/generate_1_7B.py
++++ b/humo/generate_1_7B.py
+@@ -20 +20 @@
+-import mediapy
++from tianyi.platforms.MLU_590.a100_noise import normal_noise
+@@ -58 +58 @@
+-import torch.cuda.amp as amp
++import torch.amp as amp
+@@ -555,0 +556,5 @@
++        # Keep the native draw above to advance UniPC's generator.
++        values, _ = normal_noise(seed, noise[0].numel())
++        values += 0.0  # Match the CUDA draw's positive zero.
++        noise[0].copy_(torch.from_numpy(values).reshape_as(noise[0]))
++
+@@ -564 +569 @@
+-        with amp.autocast(dtype=torch.bfloat16), torch.no_grad(), no_sync():
++        with amp.autocast("mlu", dtype=torch.bfloat16), torch.no_grad(), no_sync():
+@@ -583 +588 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -605 +610 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -612 +617 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -622 +627 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -624 +629 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -664 +669 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -678 +683 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -700,0 +706 @@
++                import mediapy

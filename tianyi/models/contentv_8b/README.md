@@ -7,7 +7,8 @@ bash tianyi/models/contentv_8b/run.sh \
     --prompt "A red kite glides above a beach" --seed 42 --output outputs/contentv_8b/kite.mp4
 ```
 
-The archived [VBench T2V](../../../evaluation/vbench_t2v/README.md) run scored **0.720992** across 16 dimensions on 15 prompts.
+The runner uses ContentV’s original Diffusers video exporter at 24 fps.
+The [VBench T2V](../../../evaluation/vbench_t2v/README.md) run scored **0.733975** across 16 dimensions on 15 prompts.
 
 ```bash
 python3 evaluation/vbench_t2v/evaluate.py --model contentv_8b

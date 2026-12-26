@@ -42,14 +42,14 @@ def score(predictions):
     }
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description="Score the STS-B 100-pair subset")
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     with urlopen(URL) as response, ZipFile(BytesIO(response.read())) as archive:
         pairs = select_pairs(archive.read("STS-B/dev.tsv"))
-    encode = import_module(f"tianyi.models.{args.model}.infer").load_encoder()
+    encode = import_module(f"{model_package}.{args.model}.infer").load_encoder()
     predictions = []
     for pair in pairs:
         a, b = encode([pair["sentence1"], pair["sentence2"]])

@@ -1,0 +1,29 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1393,0 +1394,2 @@
++    elif is_device_type(device, "mlu"):
++        return torch.mlu.current_stream(device)
+@@ -1516 +1518,2 @@
+-    elif is_device_xpu(device):
++    elif is_device_xpu(device) or is_device_type(device, "mlu"):
++        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+@@ -1519,2 +1522,2 @@
+-            s1 = torch.xpu.Stream(device=device, priority=0)
+-            s1.as_context = torch.xpu.stream
++            s1 = accelerator.Stream(device=device, priority=0)
++            s1.as_context = accelerator.stream
+@@ -1975,0 +1979,3 @@
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+@@ -1977,5 +1982,0 @@
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+-
+--- a/comfy/ldm/lightricks/latent_upsampler.py
++++ b/comfy/ldm/lightricks/latent_upsampler.py
+@@ -74 +74 @@
+-            weight = self.kernel.expand(C, 1, 5, 5)  # depthwise
++            weight = self.kernel.to(device=x2d.device, dtype=x2d.dtype).expand(C, 1, 5, 5)  # depthwise

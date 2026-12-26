@@ -1,0 +1,28 @@
+--- a/diffusers/guiders/adaptive_projected_guidance.py
++++ b/diffusers/guiders/adaptive_projected_guidance.py
+@@ -239 +239,3 @@
+-    if diff.device.type in {"mps", "npu"}:
++    if diff.device.type == "mlu":
++        v0, v1 = diff.float(), pred_cond.float()
++    elif diff.device.type in {"mps", "npu"}:
+--- a/diffusers/models/embeddings.py
++++ b/diffusers/models/embeddings.py
+@@ -1164,3 +1164,10 @@
+-    freqs = (
+-        1.0 / (theta ** (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)) / linear_factor
+-    )  # [D/2]
++    if pos.device.type == "mlu":
++        # A Python base promotes the power to FP64 on MLU.
++        exponent = torch.arange(0, dim, 2, dtype=torch.float32, device=pos.device) / dim
++        base = torch.tensor(theta, dtype=torch.float32, device=pos.device)
++        linear = torch.tensor(linear_factor, dtype=torch.float32, device=pos.device)
++        freqs = torch.reciprocal(torch.pow(base, exponent)) / linear
++    else:
++        freqs = (
++            1.0 / (theta ** (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)) / linear_factor
++        )  # [D/2]
+--- a/diffusers/models/transformers/transformer_motif_video.py
++++ b/diffusers/models/transformers/transformer_motif_video.py
+@@ -487 +487 @@
+-        freqs_dtype = maybe_adjust_dtype_for_device(torch.float64, hidden_states.device)
++        freqs_dtype = torch.float32 if hidden_states.device.type == "mlu" else maybe_adjust_dtype_for_device(torch.float64, hidden_states.device)

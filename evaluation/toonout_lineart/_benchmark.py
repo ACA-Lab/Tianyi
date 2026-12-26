@@ -42,18 +42,16 @@ def sources(output):
                     yield item, source
 
 
-def main():
-    mode, _model = sys.argv[1:]
+def run(mode, *, device="cuda:0", min_output_std=None):
     checkpoint = hf_hub_download(REPOSITORY, "netG.pth", revision=REVISION)
-    detector = LineartAnimeDetector.from_pretrained(Path(checkpoint).parent).to(
-        "cuda:0"
-    )
+    detector = LineartAnimeDetector.from_pretrained(Path(checkpoint).parent).to(device)
     protocol = ConditionImage(LineMaps(detector))
     if mode == "prepare":
         write_requests(OUTPUT, protocol, sources(OUTPUT))
     else:
-        score(OUTPUT, protocol)
+        score(OUTPUT, protocol, min_output_std=min_output_std)
 
 
 if __name__ == "__main__":
-    main()
+    mode, _model = sys.argv[1:]
+    run(mode)

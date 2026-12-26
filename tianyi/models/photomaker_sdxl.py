@@ -11,7 +11,7 @@ from photomaker import PhotoMakerStableDiffusionXLPipeline
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(adapter, version):
+def load_pipeline(adapter, version, *, device=None):
     source = json.loads(Path(__file__).with_suffix(".json").read_text())
     base = download_files(**source)
     weights = Path(hf_hub_download(**adapter))
@@ -27,6 +27,7 @@ def load_pipeline(adapter, version):
     )
     pipe.fuse_lora()
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
-    pipe.id_encoder.to("cuda", dtype=torch.float16)
+    options = {} if device is None else {"device": device}
+    pipe.enable_model_cpu_offload(**options)
+    pipe.id_encoder.to(device or "cuda", dtype=torch.float16)
     return pipe

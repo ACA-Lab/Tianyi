@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import imageio_ffmpeg
 
 
-def encode_frames(files, output, *, fps=8, crf=None, ffmpeg=None):
+def encode_frames(files, output, *, fps=8, crf=None, ffmpeg=None, preset=None):
     with TemporaryDirectory() as folder:
         frames = Path(folder)
         for index, source in enumerate(files):
@@ -25,6 +25,7 @@ def encode_frames(files, output, *, fps=8, crf=None, ffmpeg=None):
                 "-pix_fmt",
                 "yuv420p",
                 *(("-crf", str(crf)) if crf is not None else ()),
+                *(("-preset", preset) if preset is not None else ()),
                 output,
             ],
             check=True,

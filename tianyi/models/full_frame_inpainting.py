@@ -7,7 +7,7 @@ from diffusers import StableDiffusionInpaintPipeline
 from PIL import Image
 
 
-def load_sd_inpaint_fp16(config):
+def load_sd_inpaint_fp16(config, *, device="cuda:0"):
     return StableDiffusionInpaintPipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
@@ -15,7 +15,7 @@ def load_sd_inpaint_fp16(config):
         torch_dtype=torch.float16,
         use_safetensors=True,
         **config.get("loader_options", {}),
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()

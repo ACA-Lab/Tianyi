@@ -8,7 +8,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     components = {}
     if "vae" in config:
         directory = snapshot_download(
@@ -22,4 +22,4 @@ def load_pipeline(config):
     scheduler = config["scheduler"]
     cls = getattr(diffusers, scheduler["class"])
     pipe.scheduler = cls.from_config(pipe.scheduler.config, **scheduler["settings"])
-    return pipe.to("cuda:0")
+    return pipe.to(device)

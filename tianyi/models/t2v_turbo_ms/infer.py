@@ -1,6 +1,8 @@
 """Generate four-step clips with the native T2V-Turbo ModelScope sampler."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import torch
@@ -22,7 +24,7 @@ from tianyi.models.video_diffusion import read_requests
 MODEL = Path(__file__).resolve().parent
 
 
-def load_pipeline(base, adapter):
+def load_pipeline(base, adapter, device="cuda"):
     dtype = torch.float16
     tokenizer = CLIPTokenizer.from_pretrained(base, subfolder="tokenizer")
     text_encoder = CLIPTextModel.from_pretrained(
@@ -58,7 +60,7 @@ def load_pipeline(base, adapter):
         tokenizer=tokenizer,
         scheduler=T2VTurboScheduler(),
     )
-    return pipeline.to("cuda", torch_dtype=dtype)
+    return pipeline.to(device, torch_dtype=dtype)
 
 
 @torch.inference_mode()
@@ -72,14 +74,31 @@ def generate(pipeline, request, sampling, fps):
     export_to_video([Image.fromarray(frame) for frame in pixels], str(output), fps=fps)
 
 
-def main():
+def main(*, device="cuda", module="tianyi.models.t2v_turbo_ms.infer"):
     requests = read_requests(__doc__)
+    if len(requests) > 1:
+        # The author CLI initializes the time projection once per clip.
+        for row in requests:
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    module,
+                    "--prompt",
+                    row["prompt"],
+                    "--seed",
+                    str(row["seed"]),
+                    "--output",
+                    str(row["output"]),
+                ],
+                check=True,
+            )
+        return
     config = json.loads((MODEL / "config.json").read_text())
     base = snapshot_download(**config["base"])
     adapter = hf_hub_download(**config["lora"])
-    pipeline = load_pipeline(base, adapter)
-    for request in requests:
-        generate(pipeline, request, config["sampling"], config["fps"])
+    pipeline = load_pipeline(base, adapter, device)
+    generate(pipeline, requests[0], config["sampling"], config["fps"])
 
 
 if __name__ == "__main__":

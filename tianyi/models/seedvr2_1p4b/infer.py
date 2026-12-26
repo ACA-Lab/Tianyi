@@ -9,13 +9,15 @@ from tempfile import TemporaryDirectory
 from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_output
 
 
-def upscale_images(requests):
+def upscale_images(requests, *, prepare=None):
     model_dir = Path(__file__).resolve().parent
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="seedvr2-") as temp:
         work = Path(temp)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
+        if prepare:
+            prepare(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
                 source = Path(request["image"])
@@ -26,7 +28,7 @@ def upscale_images(requests):
                 save_output(server, work, graph, request["output"], save_node="11")
 
 
-if __name__ == "__main__":
+def main(*, prepare=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image", type=Path)
@@ -40,4 +42,8 @@ if __name__ == "__main__":
         batch = [vars(args)]
     else:
         parser.error("--image requires --output")
-    upscale_images(batch)
+    upscale_images(batch, prepare=prepare)
+
+
+if __name__ == "__main__":
+    main()

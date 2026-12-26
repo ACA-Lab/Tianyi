@@ -1,0 +1,10 @@
+--- a/api.py
++++ b/api.py
+@@ -126 +126,6 @@
+-        autocast_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
++        if image.device.type == "mlu":
++            if not torch.mlu.is_bf16_supported():
++                raise RuntimeError("Depth Anything 3 requires BF16 on MLU")
++            autocast_dtype = torch.bfloat16
++        else:
++            autocast_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16

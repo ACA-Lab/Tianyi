@@ -1,0 +1,22 @@
+diff --git a/comfy/model_management.py b/comfy/model_management.py
+index 75c55f8..e0f6267 100644
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -2069,0 +2070,3 @@ def supports_fp64(device=None):
++    if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
++        return False
++
+diff --git a/comfy/text_encoders/llama.py b/comfy/text_encoders/llama.py
+index ba55fbf..43467e2 100644
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -0,0 +1,2 @@
++import os
++
+@@ -521 +523,5 @@ def precompute_freqs_cis(head_dim, position_ids, theta, rope_scale=None, rope_di
+-        inv_freq = 1.0 / (t ** (theta_numerator / head_dim))
++        exponent = theta_numerator / head_dim
++        base = t
++        if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
++            base = torch.full_like(exponent, t)
++        inv_freq = 1.0 / (base ** exponent)

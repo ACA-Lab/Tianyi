@@ -1,0 +1,81 @@
+--- a/fast_infer.py
++++ b/fast_infer.py
+@@ -9,0 +10,6 @@
++import torch_mlu
++import diffusers.utils.import_utils as imports
++
++from tianyi.platforms.MLU_590.precision import set_precision
++
++imports._xformers_available = False
+@@ -238 +244,2 @@
+-    dist.init_process_group(backend="nccl")
++    set_precision()
++    dist.init_process_group(backend="cncl")
+@@ -241,2 +248,2 @@
+-    local_rank = int(os.environ.get("LOCAL_RANK", rank % max(1, torch.cuda.device_count())))
+-    torch.cuda.set_device(local_rank)
++    local_rank = int(os.environ.get("LOCAL_RANK", rank % max(1, torch.mlu.device_count())))
++    torch.mlu.set_device(local_rank)
+@@ -296 +303 @@
+-    device = torch.device(f"cuda:{local_rank}")
++    device = torch.device(f"mlu:{local_rank}")
+@@ -370 +376,0 @@
+-        transformer.freqs = transformer.freqs.to(device=device)
+@@ -393 +399 @@
+-            print(f"[GPU {rank}] Warning: Acceleration LoRA not found at {acc_lora_path}")
++            raise FileNotFoundError(acc_lora_path)
+--- a/videox_fun/models/wan_transformer3d.py
++++ b/videox_fun/models/wan_transformer3d.py
+@@ -14 +14,3 @@
+-import torch.cuda.amp as amp
++from tianyi.platforms.MLU_590.wan_rotary import phase_rotation
++
++rotate = phase_rotation()
+@@ -44 +46 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -56 +58 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -135 +137 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("mlu", enabled=False)
+@@ -138 +140 @@
+-    n, c = x.size(2), x.size(3) // 2
++    c = x.size(3) // 2
+@@ -149,3 +150,0 @@
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
+-
+@@ -200,6 +199,3 @@
+-        # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
+-        # append to collection
+-        output.append(x_i)
+-    return torch.stack(output).to(x.dtype)
++        rotated = rotate(x[i:i + 1, :seq_len], freqs_i)
++        output.append(torch.cat([rotated[0], x[i, seq_len:]]))
++    return torch.stack(output)
+@@ -863,2 +858,0 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
+@@ -913 +907 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("mlu", dtype=torch.float32):
+@@ -924 +918 @@
+-                                            ft).unflatten(0, (bt, seq_len)).float())
++                                            ft.cpu()).unflatten(0, (bt, seq_len)).float().to(t.device))
+@@ -928 +922 @@
+-                    sinusoidal_embedding_1d(self.freq_dim, t).float())
++                    sinusoidal_embedding_1d(self.freq_dim, t.cpu()).float().to(t.device))
+--- a/videox_fun/pipeline/pipeline_wan.py
++++ b/videox_fun/pipeline/pipeline_wan.py
+@@ -708 +708 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast("mlu", dtype=weight_dtype), torch.mlu.device(device):
+--- a/videox_fun/utils/fm_solvers_unipc.py
++++ b/videox_fun/utils/fm_solvers_unipc.py
+@@ -607 +607 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)

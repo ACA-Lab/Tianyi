@@ -85,10 +85,10 @@ def classify(support_features, support_labels, query_features):
     return results
 
 
-def score_groups(model_name, directory, archive, support, groups, gpu):
+def score_groups(model_name, directory, archive, support, groups, device):
     torch.set_num_threads(4)
     infer = import_module(f"tianyi.models.{model_name}.infer")
-    processor, model = infer.load(directory, f"cuda:{gpu}")
+    processor, model = infer.load(directory, device)
     with ZipFile(archive) as z:
 
         def embeddings(records):
@@ -121,7 +121,7 @@ def score_groups(model_name, directory, archive, support, groups, gpu):
     return rows
 
 
-def main():
+def main(device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -144,15 +144,23 @@ def main():
         support, query = split_files(z.namelist())
     directory = import_module(f"tianyi.models.{args.model}.infer").checkpoint()
     groups = [query[start : start + 20] for start in range(0, len(query), 20)]
-    if args.devices == 1:
-        rows = score_groups(args.model, directory, archive, support, groups, 0)
+    if device is not None or args.devices == 1:
+        rows = score_groups(
+            args.model, directory, archive, support, groups, device or "cuda:0"
+        )
     else:
         with ProcessPoolExecutor(
             max_workers=5, mp_context=multiprocessing.get_context("spawn")
         ) as pool:
             jobs = [
                 pool.submit(
-                    score_groups, args.model, directory, archive, support, [group], gpu
+                    score_groups,
+                    args.model,
+                    directory,
+                    archive,
+                    support,
+                    [group],
+                    f"cuda:{gpu}",
                 )
                 for gpu, group in enumerate(groups)
             ]

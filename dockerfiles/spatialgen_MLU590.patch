@@ -1,0 +1,205 @@
+--- a/src/inference_sd.py
++++ b/src/inference_sd.py
+@@ -17,4 +17,5 @@
+ import accelerate
+ import torch
++import torch_mlu
+ import torchvision
+ import numpy as np
+@@ -40,5 +41,5 @@
+
+ from src.utils.traj_ops import interp_poses
+-from src.utils.torch3d_utils import torch3d_rasterize_points
++from tianyi.platforms.MLU_590.spatialgen_1_0.raster import torch3d_rasterize_points
+ from src.utils.depth_aligner import SmoothDepthAligner
+
+@@ -968,5 +968,5 @@
+         warpped_target_images = None
+
+-    with torch.autocast("cuda", weight_dtype):
++    with torch.autocast("mlu", weight_dtype):
+         pred_results = pipeline(
+             input_imgs=in_view_rgbs,
+@@ -1211,5 +1211,5 @@
+
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     infer_images = torch.cat(infer_images, dim=0).to(input_layout_semantics)
+     return infer_images * 2.0 - 1.0
+@@ -1235,5 +1235,5 @@
+     split="val",
+     num_tasks=2,
+-    device=torch.device("cuda"),
++    device=torch.device("mlu:0"),
+     exp_dir: str = "",
+     styled_prompt_idx: int = 0,
+@@ -1529,5 +1529,5 @@
+                 pcl.colors = o3d.utility.Vector3dVector(global_scene_sem_ply[:, 3:].cpu().numpy())
+                 o3d.io.write_point_cloud(ply_path, pcl)
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 gc.collect()
+                 break
+@@ -1551,5 +1551,5 @@
+             )
+
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     gc.collect()
+     return total_infer_results
+@@ -1605,5 +1605,5 @@
+         f"Room bbox: x: [{min_position_x}, {max_position_x}], y: [{min_position_y}, {max_position_y}], z: [{min_position_z}, {max_position_z}]"
+     )
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     gc.collect()
+
+@@ -1631,4 +1632,7 @@
+
+ def main():
++    from tianyi.platforms.MLU_590.spatialgen_1_0.runtime import configure
++
++    configure()
+     import multiprocessing
+
+@@ -1728,7 +1732,8 @@
+     # Enable TF32 for faster training on Ampere GPUs
+     if args.allow_tf32:
+-        torch.backends.cuda.matmul.allow_tf32 = True
+-
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++        torch.backends.mlu.matmul.allow_tf32 = True
++        torch.backends.cnnl.allow_tf32 = True
++
++    device = torch.device("mlu:0")
+     weight_dtype = torch.float16
+
+--- a/src/utils/pcl_ops.py
++++ b/src/utils/pcl_ops.py
+@@ -1079,5 +1079,5 @@
+     return rendered_imgs
+
+-from src.utils.torch3d_utils import torch3d_rasterize_points
++from tianyi.platforms.MLU_590.spatialgen_1_0.raster import torch3d_rasterize_points
+ def cross_viewpoint_rendering_pt3d(
+     input_rgbs: Float[Tensor, "B Ni 3 H W"],
+--- a/src/data/example_loader.py
++++ b/src/data/example_loader.py
+@@ -190,5 +190,5 @@
+
+         if self.use_layout_prior_from_p3d:
+-            self.cuda_device = torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
++            self.cuda_device = torch.device("mlu:0")
+             self.p3d_renderer = SDCMeshRenderer(
+                 cameras=None, image_size=(self.image_width, self.image_height), device=self.cuda_device
+--- a/src/models/pose_adapter.py
++++ b/src/models/pose_adapter.py
+@@ -27,5 +27,5 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config, FrozenDict
+ from diffusers.utils import deprecate
+-from diffusers.models.attention_processor import Attention, AttnProcessor2_0
++from diffusers.models.attention_processor import Attention, XFormersAttnProcessor
+ from src.utils.typing import *
+
+@@ -99,5 +99,5 @@
+                         cross_attention_dim=None,
+                         upcast_attention=False,
+-                        processor=AttnProcessor2_0(),
++                        processor=XFormersAttnProcessor(),
+                     ),
+                 FeedForward(dim, mlp_dim)
+--- a/diffusers_spatialgen/models/unets/unet_mv2d_condition.py
++++ b/diffusers_spatialgen/models/unets/unet_mv2d_condition.py
+@@ -1,8 +1,9 @@
++from __future__ import annotations
+ from typing import *
+ from typing import Optional
+ import copy
++from tianyi.platforms.MLU_590.spatialgen_1_0.runtime import convert_attention
+
+ from diffusers import __version__
+-from diffusers.models.attention_processor import AttentionProcessor
+ from diffusers.models.modeling_utils import (
+     _add_variant, _get_checkpoint_shard_files, _get_model_file,  # diffusers.utils
+@@ -1540,6 +1541,5 @@
+                         param_device = "cpu"
+                         state_dict = load_state_dict(model_file)
+-                        if hasattr(model, "_convert_deprecated_attention_blocks"):
+-                            model._convert_deprecated_attention_blocks(state_dict)
++                        convert_attention(model, state_dict)
+                         # move the params from meta device to cpu
+                         missing_keys = set(model.state_dict().keys()) - set(state_dict.keys())
+@@ -1635,17 +1635,16 @@
+                 if not from_scratch:
+                     state_dict = load_state_dict(model_file)
+-                    if hasattr(model, "_convert_deprecated_attention_blocks"):
+-                        model._convert_deprecated_attention_blocks(state_dict)
++                    convert_attention(model, state_dict)
+                     state_dict_original = copy.deepcopy(state_dict)
+
+-                    load_result = cls._load_pretrained_model(
++                    model, missing_keys, unexpected_keys, mismatched_keys, offload_index, error_msgs = cls._load_pretrained_model(
+                         model,
+                         state_dict,
+-                        model_file,
++                        [model_file],
+                         pretrained_model_name_or_path,
+                         loaded_keys=list(state_dict.keys()),
+                         ignore_mismatched_sizes=ignore_mismatched_sizes,
++                        low_cpu_mem_usage=False,
+                     )
+-                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = load_result[:5]
+
+                     loading_info = {
+--- a/diffusers_spatialgen/models/unets/unet_mvmm2d_condition.py
++++ b/diffusers_spatialgen/models/unets/unet_mvmm2d_condition.py
+@@ -1,9 +1,9 @@
+-USE_PEFT_BACKEND = False
++from __future__ import annotations
+ from typing import *
+ from typing import Optional
+ import copy
++from tianyi.platforms.MLU_590.spatialgen_1_0.runtime import convert_attention
+
+ from diffusers import __version__
+-from diffusers.models.attention_processor import AttentionProcessor
+ from diffusers.models.modeling_utils import (
+     _add_variant, _get_checkpoint_shard_files, _get_model_file,  # diffusers.utils
+@@ -14,4 +14,6 @@
+
+ from .unet_mvmm2d_blocks import get_down_mvmmblock, get_mid_mvmmblock, get_up_mvmmblock
++
++USE_PEFT_BACKEND = False
+
+
+@@ -1599,6 +1601,5 @@
+                         param_device = "cpu"
+                         state_dict = load_state_dict(model_file)
+-                        if hasattr(model, "_convert_deprecated_attention_blocks"):
+-                            model._convert_deprecated_attention_blocks(state_dict)
++                        convert_attention(model, state_dict)
+                         # move the params from meta device to cpu
+                         missing_keys = set(model.state_dict().keys()) - set(state_dict.keys())
+@@ -1694,17 +1695,16 @@
+                 if not from_scratch:
+                     state_dict = load_state_dict(model_file)
+-                    if hasattr(model, "_convert_deprecated_attention_blocks"):
+-                        model._convert_deprecated_attention_blocks(state_dict)
++                    convert_attention(model, state_dict)
+                     state_dict_original = copy.deepcopy(state_dict)
+
+-                    load_result = cls._load_pretrained_model(
++                    model, missing_keys, unexpected_keys, mismatched_keys, offload_index, error_msgs = cls._load_pretrained_model(
+                         model,
+                         state_dict,
+-                        model_file,
++                        [model_file],
+                         pretrained_model_name_or_path,
+                         loaded_keys=list(state_dict.keys()),
+                         ignore_mismatched_sizes=ignore_mismatched_sizes,
++                        low_cpu_mem_usage=False,
+                     )
+-                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = load_result[:5]
+
+                     loading_info = {

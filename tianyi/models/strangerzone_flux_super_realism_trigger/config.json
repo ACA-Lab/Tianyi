@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Flux-Super-Realism-LoRA",
+    "revision": "321693353a5c05fe013ad431578d97e866159515",
+    "filename": "super-realism.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 6,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  },
+  "prompt_prefix": "Super Realism, "
+}

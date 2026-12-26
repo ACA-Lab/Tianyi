@@ -77,6 +77,10 @@ def main(
         ],
         check=True,
     )
+    score(root, videos, manifest, edited, device, dino_repo, clip_cache)
+
+
+def score(root, videos, manifest, edited, device, dino_repo, clip_cache=None):
     metrics = root / "metrics.json"
     subprocess.run(
         [

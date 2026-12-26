@@ -1,0 +1,95 @@
+--- a/loger/models/pi3.py
++++ b/loger/models/pi3.py
+@@ -762 +762 @@
+-            with torch.autocast(device_type='cuda', enabled=False):
++            with torch.autocast(device_type='mlu', enabled=False):
+@@ -806 +806 @@
+-            with torch.autocast(device_type='cuda', enabled=False):
++            with torch.autocast(device_type='mlu', enabled=False):
+--- a/loger/models/ttt.py
++++ b/loger/models/ttt.py
+@@ -1,0 +2 @@
++from __future__ import annotations
+@@ -34 +34,0 @@
+-@torch.compile
+@@ -74 +73,0 @@
+-@torch.compile
+@@ -270 +269 @@
+-        with torch.autocast(device_type="cuda", enabled=False):
++        with torch.autocast(device_type="mlu", enabled=False):
+--- a/loger/models/layers/attention.py
++++ b/loger/models/layers/attention.py
+@@ -9,0 +10,2 @@
++from __future__ import annotations
++
+@@ -19 +20,0 @@
+-from torch.nn.attention import SDPBackend
+@@ -64,0 +66,5 @@
++    if str(device).startswith('mlu'):
++        # Same frame-causal predicate as the official BlockMask, materialized on MLU.
++        q_frame = torch.arange(M, device=device) // P
++        kv_frame = torch.arange(N, device=device) // P
++        return (q_frame[:, None] >= kv_frame[None, :])[None, None]
+@@ -159,6 +165 @@
+-        if q.dtype == torch.bfloat16:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(q, k, v)
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(q, k, v)
++        x = scaled_dot_product_attention(q, k, v)
+@@ -467 +468 @@
+-        if attn_mask is not None and FLEX_ATTENTION_AVAILABLE and not is_float_mask:
++        if attn_mask is not None and FLEX_ATTENTION_AVAILABLE and not is_float_mask and q.device.type == 'cuda':
+@@ -482,6 +483 @@
+-            if q.dtype == torch.bfloat16 and not is_float_mask:
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                    x = scaled_dot_product_attention(q, k_full, v_full)
+-            else:
+-                with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                    x = scaled_dot_product_attention(q, k_full, v_full, attn_mask=attn_mask)
++            x = scaled_dot_product_attention(q, k_full, v_full, attn_mask=attn_mask)
+@@ -512 +508 @@
+-        if attn_mask is not None and FLEX_ATTENTION_AVAILABLE and not is_float_mask:
++        if attn_mask is not None and FLEX_ATTENTION_AVAILABLE and not is_float_mask and q.device.type == 'cuda':
+@@ -528,8 +524 @@
+-            # Use standard scaled_dot_product_attention
+-            if q.dtype == torch.bfloat16 and not is_float_mask:
+-                with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                    x = scaled_dot_product_attention(q, k, v)
+-            else:
+-                # Fallback to MATH/EFFICIENT if using float mask or other dtypes
+-                with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                    x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
++            x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+@@ -589,6 +578 @@
+-        if q.dtype == torch.bfloat16 and attn_mask is None:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(q, k, v)
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
++        x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+@@ -629,10 +613,3 @@
+-        if q.dtype == torch.bfloat16:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(
+-                    q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
+-                )
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(
+-                    q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
+-                )
++        x = scaled_dot_product_attention(
++            q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
++        )
+@@ -644 +621 @@
+-        return x
+\ No newline at end of file
++        return x
+--- a/loger/models/layers/camera_head.py
++++ b/loger/models/layers/camera_head.py
+@@ -63 +63 @@
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type='mlu', enabled=False):

@@ -5,13 +5,15 @@ from pathlib import Path
 import torch
 from diffusers import FluxTransformer2DModel
 from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub.constants import HF_HUB_OFFLINE
 from PIL import Image
 from src.pipeline_flux_fill_with_cfg import FluxFillCFGPipeline
 
 
-def load_pipeline(config):
+def load_pipeline(config, device=None):
     base = snapshot_download(
         **config["base"],
+        local_files_only=HF_HUB_OFFLINE,
         allow_patterns=[
             "model_index.json",
             "scheduler/*",
@@ -24,7 +26,7 @@ def load_pipeline(config):
     checkpoint = config["transformer"]
     if "filename" in checkpoint:
         # The FP8 release is a single transformer saved in the original FLUX layout.
-        weight = hf_hub_download(**checkpoint)
+        weight = hf_hub_download(**checkpoint, local_files_only=HF_HUB_OFFLINE)
         transformer = FluxTransformer2DModel.from_single_file(
             weight,
             config=base,
@@ -38,11 +40,12 @@ def load_pipeline(config):
             revision=checkpoint["revision"],
             subfolder=checkpoint["subfolder"],
             torch_dtype=torch.bfloat16,
+            local_files_only=HF_HUB_OFFLINE,
         )
     pipe = FluxFillCFGPipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

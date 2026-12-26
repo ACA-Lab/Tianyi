@@ -1,0 +1,133 @@
+--- a/src/model.py
++++ b/src/model.py
+@@ -18,2 +18,2 @@
+-    noise_scheduler_1step.set_timesteps(1, device="cuda")
+-    noise_scheduler_1step.alphas_cumprod = noise_scheduler_1step.alphas_cumprod.cuda()
++    noise_scheduler_1step.set_timesteps(1, device="mlu")
++    noise_scheduler_1step.alphas_cumprod = noise_scheduler_1step.alphas_cumprod.to("mlu")
+@@ -83 +83 @@
+-        self.text_encoder = CLIPTextModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="text_encoder").cuda()
++        self.text_encoder = CLIPTextModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="text_encoder").to("mlu")
+@@ -92,4 +92,4 @@
+-        vae.decoder.skip_conv_1 = torch.nn.Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_2 = torch.nn.Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_3 = torch.nn.Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_4 = torch.nn.Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
++        vae.decoder.skip_conv_1 = torch.nn.Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("mlu")
++        vae.decoder.skip_conv_2 = torch.nn.Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("mlu")
++        vae.decoder.skip_conv_3 = torch.nn.Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("mlu")
++        vae.decoder.skip_conv_4 = torch.nn.Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False).to("mlu")
+@@ -122 +122 @@
+-                unet.to("cuda")
++                unet.to("mlu")
+@@ -127 +127 @@
+-                unet.to("cuda")
++                unet.to("mlu")
+@@ -158 +158 @@
+-            unet.to("cuda")
++            unet.to("mlu")
+@@ -162,2 +162,2 @@
+-        vae.to("cuda")
+-        self.geo_modules.cuda()
++        vae.to("mlu")
++        self.geo_modules.to("mlu")
+@@ -167 +167 @@
+-        self.timesteps = torch.tensor([timestep], device="cuda").long()
++        self.timesteps = torch.tensor([timestep], device="mlu").long()
+@@ -247 +247 @@
+-                                            padding="max_length", truncation=True, return_tensors="pt").input_ids.cuda()
++                                            padding="max_length", truncation=True, return_tensors="pt").input_ids.to("mlu")
+@@ -291 +291 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="mlu", enabled=False):
+@@ -391,2 +391,2 @@
+-        target_tensor = T(target_image).cuda()
+-        reference_tensor = T(reference_image).cuda()
++        target_tensor = T(target_image).to("mlu")
++        reference_tensor = T(reference_image).to("mlu")
+@@ -396 +396 @@
+-        reference_depth_tensor = torch.from_numpy(reference_depth).float().cuda()
++        reference_depth_tensor = torch.from_numpy(reference_depth).float().to("mlu")
+@@ -413 +413 @@
+-        K_tensor = torch.from_numpy(K).float().cuda()
++        K_tensor = torch.from_numpy(K).float().to("mlu")
+@@ -421,2 +421,2 @@
+-        reference_pose_tensor = torch.from_numpy(reference_pose).float().cuda().unsqueeze(0)
+-        target_pose_tensor = torch.from_numpy(target_pose).float().cuda().unsqueeze(0)
++        reference_pose_tensor = torch.from_numpy(reference_pose).float().to("mlu").unsqueeze(0)
++        target_pose_tensor = torch.from_numpy(target_pose).float().to("mlu").unsqueeze(0)
+@@ -432 +432 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -437 +437 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+--- a/src/geometry_utils.py
++++ b/src/geometry_utils.py
+@@ -5 +5 @@
+-from softsplat import softsplat
++from tianyi.platforms.MLU_590.geoquery.softsplat import softsplat
+@@ -103 +103 @@
+-    y, x = torch.meshgrid(torch.arange(H), torch.arange(W), indexing='ij')
++    y, x = torch.meshgrid(torch.arange(H, device=device), torch.arange(W, device=device), indexing='ij')
+--- a/src/geometry_guided_attention.py
++++ b/src/geometry_guided_attention.py
+@@ -80 +80 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="mlu", enabled=False):
+@@ -117 +117 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="mlu", enabled=False):
+--- a/examples_geoquery/gsplat/train_geoquery_gsplat.py
++++ b/examples_geoquery/gsplat/train_geoquery_gsplat.py
+@@ -33 +33 @@
+-from fused_ssim import fused_ssim
++from tianyi.platforms.MLU_590.geoquery.raster import fused_ssim, rasterization
+@@ -44,2 +44 @@
+-from gsplat.distributed import cli
+-from gsplat.rendering import rasterization
++import torch_mlu
+@@ -229 +228 @@
+-    device: str = "cuda",
++    device: str = "mlu",
+@@ -314 +313 @@
+-        self.device = f"cuda:{local_rank}"
++        self.device = f"mlu:{local_rank}"
+@@ -492 +491 @@
+-        self.geoquery.to("cuda")
++        self.geoquery.to("mlu")
+@@ -611 +610 @@
+-        torch.cuda.reset_peak_memory_stats()
++        torch.mlu.reset_peak_memory_stats()
+@@ -760 +759 @@
+-                mem = torch.cuda.max_memory_allocated() / 1024**3
++                mem = torch.mlu.max_memory_allocated() / 1024**3
+@@ -778 +777 @@
+-                mem = torch.cuda.max_memory_allocated() / 1024**3
++                mem = torch.mlu.max_memory_allocated() / 1024**3
+@@ -897 +896 @@
+-            peak_gpu_gb = torch.cuda.max_memory_allocated() / 1024**3
++            peak_gpu_gb = torch.mlu.max_memory_allocated() / 1024**3
+@@ -954,2 +953 @@
+-                print(f"Warning: No reference depth for view {ref_image_id}, using original")
+-                output_image = novel_image
++                raise RuntimeError("missing geometry")
+@@ -1025 +1023 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -1038 +1036 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -1289 +1287 @@
+-    cli(main, cfg, verbose=True)
++    main(0, 0, 1, cfg)
+--- a/gsplat/strategy/default.py
++++ b/gsplat/strategy/default.py
+@@ -193 +193 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/pycolmap/scene_manager.py
++++ b/pycolmap/scene_manager.py
+@@ -22 +22 @@
+-    INVALID_POINT3D = np.uint64(-1)
++    INVALID_POINT3D = np.uint64(np.iinfo(np.uint64).max)

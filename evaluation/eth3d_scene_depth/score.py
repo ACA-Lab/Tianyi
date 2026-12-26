@@ -57,25 +57,18 @@ def crop_depth(target, longest_side, patch_size):
     return resized[top : top + height, left : left + width]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
+def run(inference, output_dir, *, crop=None):
     torch.set_num_threads(4)
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    inference = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
-    crop = config.get("eth3d_depth_crop")
     model = inference.load_model()
     results = []
-    with (args.output_dir / "views.jsonl").open("w") as log:
-        for scene, views in scenes(args.output_dir / "inputs"):
+    with (output_dir / "views.jsonl").open("w") as log:
+        for scene, views in scenes(output_dir / "inputs"):
             paths, targets = zip(*views, strict=True)
             arrays = inference.infer_scene(model, paths)
-            np.savez_compressed(args.output_dir / f"{scene}.npz", **arrays)
+            np.savez_compressed(output_dir / f"{scene}.npz", **arrays)
             if crop:
                 targets = [crop_depth(target, **crop) for target in targets]
             scores = scene_scores(inference.depth_maps(arrays), targets)
@@ -88,8 +81,18 @@ def main():
         key: float(np.mean([r[key] for r in results]))
         for key in ("absrel", "absrel_unscaled", "delta1")
     }
-    (args.output_dir / "metrics.json").write_text(json.dumps(means, indent=2) + "\n")
+    (output_dir / "metrics.json").write_text(json.dumps(means, indent=2) + "\n")
     print(json.dumps(means))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    inference = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    run(inference, args.output_dir, crop=config.get("eth3d_depth_crop"))
 
 
 if __name__ == "__main__":

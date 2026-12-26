@@ -1,0 +1,13 @@
+{
+  "vbench_decoded_frames": 25,
+  "vbench_background_frame_batch": "all",
+  "vbench_metric": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_576x320_8step",
+  "vbench_cpu_dimensions": [
+    "subject_consistency",
+    "object_class",
+    "multiple_objects",
+    "color",
+    "spatial_relationship",
+    "motion_smoothness"
+  ]
+}

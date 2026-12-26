@@ -8,7 +8,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 from evaluation.davis_video_vae.data import validation_archive
-from evaluation.one_to_all_davis.evaluate import SAMPLES
+from evaluation.one_to_all_davis.evaluate_MLU590 import SAMPLES
 from tianyi.models.one_to_all import pose_workdir
 
 OUTPUT = Path("/outputs")

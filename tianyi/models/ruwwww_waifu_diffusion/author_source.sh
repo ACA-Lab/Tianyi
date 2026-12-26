@@ -16,4 +16,5 @@ architecture = "".join(cells[3]["source"])
 sampler = "".join(cells[10]["source"]).split("\nengine = ", 1)[0]
 (work / "waifu_jit.py").write_text(f"{architecture}\n\nfrom skimage import color\n{sampler}")
 PY
-PYTHONPATH="$work" python -m tianyi.models.ruwwww_waifu_diffusion.infer "$@"
+module=${TIANYI_INFER_MODULE:-tianyi.models.ruwwww_waifu_diffusion.infer}
+PYTHONPATH="$work${PYTHONPATH:+:$PYTHONPATH}" python -m "$module" "$@"

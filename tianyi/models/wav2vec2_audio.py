@@ -5,10 +5,10 @@ import subprocess
 import numpy as np
 
 
-def read_audio(path):
+def read_audio(path, ffmpeg="/usr/bin/ffmpeg"):
     pcm = subprocess.check_output(
         [
-            "/usr/bin/ffmpeg",
+            ffmpeg,
             "-nostdin",
             "-v",
             "error",

@@ -9,7 +9,6 @@ from diffusers import (
     StableCascadePriorPipeline,
     StableCascadeUNet,
 )
-from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel
 from huggingface_hub import snapshot_download
 from transformers import CLIPTextModelWithProjection, CLIPTokenizerFast
 
@@ -17,9 +16,10 @@ from tianyi.models.text_to_image import run_cli
 
 
 class StableCascade:
-    def __init__(self, prior, decoder):
+    def __init__(self, prior, decoder, device_type):
         self.prior = prior
         self.decoder = decoder
+        self.device_type = device_type
 
     def __call__(
         self,
@@ -32,7 +32,7 @@ class StableCascade:
         **prior_sampling,
     ):
         # Both stages draw from PyTorch's default streams in the released workflow.
-        with torch.random.fork_rng(devices=[0]):
+        with torch.random.fork_rng(devices=[0], device_type=self.device_type):
             torch.manual_seed(generator.initial_seed())
             embeddings = self.prior(
                 prompt=prompt, negative_prompt=negative_prompt, **prior_sampling
@@ -47,7 +47,12 @@ class StableCascade:
             )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
+    try:
+        from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel
+    except ModuleNotFoundError:
+        from diffusers.pipelines.wuerstchen import PaellaVQModel
+
     prior_snapshot = snapshot_download(**config["prior"])
     decoder_snapshot = snapshot_download(**config["decoder"])
     prior = StableCascadePriorPipeline.from_pretrained(
@@ -81,9 +86,11 @@ def load_pipeline(config):
             "latent_dim_scale"
         ],
     )
-    prior.enable_model_cpu_offload()
-    decoder.enable_model_cpu_offload()
-    return StableCascade(prior, decoder)
+    offload = {} if device is None else {"device": device}
+    prior.enable_model_cpu_offload(**offload)
+    decoder.enable_model_cpu_offload(**offload)
+    device_type = "cuda" if device is None else torch.device(device).type
+    return StableCascade(prior, decoder, device_type)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,11 @@
 {
   "workflow": "https://raw.githubusercontent.com/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/2.3/LTX-2.3_ICLoRA_Ingredients_Single_Stage_Distilled.json",
   "reference": "https://media.githubusercontent.com/media/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/assets/ingredients_input.jpg",
+  "reference_sha256": "6666a36c4acf4ac1b1f0e85df38551ab51616593b4b93d08502f08223d18f307",
   "prompt_node": 2483,
   "seed": 1107,
+  "fps": 24,
+  "size": [960, 544],
   "frames": [
     0,
     10,

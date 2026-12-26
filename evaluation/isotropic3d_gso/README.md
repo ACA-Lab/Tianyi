@@ -22,3 +22,11 @@ The run uses seed 42 and mixed FP16 precision. Guidance changes over the first
 80 steps and ambient-only lighting lasts 500 steps. The CPU scorer reads every
 17th frame from 0 through 119 and writes `outputs/isotropic3d_gso_muxic500/metrics.json`.
 Use `--score-only` to score an existing `generated/turntable.mp4` under `--output-dir`.
+
+## MLU590
+
+[Build the MLU590 image](../../dockerfiles/README.md#mlu590-images) and run the [model example](../../tianyi/platforms/MLU_590/isotropic3d/README.md) from the repository root.
+
+```bash
+python3 evaluation/isotropic3d_gso/evaluate_MLU590.py --model isotropic3d
+```

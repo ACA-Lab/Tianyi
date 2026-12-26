@@ -1,0 +1,452 @@
+--- a/hymm_sp/diffusion/pipelines/pipeline_hunyuan_video_game.py
++++ b/hymm_sp/diffusion/pipelines/pipeline_hunyuan_video_game.py
+@@ -530,5 +530,5 @@
+         t = torch.tensor([0.999]).to(device=device)
+         latents = x0 * t + x1 * (1 - t)
+-        latents = torch.randn_like(x1)
++        latents = self.noise.draw(x1)
+         # print("!!!randn_like", latents.shape)
+         latents = latents.to(dtype=dtype)
+@@ -803,5 +803,5 @@
+
+         # device = self._execution_device
+-        device = torch.device("cuda")
++        device = torch.device("mlu")
+
+         # 3. Encode input prompt
+@@ -950,5 +950,5 @@
+         end_scale = 1.0
+         step_scale = (start_scale - end_scale) / (self._num_timesteps - 1 + 1e-3)
+-        if cpu_offload: torch.cuda.empty_cache()
++        if cpu_offload: torch.mlu.empty_cache()
+         with self.progress_bar(total=num_inference_steps) as progress_bar:
+             for i, t in enumerate(timesteps):
+@@ -977,5 +977,5 @@
+
+                 # predict the noise residual
+-                with torch.autocast(device_type="cuda", dtype=target_dtype, enabled=autocast_enabled):
++                with torch.autocast(device_type="mlu", dtype=target_dtype, enabled=autocast_enabled):
+                     is_cache = False
+                     if use_deepcache and num_inference_steps==50:
+@@ -1001,5 +1001,5 @@
+                                                              is_cache=is_cache,
+                                                              cam_latents=cam_latents_[:1])['x']
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+                         noise_pred_text = self.transformer(latent_model_input[1:],
+                                                            t_expand[1:],
+@@ -1014,5 +1014,5 @@
+                                                            cam_latents=cam_latents_[1:])['x']
+                         noise_pred = torch.cat([noise_pred_uncond, noise_pred_text], dim=0)
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+                     else:
+                         noise_pred = self.transformer(             # For an input image (1, 256, 256)
+@@ -1084,5 +1084,5 @@
+                         callback(step_idx, t, latents)
+
+-        if cpu_offload: torch.cuda.empty_cache()
++        if cpu_offload: torch.mlu.empty_cache()
+         # if mask_latents is not None:
+         #     latents = mask_latents * latents + (1 - mask_latents) * original_latents
+@@ -1109,10 +1109,10 @@
+             latent_decode = latent_decode / self.vae.config.scaling_factor
+
+-            with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled):
++            with torch.autocast(device_type="mlu", dtype=vae_dtype, enabled=vae_autocast_enabled):
+                 if enable_tiling:
+                     self.vae.enable_tiling()
+                     if cpu_offload:
+-                        self.vae.post_quant_conv.to('cuda')
+-                        self.vae.decoder.to('cuda')
++                        self.vae.post_quant_conv.to('mlu')
++                        self.vae.decoder.to('mlu')
+                     image = self.vae.decode(latent_decode, return_dict=False, generator=generator)[0]
+                     self.vae.disable_tiling()
+@@ -1120,5 +1120,5 @@
+                         self.vae.post_quant_conv.to('cpu')
+                         self.vae.decoder.to('cpu')
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+                 else:
+                     image = self.vae.decode(latent_decode, return_dict=False, generator=generator)[0]
+@@ -1140,5 +1140,5 @@
+         self.maybe_free_model_hooks()
+
+-        if cpu_offload: torch.cuda.empty_cache()
++        if cpu_offload: torch.mlu.empty_cache()
+         if not return_dict:
+             return image
+--- a/hymm_sp/inference.py
++++ b/hymm_sp/inference.py
+@@ -12,5 +12,4 @@
+     nccl_info,
+ )
+-from hymm_sp.modules.fp8_optimization import convert_fp8_linear
+
+
+@@ -38,7 +37,7 @@
+
+         self.args = args
+-        self.device = device if device is not None else "cuda" if torch.cuda.is_available() else "cpu"
++        self.device = device if device is not None else "mlu" if torch.mlu.is_available() else "cpu"
+         if nccl_info.sp_size > 1:
+-            self.device = torch.device(f"cuda:{torch.distributed.get_rank()}")
++            self.device = torch.device(f"mlu:{torch.distributed.get_rank()}")
+
+         self.logger = logger
+@@ -66,5 +65,5 @@
+         # Set device and disable gradient
+         if device is None:
+-            device = "cuda" if torch.cuda.is_available() else "cpu"
++            device = "mlu" if torch.mlu.is_available() else "cpu"
+         torch.set_grad_enabled(False)
+         logger.info("Building model...")
+@@ -82,5 +81,5 @@
+             print(f'='*20, f'load transformer to cpu')
+             model = model.to('cpu')
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         else:
+             model = model.to(device)
+@@ -89,4 +88,5 @@
+
+         if args.use_fp8:
++            from hymm_sp.modules.fp8_optimization import convert_fp8_linear
+             convert_fp8_linear(model)
+
+@@ -105,5 +105,5 @@
+         if nccl_info.sp_size > 1 and nccl_info.rank_within_group == 0:
+             for i in range(1, nccl_info.sp_size):
+-                cur_device = torch.device(f"cuda:{i}")
++                cur_device = torch.device(f"mlu:{i}")
+                 # print("!!!!!!!!!! Load vae for ", cur_device)
+                 device_vae, _, _, _ = load_vae(args.vae,
+--- a/hymm_sp/modules/models.py
++++ b/hymm_sp/modules/models.py
+@@ -127,5 +127,5 @@
+             self.txt_mod(vec).chunk(6, dim=-1)
+         )
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Prepare image for attention.
+@@ -133,10 +133,10 @@
+         img_modulated = modulate(img_modulated, shift=img_mod1_shift, scale=img_mod1_scale)
+         img_qkv = self.img_attn_qkv(img_modulated)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         img_q, img_k, img_v = rearrange(img_qkv, "B L (K H D) -> K B L H D", K=3, H=self.num_heads)
+         # Apply QK-Norm if needed
+         img_q = self.img_attn_q_norm(img_q).to(img_v)
+         img_k = self.img_attn_k_norm(img_k).to(img_v)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Apply RoPE if needed.
+@@ -150,5 +150,5 @@
+         txt_modulated = self.txt_norm1(txt)
+         txt_modulated = modulate(txt_modulated, shift=txt_mod1_shift, scale=txt_mod1_scale)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         txt_qkv = self.txt_attn_qkv(txt_modulated)
+         txt_q, txt_k, txt_v = rearrange(txt_qkv, "B L (K H D) -> K B L H D", K=3, H=self.num_heads)
+@@ -156,5 +156,5 @@
+         txt_q = self.txt_attn_q_norm(txt_q).to(txt_v)
+         txt_k = self.txt_attn_k_norm(txt_k).to(txt_v)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Run actual attention.
+@@ -196,5 +196,5 @@
+         img_attn, txt_attn = attn[:, :img.shape[1]], attn[:, img.shape[1]:]
+
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Calculate the img bloks.
+@@ -204,5 +204,5 @@
+                                             shift=img_mod2_shift,
+                                             scale=img_mod2_scale)), gate=img_mod2_gate)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         # Calculate the txt bloks.
+         txt = txt + apply_gate(self.txt_attn_proj(txt_attn), gate=txt_mod1_gate)
+@@ -210,5 +210,5 @@
+                                                      shift=txt_mod2_shift,
+                                                      scale=txt_mod2_scale)), gate=txt_mod2_gate)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         return img, txt
+
+@@ -287,14 +287,14 @@
+         )
+         x_mod = modulate(self.pre_norm(x), shift=mod_shift, scale=mod_scale)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         qkv, mlp = torch.split(self.linear1(x_mod), [3 * self.hidden_size, self.mlp_hidden_dim], dim=-1)
+
+         q, k, v = rearrange(qkv, "B L (K H D) -> K B L H D", K=3, H=self.num_heads)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Apply QK-Norm if needed.
+         q = self.q_norm(q).to(v)
+         k = self.k_norm(k).to(v)
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Apply RoPE if needed.
+@@ -309,5 +309,5 @@
+             k = torch.cat((img_k, txt_k), dim=1)
+
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         # Compute attention.
+@@ -346,7 +346,7 @@
+             )
+         if CPU_OFFLOAD:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             tmp = torch.cat((attn, self.mlp_act(mlp)), 2)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             output = self.linear2(tmp)
+         else:
+@@ -550,5 +550,5 @@
+                 vec = vec + self.guidance_in(guidance)
+
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         camera_condition = cam_latents
+@@ -579,5 +579,5 @@
+             img = img + camera_latents
+
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         # ref_length = ref_latents.shape[-2]
+         # img = torch.cat([ref_latents, img], dim=-2) # t c
+@@ -599,5 +599,5 @@
+             freqs_sin = torch.chunk(freqs_sin, sp_size, dim=0)[sp_rank]
+
+-        if CPU_OFFLOAD: torch.cuda.empty_cache()
++        if CPU_OFFLOAD: torch.mlu.empty_cache()
+         freqs_cis = (freqs_cos, freqs_sin) if freqs_cos is not None else None
+         # --------------------- Pass through DiT blocks ------------------------
+@@ -607,5 +607,5 @@
+                                      max_seqlen_q, max_seqlen_kv, freqs_cis, use_sage]
+                 img, txt = block(*double_block_args)
+-                if CPU_OFFLOAD: torch.cuda.empty_cache()
++                if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+             # Merge txt and img to pass through single stream blocks.
+@@ -619,5 +619,5 @@
+                         cu_seqlens_kv, max_seqlen_q, max_seqlen_kv, (freqs_cos, freqs_sin), use_sage]
+                     x = block(*single_block_args)
+-                    if CPU_OFFLOAD: torch.cuda.empty_cache()
++                    if CPU_OFFLOAD: torch.mlu.empty_cache()
+         else:
+             x = self.cache_out
+@@ -629,5 +629,5 @@
+                         cu_seqlens_kv, max_seqlen_q, max_seqlen_kv, (freqs_cos, freqs_sin), use_sage]
+                     x = block(*single_block_args)
+-                    if CPU_OFFLOAD: torch.cuda.empty_cache()
++                    if CPU_OFFLOAD: torch.mlu.empty_cache()
+
+         img = x[:, :-txt_seq_len, ...]
+--- a/hymm_sp/modules/parallel_states.py
++++ b/hymm_sp/modules/parallel_states.py
+@@ -35,5 +35,5 @@
+     max_len = text_mask.shape[1] + img_len
+
+-    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device="cuda")
++    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device="mlu")
+
+     for i in range(batch_size):
+@@ -83,6 +83,6 @@
+     local_rank = int(os.getenv("RANK", 0))
+     world_size = int(os.getenv("WORLD_SIZE", 1))
+-    torch.cuda.set_device(local_rank)
+-    dist.init_process_group(backend="nccl",
++    torch.mlu.set_device(local_rank)
++    dist.init_process_group(backend="cncl",
+                             init_method="env://",
+                             timeout=datetime.timedelta(seconds=2**31-1),
+@@ -90,5 +90,5 @@
+                             rank=local_rank)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+     initialize_sequence_parallel_state(world_size)
+
+@@ -126,5 +126,5 @@
+         if seq_world_size > 1:
+             dist.all_to_all_single(output, input_t, group=group)
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         else:
+             output = input_t
+@@ -158,5 +158,5 @@
+         if seq_world_size > 1:
+             dist.all_to_all_single(output, input_t, group=group)
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         else:
+             output = input_t
+--- a/hymm_sp/sample_batch.py
++++ b/hymm_sp/sample_batch.py
+@@ -4,4 +4,9 @@
+ from loguru import logger
+ import torch
++import torch_mlu
++from tianyi.platforms.MLU_590.hunyuan_gamecraft.noise import Noise
++from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
++
++prepare_runtime()
+ import numpy as np
+ import torch.distributed
+@@ -99,8 +104,8 @@
+     # Initialize device configuration for distributed processing
+     rank = 0
+-    device = torch.device("cuda")
++    device = torch.device("mlu")
+     if nccl_info.sp_size > 1:
+         # Use specific GPU based on process rank in distributed setup
+-        device = torch.device(f"cuda:{torch.distributed.get_rank()}")
++        device = torch.device(f"mlu:{torch.distributed.get_rank()}")
+         rank = torch.distributed.get_rank()
+
+@@ -118,5 +123,5 @@
+     if args.cpu_offload:
+         from diffusers.hooks import apply_group_offloading
+-        onload_device = torch.device("cuda")
++        onload_device = torch.device("mlu")
+         apply_group_offloading(
+             hunyuan_video_sampler.pipeline.transformer,
+@@ -128,4 +133,5 @@
+
+     # Keep the author sampler loaded between the input requests.
++    hunyuan_video_sampler.pipeline.noise = Noise(args.seed)
+     requests_path = Path(os.environ["TIANYI_GAMECRAFT_REQUESTS"])
+     for request in json.loads(requests_path.read_text()):
+@@ -171,9 +177,9 @@
+
+         # Encode reference images to latent space using VAE
+-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++        with torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True):
+             if args.cpu_offload:
+                 # Move VAE components to GPU temporarily for encoding
+-                hunyuan_video_sampler.vae.quant_conv.to('cuda')
+-                hunyuan_video_sampler.vae.encoder.to('cuda')
++                hunyuan_video_sampler.vae.quant_conv.to('mlu')
++                hunyuan_video_sampler.vae.encoder.to('mlu')
+
+             # Enable tiling for VAE to handle large images efficiently
+@@ -183,5 +189,5 @@
+             raw_last_latents = hunyuan_video_sampler.vae.encode(
+                 ref_images_pixel_values
+-            ).latent_dist.sample().to(dtype=torch.float16)  # Shape: (B, C, F, H, W)
++            ).latent_dist.sample(hunyuan_video_sampler.pipeline.noise).to(dtype=torch.float16)  # Shape: (B, C, F, H, W)
+             raw_last_latents.mul_(hunyuan_video_sampler.vae.config.scaling_factor)
+             raw_ref_latents = raw_last_latents.clone()
+@@ -227,8 +233,8 @@
+
+         # Encode video frames to latent space using VAE
+-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++        with torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True):
+             if args.cpu_offload:
+-                hunyuan_video_sampler.vae.quant_conv.to('cuda')
+-                hunyuan_video_sampler.vae.encoder.to('cuda')
++                hunyuan_video_sampler.vae.quant_conv.to('mlu')
++                hunyuan_video_sampler.vae.encoder.to('mlu')
+
+             hunyuan_video_sampler.pipeline.vae.enable_tiling()
+@@ -237,5 +243,5 @@
+             raw_last_latents = hunyuan_video_sampler.vae.encode(
+                 transformed_images[:, :, -33:, ...]
+-            ).latent_dist.sample().to(dtype=torch.float16)
++            ).latent_dist.sample(hunyuan_video_sampler.pipeline.noise).to(dtype=torch.float16)
+             raw_last_latents.mul_(hunyuan_video_sampler.vae.config.scaling_factor)
+
+@@ -243,5 +249,5 @@
+             raw_ref_latents = hunyuan_video_sampler.vae.encode(
+                 transformed_images[:, :, -33:-32, ...]
+-            ).latent_dist.sample().to(dtype=torch.float16)
++            ).latent_dist.sample(hunyuan_video_sampler.pipeline.noise).to(dtype=torch.float16)
+             raw_ref_latents.mul_(hunyuan_video_sampler.vae.config.scaling_factor)
+
+--- a/hymm_sp/sample_inference.py
++++ b/hymm_sp/sample_inference.py
+@@ -530,6 +530,6 @@
+         # print("pose embeds: ", pose_embeds.shape, uncond_pose_embeds.shape)
+
+-        pose_embeds = pose_embeds.unsqueeze(0).to(torch.bfloat16).to('cuda')
+-        uncond_pose_embeds = uncond_pose_embeds.unsqueeze(0).to(torch.bfloat16).to('cuda')
++        pose_embeds = pose_embeds.unsqueeze(0).to(torch.bfloat16).to('mlu')
++        uncond_pose_embeds = uncond_pose_embeds.unsqueeze(0).to(torch.bfloat16).to('mlu')
+
+
+--- a/hymm_sp/text_encoder/__init__.py
++++ b/hymm_sp/text_encoder/__init__.py
+@@ -262,5 +262,5 @@
+         do_sample = use_default(do_sample, not self.reproduce)
+         if CPU_OFFLOAD:
+-            self.model.to('cuda')
++            self.model.to('mlu')
+             print(f'encode prompt: move text_encoder to cuda')
+
+@@ -297,5 +297,5 @@
+         if CPU_OFFLOAD:
+             self.model.to('cpu')
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             print(f'encode prompt successful: move text_encoder to cpu')
+         if output_hidden_states:
+--- a/hymm_sp/vae/autoencoder_kl_causal_3d.py
++++ b/hymm_sp/vae/autoencoder_kl_causal_3d.py
+@@ -557,5 +557,5 @@
+         if self.parallel_decode and rank == 0:
+             rank = cur_rank()
+-            #torch.cuda.set_device(rank) # set device for trt_runner
++            #torch.mlu.set_device(rank) # set device for trt_runner
+             world_size = cur_world_size()
+
+@@ -572,5 +572,5 @@
+                     device_tasks[cur_device_id].append((i // overlap_size, \
+                                                         j // overlap_size, \
+-                                                        tile.to("cuda:" + str(cur_device_id))))
++                                                        tile.to("mlu:" + str(cur_device_id))))
+                     #device_tasks[cur_device_id].append((i // overlap_size, j // overlap_size, tile))
+                     cur_device_id = (cur_device_id + 1) % world_size
+@@ -597,5 +597,5 @@
+             for i in range(len(rows)):
+                 for j in range(len(rows[i])):
+-                    rows[i][j] = rows[i][j].to("cuda:0")
++                    rows[i][j] = rows[i][j].to("mlu:0")
+
+         else:
+--- a/hymm_sp/vae/vae.py
++++ b/hymm_sp/vae/vae.py
+@@ -7,5 +7,4 @@
+
+ from diffusers.utils import BaseOutput, is_torch_version
+-from diffusers.utils.torch_utils import randn_tensor
+ from diffusers.models.attention_processor import SpatialNorm
+ from .unet_causal_3d_blocks import (
+@@ -390,12 +389,6 @@
+             )
+
+-    def sample(self, generator: Optional[torch.Generator] = None) -> torch.FloatTensor:
+-        # make sure sample is on the same device as the parameters and has same dtype
+-        sample = randn_tensor(
+-            self.mean.shape,
+-            generator=generator,
+-            device=self.parameters.device,
+-            dtype=self.parameters.dtype,
+-        )
++    def sample(self, noise) -> torch.FloatTensor:
++        sample = noise.draw(self.mean)
+         x = self.mean + self.std * sample
+         return x

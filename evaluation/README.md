@@ -4,6 +4,8 @@ Tianyi evaluates GPU ports on frozen public benchmarks and task-specific fixture
 
 For [MetaX C500](../tianyi/platforms/MUXI_C500/README.md#setup), select a model in the [C500 directory](../tianyi/platforms/MUXI_C500/) and follow its evaluation command. The dataset guides list the sample selection and scoring settings.
 
+For [Cambricon MLU590](../tianyi/platforms/MLU_590/README.md#setup), use the evaluation command in the [model directory](../tianyi/platforms/MLU_590/). Each dataset uses its own `evaluate_MLU590.py` entry point.
+
 ## Dataset and metric summaries
 
 ### GenEval100

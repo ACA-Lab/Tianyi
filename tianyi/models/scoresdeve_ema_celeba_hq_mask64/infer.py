@@ -1,12 +1,11 @@
 from pathlib import Path
 
-from diffusers import DiffusionPipeline
+from tianyi.models.score_sde_ve import run
 
-from tianyi.models.unconditional_ddpm import run_cli
+
+def main(device="cuda"):
+    run(Path(__file__).with_name("config.json"), device)
+
 
 if __name__ == "__main__":
-    run_cli(
-        Path(__file__).with_name("config.json"),
-        pipeline_class=DiffusionPipeline,
-        trust_remote_code=True,
-    )
+    main()

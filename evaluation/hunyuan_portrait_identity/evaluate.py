@@ -48,7 +48,7 @@ def prepare(work_dir):
             )
 
 
-def main():
+def main(*, inference_module="tianyi.models.hunyuan_portrait.infer"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--score-only", action="store_true")
@@ -68,7 +68,7 @@ def main():
                 [
                     sys.executable,
                     "-m",
-                    "tianyi.models.hunyuan_portrait.infer",
+                    inference_module,
                     "--image",
                     str(image),
                     "--driver",

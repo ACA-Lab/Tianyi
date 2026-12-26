@@ -12,7 +12,7 @@ from PIL import Image
 from tianyi.models.video_diffusion import parse_video_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     root = Path(snapshot_download(**config["checkpoint"]))
     high = sorted(
         str(path) for path in (root / "high_noise_model").glob("*.safetensors")
@@ -34,7 +34,7 @@ def load_pipeline(config):
             path, lora_alpha=adapter["alpha"], model_type=adapter["model_type"]
         )
     pipe = Wan22VideoPusaMultiFramesPipeline.from_model_manager(
-        manager, torch_dtype=torch.bfloat16, device="cuda"
+        manager, torch_dtype=torch.bfloat16, device=device
     )
     pipe.enable_vram_management(
         num_persistent_param_in_dit=config["persistent_dit_parameters"]
@@ -42,11 +42,11 @@ def load_pipeline(config):
     return pipe
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     _, requests = parse_video_requests(parser, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     for request in requests:
         with Image.open(request["image"]) as source:
             image = source.convert("RGB")

@@ -12,7 +12,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     repo_id, revision = config["repo_id"], config["revision"]
     options = dict(revision=revision, variant="fp16", torch_dtype=torch.float16)
     encoder = ChatGLMModel.from_pretrained(repo_id, subfolder="text_encoder", **options)
@@ -21,15 +21,15 @@ def load_pipeline(config):
     )
     pipe = KolorsImg2ImgPipeline.from_pretrained(
         repo_id, text_encoder=encoder, tokenizer=tokenizer, **options
-    ).to("cuda:0")
+    ).to(device)
     pipe.vae.enable_tiling()
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 if __name__ == "__main__":

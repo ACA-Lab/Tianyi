@@ -24,7 +24,7 @@ def load_legacy_weights(source, sha256):
     return torch.load(path, map_location="cpu", weights_only=True)
 
 
-def load_pipeline(config, *, scheduler_class):
+def load_pipeline(config, *, scheduler_class, device="cuda:0"):
     vae_source = config["vae"].copy()
     vae_sha256 = vae_source.pop("sha256")
     callback = (
@@ -42,6 +42,7 @@ def load_pipeline(config, *, scheduler_class):
     )
     pipe = load_sd15_single_file(
         config,
+        device=device,
         scheduler_class=scheduler_class,
         upcast_vae=False,
         vae=vae,

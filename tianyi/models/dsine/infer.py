@@ -15,10 +15,10 @@ from torchvision.transforms.functional import normalize
 from utils import utils
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     path = hf_hub_download(**config["checkpoint"])
-    net = DSINE_v02(SimpleNamespace(**config["architecture"])).cuda()
+    net = DSINE_v02(SimpleNamespace(**config["architecture"])).to(device)
     return utils.load_checkpoint(path, net).eval()
 
 
@@ -28,11 +28,12 @@ def predict(model, image, intrinsics):
     height, width = rgb.shape[:2]
     padding = utils.get_padding(height, width)
     left, _, top, _ = padding
-    tensor = torch.from_numpy(rgb).permute(2, 0, 1)[None].cuda()
+    device = model.pixel_coords.device
+    tensor = torch.from_numpy(rgb).permute(2, 0, 1)[None].to(device)
     tensor = normalize(
         F.pad(tensor, padding), [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
     )
-    camera = torch.from_numpy(intrinsics.astype(np.float32))[None].cuda()
+    camera = torch.from_numpy(intrinsics.astype(np.float32))[None].to(device)
     camera[:, 0, 2] += left
     camera[:, 1, 2] += top
     normals = model(tensor, intrins=camera)[-1][
@@ -41,7 +42,7 @@ def predict(model, image, intrinsics):
     return normals.permute(1, 2, 0).cpu().numpy()
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument(
@@ -52,7 +53,7 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    model = load_model()
+    model = loader()
     with Image.open(args.image) as image:
         normals = predict(model, image, np.load(args.intrinsics))
     args.output.parent.mkdir(parents=True, exist_ok=True)

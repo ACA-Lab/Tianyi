@@ -54,7 +54,9 @@ def predicted_span(tokens, sent0, sent1, tokenizer):
     return span, opened
 
 
-def main(*, span_length=3, max_new_tokens=16, byte_level=False):
+def main(
+    *, span_length=3, max_new_tokens=16, byte_level=False, model_package="tianyi.models"
+):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -65,7 +67,7 @@ def main(*, span_length=3, max_new_tokens=16, byte_level=False):
         repo_type="dataset",
         revision="b08601e04326c79dfdd32d625aee71d232d685c3",
     )
-    tokenizer, model = import_module(f"tianyi.models.{args.model}.infer").load()
+    tokenizer, model = import_module(f"{model_package}.{args.model}.infer").load()
     sent0, sent1 = tokenizer.convert_tokens_to_ids(["<extra_id_0>", "<extra_id_1>"])
     rows = []
     for position, (index, ids) in enumerate(

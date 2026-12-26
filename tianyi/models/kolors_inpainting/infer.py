@@ -1,5 +1,6 @@
 """Inpaint the predicted background of an RGB source using the original Kolors pipeline."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -26,7 +27,7 @@ class KolorsInpaintPipeline(StableDiffusionXLInpaintPipeline):
         self.vae.to(dtype=torch.float32)
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     source = config["repo_id"]
     revision = config["revision"]
     options = {"revision": revision, "torch_dtype": torch.float16}
@@ -49,7 +50,7 @@ def load_pipeline(config):
             source, subfolder="scheduler", revision=revision
         ),
         add_watermarker=False,
-    ).to("cuda:0")
+    ).to(device)
     pipe.enable_attention_slicing()
     return pipe
 
@@ -69,5 +70,14 @@ def edit(pipe, request, sampling):
     result.images[0].convert("RGB").save(path)
 
 
+def main(device="cuda:0"):
+    run_cli(
+        partial(load_pipeline, device=device),
+        edit,
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
+
+
 if __name__ == "__main__":
-    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
+    main()

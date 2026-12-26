@@ -14,18 +14,18 @@ from torchvision.utils import save_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_model(config):
+def load_model(config, *, device="cuda"):
     checkpoint = config["checkpoint"]
     model_config = Path(hf_hub_download(**checkpoint, filename="config.json"))
     weights = hf_hub_download(**checkpoint, filename="model.safetensors")
     model = MMSERectifiedFlow(**json.loads(model_config.read_text()))
     model.load_state_dict(load_file(weights), strict=True)
-    return model.cuda().eval()
+    return model.to(device).eval()
 
 
-def restore(model, request, sampling):
+def restore(model, request, sampling, *, device="cuda"):
     with Image.open(request["image"]) as image:
-        condition = to_tensor(image.convert("RGB")).unsqueeze(0).cuda()
+        condition = to_tensor(image.convert("RGB")).unsqueeze(0).to(device)
     torch.manual_seed(request["seed"])
     restored, _, _ = model.generate_reconstructions(
         condition, condition, None, sampling["num_flow_steps"], torch.device("cpu")

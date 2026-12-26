@@ -12,12 +12,12 @@ from mapanything.models import MapAnything
 from mapanything.utils.image import load_images
 
 
-def load(config_file):
+def load(config_file, *, device="cuda"):
     checkpoint = json.loads(config_file.read_text())["checkpoint"]
     directory = snapshot_download(
         **checkpoint, allow_patterns=["config.json", "model.safetensors"]
     )
-    return MapAnything.from_pretrained(directory).to("cuda").eval()
+    return MapAnything.from_pretrained(directory).to(device).eval()
 
 
 @torch.inference_mode()

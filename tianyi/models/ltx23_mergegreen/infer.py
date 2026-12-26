@@ -46,7 +46,7 @@ def prepare_guide(video, indices, size):
     return guide
 
 
-def infer(requests, *, extra_server_args=()):
+def infer(requests, prepare_server=None, *, extra_server_args=()):
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())
     canvas = graph["8"]["inputs"]
@@ -54,6 +54,8 @@ def infer(requests, *, extra_server_args=()):
     with TemporaryDirectory(prefix="mergegreen-") as tmp:
         work = Path(tmp)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
+        if prepare_server:
+            prepare_server(work, config)
         with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             for index, request in enumerate(requests):
                 name = f"guide-{index}.npy"
@@ -68,7 +70,7 @@ def infer(requests, *, extra_server_args=()):
                 guide.unlink()
 
 
-def main(*, extra_server_args=()):
+def main(prepare_server=None, *, extra_server_args=()):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -83,7 +85,7 @@ def main(*, extra_server_args=()):
         requests = [vars(args)]
     else:
         parser.error("--video requires --prompt and --output")
-    infer(requests, extra_server_args=extra_server_args)
+    infer(requests, prepare_server, extra_server_args=extra_server_args)
 
 
 if __name__ == "__main__":

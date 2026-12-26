@@ -1,5 +1,6 @@
 """Generate a semi-realistic illustration with EimisSemiRealistic v1.0."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -25,16 +26,16 @@ def sample(model, latents, sigmas, *, generator):
     return sample_dpmpp_2s_ancestral(model, latents, sigmas, noise_sampler=noise)
 
 
-def load_pipeline(config):
-    pipe = load_sd15_single_file(config, upcast_vae=False)
+def load_pipeline(config, *, device):
+    pipe = load_sd15_single_file(config, device=device, upcast_vae=False)
     pipe = StableDiffusionKDiffusionPipeline.from_pipe(pipe, torch_dtype=torch.float32)
     pipe.sampler = sample
     return pipe
 
 
-def main():
+def main(device="cuda:0"):
     run_cli(
-        load_pipeline,
+        partial(load_pipeline, device=device),
         Path(__file__).with_name("config.json"),
         __doc__,
     )

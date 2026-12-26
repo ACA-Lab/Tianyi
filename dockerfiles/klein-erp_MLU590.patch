@@ -1,0 +1,32 @@
+--- a/diffusers/models/embeddings.py
++++ b/diffusers/models/embeddings.py
+@@ -1162,5 +1162,5 @@
+     theta = theta * ntk_factor
+     freqs = (
+-        1.0 / (theta ** (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)) / linear_factor
++        1.0 / ((torch.tensor(theta, device=pos.device, dtype=freqs_dtype) if pos.device.type == "mlu" else theta) ** (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)) / linear_factor
+     )  # [D/2]
+     freqs = torch.outer(pos, freqs)  # type: ignore   # [S, D/2]
+--- a/diffusers/models/transformers/transformer_flux2.py
++++ b/diffusers/models/transformers/transformer_flux2.py
+@@ -569,5 +569,5 @@
+         is_mps = ids.device.type == "mps"
+         is_npu = ids.device.type == "npu"
+-        freqs_dtype = torch.float32 if (is_mps or is_npu) else torch.float64
++        freqs_dtype = torch.float32 if (is_mps or is_npu or ids.device.type == "mlu") else torch.float64
+         # Unlike Flux 1, loop over len(self.axes_dim) rather than ids.shape[-1]
+         for i in range(len(self.axes_dim)):
+@@ -611,5 +611,5 @@
+     def forward(self, timestep: torch.Tensor, guidance: torch.Tensor) -> torch.Tensor:
+         timesteps_proj = self.time_proj(timestep)
+-        timesteps_emb = self.timestep_embedder(timesteps_proj.to(timestep.dtype))  # (N, D)
++        timesteps_emb = self.timestep_embedder(timesteps_proj.to(self.timestep_embedder.linear_1.weight.dtype))
+
+         if guidance is not None and self.guidance_embedder is not None:
+@@ -822,5 +822,5 @@
+
+         # 1. Calculate timestep embedding and modulation parameters
+-        timestep = timestep.to(hidden_states.dtype) * 1000
++        timestep = timestep.float() * 1000
+
+         if guidance is not None:

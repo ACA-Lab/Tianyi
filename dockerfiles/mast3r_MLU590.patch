@@ -1,0 +1,35 @@
+--- a/dust3r/croco/models/pos_embed.py
++++ b/dust3r/croco/models/pos_embed.py
+@@ -120,2 +120,6 @@
+-                inv_freq = self.F0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
+-                t = torch.arange(seq_len, device=device, dtype=inv_freq.dtype)
++                # Compute the rotary coefficients without MLU scalar promotion.
++                cpu = torch.device('cpu')
++                inv_freq = (torch.as_tensor(self.F0, dtype=dtype, device=cpu) /
++                            (torch.as_tensor(self.base, dtype=dtype, device=cpu) **
++                             (torch.arange(0, D, 2, dtype=dtype, device=cpu) / D)))
++                t = torch.arange(seq_len, device=cpu, dtype=inv_freq.dtype)
+@@ -124,2 +128,2 @@
+-                cos = freqs.cos() # (Seq, Dim)
+-                sin = freqs.sin()
++                cos = freqs.cos().to(device=device, dtype=dtype)
++                sin = freqs.sin().to(device=device, dtype=dtype)
+--- a/dust3r/dust3r/inference.py
++++ b/dust3r/dust3r/inference.py
+@@ -44 +44,2 @@
+-    with torch.cuda.amp.autocast(enabled=bool(use_amp)):
++    device_type = torch.device(device).type
++    with torch.autocast(device_type=device_type, enabled=bool(use_amp)):
+@@ -48 +49 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=device_type, enabled=False):
+--- a/dust3r/dust3r/model.py
++++ b/dust3r/dust3r/model.py
+@@ -206 +206 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=feat1.device.type, enabled=False):
+--- a/mast3r/model.py
++++ b/mast3r/model.py
+@@ -208 +208 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=feat1.device.type, enabled=False):

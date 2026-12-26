@@ -1,0 +1,6 @@
+{
+  "vbench_decoded_frames": 33,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10",
+  "vbench_i2v_cpu": true,
+  "vbench_i2v_mixed_clip": true
+}

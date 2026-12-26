@@ -50,12 +50,13 @@ def generate(
     ).images[0]
 
 
-def main():
+def main(device="cuda:0"):
     run_cli(
         partial(
             load_embedded_single_file,
             scheduler_class=RealVisScheduler,
             upcast_vae=False,
+            device=device,
         ),
         Path(__file__).with_name("config.json"),
         __doc__,

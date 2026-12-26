@@ -1,5 +1,6 @@
 """Generate a two-stage MIX-Pro V4 image with DPM++ 2M Karras."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -23,12 +24,12 @@ class KarrasScheduler(DPMSolverMultistepScheduler):
         self.num_inference_steps = num_inference_steps
 
 
-def load_model(config):
+def load_model(config, *, device):
     pipe = load_sd15_single_file(
-        config, scheduler_class=KarrasScheduler, upcast_vae=False
+        config, scheduler_class=KarrasScheduler, upcast_vae=False, device=device
     )
     checkpoint = hf_hub_download(**config["upscaler"])
-    upscaler = ModelLoader().load_from_file(checkpoint).eval().to("cuda:0")
+    upscaler = ModelLoader().load_from_file(checkpoint).eval().to(device)
     refine = StableDiffusionImg2ImgPipeline.from_pipe(pipe, torch_dtype=pipe.dtype)
     return pipe, upscaler, refine
 
@@ -61,7 +62,7 @@ def generate(
 
     image = pipe(**inputs, **sampling).images[0]
     size = (image.width * upscale, image.height * upscale)
-    enlarged = spandrel_sr.upscale(upscaler, image)
+    enlarged = spandrel_sr.upscale(upscaler, image, device=pipe.device)
     return refine(
         **inputs,
         image=enlarged.resize(size, Image.Resampling.LANCZOS),
@@ -71,9 +72,9 @@ def generate(
     ).images[0]
 
 
-def main():
+def main(device="cuda:0"):
     run_cli(
-        load_model,
+        partial(load_model, device=device),
         Path(__file__).with_name("config.json"),
         __doc__,
         generate=generate,

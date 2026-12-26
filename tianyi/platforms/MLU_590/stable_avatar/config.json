@@ -1,0 +1,6 @@
+{
+  "vbench_i2v_expected_frames": 85,
+  "vbench_i2v_inference_args": ["--author-audio"],
+  "vbench_i2v_cpu": true,
+  "vbench_i2v_mixed_clip": true
+}

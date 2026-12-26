@@ -16,7 +16,7 @@ from PIL import Image
 from safetensors.torch import load_file
 
 from tianyi.models.comfy_qwen_image import load_text_encoder, load_vae
-from tianyi.models.comfy_video import image_requests
+from tianyi.models.comfy_video import text_requests
 
 
 def load_pipeline(config):
@@ -64,8 +64,9 @@ def generate(model, clip, vae, prompt, seed, sampling):
     return Image.fromarray(pixels)
 
 
-def main():
-    requests = image_requests(__doc__)
+def main(requests=None):
+    if requests is None:
+        requests = text_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     model, clip, vae = load_pipeline(config)
     for request in requests:

@@ -7,7 +7,7 @@ import torch
 from diffusers import DiffusionPipeline
 from huggingface_hub import hf_hub_download, snapshot_download
 
-from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.models.text_to_image import run_cli
 
 CONFIG = Path(__file__).with_name("config.json")
 
@@ -26,13 +26,8 @@ def load_pipeline(config):
     )
     adapter = Path(hf_hub_download(**config["lora"]))
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
-    return pipe.to("cuda:0"), config["prompt_suffix"]
-
-
-def generate(model, prompt, **sampling):
-    pipe, suffix = model
-    return generate_image(pipe, prompt + suffix, **sampling)
+    return pipe.to("cuda:0")
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, CONFIG, __doc__, generate=generate)
+    run_cli(load_pipeline, CONFIG, __doc__)

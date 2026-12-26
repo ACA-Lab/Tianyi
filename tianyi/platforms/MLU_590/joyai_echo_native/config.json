@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "jdopensource/JoyAI-Echo",
+    "revision": "4187f9a53c6eff3a76c51e79bd27f70d10f7591b",
+    "filename": "JoyAI-Echo-release.safetensors"
+  },
+  "vbench_amt_memory_mib": 40326.4,
+  "vbench_metric": "vbench16_visual_macro_mean_15_t2av_proxy",
+  "vbench_decoded_frames": 121
+}

@@ -47,5 +47,6 @@
     "--embedded-cfg-scale",
     "6.0",
     "--use-cpu-offload"
-  ]
+  ],
+  "vbench_decoded_frames": 33
 }

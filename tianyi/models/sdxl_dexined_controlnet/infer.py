@@ -11,7 +11,7 @@ from tianyi.models.sdxl_base import download_base
 from tianyi.models.sdxl_controlnet import generate_from_map, load_pipeline
 
 
-def load_controlnet(config):
+def load_controlnet(config, *, device="cuda:0"):
     source = config["checkpoint"]
     weight = hf_hub_download(**source)
     architecture = hf_hub_download(
@@ -31,7 +31,7 @@ def load_controlnet(config):
             "pretrained_model_name_or_path": checkpoint,
             "local_files_only": True,
         }
-        pipe = load_pipeline({"base": base, "controlnet": controlnet})
+        pipe = load_pipeline({"base": base, "controlnet": controlnet}, device=device)
     pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
     return pipe
 

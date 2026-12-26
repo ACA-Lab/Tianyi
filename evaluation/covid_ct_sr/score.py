@@ -51,12 +51,12 @@ def scores(ref, output):
     return psnr, float(ssim[5:-5, 5:-5].mean())
 
 
-def main():
+def main(infer_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{infer_package}.{args.model}.infer")
     model = infer.load_model()
     results = []
     with (args.output_dir / "slices.jsonl").open("w") as rows:

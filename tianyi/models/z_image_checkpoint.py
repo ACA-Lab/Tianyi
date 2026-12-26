@@ -5,7 +5,7 @@ from diffusers import GGUFQuantizationConfig, ZImagePipeline, ZImageTransformer2
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-def load_pipeline(config, *, cpu_offload=True):
+def load_pipeline(config, *, cpu_offload=True, offload_device=None):
     base = snapshot_download(**config["checkpoint"])
     if "gguf" in config:
         transformer = ZImageTransformer2DModel.from_single_file(
@@ -27,7 +27,8 @@ def load_pipeline(config, *, cpu_offload=True):
             local_files_only=True,
         )
     if cpu_offload:
-        pipe.enable_model_cpu_offload(gpu_id=0)
+        options = {} if offload_device is None else {"device": offload_device}
+        pipe.enable_model_cpu_offload(gpu_id=0, **options)
     else:
         pipe.to("cuda")
     return pipe

@@ -54,7 +54,32 @@ def pad_fixture(source, output, area, rows):
     (output / "src_face.mp4").symlink_to(source / "src_face.mp4")
 
 
-def animate(args):
+def preprocess(weights, image, driver, area, work):
+    source = work / "preprocess"
+    subprocess.run(
+        [
+            sys.executable,
+            str(PREPROCESS / "preprocess_data.py"),
+            "--ckpt_path",
+            str(weights / "process_checkpoint"),
+            "--video_path",
+            str(driver.resolve()),
+            "--refer_path",
+            str(image.resolve()),
+            "--save_path",
+            str(source),
+            "--resolution_area",
+            *map(str, area),
+            "--fps",
+            "30",
+        ],
+        cwd=work,
+        check=True,
+    )
+    return source
+
+
+def animate(args, *, fixture=None):
     from huggingface_hub import snapshot_download
 
     weights = Path(
@@ -76,32 +101,17 @@ def animate(args):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="wan-animate-") as directory:
         work = Path(directory)
-        source = work / "preprocess"
-        subprocess.run(
-            [
-                sys.executable,
-                str(PREPROCESS / "preprocess_data.py"),
-                "--ckpt_path",
-                str(weights / "process_checkpoint"),
-                "--video_path",
-                str(args.driver.resolve()),
-                "--refer_path",
-                str(args.image.resolve()),
-                "--save_path",
-                str(source),
-                "--resolution_area",
-                *map(str, args.area),
-                "--fps",
-                "30",
-            ],
-            cwd=work,
-            check=True,
-        )
-        if args.padding_rows:
-            padded = work / "letterbox"
-            padded.mkdir()
-            pad_fixture(source, padded, args.area[0] * args.area[1], args.padding_rows)
-            source = padded
+        if fixture is None:
+            source = preprocess(weights, args.image, args.driver, args.area, work)
+            if args.padding_rows:
+                padded = work / "letterbox"
+                padded.mkdir()
+                pad_fixture(
+                    source, padded, args.area[0] * args.area[1], args.padding_rows
+                )
+                source = padded
+        else:
+            source = fixture
 
         subprocess.run(
             [

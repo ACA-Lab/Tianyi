@@ -10,6 +10,7 @@ from torchvision import transforms
 
 from tianyi.models.image_to_image import run_cli
 
+CONFIG = Path(__file__).with_name("config.json")
 PREPROCESS = transforms.Compose(
     [
         transforms.ToTensor(),
@@ -25,7 +26,7 @@ PREPROCESS = transforms.Compose(
 )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     weights = snapshot_download(
         **config["checkpoint"],
@@ -45,7 +46,7 @@ def load_pipeline(config):
         use_safetensors=False,
         safety_checker=None,
         requires_safety_checker=False,
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
@@ -63,7 +64,7 @@ if __name__ == "__main__":
     run_cli(
         load_pipeline,
         generate,
-        Path(__file__).with_name("config.json"),
+        CONFIG,
         __doc__,
         prompt_required=False,
     )

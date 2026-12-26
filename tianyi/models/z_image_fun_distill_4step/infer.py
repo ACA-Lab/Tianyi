@@ -10,7 +10,7 @@ from safetensors.torch import load_file
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     base = snapshot_download(**config["checkpoint"])
     pipe = ZImagePipeline.from_pretrained(
@@ -23,6 +23,8 @@ def load_pipeline(config):
     }
     pipe.load_lora_weights(adapter, adapter_name="fun_distill")
     pipe.set_adapters(["fun_distill"], adapter_weights=[0.8])
+    if device is not None:
+        return pipe.to(device)
     pipe.enable_model_cpu_offload()
     return pipe
 

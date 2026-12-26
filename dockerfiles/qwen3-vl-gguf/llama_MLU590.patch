@@ -1,0 +1,43 @@
+--- a/tools/mtmd/mtmd-cli.cpp
++++ b/tools/mtmd/mtmd-cli.cpp
+@@ -423,0 +424,2 @@
++#include "ggml-mlu.h"
++
+@@ -424,0 +427 @@
++    register_mlu();
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1607 +1607 @@
+-    pimpl->dev_input = { cpu_dev, &pimpl->cpu_buft_list };
++    pimpl->dev_input = get_layer_buft_list(0);
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -602,0 +603,14 @@
++
++    // View operations may stay on the host when ggml splits a graph.
++    if (strcmp(ggml_backend_name(backend), "MLU0") != 0) {
++        for (int i = 0; i < ggml_graph_n_nodes(cgraph); ++i) {
++            auto * t = ggml_graph_node(cgraph, i);
++            if (!(t->flags & GGML_TENSOR_FLAG_COMPUTE) || ggml_is_empty(t)) continue;
++            switch (t->op) {
++                case GGML_OP_NONE: case GGML_OP_VIEW: case GGML_OP_RESHAPE:
++                case GGML_OP_PERMUTE: case GGML_OP_TRANSPOSE: break;
++                default: GGML_ABORT("Unexpected compute on %s %s %s",
++                        ggml_backend_name(backend), ggml_op_name(t->op), t->name);
++            }
++        }
++    }
+--- a/tools/mtmd/CMakeLists.txt
++++ b/tools/mtmd/CMakeLists.txt
+@@ -172,0 +173,11 @@
++
++set(MLU_SITE /torch/venv3/pytorch/lib/python3.12/site-packages)
++set(MLU_TORCH ${MLU_SITE}/torch)
++set(MLU_CSRC ${MLU_SITE}/torch_mlu/csrc)
++target_include_directories(llama-mtmd-cli PRIVATE ${CMAKE_SOURCE_DIR}/../qwen3-vl-gguf)
++target_sources(llama-mtmd-cli PRIVATE ${CMAKE_SOURCE_DIR}/../qwen3-vl-gguf/backend.cpp)
++target_include_directories(llama-mtmd-cli SYSTEM PRIVATE
++    ${CMAKE_SOURCE_DIR}/ggml/src ${MLU_TORCH}/include
++    ${MLU_TORCH}/include/torch/csrc/api/include /usr/include/python3.12 /usr/local/neuware/include)
++target_link_directories(llama-mtmd-cli PRIVATE ${MLU_TORCH}/lib ${MLU_CSRC}/lib /usr/local/neuware/lib64)
++target_link_libraries(llama-mtmd-cli PRIVATE ggml-base torch_python torch_cpu c10 cnrt python3.12)

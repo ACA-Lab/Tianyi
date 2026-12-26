@@ -11,8 +11,11 @@ from pytorch_fid.fid_score import calculate_frechet_distance
 from torchvision.transforms.functional import to_tensor
 
 from evaluation.anigan_test.reference import fetch_references
-from evaluation.clean_fid.metrics import kid_subset_scores
-from evaluation.pytorch_fid_features import load_inception
+from evaluation.pytorch_fid_features import (
+    frechet_distance,
+    load_inception,
+    polynomial_kid,
+)
 
 
 @torch.inference_mode()
@@ -25,15 +28,7 @@ def features(paths, model, device):
     return np.stack(vectors)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("config", type=Path, nargs="?")
-    args = parser.parse_args()
-    device = (
-        json.loads(args.config.read_text())["evaluation"]["device"]
-        if args.config
-        else "cuda"
-    )
+def main(device="cuda"):
     output = Path("/outputs")
     generated_paths = sorted((output / "generated").glob("*.png"))
     if len(generated_paths) != 100:
@@ -42,23 +37,30 @@ def main():
     evaluator = load_inception(device)
     generated = features(generated_paths, evaluator, device)
     reference = features(reference_paths, evaluator, device)
-    fid = calculate_frechet_distance(
-        generated.mean(0),
-        np.cov(generated, rowvar=False),
-        reference.mean(0),
-        np.cov(reference, rowvar=False),
-    )
-    kid = kid_subset_scores(
-        generated.astype(np.float64),
-        reference.astype(np.float64),
-        subset_size=80,
-        num_subsets=100,
-        seed=42,
-    )
+    if not str(device).startswith("mlu"):
+        from evaluation.clean_fid.metrics import kid_subset_scores
+
+        fid = calculate_frechet_distance(
+            generated.mean(0),
+            np.cov(generated, rowvar=False),
+            reference.mean(0),
+            np.cov(reference, rowvar=False),
+        )
+        kid = kid_subset_scores(
+            generated.astype(np.float64),
+            reference.astype(np.float64),
+            subset_size=80,
+            num_subsets=100,
+            seed=42,
+        )
+        mean, std = float(kid.mean()), float(kid.std(ddof=1))
+    else:
+        fid = frechet_distance(generated, reference)
+        mean, std = polynomial_kid(generated, reference, subset_size=80, device="cpu")
     result = {
         "fid": float(fid),
-        "kid": float(kid.mean()),
-        "kid_std": float(kid.std(ddof=1)),
+        "kid": mean,
+        "kid_std": std,
         "generated_count": len(generated),
         "reference_count": len(reference),
     }
@@ -66,4 +68,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?")
+    args = parser.parse_args()
+    device = (
+        json.loads(args.config.read_text())["evaluation"]["device"]
+        if args.config
+        else "cuda"
+    )
+    main(device)

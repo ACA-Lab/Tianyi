@@ -1,0 +1,26 @@
+--- a/diffusers/schedulers/scheduling_euler_ancestral_discrete.py
++++ b/diffusers/schedulers/scheduling_euler_ancestral_discrete.py
+@@ -332 +332 @@
+-            pred_original_sample = sample - sigma * model_output
++            pred_original_sample = sample - sigma.to(model_output.dtype) * model_output
+@@ -353 +353 @@
+-        prev_sample = sample + derivative * dt
++        prev_sample = sample + derivative * dt.to(derivative.dtype)
+@@ -358 +358 @@
+-        prev_sample = prev_sample + noise * sigma_up
++        prev_sample = prev_sample + noise * sigma_up.to(noise.dtype)
+--- a/hotshot_xl/pipelines/hotshot_xl_pipeline.py
++++ b/hotshot_xl/pipelines/hotshot_xl_pipeline.py
+@@ -521 +521 @@
+-        latents = latents * self.scheduler.init_noise_sigma
++        latents = latents * self.scheduler.init_noise_sigma.to(latents.dtype)
+--- a/hotshot_xl/models/resnet.py
++++ b/hotshot_xl/models/resnet.py
+@@ -36 +36,6 @@
+-        hidden_states = super().forward(hidden_states, scale)
++        if self.bias is not None and self.lora_layer is None:
++            # Round the per-frame convolution to FP16 before adding the bias.
++            hidden_states = self._conv_forward(hidden_states, self.weight, None)
++            hidden_states = hidden_states + self.bias[None, :, None, None]
++        else:
++            hidden_states = super().forward(hidden_states, scale)

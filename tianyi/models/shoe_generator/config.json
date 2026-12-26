@@ -5,7 +5,6 @@
   "use_safetensors": false,
   "num_inference_steps": 1000,
   "batch_size": 1,
-  "generator_device": "cuda",
   "evaluation": {
     "profile": "a100-cu124-parquet19",
     "reference": "ut_zappos",

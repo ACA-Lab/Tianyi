@@ -1,0 +1,19 @@
+--- a/transformer_hunyuan_video_mocha.py
++++ b/transformer_hunyuan_video_mocha.py
+@@ -120,11 +120,11 @@
+             value = torch.cat([value, encoder_value], dim=2)
+ 
+         # 5. Attention
+-        from torch.backends.cuda import sdp_kernel
+-        with sdp_kernel(enable_flash=True, enable_mem_efficient=False, enable_math=False):
+-            hidden_states = F.scaled_dot_product_attention(
+-                query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
+-            )
++        # The official CUDA FlashAttention selector has no MLU implementation.
++        # SDPA itself dispatches to torch_mlu and keeps Q/K/V/output on MLU.
++        hidden_states = F.scaled_dot_product_attention(
++            query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
++        )
+         hidden_states = hidden_states.transpose(1, 2).flatten(2, 3)
+         hidden_states = hidden_states.to(query.dtype)
+ 

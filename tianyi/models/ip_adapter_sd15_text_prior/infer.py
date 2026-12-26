@@ -16,7 +16,7 @@ from ip_adapter import IPAdapter
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config, *, configure=None):
+def load_pipeline(config, device="cuda:0", *, configure=None):
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]), local_files_only=True
     ).to(dtype=torch.float16)
@@ -33,13 +33,13 @@ def load_pipeline(config, *, configure=None):
         snapshot_download(**config["prior"]),
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     checkpoint = Path(snapshot_download(**config["ip_adapter"]))
     adapter = IPAdapter(
         pipe,
         checkpoint / config["image_encoder"],
         str(checkpoint / config["weight"]),
-        "cuda:0",
+        device,
     )
     if configure is not None:
         configure(pipe)

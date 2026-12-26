@@ -5,7 +5,7 @@ import torch
 
 
 @torch.inference_mode()
-def features(images, model, transform, *, device="cuda"):
+def features(images, model, transform, device="cuda"):
     vectors = []
     for start in range(0, len(images), 16):
         batch = torch.stack([transform(image) for image in images[start : start + 16]])

@@ -21,7 +21,7 @@ def detect(detector, path, config):
     ]
 
 
-def main():
+def main(*, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -32,7 +32,7 @@ def main():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = Path(hf_hub_download(**config["checkpoint"]))
     detector = init_detection_model(
-        "retinaface_resnet50", device="cuda:0", model_rootpath=str(checkpoint.parent)
+        "retinaface_resnet50", device=device, model_rootpath=str(checkpoint.parent)
     )
     if args.manifest:
         root = args.manifest.parent

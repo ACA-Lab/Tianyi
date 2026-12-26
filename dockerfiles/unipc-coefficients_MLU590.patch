@@ -1,0 +1,8 @@
+--- a/scheduling_unipc_multistep_coefficients_mlu.py
++++ b/scheduling_unipc_multistep_coefficients_mlu.py
+@@ -840 +840 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu()).to(device).to(x.dtype)
+@@ -978 +978 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)

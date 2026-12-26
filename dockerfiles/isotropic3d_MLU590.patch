@@ -1,0 +1,125 @@
+--- a/threestudio/utils/misc.py
++++ b/threestudio/utils/misc.py
+@@ -5 +4,0 @@
+-import tinycudann as tcnn
+@@ -29 +28 @@
+-    return torch.device(f"cuda:{get_rank()}")
++    return torch.device("mlu:0")
+@@ -91,2 +90 @@
+-    torch.cuda.empty_cache()
+-    tcnn.free_temporary_memory()
++    torch.mlu.empty_cache()
+--- a/threestudio/utils/ops.py
++++ b/threestudio/utils/ops.py
+@@ -7 +6,0 @@
+-from igl import fast_winding_number_for_meshes, point_mesh_squared_distance, read_obj
+@@ -357,0 +357 @@
++        from igl import fast_winding_number_for_meshes
+@@ -366,0 +367 @@
++        from igl import point_mesh_squared_distance
+@@ -392,0 +394 @@
++        from igl import read_obj
+--- a/threestudio/models/networks.py
++++ b/threestudio/models/networks.py
+@@ -3 +3 @@
+-import tinycudann as tcnn
++from tianyi.platforms.MLU_590.isotropic3d.backends import Encoding
+@@ -59,2 +59 @@
+-        with torch.cuda.device(get_rank()):
+-            self.encoding = tcnn.Encoding(in_channels, config, dtype=dtype)
++        self.encoding = Encoding(in_channels, config, dtype=dtype).to("mlu:0")
+@@ -177 +176 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=x.device.type, enabled=False):
+@@ -221 +220 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=x.device.type, enabled=False):
+--- a/threestudio/models/guidance/multiview_diffusion_guidance.py
++++ b/threestudio/models/guidance/multiview_diffusion_guidance.py
+@@ -0,0 +1 @@
++from tianyi.platforms.MLU_590.isotropic3d.sampling import sampler
+@@ -61 +62,2 @@
+-    torch.cuda.empty_cache()
++    if torch.device(device).type == 'mlu':
++        torch.mlu.empty_cache()
+@@ -234,0 +237 @@
++            t = sampler.replace(t, bounds=(self.min_step, self.max_step + 1))
+@@ -244 +247 @@
+-            noise = torch.randn_like(latents)
++            noise = sampler.replace(torch.randn_like(latents), normal=True)
+--- a/isotropic/ldm/modules/attention.py
++++ b/isotropic/ldm/modules/attention.py
+@@ -175 +175 @@
+-            with torch.autocast(enabled=False, device_type = 'cuda'):
++            with torch.autocast(enabled=False, device_type = q.device.type):
+--- a/isotropic/ldm/util.py
++++ b/isotropic/ldm/util.py
+@@ -211 +211,3 @@
+-        with torch.cuda.amp.autocast(
++        device_type = next((t.device.type for t in args if isinstance(t, torch.Tensor)), 'mlu')
++        with torch.autocast(
++            device_type=device_type,
+@@ -213 +215 @@
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.get_autocast_dtype(device_type),
+--- a/launch.py
++++ b/launch.py
+@@ -60,0 +61,3 @@
++    from tianyi.platforms.MLU_590.isotropic3d.runtime import prepare, seed_mlu
++    from tianyi.platforms.MLU_590.isotropic3d.lightning_mlu import trainer_mlu_kwargs
++    prepare()
+@@ -104,0 +108 @@
++    seed_mlu(cfg.seed)
+@@ -168,3 +172 @@
+-        accelerator="gpu",
+-        devices=devices,
+-        **cfg.trainer,
++        **trainer_mlu_kwargs(cfg.trainer),
+--- a/isotropic/ldm/modules/diffusionmodules/model.py
++++ b/isotropic/ldm/modules/diffusionmodules/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.MLU_590.isotropic3d.vae_attention import dispatch as dispatch_vae_attention
+@@ -258 +259 @@
+-        out = xformers.ops.memory_efficient_attention(q, k, v, attn_bias=None, op=self.attention_op)
++        out = dispatch_vae_attention(xformers.ops.memory_efficient_attention, self, q, k, v)
+@@ -504,0 +506 @@
++        self.mid.attn_1._vae_encoder_mid = True
+--- a/threestudio/systems/mvdream.py
++++ b/threestudio/systems/mvdream.py
+@@ -26 +26,2 @@
+-        # self.guidance.requires_grad_(False)
++        from tianyi.platforms.MLU_590.isotropic3d.runtime import split_bias
++        split_bias(self.guidance.model.first_stage_model.encoder)
+--- a/threestudio/__init__.py
++++ b/threestudio/__init__.py
+@@ -36 +36,15 @@
+-from . import data, models, systems
++import threestudio.data.uncond
++import threestudio.data.multiview
++import threestudio.data.random_multiview
++import threestudio.models.background.base
++import threestudio.models.background.solid_color_background
++import threestudio.models.geometry.base
++import threestudio.models.geometry.implicit_volume
++import threestudio.models.materials.base
++import threestudio.models.materials.diffuse_with_point_light_material
++import threestudio.models.renderers.base
++import threestudio.models.renderers.nerf_volume_renderer
++import threestudio.models.guidance.multiview_diffusion_guidance
++import threestudio.models.exporters.base
++import threestudio.systems.base
++import threestudio.systems.mvdream
+--- a/nerfacc/estimators/occ_grid.py
++++ b/nerfacc/estimators/occ_grid.py
+@@ -0,0 +1 @@
++from tianyi.platforms.MLU_590.isotropic3d.sampling import sampler
+@@ -163 +164 @@
+-            near_planes += torch.rand_like(near_planes) * render_step_size
++            near_planes += sampler.replace(torch.rand_like(near_planes)) * render_step_size
+@@ -267,0 +269 @@
++            uniform_indices = sampler.replace(uniform_indices, bounds=(0, self.cells_per_lvl))
+@@ -272,0 +275 @@
++                selector = sampler.replace(selector, bounds=(0, len(occupied_indices)))
+@@ -299 +302 @@
+-                grid_coords + torch.rand_like(grid_coords, dtype=torch.float32)
++                grid_coords + sampler.replace(torch.rand_like(grid_coords, dtype=torch.float32))

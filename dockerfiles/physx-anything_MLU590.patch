@@ -1,0 +1,29 @@
+--- a/trellis/models/__init__.py
++++ b/trellis/models/__init__.py
+@@ -60 +60,2 @@
+-    model.load_state_dict(torch.load(model_file, weights_only=True))
++    state = torch.load(model_file, map_location='cpu', weights_only=True)
++    model.load_state_dict(state, strict=True)
+--- a/trellis/pipelines/base.py
++++ b/trellis/pipelines/base.py
+@@ -40,10 +40,4 @@
+-            try:
+-                if 'ckpt_new' in v:
+-                    _models[k] = models.from_pretrained_config(f"{path}/{v}")
+-                else:
+-                    _models[k] = models.from_pretrained(f"{path}/{v}")
+-            except:
+-                if 'ckpt_new' in v:
+-                    _models[k] = models.from_pretrained_config(v)
+-                else:
+-                    _models[k] = models.from_pretrained(v)
++            if 'ckpt_new' in v:
++                _models[k] = models.from_pretrained_config(f"{path}/{v}")
++            else:
++                _models[k] = models.from_pretrained(f"{path}/{v}")
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -9 +8,0 @@
+-import rembg
+@@ -98,0 +98 @@
++            import rembg

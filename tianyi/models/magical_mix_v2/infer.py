@@ -40,8 +40,10 @@ def generate(
     ).images[0]
 
 
-def main():
-    load = partial(load_pipeline, scheduler_class=EulerAncestralDiscreteScheduler)
+def main(device="cuda:0"):
+    load = partial(
+        load_pipeline, scheduler_class=EulerAncestralDiscreteScheduler, device=device
+    )
     run_cli(load, CONFIG, __doc__, generate=generate)
 
 

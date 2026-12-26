@@ -1,0 +1,137 @@
+--- a/generate.py
++++ b/generate.py
+@@ -17,0 +18 @@
++import sys
+@@ -34,0 +36,9 @@
++sys.modules["transformer_engine"] = None
++sys.modules["transformer_engine_torch"] = None
++
++from diffusers.utils import import_utils
++
++import_utils._xformers_available = False
++
++from tianyi.platforms.MLU_590.precision import set_precision
++from hyvideo.commons import maybe_fallback_attn_mode
+@@ -38,3 +47,0 @@
+-
+-parallel_dims = initialize_parallel_state(sp=int(os.environ.get('WORLD_SIZE', '1')))
+-torch.cuda.set_device(int(os.environ.get('LOCAL_RANK', '0')))
+@@ -175 +182 @@
+-        device = torch.device('cuda')
++        device = torch.device('mlu', 0)
+@@ -199,0 +207,3 @@
++    if maybe_fallback_attn_mode(pipe.transformer.attn_mode) != "flash2":
++        raise RuntimeError("HunyuanVideo I2V requires MLU FlashAttention 2")
++
+@@ -455,0 +466,4 @@
++    set_precision()
++    torch.mlu.set_device(0)
++    dist.init_process_group(backend="cncl")
++    initialize_parallel_state(sp=1)
+--- a/hyvideo/commons/__init__.py
++++ b/hyvideo/commons/__init__.py
+@@ -160 +160 @@
+-    return 'nvidia h' in torch.cuda.get_device_properties(0).name.lower()
++    return False
+@@ -244 +244 @@
+-    if not torch.cuda.is_available():
++    if not torch.mlu.is_available():
+@@ -246,4 +246,4 @@
+-    device = device if device is not None else torch.cuda.current_device()
+-    props = torch.cuda.get_device_properties(device)
+-    if hasattr(torch.cuda, 'get_per_process_memory_fraction'):
+-        memory_fraction = torch.cuda.get_per_process_memory_fraction()
++    device = device if device is not None else torch.mlu.current_device()
++    props = torch.mlu.get_device_properties(device)
++    if hasattr(torch.mlu, 'get_per_process_memory_fraction'):
++        memory_fraction = torch.mlu.get_per_process_memory_fraction()
+--- a/hyvideo/commons/parallel_states.py
++++ b/hyvideo/commons/parallel_states.py
+@@ -35 +35 @@
+-        self.build_mesh("cuda")
++        self.build_mesh("mlu")
+--- a/hyvideo/models/autoencoders/hunyuanvideo_15_vae.py
++++ b/hyvideo/models/autoencoders/hunyuanvideo_15_vae.py
+@@ -60,0 +61,25 @@
++
++
++def prepare_vae_all_gather(
++    decoded_tiles: torch.Tensor,
++    decoded_metas: torch.Tensor,
++    world_size: int,
++):
++    """Stage the original VAE collective payloads as CNCL-compatible contiguous memory."""
++    if decoded_tiles.ndim != 6 or decoded_metas.ndim != 2:
++        raise ValueError('VAE collective payload rank differs')
++    if decoded_tiles.device != decoded_metas.device:
++        raise ValueError('VAE collective payload devices differ')
++    if world_size < 1:
++        raise ValueError('VAE collective world size differs')
++    send_tiles = decoded_tiles.contiguous()
++    send_metas = decoded_metas.contiguous()
++    receive_tiles = [
++        torch.empty(send_tiles.shape, dtype=send_tiles.dtype, device=send_tiles.device)
++        for _ in range(world_size)
++    ]
++    receive_metas = [
++        torch.empty(send_metas.shape, dtype=send_metas.dtype, device=send_metas.device)
++        for _ in range(world_size)
++    ]
++    return send_tiles, send_metas, receive_tiles, receive_metas
+@@ -730,5 +755,8 @@
+-        tiles_gather_list = [torch.empty_like(decoded_tiles) for _ in range(world_size)]
+-        metas_gather_list = [torch.empty_like(decoded_metas) for _ in range(world_size)]
+-
+-        dist.all_gather(tiles_gather_list, decoded_tiles, group=get_parallel_state().sp_group)
+-        dist.all_gather(metas_gather_list, decoded_metas, group=get_parallel_state().sp_group)
++        sp_group = get_parallel_state().sp_group
++        decoded_tiles, decoded_metas, tiles_gather_list, metas_gather_list = prepare_vae_all_gather(
++            decoded_tiles,
++            decoded_metas,
++            world_size,
++        )
++        dist.all_gather(tiles_gather_list, decoded_tiles, group=sp_group)
++        dist.all_gather(metas_gather_list, decoded_metas, group=sp_group)
+--- a/hyvideo/pipelines/hunyuan_video_pipeline.py
++++ b/hyvideo/pipelines/hunyuan_video_pipeline.py
+@@ -851 +851 @@
+-            with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++            with torch.autocast(device_type=self.execution_device.type, dtype=torch.float16, enabled=True):
+@@ -1227 +1227 @@
+-                with torch.autocast(device_type="cuda", dtype=self.target_dtype, enabled=self.autocast_enabled):
++                with torch.autocast(device_type=self.execution_device.type, dtype=self.target_dtype, enabled=self.autocast_enabled):
+@@ -1298 +1298 @@
+-                with torch.autocast(device_type="cuda", dtype=self.vae_dtype, enabled=self.vae_autocast_enabled), auto_offload_model(self.vae, self.execution_device, enabled=self.enable_offloading), self.vae.memory_efficient_context():
++                with torch.autocast(device_type=self.execution_device.type, dtype=self.vae_dtype, enabled=self.vae_autocast_enabled), auto_offload_model(self.vae, self.execution_device, enabled=self.enable_offloading), self.vae.memory_efficient_context():
+@@ -1408 +1408 @@
+-                'onload_device': torch.device('cuda'),
++                'onload_device': self.execution_device,
+@@ -1484 +1484 @@
+-            device = torch.device('cuda')
++            device = torch.device('mlu', 0)
+@@ -1535 +1535 @@
+-            execution_device='cuda',
++            execution_device='mlu:0',
+--- a/diffusers/hooks/group_offloading.py
++++ b/diffusers/hooks/group_offloading.py
+@@ -562,0 +563,10 @@
++
++
++def _create_offload_stream(onload_device: torch.device):
++    if torch.cuda.is_available():
++        return torch.cuda.Stream()
++    if hasattr(torch, "xpu") and torch.xpu.is_available():
++        return torch.Stream()
++    if onload_device.type == "mlu" and hasattr(torch, "mlu") and torch.mlu.is_available():
++        return torch.mlu.Stream(device=onload_device)
++    raise ValueError("Using streams for data transfer requires a CUDA, Intel XPU, or MLU device.")
+@@ -667,8 +677 @@
+-    stream = None
+-    if use_stream:
+-        if torch.cuda.is_available():
+-            stream = torch.cuda.Stream()
+-        elif hasattr(torch, "xpu") and torch.xpu.is_available():
+-            stream = torch.Stream()
+-        else:
+-            raise ValueError("Using streams for data transfer requires a CUDA device, or an Intel XPU device.")
++    stream = _create_offload_stream(onload_device) if use_stream else None

@@ -1,0 +1,331 @@
+#include <cnrt.h>
+
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+#define M_TILE 128
+#define K_PAD 64
+#define QK_K 256
+#define Q4_BYTES 144
+#define Q6_BYTES 210
+
+struct __attribute__((packed)) Q8Block {
+    uint16_t d;
+    uint16_t s;
+    int8_t qs[32];
+};
+
+static_assert(sizeof(Q8Block) == 36, "Q8_1 layout");
+
+static __mlu_func__ inline uint32_t fp32_bits(float value) {
+    union {
+        float f;
+        uint32_t u;
+    } bits;
+    bits.f = value;
+    return bits.u;
+}
+
+static __mlu_func__ inline float fp32_from_bits(uint32_t value) {
+    union {
+        float f;
+        uint32_t u;
+    } bits;
+    bits.u = value;
+    return bits.f;
+}
+
+static __mlu_func__ float fp16_to_fp32(uint16_t h) {
+    const uint32_t w = (uint32_t)h << 16;
+    const uint32_t sign = w & 0x80000000u;
+    const uint32_t two_w = w + w;
+    const uint32_t exp_offset = 0xE0u << 23;
+    const float exp_scale = fp32_from_bits(0x7800000u);
+    const float normalized_value = fp32_from_bits((two_w >> 4) + exp_offset) * exp_scale;
+    const uint32_t magic_mask = 126u << 23;
+    const float denormalized_value = fp32_from_bits((two_w >> 17) | magic_mask) - 0.5f;
+    const uint32_t result =
+        sign | (two_w < (1u << 27) ? fp32_bits(denormalized_value) : fp32_bits(normalized_value));
+    return fp32_from_bits(result);
+}
+
+static __mlu_func__ uint16_t fp32_to_fp16(float value) {
+    const float scale_to_inf = fp32_from_bits(0x77800000u);
+    const float scale_to_zero = fp32_from_bits(0x08800000u);
+    float base = (fabsf(value) * scale_to_inf) * scale_to_zero;
+    const uint32_t w = fp32_bits(value);
+    const uint32_t shl1_w = w + w;
+    const uint32_t sign = w & 0x80000000u;
+    uint32_t bias = shl1_w & 0xFF000000u;
+    if (bias < 0x71000000u)
+        bias = 0x71000000u;
+    base = fp32_from_bits((bias >> 1) + 0x07800000u) + base;
+    const uint32_t bits = fp32_bits(base);
+    const uint32_t exp_bits = (bits >> 13) & 0x00007C00u;
+    const uint32_t mantissa_bits = bits & 0x00000FFFu;
+    const uint32_t nonsign = exp_bits + mantissa_bits;
+    return (uint16_t)((sign >> 16) | (shl1_w > 0xFF000000u ? 0x7E00u : nonsign));
+}
+
+static __mlu_func__ int round_away(float value) {
+    return (int)(value >= 0.0f ? value + 0.5f : value - 0.5f);
+}
+
+static __mlu_func__ void quantize_q8_1(const float *x, Q8Block *out) {
+    for (int ib = 0; ib < 8; ++ib) {
+        float amax = 0.0f;
+        for (int j = 0; j < 32; ++j) {
+            const float v = fabsf(x[ib * 32 + j]);
+            amax = v > amax ? v : amax;
+        }
+        const float d = amax / 127.0f;
+        const float id = d != 0.0f ? 1.0f / d : 0.0f;
+        out[ib].d = fp32_to_fp16(d);
+        int sum = 0;
+        for (int j = 0; j < 32; ++j) {
+            const int q = round_away(x[ib * 32 + j] * id);
+            out[ib].qs[j] = (int8_t)q;
+            sum += q;
+        }
+        out[ib].s = fp32_to_fp16((float)sum * d);
+    }
+}
+
+static __mlu_func__ void q4_scale_min(int group, const uint8_t *scales, uint8_t *sc, uint8_t *mn) {
+    if (group < 4) {
+        *sc = scales[group] & 63;
+        *mn = scales[group + 4] & 63;
+    } else {
+        *sc = (scales[group + 4] & 0x0F) | ((scales[group - 4] >> 6) << 4);
+        *mn = (scales[group + 4] >> 4) | ((scales[group] >> 6) << 4);
+    }
+}
+
+static __mlu_func__ int q6_value(const uint8_t *block, int idx) {
+    const int segment = idx >> 7;
+    const int rem = idx & 127;
+    const int quadrant = rem >> 5;
+    const int l = rem & 31;
+    const uint8_t *ql = block + 64 * segment;
+    const uint8_t *qh = block + 128 + 32 * segment;
+    int q;
+    if (quadrant == 0)
+        q = (ql[l] & 0x0F) | (((qh[l] >> 0) & 3) << 4);
+    else if (quadrant == 1)
+        q = (ql[l + 32] & 0x0F) | (((qh[l] >> 2) & 3) << 4);
+    else if (quadrant == 2)
+        q = (ql[l] >> 4) | (((qh[l] >> 4) & 3) << 4);
+    else
+        q = (ql[l + 32] >> 4) | (((qh[l] >> 6) & 3) << 4);
+    return q - 32;
+}
+
+static __mlu_func__ uint16_t load_f16(const uint8_t *p) {
+    return (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8));
+}
+
+__mlu_global__ void q4k_tile128(const uint8_t *weights, const float *act, float *result, int k,
+                                int ncols, int row_stride, int col_stride) {
+    const int n_blocks = k / QK_K;
+    // Each independent Block owns one original row tile, no cross-block operations.
+    weights += (uint64_t)taskId * M_TILE * n_blocks * Q4_BYTES;
+    result += (uint64_t)taskId * M_TILE * row_stride;
+    __nram__ uint8_t w[M_TILE * Q4_BYTES];
+    __nram__ float act_tmp[QK_K];
+    __nram__ Q8Block q8[64 * 8];
+    __nram__ int8_t a[M_TILE * K_PAD];
+    __nram__ int8_t b_stage[64 * K_PAD];
+    __wram__ int8_t b[64 * K_PAD];
+    __nram__ float c[M_TILE * 64];
+    __nram__ float sum_d[M_TILE * 64];
+    __nram__ float sum_m[M_TILE * 64];
+    __nram__ float accum[M_TILE * 64];
+    for (int i = 0; i < M_TILE * 64; ++i) {
+        accum[i] = 0.0f;
+    }
+    for (int block = 0; block < n_blocks; ++block) {
+        for (int i = 0; i < M_TILE * 64; ++i) {
+            sum_d[i] = 0.0f;
+            sum_m[i] = 0.0f;
+        }
+        for (int r = 0; r < M_TILE; ++r) {
+            const uint8_t *src = weights + ((uint64_t)r * n_blocks + block) * Q4_BYTES;
+            __memcpy(w + r * Q4_BYTES, src, Q4_BYTES, GDRAM2NRAM);
+        }
+        for (int n = 0; n < ncols; ++n) {
+            __memcpy(act_tmp, act + ((uint64_t)n * k + block * QK_K), sizeof(act_tmp), GDRAM2NRAM);
+            quantize_q8_1(act_tmp, q8 + n * 8);
+        }
+        for (int group = 0; group < 8; ++group) {
+            for (int r = 0; r < M_TILE; ++r) {
+                const uint8_t *row = w + r * Q4_BYTES;
+                const uint8_t *q = row + 16 + 32 * (group / 2);
+                const int shift = 4 * (group & 1);
+                for (int j = 0; j < 32; ++j) {
+                    a[r * K_PAD + j] = (int8_t)((q[j] >> shift) & 0x0F);
+                }
+                for (int j = 32; j < K_PAD; ++j)
+                    a[r * K_PAD + j] = 0;
+            }
+            for (int i = 0; i < 64 * K_PAD; ++i)
+                b_stage[i] = 0;
+            for (int n = 0; n < ncols; ++n) {
+                const Q8Block *q8n = q8 + n * 8 + group;
+                for (int j = 0; j < 32; ++j)
+                    b_stage[n * K_PAD + j] = q8n->qs[j];
+            }
+            __memcpy(b, b_stage, sizeof(b_stage), NRAM2WRAM);
+            __sync();
+            __bang_matmul(c, a, b, M_TILE, K_PAD, 64, 0);
+            for (int r = 0; r < M_TILE; ++r) {
+                const uint8_t *row = w + r * Q4_BYTES;
+                uint8_t sc, mn;
+                q4_scale_min(group, row + 4, &sc, &mn);
+                for (int n = 0; n < ncols; ++n) {
+                    const Q8Block *q8n = q8 + n * 8 + group;
+                    const int i = r * 64 + n;
+                    sum_d[i] += fp16_to_fp32(q8n->d) * (float)sc * c[i];
+                    sum_m[i] += fp16_to_fp32(q8n->s) * (float)mn;
+                }
+            }
+        }
+        for (int r = 0; r < M_TILE; ++r) {
+            const uint8_t *row = w + r * Q4_BYTES;
+            const float d4 = fp16_to_fp32(load_f16(row));
+            const float m4 = fp16_to_fp32(load_f16(row + 2));
+            for (int n = 0; n < ncols; ++n) {
+                const int i = r * 64 + n;
+                accum[i] += d4 * sum_d[i] - m4 * sum_m[i];
+            }
+        }
+    }
+    for (int r = 0; r < M_TILE; ++r) {
+        for (int n = 0; n < ncols; ++n) {
+            const int i = r * 64 + n;
+            result[(uint64_t)r * row_stride + (uint64_t)n * col_stride] = accum[i];
+        }
+    }
+}
+
+__mlu_global__ void q6k_tile128(const uint8_t *weights, const float *act, float *result, int k,
+                                int ncols, int row_stride, int col_stride) {
+    const int n_blocks = k / QK_K;
+    // Each independent Block owns one original row tile, no cross-block operations.
+    weights += (uint64_t)taskId * M_TILE * n_blocks * Q6_BYTES;
+    result += (uint64_t)taskId * M_TILE * row_stride;
+    __nram__ uint8_t w[M_TILE * Q6_BYTES];
+    __nram__ float act_tmp[QK_K];
+    __nram__ Q8Block q8[64 * 8];
+    __nram__ int8_t a[M_TILE * K_PAD];
+    __nram__ int8_t b_stage[64 * K_PAD];
+    __wram__ int8_t b[64 * K_PAD];
+    __nram__ float c[M_TILE * 64];
+    __nram__ float sum_d[M_TILE * 64];
+    __nram__ float accum[M_TILE * 64];
+    for (int i = 0; i < M_TILE * 64; ++i)
+        accum[i] = 0.0f;
+    for (int block = 0; block < n_blocks; ++block) {
+        for (int i = 0; i < M_TILE * 64; ++i)
+            sum_d[i] = 0.0f;
+        for (int r = 0; r < M_TILE; ++r) {
+            const uint8_t *src = weights + ((uint64_t)r * n_blocks + block) * Q6_BYTES;
+            __memcpy(w + r * Q6_BYTES, src, Q6_BYTES, GDRAM2NRAM);
+        }
+        for (int n = 0; n < ncols; ++n) {
+            __memcpy(act_tmp, act + ((uint64_t)n * k + block * QK_K), sizeof(act_tmp), GDRAM2NRAM);
+            quantize_q8_1(act_tmp, q8 + n * 8);
+        }
+        for (int group = 0; group < 16; ++group) {
+            for (int r = 0; r < M_TILE; ++r) {
+                const uint8_t *row = w + r * Q6_BYTES;
+                for (int j = 0; j < 16; ++j) {
+                    a[r * K_PAD + j] = (int8_t)q6_value(row, group * 16 + j);
+                }
+                for (int j = 16; j < K_PAD; ++j)
+                    a[r * K_PAD + j] = 0;
+            }
+            for (int i = 0; i < 64 * K_PAD; ++i)
+                b_stage[i] = 0;
+            for (int n = 0; n < ncols; ++n) {
+                const Q8Block *q8n = q8 + n * 8 + group / 2;
+                const int base = (group & 1) * 16;
+                for (int j = 0; j < 16; ++j)
+                    b_stage[n * K_PAD + j] = q8n->qs[base + j];
+            }
+            __memcpy(b, b_stage, sizeof(b_stage), NRAM2WRAM);
+            __sync();
+            __bang_matmul(c, a, b, M_TILE, K_PAD, 64, 0);
+            for (int r = 0; r < M_TILE; ++r) {
+                const uint8_t *row = w + r * Q6_BYTES;
+                const float sc = (float)(int8_t)row[192 + group];
+                for (int n = 0; n < ncols; ++n) {
+                    const int i = r * 64 + n;
+                    sum_d[i] += fp16_to_fp32(q8[n * 8 + group / 2].d) * sc * c[i];
+                }
+            }
+        }
+        for (int r = 0; r < M_TILE; ++r) {
+            const uint8_t *row = w + r * Q6_BYTES;
+            const float d6 = fp16_to_fp32(load_f16(row + 208));
+            for (int n = 0; n < ncols; ++n) {
+                const int i = r * 64 + n;
+                accum[i] += d6 * sum_d[i];
+            }
+        }
+    }
+    for (int r = 0; r < M_TILE; ++r) {
+        for (int n = 0; n < ncols; ++n) {
+            result[(uint64_t)r * row_stride + (uint64_t)n * col_stride] = accum[r * 64 + n];
+        }
+    }
+}
+
+#define CHECK_CNRT(call)                                                                           \
+    do {                                                                                           \
+        const cnrtRet_t result_ = (call);                                                          \
+        if (result_ != cnrtSuccess)                                                                \
+            return (int)result_ + 100;                                                             \
+    } while (0)
+
+static int run_matrix_dev(bool q6, const void *weights, const float *act, float *out, int rows,
+                          int k, int ncols, int out_stride) {
+    if (rows <= 0 || rows % M_TILE != 0 || ncols <= 0 || out_stride < rows || k <= 0 ||
+        k % QK_K != 0)
+        return 2;
+    unsigned int count = 0;
+    CHECK_CNRT(cnrtGetDeviceCount(&count));
+    if (count != 1)
+        return 3;
+    CHECK_CNRT(cnrtSetDevice(0));
+    cnrtQueue_t queue;
+    CHECK_CNRT(cnrtQueueCreate(&queue));
+    cnrtDim3_t dim = {1, 1, 1};
+    dim.x = rows / M_TILE;
+    for (int nt = 0; nt < ncols; nt += 64) {
+        const int n_cur = ncols - nt < 64 ? ncols - nt : 64;
+        const float *at = act + (uint64_t)nt * k;
+        float *yt = out + (uint64_t)nt * out_stride;
+        const uint8_t *wt = (const uint8_t *)weights;
+        if (q6)
+            q6k_tile128<<<dim, cnrtFuncTypeBlock, queue>>>(wt, at, yt, k, n_cur, 1, out_stride);
+        else
+            q4k_tile128<<<dim, cnrtFuncTypeBlock, queue>>>(wt, at, yt, k, n_cur, 1, out_stride);
+        CHECK_CNRT(cnrtPeekAtLastError());
+    }
+    CHECK_CNRT(cnrtQueueSync(queue));
+    cnrtQueueDestroy(queue);
+    return 0;
+}
+
+extern "C" int ggml_mlu_q4k_matmul_dev(const void *weights, const float *act, float *out, int rows,
+                                       int k, int ncols, int out_stride) {
+    return run_matrix_dev(false, weights, act, out, rows, k, ncols, out_stride);
+}
+
+extern "C" int ggml_mlu_q6k_matmul_dev(const void *weights, const float *act, float *out, int rows,
+                                       int k, int ncols, int out_stride) {
+    return run_matrix_dev(true, weights, act, out, rows, k, ncols, out_stride);
+}

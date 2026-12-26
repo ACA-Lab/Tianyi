@@ -14,7 +14,7 @@ from tianyi.models.video_diffusion import read_requests, write_video
 
 
 @torch.inference_mode()
-def save_features(work, requests, negative, qwen, size):
+def save_features(work, requests, negative, qwen, size, device):
     source = snapshot_download(**qwen)
     processor = AutoProcessor.from_pretrained(source, local_files_only=True)
     model = (
@@ -25,7 +25,7 @@ def save_features(work, requests, negative, qwen, size):
             local_files_only=True,
         )
         .eval()
-        .to("cuda:0")
+        .to(device)
     )
     for index, request in enumerate(requests):
         with Image.open(request["image"]) as reference:
@@ -50,7 +50,7 @@ def save_features(work, requests, negative, qwen, size):
             )
             inputs = processor(
                 text=chat, images=[qwen_image], padding=True, return_tensors="pt"
-            ).to("cuda:0")
+            ).to(device)
             hidden_states = model(
                 **inputs, output_hidden_states=True, use_cache=False
             ).hidden_states
@@ -58,7 +58,7 @@ def save_features(work, requests, negative, qwen, size):
             del hidden_states
 
 
-def main():
+def main(*, device="cuda:0", prepare_server=None):
     requests = read_requests(__doc__, image_conditioned=True)
     model_dir = Path(__file__).resolve().parent
     config = json.loads((model_dir / "config.json").read_text())
@@ -86,8 +86,12 @@ def main():
             graph["11"]["inputs"]["text"],
             config["qwen"],
             (video["width"], video["height"]),
+            device,
         )
-        torch.cuda.empty_cache()
+        if prepare_server:
+            prepare_server(work, config)
+        else:
+            torch.cuda.empty_cache()
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
                 graph["4"]["inputs"]["image"] = f"{index}.png"

@@ -31,9 +31,9 @@ class Generator(nn.Module):
         return self.net(noise)
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    model = Generator().cuda()
+    model = Generator().to(device)
     state = torch.load(
         hf_hub_download(**config["checkpoint"]), map_location="cpu", weights_only=True
     )
@@ -41,18 +41,19 @@ def load_model():
     return model.eval()
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    model = load_model()
+    torch.set_num_threads(4)
+    model = load_model(device)
     with torch.inference_mode():
         for position in range(args.count):
             torch.manual_seed(args.seed + position)
-            output = model(torch.randn(1, 128, 1, 1, device="cuda"))
+            output = model(torch.randn(1, 128, 1, 1, device=device))
             save_image(
                 output, args.output_dir / f"{position:04d}.png", normalize=True, nrow=1
             )

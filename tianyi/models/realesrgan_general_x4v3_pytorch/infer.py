@@ -29,7 +29,7 @@ class SRVGGNetCompact(nn.Module):
         )
 
 
-def load_model():
+def load_model(device="cuda:0"):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
     ]
@@ -38,14 +38,19 @@ def load_model():
     )
     model = SRVGGNetCompact()
     model.load_state_dict(state["params"])
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 @torch.inference_mode()
-def upscale(model, image):
+def predict(model, image):
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32)
-    tensor = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).cuda() / 255
-    pixels = model(tensor).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy()
+    device = next(model.parameters()).device
+    tensor = torch.from_numpy(rgb).permute(2, 0, 1)[None].to(device) / 255
+    return model(tensor).clamp(0, 1)[0].permute(1, 2, 0)
+
+
+def upscale(model, image):
+    pixels = predict(model, image).cpu().numpy()
     return Image.fromarray(np.rint(pixels * 255).astype(np.uint8))
 
 

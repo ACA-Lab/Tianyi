@@ -24,15 +24,14 @@ def recall(scores, ties):
     }
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
-    protocol = json.loads(
-        Path(infer.__file__).with_name("inaturalist.json").read_text()
-    )
+    infer = import_module(f"{model_package}.{args.model}.infer")
+    model = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
+    protocol = json.loads((model / "inaturalist.json").read_text())
     rows, paths = load_photos(
         Path(__file__).with_name("photos.jsonl"), args.output_dir / "photos"
     )

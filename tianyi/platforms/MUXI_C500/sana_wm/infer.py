@@ -11,6 +11,6 @@ if __name__ == "__main__":
         ":/opt/maca/ffmpeg/lib:/opt/maca/ffmpeg/thirdparty/lib"
     )
 
-    from tianyi.models.sana_wm.infer import main
+    from tianyi.models.sana_wm.infer import run
 
-    main()
+    run()

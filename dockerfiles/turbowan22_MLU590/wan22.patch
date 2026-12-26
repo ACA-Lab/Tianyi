@@ -1,0 +1,271 @@
+--- a/turbodiffusion/SLA/core.py
++++ b/turbodiffusion/SLA/core.py
+@@ -34,2 +34,3 @@
+-from .kernel import _attention
+-from .utils import get_block_map, get_cuda_arch
++from .utils import get_block_map as cuda_block_map, get_cuda_arch
++from .mlu_sparse_attention import get_block_map
++from .sparse_attention_batched import sparse_forward_batched
+@@ -102 +103 @@
+-        o_s = _attention.apply(q, k, v, sparse_map, lut, real_topk, self.BLKQ, self.BLKK)
++        o_s = sparse_forward_batched(q, k, v, lut, self.BLKQ, self.BLKK, query_blocks_per_chunk=12)
+@@ -112 +113 @@
+-        with torch.amp.autocast('cuda', dtype=self.dtype):
++        with torch.amp.autocast(q.device.type, dtype=self.dtype):
+@@ -187,3 +188,3 @@
+-            sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=64, BLKK=128)
+-        else:
+-            sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=128, BLKK=64)
++            sparse_map, lut, real_topk = cuda_block_map(q, k, topk_ratio=self.topk, BLKQ=64, BLKK=128)
++        else:
++            sparse_map, lut, real_topk = cuda_block_map(q, k, topk_ratio=self.topk, BLKQ=128, BLKK=64)
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -39 +39 @@
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx
+--- a/turbodiffusion/imaginaire/utils/distributed.py
++++ b/turbodiffusion/imaginaire/utils/distributed.py
+@@ -28 +27,0 @@
+-import pynvml
+@@ -33 +31,0 @@
+-from imaginaire.utils.device import Device
+@@ -44,4 +41,0 @@
+-try:
+-    from megatron.core import parallel_state
+-except ImportError:
+-    print("Megatron-core is not installed.")
+@@ -53,0 +48,3 @@
++
++    import pynvml
++    from imaginaire.utils.device import Device
+@@ -125 +122 @@
+-    return torch.cuda.current_device() == 0
++    return int(os.environ.get('LOCAL_RANK', '0')) == 0
+@@ -187,0 +185,2 @@
++            from megatron.core import parallel_state
++
+--- a/turbodiffusion/inference/modify_model.py
++++ b/turbodiffusion/inference/modify_model.py
+@@ -84 +84 @@
+-tensor_kwargs = {"device": "cuda", "dtype": torch.bfloat16}
++tensor_kwargs = {"device": "mlu", "dtype": torch.bfloat16}
+--- a/turbodiffusion/inference/wan2.2_i2v_infer.py
++++ b/turbodiffusion/inference/wan2.2_i2v_infer.py
+@@ -19,0 +20 @@
++import torch_mlu
+@@ -32,0 +34 @@
++from ops.project import close
+@@ -92 +94 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -94 +96 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -147 +149 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -178 +180 @@
+-        device=init_noise.device,
++        device="cpu",
+@@ -184 +186,2 @@
+-    x = init_noise.to(torch.float64) * t_steps[0]
++    # MLU590 has no native FP64. Keep the ODE state and updates on the host.
++    x = init_noise.cpu().to(dtype=torch.float64) * t_steps[0]
+@@ -187 +190 @@
+-    high_noise_model.cuda()
++    high_noise_model.to(tensor_kwargs["device"])
+@@ -193,2 +196,2 @@
+-            torch.cuda.empty_cache()
+-            low_noise_model.cuda()
++            torch.mlu.empty_cache()
++            low_noise_model.to(tensor_kwargs["device"])
+@@ -199,3 +202,5 @@
+-            v_pred = net(x_B_C_T_H_W=x.to(**tensor_kwargs), timesteps_B_T=(t_cur.float() * ones * 1000).to(**tensor_kwargs), **condition).to(
+-                torch.float64
+-            )
++            v_pred = net(
++                x_B_C_T_H_W=x.to(dtype=tensor_kwargs["dtype"]).to(tensor_kwargs["device"]),
++                timesteps_B_T=(t_cur.float() * ones * 1000).to(dtype=tensor_kwargs["dtype"]).to(tensor_kwargs["device"]),
++                **condition,
++            ).cpu().to(dtype=torch.float64)
+@@ -210,2 +215,3 @@
+-                )
+-    samples = x.float()
++                ).cpu()
++    close()
++    samples = x.to(dtype=torch.float32).to(tensor_kwargs["device"])
+@@ -213 +219 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/turbodiffusion/ops/core.py
++++ b/turbodiffusion/ops/core.py
+@@ -9 +9 @@
+-from turbo_diffusion_ops import quant_cuda, gemm_cuda
++from .mlu_int8_tiles import quant_cuda, gemm_cuda
+@@ -442 +442,3 @@
+-        return rmsnorm(x.float(), self.weight, self.eps).to(x.dtype)
++        z = x.float()
++        inv = (z.square().mean(dim=-1, keepdim=True) + self.eps).sqrt().reciprocal()
++        return (z * inv * self.weight).to(x.dtype)
+@@ -478 +480,9 @@
+-        return layernorm(x.float(), self.weight, self.bias, self.eps, self.elementwise_affine).to(x.dtype)
++        z = x.float()
++        centered = z - z.mean(dim=-1, keepdim=True)
++        inv = (centered.square().mean(dim=-1, keepdim=True) + self.eps).sqrt().reciprocal()
++        normalized = centered * inv
++        if self.elementwise_affine:
++            normalized = normalized * self.weight
++            if self.bias is not None:
++                normalized = normalized + self.bias
++        return normalized.to(x.dtype)
+--- a/turbodiffusion/rcm/networks/wan2pt1.py
++++ b/turbodiffusion/rcm/networks/wan2pt1.py
+@@ -81,3 +81,3 @@
+-        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().cuda()
+-        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().cuda() / dim_h
+-        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().cuda() / dim_t
++        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().to("mlu")
++        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().to("mlu") / dim_h
++        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().to("mlu") / dim_t
+@@ -143,0 +144,10 @@
++def fp32_linear_sequence(sequence, value):
++    for layer in sequence:
++        if isinstance(layer, nn.Linear):
++            bias = layer.bias.float() if layer.bias is not None else None
++            value = torch.nn.functional.linear(value, layer.weight.float(), bias)
++        else:
++            value = layer(value)
++    return value
++
++
+@@ -211 +221 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -399 +409 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -405 +415 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -412 +422 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", enabled=False):
+@@ -451 +461 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -671,3 +681,3 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e_B_D = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t_B).float())
+-            e0_B_6_D = self.time_projection(e_B_D).unflatten(1, (6, self.dim))
++        with amp.autocast("mlu", enabled=False):
++            e_B_D = fp32_linear_sequence(self.time_embedding, sinusoidal_embedding_1d(self.freq_dim, t_B.cpu()).float().to(t_B.device))
++            e0_B_6_D = fp32_linear_sequence(self.time_projection, e_B_D).unflatten(1, (6, self.dim))
+--- a/turbodiffusion/rcm/networks/wan2pt2.py
++++ b/turbodiffusion/rcm/networks/wan2pt2.py
+@@ -81,3 +81,3 @@
+-        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().cuda()
+-        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().cuda() / dim_h
+-        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().cuda() / dim_t
++        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().to("mlu")
++        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().to("mlu") / dim_h
++        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().to("mlu") / dim_t
+@@ -115,3 +115,10 @@
+-        h_spatial_freqs = 1.0 / (h_theta**self.dim_spatial_range)
+-        w_spatial_freqs = 1.0 / (w_theta**self.dim_spatial_range)
+-        temporal_freqs = 1.0 / (t_theta**self.dim_temporal_range)
++        assert self.seq.device == self.dim_spatial_range.device == self.dim_temporal_range.device
++        assert self.seq.dtype == self.dim_spatial_range.dtype == self.dim_temporal_range.dtype == torch.float32
++        spatial = self.dim_spatial_range.cpu()
++        temporal = self.dim_temporal_range.cpu()
++        h_spatial_freqs = 1.0 / (h_theta**spatial)
++        w_spatial_freqs = 1.0 / (w_theta**spatial)
++        temporal_freqs = 1.0 / (t_theta**temporal)
++        h_spatial_freqs = h_spatial_freqs.to(self.seq.device)
++        w_spatial_freqs = w_spatial_freqs.to(self.seq.device)
++        temporal_freqs = temporal_freqs.to(self.seq.device)
+@@ -143,0 +151,10 @@
++def fp32_linear_sequence(sequence, value):
++    for layer in sequence:
++        if isinstance(layer, nn.Linear):
++            bias = layer.bias.float() if layer.bias is not None else None
++            value = torch.nn.functional.linear(value, layer.weight.float(), bias)
++        else:
++            value = layer(value)
++    return value
++
++
+@@ -211 +228 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -349 +366 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -355 +372 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -362 +379 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", enabled=False):
+@@ -401 +418 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", enabled=False):
+@@ -403 +420,6 @@
+-            x = self.head(self.norm(x) * (1 + e[1]) + e[0])
++            modulated = self.norm(x) * (1 + e[1]) + e[0]
++            weight = self.head.weight.float()
++            bias = self.head.bias.float()
++            assert modulated.dtype == weight.dtype == bias.dtype == torch.float32
++            y = torch.nn.functional.linear(modulated, weight, bias)
++            x = y
+@@ -611,3 +633,5 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e_B_D = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t_B).float())
+-            e0_B_6_D = self.time_projection(e_B_D).unflatten(1, (6, self.dim))
++        with amp.autocast("mlu", enabled=False):
++            position_cpu = t_B.cpu()
++            sinusoid_cpu = sinusoidal_embedding_1d(self.freq_dim, position_cpu)
++            e_B_D = fp32_linear_sequence(self.time_embedding, sinusoid_cpu.float().to(t_B.device))
++            e0_B_6_D = fp32_linear_sequence(self.time_projection, e_B_D).unflatten(1, (6, self.dim))
+@@ -656,0 +681 @@
++        assert x_B_C_T_H_W.dtype == torch.float32
+--- a/turbodiffusion/rcm/tokenizers/wan2pt1.py
++++ b/turbodiffusion/rcm/tokenizers/wan2pt1.py
+@@ -53,3 +53,4 @@
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)
+@@ -602 +603 @@
+-    def __init__(self, z_dim=16, vae_pth="", dtype=torch.float, device="cuda", is_amp=True, temporal_window: int = 4):
++    def __init__(self, z_dim=16, vae_pth="", dtype=torch.float, device="mlu", is_amp=True, temporal_window: int = 4):
+@@ -655 +656 @@
+-            self.context = torch.amp.autocast("cuda", dtype=dtype)
++            self.context = torch.amp.autocast("mlu", dtype=dtype)
+--- a/turbodiffusion/rcm/utils/attention.py
++++ b/turbodiffusion/rcm/utils/attention.py
+@@ -58,0 +59 @@
++from contextlib import nullcontext
+@@ -137 +138,4 @@
+-    cc, backends, kern = _get_sdpa_config(q.device, is_half)
++    if q.device.type == 'mlu':
++        cc, backends, kern = 0, (), lambda **kwargs: nullcontext()
++    else:
++        cc, backends, kern = _get_sdpa_config(q.device, is_half)
+--- a/turbodiffusion/rcm/utils/umt5.py
++++ b/turbodiffusion/rcm/utils/umt5.py
+@@ -472 +472 @@
+-            map_location="cuda",
++            map_location="mlu",
+@@ -485 +485 @@
+-        device=torch.cuda.current_device(),
++        device="mlu",
+@@ -527 +527 @@
+-    device: str = "cuda",
++    device: str = "mlu",
+@@ -545 +545 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()

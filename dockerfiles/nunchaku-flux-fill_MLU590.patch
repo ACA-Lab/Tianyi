@@ -1,0 +1,231 @@
+--- a/nunchaku/__init__.py
++++ b/nunchaku/__init__.py
+@@ -1,15 +1,2 @@
+-from .models import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-    NunchakuT5EncoderModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++import torch_mlu
++from .models.transformers.transformer_flux import NunchakuFluxTransformer2dModel
+--- a/nunchaku/models/__init__.py
++++ b/nunchaku/models/__init__.py
+@@ -1,15 +1 @@
+-from .text_encoders.t5_encoder import NunchakuT5EncoderModel
+-from .transformers import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++from .transformers.transformer_flux import NunchakuFluxTransformer2dModel
+--- a/nunchaku/models/transformers/__init__.py
++++ b/nunchaku/models/transformers/__init__.py
+@@ -1,11 +1 @@
+ from .transformer_flux import NunchakuFluxTransformer2dModel
+-from .transformer_flux_v2 import NunchakuFluxTransformer2DModelV2
+-from .transformer_qwenimage import NunchakuQwenImageTransformer2DModel
+-from .transformer_sana import NunchakuSanaTransformer2DModel
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
+--- a/nunchaku/models/transformers/transformer_flux.py
++++ b/nunchaku/models/transformers/transformer_flux.py
+@@ -412,16 +412,18 @@
+         torch.Tensor
+             Rotary embedding tensor.
+         """
++        original_device = ids.device
++        ids = ids.to('cpu')
+         if Version(diffusers.__version__) >= Version("0.31.0"):
+             ids = ids[None, ...]
+         n_axes = ids.shape[-1]
+         emb = torch.cat([rope(ids[..., i], self.axes_dim[i], self.theta) for i in range(n_axes)], dim=-3)
+-        return emb.unsqueeze(1)
++        return emb.unsqueeze(1).to(original_device)
+
+
+ def load_quantized_module(
+     path_or_state_dict: str | os.PathLike[str] | dict[str, torch.Tensor],
+-    device: str | torch.device = "cuda",
++    device: str | torch.device = "mlu",
+     use_fp4: bool = False,
+     offload: bool = False,
+     bf16: bool = True,
+@@ -448,7 +450,7 @@
+         Loaded quantized model.
+     """
+     device = torch.device(device)
+-    assert device.type == "cuda"
++    assert device.type == "mlu"
+     m = QuantizedFluxModel()
+     cutils.disable_memory_auto_release()
+     m.init(use_fp4, offload, bf16, 0 if device.index is None else device.index)
+@@ -549,7 +551,7 @@
+         NunchakuFluxTransformer2dModel or (NunchakuFluxTransformer2dModel, dict)
+             The loaded model, and optionally metadata if `return_metadata=True`.
+         """
+-        device = kwargs.get("device", "cuda")
++        device = kwargs.get("device", "mlu")
+         if isinstance(device, str):
+             device = torch.device(device)
+         offload = kwargs.get("offload", False)
+@@ -620,7 +622,7 @@
+         else:
+             return transformer
+
+-    def inject_quantized_module(self, m: QuantizedFluxModel, device: str | torch.device = "cuda"):
++    def inject_quantized_module(self, m: QuantizedFluxModel, device: str | torch.device = "mlu"):
+         """
+         Injects a quantized module into the model and sets up transformer blocks.
+
+--- a/nunchaku/utils.py
++++ b/nunchaku/utils.py
+@@ -188,7 +188,7 @@
+
+ def get_precision(
+     precision: str = "auto",
+-    device: str | torch.device = "cuda",
++    device: str | torch.device = "mlu",
+     pretrained_model_name_or_path: str | os.PathLike[str] | None = None,
+ ) -> str:
+     """
+@@ -199,7 +199,7 @@
+     precision : str, optional
+         "auto", "int4", or "fp4" (default: "auto").
+     device : str or torch.device, optional
+-        Device to check (default: "cuda").
++        Device to check (default: "mlu").
+     pretrained_model_name_or_path : str or os.PathLike or None, optional
+         Model name or path for warning checks.
+
+@@ -213,13 +213,16 @@
+     AssertionError
+         If precision is not one of "auto", "int4", or "fp4".
+     """
++    if torch.device(device).type == "mlu":
++        assert precision in ("auto", "int4"), "MLU backend implements original INT4 only"
++        return "int4"
+     assert precision in ("auto", "int4", "fp4")
+     if precision == "auto":
+         if isinstance(device, str):
+             device = torch.device(device)
+         capability = torch.cuda.get_device_capability(0 if device.index is None else device.index)
+         sm = f"{capability[0]}{capability[1]}"
+-        precision = "fp4" if sm == "120" else "int4"
++        precision = "fp4" if sm in ["120", "121"] else "int4"
+     if pretrained_model_name_or_path is not None:
+         if precision == "int4":
+             if "fp4" in str(pretrained_model_name_or_path):
+@@ -230,14 +233,14 @@
+     return precision
+
+
+-def is_turing(device: str | torch.device = "cuda") -> bool:
++def is_turing(device: str | torch.device = "mlu") -> bool:
+     """
+     Check if the current GPU is a Turing GPU (compute capability 7.5).
+
+     Parameters
+     ----------
+     device : str or torch.device, optional
+-        Device to check (default: "cuda").
++        Device to check (default: "mlu").
+
+     Returns
+     -------
+@@ -252,14 +255,14 @@
+     return sm == "75"
+
+
+-def get_gpu_memory(device: str | torch.device = "cuda", unit: str = "GiB") -> int:
++def get_gpu_memory(device: str | torch.device = "mlu", unit: str = "GiB") -> int:
+     """
+     Get the total memory of the current GPU.
+
+     Parameters
+     ----------
+     device : str or torch.device, optional
+-        Device to check (default: "cuda").
++        Device to check (default: "mlu").
+     unit : str, optional
+         Unit for memory ("GiB", "MiB", or "B") (default: "GiB").
+
+@@ -285,7 +288,7 @@
+         return memory
+
+
+-def check_hardware_compatibility(quantization_config: dict, device: str | torch.device = "cuda"):
++def check_hardware_compatibility(quantization_config: dict, device: str | torch.device = "mlu"):
+     """
+     Check if the quantization config is compatible with the current GPU.
+
+@@ -294,7 +297,7 @@
+     quantization_config : dict
+         Quantization configuration dictionary.
+     device : str or torch.device, optional
+-        Device to check (default: "cuda").
++        Device to check (default: "mlu").
+
+     Raises
+     ------
+@@ -303,9 +306,13 @@
+     """
+     if isinstance(device, str):
+         device = torch.device(device)
++    if device.type == "mlu":
++        assert quantization_config["weight"]["dtype"] == "int4" and quantization_config["activation"]["dtype"] == "int4"
++        assert quantization_config["weight"]["group_size"] == quantization_config["activation"]["group_size"] == 64
++        return
+     capability = torch.cuda.get_device_capability(0 if device.index is None else device.index)
+     sm = f"{capability[0]}{capability[1]}"
+-    if sm == "120":  # you can only use the fp4 models
++    if sm in ["120", "121"]:  # you can only use the fp4 models
+         if quantization_config["weight"]["dtype"] != "fp4_e2m1_all":
+             raise ValueError('Please use "fp4" quantization for Blackwell GPUs. ')
+     elif sm in ["75", "80", "86", "89"]:
+--- /dev/null
++++ b/nunchaku/_C.py
+@@ -0,0 +1,20 @@
++from tianyi.platforms.MLU_590.nunchaku_flux_fill.backend import QuantizedFluxModel
++
++
++class AllocatorControl:
++    @staticmethod
++    def disable_memory_auto_release():
++        # The MLU allocator owns the packed tensors.
++        return None
++
++
++class UnavailableOps:
++    def __getattr__(self, name):
++        def unsupported(*args, **kwargs):
++            raise NotImplementedError(f"Nunchaku CUDA operator {name} has no MLU port")
++
++        return unsupported
++
++
++utils = AllocatorControl()
++ops = UnavailableOps()

@@ -50,7 +50,7 @@ def score_pairs(poses, pairs, annotations):
     }
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["reloc3r_512"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -58,7 +58,7 @@ def main():
     pose_dir = output / "poses"
     pose_dir.mkdir(parents=True, exist_ok=True)
 
-    model, image_size = load_model()
+    model, image_size = load_model(device)
     results = []
     for name, paths, annotations in scenes(output, limit=SCENE_COUNT):
         poses, pairs = predict_pairs(model, image_size, paths)

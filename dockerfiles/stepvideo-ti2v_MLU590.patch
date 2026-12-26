@@ -1,0 +1,259 @@
+--- a/api/call_remote_server.py
++++ b/api/call_remote_server.py
+@@ -8,5 +8,3 @@
+-import argparse
+-
+-
+-device = f'cuda:{torch.cuda.device_count()-1}'
+-torch.cuda.set_device(device)
++
++
++device = "mlu:3"
+@@ -41 +39 @@
+-        ).to(dtype).to(device).eval()
++        ).to(dtype).cpu().eval()
+@@ -49 +47 @@
+-                device = next(self.vae.parameters()).device
++                self.vae.to(device)
+@@ -50,0 +49,2 @@
++                self.vae.cpu()
++                torch.mlu.empty_cache()
+@@ -56,2 +56,2 @@
+-                torch.cuda.empty_cache()
+-                return None
++                torch.mlu.empty_cache()
++                raise
+@@ -63,2 +63,7 @@
+-                device = next(self.vae.parameters()).device
+-                latents = self.vae.encode(videos.to(dtype).to(device))*self.scale_factor
++                self.vae.to(device)
++                with torch.random.fork_rng(devices=[3],device_type="mlu"):
++                    torch.mlu.set_rng_state(self.api_rng,3)
++                    latents = self.vae.encode(videos.to(dtype).to(device))*self.scale_factor
++                    self.api_rng = torch.mlu.get_rng_state(3)
++                self.vae.cpu()
++                torch.mlu.empty_cache()
+@@ -70,2 +75,2 @@
+-                torch.cuda.empty_cache()
+-                return None
++                torch.mlu.empty_cache()
++                raise
+@@ -73,0 +79 @@
++
+@@ -86 +92 @@
+-                response = pickle.dumps(video_latents)
++                response = pickle.dumps(video_latents.cpu())
+@@ -90 +96 @@
+-                return Response(e)
++                raise
+@@ -107 +113 @@
+-                response = pickle.dumps(video_latents)
++                response = pickle.dumps(video_latents.cpu())
+@@ -111 +117 @@
+-                return Response(e)
++                raise
+@@ -119,0 +126 @@
++        self.embedding_cache = {}
+@@ -123 +130 @@
+-        text_encoder = STEP1TextEncoder(model_dir, max_length=320).to(dtype).to(device).eval()
++        text_encoder = STEP1TextEncoder(model_dir, max_length=320).to(dtype).cpu().eval()
+@@ -124,0 +132,12 @@
++        # StepLLM shares the fourth MLU with a DiT shard.
++        # Keep original layers on CPU and transfer only the executing block.
++        handles=[]
++        def pre(module, inputs):
++            module.to(device)
++        def post(module, inputs, outputs):
++            module.cpu()
++            return outputs
++        for block in text_encoder.text_encoder.transformer.layers:
++            handles.append(block.register_forward_pre_hook(pre))
++            handles.append(block.register_forward_hook(post))
++        text_encoder._cpu_offload_handles=handles
+@@ -129 +148 @@
+-        clip = HunyuanClip(model_dir, max_length=77).to(device).eval()
++        clip = HunyuanClip(model_dir, max_length=77).cpu().eval()
+@@ -133,0 +153,3 @@
++        key=tuple(prompts) if not isinstance(prompts,str) else (prompts,)
++        if key in self.embedding_cache:
++            return self.embedding_cache[key]
+@@ -135,0 +158,2 @@
++                self.text_encoder.text_encoder.tok_embeddings.to(device)
++                self.clip.to(device)
+@@ -148,0 +173,4 @@
++                self.text_encoder.cpu()
++                self.clip.cpu()
++                torch.mlu.empty_cache()
++                self.embedding_cache[key]=data
+@@ -152,5 +180,4 @@
+-                return None
+-
+-
+-
+-lock = threading.Lock()
++                raise
++
++
++
+@@ -173 +200 @@
+-                return Response(e)
++                raise
+@@ -213,8 +240,2 @@
+-    def run(self, host="0.0.0.0", port=8080):
+-        self.app.run(host, port=port, threaded=True, debug=False)
+-
+-
+-if __name__ == "__main__":
+-    args = parsed_args()
+-    flask_server = RemoteServer(args)
+-    flask_server.run(host="0.0.0.0", port=args.port)
++    def run(self, host="127.0.0.1", port=8080):
++        self.app.run(host, port=port, threaded=False, debug=False)
+--- a/stepvideo/diffusion/video_pipeline.py
++++ b/stepvideo/diffusion/video_pipeline.py
+@@ -8,0 +9 @@
++from tianyi.platforms.MLU_590.stepvideo_ti2v import rendezvous
+@@ -43,0 +45 @@
++                response.raise_for_status()
+@@ -127,0 +130,2 @@
++        torch.mlu.synchronize()
++        rendezvous.wait("caption_ready")
+@@ -128,0 +133 @@
++        rendezvous.wait("caption_returned")
+@@ -137,0 +143,2 @@
++        torch.mlu.synchronize()
++        rendezvous.wait("encode_ready")
+@@ -138,0 +146 @@
++        rendezvous.wait("encode_returned")
+@@ -413,3 +421,11 @@
+-        if not torch.distributed.is_initialized() or int(torch.distributed.get_rank())==0:
+-            if not output_type == "latent":
+-                video = self.decode_vae(latents)
++        # Free every TP shard before the separate native VAE API uses its GPU.
++        self.transformer.cpu()
++        torch.mlu.empty_cache()
++        torch.mlu.synchronize()
++        rendezvous.wait("decode_ready")
++
++        if torch.distributed.get_rank() == 0 and output_type != "latent":
++            video = self.decode_vae(latents)
++        rendezvous.wait("decode_returned")
++        if torch.distributed.get_rank() == 0:
++            if output_type != "latent":
+--- a/stepvideo/modules/attentions.py
++++ b/stepvideo/modules/attentions.py
+@@ -55,0 +56,3 @@
++        from xfuser.core.distributed.parallel_state import get_sequence_parallel_world_size
++        if get_sequence_parallel_world_size() == 1:
++            return self.torch_attn_func(q, k, v, causal=causal, **kwargs)
+--- a/stepvideo/modules/blocks.py
++++ b/stepvideo/modules/blocks.py
+@@ -57 +57 @@
+-        xqkv = xqkv.view(*x.shape[:-1], self.n_heads, 3*self.head_dim)
++        xqkv = xqkv.view(*x.shape[:-1], getattr(self, "n_heads_per_tp", self.n_heads), 3*self.head_dim)
+@@ -107 +107 @@
+-        xq = xq.view(*xq.shape[:-1], self.n_heads, self.head_dim)
++        xq = xq.view(*xq.shape[:-1], getattr(self, "n_heads_per_tp", self.n_heads), self.head_dim)
+@@ -110 +110 @@
+-        xkv = xkv.view(*xkv.shape[:-1], self.n_heads, 2*self.head_dim)
++        xkv = xkv.view(*xkv.shape[:-1], getattr(self, "n_heads_per_tp", self.n_heads), 2*self.head_dim)
+--- a/stepvideo/modules/rope.py
++++ b/stepvideo/modules/rope.py
+@@ -14 +14,4 @@
+-            inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
++            # MLU scalar-base rpow can allocate a Double fill. Keep the original
++            # float32 frequency expression on CPU, then transfer without a cast.
++            exponent = torch.arange(0, D, 2, device="cpu").float() / D
++            inv_freq = (1.0 / (self.base ** exponent)).to(device=device)
+--- a/stepvideo/parallel.py
++++ b/stepvideo/parallel.py
+@@ -3,0 +4 @@
++import os
+@@ -6,2 +7,5 @@
+-def initialize_parall_group(ring_degree, ulysses_degree):
+-    dist.init_process_group("nccl")
++def initialize_parall_group(ring_degree, ulysses_degree, tensor_parallel_degree):
++    backend = "cncl"
++    local_rank = int(os.environ["LOCAL_RANK"])
++    torch.mlu.set_device(local_rank)
++    dist.init_process_group(backend)
+@@ -10 +14,3 @@
+-        world_size=dist.get_world_size()
++        world_size=dist.get_world_size(),
++        local_rank=local_rank,
++        backend=backend,
+@@ -16,0 +23,2 @@
++        tensor_parallel_degree=tensor_parallel_degree,
++        backend=backend,
+@@ -18 +25,0 @@
+-    torch.cuda.set_device(dist.get_rank())
+--- a/stepvideo/text_encoder/__init__.py
++++ b/stepvideo/text_encoder/__init__.py
+@@ -1,20 +1 @@
+-import torch
+-from stepvideo.config import parse_args
+-import os
+-
+-
+-accepted_version = {
+-    '2.2': 'liboptimus_ths-torch2.2-cu121.cpython-310-x86_64-linux-gnu.so',
+-    '2.3': 'liboptimus_ths-torch2.3-cu121.cpython-310-x86_64-linux-gnu.so',
+-    '2.5': 'liboptimus_ths-torch2.5-cu124.cpython-310-x86_64-linux-gnu.so',
+-}
+-
+-try:
+-    args = parse_args()
+-    version = '.'.join(torch.__version__.split('.')[:2])
+-    if version in accepted_version:
+-        torch.ops.load_library(os.path.join(args.model_dir, f'lib/{accepted_version[version]}'))
+-    else:
+-        raise ValueError("Not supported torch version for liboptimus")
+-except Exception as err:
+-    print(err)
++"""Step1 uses causal SDPA on MLU."""
+--- a/stepvideo/text_encoder/flashattention.py
++++ b/stepvideo/text_encoder/flashattention.py
+@@ -13,0 +14 @@
++import torch.nn.functional as F
+@@ -16,0 +18,9 @@
++    if q.device.type != "cuda" or not hasattr(torch.ops, "Optimus"):
++        if return_attn_probs:
++            raise RuntimeError("SDPA fallback does not return attention probabilities")
++        q, k, v = (x.transpose(1, 2) for x in (q, k, v))
++        output = F.scaled_dot_product_attention(
++            q, k, v, dropout_p=dropout_p, is_causal=causal,
++            scale=softmax_scale,
++        )
++        return output.transpose(1, 2)
+--- a/stepvideo/text_encoder/stepllm.py
++++ b/stepvideo/text_encoder/stepllm.py
+@@ -290 +290 @@
+-        with torch.no_grad(), torch.cuda.amp.autocast(dtype=torch.bfloat16):
++        with torch.no_grad(), torch.autocast(device_type=self.device.type, dtype=torch.bfloat16):
+--- a/stepvideo/utils/utils.py
++++ b/stepvideo/utils/utils.py
+@@ -12,3 +12,3 @@
+-    torch.cuda.manual_seed_all(seed)
+-    torch.backends.cudnn.deterministic = True
+-    torch.backends.cudnn.benchmark = False
++    torch.mlu.manual_seed_all(seed)
++    torch.backends.cnnl.deterministic = True
++    torch.backends.cnnl.benchmark = False
+--- a/stepvideo/utils/video_process.py
++++ b/stepvideo/utils/video_process.py
+@@ -31 +31 @@
+-        with imageio.get_writer(output_filename, fps=fps, codec=codec, ffmpeg_params=ffmpeg_params) as vid_writer:
++        with imageio.get_writer(output_filename, format="FFMPEG", fps=fps, codec=codec, ffmpeg_params=ffmpeg_params) as vid_writer:
+--- a/xfuser/model_executor/models/customized/step_video_t2v/rope.py
++++ b/xfuser/model_executor/models/customized/step_video_t2v/rope.py
+@@ -13 +13,4 @@
+-            inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
++            # MLU scalar-base rpow can allocate a Double fill. Keep the original
++            # float32 frequency expression on CPU, then transfer without a cast.
++            exponent = torch.arange(0, D, 2, device="cpu").float() / D
++            inv_freq = (1.0 / (self.base ** exponent)).to(device=device)
+--- a/xfuser/model_executor/models/customized/step_video_t2v/tp_applicator.py
++++ b/xfuser/model_executor/models/customized/step_video_t2v/tp_applicator.py
+@@ -2 +2 @@
+-from xfuser.model_executor.models.customized.step_video_t2v.blocks import SelfAttention, CrossAttention, FeedForward
++from stepvideo.modules.blocks import SelfAttention, CrossAttention, FeedForward

@@ -1,0 +1,173 @@
+--- a/extract_latents.py
++++ b/extract_latents.py
+@@ -5,3 +5,3 @@
+ from torch.utils.data import DataLoader
+-torch.backends.cudnn.benchmark = True
++from tianyi.platforms.MLU_590.precision import set_precision
+ from tqdm import tqdm
+@@ -36,2 +36,3 @@
+ def main(args):
++    set_precision()
+     #print_gpu("startup")
+@@ -67,3 +68,3 @@
+             try:
+-                torch.set_default_device("cuda")
++                torch.set_default_device("mlu:0")
+                 super().__init__(*a, **kw)
+@@ -78,15 +79,15 @@
+             if self.clip_model is not None:
+-                self.clip_model = self._load_to_cuda(self.clip_model)
++                self.clip_model = self._load_to_mlu(self.clip_model)
+
+             if hasattr(self, 't5_model') and self.t5_model is not None:
+-                self.t5_model = self._load_to_cuda(self.t5_model)
++                self.t5_model = self._load_to_mlu(self.t5_model)
+
+             if self.synchformer is not None:
+-                self.synchformer = self._load_to_cuda(self.synchformer)
++                self.synchformer = self._load_to_mlu(self.synchformer)
+             #print_gpu("models_offloaded")
+
+-        def _load_to_cuda(self, model):
++        def _load_to_mlu(self, model):
+             if self.use_half:
+                 model = model.half()
+-            return model.to('cuda')
++            return model.to('mlu:0')
+
+@@ -94,4 +95,4 @@
+         def encode_video_with_clip(self, x, batch_size=-1):
+-            out = super().encode_video_with_clip(x.to('cuda'), batch_size)
+-            torch.cuda.empty_cache()
++            out = super().encode_video_with_clip(x.to('mlu:0'), batch_size)
++            torch.mlu.empty_cache()
+             #print_gpu("after_clip")
+@@ -101,3 +102,3 @@
+         def encode_video_with_sync(self, x, batch_size=-1):
+-            x = x.to('cuda')
++            x = x.to('mlu:0')
+             if self.use_half:
+@@ -105,3 +106,3 @@
+             out = super().encode_video_with_sync(x, batch_size)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             #print_gpu("after_sync")
+@@ -112,3 +113,3 @@
+             out = super().encode_text(text_list)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             #print_gpu("after_text")
+@@ -127,3 +128,3 @@
+
+-            inputs = {k: v.to('cuda') for k, v in inputs.items()}
++            inputs = {k: v.to('mlu:0') for k, v in inputs.items()}
+
+--- a/data_utils/v2a_utils/feature_utils_224.py
++++ b/data_utils/v2a_utils/feature_utils_224.py
+@@ -1,4 +1,4 @@
++from tianyi.platforms.MLU_590.thinksound.weights import metaclip, t5
+ from typing import Literal, Optional
+ import json
+-import open_clip
+ import torch
+@@ -7,3 +7,2 @@
+ from einops import rearrange
+-from open_clip import create_model_from_pretrained
+ from torchvision.transforms import Normalize
+@@ -65,7 +64,7 @@
+         if enable_conditions:
+-            self.clip_model = AutoModel.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++            self.clip_model = AutoModel.from_pretrained(metaclip(), local_files_only=True)
+             self.clip_model = patch_clip(self.clip_model)
+-            self.t5_tokenizer = AutoTokenizer.from_pretrained("google/t5-v1_1-xl")
+-            self.t5_model = T5EncoderModel.from_pretrained("google/t5-v1_1-xl")
+-            self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++            self.t5_tokenizer = AutoTokenizer.from_pretrained(t5(), local_files_only=True)
++            self.t5_model = T5EncoderModel.from_pretrained(t5(), local_files_only=True)
++            self.clip_processor = AutoProcessor.from_pretrained(metaclip(), local_files_only=True)
+             # self.clip_preprocess = Normalize(mean=[0.48145466, 0.4578275, 0.40821073],
+--- a/data_utils/v2a_utils/vggsound_224_no_audio.py
++++ b/data_utils/v2a_utils/vggsound_224_no_audio.py
+@@ -1 +1,2 @@
++from tianyi.platforms.MLU_590.thinksound.weights import metaclip
+ import os
+@@ -10,3 +11,3 @@
+ from torchvision.transforms import v2
+-from torio.io import StreamingMediaDecoder
++from tianyi.platforms.MLU_590.thinksound.frames import decode
+ from torchvision.utils import save_image
+@@ -143,3 +144,3 @@
+         ])
+-        self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++        self.clip_processor = AutoProcessor.from_pretrained(metaclip(), local_files_only=True)
+         self.sync_transform = v2.Compose([
+@@ -159,23 +160,5 @@
+
+-        reader = StreamingMediaDecoder(self.root / (video_id + '.mp4'))
+-        reader.add_basic_video_stream(
+-            frames_per_chunk=int(_CLIP_FPS * self.duration_sec),
+-            frame_rate=_CLIP_FPS,
+-            format='rgb24',
+-        )
+-        reader.add_basic_video_stream(
+-            frames_per_chunk=int(_SYNC_FPS * self.duration_sec),
+-            frame_rate=_SYNC_FPS,
+-            format='rgb24',
+-        )
+-        # reader.add_basic_audio_stream(frames_per_chunk=2**30,)
+-
+-        reader.fill_buffer()
+-        data_chunk = reader.pop_chunks()
+-
+-        clip_chunk = data_chunk[0]
+-        sync_chunk = data_chunk[1]
+-        # audio_chunk = data_chunk[2]
+-        # if len(audio_chunk.shape) != 2:
+-        #     raise RuntimeError(f'error audio shape {video_id}')
++        video = self.root / (video_id + '.mp4')
++        clip_chunk = decode(video, _CLIP_FPS, self.clip_expected_length)
++        sync_chunk = decode(video, _SYNC_FPS, self.sync_expected_length)
+         if clip_chunk is None:
+--- a/ThinkSound/models/embeddings.py
++++ b/ThinkSound/models/embeddings.py
+@@ -23,3 +23,3 @@
+
+-    with torch.amp.autocast(device_type='cuda', enabled=False):
++    with torch.amp.autocast(device_type='mlu', enabled=False):
+         pos = torch.arange(length, dtype=torch.float32, device=device)
+@@ -35,3 +35,3 @@
+ def apply_rope(x: Tensor, rot: Tensor) -> tuple[Tensor, Tensor]:
+-    with torch.amp.autocast(device_type='cuda', enabled=False):
++    with torch.amp.autocast(device_type='mlu', enabled=False):
+         _x = x.float()
+@@ -58,3 +58,3 @@
+
+-        with torch.autocast('cuda', enabled=False):
++        with torch.autocast('mlu', enabled=False):
+             self.freqs = nn.Buffer(
+--- a/ThinkSound/models/pretransforms.py
++++ b/ThinkSound/models/pretransforms.py
+@@ -252,3 +252,3 @@
+     def tokenize(self, x):
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+             return self.model.encode(x.to(torch.float16))[0]
+@@ -256,3 +256,3 @@
+     def decode_tokens(self, tokens):
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+             return self.model.decode(tokens)
+--- a/ThinkSound/inference/sampling.py
++++ b/ThinkSound/inference/sampling.py
+@@ -4,3 +4,2 @@
+
+-import k_diffusion as K
+
+@@ -96,2 +95,3 @@
+ def make_cond_model_fn(model, cond_fn):
++    import k_diffusion as K
+     def cond_model_fn(x, sigma, **kwargs):
+@@ -125,2 +125,3 @@
+
++    import k_diffusion as K
+     denoiser = K.external.VDenoiser(model_fn)

@@ -11,10 +11,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import edit, load_base
 
 
-def load_pipeline(config):
-    pipe = load_base()
-    pipe.enable_model_cpu_offload()
-    lora = config["lora"]
+def apply_lora(pipe, lora):
     path = hf_hub_download(
         lora["repo_id"], filename=lora["weight_name"], revision=lora["revision"]
     )
@@ -27,6 +24,12 @@ def load_pipeline(config):
     converted["proj_out.lora_B.weight"] = up
     pipe.load_lora_weights(converted, adapter_name="detail")
     pipe.set_adapters(["detail"], adapter_weights=[1.0])
+
+
+def load_pipeline(config):
+    pipe = load_base()
+    pipe.enable_model_cpu_offload()
+    apply_lora(pipe, config["lora"])
     return pipe, config["prompt_prefix"]
 
 

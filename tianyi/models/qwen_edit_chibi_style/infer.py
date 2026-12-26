@@ -9,13 +9,13 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_edit_lora import load_single as load_pipeline
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda"):
     with Image.open(request["image"]) as source:
         image = ImageOps.fit(
             source.convert("RGB"), (512, 512), method=Image.Resampling.LANCZOS
         )
     request = {**request, "prompt": "3D Chibi Style " + request["prompt"]}
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 if __name__ == "__main__":

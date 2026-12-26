@@ -1,0 +1,21 @@
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -26 +26 @@
+-    if comfy.model_management.is_device_mps(pos.device) or comfy.model_management.is_intel_xpu() or comfy.model_management.is_directml_enabled():
++    if comfy.model_management.is_device_mps(pos.device) or comfy.model_management.is_intel_xpu() or comfy.model_management.is_directml_enabled() or pos.device.type == "mlu":
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1314,2 +1313,0 @@
+-    props = torch.cuda.get_device_properties(device)
+-
+@@ -1317,2 +1315,3 @@
+-        if props.major > 3:
+-            return True
++        return torch.mlu.get_device_properties(device).major > 3
++
++    props = torch.cuda.get_device_properties(device)
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -110,0 +111,2 @@
++    if theta_numerator.device.type == "mlu":
++        theta = torch.tensor(theta, dtype=theta_numerator.dtype, device=theta_numerator.device)

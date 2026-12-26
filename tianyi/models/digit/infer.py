@@ -45,13 +45,16 @@ def download_weights(work):
     codebook = work / CODEBOOK
     codebook.parent.mkdir(parents=True)
     codebook.symlink_to(hf_hub_download(REPO, CODEBOOK, revision=REVISION))
+    (codebook.parent.parent / "dino_short_224_l3").symlink_to(codebook.parent)
     return [hf_hub_download(REPO, file, revision=REVISION) for file in CHECKPOINTS]
 
 
-def run_stage(work, stage, input_dir, weights, image_dir):
+def run_stage(work, stage, input_dir, weights, image_dir, *, device_type):
     shards = 2 if stage == 1 else 3
+    visibility = f"{device_type.upper()}_VISIBLE_DEVICES"
+    device = getattr(torch, device_type)
     devices = os.environ.get(
-        "CUDA_VISIBLE_DEVICES", ",".join(map(str, range(torch.cuda.device_count())))
+        visibility, ",".join(map(str, range(device.device_count())))
     ).split(",")
     vocab = ("-1", "8192") if stage == 1 else ("8192", "1024")
     subset = "val" if stage == 1 else "generate-val"
@@ -60,10 +63,15 @@ def run_stage(work, stage, input_dir, weights, image_dir):
         if stage == 1
         else ["--max-len-b", "600", "--sampling-topp", "0.8"]
     )
+    generator = (
+        "fairseq_cli.generate"
+        if device_type == "cuda"
+        else "tianyi.platforms.MLU_590.digit.generate"
+    )
     command = [
         sys.executable,
         "-m",
-        "fairseq_cli.generate",
+        generator,
         input_dir,
         "--user-dir",
         SOURCE / "fairseq_user",
@@ -101,7 +109,7 @@ def run_stage(work, stage, input_dir, weights, image_dir):
         target = root / f"shard_{shard}"
         env = {
             **os.environ,
-            "CUDA_VISIBLE_DEVICES": device,
+            visibility: device,
             "IMG_SAVE_DIR": str(image_dir),
         }
         subprocess.run(
@@ -134,7 +142,7 @@ def merge_stage1(paths, merged):
     merged.write_text("".join(tokens + "\n" for _, tokens in records))
 
 
-def main():
+def main(*, device_type="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--input-dir", type=Path, required=True, help="ImageFolder classes"
@@ -150,10 +158,12 @@ def main():
         (data / "val").symlink_to(args.input_dir.resolve())
         images = work / "images"
         images.mkdir()
-        first = run_stage(work, 1, data, stage1_weights, images)
+        first = run_stage(
+            work, 1, data, stage1_weights, images, device_type=device_type
+        )
         second = work / "stage1"
         merge_stage1(first, second / "generate-val.codecs")
-        run_stage(work, 2, second, stage2_weights, images)
+        run_stage(work, 2, second, stage2_weights, images, device_type=device_type)
         for path in images.glob("*_pred.png"):
             shutil.move(path, args.output_dir / path.name)
 

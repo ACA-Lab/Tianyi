@@ -12,7 +12,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     metadata = Path(__file__).resolve().parents[1] / "sd15_controlnet/base.json"
     base = json.loads(metadata.read_text())["config"]
     base["allow_patterns"] += [
@@ -33,15 +33,21 @@ def load_pipeline(config):
         requires_safety_checker=False,
         use_safetensors=True,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
     return pipe
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as segmentation:
-        sample_image(pipe, request, sampling, segmentation.convert("RGB"))
+        sample_image(
+            pipe,
+            request,
+            sampling,
+            segmentation.convert("RGB"),
+            generator_device=device,
+        )
 
 
 if __name__ == "__main__":

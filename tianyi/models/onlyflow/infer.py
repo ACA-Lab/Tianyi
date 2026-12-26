@@ -24,7 +24,7 @@ from tianyi.models.onlyflow.flow import (
 CHANNELS = [320, 640, 1280, 1280]
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = download_files(**config["base"])
     adapter = snapshot_download(
@@ -114,7 +114,7 @@ def load_pipeline():
         scheduler=scheduler,
     )
     torch.backends.cuda.enable_cudnn_sdp(False)
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     pipe.enable_vae_slicing()
     pipe.enable_vae_tiling()
     pipe.enable_free_noise(context_length=16, context_stride=12)
@@ -126,11 +126,11 @@ def load_pipeline():
 
 
 @torch.inference_mode()
-def generate(pipe, raft, request):
+def generate(pipe, raft, request, device="cuda"):
     reference, video = read_source(request["video"])
-    flow = extract_flow(raft.cuda(), video)
+    flow = extract_flow(raft.to(device), video)
     raft.cpu()
-    torch.cuda.empty_cache()
+    torch.get_device_module(device).empty_cache()
     frames = pipe(
         prompt=request["prompt"],
         negative_prompt="bad quality, worst quality",
@@ -156,15 +156,15 @@ def generate(pipe, raft, request):
             frame.save(directory / f"{index:04d}.png")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(8)
-    pipe = load_pipeline()
+    pipe = load_pipeline(device)
     raft = load_raft()
     for line in args.requests.read_text().splitlines():
-        generate(pipe, raft, json.loads(line))
+        generate(pipe, raft, json.loads(line), device)
 
 
 if __name__ == "__main__":

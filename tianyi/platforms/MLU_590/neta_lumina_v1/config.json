@@ -1,0 +1,21 @@
+{
+  "models": [
+    {
+      "repo_id": "neta-art/Neta-Lumina",
+      "modelscope_revision": "48377db716f293aee7d0012968f73720b483178a",
+      "filename": "neta-lumina-v1.0-all-in-one.safetensors",
+      "sha256": "b7ee7c2c848f4c01e95cbd7be437a2196286125fbb5c53a92ea8fedc784249e4",
+      "folder": "checkpoints"
+    }
+  ],
+  "prompt_prefix": "You are an assistant designed to generate anime images based on textual prompts. <Prompt Start> ",
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-cuda-malloc",
+    "--disable-dynamic-vram",
+    "--cache-ram",
+    "16",
+    "0"
+  ],
+  "geneval_device": "cpu"
+}

@@ -34,11 +34,7 @@ def reference_images():
         return list(executor.map(fetch, rows))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("config", nargs="?")
-    parser.add_argument("--device", default="cuda")
-    args = parser.parse_args()
+def main(device="cuda"):
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
@@ -48,14 +44,14 @@ def main():
     model.aux_logits = False
     model.AuxLogits = None
     model.fc = torch.nn.Identity()
-    model.eval().to(args.device)
+    model.eval().to(device)
 
-    real = features(reference_images(), model, weights.transforms(), device=args.device)
+    real = features(reference_images(), model, weights.transforms(), device)
     generated = []
     for path in paths:
         with Image.open(path) as image:
             generated.append(image.convert("RGB"))
-    fake = features(generated, model, weights.transforms(), device=args.device)
+    fake = features(generated, model, weights.transforms(), device)
     result = {
         "reference_count": len(real),
         "generated_count": len(fake),
@@ -65,4 +61,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", nargs="?")
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
+    main(args.device)

@@ -18,3 +18,11 @@ TIANYI_MUXI_PYTHONPATH=/opt/tianyi/trellis2:/opt/tianyi/trellis2/o-voxel:/opt/ti
   bash scripts/run_muxic500.sh -m evaluation.gso_ovoxel.evaluate_MUXIC500 \
   --model trellis2_4b --output-dir /outputs/trellis2_4b/gso_ovoxel_muxic500
 ```
+
+## MLU590
+
+```sh
+python3 evaluation/gso_ovoxel/evaluate_MLU590.py --model trellis2_4b
+```
+
+MLU590 uses PyTorch sparse convolution and SDPA. The geometry and scores are saved in `outputs/trellis2_4b/gso-mlu590/`.

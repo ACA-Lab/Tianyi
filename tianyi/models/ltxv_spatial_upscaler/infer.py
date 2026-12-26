@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 
 
-def load_model():
+def load_model(*, device="cuda"):
     checkpoint = snapshot_download(
         "Lightricks/ltxv-spatial-upscaler-0.9.7",
         revision="c96c168c2bd8bbc82c9fe8259e5f89f8b2ea293f",
@@ -17,7 +17,7 @@ def load_model():
     )
     pipe = LTXLatentUpsamplePipeline.from_pretrained(
         checkpoint, torch_dtype=torch.bfloat16, local_files_only=True
-    ).to("cuda")
+    ).to(device)
     pipe.vae.enable_tiling()
     pipe.vae.use_framewise_encoding = True
     pipe.vae.use_framewise_decoding = True
@@ -38,15 +38,16 @@ def decode(pipe, latents):
 @torch.inference_mode()
 def upscale(pipe, frames, seed):
     width, height = frames[0].size
+    vae = pipe.vae
+    device = vae.device
     video = pipe.video_processor.preprocess_video(frames, height=height, width=width)
     latents = pipe.prepare_latents(
-        video=video.to(device="cuda", dtype=torch.float32),
+        video=video.to(device=device, dtype=torch.float32),
         batch_size=1,
         dtype=torch.float32,
-        device=torch.device("cuda"),
-        generator=torch.Generator("cuda").manual_seed(seed),
+        device=device,
+        generator=torch.Generator(device).manual_seed(seed),
     )
-    vae = pipe.vae
     latents = pipe._denormalize_latents(
         latents, vae.latents_mean, vae.latents_std, vae.config.scaling_factor
     )
@@ -59,7 +60,7 @@ def save_frames(frames, folder):
         frame.save(folder / f"frame_{index:03d}.png", compress_level=3)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -73,7 +74,7 @@ def main():
     if len(files) % 8 != 1:
         parser.error("the LTX VAE requires 8k + 1 consecutive frames")
     frames = [Image.open(path).convert("RGB") for path in files]
-    save_frames(upscale(load_model(), frames, args.seed), args.output_dir)
+    save_frames(upscale(load_model(device=device), frames, args.seed), args.output_dir)
 
 
 if __name__ == "__main__":

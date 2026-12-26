@@ -1,0 +1,8 @@
+--- a/omnivggt/models/omnivggt.py
++++ b/omnivggt/models/omnivggt.py
+@@ -43 +43 @@
+-        with torch.amp.autocast('cuda', enabled=False):
++        with torch.amp.autocast(images.device.type, enabled=False):
+@@ -94 +94 @@
+-        with torch.amp.autocast('cuda', enabled=False):
++        with torch.amp.autocast(images.device.type, enabled=False):

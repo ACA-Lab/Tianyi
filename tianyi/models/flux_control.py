@@ -7,11 +7,14 @@ from diffusers import FluxControlPipeline
 from PIL import Image
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     pipe = FluxControlPipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
     )
-    pipe.enable_model_cpu_offload()
+    if offload_device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.enable_model_cpu_offload(device=offload_device)
     return pipe
 
 

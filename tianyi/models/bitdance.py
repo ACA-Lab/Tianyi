@@ -47,10 +47,15 @@ class BitDanceA100(BitDanceT2IPipeline):
         return super().decode_image(image_latents, image_size, ps)
 
 
-def run(config_path, description):
+def run(config_path, description, load_pipeline=None):
     requests = read_requests(description)
     config = json.loads(config_path.read_text())
-    pipe = BitDanceA100(snapshot_download(**config["checkpoint"]), config["llm_device"])
+    weights = snapshot_download(**config["checkpoint"])
+    pipe = (
+        load_pipeline(weights)
+        if load_pipeline is not None
+        else BitDanceA100(weights, config["llm_device"])
+    )
     for request in requests:
         image = pipe.generate(
             prompt=request["prompt"], seed=request["seed"], **config["sampling"]

@@ -8,12 +8,12 @@ from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
 
 
-def load_checkpoint(config, model_class):
+def load_checkpoint(config, model_class, device="cuda"):
     directory = snapshot_download(**json.loads(config.read_text()))
     tokenizer = AutoTokenizer.from_pretrained(directory)
     model = (
         model_class.from_pretrained(directory, torch_dtype=torch.bfloat16)
-        .to("cuda")
+        .to(device)
         .eval()
     )
     return tokenizer, model
@@ -21,7 +21,7 @@ def load_checkpoint(config, model_class):
 
 @torch.inference_mode()
 def generate(model, token_ids, *, max_new_tokens=16):
-    inputs = torch.tensor([token_ids], device="cuda")
+    inputs = torch.tensor([token_ids], device=model.device)
     return model.generate(
         input_ids=inputs,
         attention_mask=torch.ones_like(inputs),

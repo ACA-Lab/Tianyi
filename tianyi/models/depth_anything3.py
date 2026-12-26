@@ -10,12 +10,12 @@ from depth_anything_3.api import DepthAnything3
 from huggingface_hub import snapshot_download
 
 
-def load(config_file):
+def load(config_file, device="cuda"):
     config = json.loads(config_file.read_text())
     path = snapshot_download(
         **config["checkpoint"], allow_patterns=["config.json", "model.safetensors"]
     )
-    return DepthAnything3.from_pretrained(path).to("cuda").eval()
+    return DepthAnything3.from_pretrained(path).to(device).eval()
 
 
 @torch.inference_mode()

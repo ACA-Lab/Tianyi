@@ -23,18 +23,19 @@ def foreground_image(path):
     return Image.fromarray(np.dstack([rgb, alpha]))
 
 
-def load_vlm(checkpoint, processor_config):
+def load_vlm(checkpoint, processor_config, *, device_map="auto", **processor_options):
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         checkpoint,
         torch_dtype=torch.bfloat16,
         attn_implementation="sdpa",
-        device_map="auto",
+        device_map=device_map,
     ).eval()
     processor = AutoProcessor.from_pretrained(
         processor_config["repo_id"],
         revision=processor_config["revision"],
         min_pixels=65536,
         max_pixels=262144,
+        **processor_options,
     )
     image_processor = processor.image_processor
     image_processor.min_pixels = image_processor.size["shortest_edge"] = 65536

@@ -11,9 +11,9 @@ from tianyi.models.sdxl_base import download_base
 from tianyi.models.sdxl_t2i_adapter import load_pipeline
 
 
-def load_adapter(config):
+def load_adapter(config, device="cuda:0"):
     base = {"pretrained_model_name_or_path": download_base(), "local_files_only": True}
-    pipe = load_pipeline({"base": base, "adapter": config["adapter"]})
+    pipe = load_pipeline({"base": base, "adapter": config["adapter"]}, device=device)
     pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
     pipe.enable_vae_slicing()
     return pipe
@@ -21,7 +21,13 @@ def load_adapter(config):
 
 def generate(pipe, request, sampling):
     with Image.open(request["image"]) as condition:
-        sample_image(pipe, request, sampling, condition.convert("RGB"))
+        sample_image(
+            pipe,
+            request,
+            sampling,
+            condition.convert("RGB"),
+            generator_device=pipe.device,
+        )
 
 
 if __name__ == "__main__":

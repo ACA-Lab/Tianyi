@@ -1,0 +1,116 @@
+--- a/comfy/comfy/model_management.py
++++ b/comfy/comfy/model_management.py
+@@ -1393,0 +1394,2 @@
++    elif is_device_type(device, "mlu"):
++        return torch.mlu.current_stream(device)
+@@ -1516 +1518,2 @@
+-    elif is_device_xpu(device):
++    elif is_device_xpu(device) or is_device_type(device, "mlu"):
++        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+@@ -1519,2 +1522,2 @@
+-            s1 = torch.xpu.Stream(device=device, priority=0)
+-            s1.as_context = torch.xpu.stream
++            s1 = accelerator.Stream(device=device, priority=0)
++            s1.as_context = accelerator.stream
+@@ -1975,0 +1979,3 @@
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+@@ -1977,5 +1982,0 @@
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+-
+--- a/comfy/comfy/ldm/lightricks/latent_upsampler.py
++++ b/comfy/comfy/ldm/lightricks/latent_upsampler.py
+@@ -74 +74 @@
+-            weight = self.kernel.expand(C, 1, 5, 5)  # depthwise
++            weight = self.kernel.to(device=x2d.device, dtype=x2d.dtype).expand(C, 1, 5, 5)  # depthwise
+--- a/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/nodes.py
++++ b/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/nodes.py
+@@ -26 +26,3 @@
+-    if torch.cuda.is_available():
++    if torch.mlu.is_available():
++        torch.mlu.empty_cache()
++    elif torch.cuda.is_available():
+--- a/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/rebels_loaders.py
++++ b/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/rebels_loaders.py
+@@ -183 +183 @@
+-    if _CITY_DEQUANT is None or not torch.cuda.is_available():
++    if _CITY_DEQUANT is None or not torch.mlu.is_available():
+@@ -189 +189 @@
+-        data = torch.zeros((1, type_size), dtype=torch.uint8, device="cuda")
++        data = torch.zeros((1, type_size), dtype=torch.uint8, device=_dev())
+@@ -247,0 +248,2 @@
++                if x.device.type == "mlu":
++                    raise RuntimeError(f"MLU city96 dequant failed for {QT(q).name}") from e
+@@ -251,0 +254,2 @@
++        if x.device.type == "mlu":
++            raise RuntimeError(f"MLU city96 dequant unavailable for {QT(q).name}")
+@@ -490 +494,4 @@
+-def _dev(): return torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
++def _dev():
++    if torch.mlu.device_count() != 1:
++        raise RuntimeError("JoyAI-Echo requires exactly one visible MLU")
++    return torch.device("mlu", 0)
+@@ -613 +620,2 @@
+-            temp_folder = os.path.join(parent_dir, ".gemma_virtual_folder")
++            import tempfile
++            temp_folder = os.path.join(tempfile.gettempdir(), "joyai-gemma")
+--- a/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/rebels_staged.py
++++ b/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/rebels_staged.py
+@@ -365 +365 @@
+-                _gpu_encode = (not encode_on_cpu) and _is_gguf_enc and torch.cuda.is_available()
++                _gpu_encode = (not encode_on_cpu) and _is_gguf_enc and torch.mlu.is_available()
+@@ -387,6 +387,3 @@
+-                        print(f"[StagedJE] GPU encode DISABLED: no GPU dequant kernels "
+-                              f"for {_names} in this encoder. Falling back to CPU encode. "
+-                              f"Fix: requant the Gemma encoder to Q8_0 (universally "
+-                              f"supported, fastest dequant):\n"
+-                              f"  make_gemma_gguf.py --quant Q8_0", flush=True)
+-                        _gpu_encode = False
++                        raise RuntimeError(f"MLU city96 kernels unavailable for Gemma {_names}")
++                if not _gpu_encode and not encode_on_cpu and _is_gguf_enc:
++                    raise RuntimeError("Gemma GGUF encoding requires an MLU")
+@@ -594 +591 @@
+-        with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
++        with torch.random.fork_rng(devices=[device], device_type="mlu"):
+@@ -596,2 +593,2 @@
+-            if device.type == "cuda":
+-                torch.cuda.manual_seed(seed)
++            if device.type == "mlu":
++                torch.mlu.manual_seed(seed)
+@@ -605,2 +602,2 @@
+-        if device.type == "cuda":
+-            torch.cuda.synchronize()
++        if device.type == "mlu":
++            torch.mlu.synchronize(device)
+@@ -639,2 +636,2 @@
+-        if device.type == "cuda":
+-            torch.cuda.synchronize()
++        if device.type == "mlu":
++            torch.mlu.synchronize(device)
+--- a/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/libs/ltx_core/model/transformer/attention.py
++++ b/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/libs/ltx_core/model/transformer/attention.py
+@@ -10,4 +9,0 @@
+-try:
+-    from xformers.ops import memory_efficient_attention
+-except ImportError:
+-    memory_efficient_attention = None
+--- a/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/libs/ltx_distillation/inference/bidirectional_pipeline.py
++++ b/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/libs/ltx_distillation/inference/bidirectional_pipeline.py
+@@ -185,0 +186,3 @@
++        from tianyi.platforms.MLU_590.joyai_echo_gguf.noise import AudioVideoNoise
++
++        rng = AudioVideoNoise(seed)
+@@ -187,2 +190,2 @@
+-        video = torch.randn(video_shape, device=device, dtype=dtype)
+-        audio = torch.randn(audio_shape, device=device, dtype=dtype)
++        video = rng.sample(torch.randn, video_shape, device=device, dtype=dtype)
++        audio = rng.sample(torch.randn, audio_shape, device=device, dtype=dtype)
+@@ -209,2 +212,2 @@
+-                fresh_noise_video = torch.randn_like(video)
+-                fresh_noise_audio = torch.randn_like(audio)
++                fresh_noise_video = rng.sample(torch.randn_like, video)
++                fresh_noise_audio = rng.sample(torch.randn_like, audio)

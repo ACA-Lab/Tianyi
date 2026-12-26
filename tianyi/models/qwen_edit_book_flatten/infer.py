@@ -56,12 +56,12 @@ def load_pipeline(config, *, place_pipeline=place_on_a100):
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
     instruction = "flatten and crop the book image, remove the middle crease, zoom in "
     request = {**request, "prompt": instruction + request["prompt"]}
-    sample_image(pipe, request, sampling, [image])
+    sample_image(pipe, request, sampling, [image], generator_device=generator_device)
 
 
 if __name__ == "__main__":

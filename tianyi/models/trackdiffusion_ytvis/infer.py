@@ -14,7 +14,7 @@ from transformers import CLIPTextModel, CLIPTokenizer
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     base = snapshot_download(**config["base"])
     clip = Path(snapshot_download(**config["clip"]))
@@ -46,14 +46,16 @@ def load_pipeline(config):
         tokenizer=tokenizer,
         unet=unet,
         scheduler=PNDMScheduler.from_config(config["scheduler"]),
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda:0", prepare=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device)
+    if prepare:
+        prepare(pipe)
     sampling = config["sampling"]
     frames, slots = sampling["num_frames"], config["track_slots"]
     for request in requests:
@@ -61,9 +63,9 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
         result = pipe(
             prompt=request["prompt"],
-            generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
-            bbox_prompt=torch.zeros((frames, slots, 4), device="cuda:0"),
-            video_masks=torch.zeros((frames, slots), device="cuda:0"),
+            generator=torch.Generator(device).manual_seed(request["seed"]),
+            bbox_prompt=torch.zeros((frames, slots, 4), device=device),
+            video_masks=torch.zeros((frames, slots), device=device),
             seg_phrases=[""] * (frames * slots),
             output_type="pil",
             **sampling,

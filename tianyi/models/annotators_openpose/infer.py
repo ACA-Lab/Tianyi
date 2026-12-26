@@ -29,7 +29,7 @@ def detect(detector, path, pose_path):
     return {"candidate": candidates.tolist(), "subset": people.tolist()}
 
 
-def main():
+def main(*, load=load_detector):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
-    detector = load_detector()
+    detector = load()
     if args.image:
         record = detect(detector, args.image, output / "pose.png")
         (output / "keypoints.json").write_text(json.dumps(record, indent=2) + "\n")

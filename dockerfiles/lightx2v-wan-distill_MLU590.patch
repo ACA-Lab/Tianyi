@@ -1,0 +1,209 @@
+--- a/lightx2v/common/modules/weight_module.py
++++ b/lightx2v/common/modules/weight_module.py
+@@ -0,0 +1,3 @@
++import torch
++
++
+@@ -99,2 +102,2 @@
+-                if hasattr(param, "cuda"):
+-                    self._parameters[name] = param.cuda()
++                if isinstance(param, torch.Tensor):
++                    self._parameters[name] = param.to("mlu")
+@@ -142,2 +145,2 @@
+-                if hasattr(param, "cuda"):
+-                    self._parameters[name] = param.cuda(non_blocking=True)
++                if isinstance(param, torch.Tensor):
++                    self._parameters[name] = param.to("mlu", non_blocking=True)
+--- a/lightx2v/common/offload/manager.py
++++ b/lightx2v/common/offload/manager.py
+@@ -14,3 +14,3 @@
+-        self.compute_stream = torch.cuda.Stream(priority=-1)
+-        self.cpu_load_stream = torch.cuda.Stream(priority=0)
+-        self.cuda_load_stream = torch.cuda.Stream(priority=0)
++        self.compute_stream = torch.mlu.Stream(priority=-1)
++        self.cpu_load_stream = torch.mlu.Stream(priority=0)
++        self.cuda_load_stream = torch.mlu.Stream(priority=0)
+@@ -29 +29 @@
+-        with torch.cuda.stream(self.cuda_load_stream):
++        with torch.mlu.stream(self.cuda_load_stream):
+@@ -32 +32 @@
+-        with torch.cuda.stream(self.cpu_load_stream):
++        with torch.mlu.stream(self.cpu_load_stream):
+--- a/lightx2v/common/ops/attn/flash_attn.py
++++ b/lightx2v/common/ops/attn/flash_attn.py
+@@ -20,0 +21,16 @@
++def _mlu_flash_attn(q, k, v, cu_q, cu_kv, max_q, max_kv):
++    import torch
++    from torch_mlu_ops import flash_attention
++
++    if (max_q, max_kv) not in ((32760, 32760), (32760, 512)):
++        raise ValueError("Expected 832 x 480 video tokens or 512 text tokens")
++    q, k, v = q.contiguous(), k.contiguous(), v.contiguous()
++    out = torch.empty_like(q)
++    flash_attention(
++        q, k, v, out, cu_q, cu_kv, None, None, max_q, max_kv,
++        128 ** -0.5, False, -1, -1, torch.float32, False,
++        None, None, None, None, None, torch.bfloat16,
++    )
++    return out.reshape(max_q, -1)
++
++
+@@ -36,0 +53,4 @@
++        if q.device.type == "mlu":
++            return _mlu_flash_attn(q, k, v, cu_seqlens_q, cu_seqlens_kv,
++                                         max_seqlen_q, max_seqlen_kv)
++
+--- a/lightx2v/common/ops/attn/sage_attn.py
++++ b/lightx2v/common/ops/attn/sage_attn.py
+@@ -8,12 +8 @@
+-if torch.cuda.get_device_capability(0) == (8, 9):
+-    try:
+-        from sageattention import sageattn_qk_int8_pv_fp16_triton as sageattn
+-    except ImportError:
+-        logger.info("sageattn not found, please install sageattention first")
+-        sageattn = None
+-else:
+-    try:
+-        from sageattention import sageattn
+-    except ImportError:
+-        logger.info("sageattn not found, please install sageattention first")
+-        sageattn = None
++sageattn = None
+--- a/lightx2v/common/ops/conv/conv3d.py
++++ b/lightx2v/common/ops/conv/conv3d.py
+@@ -60 +60 @@
+-        self.weight = self.weight.cuda(non_blocking=non_blocking)
++        self.weight = self.weight.to("mlu", non_blocking=non_blocking)
+@@ -62 +62 @@
+-            self.bias = self.bias.cuda(non_blocking=non_blocking)
++            self.bias = self.bias.to("mlu", non_blocking=non_blocking)
+--- a/lightx2v/common/ops/mm/mm_weight.py
++++ b/lightx2v/common/ops/mm/mm_weight.py
+@@ -65 +65 @@
+-        self.weight = self.pin_weight.cuda(non_blocking=non_blocking)
++        self.weight = self.pin_weight.to("mlu", non_blocking=non_blocking)
+@@ -67 +67 @@
+-            self.weight_scale = self.pin_weight_scale.cuda(non_blocking=non_blocking)
++            self.weight_scale = self.pin_weight_scale.to("mlu", non_blocking=non_blocking)
+@@ -69 +69 @@
+-            self.bias = self.pin_bias.cuda(non_blocking=non_blocking)
++            self.bias = self.pin_bias.to("mlu", non_blocking=non_blocking)
+--- a/lightx2v/common/ops/norm/layer_norm_weight.py
++++ b/lightx2v/common/ops/norm/layer_norm_weight.py
+@@ -68 +68 @@
+-            self.weight = self.weight.cuda(non_blocking=non_blocking)
++            self.weight = self.weight.to("mlu", non_blocking=non_blocking)
+@@ -70 +70 @@
+-            self.bias = self.bias.cuda(non_blocking=non_blocking)
++            self.bias = self.bias.to("mlu", non_blocking=non_blocking)
+--- a/lightx2v/common/ops/norm/rms_norm_weight.py
++++ b/lightx2v/common/ops/norm/rms_norm_weight.py
+@@ -51 +51 @@
+-        self.weight = self.weight.cuda(non_blocking=non_blocking)
++        self.weight = self.weight.to("mlu", non_blocking=non_blocking)
+--- a/lightx2v/common/ops/tensor/tensor.py
++++ b/lightx2v/common/ops/tensor/tensor.py
+@@ -44 +44 @@
+-        self.tensor = self.tensor.cuda(non_blocking=non_blocking)
++        self.tensor = self.tensor.to("mlu", non_blocking=non_blocking)
+--- a/lightx2v/models/input_encoders/hf/wan/t5/model.py
++++ b/lightx2v/models/input_encoders/hf/wan/t5/model.py
+@@ -33,2 +33,2 @@
+-    if torch.cuda.is_available():
+-        torch.cuda.empty_cache()
++    if torch.mlu.is_available():
++        torch.mlu.empty_cache()
+@@ -538 +538 @@
+-        device=torch.cuda.current_device(),
++        device="mlu",
+@@ -593 +593 @@
+-        self.model = self.model.to("cuda")
++        self.model = self.model.to("mlu")
+@@ -604,2 +604,2 @@
+-        ids = ids.cuda()
+-        mask = mask.cuda()
++        ids = ids.to("mlu")
++        mask = mask.to("mlu")
+--- a/lightx2v/models/networks/wan/infer/offload/transformer_infer.py
++++ b/lightx2v/models/networks/wan/infer/offload/transformer_infer.py
+@@ -70 +70 @@
+-            with torch.cuda.stream(self.weights_stream_mgr.compute_stream):
++            with torch.mlu.stream(self.weights_stream_mgr.compute_stream):
+--- a/lightx2v/models/networks/wan/infer/pre_infer.py
++++ b/lightx2v/models/networks/wan/infer/pre_infer.py
+@@ -23 +23 @@
+-        ).cuda()
++        ).to("mlu")
+--- a/lightx2v/models/networks/wan/model.py
++++ b/lightx2v/models/networks/wan/model.py
+@@ -270 +270 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/lightx2v/models/runners/default_runner.py
++++ b/lightx2v/models/runners/default_runner.py
+@@ -169 +169 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -199 +199 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -13 +13 @@
+-        self.device = torch.device("cuda")
++        self.device = torch.device("mlu")
+--- a/lightx2v/models/schedulers/wan/step_distill/scheduler.py
++++ b/lightx2v/models/schedulers/wan/step_distill/scheduler.py
+@@ -6,0 +7 @@
++from tianyi.platforms.MLU_590.a100_noise import normal_noise
+@@ -18,0 +20,11 @@
++
++    def draw_noise(self, shape):
++        values, self.noise_offset = normal_noise(self.seed, math.prod(shape), self.noise_offset)
++        # The CUDA sampler represents zero with a positive sign.
++        values[values == 0] = 0
++        return torch.from_numpy(values).reshape(shape).to(self.device)
++
++    def prepare_latents(self, seed, latent_shape, dtype=torch.float32):
++        self.seed = seed
++        self.noise_offset = 0
++        self.latents = self.draw_noise(latent_shape).to(dtype)
+@@ -47 +59 @@
+-            noise = torch.randn(noisy_image_or_video.shape, dtype=torch.float32, device=self.device, generator=self.generator)
++            noise = self.draw_noise(noisy_image_or_video.shape)
+--- a/lightx2v/models/video_encoders/hf/wan/vae.py
++++ b/lightx2v/models/video_encoders/hf/wan/vae.py
+@@ -918,5 +918,5 @@
+-        self.model.encoder = self.model.encoder.to("cuda")
+-        self.model.decoder = self.model.decoder.to("cuda")
+-        self.model = self.model.to("cuda")
+-        self.mean = self.mean.cuda()
+-        self.inv_std = self.inv_std.cuda()
++        self.model.encoder = self.model.encoder.to("mlu")
++        self.model.decoder = self.model.decoder.to("mlu")
++        self.model = self.model.to("mlu")
++        self.mean = self.mean.to("mlu")
++        self.inv_std = self.inv_std.to("mlu")
+--- a/lightx2v/utils/memory_profiler.py
++++ b/lightx2v/utils/memory_profiler.py
+@@ -14,2 +14,2 @@
+-        if torch.cuda.is_available():
+-            torch.cuda.reset_peak_memory_stats()
++        if torch.mlu.is_available():
++            torch.mlu.reset_peak_memory_stats()
+@@ -21,2 +21,2 @@
+-        if torch.cuda.is_available():
+-            peak_memory = torch.cuda.max_memory_allocated() / (1024**3)  # 转换为GB
++        if torch.mlu.is_available():
++            peak_memory = torch.mlu.max_memory_allocated() / (1024**3)
+--- a/lightx2v/utils/utils.py
++++ b/lightx2v/utils/utils.py
+@@ -22,4 +22,4 @@
+-    torch.cuda.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
+-    torch.backends.cudnn.benchmark = False
+-    torch.backends.cudnn.deterministic = True
++    torch.mlu.manual_seed(seed)
++    torch.mlu.manual_seed_all(seed)
++    torch.backends.cnnl.benchmark = False
++    torch.backends.cnnl.deterministic = True

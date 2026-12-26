@@ -1,0 +1,142 @@
+--- a/fastvideo/sample/sample.py
++++ b/fastvideo/sample/sample.py
+@@ -10,0 +11 @@
++import torch_mlu
+@@ -11,0 +13 @@
++from tianyi.platforms.MLU_590.yume_5b_720p import amp
+@@ -301 +303 @@
+-        self.device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
++        self.device = device or ('mlu' if torch.mlu.is_available() else 'cpu')
+@@ -641,2 +643,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
++    torch.mlu.empty_cache()
+@@ -666 +668 @@
+-            torch.cuda.manual_seed_all(sample_seed)
++            torch.mlu.manual_seed_all(sample_seed)
+@@ -760 +762 @@
+-                    with torch.autocast("cuda", dtype=torch.bfloat16):
++                    with amp.autocast(dtype=torch.bfloat16):
+@@ -833 +835 @@
+-                with torch.autocast("cuda", dtype=torch.bfloat16):
++                with amp.autocast(dtype=torch.bfloat16):
+@@ -904 +906 @@
+-    torch.backends.cuda.matmul.allow_tf32 = True
++    torch.backends.mlu.matmul.allow_tf32 = True
+@@ -909 +911 @@
+-    dist.init_process_group("nccl", rank=rank, world_size=world_size)
++    dist.init_process_group("cncl", rank=rank, world_size=world_size)
+@@ -915,2 +917,2 @@
+-    torch.cuda.set_device(local_rank)
+-    device = torch.cuda.current_device()
++    torch.mlu.set_device(local_rank)
++    device = torch.mlu.current_device()
+@@ -1025,2 +1027,2 @@
+-        torch.cuda.empty_cache()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
++        torch.mlu.empty_cache()
+@@ -1053,2 +1055,2 @@
+-        torch.cuda.empty_cache()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
++        torch.mlu.empty_cache()
+@@ -1281 +1282,0 @@
+-
+--- a/fastvideo/utils/checkpoint.py
++++ b/fastvideo/utils/checkpoint.py
+@@ -271,2 +271,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
++    torch.mlu.empty_cache()
+@@ -307 +307 @@
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+@@ -334 +334 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/fastvideo/utils/communications.py
++++ b/fastvideo/utils/communications.py
+@@ -58 +58 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -89 +89 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/fastvideo/utils/fsdp_util.py
++++ b/fastvideo/utils/fsdp_util.py
+@@ -128 +128 @@
+-    device_id = torch.cuda.current_device()
++    device_id = torch.mlu.current_device()
+@@ -150 +150 @@
+-    device_id = torch.cuda.current_device()
++    device_id = torch.mlu.current_device()
+--- a/wan/checkpoint.py
++++ b/wan/checkpoint.py
+@@ -270,2 +270,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
++    torch.mlu.empty_cache()
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -166 +166 @@
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device(f"mlu:{device_id}")
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -4,11 +4,2 @@
+-try:
+-    import flash_attn_interface
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
++FLASH_ATTN_3_AVAILABLE = False
++FLASH_ATTN_2_AVAILABLE = False
+@@ -146,0 +138 @@
++    version=None,
+@@ -147,0 +140,4 @@
++    if version is not None:
++        if fa_version is not None and fa_version != version:
++            raise ValueError("conflicting attention version selectors")
++        fa_version = version
+--- a/wan/modules/clip.py
++++ b/wan/modules/clip.py
+@@ -10,2 +10,3 @@
+-
+-from .attention import flash_attention
++from tianyi.platforms.MLU_590.yume_5b_720p import amp
++
++from .attention import attention as flash_attention
+@@ -540 +541 @@
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with amp.autocast(dtype=self.dtype):
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -5 +5 @@
+-import torch.cuda.amp as amp
++from tianyi.platforms.MLU_590.yume_5b_720p import amp
+@@ -10 +10 @@
+-from .attention import flash_attention
++from .attention import attention as flash_attention
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=torch.mlu.current_device(),
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -5 +5 @@
+-import torch.cuda.amp as amp
++from tianyi.platforms.MLU_590.yume_5b_720p import amp
+@@ -625 +625 @@
+-                 device="cuda"):
++                 device="mlu"):

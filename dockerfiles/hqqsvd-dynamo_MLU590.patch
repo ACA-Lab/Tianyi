@@ -1,0 +1,16 @@
+--- a/hqqsvd/linear.py
++++ b/hqqsvd/linear.py
+@@ -20,9 +20,10 @@
+ torch._dynamo.config.cache_size_limit = max(
+     8192, getattr(torch._dynamo.config, "cache_size_limit", 0)
+ )
+-torch._dynamo.config.accumulated_recompile_limit = max(
+-    8192, getattr(torch._dynamo.config, "accumulated_recompile_limit", 0)
+-)
++if hasattr(torch._dynamo.config, "accumulated_recompile_limit"):
++    torch._dynamo.config.accumulated_recompile_limit = max(
++        8192, torch._dynamo.config.accumulated_recompile_limit
++    )
+ from .quantize import quantize, dequantize
+ 
+ 

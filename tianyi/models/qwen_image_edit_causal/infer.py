@@ -17,7 +17,7 @@ from tianyi.models.qwen_edit_lora import EDIT_2511
 from tianyi.models.qwen_image_edit_2511.infer import edit
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     weights = {
         "pretrained_model_name_or_path": config["pretrained_model_name_or_path"],
@@ -33,7 +33,7 @@ def load_pipeline(config):
         scheduler=FlowMatchEulerDiscreteScheduler.from_config(config["scheduler"]),
         tokenizer=Qwen2Tokenizer.from_pretrained(**EDIT_2511, subfolder="tokenizer"),
     )
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 

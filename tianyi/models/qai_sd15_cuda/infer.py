@@ -9,7 +9,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = download_files(**config["checkpoint"])
     return StableDiffusionPipeline.from_pretrained(
         checkpoint,
@@ -17,7 +17,7 @@ def load_pipeline(config):
         use_safetensors=True,
         safety_checker=None,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+--- a/hydra/core/plugins.py
++++ b/hydra/core/plugins.py
+@@ -1,0 +2 @@
++import importlib
+@@ -168 +168,0 @@
+-                    m = importer.find_module(modname)
+@@ -170 +170 @@
+-                        loaded_mod = m.load_module(modname)
++                        loaded_mod = importlib.import_module(modname)
+--- a/hydra/conf/__init__.py
++++ b/hydra/conf/__init__.py
+@@ -96 +96 @@
+-        override_dirname: OverrideDirname = OverrideDirname()
++        override_dirname: OverrideDirname = field(default_factory=OverrideDirname)
+@@ -98 +98 @@
+-    config: JobConfig = JobConfig()
++    config: JobConfig = field(default_factory=JobConfig)
+@@ -110 +110 @@
+-    run: RunDir = RunDir()
++    run: RunDir = field(default_factory=RunDir)
+@@ -112 +112 @@
+-    sweep: SweepDir = SweepDir()
++    sweep: SweepDir = field(default_factory=SweepDir)
+@@ -124 +124 @@
+-    help: HelpConf = HelpConf()
++    help: HelpConf = field(default_factory=HelpConf)
+@@ -126 +126 @@
+-    hydra_help: HydraHelpConf = HydraHelpConf()
++    hydra_help: HydraHelpConf = field(default_factory=HydraHelpConf)
+@@ -135 +135 @@
+-    overrides: OverridesConf = OverridesConf()
++    overrides: OverridesConf = field(default_factory=OverridesConf)
+@@ -137 +137 @@
+-    job: JobConf = JobConf()
++    job: JobConf = field(default_factory=JobConf)
+@@ -140 +140 @@
+-    runtime: RuntimeConf = RuntimeConf()
++    runtime: RuntimeConf = field(default_factory=RuntimeConf)

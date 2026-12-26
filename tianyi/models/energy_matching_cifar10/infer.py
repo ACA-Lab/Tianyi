@@ -57,7 +57,7 @@ class EnergySDE(torchsde.SDEStratonovich):
         return (2 * self.epsilon) ** 0.5 * torch.ones_like(values)
 
 
-def load_model(config):
+def load_model(config, device="cuda"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     model = (
         EBViTModelWrapper(
@@ -76,7 +76,7 @@ def load_model(config):
             output_scale=1000.0,
             energy_clamp=None,
         )
-        .cuda()
+        .to(device)
         .eval()
     )
     with open(checkpoint, "rb") as source:
@@ -88,26 +88,26 @@ def load_model(config):
                 "Energy Matching checkpoint does not match the pinned release"
             )
         source.seek(0)
-        state = torch.load(source, map_location="cuda", weights_only=False)
+        state = torch.load(source, map_location="cpu", weights_only=False)
     model.load_state_dict(state["ema_model"])
     return model
 
 
 @torch.no_grad()
-def generate(sde, seeds, t_end, step_size):
+def generate(sde, seeds, t_end, step_size, device="cuda"):
     initial = torch.cat(
         [
             torch.randn(
                 (1, 3, 32, 32),
-                generator=torch.Generator(device="cuda").manual_seed(seed),
-                device="cuda",
+                generator=torch.Generator(device=device).manual_seed(seed),
+                device=device,
             )
             for seed in seeds
         ]
     )
     values = initial.flatten(1)
     times = torch.arange(
-        0.0, t_end + 1e-9, step_size, device="cuda", dtype=initial.dtype
+        0.0, t_end + 1e-9, step_size, device=device, dtype=initial.dtype
     )
     brownian = BrownianBatch(seeds, values, t_end)
     solution = torchsde.sdeint(
@@ -117,7 +117,7 @@ def generate(sde, seeds, t_end, step_size):
     return ((images + 1.0) * 127.5).round().byte().permute(0, 2, 3, 1).cpu().numpy()
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--start", type=int, default=0)
@@ -126,14 +126,17 @@ def main():
     args = parser.parse_args()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
-    sde = EnergySDE(load_model(config), sampling["epsilon"], sampling["noise_start"])
+    sde = EnergySDE(
+        load_model(config, device), sampling["epsilon"], sampling["noise_start"]
+    )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     end = args.start + args.count
     for start in range(args.start, end, sampling["batch_size"]):
         positions = range(start, min(start + sampling["batch_size"], end))
         seeds = [args.seed + position for position in positions]
         for position, image in zip(
-            positions, generate(sde, seeds, sampling["t_end"], sampling["step_size"])
+            positions,
+            generate(sde, seeds, sampling["t_end"], sampling["step_size"], device),
         ):
             Image.fromarray(image).save(args.output_dir / f"{position:08d}.png")
 

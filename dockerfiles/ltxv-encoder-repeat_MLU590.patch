@@ -1,0 +1,11 @@
+--- a/diffusers/models/autoencoders/autoencoder_kl_ltx.py
++++ b/diffusers/models/autoencoders/autoencoder_kl_ltx.py
+@@ -874,3 +874,7 @@ class LTXVideoEncoder3d(nn.Module):
+         last_channel = hidden_states[:, -1:]
+-        last_channel = last_channel.repeat(1, hidden_states.size(1) - 2, 1, 1, 1)
++        repeats = hidden_states.size(1) - 2
++        if last_channel.device.type == "mlu":
++            last_channel = torch.cat([last_channel] * repeats, dim=1)
++        else:
++            last_channel = last_channel.repeat(1, repeats, 1, 1, 1)
+         hidden_states = torch.cat([hidden_states, last_channel], dim=1)

@@ -1,0 +1,26 @@
+--- a/src/sharp/models/composer.py
++++ b/src/sharp/models/composer.py
+@@ -164,19 +164,4 @@
+-        dtype = base_values.mean_x_ndc.dtype
+-        device = base_values.mean_x_ndc.device
+-        target_shape = (1, 3, 1, 1, 1)
+-        mean_x_mask = torch.tensor([1.0, 0.0, 0.0], dtype=dtype, device=device).reshape(
+-            target_shape
+-        )
+-        mean_y_mask = torch.tensor([0.0, 1.0, 0.0], dtype=dtype, device=device).reshape(
+-            target_shape
+-        )
+-        mean_z_mask = torch.tensor([0.0, 0.0, 1.0], dtype=dtype, device=device).reshape(
+-            target_shape
+-        )
+-
+-        mean_vectors_ndc = (
+-            base_values.mean_x_ndc.repeat(target_shape) * mean_x_mask
+-            + base_values.mean_y_ndc.repeat(target_shape) * mean_y_mask
+-            + base_values.mean_inverse_z_ndc.repeat(target_shape) * mean_z_mask
+-        )
+-
++        mean_vectors_ndc = torch.cat(
++            (base_values.mean_x_ndc, base_values.mean_y_ndc, base_values.mean_inverse_z_ndc),
++            dim=1,
++        )

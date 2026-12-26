@@ -17,7 +17,7 @@ class Float32KleinDecoder(AutoencoderKLFlux2):
 
 
 @torch.no_grad()
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
@@ -33,7 +33,7 @@ def load_pipeline(config):
             up = adapter[name + ".lora_B.weight"]
             delta = up.float() @ down.float()
             weight.copy_(weight.float() + delta.reshape_as(weight))
-    pipe.to("cuda")
+    pipe.to(device)
     vae.float()
     vae.register_to_config(force_upcast=False)
     return pipe

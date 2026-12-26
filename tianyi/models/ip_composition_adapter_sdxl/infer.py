@@ -13,7 +13,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(8)
     bases = Path(__file__).resolve().parents[1] / "lora_bases.json"
     base = download_files(
@@ -43,16 +43,16 @@ def load_pipeline(config):
         low_cpu_mem_usage=False,
     )
     pipe.set_ip_adapter_scale(config["adapter_scale"])
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 @torch.inference_mode()
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, device="cuda"):
     with Image.open(request["image"]) as source:
         image = pipe(
             prompt=request["prompt"],
             ip_adapter_image=source.convert("RGB"),
-            generator=torch.Generator("cuda").manual_seed(request["seed"]),
+            generator=torch.Generator(device).manual_seed(request["seed"]),
             **sampling,
         ).images[0]
     output = Path(request["output"])

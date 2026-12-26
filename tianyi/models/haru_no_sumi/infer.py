@@ -1,10 +1,15 @@
 """Run Haru no Sumi on a CUDA GPU."""
 
+from functools import partial
 from pathlib import Path
 
-from tianyi.models.stable_diffusion import load_single_file as load_pipeline
+from diffusers import PNDMScheduler
+
+from tianyi.models.stable_diffusion import load_single_file
 from tianyi.models.text_to_image import generate_image as generate_image
 from tianyi.models.text_to_image import run_cli
+
+load_pipeline = partial(load_single_file, scheduler_class=PNDMScheduler)
 
 
 def main():

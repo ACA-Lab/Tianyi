@@ -33,5 +33,6 @@
     "--reserve-vram",
     "2"
   ],
+  "vbench_metric": "vbench_macro_mean_16_limited_proxy",
   "vbench_decoded_frames": 81
 }

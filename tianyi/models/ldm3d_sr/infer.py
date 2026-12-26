@@ -19,14 +19,16 @@ def decode_depth(images):
     ]
 
 
-def load_model():
+def load_model(*, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = config["checkpoint"]
     pipe = StableDiffusionUpscaleLDM3DPipeline.from_pretrained(
         checkpoint["repo_id"],
         revision=checkpoint["revision"],
         torch_dtype=torch.float16,
-    ).to("cuda")
+        use_safetensors=True,
+    ).to(device)
+    pipe.upcast_vae = lambda: pipe.vae.to(dtype=torch.float32)
     pipe.image_processor.numpy_to_depth = decode_depth
     return pipe, config["generation"]
 
@@ -44,7 +46,7 @@ def upscale(model_context, rgb, depth, prompt, seed):
     return result.rgb[0].convert("RGB"), result.depth[0]
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rgb", type=Path, required=True)
     parser.add_argument("--depth", type=Path, required=True)
@@ -54,7 +56,7 @@ def main():
     args = parser.parse_args()
     with Image.open(args.rgb) as rgb, Image.open(args.depth) as depth:
         out_rgb, out_depth = upscale(
-            load_model(), rgb.convert("RGB"), depth, args.prompt, args.seed
+            load(), rgb.convert("RGB"), depth, args.prompt, args.seed
         )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     out_rgb.save(args.output_dir / "rgb.png")

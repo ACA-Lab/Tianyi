@@ -32,15 +32,7 @@ def fetch_reference(row):
     return prepare_photo(data)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("config", type=Path, nargs="?")
-    args = parser.parse_args()
-    device = (
-        json.loads(args.config.read_text())["evaluation"]["device"]
-        if args.config
-        else "cuda"
-    )
+def main(device="cuda:0"):
     output = Path("/outputs")
     image_paths = sorted((output / "generated").glob("*.png"))
     rows = json.loads(Path(__file__).with_name("references.json").read_text())
@@ -62,8 +54,8 @@ def main():
     model.fc = torch.nn.Identity()
     model.eval().to(device)
     transform = weights.transforms()
-    real = features(references, model, transform, device=device)
-    fake = features(generated, model, transform, device=device)
+    real = features(references, model, transform, device)
+    fake = features(generated, model, transform, device)
     result = {
         "reference_count": len(real),
         "generated_count": len(fake),
@@ -74,4 +66,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?")
+    args = parser.parse_args()
+    device = (
+        json.loads(args.config.read_text())["evaluation"]["device"]
+        if args.config
+        else "cuda"
+    )
+    main(device)

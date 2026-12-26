@@ -10,19 +10,19 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     return StableDiffusionUpscalePipeline.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
         torch_dtype=torch.float16,
         safety_checker=None,
-    ).to("cuda:0")
+    ).to(device)
 
 
-def upscale(pipe, request, sampling):
+def upscale(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB").resize((128, 128), Image.Resampling.LANCZOS)
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 if __name__ == "__main__":

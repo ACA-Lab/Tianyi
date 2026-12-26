@@ -1,0 +1,38 @@
+--- a/UniDepth/unidepth/layers/nystrom_attention.py
++++ b/UniDepth/unidepth/layers/nystrom_attention.py
+@@ -5,5 +5,10 @@
+ import torch.nn.functional as F
+ from einops import rearrange
+-from xformers.components.attention import NystromAttention
++try:
++    from xformers.components.attention import NystromAttention
++except ImportError:
++    # xFormers 0.0.29 removed this Python-only attention class; use the exact
++    # upstream 0.0.24 implementation required by this pinned UniDepth source.
++    from compat.xformers024_nystrom import NystromAttention
+
+ from .attention import AttentionBlock
+--- a/UniDepth/unidepth/utils/visualization.py
++++ b/UniDepth/unidepth/utils/visualization.py
+@@ -9,5 +9,4 @@
+ import numpy as np
+ import torch
+-import wandb
+ from PIL import Image
+
+@@ -135,4 +134,6 @@
+ # really awful fct... FIXME
+ def log_train_artifacts(rgbs, gts, preds, ds_name, step, infos={}):
++    # wandb is only required for training-time artifact logging, not inference.
++    import wandb
+     rgbs = [
+         (127.5 * (rgb + 1))
+--- a/UniDepth/scripts/demo_mega-sam.py
++++ b/UniDepth/scripts/demo_mega-sam.py
+@@ -75,5 +75,5 @@
+   # model = UniDepthV1.from_pretrained("lpiccinelli/unidepth-v1-vitl14")
+   # model = UniDepthV2.from_pretrained("lpiccinelli/unidepth-v2-vitl14")
+-  model = UniDepthV2.from_pretrained("lpiccinelli/unidepth-v2-vitl14", revision="1d0d3c52f60b5164629d279bb9a7546458e6dcc4")
++  model = UniDepthV2.from_pretrained("lpiccinelli/unidepth-v2-vitl14", revision="1d0d3c52f60b5164629d279bb9a7546458e6dcc4").eval()
+   device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+   model = model.to(device)

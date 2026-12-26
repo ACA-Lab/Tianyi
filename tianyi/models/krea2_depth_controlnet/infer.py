@@ -17,7 +17,7 @@ from tianyi.models.image_to_image import run_cli
 ROOT = Path(__file__).resolve().parent
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0", checkpoint=None, configure_mmdit=None):
     with TemporaryDirectory(prefix="krea-depth-") as folder:
         for name in ("pipeline.py", "mmdit.py"):
             urlretrieve(f"{config['source']}/{name}", Path(folder) / name)
@@ -29,18 +29,22 @@ def load_pipeline(config):
         sys.path.insert(0, folder)
         try:
             pipeline = importlib.import_module("pipeline")
+            if configure_mmdit is not None:
+                configure_mmdit(importlib.import_module("mmdit"))
         finally:
             sys.path.pop(0)
 
-    torch.backends.cuda.enable_cudnn_sdp(False)
+    if device.startswith("cuda"):
+        torch.backends.cuda.enable_cudnn_sdp(False)
     pipe = pipeline.DepthLoRAPipeline(
-        hf_hub_download(**config["checkpoint"]),
+        checkpoint or hf_hub_download(**config["checkpoint"]),
         hf_hub_download(**config["adapter"]),
+        device=device,
         encoder=snapshot_download(**config["encoder"]),
         vae=snapshot_download(**config["vae"]),
         depth=snapshot_download(**config["depth"]),
     )
-    cpu_offload(pipe.text.qwen, execution_device=torch.device("cuda:0"))
+    cpu_offload(pipe.text.qwen, execution_device=torch.device(device))
     return pipe
 
 

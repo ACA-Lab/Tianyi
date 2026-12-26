@@ -1,4 +1,4 @@
-"""Reconstruct the frozen 100 ImageNet validation images."""
+"""Reconstruct the frozen 100 ImageNet validation images with VQGAN."""
 
 import argparse
 import io

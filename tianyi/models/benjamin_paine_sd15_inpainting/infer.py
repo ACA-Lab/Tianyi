@@ -11,7 +11,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     weights = download_files(**config["checkpoint"])
     return StableDiffusionInpaintPipeline.from_pretrained(
         weights,
@@ -19,7 +19,7 @@ def load_pipeline(config):
         use_safetensors=True,
         safety_checker=None,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":

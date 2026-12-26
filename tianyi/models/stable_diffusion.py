@@ -42,6 +42,7 @@ def load_single_file(
     *,
     scheduler_class=None,
     upcast_vae=False,
+    clip_directory=None,
     pipeline_config=None,
     **components,
 ):
@@ -55,22 +56,25 @@ def load_single_file(
             torch_dtype=torch.float16,
             local_files_only=True,
         )
-    clip_in_root = config.get("clip_in_root", False)
-    encoder = download_component(
-        config["clip"],
-        None if clip_in_root else "text_encoder",
-        ["config.json", "model.safetensors"],
-    )
-    tokens = download_component(
-        config.get("clip_tokenizer", config["clip"]),
-        None if clip_in_root else "tokenizer",
-        [
-            "vocab.json",
-            "merges.txt",
-            "special_tokens_map.json",
-            "tokenizer_config.json",
-        ],
-    )
+    if clip_directory is None:
+        clip_in_root = config.get("clip_in_root", False)
+        encoder = download_component(
+            config["clip"],
+            None if clip_in_root else "text_encoder",
+            ["config.json", "model.safetensors"],
+        )
+        tokens = download_component(
+            config.get("clip_tokenizer", config["clip"]),
+            None if clip_in_root else "tokenizer",
+            [
+                "vocab.json",
+                "merges.txt",
+                "special_tokens_map.json",
+                "tokenizer_config.json",
+            ],
+        )
+    else:
+        encoder = tokens = clip_directory
     text_encoder = CLIPTextModel.from_pretrained(
         encoder, torch_dtype=torch.float16, local_files_only=True
     )
@@ -98,14 +102,14 @@ def load_single_file(
 
 
 def load_embedded_single_file(
-    config, *, scheduler_class, upcast_vae=True, **components
+    config, *, scheduler_class, upcast_vae=True, device="cuda:0", **components
 ):
     """Load the checkpoint's own CLIP, UNet and VAE using an external Diffusers config."""
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["pipeline_config"])
     scheduler = scheduler_class.from_config(config["scheduler"])
     return _load_embedded_pipeline(
-        checkpoint, base, scheduler, upcast_vae=upcast_vae, **components
+        checkpoint, base, scheduler, upcast_vae=upcast_vae, device=device, **components
     )
 
 
@@ -124,7 +128,12 @@ def sd15_config_directory():
 
 
 def load_sd15_single_file(
-    config, *, scheduler_class=PNDMScheduler, upcast_vae=True, **components
+    config,
+    *,
+    scheduler_class=PNDMScheduler,
+    upcast_vae=True,
+    device="cuda:0",
+    **components,
 ):
     """Use the original SD 1.5 Diffusers configuration with a merged checkpoint."""
     checkpoint = hf_hub_download(**config["checkpoint"])
@@ -133,12 +142,12 @@ def load_sd15_single_file(
         base, subfolder="scheduler", **config.get("scheduler", {})
     )
     return _load_embedded_pipeline(
-        checkpoint, base, scheduler, upcast_vae=upcast_vae, **components
+        checkpoint, base, scheduler, upcast_vae=upcast_vae, device=device, **components
     )
 
 
 def _load_embedded_pipeline(
-    checkpoint, base, scheduler, *, upcast_vae=True, **components
+    checkpoint, base, scheduler, *, upcast_vae=True, device="cuda:0", **components
 ):
     processor = CLIPImageProcessor.from_pretrained(
         base, subfolder="feature_extractor", local_files_only=True
@@ -161,7 +170,7 @@ def _load_embedded_pipeline(
         torch_dtype=torch.float16,
         local_files_only=True,
         **components,
-    ).to("cuda:0")
+    ).to(device)
     if upcast_vae:
         pipe.vae.float()
         pipe.vae.register_to_config(force_upcast=False)

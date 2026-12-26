@@ -1,0 +1,25 @@
+--- a/wanvideo/modules/model.py
++++ b/wanvideo/modules/model.py
+@@ -27,0 +28,3 @@
++from tianyi.platforms.MLU_590.wan_fun_rotary import grid_rotation
++
++rotate_grid = grid_rotation(fp16=True)
+@@ -270,0 +274,2 @@
++    if x.device.type == "mlu" and x_ndim == 3 and not reverse_time:
++        return rotate_grid(x, grid_sizes, freqs)
+@@ -2313 +2318,2 @@
+-           freqs = freqs.to(device)
++            if device.type != "mlu" or self.rope_func != "default" or not freqs.is_complex():
++                freqs = freqs.to(device)
+@@ -2893 +2898,0 @@
+-                swap_start_idx = len(self.blocks) - self.blocks_to_swap if self.blocks_to_swap > 0 else len(self.blocks)
+@@ -2897 +2902 @@
+-                swap_start_idx = len(self.blocks)
++            swap_start_idx = len(self.blocks) - max(self.blocks_to_swap, 0)
+--- a/wanvideo/schedulers/fm_solvers_unipc.py
++++ b/wanvideo/schedulers/fm_solvers_unipc.py
+@@ -9,0 +10 @@
++from tianyi.platforms.MLU_590.comfy_unipc import solve_on_cpu
+@@ -643 +644 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = solve_on_cpu(R, b).to(device).to(x.dtype)

@@ -10,7 +10,7 @@ from transformers import T5ForConditionalGeneration, T5Tokenizer
 from tianyi.models.t5_denoising import main
 
 
-def load():
+def load(device="cuda"):
     directory = snapshot_download(
         **json.loads(Path(__file__).with_name("config.json").read_text())
     )
@@ -18,7 +18,7 @@ def load():
     model = T5ForConditionalGeneration.from_pretrained(
         directory, torch_dtype=torch.float32, use_safetensors=False
     )
-    return tokenizer, model.to("cuda").eval()
+    return tokenizer, model.to(device).eval()
 
 
 if __name__ == "__main__":

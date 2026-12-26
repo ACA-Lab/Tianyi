@@ -1,0 +1,19 @@
+{
+  "geneval_disable_matmul_tf32": true,
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-One-Click-Creative-Template",
+    "revision": "afbc18d632453e452a6baf0a0cc7bbd8a2d7e155",
+    "filename": "FLUX-dev-lora-One-Click-Creative-Template.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 960,
+    "height": 1280,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512
+  },
+  "prompt_suffix": ". The background is 4 real photos, and in the middle is a cartoon picture summarizing the real photos.",
+  "fuse_lora": true
+}

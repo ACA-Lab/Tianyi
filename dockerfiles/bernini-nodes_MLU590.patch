@@ -1,0 +1,13 @@
+--- a/bernini/native_patches.py
++++ b/bernini/native_patches.py
+@@ -29,7 +29,9 @@
+         return freqs
+     half = head_dim // 2
+     d = torch.arange(half, device=freqs.device, dtype=torch.float32)
+-    omega = theta ** (-(2.0 * d) / head_dim)                  # inv_freq del head_dim completo
++    # original FP32 formula with explicit same-device base.
++    base = torch.tensor(theta, dtype=d.dtype, device=d.device) if d.device.type == "mlu" else theta
++    omega = base ** (-(2.0 * d) / head_dim)                  # inv_freq del head_dim completo
+     ang = float(source_id) * omega                            # θ_s,d  [half]
+     c, s = torch.cos(ang), torch.sin(ang)
+     rs = torch.stack([torch.stack([c, -s], dim=-1),

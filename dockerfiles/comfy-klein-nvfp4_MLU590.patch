@@ -1,0 +1,28 @@
+--- a/ComfyUI-0.37/comfy/model_management.py
++++ b/ComfyUI-0.37/comfy/model_management.py
+@@ -1973,11 +1973,10 @@
+                 return True
+             return False
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+     if props.major >= 8:
+         return True
+--- a/tianyi/comfy-klein-nvfp4/comfy_kitchen/backends/triton/__init__.py
++++ b/tianyi/comfy-klein-nvfp4/comfy_kitchen/backends/triton/__init__.py
+@@ -45,6 +45,8 @@
+ _TRITON_ERROR = None
+
+ try:
++    if torch.version.cuda is None:
++        raise ImportError("CUDA Triton backend is unavailable on this PyTorch build")
+     import triton  # noqa: F401
+     from comfy_kitchen.backends.eager.quantization import (
+         quantize_and_rotate_rowwise as _eager_quantize_and_rotate_rowwise,

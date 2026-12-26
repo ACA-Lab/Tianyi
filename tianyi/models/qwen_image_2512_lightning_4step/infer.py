@@ -10,7 +10,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None, prepare=None):
     torch.set_num_threads(4)
     base = download_files(**config["base"])
     pipe = QwenImagePipeline.from_pretrained(
@@ -22,7 +22,9 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="lightning"
     )
     pipe.set_adapters(["lightning"], adapter_weights=[1.0])
-    pipe.enable_sequential_cpu_offload()
+    if prepare is not None:
+        prepare(pipe)
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 

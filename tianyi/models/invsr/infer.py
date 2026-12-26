@@ -29,22 +29,22 @@ def load_model(variant):
     return InvSamplerSR(settings)
 
 
-def upscale(model, image, *, seed):
+def upscale(model, image, *, seed, device="cuda"):
     model.setup_seed(seed)
     pixels = np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
-    result = model.sample_func(img2tensor(pixels).cuda())[0]
+    result = model.sample_func(img2tensor(pixels).to(device))[0]
     return Image.fromarray(img_as_ubyte(result))
 
 
-def main():
+def main(*, load=load_model, restore=upscale, variants=("v5", "diftune")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--variant", choices=("v5", "diftune"), default="v5")
+    parser.add_argument("--variant", choices=variants, default=variants[0])
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     with Image.open(args.image) as image:
-        restored = upscale(load_model(args.variant), image, seed=args.seed)
+        restored = restore(load(args.variant), image, seed=args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     restored.save(args.output)
 

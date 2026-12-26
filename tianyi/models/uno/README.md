@@ -8,7 +8,7 @@ Example input · [bench.jpg](bench.jpg)
 bash tianyi/models/uno/run.sh --image /workspace/tianyi/models/uno/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The GenEval100 run used class-matched COCO val2014 references, including seven two-object composites. It accepted 34/80 single-object and 1/20 two-object images for a GenEval100 score of **0.2375**. [Reference mapping](../../../evaluation/geneval/uno_coco_references.jsonl) · [Evaluation](../../../evaluation/geneval/README.md)
+The GenEval run used 100 [class-matched COCO references](../../../evaluation/geneval/uno_coco_references.jsonl), including seven two-object composites. The approved A100 rerun scored **0.74375** (75/80 single-object and 11/20 two-object images). The original archive scored 0.2375. [GenEval protocol](../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model uno

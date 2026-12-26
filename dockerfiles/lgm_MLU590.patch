@@ -1,0 +1,53 @@
+--- a/core/models.py
++++ b/core/models.py
+@@ -2,9 +2,6 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ import numpy as np
+-
+-import kiui
+-from kiui.lpips import LPIPS
+ 
+ from core.unet import UNet
+ from core.options import Options
+@@ -45,6 +42,7 @@
+ 
+         # LPIPS loss
+         if self.opt.lambda_lpips > 0:
++            from kiui.lpips import LPIPS
+             self.lpips_loss = LPIPS(net='vgg')
+             self.lpips_loss.requires_grad_(False)
+ 
+--- a/core/options.py
++++ b/core/options.py
+@@ -1,4 +1,3 @@
+-import tyro
+ from dataclasses import dataclass
+ from typing import Tuple, Literal, Dict, Optional
+ 
+@@ -117,4 +116,3 @@
+     mixed_precision='bf16',
+ )
+ 
+-AllConfigs = tyro.extras.subcommand_type_from_defaults(config_defaults, config_doc)
+--- a/core/utils.py
++++ b/core/utils.py
+@@ -4,8 +4,8 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+-import roma
+-from kiui.op import safe_normalize
++def safe_normalize(x, eps=1e-20):
++    return x / torch.sqrt(torch.clamp(torch.sum(x * x, dim=-1, keepdim=True), min=eps))
+ 
+ def get_rays(pose, h, w, fovy, opengl=True):
+ 
+@@ -43,6 +43,7 @@
+     return rays_o, rays_d
+ 
+ def orbit_camera_jitter(poses, strength=0.1):
++    import roma
+     # poses: [B, 4, 4], assume orbit camera in opengl format
+     # random orbital rotate
+ 

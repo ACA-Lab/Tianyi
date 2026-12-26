@@ -1,0 +1,214 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -44,6 +44,12 @@
+ ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
+ ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
+ flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
++wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
++wan_gguf_i2v = os.environ.get("TIANYI_MLU_WAN_GGUF_I2V") == "1"
++wan_s2v = os.environ.get("TIANYI_MLU_WAN_S2V") == "1"
++wan_control = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTROL") == "1"
++wan_fun_inp = os.environ.get("TIANYI_MLU_WAN_FUN_INP") == "1"
++ltx_calcuis = os.environ.get("TIANYI_MLU_CALCUIS_LTX096") == "1"
+ zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
+ fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+ neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+@@ -158,6 +164,18 @@
+     import torch_mlu  # noqa: F401
+     _ = torch.mlu.device_count()
+     mlu_available = torch.mlu.is_available()
++    if mlu_available and wan_s2v:
++        torch.set_float32_matmul_precision("high")
++        torch.backends.mlu.matmul.allow_tf32 = True
++        torch.backends.mlu.custom.allow_tf32 = False
++        torch.backends.cnnl.allow_tf32 = True
++    if mlu_available and (wan_gguf_i2v or wan_fun_inp or wan_control):
++        from tianyi.platforms.MLU_590.precision import set_precision
++        from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
++
++        set_precision()
++        if wan_gguf_i2v:
++            enable_reflection_pad()
+     if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1" and os.environ.get("TIANYI_MLU_LTX_RESTORATION") != "1":
+         torch.backends.mlu.matmul.allow_tf32 = False
+         torch.backends.mlu.custom.allow_tf32 = False
+@@ -2018,7 +2036,9 @@
+             return False
+ 
+     if is_mlu():
+-        return ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
++        if wan_s2v:
++            return torch.mlu.is_bf16_supported(including_emulation=False)
++        return wan_gguf or ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
+ 
+     props = torch.cuda.get_device_properties(device)
+     if props.major >= 8:
+@@ -2086,7 +2106,9 @@
+     if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
+         return False
+ 
+-    if (flux_gguf or neta_lumina) and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if ltx_calcuis and is_mlu():
++        return False
++    if (flux_gguf or neta_lumina or wan_gguf) and is_mlu() and (device is None or is_device_type(device, "mlu")):
+         return False
+     if (device is not None and is_device_mps(device)) or mps_mode():
+         return False
+--- a/comfy/ldm/modules/attention.py
++++ b/comfy/ldm/modules/attention.py
+@@ -2,6 +2,7 @@
+ import sys
+ import inspect
+ import json
++import os
+ 
+ import torch
+ import torch.nn.functional as F
+@@ -575,6 +576,18 @@
+     #TODO: other GPUs ?
+     SDP_BATCH_LIMIT = 2**31
+ 
++WAN_GGUF_CHUNKED = os.environ.get("TIANYI_MLU_WAN_GGUF_CHUNKED") == "1"
++
++
++def _chunked_sdpa(q, k, v, sdpa_extra, chunk_size=1024):
++    chunks = []
++    for start in range(0, q.shape[-2], chunk_size):
++        chunks.append(comfy.ops.scaled_dot_product_attention(
++            q[:, :, start:start + chunk_size], k, v,
++            attn_mask=None, dropout_p=0.0, is_causal=False, **sdpa_extra,
++        ))
++    return torch.cat(chunks, dim=-2)
++
+ @wrap_attn
+ def attention_pytorch(q, k, v, heads, mask=None, attn_precision=None, skip_reshape=False, skip_output_reshape=False, **kwargs):
+     if skip_reshape:
+@@ -596,7 +609,15 @@
+     sdpa_keys = ("scale", "enable_gqa")
+     sdpa_extra = {k: v for k, v in kwargs.items() if k in sdpa_keys}
+ 
+-    if SDP_BATCH_LIMIT >= b:
++    if (WAN_GGUF_CHUNKED and q.device.type == "mlu" and mask is None
++            and q.shape[-2] > 1024 and k.shape[-2] == q.shape[-2]):
++        # Limit the temporary attention matrix while keeping all keys and values.
++        out = _chunked_sdpa(q, k, v, sdpa_extra)
++        if not skip_output_reshape:
++            out = (
++                out.transpose(1, 2).reshape(b, -1, heads * dim_head)
++            )
++    elif SDP_BATCH_LIMIT >= b:
+         out = comfy.ops.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False, **sdpa_extra)
+         if not skip_output_reshape:
+             out = (
+--- a/comfy/extra_samplers/uni_pc.py
++++ b/comfy/extra_samplers/uni_pc.py
+@@ -11,7 +11,7 @@
+ 
+ 
+ def solve(matrix, rhs):
+-    if model_management.self_forcing:
++    if model_management.self_forcing or model_management.wan_gguf_i2v:
+         return solve_coefficients(matrix, rhs)
+     return torch.linalg.solve(matrix, rhs)
+ 
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -60,6 +60,8 @@
+     return k, v
+ 
+ wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++wan_gguf_fused = os.environ.get("TIANYI_MLU_WAN_GGUF_FUSED") == "1"
++wan_gguf_contiguous = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTIGUOUS") == "1"
+ wan_camera = os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1" or os.environ.get("TIANYI_MLU_WAN_SDPA_ADAPTIVE") == "1"
+ if wan_camera:
+     from tianyi.platforms.MLU_590.wan_sdpa import query_chunked_sdpa
+@@ -93,6 +95,61 @@
+     ):
+         with torch.backends.mlu.sdp_kernel(
+             enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )
++    if (
++        comfy.model_management.wan_fun_inp
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.shape == k.shape == v.shape == (2, 40, 20280, 128)
++    ):
++        q, k, v = q.contiguous(), k.contiguous(), v.contiguous()
++    if (
++        wan_gguf_fused
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.ndim == k.ndim == v.ndim == 4
++        and q.shape[-3:] == k.shape[-3:] == v.shape[-3:] == (40, 20280, 128)
++    ):
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=False, enable_mem_efficient=True, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )
++    if (
++        comfy.model_management.wan_control
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.shape == k.shape == v.shape == (2, 40, 15600, 128)
++        and q.stride() == k.stride() == (79872000, 1996800, 1, 15600)
++        and v.stride() == (79872000, 128, 5120, 1)
++    ):
++        from tianyi.platforms.MLU_590.wan_gguf_attention import native_qk_attention
++
++        return native_qk_attention(q, k, v, *args, **kwargs)
++    if (
++        comfy.model_management.wan_s2v
++        and q.device.type == "mlu"
++        and q.dtype == k.dtype == v.dtype == torch.float16
++        and attn_mask is None
++        and q.ndim == 4
++        and q.shape == k.shape == v.shape
++        and q.shape[0] in (1, 2)
++        and q.shape[1:] == (40, 32760, 128)
++        and v.stride(-1) == 1
++    ):
++        from tianyi.platforms.MLU_590.wan_gguf_attention import native_qk_attention
++
++        return native_qk_attention(q, k, v, *args, **kwargs)
++    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False
+         ):
+             return torch.nn.functional.scaled_dot_product_attention(
+                 q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
+--- a/comfy/ldm/wan/model.py
++++ b/comfy/ldm/wan/model.py
+@@ -67,13 +67,23 @@
+ 
+         b, s, n, d = *x.shape[:2], self.num_heads, self.head_dim
+ 
++        rotate = apply_rope1
++        if (
++            comfy.model_management.wan_control
++            and x.device.type == "mlu"
++            and (b, s, n, d) == (2, 15600, 40, 128)
++            and freqs.shape == (1, 15600, 1, 64, 2, 2)
++            and freqs.dtype == torch.float32
++        ):
++            from tianyi.platforms.MLU_590.wan22_fun_a14b_control_q6_k.attention import rotate
++
+         def qkv_fn_q(x):
+             q = self.norm_q(self.q(x)).view(b, s, n, d)
+-            return apply_rope1(q, freqs)
++            return rotate(q, freqs)
+ 
+         def qkv_fn_k(x):
+             k = self.norm_k(self.k(x)).view(b, s, n, d)
+-            return apply_rope1(k, freqs)
++            return rotate(k, freqs)
+ 
+         #These two are VRAM hogs, so we want to do all of q computation and
+         #have pytorch garbage collect the intermediates on the sub function

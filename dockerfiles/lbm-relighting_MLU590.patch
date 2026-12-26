@@ -1,0 +1,9 @@
+--- a/src/lbm/inference/inference.py
++++ b/src/lbm/inference/inference.py
+@@ -53,3 +53,5 @@
+     batch = {
+-        "source_image": img_pasted_tensor.cuda().to(torch.bfloat16),
++        "source_image": img_pasted_tensor.to(
++            next(model.parameters()).device, dtype=torch.bfloat16
++        ),
+     }

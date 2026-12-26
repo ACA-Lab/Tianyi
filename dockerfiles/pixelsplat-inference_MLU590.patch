@@ -1,0 +1,22 @@
+--- a/src/main.py
++++ b/src/main.py
+@@ -1 +0,0 @@
+-import os
+@@ -50,3 +48,0 @@
+-    latest_run = output_dir.parents[1] / "latest-run"
+-    os.system(f"rm {latest_run}")
+-    os.system(f"ln -s {output_dir} {latest_run}")
+--- a/src/model/encoder/backbone/backbone_dino.py
++++ b/src/model/encoder/backbone/backbone_dino.py
+@@ -1,0 +2 @@
++from pathlib import Path
+@@ -25 +26 @@
+-        self.dino = torch.hub.load("facebookresearch/dino:main", cfg.model)
++        self.dino = torch.hub.load(str(Path(__file__).resolve().parents[4] / "dino"), cfg.model, source="local", pretrained=False)
+--- a/src/model/encoder/backbone/backbone_resnet.py
++++ b/src/model/encoder/backbone/backbone_resnet.py
+@@ -2,0 +3 @@
++from pathlib import Path
+@@ -43 +44 @@
+-            self.model = torch.hub.load("facebookresearch/dino:main", "dino_resnet50")
++            self.model = torch.hub.load(str(Path(__file__).resolve().parents[4] / "dino"), "dino_resnet50", source="local", pretrained=False)

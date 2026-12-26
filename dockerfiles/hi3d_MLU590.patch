@@ -1,0 +1,120 @@
+--- a/vtdm/encoders.py
++++ b/vtdm/encoders.py
+@@ -19 +19 @@
+-        self.model = MiDaSInference(model_type="dpt_hybrid", model_path=str(Path(weights_dir) / "dpt_hybrid_384.pt")).cuda()
++        self.model = MiDaSInference(model_type="dpt_hybrid", model_path=str(Path(weights_dir) / "dpt_hybrid_384.pt")).to('mlu:0')
+@@ -64 +64 @@
+-        self.aesthetic_mlp.load_state_dict(torch.load(Path(weights_dir) / "metric_models/sac+logos+ava1-l14-linearMSE.pth"))
++        self.aesthetic_mlp.load_state_dict(torch.load(Path(weights_dir) / "metric_models/sac+logos+ava1-l14-linearMSE.pth", map_location="cpu"))
+@@ -90 +90 @@
+-        aesthetic = self.aesthetic_mlp(torch.from_numpy(im_emb_arr).to('cuda').type(torch.cuda.FloatTensor))
++        aesthetic = self.aesthetic_mlp(torch.from_numpy(im_emb_arr).to(device=x.device, dtype=torch.float32))
+--- a/vtdm/vtdm_gen_stage2_degradeImage.py
++++ b/vtdm/vtdm_gen_stage2_degradeImage.py
+@@ -68 +68 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='mlu', dtype=torch.float16):
+@@ -80,3 +80,3 @@
+-            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().cuda().half()
+-        else:
+-            cond_aug = torch.full((N, ), 0.02).cuda().half()
++            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().to('mlu:0').half()
++        else:
++            cond_aug = torch.full((N, ), 0.02).to('mlu:0').half()
+@@ -88 +88 @@
+-            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).cuda().half()
++            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).to('mlu:0').half()
+@@ -99 +99 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='mlu', dtype=torch.float16):
+@@ -175 +175 @@
+-                with torch.autocast(device_type='cuda', dtype=torch.float16):
++                with torch.autocast(device_type='mlu', dtype=torch.float16):
+--- a/vtdm/vtdm_gen_v01.py
++++ b/vtdm/vtdm_gen_v01.py
+@@ -67,3 +67,3 @@
+-            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().cuda().half()
+-        else:
+-            cond_aug = torch.full((N, ), 0.02).cuda().half()
++            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().to('mlu:0').half()
++        else:
++            cond_aug = torch.full((N, ), 0.02).to('mlu:0').half()
+@@ -75 +75 @@
+-            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).cuda().half()
++            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).to('mlu:0').half()
+@@ -86 +86 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='mlu', dtype=torch.float16):
+@@ -160 +160 @@
+-                with torch.autocast(device_type='cuda', dtype=torch.float16):
++                with torch.autocast(device_type='mlu', dtype=torch.float16):
+--- a/sgm/models/diffusion.py
++++ b/sgm/models/diffusion.py
+@@ -124 +124 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+@@ -142 +142 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+--- a/sgm/modules/diffusionmodules/sampling.py
++++ b/sgm/modules/diffusionmodules/sampling.py
+@@ -28 +28 @@
+-        device: str = "cuda",
++        device: str = "mlu",
+--- a/sgm/modules/diffusionmodules/util.py
++++ b/sgm/modules/diffusionmodules/util.py
+@@ -93 +93 @@
+-            "dtype": torch.get_autocast_gpu_dtype(),
++            "dtype": torch.get_autocast_dtype("mlu"),
+@@ -127 +127 @@
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.autocast("mlu", **ctx.gpu_autocast_kwargs):
+@@ -179 +179 @@
+-            "dtype": torch.get_autocast_gpu_dtype(),
++            "dtype": torch.get_autocast_dtype("mlu"),
+@@ -189 +189 @@
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.autocast("mlu", **ctx.gpu_autocast_kwargs):
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -228 +228 @@
+-    def get_unconditional_conditioning(self, bs, device="cuda"):
++    def get_unconditional_conditioning(self, bs, device="mlu"):
+@@ -253 +253 @@
+-        self, version="google/t5-v1_1-xxl", device="cuda", max_length=77, freeze=True
++        self, version="google/t5-v1_1-xxl", device="mlu", max_length=77, freeze=True
+@@ -280 +280 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("mlu", enabled=False):
+@@ -295 +295 @@
+-        self, version="google/byt5-base", device="cuda", max_length=77, freeze=True
++        self, version="google/byt5-base", device="mlu", max_length=77, freeze=True
+@@ -322 +322 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("mlu", enabled=False):
+@@ -339 +339 @@
+-        device="cuda",
++        device="mlu",
+@@ -407 +407 @@
+-        device="cuda",
++        device="mlu",
+@@ -509 +509 @@
+-        device="cuda",
++        device="mlu",
+@@ -579 +579 @@
+-        device="cuda",
++        device="mlu",
+@@ -736 +736 @@
+-        device="cuda",
++        device="mlu",
+@@ -1002 +1002 @@
+-        with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_encoder_autocast):
+--- a/sgm/util.py
++++ b/sgm/util.py
+@@ -54 +54 @@
+-        with torch.cuda.amp.autocast(
++        with torch.autocast("mlu",
+@@ -56 +56 @@
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.get_autocast_dtype("mlu"),

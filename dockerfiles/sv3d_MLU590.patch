@@ -1,0 +1,95 @@
+--- a/sgm/util.py
++++ b/sgm/util.py
+@@ -51,9 +51,10 @@
+
+ def autocast(f, enabled=True):
+     def do_autocast(*args, **kwargs):
+-        with torch.cuda.amp.autocast(
++        with torch.autocast(
++            "mlu",
+             enabled=enabled,
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.get_autocast_dtype("mlu"),
+             cache_enabled=torch.is_autocast_cache_enabled(),
+         ):
+             return f(*args, **kwargs)
+--- a/sgm/models/diffusion.py
++++ b/sgm/models/diffusion.py
+@@ -121,7 +121,7 @@
+
+         n_rounds = math.ceil(z.shape[0] / n_samples)
+         all_out = []
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+             for n in range(n_rounds):
+                 if isinstance(self.first_stage_model.decoder, VideoDecoder):
+                     kwargs = {"timesteps": len(z[n * n_samples : (n + 1) * n_samples])}
+@@ -139,7 +139,7 @@
+         n_samples = default(self.en_and_decode_n_samples_a_time, x.shape[0])
+         n_rounds = math.ceil(x.shape[0] / n_samples)
+         all_out = []
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+             for n in range(n_rounds):
+                 out = self.first_stage_model.encode(
+                     x[n * n_samples : (n + 1) * n_samples]
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -1006,7 +1006,7 @@
+             noise = torch.randn_like(vid)
+             vid = vid + noise * append_dims(sigmas, vid.ndim)
+
+-        with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_encoder_autocast):
+             n_samples = (
+                 self.en_and_decode_n_samples_a_time
+                 if self.en_and_decode_n_samples_a_time is not None
+--- a/sgm/modules/diffusionmodules/util.py
++++ b/sgm/modules/diffusionmodules/util.py
+@@ -154,7 +154,7 @@
+             for key in ctx.input_tensors
+         }
+
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.autocast("mlu", **ctx.gpu_autocast_kwargs):
+             # Fixes a bug where the first op in run_function modifies the
+             # Tensor storage in place, which is not allowed for detach()'d
+             # Tensors.
+@@ -216,7 +216,7 @@
+     @staticmethod
+     def backward(ctx, *output_grads):
+         ctx.input_tensors = [x.detach().requires_grad_(True) for x in ctx.input_tensors]
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.autocast("mlu", **ctx.gpu_autocast_kwargs):
+             # Fixes a bug where the first op in run_function modifies the
+             # Tensor storage in place, which is not allowed for detach()'d
+             # Tensors.
+--- a/scripts/sampling/simple_video_sample.py
++++ b/scripts/sampling/simple_video_sample.py
+@@ -217,7 +217,7 @@
+             value_dict["azimuths_rad"] = azimuths_rad
+
+         with torch.no_grad():
+-            with torch.autocast(device):
++            with torch.autocast(torch.device(device).type):
+                 batch, batch_uc = get_batch(
+                     get_unique_embedder_keys_from_conditioner(model.conditioner),
+                     value_dict,
+@@ -350,6 +350,7 @@
+     else:
+         model = instantiate_from_config(config.model).to(device).eval()
+
++    model.sampler.device = device
+     filter = DeepFloydDataFiltering(verbose=False, device=device)
+     return model, filter
+
+--- a/scripts/util/detection/nsfw_and_watermark_dectection.py
++++ b/scripts/util/detection/nsfw_and_watermark_dectection.py
+@@ -45,7 +45,7 @@
+         self.verbose = verbose
+         self._device = None
+         self.clip_model, _ = clip.load(
+-            "ViT-L/14", device=device, download_root=str(Path.home() / ".cache/torch/clip")
++            "ViT-L/14", device=device, download_root=str(Path(torch.hub.get_dir()) / "checkpoints")
+         )
+         self.clip_model.eval()

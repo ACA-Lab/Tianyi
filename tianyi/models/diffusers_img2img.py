@@ -6,7 +6,7 @@ import torch
 from diffusers.utils import load_image
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     from diffusers import AutoPipelineForImage2Image
 
     return AutoPipelineForImage2Image.from_pretrained(
@@ -14,12 +14,12 @@ def load_pipeline(config):
         revision=config["revision"],
         torch_dtype=torch.float16,
         **config.get("loader_options", {}),
-    ).to("cuda:0")
+    ).to(device)
 
 
-def edit_resized(pipe, request, sampling, *, size):
+def edit_resized(pipe, request, sampling, *, size, generator_device="cuda:0"):
     image = load_image(str(request["image"])).resize(size)
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=generator_device)
 
 
 @torch.inference_mode()

@@ -24,7 +24,7 @@ WAN_WEIGHTS = (
 )
 
 
-def load_pipeline():
+def load_pipeline(device):
     checkpoint = hf_hub_download(
         "Kunbyte/Lumen",
         "Lumen-T2V-1.3B-V1.0.ckpt",
@@ -43,7 +43,7 @@ def load_pipeline():
         torch_dtype=torch.bfloat16,
     )
     pipe = WanVideoPipeline.from_model_manager(
-        manager, torch_dtype=torch.bfloat16, device="cuda:0"
+        manager, torch_dtype=torch.bfloat16, device=device
     )
     pipe.enable_vram_management(num_persistent_param_in_dit=None)
     return pipe
@@ -62,7 +62,29 @@ def read_conditions(video_path, mask_path):
     return original, np.where(masks >= 127, original, 0)
 
 
-def main():
+def relight(video, mask, prompt, seed, output, device):
+    original, foreground = read_conditions(video, mask)
+    pipe = load_pipeline(device)
+    generated = pipe(
+        prompt=prompt,
+        negative_prompt=NEGATIVE_PROMPT,
+        control_video=foreground,
+        height=HEIGHT,
+        width=WIDTH,
+        num_frames=FRAME_COUNT,
+        num_inference_steps=50,
+        seed=seed,
+        tiled=True,
+    )
+    paired = [
+        Image.fromarray(np.concatenate((source, np.asarray(result)), axis=1))
+        for source, result in zip(original, generated, strict=True)
+    ]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    save_video(paired, str(output), fps=16, quality=7)
+
+
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--mask", required=True, type=Path)
@@ -70,25 +92,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    original, foreground = read_conditions(args.video, args.mask)
-    pipe = load_pipeline()
-    generated = pipe(
-        prompt=args.prompt,
-        negative_prompt=NEGATIVE_PROMPT,
-        control_video=foreground,
-        height=HEIGHT,
-        width=WIDTH,
-        num_frames=FRAME_COUNT,
-        num_inference_steps=50,
-        seed=args.seed,
-        tiled=True,
-    )
-    paired = [
-        Image.fromarray(np.concatenate((source, np.asarray(result)), axis=1))
-        for source, result in zip(original, generated, strict=True)
-    ]
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    save_video(paired, str(args.output), fps=16, quality=7)
+    relight(args.video, args.mask, args.prompt, args.seed, args.output, device)
 
 
 if __name__ == "__main__":

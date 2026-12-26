@@ -1,9 +1,9 @@
 """Generate HunyuanVideo I2V Q4_1 videos on MetaX C500."""
 
-from tianyi.models.hunyuan_video_i2v_q4_1.infer import main
+from tianyi.models.hunyuan_video_i2v_q4_1.infer import run
 
 if __name__ == "__main__":
-    main(
+    run(
         extra_server_args=(
             "--front-end-root",
             "/opt/tianyi/comfyui/comfyui_frontend_package/static",

@@ -23,12 +23,17 @@ def load_pipeline(config):
     return session, input_tensor, output_tensor
 
 
-def edit(model, request, sampling):
+def enhance(model, pixels):
     session, input_tensor, output_tensor = model
+    return session.run(output_tensor, feed_dict={input_tensor: (pixels / 255.0)[None]})[
+        0
+    ]
+
+
+def edit(model, request, sampling):
     with Image.open(request["image"]) as source:
         pixels = np.asarray(source.convert("RGB"), dtype=np.float32)
-    pred = session.run(output_tensor, feed_dict={input_tensor: (pixels / 255.0)[None]})
-    enhanced = np.clip(pred[0] * 255, 0, 255).astype(np.uint8)
+    enhanced = np.clip(enhance(model, pixels) * 255, 0, 255).astype(np.uint8)
     output = Path(request["output"])
     output.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(enhanced).save(output)

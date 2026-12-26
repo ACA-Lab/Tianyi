@@ -11,7 +11,7 @@ from huggingface_hub import snapshot_download
 from minisora.models import DiTPipeline
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--output", type=Path)
@@ -28,11 +28,11 @@ def main():
         snapshot_download(**config["model"]),
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     fps = config["fps"]
     with torch.inference_mode():
         for row in requests:
-            generator = torch.Generator(device="cuda:0").manual_seed(row["seed"])
+            generator = torch.Generator(device=device).manual_seed(row["seed"])
             video = (
                 pipe(
                     batch_size=1,

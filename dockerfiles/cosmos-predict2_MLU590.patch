@@ -1,0 +1,31 @@
+--- a/cosmos_guardrail/cosmos_guardrail.py
++++ b/cosmos_guardrail/cosmos_guardrail.py
+@@ -199,5 +199,5 @@
+         self.dtype = torch.bfloat16
+
+-        self.model = AutoModelForCausalLM.from_pretrained(model_id)
++        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype="auto")
+         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+--- a/cosmos_guardrail/cosmos_utils.py
++++ b/cosmos_guardrail/cosmos_utils.py
+@@ -140,5 +140,5 @@
+ def load_model(model, pretrained_path):
+     logger.debug("Loading pretrained model from {}".format(pretrained_path))
+-    pretrained_dict = torch.load(pretrained_path, weights_only=True)
++    pretrained_dict = torch.load(pretrained_path, map_location="cpu", weights_only=True)
+     if "state_dict" in pretrained_dict.keys():
+         pretrained_dict = _remove_prefix(pretrained_dict["state_dict"], "module.")
+--- a/diffusers/models/transformers/transformer_cosmos.py
++++ b/diffusers/models/transformers/transformer_cosmos.py
+@@ -483,7 +483,7 @@
+         device = hidden_states.device
+
+-        h_theta = 10000.0 * self.h_ntk_factor
+-        w_theta = 10000.0 * self.w_ntk_factor
+-        t_theta = 10000.0 * self.t_ntk_factor
++        h_theta = torch.tensor(10000.0 * self.h_ntk_factor, dtype=torch.float32, device=device)
++        w_theta = torch.tensor(10000.0 * self.w_ntk_factor, dtype=torch.float32, device=device)
++        t_theta = torch.tensor(10000.0 * self.t_ntk_factor, dtype=torch.float32, device=device)
+
+         seq = torch.arange(max(self.max_size), device=device, dtype=torch.float32)

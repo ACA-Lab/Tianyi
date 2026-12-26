@@ -2,9 +2,11 @@
 
 import hashlib
 import json
+from contextlib import ExitStack
 from pathlib import Path
 
 from remotezip import RemoteZip
+from requests import Session
 
 DATASET = (
     "https://huggingface.co/datasets/aruichen/Dora-bench-256/resolve/"
@@ -12,15 +14,31 @@ DATASET = (
 )
 
 
+class RangeSession(Session):
+    def get(self, url, **kwargs):
+        # Keep CDN cache keys distinct for the ZIP directory and member ranges.
+        return super().get(url, params={"range": kwargs["headers"]["Range"]}, **kwargs)
+
+
 def prepare(output):
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    with RemoteZip(DATASET, timeout=60) as archive:
+    with ExitStack() as stack:
+        archive = None
         for fixture in fixtures:
             folder = output / f"{fixture['position']:02d}"
             folder.mkdir(parents=True, exist_ok=True)
             mesh = folder / "input.obj"
-            data = archive.read(fixture["zip_member"])
+            if mesh.is_file():
+                data = mesh.read_bytes()
+            else:
+                if archive is None:
+                    session = stack.enter_context(RangeSession())
+                    archive = stack.enter_context(
+                        RemoteZip(DATASET, session=session, timeout=60)
+                    )
+                data = archive.read(fixture["zip_member"])
             if hashlib.sha256(data).hexdigest() != fixture["sha256"]:
                 raise ValueError(f"Mesh content differs for {fixture['zip_member']}")
-            mesh.write_bytes(data)
+            if not mesh.is_file():
+                mesh.write_bytes(data)
             yield fixture, mesh

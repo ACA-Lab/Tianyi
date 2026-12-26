@@ -22,7 +22,7 @@ def fetch(source, expected, target):
     target.write_bytes(data)
 
 
-def prepare_clip(raw, processed, row, *, x264_avx2=()):
+def prepare_clip(raw, processed, row, *, ffmpeg="ffmpeg", x264_avx2=()):
     clip = row["clip_id"]
     video = raw / f"{clip}.flv"
     audio = raw / f"{clip}.wav"
@@ -32,7 +32,7 @@ def prepare_clip(raw, processed, row, *, x264_avx2=()):
     avx2 = clip in x264_avx2
     subprocess.run(
         [
-            "ffmpeg",
+            ffmpeg,
             "-nostdin",
             "-hide_banner",
             "-loglevel",
@@ -64,7 +64,7 @@ def prepare_clip(raw, processed, row, *, x264_avx2=()):
     return target, audio
 
 
-def main(output, *, x264_avx2=()):
+def main(output, ffmpeg="ffmpeg", *, x264_avx2=()):
     raw = output / "raw"
     processed = output / "source_videos"
     for directory in (raw, processed):
@@ -74,7 +74,10 @@ def main(output, *, x264_avx2=()):
     with ThreadPoolExecutor(max_workers=4) as pool:
         samples = list(
             pool.map(
-                lambda row: prepare_clip(raw, processed, row, x264_avx2=x264_avx2), rows
+                lambda row: prepare_clip(
+                    raw, processed, row, ffmpeg=ffmpeg, x264_avx2=x264_avx2
+                ),
+                rows,
             )
         )
     with (output / "requests.jsonl").open("w") as file:
@@ -90,4 +93,8 @@ def main(output, *, x264_avx2=()):
 
 
 if __name__ == "__main__":
-    main(Path("/outputs"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    main(Path("/outputs"), parser.parse_args().ffmpeg)

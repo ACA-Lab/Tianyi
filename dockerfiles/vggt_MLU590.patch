@@ -1,0 +1,5 @@
+--- a/vggt/models/vggt.py
++++ b/vggt/models/vggt.py
+@@ -65 +65 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=images.device.type, enabled=False):

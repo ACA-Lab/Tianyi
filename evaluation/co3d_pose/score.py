@@ -44,7 +44,9 @@ def auc30(rotation, translation):
     return float(np.cumsum(counts / len(rotation)).mean())
 
 
-def main():
+def main(device="cuda"):
+    from tianyi.models.vggt_1b.infer import cameras, load_model
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["vggt_1b"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -55,10 +57,7 @@ def main():
     output = args.output_dir
     poses = output / "cameras"
     poses.mkdir(parents=True, exist_ok=True)
-    if not args.score_only:
-        from tianyi.models.vggt_1b.infer import cameras, load_model
-
-        model = load_model()
+    model = load_model(device=device)
     results = []
     for name, paths, annotations in scenes(
         output, materialize_images=not args.score_only

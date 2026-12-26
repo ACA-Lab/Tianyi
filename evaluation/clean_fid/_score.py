@@ -66,6 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--cpu", action="store_true")
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
@@ -114,8 +115,16 @@ def main():
                 count = golden_retriever(reference, protocol["dataset"])
             elif dataset == "pokeapi_first_generation":
                 count = pokemon_artwork(reference)
-            elif dataset == "commons2025_portraits":
-                for position, image in references():
+            elif dataset in ("commons2025_portraits", "commons2026_dogs"):
+                options = {}
+                if dataset == "commons2026_dogs":
+                    options = {
+                        "sources": Path(__file__).with_name("commons_dogs.jsonl"),
+                        "cache_name": "commons2026-dogs",
+                        "crop_size": 256,
+                        "exif_transpose": True,
+                    }
+                for position, image in references(**options):
                     image.save(reference / f"{position:03d}.png")
                 count = len(list(reference.glob("*.png")))
             elif dataset == "imdb_v2":
@@ -145,7 +154,7 @@ def main():
                 reference,
                 batch_size=batch,
                 kid_seed=protocol["kid_seed"],
-                device=device,
+                device="cpu" if args.cpu else protocol.get("device", "cpu"),
             )
     result = {"fid": score, "kid": kid, "generated": 100, "reference": count}
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

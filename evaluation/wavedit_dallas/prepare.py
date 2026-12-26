@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import urlretrieve
 
 import ants
@@ -32,7 +33,7 @@ def fetch(url, path, digest):
     return path
 
 
-def register(path, fixed, output):
+def register(path, fixed, output, subject):
     moving = ants.image_read(str(path))
     mask = ants.threshold_image(moving, 0.001, 1e12, 1, 0)
     corrected = ants.n4_bias_field_correction(
@@ -41,16 +42,24 @@ def register(path, fixed, output):
         shrink_factor=4,
         convergence={"iters": [30, 30, 20, 10], "tol": 1e-6},
     )
-    result = ants.registration(
+    # Reuse the fitted affine from the scored reference cohort.
+    transform = ants.create_ants_transform(
+        transform_type="AffineTransform",
+        precision="float",
+        dimension=3,
+        parameters=subject["affine_parameters"],
+        fixed_parameters=subject["affine_fixed_parameters"],
+    )
+    affine = output / "affine.mat"
+    ants.write_transform(transform, str(affine))
+    result = ants.apply_transforms(
         fixed=fixed,
         moving=corrected,
-        type_of_transform="AffineFast",
-        aff_metric="mattes",
-        random_seed=42,
-        outprefix=str(output / "affine_"),
+        transformlist=[str(affine)],
+        singleprecision=True,
     )
     raw = output / "warped.nii.gz"
-    ants.image_write(result["warpedmovout"], str(raw))
+    ants.image_write(result, str(raw))
     image = nib.load(raw)
     data = image.get_fdata(dtype=np.float32)
     lo, hi = np.percentile(data, [0.5, 99.5])
@@ -77,8 +86,9 @@ def main():
         work = output / sid
         work.mkdir(exist_ok=True)
         name = f"{sid}_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+        query = urlencode({"versionId": row["s3_version_id"]})
         source = fetch(
-            f"{DALLAS}/{sid}/ses-wave1/anat/{name}", work / name, row["sha256"]
+            f"{DALLAS}/{sid}/ses-wave1/anat/{name}?{query}", work / name, row["sha256"]
         )
         stripped = work / "brain.nii.gz"
         subprocess.run(
@@ -97,7 +107,8 @@ def main():
             check=True,
         )
         nib.save(
-            register(stripped, fixed, work), output / f"{sid}_mni_normalized.nii.gz"
+            register(stripped, fixed, work, row),
+            output / f"{sid}_mni_normalized.nii.gz",
         )
 
 

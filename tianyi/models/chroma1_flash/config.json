@@ -21,6 +21,7 @@
       "vae/diffusion_pytorch_model.safetensors"
     ]
   },
+  "cast_all_components": true,
   "sampling": {
     "generator_device": "cpu",
     "width": 512,

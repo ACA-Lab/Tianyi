@@ -59,7 +59,7 @@ def prepare_references(folder):
     return len(manifest)
 
 
-def main():
+def main(device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     options = json.loads(parser.parse_args().config.read_text())["evaluation"]
@@ -76,7 +76,8 @@ def main():
         reference,
         batch_size=options["batch_size"],
         kid_seed=options["kid_seed"],
-        device=options["device"],
+        device=device or options["device"],
+        use_dataparallel=device is None,
     )
     result = {
         "fid": fid,

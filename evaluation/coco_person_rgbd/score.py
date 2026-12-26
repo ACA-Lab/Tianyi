@@ -44,15 +44,15 @@ def score_images(cases, output, device="cuda"):
     return {"samples": len(scores), "mean_rgb_clip_cosine": sum(scores) / len(scores)}
 
 
-def main():
+def main(device="cuda", load_model=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--score-device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--score-device", default=device)
     args = parser.parse_args()
     cases = captions()
     infer = import_module(f"tianyi.models.{args.model}.infer")
-    pipe = infer.load_model()
+    pipe = (load_model or infer.load_model)()
     for index, row in enumerate(cases):
         rgb, depth = infer.generate(pipe, row["caption"], 42 + index)
         rgb.save(args.output_dir / f"{index:03d}_rgb.png")

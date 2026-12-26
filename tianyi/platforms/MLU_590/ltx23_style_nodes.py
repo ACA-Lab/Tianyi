@@ -1,0 +1,92 @@
+"""Load the tiled LTX decoder and match the A100 Euler ancestral sampler."""
+
+from functools import wraps
+
+import comfy.model_management as management
+from comfy.model_base import LTXAV
+
+from tianyi.platforms.MLU_590.ltx_ancestral import install_sampler as install_sampler
+from tianyi.platforms.MLU_590.ltx_rms_norm import (
+    install_bf16_rms_norm as install_bf16_rms_norm,
+)
+
+from .tiled_vae_decode import LTXVTiledVAEDecode
+
+NODE_CLASS_MAPPINGS = {"LTXVTiledVAEDecode": LTXVTiledVAEDecode}
+
+# ComfyUI takes a byte delta on each load. The negative second request
+# evicts layers before the next low-VRAM LoRA update.
+LOAD_DELTAS = (
+    34540282184,
+    -50336891,
+    5192909,
+    5192417,
+    5191926,
+    5191434,
+    5190943,
+    5190451,
+    5189960,
+    5189468,
+    5188977,
+    5188485,
+    5187994,
+    5197988,
+    5197496,
+)
+
+
+def install_weight_budget(reserve=0):
+    load = management.LoadedModel.model_load
+    # Claymation needs an extra 2 MiB after the initial load and eviction.
+    budgets = iter(
+        delta - reserve if i >= 2 else delta for i, delta in enumerate(LOAD_DELTAS)
+    )
+
+    @wraps(load)
+    def load_model(self, lowvram_model_memory=0, force_patch_weights=False):
+        if isinstance(self.model.model, LTXAV):
+            lowvram_model_memory = next(budgets, lowvram_model_memory)
+        return load(self, lowvram_model_memory, force_patch_weights)
+
+    management.LoadedModel.model_load = load_model
+
+
+def install_av_offload(*, audio_extra=None):
+    load = management.LoadedModel.model_load
+    load_many = management.load_models_gpu
+    denoiser = None
+    audio_extra = audio_extra or {}
+    clip = 0
+
+    @wraps(load)
+    def load_model(self, lowvram_model_memory=0, force_patch_weights=False):
+        nonlocal denoiser, clip
+        kind = type(self.model.model).__name__
+        if isinstance(self.model.model, LTXAV):
+            # The first prompt has more room before either decoder runs.
+            limit_mib = 32940.18 if denoiser is None else 32794.05
+            denoiser = self.model
+            lowvram_model_memory = round(limit_mib * 1024**2) - denoiser.loaded_size()
+        elif denoiser is not None and kind in ("AudioVAE", "VideoVAE"):
+            # ComfyUI stops after freeing strictly more than the requested bytes.
+            extra = audio_extra.get(clip, 0)
+            if kind == "AudioVAE":
+                size = (855846912 if clip == 0 else 704815104) + extra
+            else:
+                size = 1527267328 - extra
+                clip += 1
+            denoiser.partially_unload(denoiser.offload_device, size - 1)
+        return load(self, lowvram_model_memory, force_patch_weights)
+
+    @wraps(load_many)
+    def reload(models, *args, **kwargs):
+        if denoiser is not None and denoiser in models:
+            for loaded in list(management.loaded_models()):
+                if type(loaded.model).__name__ in ("AudioVAE", "VideoVAE"):
+                    management.unload_model_and_clones(
+                        loaded, unload_additional_models=False
+                    )
+        return load_many(models, *args, **kwargs)
+
+    management.LoadedModel.model_load = load_model
+    management.load_models_gpu = reload

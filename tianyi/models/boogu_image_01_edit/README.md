@@ -12,4 +12,4 @@ bash tianyi/models/boogu_image_01_edit/run.sh --image /workspace/tianyi/models/b
 python3 evaluation/imgedit/evaluate.py --model boogu_image_01_edit
 ```
 
-The 50-image archived Judge mean was **2.63/5**, normalized to **0.526**. The score records retain 13 Judge score-order violations.
+The normalized ImgEdit Judge mean was **0.794** with 50 distinct source images. The earlier run `M000255-edit-20` reused the first image for all instructions and scored **0.526**.

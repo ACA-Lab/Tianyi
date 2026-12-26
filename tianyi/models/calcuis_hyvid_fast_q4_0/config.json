@@ -31,6 +31,8 @@
       "folder": "vae"
     }
   ],
+  "vbench_decoded_frames": 73,
+  "vbench_background_frame_batch": 1,
   "server_args": [],
   "custom_nodes": "/opt/tianyi/calcuis-nodes"
 }

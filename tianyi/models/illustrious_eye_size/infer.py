@@ -18,7 +18,7 @@ class EyeSizePipeline(StableDiffusionXLPipeline):
         return self.unet.device
 
 
-def load_pipeline(config):
+def load_components(config):
     checkpoint = hf_hub_download(**config["checkpoint"])
     adapter = Path(hf_hub_download(**config["adapter"]))
     options = {
@@ -34,6 +34,11 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="eye_size_slider"
     )
     pipe.set_adapters(["eye_size_slider"], adapter_weights=[config["adapter_scale"]])
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = load_components(config)
     pipe.unet.to("cuda:0")
     pipe.vae.to(device="cuda:0", dtype=torch.float32)
     pipe.vae.register_to_config(force_upcast=False)

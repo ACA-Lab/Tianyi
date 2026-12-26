@@ -14,4 +14,5 @@ if __name__ == "__main__":
         seed_nodes=("73",),
         seed_field="noise_seed",
         save_node="9",
+        copy_input=True,
     )

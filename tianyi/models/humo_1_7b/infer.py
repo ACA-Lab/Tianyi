@@ -16,13 +16,13 @@ SOURCE = Path("/opt/tianyi/humo")
 DEMO_AUDIO = SOURCE / "examples/audio1.wav"
 
 
-def load_pipeline(config):
+def pipeline_config(config):
     weights = Path(snapshot_download(**config["checkpoint"])).resolve()
     wan = Path(snapshot_download(**config["wan_components"])).resolve()
     audio = Path(snapshot_download(**config["whisper"])).resolve()
     generation = config["generation"]
     os.chdir(SOURCE)
-    cfg = load_config(
+    return load_config(
         "humo/configs/inference/generate_1_7B.yaml",
         [
             "generation.mode=TIA",
@@ -36,12 +36,15 @@ def load_pipeline(config):
             f"audio.wav2vec_model={audio}",
         ],
     )
+
+
+def load_pipeline(cfg):
     pipeline = create_object(cfg)
     pipeline.configure_models()
-    return pipeline, cfg.generation.sample_neg_prompt
+    return pipeline
 
 
-def main():
+def main(*, load=load_pipeline, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audio", type=Path, default=DEMO_AUDIO)
     args, requests = parse_video_requests(parser, image_conditioned=True)
@@ -51,7 +54,8 @@ def main():
         request["output"] = Path(request["output"]).resolve()
 
     config = json.loads((MODEL / "config.json").read_text())
-    pipeline, negative_prompt = load_pipeline(config)
+    cfg = pipeline_config(config)
+    pipeline = load(cfg)
     generation = config["generation"]
     for request in requests:
         video = pipeline.inference(
@@ -63,10 +67,10 @@ def main():
             shift=config["shift"],
             sample_solver=config["solver"],
             sampling_steps=config["steps"],
-            n_prompt=negative_prompt,
+            n_prompt=cfg.generation.sample_neg_prompt,
             seed=request["seed"],
             offload_model=False,
-            device=torch.device("cuda:0"),
+            device=torch.device(device),
         )
         frames = ((video.float() + 1) / 2).clamp(0, 1).permute(1, 2, 3, 0)
         output = request["output"]

@@ -81,7 +81,7 @@ def score(matrix, ids):
     }
 
 
-def main():
+def main(load=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/clip4clip"))
     action = parser.add_mutually_exclusive_group()
@@ -100,7 +100,7 @@ def main():
             return
         from tianyi.models.clip4clip.infer import load_model, similarities
 
-        model, tokenizer = load_model()
+        model, tokenizer = (load or load_model)()
         captions = [sample["caption"] for sample in samples]
         np.save(matrix_path, similarities(model, tokenizer, videos, captions))
     result = score(np.load(matrix_path), [sample["video_id"] for sample in samples])

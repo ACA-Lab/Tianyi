@@ -1,0 +1,109 @@
+--- a/videox_fun/dist/__init__.py
++++ b/videox_fun/dist/__init__.py
+@@ -19,6 +19,9 @@
+     initialize_model_parallel = None
+
+ def set_multi_gpus_devices(ulysses_degree, ring_degree):
++    if hasattr(torch, "mlu") and torch.mlu.is_available():
++        assert ulysses_degree == ring_degree == 1
++        return torch.device("mlu:0")
+     if ulysses_degree > 1 or ring_degree > 1:
+         if get_sp_group is None:
+             raise RuntimeError("xfuser is not installed.")
+--- a/videox_fun/models/cogvideox_transformer3d.py
++++ b/videox_fun/models/cogvideox_transformer3d.py
+@@ -114,8 +114,9 @@
+             post_time_compression_frames,
+             self.spatial_interpolation_scale,
+             self.temporal_interpolation_scale,
+-        )
+-        pos_embedding = torch.from_numpy(pos_embedding).flatten(0, 1)
++            output_type="pt",
++        )
++        pos_embedding = pos_embedding.flatten(0, 1)
+         joint_pos_embedding = torch.zeros(
+             1, self.max_text_seq_length + num_patches, self.embed_dim, requires_grad=False
+         )
+--- a/videox_fun/utils/utils.py
++++ b/videox_fun/utils/utils.py
+@@ -13,12 +13,8 @@
+ import cv2
+ from einops import rearrange, repeat
+ from PIL import Image
+-import mediapy as media
+ import skimage
+ import matplotlib
+-
+-from videox_fun.data.dataset_image_video import get_random_mask
+-
+
+ def filter_kwargs(cls, kwargs):
+     sig = inspect.signature(cls.__init__)
+@@ -89,6 +85,17 @@
+         outputs[0].save(path, format='GIF', append_images=outputs, save_all=True, duration=100, loop=0)
+
+
++def save_mp4(path, frames, fps):
++    imageio.mimsave(
++        path,
++        list(frames),
++        fps=fps,
++        codec="libx264",
++        pixelformat="yuv420p",
++        output_params=["-profile:v", "high"],
++    )
++
++
+ def save_inout_row(input_video, input_mask, output_video, video_path, fps=16, visualize_masked_video=False, visualize_error=True):
+     input_video = rearrange(input_video[0], "c t h w -> t h w c")
+     input_mask = rearrange(input_mask[0], "c t h w -> t h w c")
+@@ -111,7 +118,7 @@
+         row += [vis_err]
+
+     row = np.concatenate(row, 2)
+-    media.write_video(video_path, row, fps=fps)
++    save_mp4(video_path, row, fps)
+
+
+ def get_image_to_video_latent(validation_image_start, validation_image_end, video_length, sample_size):
+@@ -441,6 +448,8 @@
+     input_video = F.interpolate(input_video, sample_size, mode='area').unsqueeze(0)  # (1, c, t, h, w)
+
+     input_video = temporal_padding(input_video, min_length=temporal_window_size, max_length=max_video_length)
++    from videox_fun.data.dataset_image_video import get_random_mask
++
+     input_mask = get_random_mask((input_video.size(2), input_video.size(1), input_video.size(3), input_video.size(4)))
+     input_mask = input_mask.to(input_video.device, input_video.dtype)
+     input_mask = input_mask.permute(1, 0, 2, 3).unsqueeze(0)
+--- a/inference/cogvideox_fun/predict_v2v.py
++++ b/inference/cogvideox_fun/predict_v2v.py
+@@ -29,7 +29,7 @@
+                                 CogVideoXFunInpaintPipeline)
+ from videox_fun.utils.lora_utils import merge_lora, unmerge_lora, create_network
+ from videox_fun.utils.fp8_optimization import convert_weight_dtype_wrapper
+-from videox_fun.utils.utils import get_video_mask_input, save_videos_grid, save_inout_row, get_video_mask_validation
++from videox_fun.utils.utils import get_video_mask_input, save_mp4, save_inout_row, get_video_mask_validation
+ from videox_fun.dist import set_multi_gpus_devices
+
+ if __name__ == "__main__":
+@@ -46,7 +46,7 @@
+     transformer = CogVideoXTransformer3DModel.from_pretrained(
+         model_name,
+         subfolder="transformer",
+-        low_cpu_mem_usage=True,
++        low_cpu_mem_usage=False,
+         torch_dtype=torch.float8_e4m3fn if config.system.gpu_memory_mode == "model_cpu_offload_and_qfloat8" else weight_dtype,
+         use_vae_mask=config.video_model.use_vae_mask,
+         stack_mask=config.video_model.stack_mask,
+@@ -246,8 +246,10 @@
+         image.save(save_sample_path)
+     else:
+         video_path = os.path.join(config.experiment.save_path, prefix + ".mp4")
+-        save_videos_grid(sample, video_path, fps=config.data.fps)
++        frames = sample[0].permute(1, 2, 3, 0).clamp(0, 1).float().cpu().numpy()
++        save_mp4(video_path, (frames * 255).astype(np.uint8), config.data.fps)
+         save_inout_row(input_video, input_video_mask, sample, video_path[:-4] + "_tuple.mp4", fps=config.data.fps)
++    return sample
+
+
+ def main(_):

@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check MLU590 shell syntax
+        run: |
+          git ls-files -z -- scripts/run_mlu590.sh 'tianyi/platforms/MLU_590/*.sh' |
+            xargs -0 -r -n 1 -P 4 bash -n
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"

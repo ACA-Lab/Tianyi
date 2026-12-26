@@ -16,7 +16,17 @@ def checkpoint(config):
 
 
 @torch.inference_mode()
-def logits(model, processor, paths, texts, batch_size, text_options, batch_seed=None):
+def logits(
+    model,
+    processor,
+    paths,
+    texts,
+    batch_size,
+    text_options,
+    batch_seed=None,
+    *,
+    device="cuda",
+):
     scores = []
     for start in range(0, len(paths), batch_size):
         if batch_seed is not None:
@@ -27,21 +37,27 @@ def logits(model, processor, paths, texts, batch_size, text_options, batch_seed=
                 images.append(image.convert("RGB"))
         inputs = processor(
             images=images, text=texts, return_tensors="pt", **text_options
-        ).to("cuda")
+        ).to(device)
         scores.append(model(**inputs).logits_per_image.float().cpu().numpy())
     return np.concatenate(scores)
 
 
-def clip_logits(config, dtype, paths, texts):
+def clip_logits(config, dtype, paths, texts, *, device="cuda"):
     directory = checkpoint(config)
     processor = CLIPProcessor.from_pretrained(directory)
     model = (
         CLIPModel.from_pretrained(directory, use_safetensors=True, torch_dtype=dtype)
         .eval()
-        .cuda()
+        .to(device)
     )
     return logits(
-        model, processor, paths, texts, 16, {"padding": True, "truncation": True}
+        model,
+        processor,
+        paths,
+        texts,
+        16,
+        {"padding": True, "truncation": True},
+        device=device,
     )
 
 

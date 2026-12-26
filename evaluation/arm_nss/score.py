@@ -10,15 +10,18 @@ from ng_model_gym.core.evaluator.metrics import get_metrics
 from tianyi.models.arm_nss.infer import CONFIG, load_config, restore_frames, write_frame
 
 
-def score(output):
-    weights = hf_hub_download(
+def download_test_set():
+    file = hf_hub_download(
         "Arm/neural-graphics-dataset",
         "nss/test/test_full_resolution_sample.safetensors",
         repo_type="dataset",
         revision="927bc07a1ad28f2a59c3d957d6b2f9e0f036fadb",
     )
-    test_dir = Path(weights).parent
-    params = load_config(CONFIG, test_dir)
+    return Path(file).parent
+
+
+def score(output):
+    params = load_config(CONFIG, download_test_set())
     metrics = [metric.to("cuda") for metric in get_metrics(params, mode="test")]
     history = {str(metric): {} for metric in metrics}
     predictions = output / "predicted"

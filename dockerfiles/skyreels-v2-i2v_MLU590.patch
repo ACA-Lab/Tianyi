@@ -1,0 +1,114 @@
+--- a/generate_video.py
++++ b/generate_video.py
+@@ -10,0 +11 @@
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -13 +13,0 @@
+-from skyreels_v2_infer.pipelines import PromptEnhancer
+@@ -15 +14,0 @@
+-from skyreels_v2_infer.pipelines import Text2VideoPipeline
+@@ -30,0 +30 @@
++    set_precision()
+@@ -102,0 +103 @@
++        from skyreels_v2_infer.pipelines.prompt_enhancer import PromptEnhancer
+@@ -112,0 +114 @@
++        from skyreels_v2_infer.pipelines.text2video_pipeline import Text2VideoPipeline
+@@ -120,0 +123 @@
++            device="mlu:0",
+@@ -142 +145 @@
+-        "generator": torch.Generator(device="cuda").manual_seed(args.seed),
++        "generator": torch.Generator(device="mlu:0").manual_seed(args.seed),
+@@ -153 +156 @@
+-    with torch.cuda.amp.autocast(dtype=pipe.transformer.dtype), torch.no_grad():
++    with torch.mlu.amp.autocast(dtype=pipe.transformer.dtype), torch.no_grad():
+--- a/skyreels_v2_infer/__init__.py
++++ b/skyreels_v2_infer/__init__.py
+@@ -1 +1 @@
+-from .pipelines import DiffusionForcingPipeline
++from .pipelines import Image2VideoPipeline
+--- a/skyreels_v2_infer/modules/__init__.py
++++ b/skyreels_v2_infer/modules/__init__.py
+@@ -26 +26 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -41 +41 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -46 +46 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -57 +57 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -68 +68 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/skyreels_v2_infer/modules/attention.py
++++ b/skyreels_v2_infer/modules/attention.py
+@@ -56,2 +56,2 @@
+-    assert q.device.type == "cuda" and q.size(-1) <= 256
+-    if not FLASH_ATTN_2_AVAILABLE and not FLASH_ATTN_3_AVAILABLE:
++    assert q.device.type in ("cuda", "mlu") and q.size(-1) <= 256
++    if q.device.type != "cuda" or (not FLASH_ATTN_2_AVAILABLE and not FLASH_ATTN_3_AVAILABLE):
+--- a/skyreels_v2_infer/modules/t5.py
++++ b/skyreels_v2_infer/modules/t5.py
+@@ -452 +452 @@
+-        context = context * mask.unsqueeze(-1).cuda()
++        context = context * mask.unsqueeze(-1).to(context.device)
+--- a/skyreels_v2_infer/modules/transformer.py
++++ b/skyreels_v2_infer/modules/transformer.py
+@@ -38 +38 @@
+-@amp.autocast("cuda", enabled=False)
++@amp.autocast("mlu", enabled=False)
+@@ -48 +48 @@
+-@amp.autocast("cuda", enabled=False)
++@amp.autocast("mlu", enabled=False)
+@@ -320 +320 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -324 +324 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -331 +331 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -339 +339 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -369 +369 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -673 +673 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+--- a/skyreels_v2_infer/pipelines/__init__.py
++++ b/skyreels_v2_infer/pipelines/__init__.py
+@@ -1 +0,0 @@
+-from .diffusion_forcing_pipeline import DiffusionForcingPipeline
+@@ -4,2 +2,0 @@
+-from .prompt_enhancer import PromptEnhancer
+-from .text2video_pipeline import Text2VideoPipeline
+--- a/skyreels_v2_infer/pipelines/image2video_pipeline.py
++++ b/skyreels_v2_infer/pipelines/image2video_pipeline.py
+@@ -105 +105 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -113 +113 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -120 +120 @@
+-        with torch.cuda.amp.autocast(dtype=self.transformer.dtype), torch.no_grad():
++        with torch.mlu.amp.autocast(dtype=self.transformer.dtype), torch.no_grad():
+@@ -150 +150 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+--- a/skyreels_v2_infer/scheduler/fm_solvers_unipc.py
++++ b/skyreels_v2_infer/scheduler/fm_solvers_unipc.py
+@@ -199 +199 @@
+-        self.timesteps = torch.from_numpy(timesteps).to(device=device, dtype=torch.int64)
++        self.timesteps = torch.from_numpy(timesteps).long().to(device)
+@@ -438 +438 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu()).to(device).to(x.dtype)
+@@ -576 +576 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)

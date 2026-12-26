@@ -12,7 +12,7 @@ from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 from utils.vprocess import process_vision_info, resizeinput
 
 
-def load_models(config):
+def load_models(config, vlm_device_map="cuda"):
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -45,7 +45,7 @@ def load_models(config):
     pipe.set_adapters(["edit"], adapter_weights=[1])
     vlm_path = root / "vlm-model"
     vlm = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        vlm_path, dtype=torch.bfloat16, device_map="cuda"
+        vlm_path, dtype=torch.bfloat16, device_map=vlm_device_map
     )
     return pipe, vlm, AutoProcessor.from_pretrained(vlm_path)
 
@@ -60,7 +60,7 @@ def rewrite_instruction(vlm, processor, image_paths, instruction):
     images, videos = process_vision_info(messages)
     inputs = processor(
         text=[text], images=images, videos=videos, padding=True, return_tensors="pt"
-    ).to("cuda")
+    ).to(vlm.device)
     generated_ids = vlm.generate(**inputs, do_sample=False, max_new_tokens=4096)
     decoded = processor.batch_decode(
         generated_ids[:, inputs.input_ids.shape[1] :],
@@ -71,7 +71,12 @@ def rewrite_instruction(vlm, processor, image_paths, instruction):
     return decoded[6:-7]
 
 
-def main():
+def main(
+    *,
+    device="cuda",
+    vlm_device_map="cuda",
+    move_vlm=Qwen2_5_VLForConditionalGeneration.to,
+):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument(
@@ -100,15 +105,15 @@ def main():
         ]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe, vlm, processor = load_models(config)
+    pipe, vlm, processor = load_models(config, vlm_device_map)
 
     for request in requests:
         paths = request["images"]
         images = [resizeinput(load_image(path)) for path in paths]
-        vlm.to("cuda")
+        move_vlm(vlm, device)
         prompt = rewrite_instruction(vlm, processor, paths, request["prompt"])
-        vlm.to("cpu")
-        torch.cuda.empty_cache()
+        move_vlm(vlm, "cpu")
+        torch.get_device_module(device).empty_cache()
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         pipe(
@@ -116,7 +121,7 @@ def main():
             height=images[0].height,
             width=images[0].width,
             prompt=prompt,
-            generator=torch.Generator(device="cuda").manual_seed(request["seed"]),
+            generator=torch.Generator(device=device).manual_seed(request["seed"]),
             **config["sampling"],
         ).images[0].save(output)
 

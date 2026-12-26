@@ -1,0 +1,22 @@
+#include <cnrt.h>
+#define N 128
+__mlu_global__ void gemv32(float *x, float *w, float *out) {
+    __nram__ float block[32 * N], tmp[32 * N], a[3072], sum[32 * N], packed[N];
+    __memcpy(a, x, 3072 * 4, GDRAM2NRAM);
+    for (int pos = taskId * N; pos < 1024; pos += taskDim * N) {
+        __bang_write_value(sum, 32 * N, 0.0f);
+        for (int i = 0; i < 3072; i += 32) {
+            __memcpy(block, w + i * 1024 + pos, N * 4, GDRAM2NRAM, N * 4, 1024 * 4, 31);
+            for (int j = 0; j < 32; j++) __bang_mul_scalar(tmp + j * N, block + j * N, a[i + j], N);
+            __bang_add(sum, sum, tmp, 32 * N);
+        }
+        for (int stride = 16; stride >= 1; stride /= 2)
+            __bang_add(sum, sum, sum + stride * N, stride * N);
+        __memcpy(out + pos, sum, N * 4, NRAM2GDRAM);
+    }
+}
+extern "C" int run_kv(float *x, float *w, float *out, cnrtQueue_t q) {
+    cnrtDim3_t dim = {8, 1, 1};
+    gemv32<<<dim, cnrtFuncTypeBlock, q>>>(x, w, out);
+    return (int)cnrtGetLastError();
+}

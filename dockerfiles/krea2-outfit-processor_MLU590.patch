@@ -1,0 +1,9 @@
+--- a/transformers/models/qwen2_vl/image_processing_qwen2_vl.py
++++ b/transformers/models/qwen2_vl/image_processing_qwen2_vl.py
+@@ -193,0 +194,3 @@
++            layout_device = patches.device
++            if layout_device.type == "mlu" and patches.ndim == 4 and patches.dtype == torch.float32:
++                patches = patches.to("cpu")
+@@ -219,0 +223,2 @@
++            if flatten_patches.device != layout_device:
++                flatten_patches = flatten_patches.to(layout_device)

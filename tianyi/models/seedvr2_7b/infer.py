@@ -28,7 +28,7 @@ def restore_sequence(model, frames, *, seed):
         yield from restored[first:nframes]
 
 
-def main():
+def main(variants=("standard", "sharp")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--frames",
@@ -37,7 +37,7 @@ def main():
         help="Directory of input PNGs in filename order",
     )
     parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--variant", choices=("standard", "sharp"), default="standard")
+    parser.add_argument("--variant", choices=variants, default="standard")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     frames = sorted(args.frames.glob("*.png"))

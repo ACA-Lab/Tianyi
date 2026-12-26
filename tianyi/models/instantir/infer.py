@@ -16,7 +16,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(8)
     base = download_files(**config["base"])
     vision_encoder = snapshot_download(**config["vision_encoder"])
@@ -26,22 +26,30 @@ def load_pipeline(config):
     )
     load_adapter_to_pipe(pipe, str(weights / "adapter.pt"), vision_encoder)
     pipe.prepare_previewers(str(weights))
-    pipe.to(device="cuda:0", dtype=torch.float16)
+    pipe.to(device=device, dtype=torch.float16)
     pipe.scheduler = DDPMScheduler.from_pretrained(
         base, subfolder="scheduler", local_files_only=True
     )
     pipe.aggregator.load_state_dict(
         torch.load(weights / "aggregator.pt", map_location="cpu", weights_only=True)
     )
-    pipe.aggregator.to(device="cuda:0", dtype=torch.float16)
+    pipe.aggregator.to(device=device, dtype=torch.float16)
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image, _ = resize_img(source.convert("RGB"))
     preview = LCMSingleStepScheduler.from_config(pipe.scheduler.config)
-    sample_image(pipe, request, {**sampling, "previewer_scheduler": preview}, [image])
+    # The conditioning VAE samples from the device's default generator.
+    torch.get_device_module(generator_device).manual_seed(request["seed"])
+    sample_image(
+        pipe,
+        request,
+        {**sampling, "previewer_scheduler": preview},
+        [image],
+        generator_device=generator_device,
+    )
 
 
 if __name__ == "__main__":

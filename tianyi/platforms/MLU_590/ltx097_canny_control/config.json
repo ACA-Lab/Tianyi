@@ -1,0 +1,6 @@
+{
+  "sampling": {
+    "num_frames": 17
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_b1staticCanny_17f"
+}

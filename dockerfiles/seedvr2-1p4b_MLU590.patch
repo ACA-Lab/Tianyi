@@ -1,0 +1,8 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -232 +232 @@
+-    if not hasattr(torch, "mps") and not torch.cuda.is_available():
++    if not hasattr(torch, "mps") and not torch.cuda.is_available() and not (hasattr(torch, "mlu") and torch.mlu.is_available()):
+@@ -238,0 +239,2 @@
++            elif hasattr(torch, "mlu") and torch.mlu.is_available():
++                torch.mlu.empty_cache()

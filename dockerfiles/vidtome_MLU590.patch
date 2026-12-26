@@ -1,0 +1,94 @@
+diff --git a/controlnet_utils.py b/controlnet_utils.py
+index 8b3e210..0dd0e62 100644
+--- a/controlnet_utils.py
++++ b/controlnet_utils.py
+@@ -98,3 +98,3 @@ def empty_cache():
+     global processor_cache
+     processor_cache = dict()
+-    torch.cuda.empty_cache()
+\ No newline at end of file
++    torch.mlu.empty_cache()
+\ No newline at end of file
+diff --git a/generate.py b/generate.py
+index ce8bf1c..5d22857 100644
+--- a/generate.py
++++ b/generate.py
+@@ -110,5 +110,6 @@ class Generator(nn.Module):
+
+     @torch.no_grad()
+-    def get_text_embeds(self, prompt, negative_prompt=None, device="cuda"):
++    def get_text_embeds(self, prompt, negative_prompt=None, device=None):
++        device = self.device if device is None else device
+         text_input = self.tokenizer(prompt, padding='max_length', max_length=self.tokenizer.model_max_length,
+                                     truncation=True, return_tensors='pt')
+@@ -216,5 +217,5 @@ class Generator(nn.Module):
+             chunks = self.get_chunks(len(x))
+             for chunk in chunks:
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 noises[chunk] = self.pred_noise(
+                     x[chunk], conds, t, batch_idx=chunk)
+@@ -354,5 +355,5 @@ class Generator(nn.Module):
+             # Comment this if you have enough GPU memory
+             clean_latent = self.ddim_sample(self.init_noise, conds)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             clean_frames = self.decode_latents_batch(clean_latent)
+             cur_output_path = os.path.join(output_path, edit_name)
+diff --git a/invert.py b/invert.py
+index 9079676..a928b30 100644
+--- a/invert.py
++++ b/invert.py
+@@ -69,5 +69,6 @@ class Inverter(nn.Module):
+
+     @torch.no_grad()
+-    def get_text_embeds(self, prompt, negative_prompt=None, device="cuda"):
++    def get_text_embeds(self, prompt, negative_prompt=None, device=None):
++        device = self.device if device is None else device
+         text_input = self.tokenizer(prompt, padding='max_length', max_length=self.tokenizer.model_max_length,
+                                     truncation=True, return_tensors='pt')
+@@ -265,5 +266,5 @@ class Inverter(nn.Module):
+
+         latents = self.encode_imgs_batch(frames)
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         print(f"[INFO] clean latents shape: {latents.shape}")
+
+@@ -273,5 +274,5 @@ class Inverter(nn.Module):
+             latent_reconstruction = self.ddim_sample(inverted_x, conds)
+
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+             recon_frames = self.decode_latents_batch(
+                 latent_reconstruction)
+diff --git a/pnp_utils.py b/pnp_utils.py
+index d7a31c4..3f6209f 100644
+--- a/pnp_utils.py
++++ b/pnp_utils.py
+@@ -6,5 +6,5 @@ import numpy as np
+ def seed_everything(seed):
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed(seed)
++    torch.mlu.manual_seed(seed)
+     random.seed(seed)
+     np.random.seed(seed)
+diff --git a/utils.py b/utils.py
+index cfdcdec..09beea8 100644
+--- a/utils.py
++++ b/utils.py
+@@ -70,5 +70,5 @@ def init_model(device="cuda", sd_version="1.5", model_key=None, control_type="no
+ def seed_everything(seed):
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed(seed)
++    torch.mlu.manual_seed(seed)
+     random.seed(seed)
+     np.random.seed(seed)
+@@ -363,6 +363,6 @@ def init_generator(device: torch.device, fallback: torch.Generator=None):
+     if device.type == "cpu":
+         return torch.Generator(device="cpu").set_state(torch.get_rng_state())
+-    elif device.type == "cuda":
+-        return torch.Generator(device=device).set_state(torch.cuda.get_rng_state())
++    elif device.type == "mlu":
++        return torch.Generator(device=device).set_state(torch.mlu.get_rng_state(device))
+     else:
+         if fallback is None:

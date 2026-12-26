@@ -89,12 +89,13 @@ def metrics(reference, generated):
     }
 
 
-def score(output):
+def score(output, *, device=None):
     ref = references(output / "references")
     gen = [output / "generated" / f"{i:04d}.png" for i in range(100)]
     weights = Inception_V3_Weights.DEFAULT
     transform = weights.transforms()
-    device = torch.device("cpu")
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = inception_v3(weights=weights, aux_logits=True)
     model.fc = nn.Identity()
     model.aux_logits = False

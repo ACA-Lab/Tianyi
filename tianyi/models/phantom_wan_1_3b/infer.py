@@ -1,6 +1,7 @@
 """Generate a subject-conditioned video with Phantom-Wan 1.3B."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -33,7 +34,7 @@ def prepare_reference(path, size):
     return ImageOps.expand(image, padding, fill="white")
 
 
-def main():
+def main(*, inference_context=nullcontext):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
@@ -45,9 +46,10 @@ def main():
     )
     for request in requests:
         reference = prepare_reference(request["image"], sampling["size"])
-        video = model.generate(
-            request["prompt"], [reference], seed=request["seed"], **sampling
-        )
+        with inference_context():
+            video = model.generate(
+                request["prompt"], [reference], seed=request["seed"], **sampling
+            )
         frames = (
             (make_grid(frame, nrow=1, normalize=True, value_range=(-1, 1)) * 255)
             .to(torch.uint8)

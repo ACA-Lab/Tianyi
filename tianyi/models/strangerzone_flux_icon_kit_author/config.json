@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Flux-Icon-Kit-LoRA",
+    "revision": "79b299516171e85ffa4c860729e771287e0e7c57",
+    "filename": "Icon-Kit.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1280,
+    "height": 832,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  }
+}

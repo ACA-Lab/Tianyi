@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     base = snapshot_download(**config["base"])
     weights = snapshot_download(**config["checkpoint"])
     transformer = ZImageTransformer2DModel.from_pretrained(
@@ -21,7 +21,7 @@ def load_pipeline(config):
     pipe = ZImagePipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

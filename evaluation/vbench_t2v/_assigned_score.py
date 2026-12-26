@@ -49,7 +49,7 @@ def main(*, configure=None):
     parser.add_argument("--metric-name", required=True)
     parser.add_argument("--expected-frames", type=int, required=True)
     parser.add_argument("--assigned-dimensions", nargs=15, required=True)
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"

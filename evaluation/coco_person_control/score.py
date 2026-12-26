@@ -29,8 +29,8 @@ def canny_f1(condition, output):
 
 
 @torch.inference_mode()
-def measure(cases, directory, *, score_edges):
-    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+def measure(cases, directory, *, score_edges, device="cuda"):
+    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to(device)
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     rows = []
     for start in range(0, len(cases), 8):
@@ -46,7 +46,7 @@ def measure(cases, directory, *, score_edges):
             padding=True,
             truncation=True,
         )
-        result = clip(**data.to("cuda"))
+        result = clip(**data.to(device))
         text = torch.nn.functional.normalize(result.text_embeds.float(), dim=-1)
         image = torch.nn.functional.normalize(result.image_embeds.float(), dim=-1)
         for row, rgb, cosine in zip(
@@ -81,7 +81,7 @@ def canny_map(image):
     return Image.fromarray(edges(image)).convert("RGB")
 
 
-def prepare_cases(directory, config, kind):
+def prepare_cases(directory, config, kind, *, device="cuda"):
     sources = json.loads(Path(__file__).with_name("image_hashes.json").read_text())
     records = captions(include_keypoints=kind == "openpose")
     for row in records:
@@ -92,12 +92,14 @@ def prepare_cases(directory, config, kind):
     if kind == "midas":
         from evaluation.coco_person_control.midas import Midas
 
-        depth_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
+        depth_map = Midas(
+            (config["sampling"]["height"], config["sampling"]["width"]), device
+        )
     elif kind == "zoe":
         from evaluation.coco_person_control.zoe import ZoeDepth
 
         depth_map = ZoeDepth(
-            (config["sampling"]["width"], config["sampling"]["height"])
+            (config["sampling"]["width"], config["sampling"]["height"]), device
         )
     for index, (row, source) in enumerate(coco_sources(directory, records)):
         name = f"{index:03d}_{row['image_id']:012d}.png"
@@ -117,15 +119,18 @@ def prepare_cases(directory, config, kind):
     return cases
 
 
-def main():
+def main(model_package="tianyi.models", device="cuda", *, condition_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    infer = import_module(f"{model_package}.{args.model}.infer")
+    model = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
+    config = json.loads((model / "config.json").read_text())
     kind = config.get("condition", "canny")
-    cases = prepare_cases(args.output_dir, config, kind)
+    cases = prepare_cases(
+        args.output_dir, config, kind, device=condition_device or device
+    )
     pipe = infer.load_dpm_pipeline(config)
     for row in cases:
         request = {
@@ -136,7 +141,7 @@ def main():
         }
         infer.generate_from_map(pipe, request, config["sampling"])
     del pipe
-    result = measure(cases, args.output_dir, score_edges=kind == "canny")
+    result = measure(cases, args.output_dir, score_edges=kind == "canny", device=device)
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 

@@ -1,0 +1,34 @@
+--- a/backend_gpu/pipeline_gpu.py
++++ b/backend_gpu/pipeline_gpu.py
+@@ -205 +205,3 @@
+-    from gemlite.core import DType, GemLiteLinearTriton, set_packing_bitwidth
++    from tianyi.platforms.MLU_590.bonsai_gemlite_ops import (
++        DType, GemLiteLinearTriton, set_packing_bitwidth,
++    )
+@@ -247,23 +249,3 @@
+-    """Load the HQQ-4bit Klein text encoder and gemlite-patch it for inference.
+-
+-    Output is a `Mistral3ForConditionalGeneration` with HQQLinear modules
+-    converted to gemlite kernels (fp16 stream).
+-    """
+-    if not path.is_dir():
+-        raise FileNotFoundError(
+-            f"Text encoder artifact not found at {path} — "
+-            "see scripts/pack_klein_text_encoder_to_gemlite.py."
+-        )
+-    import torch
+-    from gemlite.core import set_packing_bitwidth
+-    from hqq.models.hf.base import AutoHQQHFModel
+-    from hqq.utils.patching import prepare_for_inference
+-
+-    set_packing_bitwidth(8)
+-    model = AutoHQQHFModel.from_quantized(
+-        str(path),
+-        compute_dtype=torch.float16,
+-        device=device,
+-    )
+-    prepare_for_inference(model, backend="gemlite")
+-    return model
++    from tianyi.platforms.MLU_590.bonsai_gemlite_ops import load_text_encoder
++
++    return load_text_encoder(path, device=device)

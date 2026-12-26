@@ -1,0 +1,11 @@
+--- a/pulidflux.py
++++ b/pulidflux.py
+@@ -332,7 +332,7 @@
+ 
+             # Transform img before sending to eva_clip
+             # Apparently MPS only supports NEAREST interpolation?
+-            face_features_image = functional.resize(face_features_image, eva_clip.image_size, transforms.InterpolationMode.BICUBIC if 'cuda' in device.type else transforms.InterpolationMode.NEAREST).to(device, dtype=dtype)
++            face_features_image = functional.resize(face_features_image, eva_clip.image_size, transforms.InterpolationMode.BICUBIC if device.type in ('cuda', 'mlu') else transforms.InterpolationMode.NEAREST).to(device, dtype=dtype)
+             face_features_image = functional.normalize(face_features_image, eva_clip.image_mean, eva_clip.image_std)
+ 
+             # eva_clip

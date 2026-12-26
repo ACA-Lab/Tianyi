@@ -53,7 +53,7 @@ def load_pipeline(config):
 
 
 @torch.no_grad()
-def generate(pipeline, prompt, *, seed, **sampling):
+def generate(pipeline, prompt, *, seed, device="cuda", **sampling):
     model, manager = pipeline
     return generate_image(
         model=model,
@@ -61,7 +61,7 @@ def generate(pipeline, prompt, *, seed, **sampling):
         seed=seed,
         indexs=[],
         num_images=1,
-        device=torch.device("cuda"),
+        device=torch.device(device),
         forward_hook_manager=manager,
         **sampling,
     )

@@ -10,7 +10,7 @@ from tianyi.models.video_vae import main
 SIZE = (256, 256)
 
 
-def load_model():
+def load_model(*, device="cuda"):
     checkpoint = hf_hub_download(
         "wangkanai/wan21-vae",
         "vae/wan/wan21-vae.safetensors",
@@ -28,7 +28,7 @@ def load_model():
         dropout=0.0,
     )
     model.load_state_dict(load_file(checkpoint), strict=True)
-    return model.eval().to("cuda", dtype=torch.float32)
+    return model.eval().to(device, dtype=torch.float32)
 
 
 @torch.inference_mode()
@@ -36,7 +36,7 @@ def reconstruct(model, frames):
     pixels = (
         torch.from_numpy(frames)
         .permute(3, 0, 1, 2)[None]
-        .to("cuda", dtype=torch.float32)
+        .to(next(model.parameters()).device, dtype=torch.float32)
         / 127.5
         - 1
     )

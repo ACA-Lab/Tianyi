@@ -49,7 +49,7 @@ def score_clip(reference, generated):
     return {"psnr_db": float(np.mean(psnr)), "ssim": float(np.mean(ssim))}
 
 
-def main():
+def main(prepare_server=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -57,7 +57,7 @@ def main():
     model_dir = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
     cases = prepare_cases(config, args.output_dir)
-    restore(config, cases)
+    restore(config, cases, prepare_server)
     metric_names = ["psnr_db", "ssim"]
     perceptual = None
     if config.get("lpips") == "alex":

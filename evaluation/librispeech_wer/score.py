@@ -67,7 +67,7 @@ def edit_counts(reference, hypothesis):
     return previous[-1]
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -77,7 +77,7 @@ def main():
         archive.parent.mkdir(parents=True, exist_ok=True)
         download_url_to_file(URL, str(archive), hash_prefix=SHA256)
     torch.set_num_threads(4)
-    inference = import_module(f"tianyi.models.{args.model}.infer")
+    inference = import_module(f"{model_package}.{args.model}.infer")
     processor, model = inference.load()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     substitutions = deletions = insertions = word_count = 0

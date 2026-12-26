@@ -14,7 +14,7 @@ from evaluation.vbench_i2v._score import decode_all_frames
 METRIC = "vbench_i2v_subject_dino_15_video_control_proxy"
 
 
-def score(output, *, expected_frames=None, device="cuda"):
+def score(output, *, expected_frames=None, device="cuda", check_video=None):
     torch.set_num_threads(8)
     weight = hf_hub_download(
         REPO, "dino_model/dino_vitbase16_pretrain.pth", revision=REVISION
@@ -33,6 +33,8 @@ def score(output, *, expected_frames=None, device="cuda"):
             and decode_all_frames(request["output"]) != expected_frames
         ):
             raise ValueError(f"Unexpected decoded frame count for X-Dance clip {i}")
+        if check_video is not None:
+            check_video(request["output"])
         value, _ = i2v_subject(model, [(request["image"], request["output"])], device)
         value = float(value)
         if not math.isfinite(value):

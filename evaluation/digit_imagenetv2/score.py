@@ -30,11 +30,13 @@ class Images(Dataset):
 
 
 @torch.inference_mode()
-def features(model, paths):
-    loader = DataLoader(Images(paths), batch_size=32, num_workers=4, pin_memory=True)
+def features(model, paths, device):
+    loader = DataLoader(
+        Images(paths), batch_size=32, num_workers=4, pin_memory=device == "cuda"
+    )
     return np.concatenate(
         [
-            model(batch.cuda(non_blocking=True))[0]
+            model(batch.to(device, non_blocking=True))[0]
             .flatten(1)
             .cpu()
             .numpy()
@@ -44,7 +46,7 @@ def features(model, paths):
     )
 
 
-def main():
+def main(device="cuda"):
     root = Path("/outputs")
     generated = sorted((root / "generated").glob("*_pred.png"))
     reference = sorted(
@@ -57,9 +59,9 @@ def main():
     if len(reference) != COUNT:
         raise ValueError(f"Expected {COUNT} ImageNetV2 references")
 
-    model = load_inception("cuda")
-    gen = features(model, generated)
-    ref = features(model, reference)
+    model = load_inception(device)
+    gen = features(model, generated, device)
+    ref = features(model, reference, device)
     kid = kid_subset_scores(gen, ref, subset_size=500, num_subsets=100, seed=42)
     result = {
         "fid": frechet_distance(gen, ref),

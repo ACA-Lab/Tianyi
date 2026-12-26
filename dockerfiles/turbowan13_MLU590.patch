@@ -1,0 +1,30 @@
+--- a/turbodiffusion/inference/wan2.1_t2v_infer.py
++++ b/turbodiffusion/inference/wan2.1_t2v_infer.py
+@@ -32,0 +33 @@
++from tianyi.platforms.MLU_590.turbowan21_13b_480p.infer import noise_stream
+@@ -103,10 +104,2 @@
+-    generator = torch.Generator(device=tensor_kwargs["device"])
+-    generator.manual_seed(args.seed)
+-
+-    init_noise = torch.randn(
+-        args.num_samples,
+-        *state_shape,
+-        dtype=torch.float32,
+-        device=tensor_kwargs["device"],
+-        generator=generator,
+-    )
++    noise = noise_stream(args.seed, (args.num_samples, *state_shape), tensor_kwargs["device"])
++    init_noise = next(noise)
+@@ -137,6 +130 @@
+-            x = (1 - t_next) * (x - t_cur * v_pred) + t_next * torch.randn(
+-                *x.shape,
+-                dtype=torch.float32,
+-                device=tensor_kwargs["device"],
+-                generator=generator,
+-            ).cpu()
++            x = (1 - t_next) * (x - t_cur * v_pred) + t_next * next(noise).cpu()
+--- a/turbodiffusion/rcm/utils/attention.py
++++ b/turbodiffusion/rcm/utils/attention.py
+@@ -137,0 +138,2 @@
++    if q.device.type == "mlu" and dtype == torch.float32:
++        backends = [SDPBackend.MATH]

@@ -34,7 +34,7 @@ def omit_null_encoder_mask(module, args, kwargs):
     return args, kwargs
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     source = config["repo_id"]
     options = {"revision": config["revision"]}
     weights = {**options, "torch_dtype": torch.float16}
@@ -66,13 +66,13 @@ def load_pipeline(config):
     for block in pipe.image_unet.modules():
         if isinstance(block, DualTransformer2DModel):
             block.register_forward_pre_hook(omit_null_encoder_mask, with_kwargs=True)
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         reference = source.convert("RGB")
-    sample_image(pipe, request, sampling, reference)
+    sample_image(pipe, request, sampling, reference, generator_device=generator_device)
 
 
 if __name__ == "__main__":

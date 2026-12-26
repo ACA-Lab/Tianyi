@@ -1,0 +1,18 @@
+"""Generate audio and video with Sulphur 2 Base Q4_K_M on MLU590."""
+
+from pathlib import Path
+
+from tianyi.models.comfy_video import run_text_workflow
+from tianyi.platforms.MLU_590.comfy_ltx import prepare_gguf_server
+
+if __name__ == "__main__":
+    models = Path(__file__).resolve().parents[3] / "models"
+    run_text_workflow(
+        models / "abiray_sulphur_2_q4_k_m",
+        "30",
+        __doc__,
+        prepare_gguf_server,
+        seed_nodes=("2",),
+        save_node="45",
+        server_module=f"{__package__}.server",
+    )

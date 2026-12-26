@@ -1,0 +1,55 @@
+#include <cnrt.h>
+#define N 1024
+#define K 32
+#define EXP 0x7f800000
+__mlu_global__ void mma(int n, int width, int inner, float *x, float *w, float *out) {
+    __nram__ float input[K * N], weight[8192], acc[N], prod[4 * N], scale[N], tmp[N];
+    __nram__ int mx[N], z[N], iv[N];
+    for (int tid = taskId; tid < n / N * width; tid += taskDim) {
+        int c = tid / (n / N), pos = (tid % (n / N)) * N;
+        __memcpy(weight, w + c * inner, inner * 4, GDRAM2NRAM);
+        __bang_write_value(acc, N, 0.0f);
+        for (int t = 0; t < inner; t += K) {
+            int block = inner - t < K ? inner - t : K;
+            __memcpy(input, x + t * n + pos, N * 4, GDRAM2NRAM, N * 4, n * 4, block - 1);
+            for (int i = 0; i < block; i += 4) {
+                __bang_band_scalar(mx, (int *)acc, EXP, N);
+                __bang_write_value(iv, N, 47 << 23);
+                __bang_maxequal(mx, mx, iv, N);
+                for (int k = 0; k < 4; ++k) {
+                    float b = weight[t + i + k];
+                    union {
+                        int bits;
+                        float val;
+                    } e;
+                    e.val = b;
+                    e.bits &= EXP;
+                    float *a = input + (i + k) * N;
+                    __bang_mul_scalar(prod + k * N, a, b, N);
+                    __bang_band_scalar((int *)tmp, (int *)a, EXP, N);
+                    __bang_mul_scalar(tmp, tmp, e.val, N);
+                    __bang_maxequal(mx, mx, (int *)tmp, N);
+                }
+                __bang_sub_scalar((int *)scale, (int)(278u << 23), mx, N);
+                __bang_mul(tmp, acc, scale, N);
+                __bang_float2int32_tz(z, tmp, N, 0);
+                for (int k = 0; k < 4; ++k) {
+                    __bang_mul(tmp, prod + k * N, scale, N);
+                    __bang_float2int32_tz(iv, tmp, N, 0);
+                    __bang_add(z, z, iv, N);
+                }
+                __bang_int322float_tz(acc, z, N, 0);
+                __bang_sub_scalar((int *)scale, mx, 24 << 23, N);
+                __bang_mul(acc, acc, scale, N);
+            }
+        }
+        __memcpy(out + c * n + pos, acc, N * 4, NRAM2GDRAM);
+    }
+}
+extern "C" int run(int n, int width, int inner, float *x, float *w, float *out, cnrtQueue_t q) {
+    if (n % N || inner % 4 || inner > 8192 || n <= 0 || width <= 0 || inner <= 0)
+        return -1;
+    cnrtDim3_t dim = {64, 1, 1};
+    mma<<<dim, cnrtFuncTypeBlock, q>>>(n, width, inner, x, w, out);
+    return (int)cnrtGetLastError();
+}

@@ -15,15 +15,21 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def download_checkpoints(config):
+def download_checkpoints(config, *, local_files_only=False):
     bases = json.loads((Path(__file__).parents[1] / "lora_bases.json").read_text())
     argument.SD_MODELS["sdxl"] = str(
         download_files(**bases[config["base"]]["checkpoint"])
     )
-    argument.CONTROLNET_MODELS["sdxl"] = snapshot_download(**config["controlnet"])
-    argument.VAE_MODELS["sdxl"] = snapshot_download(**config["vae"])
-    inpainter.DEPTH_ESTIMATOR = snapshot_download(**config["depth"])
-    return hf_hub_download(**config["lora"])
+    argument.CONTROLNET_MODELS["sdxl"] = snapshot_download(
+        **config["controlnet"], local_files_only=local_files_only
+    )
+    argument.VAE_MODELS["sdxl"] = snapshot_download(
+        **config["vae"], local_files_only=local_files_only
+    )
+    inpainter.DEPTH_ESTIMATOR = snapshot_download(
+        **config["depth"], local_files_only=local_files_only
+    )
+    return hf_hub_download(**config["lora"], local_files_only=local_files_only)
 
 
 def generate(lora_path, request, sampling):

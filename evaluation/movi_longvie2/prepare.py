@@ -113,11 +113,11 @@ def prepare_rgb(source, folder):
     return rgb
 
 
-def prepare_depth(model, source, output):
+def prepare_depth(model, source, output, device):
     reader = decord.VideoReader(str(source))
     frames = reader.get_batch(list(range(len(reader)))).asnumpy()
     depth_list, _ = model.infer_video_depth(
-        frames, reader.get_avg_fps(), input_size=518, device="cuda"
+        frames, reader.get_avg_fps(), input_size=518, device=device
     )
     depth = np.stack(depth_list)[:81]
     low, high = np.percentile(depth, [5, 95])
@@ -130,7 +130,12 @@ def prepare_depth(model, source, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", choices=("cuda", "mlu"), default="cuda")
     args = parser.parse_args()
+    if args.device == "mlu":
+        from tianyi.platforms.MLU_590.precision import set_precision
+
+        set_precision()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
 
@@ -160,7 +165,7 @@ def main():
         encoder="vits", features=64, out_channels=[48, 96, 192, 384]
     )
     depth.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
-    depth = depth.to("cuda").eval()
+    depth = depth.to(args.device).eval()
 
     requests = []
     for case in fixture["cases"]:
@@ -177,7 +182,7 @@ def main():
         rgb = prepare_rgb(source, folder)
         depth_path = folder / "depth_00.mp4"
         track_path = folder / "track_00.mp4"
-        prepare_depth(depth, rgb, depth_path)
+        prepare_depth(depth, rgb, depth_path, args.device)
         encode(track_path, render_tracks(annotations(row), meshes), 12)
         requests.append(
             {

@@ -11,13 +11,15 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.sd15_controlnet.coco import load_pipeline
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, generator_device="cuda:0"):
     size = (sampling["width"], sampling["height"])
     with Image.open(request["image"]) as source:
         rgb = np.array(source.convert("RGB").resize(size, Image.Resampling.LANCZOS))
     edges = cv2.Canny(rgb, 100, 200)
     rgb[edges > 0] = (25, 25, 25)
-    sample_image(pipe, request, sampling, Image.fromarray(rgb))
+    sample_image(
+        pipe, request, sampling, Image.fromarray(rgb), generator_device=generator_device
+    )
 
 
 if __name__ == "__main__":

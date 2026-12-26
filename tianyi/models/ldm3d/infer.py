@@ -9,7 +9,7 @@ import torch
 from diffusers import StableDiffusionLDM3DPipeline
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     source = json.loads(config.read_text())["checkpoint"]
     return StableDiffusionLDM3DPipeline.from_pretrained(
         source["repo_id"],
@@ -18,7 +18,7 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         safety_checker=None,
         requires_safety_checker=False,
-    ).to("cuda")
+    ).to(device)
 
 
 def unpack_depth(channels):
@@ -27,8 +27,8 @@ def unpack_depth(channels):
     return values[:, :, 1] * np.uint16(256) + values[:, :, 2]
 
 
-def load_model():
-    pipe = load_pipeline(Path(__file__).with_name("config.json"))
+def load_model(device="cuda"):
+    pipe = load_pipeline(Path(__file__).with_name("config.json"), device)
     pipe.image_processor.rgblike_to_depthmap = unpack_depth
     return pipe
 
@@ -37,7 +37,7 @@ def load_model():
 def sample(pipe, prompt, seed, output_type):
     return pipe(
         prompt,
-        generator=torch.Generator(device="cuda").manual_seed(seed),
+        generator=torch.Generator(device=pipe.device).manual_seed(seed),
         num_inference_steps=50,
         guidance_scale=7.5,
         output_type=output_type,

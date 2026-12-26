@@ -5,8 +5,16 @@
     "filename": "v1-5-pruned-emaonly.safetensors"
   },
   "clip": {
-    "repo_id": "unsloth/FLUX.1-schnell",
-    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "model.safetensors",
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ]
   },
   "original_config": {
     "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",

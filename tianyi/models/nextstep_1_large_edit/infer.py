@@ -18,7 +18,7 @@ def edit(pipe, request, sampling):
         size = sampling["hw"][0]
         condition = center_crop_arr_with_buckets(source.convert("RGB"), buckets=[size])
 
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.autocast(torch.device(pipe.device).type, dtype=torch.bfloat16):
         output = pipe.generate_image(
             "<image>" + request["prompt"],
             images=[condition],
@@ -30,10 +30,14 @@ def edit(pipe, request, sampling):
     output.save(path)
 
 
-if __name__ == "__main__":
+def main(device="cuda:0", source=None):
     run_cli(
-        partial(load_pipeline, trust_remote_code=True),
+        partial(load_pipeline, device=device, source=source, trust_remote_code=True),
         edit,
         Path(__file__).with_name("config.json"),
         __doc__,
     )
+
+
+if __name__ == "__main__":
+    main()

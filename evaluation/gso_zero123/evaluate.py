@@ -78,16 +78,14 @@ def evaluate(pipeline, output, calibrated):
     }
 
 
-def main():
+def main(model_package="tianyi.models", models=("zero123", "stable_zero123")):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--model", choices=["zero123", "stable_zero123"], default="zero123"
-    )
+    parser.add_argument("--model", choices=models, default="zero123")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
     output = args.output_dir or Path("/outputs") / f"gso_{args.model}"
-    pipeline = import_module(f"tianyi.models.{args.model}.infer")
+    pipeline = import_module(f"{model_package}.{args.model}.infer")
     metrics = evaluate(pipeline, output, args.calibrated)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 

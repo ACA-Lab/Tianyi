@@ -19,7 +19,7 @@ FIXTURES = {
 }
 
 
-def prepare(output, env):
+def prepare(output, env, *, ffmpeg=None):
     for name, expected in FIXTURES.items():
         with urlopen(f"{CASE}/{name}", timeout=60) as response:
             data = response.read()
@@ -27,11 +27,15 @@ def prepare(output, env):
             raise ValueError(f"Author fixture differs from the archive: {name}")
         (output / name).write_bytes(data)
 
-    subprocess.run(
-        [
+    if ffmpeg is None:
+        ffmpeg = [
             ROOT / "scripts/run_a100.sh",
             "a100-cu124-py310-ffmpeg44-cpu",
             "ffmpeg",
+        ]
+    subprocess.run(
+        [
+            *ffmpeg,
             "-v",
             "error",
             "-y",

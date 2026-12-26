@@ -10,9 +10,11 @@ from tianyi.models.sdxl_base import download_base
 from tianyi.models.sdxl_controlnet import load_pipeline
 
 
-def load_controlnet(config):
+def load_controlnet(config, device="cuda:0"):
     base = {"pretrained_model_name_or_path": download_base(), "local_files_only": True}
-    return load_pipeline({"base": base, "controlnet": config["controlnet"]})
+    return load_pipeline(
+        {"base": base, "controlnet": config["controlnet"]}, device=device
+    )
 
 
 def generate(pipe, request, sampling):

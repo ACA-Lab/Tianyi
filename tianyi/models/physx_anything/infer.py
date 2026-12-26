@@ -37,9 +37,9 @@ def voxel_coords(text):
     return np.column_stack((encoded >> 10, (encoded >> 5) & 31, encoded & 31))
 
 
-def predict_voxels(image, checkpoint, processor, output):
+def predict_voxels(image, checkpoint, processor, output, loader=load_vlm):
     seed_generation(42)
-    vlm = load_vlm(checkpoint / "vlm", processor)
+    vlm = loader(checkpoint / "vlm", processor)
     messages = image_query(image, PROMPT.read_text())
     overview = respond(vlm, messages, max_new_tokens=2048)
     (output / "object_description.txt").write_text(overview)
@@ -60,7 +60,7 @@ def predict_voxels(image, checkpoint, processor, output):
 
 
 @torch.inference_mode()
-def decode_mesh(image, coords, checkpoint, trellis):
+def decode_mesh(image, coords, checkpoint, trellis, device="cuda"):
     seed_generation(42)
     with TemporaryDirectory() as directory:
         root = Path(directory)
@@ -70,12 +70,12 @@ def decode_mesh(image, coords, checkpoint, trellis):
             (root / "decoder" / name).symlink_to(checkpoint / "decoder" / name)
         (root / "trellis").symlink_to(trellis, target_is_directory=True)
         decoder = TrellisImageTo3DPipeline.from_pretrained(str(root / "decoder"))
-    decoder.cuda()
+    decoder.to(torch.device(device))
     coords = coords + 16
     structure = torch.zeros((1, 64, 64, 64), dtype=torch.long)
     structure[:, coords[:, 0], coords[:, 1], coords[:, 2]] = 1
     result = decoder.run_control(
-        structure.cuda().float().unsqueeze(0),
+        structure.to(device).float().unsqueeze(0),
         image,
         seed=42,
         formats=["mesh"],
@@ -86,24 +86,26 @@ def decode_mesh(image, coords, checkpoint, trellis):
     return trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
 
 
-def generate(image_path, output):
+def generate(image_path, output, *, device="cuda", loader=load_vlm):
     config = json.loads(CONFIG.read_text())
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     trellis = Path(snapshot_download(**config["trellis"]))
     output.parent.mkdir(parents=True, exist_ok=True)
     image = foreground_image(image_path)
-    coords = predict_voxels(image, checkpoint, config["processor"], output.parent)
-    torch.cuda.empty_cache()
-    decode_mesh(image, coords, checkpoint, trellis).export(output)
+    coords = predict_voxels(
+        image, checkpoint, config["processor"], output.parent, loader
+    )
+    torch.get_device_module(device).empty_cache()
+    decode_mesh(image, coords, checkpoint, trellis, device).export(output)
     return output
 
 
-def main():
+def main(generate_mesh=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    generate(args.image, args.output)
+    generate_mesh(args.image, args.output)
 
 
 if __name__ == "__main__":

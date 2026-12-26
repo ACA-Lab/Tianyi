@@ -30,18 +30,18 @@ def voxelize(path, resolution):
     return occupancy
 
 
-def load_model(config):
+def load_model(config, device="cuda"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     network = VQVAE3D(num_embeddings=config["num_embeddings"])
     network.load_state_dict(
         torch.load(checkpoint, map_location="cpu", weights_only=True), strict=True
     )
-    return network.cuda().eval()
+    return network.to(device).eval()
 
 
-def reconstruct(network, mesh, resolution, output):
+def reconstruct(network, mesh, resolution, output, device="cuda"):
     occupancy = voxelize(mesh, resolution)
-    inputs = torch.as_tensor(occupancy, dtype=torch.float32, device="cuda")[None, None]
+    inputs = torch.as_tensor(occupancy, dtype=torch.float32, device=device)[None, None]
     with torch.inference_mode():
         indices = network.Encode(inputs)
         result = network.Decode(indices)
@@ -54,7 +54,7 @@ def reconstruct(network, mesh, resolution, output):
     )
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--mesh", type=Path)
@@ -71,10 +71,14 @@ def main():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
     torch.manual_seed(42)
-    network = load_model(config)
+    network = load_model(config, device)
     for row in rows:
         reconstruct(
-            network, Path(row["mesh"]), config["resolution"], Path(row["output"])
+            network,
+            Path(row["mesh"]),
+            config["resolution"],
+            Path(row["output"]),
+            device,
         )
 
 

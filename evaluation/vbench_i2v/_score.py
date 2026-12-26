@@ -59,7 +59,7 @@ def summarize(
     return {**scores, "dimension_sample_counts": counts}
 
 
-def main():
+def main(device="cuda", *, clip_device=None):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -68,7 +68,7 @@ def main():
         "--fixtures", type=Path, default=Path(__file__).with_name("fixtures.json")
     )
     parser.add_argument("--expected-frames", type=int)
-    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--device", default=device)
     parser.add_argument("--gpu-background", action="store_true")
     parser.add_argument("--disable-tf32", action="store_true")
     parser.add_argument("--exclude-camera-motion", action="store_true")
@@ -170,11 +170,17 @@ def main():
             return json.loads((work / f"{name}_eval_results.json").read_text())
 
         primary = dimensions
+        if clip_device is not None:
+            clip = ("background_consistency", "aesthetic_quality")
+            primary = tuple(key for key in dimensions if key not in clip)
         if args.gpu_background:
             primary = tuple(
                 name for name in dimensions if name != "background_consistency"
             )
         raw = evaluate(args.device, "vbench_i2v", primary)
+        if clip_device is not None:
+            raw.update(evaluate(clip_device, "vbench_i2v_clip", clip))
+            (work / "vbench_i2v_eval_results.json").write_text(json.dumps(raw))
         if args.gpu_background:
             raw.update(
                 evaluate("cuda", "vbench_i2v_background", ("background_consistency",))

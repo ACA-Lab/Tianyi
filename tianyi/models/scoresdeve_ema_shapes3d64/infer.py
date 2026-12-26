@@ -15,7 +15,7 @@ def load_source(path):
     return module
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     root = Path(
         snapshot_download(
             "eurecom-ds/scoresdeve-ema-shapes3d-64",
@@ -28,16 +28,14 @@ def load_pipeline():
     pipeline_module = load_source(root / "pipeline.py")
     unet = unet_module.UNet2DModel.from_pretrained(
         root / "unet", torch_dtype=torch.float32, local_files_only=True
-    ).to("cuda:0")
+    ).to(device)
     scheduler = scheduler_module.ScoreSdeVeScheduler.from_pretrained(
         root / "scheduler", local_files_only=True
     )
-    return pipeline_module.ScoreSdeVePipeline(unet=unet, scheduler=scheduler).to(
-        "cuda:0"
-    )
+    return pipeline_module.ScoreSdeVePipeline(unet=unet, scheduler=scheduler).to(device)
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=59500)
     parser.add_argument("--count", type=int, default=1)
@@ -46,7 +44,7 @@ def main():
     if args.count < 1:
         parser.error("--count must be positive")
 
-    pipe = load_pipeline()
+    pipe = load_pipeline(device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with torch.inference_mode():
         for start in range(0, args.count, 4):

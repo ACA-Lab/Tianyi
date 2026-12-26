@@ -16,7 +16,7 @@ def load_pipeline(config, controlnet, **depth_options):
 
 
 @torch.inference_mode()
-def generate(components, request, sampling):
+def generate(components, request, sampling, *, device="cuda:0"):
     pipe, estimate = components
     if "depth_map" in request:
         with Image.open(request["depth_map"]) as source:
@@ -24,7 +24,7 @@ def generate(components, request, sampling):
     else:
         with Image.open(request["image"]) as source:
             depth = estimate(source.convert("RGB"))
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(device).manual_seed(request["seed"])
     image = pipe(
         prompt=request["prompt"],
         control_image=depth,

@@ -13,7 +13,7 @@ PROMPT_PREFIX = (
 )
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt", help="CAD instruction")
@@ -35,13 +35,13 @@ def main():
     torch.set_num_threads(4)
     tokenizer = AutoTokenizer.from_pretrained(repo, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(
-        repo, revision=revision, torch_dtype=torch.bfloat16, device_map="cuda:0"
+        repo, revision=revision, torch_dtype=torch.bfloat16, device_map=device
     ).eval()
 
     for request in requests:
         set_seed(request["seed"])
         inputs = tokenizer(PROMPT_PREFIX + request["prompt"], return_tensors="pt").to(
-            "cuda:0"
+            device
         )
         with torch.inference_mode():
             generated = model.generate(

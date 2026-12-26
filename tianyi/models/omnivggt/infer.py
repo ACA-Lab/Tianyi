@@ -14,13 +14,13 @@ from safetensors.torch import load_file
 from torchvision.transforms.functional import to_tensor
 
 
-def load_model():
+def load_model(*, device="cuda"):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
     ]
     model = OmniVGGT()
     model.load_state_dict(load_file(hf_hub_download(**checkpoint)), strict=True)
-    return model.cuda().eval()
+    return model.to(device).eval()
 
 
 def rgb_inputs(paths):
@@ -51,7 +51,8 @@ def rgb_inputs(paths):
 
 @torch.inference_mode()
 def infer_scene(model, paths):
-    inputs = {name: tensor.cuda() for name, tensor in rgb_inputs(paths).items()}
+    device = next(model.parameters()).device
+    inputs = {name: tensor.to(device) for name, tensor in rgb_inputs(paths).items()}
     pred = model.inference(**inputs, depth_gt_index=[], camera_gt_index=[])
     depth = pred["depth"][0, ..., 0].float().cpu().numpy()
     return {f"depth_{i}": view for i, view in enumerate(depth)}
@@ -61,7 +62,7 @@ def depth_maps(arrays):
     return list(arrays.values())
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -69,7 +70,7 @@ def main():
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    output = infer_scene(load_model(), args.images)
+    output = infer_scene(load_model(device=device), args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, **output)
 
