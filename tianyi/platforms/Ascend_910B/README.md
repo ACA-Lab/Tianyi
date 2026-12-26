@@ -340,3 +340,4 @@
 
 - [ClearRealityV1](clearreality_v1/)
 - [UltraSharp](ultrasharp/)
+- [UltraSharpV2](ultrasharp_v2/)
