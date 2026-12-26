@@ -341,3 +341,4 @@
 - [ClearRealityV1](clearreality_v1/)
 - [UltraSharp](ultrasharp/)
 - [UltraSharpV2](ultrasharp_v2/)
+- [Qualcomm Real-ESRGAN General x4v3](qai_realesrgan_general_x4v3/)

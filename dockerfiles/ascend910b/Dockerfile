@@ -116,4 +116,4 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && patch -d /opt/OpenLRM -p1 < /tmp/openlrm.patch \
     && rm /tmp/lrm.tar.gz /tmp/openlrm*.patch
 
-RUN python -m pip install --no-cache-dir --no-deps spandrel==0.4.1
+RUN python -m pip install --no-cache-dir --no-deps spandrel==0.4.1 onnx==1.23.2
