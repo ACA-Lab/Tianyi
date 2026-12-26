@@ -112,3 +112,4 @@
 - [LonganMix](longan_mix/)
 - [Valorant Diffusion](valorant_diffusion/)
 - [Hitokomoru Diffusion](hitokomoru_diffusion/)
+- [Furry Diffusion](furry_diffusion/)
