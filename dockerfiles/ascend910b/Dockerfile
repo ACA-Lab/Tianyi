@@ -574,3 +574,9 @@ RUN . /tmp/evaluator-sources.env \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wam \
         matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.60.1 kiwisolver==1.4.9 \
         pyparsing==3.2.5 python-dateutil==2.9.0.post0 scikit-learn==1.7.2 joblib==1.5.2 threadpoolctl==3.6.0 six==1.17.0
+
+ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
+RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION', '/tmp/lightningdit.tgz')" \
+    && tar -xzf /tmp/lightningdit.tgz -C "$root" --strip-components=1 --wildcards '*/tokenizer/autoencoder.py' '*/LICENSE' \
+    && rm /tmp/lightningdit.tgz
