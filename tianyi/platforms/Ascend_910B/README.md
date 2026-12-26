@@ -45,3 +45,4 @@
 - [lllyasviel/sd-controlnet-normal](sd_controlnet_normal_coco25/)
 - [ControlNet 1.1 SD 1.5 NormalBae](controlnet_sd15_normalbae_coco25/)
 - [lllyasviel/control_v11p_sd15_openpose](controlnet_sd15_openpose_coco25/)
+- [lllyasviel/sd-controlnet-openpose](sd_controlnet_openpose_coco25/)
