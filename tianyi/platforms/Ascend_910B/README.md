@@ -58,6 +58,7 @@
 ## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [Modern Disney Diffusion](mo_di_diffusion/)
 - [TrinArt Characters](trinart_cuda_successor/)
 - [Arcane Diffusion](arcane_diffusion/)
 - [Monetico](monetico/)
