@@ -135,6 +135,7 @@
 - [Evt V3](evt_v3/)
 - [AnyLoRA](lykon_anylora/)
 - [Hitokomoru Diffusion v2](hitokomoru_diffusion_v2/)
+- [Cool Japan Diffusion 2.1.0 on A100](cool_japan_diffusion_2_1_0/)
 
 ## CryptoGAN
 
