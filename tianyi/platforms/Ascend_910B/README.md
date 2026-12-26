@@ -284,6 +284,7 @@
 - [BandW Manga](bandw_manga/)
 - [StickersRedmond](stickers_redmond/)
 - [SSD-1B Anime v2](ssd_1b_anime_v2/)
+- [Proteus v0.4](proteus_v0_4/)
 
 ## CryptoGAN
 
