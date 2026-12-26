@@ -143,6 +143,7 @@
 - [epiCRealism](epic_realism/)
 - [MosaicArt](mosaic_art/)
 - [A Certain Model](a_certain_model/)
+- [Anything v3.1](anything_v3_1/)
 
 ## CryptoGAN
 
