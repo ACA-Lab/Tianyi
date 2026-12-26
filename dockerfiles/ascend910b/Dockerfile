@@ -138,3 +138,15 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && mkdir /opt/comfy/gguf_nodes && tar xzf /tmp/gguf.tar.gz -C /opt/comfy/gguf_nodes --strip-components=1 \
     && rm /tmp/gguf.tar.gz
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/quanto optimum-quanto==0.2.7
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && cd /opt && mkdir -p causal/qwen_edit_causal && cd causal \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ModelTC/Qwen-Image-Edit-Causal/tar.gz/$QWEN_EDIT_CAUSAL_REVISION', '/tmp/causal.tar.gz')" \
+    && tar xzf /tmp/causal.tar.gz --strip-components=1 "Qwen-Image-Edit-Causal-$QWEN_EDIT_CAUSAL_REVISION/LICENSE" \
+    && tar xzf /tmp/causal.tar.gz --strip-components=2 -C qwen_edit_causal \
+        "Qwen-Image-Edit-Causal-$QWEN_EDIT_CAUSAL_REVISION/src/pipeline_qwenimage_edit_plus_causal.py" \
+        "Qwen-Image-Edit-Causal-$QWEN_EDIT_CAUSAL_REVISION/src/transformer_qwenimage_edit_causal.py" \
+    && rm /tmp/causal.tar.gz \
+    && echo 'e4341b896cc0076e6a69e064659b928bef320feec4b3380a5a2374754e5a1295  qwen_edit_causal/pipeline_qwenimage_edit_plus_causal.py' | sha256sum -c - \
+    && echo 'db7ca88de519fbed6c832f714b386b49a306302816e609edcff9622220c916b7  qwen_edit_causal/transformer_qwenimage_edit_causal.py' | sha256sum -c - \
+    && echo 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE' | sha256sum -c -

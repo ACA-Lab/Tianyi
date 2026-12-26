@@ -419,3 +419,4 @@
 - [Qwen-Image-Edit-2511 Style Transfer](qwen_2511_style_transfer/)
 - [FireRed Image Edit 1.0](firered_image_edit_1/)
 - [FireRed Image Edit 1.1](firered_image_edit_1_1/)
+- [LightX2V Qwen Image Edit Causal](qwen_image_edit_causal/)
