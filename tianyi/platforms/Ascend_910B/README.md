@@ -206,6 +206,7 @@
 - [CounterfeitXL](counterfeit_xl/)
 - [ArtiWaifu Diffusion 1.0](artiwaifu_diffusion_1_0/)
 - [Fluently XL v4](fluently_xl_v4/)
+- [AWPortrait XL v1.1](awportrait_xl/)
 
 ## CryptoGAN
 
