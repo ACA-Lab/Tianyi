@@ -560,3 +560,17 @@ RUN . /opt/tianyi/model-sources.env \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION', '/tmp/aura-sr.tgz')" \
     && tar -xzf /tmp/aura-sr.tgz --strip-components=1 -C "$root" --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
     && rm /tmp/aura-sr.tgz
+
+RUN . /tmp/evaluator-sources.env \
+    && root=/opt/tianyi/wam && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/watermark-anything/tar.gz/$WATERMARK_ANYTHING_REVISION', '/tmp/wam.tgz')" \
+    && echo '8cea97816919ff89dc58720614f71058c48a0184f7b1d2e94a788141eb7a990d  /tmp/wam.tgz' | sha256sum -c \
+    && tar -xzf /tmp/wam.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/watermark_anything' '*/configs' '*/checkpoints/params.json' '*/notebooks/inference_utils.py' '*/LICENSE' '*/LICENSE-COCO' \
+    && sed -i "s|\"configs/|\"$root/configs/|g" "$root/checkpoints/params.json" \
+    && sed -i 's/resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR)/resize = transforms.Resize((h,w), interpolation=transforms.InterpolationMode.BILINEAR, antialias=False)/g' "$root/watermark_anything/models/wam.py" \
+    && rm /tmp/wam.tgz
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wam \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.60.1 kiwisolver==1.4.9 \
+        pyparsing==3.2.5 python-dateutil==2.9.0.post0 scikit-learn==1.7.2 joblib==1.5.2 threadpoolctl==3.6.0 six==1.17.0

@@ -9,7 +9,6 @@ from importlib import import_module
 from pathlib import Path
 from statistics import mean, median
 
-import torch
 from PIL import Image
 from torch.multiprocessing import spawn
 from torchvision.utils import save_image
@@ -19,10 +18,9 @@ from evaluation.tar_images import fetch_images
 ARCHIVE = "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz"
 
 
-def score_shard(shard, groups, model_name, output, devices):
-    device = torch.device("cuda", shard % devices)
-    torch.cuda.set_device(device)
-    infer = import_module(f"tianyi.models.{model_name}.infer")
+def score_shard(shard, groups, model_name, output, devices, model_package):
+    infer = import_module(f"{model_package}.{model_name}.infer")
+    device = infer.select_device(shard % devices)
     model = infer.load_model(device)
     with (output / f"shard-{shard}.jsonl").open("w") as results:
         for i, path in groups[shard]:
@@ -80,19 +78,23 @@ def summarize(rows):
     return metrics
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--devices", type=int, choices=(1, 4), default=4)
+    if model_package == "tianyi.models":
+        parser.add_argument("--devices", type=int, choices=(1, 4), default=4)
+    else:
+        parser.set_defaults(devices=1)
     args = parser.parse_args()
     rows = [
         json.loads(line)
         for line in Path(__file__).with_name("images.jsonl").read_text().splitlines()
     ]
     images = list(enumerate(fetch_images(ARCHIVE, rows, args.output_dir / "inputs")))
-    groups = [images[i : i + 25] for i in range(0, len(images), 25)]
-    scoring = (groups, args.model, args.output_dir, args.devices)
+    size = 25 if model_package == "tianyi.models" else len(images)
+    groups = [images[i : i + size] for i in range(0, len(images), size)]
+    scoring = (groups, args.model, args.output_dir, args.devices, model_package)
     if args.devices == 1:
         for shard in range(len(groups)):
             score_shard(shard, *scoring)

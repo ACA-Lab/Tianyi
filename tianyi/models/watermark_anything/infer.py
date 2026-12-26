@@ -12,6 +12,12 @@ from torchvision.utils import save_image
 from watermark_anything.data.metrics import msg_predict_inference
 
 
+def select_device(index):
+    device = torch.device("cuda", index)
+    torch.cuda.set_device(device)
+    return device
+
+
 def load_model(device):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
@@ -46,7 +52,7 @@ def recover(model, image):
     return decoded[0].int().cpu().tolist()
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--message", required=True, help="32 binary digits")
@@ -54,9 +60,9 @@ def main():
     args = parser.parse_args()
     if len(args.message) != 32 or set(args.message) - {"0", "1"}:
         parser.error("--message requires exactly 32 binary digits")
-    model = load_model("cuda")
+    model = load_model(device)
     with Image.open(args.image) as image:
-        cover = image_tensor(image, "cuda")
+        cover = image_tensor(image, device)
     marked = embed(model, cover, list(map(int, args.message)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     save_image(to_rgb(marked).cpu(), args.output)
