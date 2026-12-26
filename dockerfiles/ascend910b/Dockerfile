@@ -386,3 +386,11 @@ RUN root=/opt/tianyi/redi && mkdir -p "$root" \
     && tar xzf /tmp/redi.tgz -C "$root" --strip-components=1 --wildcards '*/models.py' '*/transport/*.py' \
     && sed -i 's/torch.utils.checkpoint.checkpoint(self.ckpt_wrapper(block), x, c)/block(x, c)/' "$root/models.py" \
     && rm /tmp/redi.tgz
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/commavq && mkdir -p "$root/commavq" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/commaai/commavq/tar.gz/$COMMAVQ_REVISION', '/tmp/commavq.tgz')" \
+    && tar xzf /tmp/commavq.tgz -C "$root/commavq" --strip-components=2 --wildcards '*/utils/gpt.py' '*/utils/vqvae.py' \
+    && tar xOzf /tmp/commavq.tgz "commavq-$COMMAVQ_REVISION/LICENSE" > "$root/commavq/LICENSE" \
+    && rm /tmp/commavq.tgz /tmp/model-sources.env

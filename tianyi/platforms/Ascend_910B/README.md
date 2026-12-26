@@ -560,3 +560,7 @@
 
 - [SiT-XL/2 Internal Guidance](sit_xl_internal_guidance/)
 - [SiT-ReDi XL/2](sit_redi_xl2/)
+
+## Video prediction
+
+- [commaVQ GPT-2 Medium](commavq_gpt2m/)
