@@ -367,3 +367,4 @@
 ## InstructPix2Pix
 
 - [Instruction-Tuning SD Cartoonizer](instruct_cartoonizer/)
+- [Radames InstructPix2Pix image-to-image](radames_instruct_pix2pix/)
