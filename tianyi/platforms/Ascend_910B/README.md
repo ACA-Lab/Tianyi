@@ -16,3 +16,4 @@
 - [cryptopunks](huggingnft_cryptopunks/)
 - [cryptoskulls](huggingnft_cryptoskulls/)
 - [cyberkongz](huggingnft_cyberkongz/)
+- [dooggies](huggingnft_dooggies/)
