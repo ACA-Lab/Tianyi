@@ -171,6 +171,7 @@
 - [CoMPaSS FLUX.1](compass_flux_1/)
 - [Half Illustration](half_illustration/)
 - [Cozy Book 800](cozy_book_800/)
+- [FLUX 80s Cyberpunk LoRA](fofr_flux_80s_cyberpunk/)
 
 ## CryptoGAN
 
