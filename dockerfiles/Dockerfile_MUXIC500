@@ -6302,6 +6302,17 @@ RUN root=/opt/tianyi/transpixar \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         peft==0.17.1 imageio==2.37.0 imageio-ffmpeg==0.6.0
 
+RUN --mount=type=bind,source=flux-text-muxic500.patch,target=/tmp/flux-text-muxic500.patch \
+    root=/opt/tianyi/flux-text && mkdir -p "$root" \
+    && revision=d406544eed05a4a705693ff8e50b02382879fc79 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMAP-ML/FluxText/tar.gz/$revision" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src/flux/*.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flux-text-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.49.0 peft==0.14.0 pillow==11.0.0 \
+        einops==0.8.1 protobuf==5.29.3 requests==2.32.3 safetensors==0.5.2 \
+        sentencepiece==0.2.0 huggingface-hub==0.36.2 accelerate==1.15.0 tokenizers==0.21.4
+
 RUN --mount=type=bind,source=install-raena-comfy.sh,target=/tmp/install-raena-comfy.sh \
     root=/opt/tianyi/raena-comfy \
     && bash /tmp/install-raena-comfy.sh "$root" \
