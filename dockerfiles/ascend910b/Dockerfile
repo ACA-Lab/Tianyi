@@ -196,3 +196,15 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && rm /tmp/hqq.tar.gz \
     && patch -d /opt/comfy-qwen/sdnq -p1 < /tmp/sdnq.patch \
     && rm /tmp/sdnq.patch
+COPY layerstyle_geometry.py ascend910b/meitu.patch /tmp/
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/chflame163/ComfyUI_LayerStyle/tar.gz/c0fb64d0ebcb81c6c445a8af79ecee24bc3845b0', '/tmp/layer.tar.gz')" \
+    && echo '374e1455e4a81372659ed0c3435175e894ae938c882260c53cb182495c150ff8  /tmp/layer.tar.gz' | sha256sum -c - \
+    && mkdir -p /opt/comfy-qwen/geometry \
+    && tar -xzf /tmp/layer.tar.gz --strip-components=1 -C /opt/comfy-qwen/geometry --wildcards '*/py/image_scale_by_aspect_ratio_v2.py' '*/py/imagefunc.py' '*/LICENSE' \
+    && rm /tmp/layer.tar.gz \
+    && cd /opt/comfy-qwen/geometry \
+    && mv py/image_scale_by_aspect_ratio_v2.py __init__.py \
+    && python /tmp/layerstyle_geometry.py py/imagefunc.py imagefunc.py \
+    && cp -a /opt/ComfyUI /opt/meitu \
+    && patch -d /opt/meitu -p1 < /tmp/meitu.patch \
+    && rm -r py /tmp/meitu.patch /tmp/layerstyle_geometry.py

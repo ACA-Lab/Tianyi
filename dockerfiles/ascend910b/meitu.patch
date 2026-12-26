@@ -1,0 +1,10 @@
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -430 +430,2 @@
+-        bias = bias.to(dtype=bias_dtype)
++        from tianyi.platforms.Ascend_910B.joyfox_qwen_meitu.fp8 import cast
++        bias = cast(bias, bias_dtype)
+@@ -435 +436,2 @@
+-        weight = weight.to(dtype=dtype)
++        from tianyi.platforms.Ascend_910B.joyfox_qwen_meitu.fp8 import cast
++        weight = cast(weight, dtype)

@@ -427,6 +427,7 @@
 - [Qwen Edit 2509 Light Migration](qwen_light_migration/)
 - [Calcuis Qwen-Image-Edit GGUF](calcuis_qwen_image_edit_gguf/)
 - [Qwen-Image-Edit-2511 SDNQ](qwen_image_edit_2511_sdnq/)
+- [joyfox Qwen-Image-Edit-MeiTu](joyfox_qwen_meitu/)
 
 ## Qwen-Image text to image
 
