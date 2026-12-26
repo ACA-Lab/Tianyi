@@ -176,6 +176,7 @@
 - [FLUX How2Draw LoRA](glif_how2draw/)
 - [FLUX 2D Game Assets](flux_2d_game_assets/)
 - [FLUX Game Assets v2 LoRA](flux_game_assets_v2/)
+- [FLUX Seamless Texture LoRA](flux_seamless_texture/)
 
 ## CryptoGAN
 
