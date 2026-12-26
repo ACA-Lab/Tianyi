@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Directory under tianyi/models")
     parser.add_argument("--output-dir", type=Path)
@@ -24,7 +24,10 @@ def main():
     protocol = scheme.get(
         "benchmark", "clean_fid" if "reference" in scheme else "butterfly"
     )
-    output = (args.output_dir or Path("outputs") / args.model / protocol).resolve()
+    run = f"{protocol}-ascend910b" if ascend else protocol
+    output = (args.output_dir or Path("outputs") / args.model / run).resolve()
+    if ascend:
+        model = Path("tianyi/platforms/Ascend_910B") / args.model
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
@@ -44,8 +47,10 @@ def main():
     if args.generate_only:
         return
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
-    subprocess.run(
-        [
+    if ascend:
+        command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
+    else:
+        command = [
             ROOT / "scripts/run_a100.sh",
             profile,
             "env",
@@ -53,10 +58,9 @@ def main():
             "OMP_NUM_THREADS=4",
             "OPENBLAS_NUM_THREADS=4",
             python,
-            "-m",
-            f"evaluation.{protocol}._score",
-            config,
-        ],
+        ]
+    subprocess.run(
+        [*command, "-m", f"evaluation.{protocol}._score", config],
         env=env,
         check=True,
     )

@@ -8,11 +8,11 @@ import numpy as np
 import torch
 from PIL import Image
 
-from tianyi.models.huggingnft_gan import load_generator
+from tianyi.models.huggingnft_gan import cuda_latents, load_generator
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda:0", sample=cuda_latents):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -21,11 +21,10 @@ def main():
     if args.count < 1:
         parser.error("--count must be positive")
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    model, dimension = load_generator(config["repo_id"], config["revision"])
+    model, dimension = load_generator(config["repo_id"], config["revision"], device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for i in range(args.count):
-        rng = torch.Generator("cuda").manual_seed(args.seed + i)
-        latent = torch.randn(1, dimension, device="cuda", generator=rng)
+        latent = sample(dimension, [args.seed + i])
         image = model(latent).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy()
         Image.fromarray((image * 255).astype(np.uint8)).convert("RGB").save(
             args.output_dir / f"{i:04d}.png"

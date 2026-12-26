@@ -47,3 +47,7 @@
 - [lllyasviel/control_v11p_sd15_openpose](controlnet_sd15_openpose_coco25/)
 - [lllyasviel/sd-controlnet-openpose](sd_controlnet_openpose_coco25/)
 - [lllyasviel/control_v11p_sd15s2_lineart_anime](controlnet_sd15_lineart_anime_toonout25/)
+
+## Butterfly generation
+
+- [Ceyda Butterfly GAN](ceyda_butterfly_gan/)
