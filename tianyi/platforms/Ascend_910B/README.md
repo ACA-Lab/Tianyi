@@ -378,6 +378,7 @@
 ## SD 1.5 image editing
 
 - [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
+- [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
 
 ## InstructPix2Pix
 

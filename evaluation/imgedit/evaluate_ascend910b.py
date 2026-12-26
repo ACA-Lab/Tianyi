@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "benjamin_paine_sd15_inpainting",
     "benjamin_paine_sd15_img2img",
     "panelpainter",
     "joyfox_qwen_meitu",
