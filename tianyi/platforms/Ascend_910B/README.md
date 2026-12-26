@@ -55,3 +55,4 @@
 ## Stable Diffusion 1.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [Pony Diffusion v2](pony_diffusion_v2/)
