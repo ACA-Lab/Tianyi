@@ -98,3 +98,4 @@
 - [Cinematic Diffusion](cinematic_diffusion/)
 - [Anything v4.5](anything_v4_5/)
 - [Stable Diffusion v1.2](stable_diffusion_v1_2/)
+- [Stable Diffusion v1.4](stable_diffusion_v1_4/)
