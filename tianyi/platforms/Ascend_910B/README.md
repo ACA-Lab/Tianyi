@@ -133,6 +133,7 @@
 - [TriPhaze C](triphaze_c/)
 - [Dungeons-and-Diffusion](dungeons_and_diffusion/)
 - [Vintedois Diffusion v0.1](vintedois_diffusion_v0_1/)
+- [Midjourney v6 LoRA](midjourney_v6_lora/)
 - [Texture Diffusion](texture_diffusion/)
 - [Evt V3](evt_v3/)
 - [AnyLoRA](lykon_anylora/)
