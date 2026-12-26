@@ -554,3 +554,9 @@ RUN root=/opt/tianyi/finegrain-placement \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/finegrain-ai/finegrain-toolbox/tar.gz/$FINEGRAIN_REVISION', '/tmp/finegrain.tgz')" \
     && tar -xzf /tmp/finegrain.tgz -C "$root" --strip-components=2 --wildcards '*/src/finegrain_toolbox' \
     && rm /tmp/finegrain.tgz
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/aura-sr && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION', '/tmp/aura-sr.tgz')" \
+    && tar -xzf /tmp/aura-sr.tgz --strip-components=1 -C "$root" --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
+    && rm /tmp/aura-sr.tgz
