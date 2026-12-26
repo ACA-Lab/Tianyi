@@ -42,7 +42,17 @@ def main(name, loader=load_pipeline):
     worker = None
 
     @torch.inference_mode()
-    def generate(pipe, prompt, *, seed, generator_device, height, width, **sampling):
+    def generate(
+        pipe,
+        prompt,
+        *,
+        seed,
+        generator_device,
+        height,
+        width,
+        prompt_suffix="",
+        **sampling,
+    ):
         nonlocal worker
         shape = (1, 16, height // 8, width // 8)
         if generator_device == "cpu":
@@ -55,7 +65,11 @@ def main(name, loader=load_pipeline):
         # Diffusers expects the 2 × 2 patches to be packed for supplied latents.
         latents = pipe._pack_latents(noise, *shape)
         return pipe(
-            prompt=prompt, latents=latents, height=height, width=width, **sampling
+            prompt=prompt + prompt_suffix,
+            latents=latents,
+            height=height,
+            width=width,
+            **sampling,
         ).images[0]
 
     with ExitStack() as stack:
