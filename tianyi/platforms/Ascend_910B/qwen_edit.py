@@ -40,8 +40,11 @@ def real_rope():
     # Keep complex frequency tables on CPU. Only real pairs cross to the NPU.
     forward = qwen.QwenEmbedRope.forward
 
-    def frequencies(self, video_fhw, txt_seq_lens, device):
-        tables = forward(self, video_fhw, txt_seq_lens, torch.device("cpu"))
+    def frequencies(self, video_fhw, *args, device, **kwargs):
+        # Newer Diffusers versions pass a maximum length instead of a length list.
+        if kwargs.get("max_txt_seq_len") is not None:
+            kwargs["max_txt_seq_len"] = int(kwargs["max_txt_seq_len"])
+        tables = forward(self, video_fhw, *args, device=torch.device("cpu"), **kwargs)
         return tuple(torch.view_as_real(f).contiguous().to(device) for f in tables)
 
     qwen.QwenEmbedRope.forward = frequencies
