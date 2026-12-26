@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "qwen_edit_2511_multiple_angles",
     "qwen_face_to_portrait",
     "qwen_edit_inscene",
     "qwen_white_film_to_material",

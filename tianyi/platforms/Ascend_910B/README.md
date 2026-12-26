@@ -412,3 +412,4 @@
 - [Qwen White Film to Material](qwen_white_film_to_material/)
 - [FlyMyAI Qwen Edit InScene](qwen_edit_inscene/)
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
+- [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
