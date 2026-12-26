@@ -1,4 +1,4 @@
-# Cool Japan Diffusion 2.1.0 on A100 on Ascend 910B
+# Cool Japan Diffusion 2.1.0 on Ascend 910B
 
 Generate a 512 × 512 image with the [Hugging Face checkpoint](https://huggingface.co/aipicasso/cool-japan-diffusion-2-1-0) and [A100 settings](../../../models/cool_japan_diffusion_2_1_0/config.json).
 

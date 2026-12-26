@@ -1,4 +1,4 @@
-# DateMix on A100 on Ascend 910B
+# DateMix on Ascend 910B
 
 Generate a 512 × 512 image with the [Hugging Face checkpoint](https://huggingface.co/Hemlok/DateMix) and [A100 settings](../../../models/datemix/config.json).
 
