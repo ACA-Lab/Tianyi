@@ -8,9 +8,9 @@ from tianyi.models.stable_diffusion import load_pipeline as load_stable_diffusio
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     scheduler = DDIMScheduler.from_config(config["scheduler"])
-    return load_stable_diffusion(config, scheduler=scheduler)
+    return load_stable_diffusion(config, device=device, scheduler=scheduler)
 
 
 if __name__ == "__main__":
