@@ -4,7 +4,7 @@ import torch
 from huggingface_hub import snapshot_download
 
 
-def load_pipeline(config, *, pipeline_class, scheduler_class):
+def load_pipeline(config, *, pipeline_class, scheduler_class, device="cuda:0"):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
@@ -12,4 +12,4 @@ def load_pipeline(config, *, pipeline_class, scheduler_class):
         snapshot, torch_dtype=torch.float16, use_safetensors=True, local_files_only=True
     )
     pipe.scheduler = scheduler_class.from_config(config["scheduler"])
-    return pipe.to("cuda:0")
+    return pipe.to(device)

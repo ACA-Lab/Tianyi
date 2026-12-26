@@ -231,3 +231,5 @@ RUN cd /opt/seg-room \
         python -c "from urllib.request import urlretrieve; urlretrieve('https://huggingface.co/spaces/controlnet-interior-design/controlnet-seg/resolve/$SEG_ROOM_REVISION/$file', '$file')" || exit 1; \
     done \
     && sed -i 's/torch\.cuda\.empty_cache/torch.npu.empty_cache/' helpers.py stable_diffusion_controlnet_inpaint_img2img.py
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/pixart \
+        beautifulsoup4==4.12.3 ftfy==6.3.1 wcwidth==0.2.13
