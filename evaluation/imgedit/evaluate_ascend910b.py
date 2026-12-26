@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "flux1_fill_dev",
     "qwen_edit_anything_to_real",
     "overlay_kontext_lora",
     "instantx_qwen_controlnet_inpaint",
