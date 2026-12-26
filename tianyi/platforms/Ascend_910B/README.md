@@ -427,3 +427,4 @@
 - [Boreal Qwen-Image](boreal_qwen_image/)
 - [Qwen-Image-2512 Lightning 4-step](qwen_image_2512_lightning_4step/)
 - [Qwen Image Realism LoRA](qwen_image_realism/)
+- [TwinFlow Qwen-Image](twinflow_qwen_image/)

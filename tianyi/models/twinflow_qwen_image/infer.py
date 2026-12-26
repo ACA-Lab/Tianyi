@@ -11,6 +11,8 @@ from tianyi.models.twinflow import run
 class OffloadedQwenImage(QwenImage):
     """Keep the prompt attention mask and embeddings on the sampler's GPU."""
 
+    prompt_device = "cuda:0"
+
     def encode_prompt(self, prompt, do_cfg=True):
         prompts = (
             tuple(prompt) + ("Generate an image.",) * len(prompt) if do_cfg else prompt
@@ -23,8 +25,8 @@ class OffloadedQwenImage(QwenImage):
         )
         if mask is None:
             mask = torch.ones(embeds.shape[:2], dtype=torch.long, device=embeds.device)
-        embeds = embeds.to(dtype=self.imgs_dtype, device="cuda:0")
-        mask = mask.to(dtype=self.imgs_dtype, device="cuda:0")
+        embeds = embeds.to(dtype=self.imgs_dtype, device=self.prompt_device)
+        mask = mask.to(dtype=self.imgs_dtype, device=self.prompt_device)
         if do_cfg:
             positive, negative = embeds.chunk(2)
             positive_mask, negative_mask = mask.chunk(2)

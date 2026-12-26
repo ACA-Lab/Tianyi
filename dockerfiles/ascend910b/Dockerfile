@@ -150,3 +150,13 @@ RUN . /tmp/model-sources.env \
     && echo 'e4341b896cc0076e6a69e064659b928bef320feec4b3380a5a2374754e5a1295  qwen_edit_causal/pipeline_qwenimage_edit_plus_causal.py' | sha256sum -c - \
     && echo 'db7ca88de519fbed6c832f714b386b49a306302816e609edcff9622220c916b7  qwen_edit_causal/transformer_qwenimage_edit_causal.py' | sha256sum -c - \
     && echo 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE' | sha256sum -c -
+RUN . /tmp/model-sources.env \
+    && mkdir /opt/twinflow && cd /opt/twinflow \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION', '/tmp/twin.tar.gz')" \
+    && echo 'fe2e83a1f0230d3f70e80b62793f4bd78f36cd3e02cf03d9f8c72734ce628611  /tmp/twin.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/twin.tar.gz --strip-components=1 "TwinFlow-$TWINFLOW_REVISION/LICENSE" \
+        "TwinFlow-$TWINFLOW_REVISION/unified_sampler.py" \
+        "TwinFlow-$TWINFLOW_REVISION/diffusers_patch/qwen_image/modeling_qwen_image.py" \
+        "TwinFlow-$TWINFLOW_REVISION/diffusers_patch/qwen_image/transformer_qwenimage.py" \
+    && sed -i "s/\.cuda()/.to('npu:0')/g" diffusers_patch/qwen_image/modeling_qwen_image.py \
+    && rm /tmp/twin.tar.gz
