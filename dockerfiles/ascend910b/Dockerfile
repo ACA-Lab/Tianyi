@@ -117,3 +117,10 @@ RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://code
     && rm /tmp/lrm.tar.gz /tmp/openlrm*.patch
 
 RUN python -m pip install --no-cache-dir --no-deps spandrel==0.4.1 onnx==1.23.2
+
+ARG AIM_REVISION=ea0ca619b030936478d1c9474a4b5b70a590804a
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/hp-l33/AiM/tar.gz/$AIM_REVISION', '/tmp/aim.tgz')" \
+    && echo '02f3aa737260a92ef80936be96aa127c5274e7d7951502ba1e3cb4eb0d331b12  /tmp/aim.tgz' | sha256sum -c - \
+    && mkdir /opt/aim && tar xzf /tmp/aim.tgz -C /opt/aim --strip-components=1 \
+        --wildcards '*/models/stage1/vq_model.py' '*/LICENSE' \
+    && rm /tmp/aim.tgz

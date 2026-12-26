@@ -1,0 +1,13 @@
+# AiM Base on Ascend 910B
+
+Generate a 256 × 256 image with the [AiM checkpoint](https://huggingface.co/hp-l33/aim-base). The seed determines both the ImageNet class and the token draws.
+
+```bash
+bash tianyi/platforms/Ascend_910B/aim_base/run.sh --seed 42 --output-dir /outputs/aim_base
+```
+
+Generate four batches of 25 images on one NPU and compute [ImageNetV2 KID](../../../../evaluation/imagenetv2_kid/) on CPU.
+
+```bash
+python3 -m evaluation.imagenetv2_kid.evaluate_ascend910b --model aim_base
+```

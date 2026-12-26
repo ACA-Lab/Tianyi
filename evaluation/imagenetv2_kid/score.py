@@ -1,5 +1,6 @@
 """Compute Clean-FID polynomial KID on the matched-frequency ImageNetV2 split."""
 
+import argparse
 import json
 import shutil
 import tarfile
@@ -36,13 +37,18 @@ def extract_reference(destination):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    args = parser.parse_args()
     root = Path("/outputs")
     generated = root / "generated"
     expected = {f"{shard}/{i:03d}.png" for shard in range(4) for i in range(25)}
     if {str(p.relative_to(generated)) for p in generated.rglob("*.png")} != expected:
         raise ValueError("Expected four complete 25-image shards")
     prepare_inception()
-    device = torch.device("cuda")
+    device = torch.device(args.device)
+    if device.type == "cpu":
+        torch.set_num_threads(4)
     model = fid.build_feature_extractor("clean", device, use_dataparallel=False)
     options = dict(
         model=model, num_workers=0, batch_size=32, device=device, mode="clean"

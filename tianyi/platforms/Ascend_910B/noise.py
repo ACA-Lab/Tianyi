@@ -4,7 +4,12 @@ import numpy as np
 
 
 def _philox(seed, count, counter):
-    z = np.arange(count, dtype=np.uint64)
+    return philox_words(seed, np.arange(count, dtype=np.uint64), counter)
+
+
+def philox_words(seed, columns, counter):
+    """Return Philox words for the requested CUDA thread indices."""
+    z = np.asarray(columns, dtype=np.uint64)
     x = np.full_like(z, counter)
     y = w = np.zeros_like(z)
     mask = (1 << 32) - 1
