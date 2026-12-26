@@ -521,6 +521,7 @@
 - [LTX-2 Hydraulic Press](ltx2_hydraulic_press/)
 - [LTX-2 Inflate It](ltx2_inflate/)
 - [LTX 2.3 10Eros LoRA](ltx_10eros/)
+- [LTX-2 19B](ltx_2_19b/)
 
 ## Wan2.1-Fun
 
