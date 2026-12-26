@@ -327,6 +327,7 @@
 
 ## DDPM
 
+- [DDPM Anime Faces 64](ddpm_anime_faces_64/)
 - [DDPM MNIST](ddpm_mnist/)
 - [ffxxxx/sd-class-butterflies-32](ffxxxx_butterflies_32/)
 - [herooooooooo/sd-class-butterflies-32](herooooooooo_butterflies_32/)
