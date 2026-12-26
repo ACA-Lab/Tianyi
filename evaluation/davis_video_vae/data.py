@@ -40,7 +40,7 @@ def sampled_jpegs(source, sequence):
         yield data.getvalue()
 
 
-def input_clips():
+def input_clips(ffmpeg="ffmpeg"):
     archive = validation_archive()
     cache = archive.parent
     records = json.loads(Path(__file__).with_name("clips.json").read_text())
@@ -59,7 +59,7 @@ def input_clips():
                     clip = work / "input.mp4"
                     subprocess.run(
                         [
-                            "ffmpeg",
+                            ffmpeg,
                             "-hide_banner",
                             "-loglevel",
                             "error",

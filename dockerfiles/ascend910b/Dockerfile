@@ -1,3 +1,7 @@
+FROM ubuntu:22.04 AS ffmpeg44
+COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
+RUN bash /tmp/build-ffmpeg44.sh
+
 FROM python:3.10.20-slim-bookworm AS philox
 RUN apt-get update && apt-get install -y --no-install-recommends g++
 COPY ascend910b/philox.cpp /tmp/philox.cpp
@@ -247,3 +251,6 @@ RUN mkdir /opt/wan-vae \
     && cp /opt/ComfyUI/comfy/ldm/wan/vae.py /opt/wan-vae/wan_vae.py \
     && patch -d /opt/wan-vae -p1 < /tmp/wan_vae.patch \
     && rm /tmp/wan_vae.patch
+
+COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
+RUN python -m pip install --no-cache-dir --no-deps imageio==2.37.4 imageio-ffmpeg==0.6.0
