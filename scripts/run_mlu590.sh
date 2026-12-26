@@ -2465,6 +2465,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cosmos-video2world-14b:/opt/tianyi/cosmos-predict2:/workspace)
         shift
         ;;
+    --cosmos3-super)
+        runtime=(--device /dev/cambricon_gdr --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/cosmos3-super:/opt/tianyi/cosmos-predict2:/workspace)
+        shift
+        ;;
     --cosmos-predict2)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/workspace

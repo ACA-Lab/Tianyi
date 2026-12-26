@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Cosmos3-Super-Text2Image",
+    "revision": "6d029507a7b5e0c35642aa48d24d043e379c6bcd",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_tokenizer/*",
+      "transformer/*",
+      "vae/*",
+      "sound_tokenizer/*"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}

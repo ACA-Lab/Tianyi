@@ -8003,3 +8003,10 @@ RUN --mount=type=bind,source=anidoc_MLU590.patch,target=/tmp/anidoc.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.24.0 torch-dct==0.1.6 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.10 \
         imageio==2.37.0 imageio-ffmpeg==0.6.0
+
+RUN --mount=type=bind,source=cosmos3-super_MLU590.patch,target=/tmp/cosmos3-super.patch \
+    root=/opt/tianyi/cosmos3-super \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.39.0 transformers==5.8.1 peft==0.21.0 cosmos-guardrail==0.3.0 \
+        huggingface-hub==1.5.0 tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cosmos3-super.patch
