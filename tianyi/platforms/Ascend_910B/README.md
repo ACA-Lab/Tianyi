@@ -174,6 +174,7 @@
 - [MyneFactory Base](mf_base/)
 - [ProtoThing 200](protothing_200/)
 - [Cafe Instagram Unofficial](cafe_instagram_unofficial/)
+- [Replicant Test01](replicant_test01/)
 
 ## FLUX.1 LoRAs
 
