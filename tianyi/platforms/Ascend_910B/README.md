@@ -141,3 +141,4 @@
 - [Hongyu12123/sd-class-butterflies-32](hongyu_butterflies_32/)
 - [Plants/sd-class-butterflies-32](plants_butterflies_128/)
 - [tenperformer/butterfly_gen_model_diffusion](tenperformer_butterfly_diffusion/)
+- [SD Class Butterflies 32](sd_class_butterflies_32/)
