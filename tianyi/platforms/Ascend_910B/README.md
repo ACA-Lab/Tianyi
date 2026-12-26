@@ -150,6 +150,7 @@
 - [Dahi Puri](dahi_puri/)
 - [Anything-Preservation](anything_preservation/)
 - [Ekmix Diffusion](ekmix_diffusion/)
+- [AniReal](anireal/)
 
 ## CryptoGAN
 
