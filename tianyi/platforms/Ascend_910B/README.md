@@ -187,6 +187,7 @@
 - [Storyboard Sketch](storyboard_sketch/)
 - [Hyper-SD 8-step CFG LoRA (SDXL)](hyper_sdxl_8step_cfg/)
 - [IterComp](itercomp/)
+- [CommonCanvas XL-C](common_canvas_xl_c/)
 
 ## CryptoGAN
 
