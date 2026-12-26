@@ -243,6 +243,7 @@
 - [FLUX.1 Depth [dev]](flux_1_depth_dev/)
 - [Jasper FLUX Depth ControlNet](jasper_flux_controlnet_depth/)
 - [LoGeR](loger/)
+- [MonST3R](monst3r/)
 - [Align3R Depth Pro](align3r_depthpro/)
 - [MV-DUSt3R](mv_dust3r/)
 - [STream3R](stream3r/)

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,6 @@ from PIL import Image
 
 from evaluation.dsine_nyuv2.data import frames
 from evaluation.nyuv2 import labeled_frames
-from tianyi.models.monst3r.infer import load_model, predict
 
 
 def depth_metrics(points, ground_truth):
@@ -32,13 +32,14 @@ def depth_metrics(points, ground_truth):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["monst3r"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
+    inference = import_module(f"{model_package}.{args.model}.infer")
     index, (frame,) = next(frames("rgb", only=1))
-    points, confidence = predict(load_model(), frame, frame)
+    points, confidence = inference.predict(inference.load_model(), frame, frame)
     np.savez_compressed(
         args.output_dir / "pointmaps.npz", pts3d=points, confidence=confidence
     )

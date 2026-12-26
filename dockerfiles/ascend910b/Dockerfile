@@ -502,3 +502,15 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/align3r.tgz \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" pillow-heif==1.1.1 \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g;s/\.cuda()/.npu()/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"
+
+COPY monst3r-inference-imports.patch /tmp/monst3r-inference-imports.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/monst3r && mkdir -p "$root/croco" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/junyi42/monst3r/tar.gz/$MONST3R_REVISION', '/tmp/monst3r.tgz')" \
+    && tar -xzf /tmp/monst3r.tgz --strip-components=1 -C "$root" --wildcards '*/dust3r' '*/LICENSE' \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/junyi42/croco/tar.gz/$MONST3R_CROCO_REVISION', '/tmp/croco.tgz')" \
+    && tar -xzf /tmp/croco.tgz --strip-components=1 -C "$root/croco" --wildcards '*/models' '*/LICENSE' \
+    && rm /tmp/monst3r.tgz /tmp/croco.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/monst3r-inference-imports.patch \
+    && rm /tmp/monst3r-inference-imports.patch \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' "$root/dust3r/inference.py" "$root/dust3r/model.py"
