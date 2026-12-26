@@ -536,6 +536,7 @@
 - [Lora-Daddy LTX 2.3 Transition](ltx23_lora_daddy_transition/)
 - [LTX-2.3 Distilled INT4](ltx23_mlx_q4_cuda/)
 - [LTX 2.3 FP8 Quants](ltx23_quants/)
+- [LTX-2.3 22B Distilled NVFP4](ltx23_distilled_nvfp4/)
 
 ## Wan2.1-Fun
 
