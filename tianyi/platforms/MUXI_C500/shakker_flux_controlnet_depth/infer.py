@@ -19,7 +19,7 @@ from tianyi.models.shakker_flux_controlnet_depth import infer
 def main():
     requests = read_requests(__doc__)
     config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
-    sampling = {**config["sampling"], "num_inference_steps": 24}
+    sampling = config["sampling"]
     torch.set_num_threads(4)
     pipe = load_pipeline(load_controlnet(config["controlnet"]))
     estimate = None
@@ -29,7 +29,9 @@ def main():
                 depth = source.convert("RGB")
         else:
             if estimate is None:
-                estimate = MidasDepth(config["depth_estimator"])
+                estimate = MidasDepth(
+                    config["depth_estimator"], attn_implementation="eager"
+                )
             with Image.open(request["image"]) as source:
                 depth = estimate(source.convert("RGB"))
             if "depth_output" in request:

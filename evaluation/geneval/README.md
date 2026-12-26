@@ -124,8 +124,7 @@ The C500 run saves the 512 × 512 DPT maps it feeds to ControlNet.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth
 ~~~
 
-[Reuse the same depth maps on A100](#shakker-flux-depth-controlnet-on-c500)
-to compare both runs with the same inputs.
+[Compare with A100](#shakker-flux-depth-controlnet-on-c500) using the same RGB references.
 
 [Jasper AI FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/jasper_flux_controlnet_depth/README.md)
 computes depth from each [COCO val2014 reference](coco_val2014_553.jsonl)
@@ -2628,27 +2627,20 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_super_
 
 ### Shakker FLUX Depth ControlNet on C500
 
-For a paired run, copy `depth/`, `requests-depth.jsonl` and
-`images/*/metadata.jsonl` from
-`outputs/shakker_flux_controlnet_depth/geneval100_muxic500/` into a fresh
-`outputs/shakker_flux_controlnet_depth/a100/` on A100, keeping the directory
-structure. Use the same Python module to run 24 steps on the saved maps.
-The standalone A100 preset uses 20 steps.
+Use the first 100 [COCO references](coco_val2014.jsonl) and seeds 42–141 on
+both hosts. Each runner estimates depth from the RGB images with DPT Hybrid
+MiDaS and eager attention. ControlNet runs at 512 × 512 for 24 steps with
+guidance 3.5 and control strength 0.5.
+
+On C500, run the [Shakker Depth evaluation](../../tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/README.md#evaluation).
+On A100, run the following command from the repository root on the `main` branch.
 
 ~~~sh
-TIANYI_OUTPUT_DIR="$PWD/outputs/shakker_flux_controlnet_depth/a100" \
-  bash scripts/run_a100.sh a100-cu124-py310 python3 \
-  -m tianyi.platforms.MUXI_C500.shakker_flux_controlnet_depth.infer \
-  --requests /outputs/requests-depth.jsonl
+python3 -m evaluation.geneval.evaluate --model shakker_flux_controlnet_depth
 ~~~
 
-Copy the `a100/` directory back alongside `geneval100_muxic500/` on C500.
-Score the A100 images with the same CPU detector.
-
-~~~sh
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth \
-  --score-only --output-dir outputs/shakker_flux_controlnet_depth/a100
-~~~
+Compare the mean of the two category accuracies, using 80 single-object
+and 20 two-object prompts.
 
 ### Full COCO comparison on A100
 
