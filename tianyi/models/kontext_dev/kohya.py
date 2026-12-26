@@ -6,11 +6,12 @@ from safetensors.torch import load_file
 from tianyi.models.kontext_dev.model import load_base
 
 
-def load_kohya_pipeline(config, *, prepare_base=None):
+def load_kohya_pipeline(config, *, prepare_base=None, offload=True):
     pipe = load_base()
     if prepare_base is not None:
         prepare_base(pipe)
-    pipe.enable_model_cpu_offload()
+    if offload:
+        pipe.enable_model_cpu_offload()
     lora = config["lora"]
     path = hf_hub_download(
         lora["repo_id"], filename=lora["weight_name"], revision=lora["revision"]

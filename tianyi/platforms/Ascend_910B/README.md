@@ -473,3 +473,4 @@
 - [Kontext JPEG Compression Fix](kontext_jpeg_compression_fix/)
 - [Kontext Make Person Real](kontext_make_person_real/)
 - [Realism Detailer Kontext LoRA](realism_detailer_kontext_lora/)
+- [Fuse It Kontext LoRA](fuse_it_kontext_lora/)

@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "fuse_it_kontext_lora",
     "realism_detailer_kontext_lora",
     "kontext_make_person_real",
     "kontext_jpeg_compression_fix",
