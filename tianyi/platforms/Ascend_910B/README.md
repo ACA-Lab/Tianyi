@@ -182,6 +182,7 @@
 - [Stable Diffusion 2.1 Base (Core ML index)](coreml_sd21_base_cuda/)
 - [Manojb Stable Diffusion 2.1 Base](manojb_sd21_base/)
 - [AB4.5](ab4_5/)
+- [Apple SD 1.4](apple_sd14_cuda/)
 
 ## FLUX.1 LoRAs
 
