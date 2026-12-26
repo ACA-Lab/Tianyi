@@ -172,3 +172,4 @@
 - [Diffusion Aurora 256](diffusion_aurora_256/)
 - [Bored Apes DDPM 128](ddpm_bored_apes_128/)
 - [DDPM Iris 256](ddpm_iris_256/)
+- [Pokémon DDPM 32](pokemon_ddpm_32/)
