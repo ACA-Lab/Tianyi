@@ -9,19 +9,20 @@ from tianyi.models.diffusers_img2img import sample_image
 
 
 class MidasDepth:
-    def __init__(self, source, **model_options):
+    def __init__(self, source, *, device="cuda:0", **model_options):
+        self.device = device
         self.processor = DPTImageProcessor.from_pretrained(**source)
         self.model = (
             DPTForDepthEstimation.from_pretrained(
                 **source, use_safetensors=False, **model_options
             )
-            .to("cuda:0")
+            .to(self.device)
             .eval()
         )
 
     @torch.inference_mode()
     def __call__(self, reference):
-        inputs = self.processor(images=reference, return_tensors="pt").to("cuda:0")
+        inputs = self.processor(images=reference, return_tensors="pt").to(self.device)
         depth = self.model(**inputs).predicted_depth
         depth = interpolate(
             depth.unsqueeze(1), size=(512, 512), mode="bicubic", align_corners=False

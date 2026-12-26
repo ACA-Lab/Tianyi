@@ -18,12 +18,14 @@ def load_controlnet(source):
     )
 
 
-def load_pipeline(controlnet, *, offload="model"):
+def load_pipeline(controlnet, *, offload="model", device=None):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     base = download_files(**bases["flux_1_dev"]["checkpoint"])
     pipe = FluxControlNetPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
     )
+    if device is not None:
+        return pipe.to(device)
     if offload == "sequential":
         pipe.enable_sequential_cpu_offload()
     else:
