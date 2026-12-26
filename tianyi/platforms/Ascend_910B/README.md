@@ -167,3 +167,4 @@
 - [google/ddpm-church-256](google_ddpm_church/)
 - [google/ddpm-ema-bedroom-256](google_ddpm_ema_bedroom/)
 - [google/ddpm-ema-cat-256](google_ddpm_ema_cat/)
+- [google/ddpm-ema-celebahq-256](google_ddpm_ema_celebahq/)
