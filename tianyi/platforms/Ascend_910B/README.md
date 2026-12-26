@@ -161,6 +161,7 @@
 ## FLUX.1 LoRAs
 
 - [FLUX CineStill](flux_cinestill/)
+- [FLUX Ghibsky Illustration LoRA](flux_ghibsky_illustration/)
 
 ## CryptoGAN
 
