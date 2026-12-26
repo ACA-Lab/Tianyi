@@ -191,6 +191,7 @@
 - [MagicalMix v2](magical_mix_v2/)
 - [Yayoi Mix v2.8 beta](yayoi_mix/)
 - [X-mix V2.0](x_mix_v2/)
+- [EimisSemiRealistic v1.0](eimis_semi_realistic/)
 - [FuzzyHazel](fuzzyhazel/)
 - [AB4.5](ab4_5/)
 - [Apple SD 1.4](apple_sd14_cuda/)
