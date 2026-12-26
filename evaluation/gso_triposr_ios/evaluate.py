@@ -40,16 +40,24 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_triposr_ios")
     )
-    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
+    parser.add_argument(
+        "--platform", choices=("a100", "muxic500", "ascend910b"), default="a100"
+    )
     args = parser.parse_args()
+    device = "cuda"
     load = load_model
     if args.platform == "muxic500":
         from tianyi.platforms.MUXI_C500.triposr_ios.infer import load_model as load
 
+    elif args.platform == "ascend910b":
+        from tianyi.platforms.Ascend_910B.triposr_ios.infer import load_model as load
+
+        device = "npu"
+
     output = args.output_dir
     image, reference, transform = prepare(output / "input")
     predicted = output / "mesh.ply"
-    export_mesh(load(), image, predicted)
+    export_mesh(load(), image, predicted, device=device)
     metrics = score(predicted, reference, np.asarray(transform))
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 

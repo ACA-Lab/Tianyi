@@ -42,9 +42,9 @@ def encode(encoder, image_path):
 
 
 @torch.inference_mode()
-def decode(decoder, codes):
-    planes = torch.from_numpy(codes).to("cuda")
-    axis = torch.linspace(-1, 1, GRID_SIZE, device="cuda")
+def decode(decoder, codes, *, device="cuda"):
+    planes = torch.from_numpy(codes).to(device)
+    axis = torch.linspace(-1, 1, GRID_SIZE, device=device)
     coordinates = torch.stack(torch.meshgrid(axis, axis, axis, indexing="ij"), -1)
     densities = []
     for batch in coordinates.reshape(-1, 3).split(16384):
@@ -59,9 +59,9 @@ def decode(decoder, codes):
     return np.concatenate(densities).reshape((GRID_SIZE,) * 3)
 
 
-def export_mesh(model, image_path, output):
+def export_mesh(model, image_path, output, *, device="cuda"):
     encoder, decoder = model
-    density = decode(decoder, encode(encoder, image_path))
+    density = decode(decoder, encode(encoder, image_path), device=device)
     level = float(np.quantile(density, 0.75))
     if not density.min() < level < density.max():
         raise ValueError("The density grid does not contain an extractable surface")
@@ -73,12 +73,12 @@ def export_mesh(model, image_path, output):
     mesh.export(output)
 
 
-def main(load=load_model):
+def main(load=load_model, *, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    export_mesh(load(), args.image, args.output)
+    export_mesh(load(), args.image, args.output, device=device)
 
 
 if __name__ == "__main__":

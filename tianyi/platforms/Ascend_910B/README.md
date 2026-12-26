@@ -519,3 +519,4 @@
 ## TripoSR
 
 - [TripoSR](triposr/)
+- [TripoSR-iOS](triposr_ios/)
