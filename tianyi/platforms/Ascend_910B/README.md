@@ -35,3 +35,4 @@
 - [SD ControlNet Depth](sd_controlnet_depth_coco25/)
 - [lllyasviel/control_v11p_sd15_lineart](controlnet_sd15_lineart_coco25/)
 - [lllyasviel/control_v11p_sd15_mlsd](controlnet_sd15_mlsd_coco25/)
+- [lllyasviel/control_v11p_sd15_scribble](controlnet_sd15_scribble_coco25/)
