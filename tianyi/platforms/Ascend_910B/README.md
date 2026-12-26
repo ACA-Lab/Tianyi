@@ -517,6 +517,7 @@
 ## LTX
 
 - [LTX-2 Cakeify](ltx2_cakeify/)
+- [LTX-2 Eat](ltx2_eat/)
 
 ## Wan2.1-Fun
 
