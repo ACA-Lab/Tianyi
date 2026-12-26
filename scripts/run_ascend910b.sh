@@ -15,5 +15,6 @@ exec docker run --rm \
     -v "$root:/workspace:ro" -w /workspace \
     -v "$outputs:/outputs" \
     -v "$hf:/cache/huggingface" -v "$torch:/cache/torch" \
+    -e "PYTHONPATH=${TIANYI_ASCEND_PYTHONPATH:-/opt/huggingnft}" \
     "${TIANYI_ASCEND_IMAGE:-tianyi:ascend910b}" \
     bash -ec 'source /usr/local/Ascend/ascend-toolkit/set_env.sh && exec python "$@"' bash "$@"

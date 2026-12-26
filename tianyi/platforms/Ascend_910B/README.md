@@ -25,3 +25,7 @@
 - [trippytoadznft](huggingnft_trippytoadznft/)
 - [alpacadabraz](huggingnft_alpacadabraz/)
 - [azuki](huggingnft_azuki/)
+
+## ControlNet
+
+- [ControlNet 1.1 SD 1.5 Shuffle](controlnet_sd15_shuffle_coco25/)

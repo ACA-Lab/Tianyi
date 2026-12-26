@@ -27,3 +27,10 @@ RUN python -m pip install --no-cache-dir --no-deps pyarrow==18.1.0 pytorch-fid==
         /opt/huggingnft/huggingnft/lightweight_gan/lightweight_gan.py \
     && rm /tmp/huggingnft.tar.gz
 ENV PYTHONPATH=/opt/huggingnft OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+
+# SD 1.5 single-file loading uses the original Diffusers and Transformers versions.
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd15 \
+        diffusers==0.30.2 transformers==4.51.3 tokenizers==0.21.4 numpy==1.26.4 \
+        opencv-python-headless==4.11.0.86 controlnet-aux==0.0.10 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && printf '%s\n' '__version__ = "0.0.10"' > /opt/sd15/controlnet_aux/__init__.py

@@ -240,3 +240,15 @@ either segmentation. It writes the mean of the 25 scores to `result.json`.
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_seg_coco25
 ```
+
+## Ascend 910B
+
+The SD 1.5 pipeline downloads the [base checkpoint and YAML](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5) and [CLIP files](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope. Each model pins its ControlNet revision on Hugging Face.
+
+The evaluator fetches the [25 COCO val2014 photos](samples.json) from the COCO image archive and checks their SHA256 hashes. Seeds follow the original sample indices, from 42 to 138 in steps of four. Inference runs on one NPU in FP16 with HF32 disabled.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_ascend910b --model controlnet_sd15_shuffle_coco25
+```
+
+Use `--generate-only` to save the images or `--score-only` to rescore them.

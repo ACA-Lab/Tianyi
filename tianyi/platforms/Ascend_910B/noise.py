@@ -3,8 +3,7 @@
 import numpy as np
 
 
-def normal_noise(seed, count):
-    """Use the first normal draw of each Philox subsequence for a short latent."""
+def philox_pair(seed, count):
     z = np.arange(count, dtype=np.uint64)
     x = y = w = np.zeros_like(z)
     mask = (1 << 32) - 1
@@ -16,7 +15,11 @@ def normal_noise(seed, count):
         key_x = (key_x + 0x9E3779B9) & mask
         key_y = (key_y + 0xBB67AE85) & mask
     # cuRAND rounds each unsigned word to float before scaling.
-    x, y = x.astype(np.float32), y.astype(np.float32)
+    return x.astype(np.float32), y.astype(np.float32)
+
+
+def normal_noise(seed, count):
+    x, y = philox_pair(seed, count)
     scale = np.float32(2**-32)
     turn = np.float32(2 * np.pi * 2**-32)
     uniform = (x.astype(np.float64) * scale + scale / 2).astype(np.float32)
