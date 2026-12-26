@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+from importlib import import_module
 from pathlib import Path
 from statistics import mean
 from urllib.request import urlopen
@@ -13,7 +14,6 @@ import torch
 
 from tianyi.models.lightx2v_wan21_vae.infer import (
     CONFIG,
-    load_model,
     read_frames,
     reconstruct,
 )
@@ -34,7 +34,7 @@ def get_clip(row, directory):
     return path
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["lightx2v_wan21_vae"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -48,7 +48,8 @@ def main():
     config = json.loads(CONFIG.read_text())
 
     torch.set_num_threads(4)
-    model = load_model(config)
+    infer = import_module(f"{model_package}.{args.model}.infer")
+    model = infer.load_model(config)
     results = []
     for index, clip in enumerate(clips):
         frames = read_frames(clip, **config["input"])

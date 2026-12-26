@@ -1,0 +1,29 @@
+--- a/wan_vae.py
++++ b/wan_vae.py
+@@ -8 +8,19 @@
+-from comfy.ldm.modules.diffusionmodules.model import vae_attention, torch_cat_if_needed
++ops = nn
++
++
++def torch_cat_if_needed(tensors, dim):
++    parts = [t for t in tensors if t is not None and t.shape[dim]]
++    if not parts:
++        return None
++    return torch.cat(parts, dim) if len(parts) > 1 else parts[0]
++
++
++def vae_attention():
++    def attention(q, k, v):
++        shape = q.shape
++        q, k, v = (x.flatten(2).transpose(1, 2) for x in (q, k, v))
++        scores = torch.bmm(q, k.transpose(1, 2)) * (shape[1] ** -0.5)
++        values = torch.bmm(scores.softmax(dim=-1), v)
++        return values.transpose(1, 2).reshape(shape)
++
++    return attention
+@@ -10,2 +27,0 @@
+-import comfy.ops
+-ops = comfy.ops.disable_weight_init
+@@ -34 +50 @@
+-            return super().forward(x, autopad="causal_zero")
++            return self._conv_forward(x, self.weight[:, :, -1:].contiguous(), self.bias)

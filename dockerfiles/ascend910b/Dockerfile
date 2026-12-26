@@ -241,3 +241,9 @@ RUN . /tmp/drawatoon.env \
     && echo 'from drawatoon_transformer import PixArtTransformer2DModel' > pixart_transformer_modified.py \
     && cp /usr/share/common-licenses/Apache-2.0 LICENSE.drawatoon \
     && rm /tmp/drawatoon.env
+
+COPY ascend910b/wan_vae.patch /tmp/
+RUN mkdir /opt/wan-vae \
+    && cp /opt/ComfyUI/comfy/ldm/wan/vae.py /opt/wan-vae/wan_vae.py \
+    && patch -d /opt/wan-vae -p1 < /tmp/wan_vae.patch \
+    && rm /tmp/wan_vae.patch
