@@ -173,3 +173,4 @@
 - [Bored Apes DDPM 128](ddpm_bored_apes_128/)
 - [DDPM Iris 256](ddpm_iris_256/)
 - [Pokémon DDPM 32](pokemon_ddpm_32/)
+- [Pokémon DDPM 64](pokemon_ddpm_64/)
