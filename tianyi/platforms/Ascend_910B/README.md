@@ -244,6 +244,7 @@
 - [FLUX.1 Depth [dev]](flux_1_depth_dev/)
 - [Jasper FLUX Depth ControlNet](jasper_flux_controlnet_depth/)
 - [LoGeR](loger/)
+- [Reloc3r-512](reloc3r_512/)
 - [Fast3R ViT-Large 512](fast3r/)
 - [MonST3R](monst3r/)
 - [Align3R Depth Pro](align3r_depthpro/)

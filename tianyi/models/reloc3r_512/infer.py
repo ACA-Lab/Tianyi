@@ -12,19 +12,20 @@ from reloc3r.reloc3r_relpose import Reloc3rRelpose, inference_relpose
 from reloc3r.utils.image import check_images_shape_format, load_images
 
 
-def load_model():
+def load_model(*, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.manual_seed(42)
     torch.set_num_threads(4)
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if torch.device(device).type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     checkpoint = snapshot_download(**config["checkpoint"])
     model = Reloc3rRelpose.from_pretrained(checkpoint, local_files_only=True)
-    return model.cuda().eval(), config["image_size"]
+    return model.to(device).eval(), config["image_size"]
 
 
 @torch.inference_mode()
-def predict_pairs(model, image_size, images):
-    device = torch.device("cuda")
+def predict_pairs(model, image_size, images, *, device="cuda"):
+    device = torch.device(device)
     pairs = list(combinations(range(len(images)), 2))
     poses = []
     for first, second in pairs:
@@ -42,15 +43,15 @@ def predict_pairs(model, image_size, images):
     return np.stack(poses), np.array(pairs)
 
 
-def main():
+def main(loader=load_model, run=predict_pairs):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if len(args.images) < 2:
         parser.error("--images requires at least two views")
-    model, image_size = load_model()
-    poses, pairs = predict_pairs(model, image_size, args.images)
+    model, image_size = loader()
+    poses, pairs = run(model, image_size, args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, raw_pose2to1=poses, pair_indices=pairs)
 

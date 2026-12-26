@@ -525,3 +525,17 @@ RUN root=/opt/tianyi/fast3r && mkdir -p "$root" \
     && rm /tmp/fast3r-inference.patch /tmp/fast3r-camera.py \
     && rm /tmp/fa.tgz \
     && sed -i 's/torch\.autocast("cuda"/torch.autocast("npu"/g' "$root/fast3r/croco/models/blocks.py" "$root/fast3r/models/components/llama.py"
+
+ARG RELOC3R_REVISION=761fac648e9c21fd7dcda01ab2ccd4fc20058102
+ARG RELOC3R_CROCO_REVISION=d7de0705845239092414480bd829228723bf20de
+COPY ascend910b/reloc3r.patch /tmp/reloc3r.patch
+RUN root=/opt/tianyi/reloc3r \
+    && mkdir -p "$root/croco" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ffrivera0/reloc3r/tar.gz/$RELOC3R_REVISION', '/tmp/re.tgz')" \
+    && tar -xzf /tmp/re.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/reloc3r' \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/naver/croco/tar.gz/$RELOC3R_CROCO_REVISION', '/tmp/re.tgz')" \
+    && tar -xzf /tmp/re.tgz -C "$root/croco" --strip-components=1 --wildcards '*/LICENSE' '*/NOTICE' '*/models' \
+    && rm /tmp/re.tgz \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g;s/torch\.backends\.cuda\.matmul\.allow_tf32 = True.*/torch.npu.matmul.allow_hf32 = True/' "$root/reloc3r/reloc3r_relpose.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/reloc3r.patch \
+    && rm /tmp/reloc3r.patch

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,6 @@ import torch
 from reloc3r.utils.metric import error_auc, get_rot_err, get_transl_ang_err
 
 from evaluation.co3d_pose.data import opencv_extrinsic, scenes
-from tianyi.models.reloc3r_512.infer import load_model, predict_pairs
 
 SCENE_COUNT = 25
 
@@ -50,18 +50,20 @@ def score_pairs(poses, pairs, annotations):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["reloc3r_512"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    output = parser.parse_args().output_dir
+    args = parser.parse_args()
+    inference = import_module(f"{model_package}.{args.model}.infer")
+    output = args.output_dir
     pose_dir = output / "poses"
     pose_dir.mkdir(parents=True, exist_ok=True)
 
-    model, image_size = load_model()
+    model, image_size = inference.load_model()
     results = []
     for name, paths, annotations in scenes(output, limit=SCENE_COUNT):
-        poses, pairs = predict_pairs(model, image_size, paths)
+        poses, pairs = inference.predict_pairs(model, image_size, paths)
         np.savez_compressed(
             pose_dir / f"{name}.npz", raw_pose2to1=poses, pair_indices=pairs
         )
