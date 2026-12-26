@@ -21,3 +21,4 @@
 - [hapeprime](huggingnft_hapeprime/)
 - [mini-mutants](huggingnft_mini_mutants/)
 - [nftrex](huggingnft_nftrex/)
+- [theshiboshis](huggingnft_theshiboshis/)
