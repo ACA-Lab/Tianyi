@@ -466,3 +466,4 @@
 ## FLUX.1 Kontext
 
 - [Glass Prism Kontext LoRA](glass_prism_kontext_lora/)
+- [Plushie Kontext LoRA](plushie_kontext_lora/)
