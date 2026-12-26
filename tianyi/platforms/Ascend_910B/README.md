@@ -154,6 +154,7 @@
 - [2.5D Toonimies](toonimies_2_5d/)
 - [Anything v3.0 (Linaqruf)](linaqruf_anything_v3_0/)
 - [FFXIV Cinematic Style v1.1](ffxiv_cinematic_style/)
+- [CyberRealistic V6](cyberrealistic_v6/)
 
 ## CryptoGAN
 
