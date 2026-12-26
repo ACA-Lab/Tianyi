@@ -1,4 +1,4 @@
-"""Generate SDXL images on Ascend 910B."""
+"""Generate images with Stable Diffusion and SDXL on Ascend 910B."""
 
 from contextlib import ExitStack
 from importlib import import_module
@@ -31,7 +31,7 @@ def use_exact_geglu(unet):
             layer.forward = MethodType(geglu, layer)
 
 
-def main(name, loader):
+def main(name, loader, *, exact_geglu=True):
     use_fp32()
     torch.set_num_threads(4)
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
@@ -39,7 +39,8 @@ def main(name, loader):
 
     def load_pipeline(config):
         pipe = loader(config, device="npu:0")
-        use_exact_geglu(pipe.unet)
+        if exact_geglu:
+            use_exact_geglu(pipe.unet)
         return pipe
 
     @torch.inference_mode()
