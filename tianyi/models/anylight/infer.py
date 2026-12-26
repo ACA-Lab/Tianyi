@@ -13,11 +13,9 @@ from tianyi.models.qwen_edit_lora import EDIT_2511, _load_adapter
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config):
+def create_pipeline(config, pipeline_class):
     torch.set_num_threads(4)
-    pipe = QwenImageEditPlusPipeline.from_pretrained(
-        **EDIT_2511, torch_dtype=torch.bfloat16
-    )
+    pipe = pipeline_class.from_pretrained(**EDIT_2511, torch_dtype=torch.bfloat16)
     adapters = config["adapters"]
     for name, source in adapters.items():
         _load_adapter(pipe, source, name)
@@ -26,6 +24,11 @@ def load_pipeline(config):
         pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(
             config["scheduler"]
         )
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = create_pipeline(config, QwenImageEditPlusPipeline)
     pipe.enable_sequential_cpu_offload()
     return pipe
 

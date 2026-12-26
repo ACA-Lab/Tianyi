@@ -160,3 +160,11 @@ RUN . /tmp/model-sources.env \
         "TwinFlow-$TWINFLOW_REVISION/diffusers_patch/qwen_image/transformer_qwenimage.py" \
     && sed -i "s/\.cuda()/.to('npu:0')/g" diffusers_patch/qwen_image/modeling_qwen_image.py \
     && rm /tmp/twin.tar.gz
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        xz-utils libvulkan1 libxrender1 libxi6 libxkbcommon0 libxcursor1 libxrandr2 libsm6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz', '/tmp/blender.tar.xz')" \
+    && echo '6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  /tmp/blender.tar.xz' | sha256sum -c - \
+    && mkdir /opt/blender && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender \
+    && rm /tmp/blender.tar.xz && ln -s /opt/blender/blender /usr/local/bin/blender \
+    && blender --version

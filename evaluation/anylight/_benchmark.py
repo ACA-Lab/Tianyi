@@ -53,7 +53,7 @@ def extract_members(pairs, kind, extension, field, directory):
     raise FileNotFoundError(f"Missing shard members: {', '.join(members)}")
 
 
-def regenerate(pairs, directory, blender):
+def regenerate(pairs, directory, blender, preview_loader):
     directory.mkdir(parents=True, exist_ok=True)
     extract_members(pairs, "img", "png", "source", directory)
     extract_members(pairs, "glb", "glb", "mesh", directory)
@@ -72,7 +72,7 @@ def regenerate(pairs, directory, blender):
         ],
         check=True,
     )
-    preview = load_pipeline(json.loads((ROOT / "preview.json").read_text()))
+    preview = preview_loader(json.loads((ROOT / "preview.json").read_text()))
     for index in range(1, len(pairs) + 1):
         with Image.open(directory / f"{index:02d}.png") as source:
             image = source.convert("RGB")
@@ -86,13 +86,13 @@ def regenerate(pairs, directory, blender):
         )
 
 
-def prepare(count, output, *, blender="blender"):
+def prepare(count, output, *, blender="blender", preview_loader=load_pipeline):
     pairs = json.loads((ROOT / "pairs.json").read_text())[:count]
     directory = output / "frozen_inputs"
     frozen = directory.is_dir()
     if not frozen:
         directory = output / "regenerated_inputs"
-        regenerate(pairs, directory, blender)
+        regenerate(pairs, directory, blender, preview_loader)
     rubric = {"text": (ROOT / "rubric.txt").read_text(), "labels": LABELS}
     (output / "rubrics.json").write_text(json.dumps({"relighting": rubric}))
     with (output / "requests.jsonl").open("w") as requests:

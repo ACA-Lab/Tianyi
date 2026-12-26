@@ -421,6 +421,7 @@
 - [FireRed Image Edit 1.1](firered_image_edit_1_1/)
 - [LightX2V Qwen Image Edit Causal](qwen_image_edit_causal/)
 - [AnyPose](anypose/)
+- [AnyLight](anylight/)
 
 ## Qwen-Image text to image
 

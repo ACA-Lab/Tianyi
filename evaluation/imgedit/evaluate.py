@@ -16,6 +16,7 @@ def main(
     *,
     ascend=False,
     judge_451=(),
+    prepare_module=None,
 ):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -76,7 +77,7 @@ def main(
             [
                 *prepare,
                 "-m",
-                f"evaluation.{benchmark}._benchmark",
+                prepare_module or f"evaluation.{benchmark}._benchmark",
                 *benchmark_args,
             ],
             env=env,
