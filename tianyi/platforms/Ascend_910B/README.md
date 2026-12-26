@@ -120,3 +120,4 @@
 - [Kukicha](kukicha/)
 - [Blue Pencil v9b](blue_pencil_v9b/)
 - [Ligne Claire Anime Diffusion](ligne_claire_anime_diffusion/)
+- [Unico Castagna 2.0](unico_castagna_2/)
