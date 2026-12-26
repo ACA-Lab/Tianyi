@@ -94,3 +94,4 @@
 - [MeinaMix v11](meina_mix_v11/)
 - [IconsMI App Icons](iconsmi_app_icons/)
 - [Biriyani Food](biriyani_food/)
+- [Shiba Dog](shiba_dog/)
