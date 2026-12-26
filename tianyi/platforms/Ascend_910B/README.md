@@ -253,6 +253,7 @@
 - [FLUX.2 Klein Blueprint Wireframe](klein_blueprint_wireframe/)
 - [Klein 4B Background Remove LoRA](klein_background_remove_lora/)
 - [Klein 4B Outpaint LoRA](klein_outpaint_lora/)
+- [Klein 4B Zoom LoRA](klein_zoom_lora/)
 - [Klein Base 4B Spritesheet LoRA](klein_spritesheet_lora/)
 - [FLUX.2 Klein 4B NVFP4](flux2_klein_4b_nvfp4_edit/)
 - [FLUX.2 Klein 9B FP8](flux2_klein_9b_fp8_edit/)
