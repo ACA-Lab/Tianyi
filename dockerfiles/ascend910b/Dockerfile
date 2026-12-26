@@ -102,7 +102,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/peft017 peft==0
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/comfy \
         comfy-kitchen==0.2.37 comfy-aimdo==0.5.6 gguf==0.13.0 kornia==0.8.2 kornia-rs==0.2.0 \
-        sentencepiece==0.2.2 spandrel==0.4.2 trampoline==0.1.2 \
+        sentencepiece==0.2.2 spandrel==0.4.2 trampoline==0.1.2 simpleeval==1.0.3 \
     && python -m pip install --no-cache-dir aiohttp==3.14.5 pydantic-settings==2.15.0
 ARG COMFY_REV=93810483a4739a1588236919a3128d3070244146
 RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY_REV', '/tmp/comfy.tar.gz')" \

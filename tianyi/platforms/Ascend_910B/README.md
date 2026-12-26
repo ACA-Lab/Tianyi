@@ -542,6 +542,8 @@
 - [LTX 2.3 VR-Outpaint IC-LoRA](ltx23_vr_outpaint/)
 - [LTX-2 IC-LoRA Detailer](ltx2_ic_lora_detailer/)
 
+- [Drbaph LTX-2.3 FP8](drbaph_ltx23_fp8/)
+
 ## Wan2.1-Fun
 
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)

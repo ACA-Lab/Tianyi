@@ -68,6 +68,18 @@ def video_nodes(work, config):
             from ltx_video import iclora
 
             return getattr(iclora, name)
+        if name.startswith("Primitive"):
+            from comfy_extras import nodes_primitive
+
+            return getattr(nodes_primitive, name.removeprefix("Primitive"))
+        if name == "LTXVLatentUpsampler":
+            from comfy_extras.nodes_lt_upsampler import LTXVLatentUpsampler
+
+            return LTXVLatentUpsampler
+        if name == "LatentUpscaleModelLoader":
+            from comfy_extras.nodes_hunyuan import LatentUpscaleModelLoader
+
+            return LatentUpscaleModelLoader
         if name == "LoadAudio":
             from comfy_extras.nodes_audio import LoadAudio
 
@@ -103,6 +115,13 @@ def restoration_decode(samples, vae):
     )
 
 
+def math_expression(expression, **inputs):
+    from comfy_extras.nodes_math import MathExpressionNode
+
+    values = {key.removeprefix("values."): value for key, value in inputs.items()}
+    return MathExpressionNode.execute(expression=expression, values=values)
+
+
 def resize_image(**inputs):
     from comfy_extras.nodes_post_processing import ResizeImageMaskNode
 
@@ -114,7 +133,15 @@ def resize_image(**inputs):
 
 
 def main(
-    name, *, image_node=None, prompt_node="5", format_prompt=str, copy_input=False
+    name,
+    *,
+    image_node=None,
+    prompt_node="5",
+    format_prompt=str,
+    copy_input=False,
+    prompt_key="text",
+    seed_nodes=("12",),
+    save_node="21",
 ):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
@@ -131,8 +158,9 @@ def main(
         models = {}
         for index, request in enumerate(requests):
             prompt = config.get("prompt_prefix", "") + format_prompt(request["prompt"])
-            graph[prompt_node]["inputs"]["text"] = prompt
-            graph["12"]["inputs"]["noise_seed"] = request["seed"]
+            graph[prompt_node]["inputs"][prompt_key] = prompt
+            for node in seed_nodes:
+                graph[node]["inputs"]["noise_seed"] = request["seed"]
             if image_node:
                 source = Path(request["image"])
                 path = work / "input" / f"input-{index:03d}.png"
@@ -147,10 +175,11 @@ def main(
                 graph,
                 lookup,
                 models,
-                save_node="21",
+                save_node=save_node,
                 output_field="video",
                 handlers={
                     "ResizeImageMaskNode": resize_image,
+                    "ComfyMathExpression": math_expression,
                     "LTXRestorationGPUDecode": restoration_decode,
                 },
             )
