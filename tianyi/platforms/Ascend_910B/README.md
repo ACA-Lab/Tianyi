@@ -76,3 +76,4 @@
 - [Counterfeit v2.0](counterfeit_v2_0/)
 - [Counterfeit v2.5](counterfeit_v2_5/)
 - [Artstation Diffusion](artstation_diffusion/)
+- [Baka Diffusion](baka_diffusion/)
