@@ -431,3 +431,10 @@ RUN root=/opt/tianyi/zipmo && mkdir -p "$root" \
     && sed -i '/def denormalize_latents/,/return latents.to(dtype)/{s/latents.to(torch.float64)/device = latents.device\n        latents = latents.cpu().double()/;s/return latents.to(dtype)/return latents.to(dtype).to(device)/;}' "$root/zipmo/planner.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7
+
+ARG IPADAPTER_INSTRUCT_REVISION=57efbe40a4a05d5688a869804244f9312a660efb
+RUN root=/opt/tianyi/ipadapter-instruct && mkdir -p "$root" \
+    && source="IP-Adapter-Instruct-$IPADAPTER_INSTRUCT_REVISION" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/unity-research/IP-Adapter-Instruct/tar.gz/$IPADAPTER_INSTRUCT_REVISION', '/tmp/ipadapter.tgz')" \
+    && tar xzf /tmp/ipadapter.tgz -C "$root" --strip-components=1 "$source/ip_adapter" "$source/LICENSE" \
+    && rm /tmp/ipadapter.tgz

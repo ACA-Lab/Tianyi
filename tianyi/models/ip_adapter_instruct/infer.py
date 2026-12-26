@@ -14,7 +14,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = snapshot_download(**config["base"])
     encoder = snapshot_download(**config["image_encoder"])
     checkpoint = hf_hub_download(**config["adapter"])
@@ -27,7 +27,7 @@ def load_pipeline(config):
         local_files_only=True,
     )
     return IPAdapterInstructSDXL(
-        pipe, encoder, checkpoint, "cuda", dtypein=torch.float16, num_tokens=16
+        pipe, encoder, checkpoint, device, dtypein=torch.float16, num_tokens=16
     )
 
 
