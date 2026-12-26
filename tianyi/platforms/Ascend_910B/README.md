@@ -133,3 +133,7 @@
 ## CryptoGAN
 
 - [CryptoGAN](crypto_gan/)
+
+## DDPM
+
+- [ffxxxx/sd-class-butterflies-32](ffxxxx_butterflies_32/)

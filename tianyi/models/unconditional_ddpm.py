@@ -18,6 +18,7 @@ def load_flat_pipeline(
     dtype=torch.float32,
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
+    device="cuda",
 ):
     extension = "safetensors" if use_safetensors else "bin"
     folder = download_component(
@@ -33,7 +34,7 @@ def load_flat_pipeline(
         folder, torch_dtype=dtype, use_safetensors=use_safetensors
     )
     scheduler = scheduler_class.from_pretrained(folder)
-    return pipeline_class(unet=unet, scheduler=scheduler).to("cuda")
+    return pipeline_class(unet=unet, scheduler=scheduler).to(device)
 
 
 def run_cli(
@@ -41,6 +42,8 @@ def run_cli(
     *,
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
+    device="cuda",
+    generate=None,
     **load_options,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -62,7 +65,7 @@ def run_cli(
             use_safetensors=use_safetensors,
             torch_dtype=dtype,
             **load_options,
-        ).to("cuda")
+        ).to(device)
     else:
         pipe = load_flat_pipeline(
             repo,
@@ -71,8 +74,11 @@ def run_cli(
             dtype=dtype,
             pipeline_class=pipeline_class,
             scheduler_class=scheduler_class,
+            device=device,
         )
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if generate is not None:
+        return generate(pipe, config, args)
     batch_size = config["batch_size"]
     if config.get("seed_global_rng"):
         torch.manual_seed(args.seed)
