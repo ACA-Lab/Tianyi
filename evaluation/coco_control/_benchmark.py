@@ -44,7 +44,7 @@ def load_protocol(name, device="cuda:0"):
     if name == "segmentation":
         from .segmentation import SemanticSegmentation
 
-        return SemanticSegmentation()
+        return SemanticSegmentation(device)
     if name == "dpt_normals":
         from .dpt_normals import DptNormals
 
