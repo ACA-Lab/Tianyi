@@ -24,7 +24,7 @@ Follow the [C500 setup](../tianyi/platforms/MUXI_C500/README.md#setup) to build 
 Use an x86-64 host with Docker, Python 3, the Ascend driver and CANN 9.1.0 under `/usr/local/Ascend`. Build the [shared image](ascend910b/Dockerfile) once from the repository root.
 
 ```sh
-docker build -t tianyi:ascend910b dockerfiles/ascend910b
+docker build -t tianyi:ascend910b -f dockerfiles/ascend910b/Dockerfile dockerfiles
 mkdir -p outputs
 ```
 

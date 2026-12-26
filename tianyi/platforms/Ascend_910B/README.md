@@ -210,6 +210,7 @@
 - [FLUX.2 Klein 9B](flux2_klein_9b_edit/)
 - [FLUX.2 Klein Base 4B](flux2_klein_base_4b_edit/)
 - [FLUX.2 Klein Base 9B](flux2_klein_base_9b_edit/)
+- [FLUX.2 Klein KV 9B](flux2_klein_kv_9b_edit/)
 
 ## Stable Diffusion XL
 

@@ -1,6 +1,6 @@
 FROM python:3.10.20-slim-bookworm AS philox
 RUN apt-get update && apt-get install -y --no-install-recommends g++
-COPY philox.cpp /tmp/philox.cpp
+COPY ascend910b/philox.cpp /tmp/philox.cpp
 RUN g++ -std=c++17 -shared -fPIC -O3 -fopenmp -ffp-contract=off /tmp/philox.cpp -o /tmp/philox.so
 
 FROM python:3.10.20-slim-bookworm
@@ -83,3 +83,11 @@ RUN python -m pip install --no-cache-dir --no-deps qwen-vl-utils==0.0.14 \
     && python -m pip install --no-cache-dir --no-deps --target /opt/klein \
         diffusers==0.39.0 transformers==4.56.0 peft==0.21.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein037 diffusers==0.37.1
+
+COPY diffusers040-hub-cache.patch /tmp/
+RUN apt-get update && apt-get install -y --no-install-recommends patch \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/kleinkv \
+        diffusers==0.40.0 peft==0.21.0 transformers==4.51.3 tokenizers==0.21.4 \
+    && patch -d /opt/kleinkv -p1 < /tmp/diffusers040-hub-cache.patch \
+    && rm /tmp/diffusers040-hub-cache.patch

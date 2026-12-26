@@ -1,5 +1,6 @@
 """Edit one RGB reference with FLUX.2 Klein on Ascend 910B."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -21,18 +22,23 @@ class RotaryEmbedding(torch.nn.Module):
         return tuple(value.to(ids.device) for value in self.embedding(ids.cpu()))
 
 
-def load(config):
-    pipe = load_pipeline(config, device="npu:0")
+def load(config, *, loader):
+    pipe = loader(config, device="npu:0")
     pipe.transformer.pos_embed = RotaryEmbedding(pipe.transformer.pos_embed)
     return pipe
 
 
-def edit_image(pipe, request, sampling):
+def edit_image(pipe, request, sampling, *, image_list):
     params = {**sampling, "latents": klein_latents(request["seed"])}
-    edit(pipe, request, params, generator_device="npu:0")
+    edit(pipe, request, params, image_list=image_list, generator_device="npu:0")
 
 
-def main(name):
+def main(name, loader=load_pipeline, *, image_list=True):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    run_cli(load, edit_image, config, __doc__)
+    run_cli(
+        partial(load, loader=loader),
+        partial(edit_image, image_list=image_list),
+        config,
+        __doc__,
+    )
