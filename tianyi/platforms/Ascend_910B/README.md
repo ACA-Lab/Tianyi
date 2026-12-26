@@ -523,6 +523,7 @@
 - [LTX 2.3 10Eros LoRA](ltx_10eros/)
 - [LTX-2 19B](ltx_2_19b/)
 - [LTX-2.3 Dev FP8](ltx23_dev_fp8/)
+- [LTX 2.3 Image to Video](ltx23_image_to_video/)
 
 ## Wan2.1-Fun
 
