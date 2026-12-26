@@ -1522,6 +1522,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_cinestill
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_dedistilled_mix_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_dev_abliterated
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_dev_abliterated_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_monochrome_manga
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_rolls_royce_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration

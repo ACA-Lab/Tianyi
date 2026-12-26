@@ -430,6 +430,7 @@ def main():
             "flex_1_alpha_redux",
             "flux_dev_scaled_fp8",
             "flux_1_dev_abliterated",
+            "flux_1_dev_abliterated_v2",
             "flux_ghibsky_illustration",
             "flux_dev_dedistilled_mix_fp8",
             "flux_isometric_skeumorphic",
@@ -1075,6 +1076,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "flux_1_dev_abliterated_v2",
         "flux_eric_cat",
         "alt_diffusion",
         "srpo_refine_fp8",
