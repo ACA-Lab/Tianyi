@@ -5,6 +5,7 @@
     "filename": "CutAway-500.pt"
   },
   "token": "CutAway",
+  "geneval_prompt_suffix": ", CutAway",
   "sampling": {
     "generator_device": "cuda:0",
     "width": 512,

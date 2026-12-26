@@ -21,7 +21,7 @@ def load_pipeline(config):
         snapshot = download_files(
             base["repo_id"],
             base["revision"],
-            base["files"] | base["weights"][weight_format],
+            {**base["files"], **base["weights"][weight_format]},
         )
     pipe = StableDiffusionPipeline.from_pretrained(
         snapshot,
