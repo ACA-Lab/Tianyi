@@ -41,3 +41,4 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/normalbae contr
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==0.36.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/cpu26 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
+RUN python -m pip install --no-cache-dir lmdb==1.6.2

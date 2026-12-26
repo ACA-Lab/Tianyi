@@ -46,6 +46,9 @@ def main(*, ascend=False):
         )
     if args.generate_only:
         return
+    score = ["-m", f"evaluation.{protocol}._score", config]
+    if ascend and protocol == "clean_fid":
+        score.extend(["--device", "cpu"])
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     if ascend:
         command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
@@ -60,7 +63,7 @@ def main(*, ascend=False):
             python,
         ]
     subprocess.run(
-        [*command, "-m", f"evaluation.{protocol}._score", config],
+        [*command, *score],
         env=env,
         check=True,
     )

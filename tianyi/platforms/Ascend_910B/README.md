@@ -143,3 +143,4 @@
 - [tenperformer/butterfly_gen_model_diffusion](tenperformer_butterfly_diffusion/)
 - [SD Class Butterflies 32](sd_class_butterflies_32/)
 - [whywexist111/whywexist111-buterfiles-32](whywexist111_butterflies_32/)
+- [diffusers/ddpm-cifar10-32-demo](ddpm_cifar10_demo/)

@@ -66,6 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--device", choices=("cpu", "cuda"))
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
@@ -74,7 +75,7 @@ def main():
     prepare_inception()
     dataset = protocol["reference"]
     batch = protocol["batch_size"]
-    device = protocol.get("device", "cpu")
+    device = args.device or protocol.get("device", "cpu")
     if dataset == "ffhq_trainval70k":
         score, kid, count = score_ffhq(generated, batch, device), None, 70000
     else:
