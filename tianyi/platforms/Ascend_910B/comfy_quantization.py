@@ -1,0 +1,41 @@
+"""Expand FP8 values on Ascend without a direct FP8 to BF16 device cast."""
+
+from functools import lru_cache
+
+import torch
+from torch.nn.functional import embedding
+
+
+@lru_cache(maxsize=8)
+def fp8_table(dtype, output_type, device):
+    bits = torch.arange(256, dtype=torch.uint8, device="cpu")
+    return bits.view(dtype).to(output_type).to(device).view(-1, 1)
+
+
+def install():
+    import comfy_kitchen
+    from comfy_kitchen.backends.eager.quantization import dequantize_nvfp4
+
+    native_fp8 = comfy_kitchen.dequantize_per_tensor_fp8
+    native_nvfp4 = comfy_kitchen.dequantize_nvfp4
+
+    def fp8(x, scale, output_type=torch.bfloat16):
+        if x.device.type != "npu":
+            return native_fp8(x, scale, output_type)
+        table = fp8_table(x.dtype, output_type, x.device)
+        values = embedding(x.view(torch.uint8).int(), table).squeeze(-1)
+        return values * scale.to(output_type)
+
+    def nvfp4(
+        qx, per_tensor_scale, block_scales, output_type=torch.bfloat16, hi_first=True
+    ):
+        if qx.device.type != "npu":
+            return native_nvfp4(
+                qx, per_tensor_scale, block_scales, output_type, hi_first
+            )
+        raw = block_scales.view(torch.uint8).cpu().view(block_scales.dtype)
+        scales = raw.to(output_type).to(qx.device)
+        return dequantize_nvfp4(qx, per_tensor_scale, scales, output_type, hi_first)
+
+    comfy_kitchen.dequantize_per_tensor_fp8 = fp8
+    comfy_kitchen.dequantize_nvfp4 = nvfp4

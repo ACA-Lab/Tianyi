@@ -94,3 +94,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends patch \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein039 \
         diffusers==0.39.0 peft==0.21.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein0370 diffusers==0.37.0
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/comfy \
+        comfy-kitchen==0.2.37 comfy-aimdo==0.5.6 gguf==0.13.0 kornia==0.8.2 kornia-rs==0.2.0 \
+        sentencepiece==0.2.2 spandrel==0.4.2 trampoline==0.1.2 \
+    && python -m pip install --no-cache-dir aiohttp==3.14.5 pydantic-settings==2.15.0
+ARG COMFY_REV=93810483a4739a1588236919a3128d3070244146
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY_REV', '/tmp/comfy.tar.gz')" \
+    && echo 'dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13e651af  /tmp/comfy.tar.gz' | sha256sum -c - \
+    && mkdir /opt/ComfyUI && tar xzf /tmp/comfy.tar.gz -C /opt/ComfyUI --strip-components=1 \
+    && rm /tmp/comfy.tar.gz
+RUN python -m pip install --no-cache-dir --no-deps torchsde==0.2.6 av==17.1.0

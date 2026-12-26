@@ -221,6 +221,7 @@
 - [Klein 4B Background Remove LoRA](klein_background_remove_lora/)
 - [Klein 4B Outpaint LoRA](klein_outpaint_lora/)
 - [Klein Base 4B Spritesheet LoRA](klein_spritesheet_lora/)
+- [FLUX.2 Klein 4B NVFP4](flux2_klein_4b_nvfp4_edit/)
 
 ## Stable Diffusion XL
 

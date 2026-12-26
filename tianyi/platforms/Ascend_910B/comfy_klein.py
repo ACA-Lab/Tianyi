@@ -1,0 +1,141 @@
+"""Run the FLUX.2 Klein image workflows directly through ComfyUI nodes."""
+
+import json
+import shutil
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import numpy as np
+import torch
+from PIL import Image
+
+from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.image_to_image import read_requests
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
+from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+class RandomNoise:
+    def __init__(self, worker, seed):
+        self.worker = worker
+        self.seed = seed
+
+    def generate_noise(self, latent):
+        samples = latent["samples"]
+        torch.manual_seed(self.seed)
+        noise = cpu_noise(self.worker, self.seed, samples.shape, torch.float32)
+        return noise.to(samples.dtype)
+
+
+def configure_nodes(work, config):
+    args = config["server_args"].copy()
+    if "--async-offload" in args:
+        index = args.index("--async-offload")
+        del args[index : index + 2]
+    sys.argv[1:] = [
+        "--disable-api-nodes",
+        "--disable-metadata",
+        "--use-pytorch-cross-attention",
+        *args,
+    ]
+    import comfy.options
+
+    comfy.options.enable_args_parsing()
+    import folder_paths
+    import nodes
+    from comfy_extras import (
+        nodes_custom_sampler,
+        nodes_edit_model,
+        nodes_flux,
+        nodes_post_processing,
+    )
+
+    from tianyi.platforms.Ascend_910B.comfy_quantization import install
+
+    install()
+    folder_paths.set_input_directory(str(work / "input"))
+    folder_paths.set_temp_directory(str(work / "temp"))
+    for folder in (work / "models").iterdir():
+        folder_paths.add_model_folder_path(folder.name, str(folder), is_default=True)
+
+    def lookup(name):
+        for module in (
+            nodes,
+            nodes_custom_sampler,
+            nodes_edit_model,
+            nodes_post_processing,
+            nodes_flux,
+        ):
+            if hasattr(module, name):
+                return getattr(module, name)
+        return nodes.NODE_CLASS_MAPPINGS[name]
+
+    return lookup
+
+
+@torch.inference_mode()
+def render(graph, lookup, models, worker):
+    cache = {}
+
+    def run(key):
+        if key in models:
+            return models[key]
+        if key in cache:
+            return cache[key]
+        node = graph[key]
+        name = node["class_type"]
+        inputs = {
+            field: run(value[0])[value[1]] if isinstance(value, list) else value
+            for field, value in node["inputs"].items()
+        }
+        if name == "GetImageSize":
+            batch, height, width, _ = inputs["image"].shape
+            result = (width, height, batch)
+        elif name == "RandomNoise":
+            result = (RandomNoise(worker, inputs["noise_seed"]),)
+        else:
+            cls = lookup(name)
+            execute = (
+                cls.execute
+                if hasattr(cls, "define_schema")
+                else getattr(cls(), cls.FUNCTION)
+            )
+            result = execute(**inputs)
+        if name in {"UNETLoader", "CLIPLoader", "VAELoader"}:
+            models[key] = result
+        cache[key] = result
+        return result
+
+    output, index = graph["9"]["inputs"]["images"]
+    pixels = run(output)[index][0].cpu().numpy()
+    cache.clear()
+    return Image.fromarray(np.clip(pixels * 255, 0, 255).astype(np.uint8))
+
+
+def main(name, *, image_node, prompt_node, seed_node, copy_input=False):
+    requests = read_requests(__doc__)
+    use_fp32()
+    model = Path(__file__).resolve().parents[2] / "models" / name
+    config = json.loads((model / "config.json").read_text())
+    graph = json.loads((model / "workflow.json").read_text())
+    models = {}
+    with TemporaryDirectory() as directory, start_generator() as worker:
+        work = Path(directory)
+        prepare_workspace(work, config["models"])
+        lookup = configure_nodes(work, config)
+        for request in requests:
+            source = Path(request["image"])
+            if copy_input:
+                filename = source.name
+                shutil.copyfile(source, work / "input" / filename)
+            else:
+                filename = "input.png"
+                with Image.open(source) as image:
+                    image.convert("RGB").save(work / "input" / filename)
+            graph[image_node]["inputs"]["image"] = filename
+            graph[prompt_node]["inputs"]["text"] = request["prompt"]
+            graph[seed_node]["inputs"]["noise_seed"] = request["seed"]
+            output = Path(request["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            render(graph, lookup, models, worker).save(output, compress_level=4)
