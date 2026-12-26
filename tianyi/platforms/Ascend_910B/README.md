@@ -150,3 +150,4 @@
 - [Modern Architecture 32](modern_architecture_32/)
 - [SD Class Pokémon 64](sd_class_pokemon_64/)
 - [SD Class Pokémon 32](sd_class_pokemon_32/)
+- [alkzar90/ddpo-aesthetic-celebahq-256](ddpo_aesthetic_celebahq/)
