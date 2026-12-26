@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def evaluate(benchmark, models, output_name):
+def evaluate(benchmark, models, output_name, *, python_paths=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=models)
     parser.add_argument("--output-dir", type=Path)
@@ -16,6 +16,9 @@ def evaluate(benchmark, models, output_name):
     output = (
         args.output_dir or ROOT / "outputs" / args.model / f"{output_name}-ascend910b"
     )
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if python_paths and args.model in python_paths:
+        env["TIANYI_ASCEND_PYTHONPATH"] = python_paths[args.model]
     subprocess.run(
         [
             "bash",
@@ -30,7 +33,7 @@ def evaluate(benchmark, models, output_name):
             "--output-dir",
             "/outputs",
         ],
-        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
+        env=env,
         check=True,
     )
 
