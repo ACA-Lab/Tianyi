@@ -1,3 +1,8 @@
+FROM python:3.10.20-slim-bookworm AS philox
+RUN apt-get update && apt-get install -y --no-install-recommends g++
+COPY philox.cpp /tmp/philox.cpp
+RUN g++ -std=c++17 -shared -fPIC -O3 -fopenmp -ffp-contract=off /tmp/philox.cpp -o /tmp/philox.so
+
 FROM python:3.10.20-slim-bookworm
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
@@ -42,3 +47,4 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/normalbae contr
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==0.36.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/cpu26 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
 RUN python -m pip install --no-cache-dir lmdb==1.6.2
+COPY --from=philox /tmp/philox.so /opt/philox.so
