@@ -180,6 +180,7 @@
 - [FLUX White Background LoRA](flux_white_background/)
 - [FLUX.1 Turbo Alpha](flux_turbo_alpha/)
 - [FLUX SRPO Rank-128 R&Q LoRA](flux_srpo_rank128_rq/)
+- [Enna Sketch Style](enna_sketch_style/)
 
 ## Stable Diffusion XL
 
