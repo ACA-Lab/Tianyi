@@ -102,3 +102,4 @@
 - [seek.art MEGA](seek_art_mega/)
 - [JWST Deep Space Diffusion](jwst_deep_space_diffusion/)
 - [Tron Legacy Diffusion](tron_legacy_diffusion/)
+- [El Risitas](el_risitas/)
