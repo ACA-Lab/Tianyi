@@ -130,6 +130,7 @@
 - [OctaFuzz](octafuzz/)
 - [TriPhaze C](triphaze_c/)
 - [Dungeons-and-Diffusion](dungeons_and_diffusion/)
+- [Vintedois Diffusion v0.1](vintedois_diffusion_v0_1/)
 
 ## CryptoGAN
 
