@@ -90,3 +90,4 @@
 - [Epic Diffusion v1.1](epic_diffusion_v1_1/)
 - [Kohbanye Pixel Art Style](kohbanye_pixel_art_style/)
 - [DreamShaper 7](dreamshaper_7/)
+- [DreamShaper 8](dreamshaper_8/)
