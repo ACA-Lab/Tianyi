@@ -52,7 +52,7 @@
 
 - [Ceyda Butterfly GAN](ceyda_butterfly_gan/)
 
-## Stable Diffusion 1.x
+## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
 - [Pony Diffusion v2](pony_diffusion_v2/)
@@ -131,6 +131,7 @@
 - [TriPhaze C](triphaze_c/)
 - [Dungeons-and-Diffusion](dungeons_and_diffusion/)
 - [Vintedois Diffusion v0.1](vintedois_diffusion_v0_1/)
+- [Texture Diffusion](texture_diffusion/)
 
 ## CryptoGAN
 
