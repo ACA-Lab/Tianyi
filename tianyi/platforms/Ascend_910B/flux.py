@@ -37,7 +37,7 @@ def load_pipeline(config):
     return pipe.to("npu:0")
 
 
-def main(name):
+def main(name, loader=load_pipeline):
     use_fp32()
     worker = None
 
@@ -59,6 +59,4 @@ def main(name):
         ).images[0]
 
     with ExitStack() as stack:
-        run_cli(
-            load_pipeline, MODELS / name / "config.json", __doc__, generate=generate
-        )
+        run_cli(loader, MODELS / name / "config.json", __doc__, generate=generate)
