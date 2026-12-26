@@ -456,3 +456,14 @@ RUN . /tmp/model-sources.env \
     && tar xzf /tmp/vibe.tgz -C "$root" --strip-components=1 "VIBE-$VIBE_REVISION/vibe" "VIBE-$VIBE_REVISION/LICENSE" \
     && rm /tmp/vibe.tgz /tmp/model-sources.env \
     && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3
+
+ARG QWEN2VL_FLUX_REVISION=57e049024e9924f9295624c7001d32ce18c4db96
+COPY qwen2vl-flux-a100.patch /tmp/qwen2vl-flux-a100.patch
+RUN root=/opt/tianyi/qwen2vl-flux \
+    && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/erwold/qwen2vl-flux/tar.gz/$QWEN2VL_FLUX_REVISION', '/tmp/qwen2vl-flux.tgz')"  \
+    && tar -xzf /tmp/qwen2vl-flux.tgz -C "$root" --strip-components=1 --exclude='*/__pycache__' \
+        --wildcards '*/LICENSE' '*/model.py' '*/flux' '*/qwen2_vl' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen2vl-flux-a100.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" transformers==4.45.0 tokenizers==0.20.3 diffusers==0.30.1 \
+    && rm /tmp/qwen2vl-flux.tgz /tmp/qwen2vl-flux-a100.patch

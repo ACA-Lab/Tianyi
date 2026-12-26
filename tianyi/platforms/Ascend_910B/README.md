@@ -659,5 +659,6 @@
 
 ## Image editing
 
+- [Qwen2VL-Flux](qwen2vl_flux/)
 - [VIBE Image Edit](vibe_image_edit/)
 - [Kandinsky 2.1 image editing](kandinsky_2_1_img2img/)
