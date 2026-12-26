@@ -162,8 +162,12 @@ in `outputs/a100-trig.npz` and evaluate the first 100 prompts with seeds 42–14
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model control_lora_depth_128_sdxl
 ```
 
-Use the [A100 evaluation](../../tianyi/models/control_lora_depth_128_sdxl/README.md#evaluation)
-with the same 100 prompts for comparison.
+On A100, run the [GenEval evaluator](evaluate.py) with the same first 100
+COCO references and seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate --model control_lora_depth_128_sdxl
+```
 
 Xinsir Depth ControlNet uses the same COCO references. C500 estimates depth
 from each reference image before generating the 100 GenEval outputs.
