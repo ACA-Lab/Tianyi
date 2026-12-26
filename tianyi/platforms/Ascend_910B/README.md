@@ -138,6 +138,7 @@
 - [Cool Japan Diffusion 2.1.0 on A100](cool_japan_diffusion_2_1_0/)
 - [Picasso Diffusion 1.1](picasso_diffusion_1_1/)
 - [Dreamlike Anime 1.0](dreamlike_anime_1_0/)
+- [Dreamlike Diffusion 1.0](dreamlike_diffusion_1_0/)
 
 ## CryptoGAN
 
