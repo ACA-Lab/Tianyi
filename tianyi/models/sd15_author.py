@@ -24,7 +24,7 @@ def load_legacy_weights(source, sha256):
     return torch.load(path, map_location="cpu", weights_only=True)
 
 
-def load_pipeline(config, *, scheduler_class):
+def load_pipeline(config, *, scheduler_class, device="cuda:0"):
     vae_source = config["vae"].copy()
     vae_sha256 = vae_source.pop("sha256")
     callback = (
@@ -45,6 +45,7 @@ def load_pipeline(config, *, scheduler_class):
         scheduler_class=scheduler_class,
         upcast_vae=False,
         vae=vae,
+        device="cpu",
     )
     for token, source in config["embeddings"].items():
         source = source.copy()
@@ -56,7 +57,7 @@ def load_pipeline(config, *, scheduler_class):
         else:
             embedding = hf_hub_download(**source)
         pipe.load_textual_inversion(embedding, token=token)
-    return pipe
+    return pipe.to(device)
 
 
 def conditioning(pipe, prompt, negative_prompt, clip_skip, seed):
