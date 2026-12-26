@@ -191,6 +191,7 @@
 - [OpenDalle v1.1](open_dalle_v1_1/)
 - [Proteus RunDiffusion](proteus_rundiffusion/)
 - [Proteus v0.1](proteus_v0_1/)
+- [Proteus v0.2](proteus_v0_2/)
 
 ## CryptoGAN
 
