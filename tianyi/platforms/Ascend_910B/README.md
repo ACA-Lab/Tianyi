@@ -469,3 +469,4 @@
 - [Plushie Kontext LoRA](plushie_kontext_lora/)
 - [Wojak Kontext LoRA](wojak_kontext_lora/)
 - [Kontext HiRes](kontext_hires/)
+- [YouTube Thumbnails Kontext LoRA](youtube_thumbnails_kontext_lora/)
