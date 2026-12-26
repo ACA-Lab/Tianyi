@@ -93,3 +93,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends patch \
     && rm /tmp/diffusers040-hub-cache.patch
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein039 \
         diffusers==0.39.0 peft==0.21.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/klein0370 diffusers==0.37.0
