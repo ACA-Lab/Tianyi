@@ -426,6 +426,7 @@
 - [dx8152 Qwen-Image-Edit-2509-Fusion](qwen_image_edit_2509_fusion/)
 - [Qwen Edit 2509 Light Migration](qwen_light_migration/)
 - [Calcuis Qwen-Image-Edit GGUF](calcuis_qwen_image_edit_gguf/)
+- [Qwen-Image-Edit-2511 SDNQ](qwen_image_edit_2511_sdnq/)
 
 ## Qwen-Image text to image
 

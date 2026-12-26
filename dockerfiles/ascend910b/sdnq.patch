@@ -1,0 +1,47 @@
+--- a/hqqsvd/linear.py
++++ b/hqqsvd/linear.py
+@@ -4,22 +4 @@
+-TORCH_INT_MM = False
+-TRITON_INT_MM = False
+-try:
+-    a = torch.zeros((32, 32), device="cuda", dtype=torch.int8)
+-    b = torch.zeros((32, 32), device="cuda", dtype=torch.int8)
+-    torch._int_mm(a, b)
+-    TORCH_INT_MM = True
+-except:
+-    pass
+-try:
+-    from .triton_mm import scaled_int8_matmul
+-
+-    TRITON_INT_MM = True
+-except:
+-    pass
+-
+-torch._dynamo.config.cache_size_limit = max(
+-    8192, getattr(torch._dynamo.config, "cache_size_limit", 0)
+-)
+-torch._dynamo.config.accumulated_recompile_limit = max(
+-    8192, getattr(torch._dynamo.config, "accumulated_recompile_limit", 0)
+-)
++from tianyi.platforms.Ascend_910B.qwen_image_edit_2511_sdnq.matmul import scaled_int8_matmul
+@@ -135,2 +114,2 @@
+-        self.forward_no_comfy = torch.compile(self._forward, fullgraph=True)
+-        self.forward_comfy = torch.compile(self._forward)
++        self.forward_no_comfy = self._forward
++        self.forward_comfy = self._forward
+@@ -262,4 +241 @@
+-            if TORCH_INT_MM:
+-                output = self.forward_int8(x)
+-            if TRITON_INT_MM:
+-                output = self.forward_int8_triton(x)
++            output = self.forward_int8_triton(x)
+--- a/loader.py
++++ b/loader.py
+@@ -13 +13 @@
+-from hqqsvd.linear import HQQSVDLinear, ComfyLora
++from .hqqsvd.linear import HQQSVDLinear, ComfyLora
+@@ -36 +36 @@
+-            sdnq_linear = HQQSVDLinear(in_features, out_features, svd_rank, n_groups, nbits.item(), int8_matmul, bias, "cuda", dtype=compute_dtype)
++            sdnq_linear = HQQSVDLinear(in_features, out_features, svd_rank, n_groups, nbits.item(), int8_matmul, bias, "cpu", dtype=compute_dtype)
+@@ -38 +37,0 @@
+-            torch.cuda.empty_cache()

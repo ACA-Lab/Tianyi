@@ -183,3 +183,16 @@ RUN cp -a /opt/comfy/gguf_nodes /opt/comfy-qwen/ \
     && cd /opt/comfy-qwen/gguf_nodes \
     && sed -i 's/\r$//' dequant.py && patch -p1 < /tmp/city96.patch \
     && rm /tmp/city96.patch
+COPY ascend910b/sdnq.patch /tmp/
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/kanttouchthis/ComfyUI-SDNQ/tar.gz/911fe65f103870901e41058e1cd5b9bdcb85bf11', '/tmp/sdnq.tar.gz')" \
+    && echo '603cf3dfa69c7f9f2cb8b1b60ebb0e8e96be8f04eb81ddb1ab3ab67b4fc84b7c  /tmp/sdnq.tar.gz' | sha256sum -c - \
+    && mkdir -p /opt/comfy-qwen/sdnq \
+    && tar -xzf /tmp/sdnq.tar.gz --strip-components=1 -C /opt/comfy-qwen/sdnq \
+    && rm /tmp/sdnq.tar.gz \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/kanttouchthis/hqqsvd/tar.gz/3e687d53b22f4c8c81dc26dafc64173e25bea201', '/tmp/hqq.tar.gz')" \
+    && echo '22773656b334f024f5699a9243c498e1023769a08f0dd22bc51ebf38ebdd9da4  /tmp/hqq.tar.gz' | sha256sum -c - \
+    && mkdir -p /opt/comfy-qwen/sdnq \
+    && tar -xzf /tmp/hqq.tar.gz --strip-components=1 -C /opt/comfy-qwen/sdnq --wildcards '*/hqqsvd/*.py' \
+    && rm /tmp/hqq.tar.gz \
+    && patch -d /opt/comfy-qwen/sdnq -p1 < /tmp/sdnq.patch \
+    && rm /tmp/sdnq.patch

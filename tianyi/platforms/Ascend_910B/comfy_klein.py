@@ -108,6 +108,7 @@ def render(graph, lookup, models, worker=None, *, save_node="9"):
             "VAELoader",
             "LoaderGGUF",
             "UnetLoaderGGUF",
+            "SDNQLoader",
             "ClipLoaderGGUF",
             "VaeGGUF",
             "LoraLoaderModelOnly",
