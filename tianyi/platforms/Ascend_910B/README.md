@@ -160,3 +160,4 @@
 - [Volodymyr Butterfly DDPM](volodymyr_butterfly_ddpm/)
 - [SD Aurora 128](sd_aurora_128/)
 - [Shoe Generator](shoe_generator/)
+- [Colage DDPM](ddpm_colage/)
