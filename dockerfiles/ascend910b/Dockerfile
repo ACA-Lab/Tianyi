@@ -366,3 +366,7 @@ RUN . /tmp/model-sources.env \
     && echo 'from . import external' > "$root/k_diffusion/__init__.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" torchdiffeq==0.2.5 \
     && rm /tmp/k-diffusion.tgz /tmp/model-sources.env
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sdxs \
+        transformers==5.8.1 tokenizers==0.22.1 huggingface-hub==1.32.0 peft==0.21.0 \
+        httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 anyio==4.10.0 sniffio==1.3.1 exceptiongroup==1.3.0

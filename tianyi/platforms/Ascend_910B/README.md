@@ -194,6 +194,7 @@
 
 ## SDXS
 
+- [SDXS 1B](sdxs_1b/)
 - [SDXS 512 v0.9](sdxs_512_0_9/)
 
 ## FLUX.1 LoRAs
