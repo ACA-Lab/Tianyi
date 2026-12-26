@@ -462,3 +462,7 @@
 - [Drawatoon v1](drawatoon_v1/)
 - [PixArt-LCM-XL/2 1024 MS on A100](pixart_lcm_xl_2_1024_ms/)
 - [PixArt-Sigma XL/2 1024 MS](pixart_sigma_xl_2_1024_ms/)
+
+## FLUX.1 Kontext
+
+- [Glass Prism Kontext LoRA](glass_prism_kontext_lora/)
