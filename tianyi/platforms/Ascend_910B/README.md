@@ -320,6 +320,7 @@
 - [FFusion XL DreamShaper LoRA](ffusion_xl_dreamshaper_lora/)
 - [Illustrious EyeSize Slider](illustrious_eye_size/)
 - [Tempest v0.1](tempest_v0_1/)
+- [Hotshot SDXL-512](hotshot_sdxl_512/)
 - [Waifu Diffusion XL Aesthetic 0.9](waifu_diffusion_xl/)
 - [Illustrious XL v1.0](illustrious_xl_v1_0/)
 - [NitroSD-Realism](nitrofusion_realism/)
