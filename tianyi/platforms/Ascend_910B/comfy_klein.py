@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from tianyi.models.comfy_video import prepare_workspace
+from tianyi.models.comfy_video import prepare_workspace, text_requests
 from tianyi.models.image_to_image import read_requests
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
@@ -154,7 +154,7 @@ def render(graph, lookup, models, worker=None, *, save_node="9", handlers=None):
 def main(
     name,
     *,
-    image_node,
+    image_node=(),
     prompt_node,
     seed_node,
     save_node="9",
@@ -162,9 +162,12 @@ def main(
     setup=None,
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
-    requests = read_requests(
-        __doc__, image_count=len(nodes) if len(nodes) > 1 else None
-    )
+    if nodes:
+        requests = read_requests(
+            __doc__, image_count=len(nodes) if len(nodes) > 1 else None
+        )
+    else:
+        requests = text_requests(__doc__)
     use_fp32()
     model = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((model / "config.json").read_text())
@@ -176,7 +179,7 @@ def main(
         lookup = configure_nodes(work, config)
         handlers = setup(work, config, graph) if setup else None
         for request in requests:
-            images = [request["image"]] if len(nodes) == 1 else request["image"]
+            images = [request["image"]] if len(nodes) == 1 else request.get("image", ())
             for key, path in zip(nodes, images, strict=True):
                 source = Path(path)
                 filename = f"input-{key}"
