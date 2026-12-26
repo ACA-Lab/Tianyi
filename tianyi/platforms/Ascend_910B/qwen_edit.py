@@ -142,6 +142,7 @@ def main(
     eager_rms=False,
     base=EDIT_2509,
     adapter_name=None,
+    image_count=None,
 ):
     use_fp32()
     config_path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
@@ -176,8 +177,8 @@ def main(
 
     with real_rope():
         if staged:
-            requests = read_requests(__doc__)
+            requests = read_requests(__doc__, image_count=image_count)
             config = json.loads(config_path.read_text())
             load_pipeline(config).edit_batch(requests, edit, config["sampling"])
         else:
-            run_cli(load_pipeline, edit, config_path, __doc__)
+            run_cli(load_pipeline, edit, config_path, __doc__, image_count=image_count)

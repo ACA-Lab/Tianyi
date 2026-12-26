@@ -414,3 +414,4 @@
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
 - [Qwen Image Edit 2511 Lightning 4-step BF16](qwen_edit_2511_lightning_4step/)
+- [Qwen Edit 2509 Multi-Angle Lighting](qwen_multi_angle_lighting/)
