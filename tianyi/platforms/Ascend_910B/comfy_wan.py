@@ -1,4 +1,4 @@
-"""Run Wan GGUF workflows with the UniPC recurrence on CPU."""
+"""Run Wan GGUF workflows with UniPC on Ascend."""
 
 import json
 import sys
@@ -27,18 +27,48 @@ def cpu_solver(sample):
     return solve
 
 
+class UniPCTorch:
+    """Evaluate the small scalar expm1 on CPU to avoid cancellation on NPU."""
+
+    def __getattr__(self, name):
+        return getattr(torch, name)
+
+    @staticmethod
+    def expm1(value):
+        return torch.expm1(value.cpu()).to(value.device)
+
+
+def unpack_weights(state):
+    from gguf_nodes.dequant import dequantize_tensor, is_quantized
+
+    for key, weight in state.items():
+        if is_quantized(weight):
+            state[key] = dequantize_tensor(weight).as_subclass(torch.Tensor)
+    return state
+
+
+def load_text_encoder(node):
+    import nodes
+    from gguf_nodes.nodes import CLIPLoaderGGUF
+
+    if node["class_type"] == "CLIPLoader":
+        return nodes.CLIPLoader().load_clip(**node["inputs"])
+
+    class TextEncoder(CLIPLoaderGGUF):
+        def load_data(self, ckpt_paths):
+            return [unpack_weights(state) for state in super().load_data(ckpt_paths)]
+
+    return TextEncoder().load_clip(**node["inputs"])
+
+
 def load_transformer(inputs):
     from gguf_nodes import nodes
-    from gguf_nodes.dequant import dequantize_tensor, is_quantized
 
     load = nodes.gguf_sd_loader
 
     def unpack(*args, **kwargs):
         state, extra = load(*args, **kwargs)
-        for key, weight in state.items():
-            if is_quantized(weight):
-                state[key] = dequantize_tensor(weight).as_subclass(torch.Tensor)
-        return state, extra
+        return unpack_weights(state), extra
 
     with patch.object(nodes, "gguf_sd_loader", unpack):
         return nodes.UnetLoaderGGUF().load_unet(**inputs)
@@ -56,6 +86,7 @@ def generate(
     shift,
     sampler,
     output,
+    npu_solver=False,
 ):
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
@@ -85,10 +116,15 @@ def generate(
             else getattr(nodes, kind)
         )
 
+    solver = (
+        patch.object(uni_pc, "torch", UniPCTorch())
+        if npu_solver
+        else patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc))
+    )
     with (
         TemporaryDirectory() as directory,
         patch.object(mm, "supports_fp64", return_value=False),
-        patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc)),
+        solver,
     ):
         work = Path(directory)
         prepare_workspace(work, config["models"])
@@ -97,7 +133,7 @@ def generate(
             folder_paths.add_model_folder_path(
                 folder.name, str(folder), is_default=True
             )
-        clip = nodes.CLIPLoader().load_clip(**graph["2"]["inputs"])
+        clip = load_text_encoder(graph["2"])
         model = load_transformer(graph["1"]["inputs"])
         if graph["3"]["class_type"] == "WanPrefixedVAELoader":
             from tianyi.models.calcuis_wan21_t2v_q4_k_m.custom_nodes.wan_vae import (
@@ -177,7 +213,7 @@ def image_to_video(name):
     )
 
 
-def text_to_video(name):
+def text_to_video(name, *, npu_solver=False):
     generate(
         name,
         read_requests("Generate a video from a prompt with Wan2.1."),
@@ -185,5 +221,6 @@ def text_to_video(name):
         negative="5",
         shift="7",
         sampler="8",
+        npu_solver=npu_solver,
         output="11",
     )

@@ -559,6 +559,7 @@
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
 - [Wan2.1 FLF2V 720p Q3_K_S](wan21_flf2v_q3_k_s/)
+- [Wan2.1 T2V 1.3B Q4_0](wan21_t2v_1_3b_q4_0/)
 - [Calcuis Wan2.1 T2V 14B Q4_K_M](calcuis_wan21_t2v_q4_k_m/)
 - [Wan2.1 T2V 14B Q3_K_M](wan21_t2v_14b_q3_k_m/)
 

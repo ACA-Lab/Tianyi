@@ -51,6 +51,7 @@ def evaluate(*, image_conditioned=False):
             for node in graph.values()
             if node["class_type"]
             in {
+                "EmptyHunyuanLatentVideo",
                 "WanImageToVideo",
                 "WanFunInpaintToVideo",
                 "LTXVImgToVideo",
