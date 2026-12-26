@@ -52,3 +52,6 @@ COPY --from=philox /tmp/philox.so /opt/philox.so
 # The original SD 1.4 checkpoint stores a Lightning ModelCheckpoint callback.
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/lightning19 \
         pytorch-lightning==1.9.5 lightning-utilities==0.15.2 torchmetrics==0.6.0 setuptools==79.0.1
+
+# Match the A100 OpenCV encoder used to verify the portrait crops.
+RUN python -m pip install --no-cache-dir --no-deps opencv-python-headless==4.10.0.84
