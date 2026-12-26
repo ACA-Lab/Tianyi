@@ -16,8 +16,6 @@ from tianyi.models.text_to_image import run_cli
 
 
 def load_pipeline(config, device="cuda:0"):
-    checkpoint = hf_hub_download(**config["checkpoint"])
-    original_config = hf_hub_download(**config["original_config"])
     clip = snapshot_download(
         **config["clip"],
         allow_patterns=[
@@ -28,7 +26,13 @@ def load_pipeline(config, device="cuda:0"):
             "tokenizer_config.json",
         ],
     )
-    tokenizer = CLIPTokenizer.from_pretrained(clip, local_files_only=True)
+    return load_checkpoint(config, clip, clip, device)
+
+
+def load_checkpoint(config, encoder, tokens, device, *, cache_yaml=False):
+    checkpoint = hf_hub_download(**config["checkpoint"])
+    original_config = hf_hub_download(**config["original_config"])
+    tokenizer = CLIPTokenizer.from_pretrained(tokens, local_files_only=True)
     # The training checkpoint contains NumPy scalar metadata alongside the weights.
     scalar_types = [
         np.core.multiarray.scalar,
@@ -41,7 +45,7 @@ def load_pipeline(config, device="cuda:0"):
         text_encoder = create_diffusers_clip_model_from_ldm(
             CLIPTextModel,
             state,
-            config=clip,
+            config=encoder,
             torch_dtype=torch.float16,
             local_files_only=True,
         )
@@ -49,6 +53,7 @@ def load_pipeline(config, device="cuda:0"):
         pipe = StableDiffusionPipeline.from_single_file(
             checkpoint,
             original_config=original_config,
+            cache_dir=Path(original_config).parent if cache_yaml else None,
             text_encoder=text_encoder,
             tokenizer=tokenizer,
             torch_dtype=torch.float16,
