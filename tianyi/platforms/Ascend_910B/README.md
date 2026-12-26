@@ -58,6 +58,7 @@
 ## Stable Diffusion 1.x and 2.x
 
 - [Pony Diffusion](pony_diffusion/)
+- [TrinArt Characters](trinart_cuda_successor/)
 - [Arcane Diffusion](arcane_diffusion/)
 - [Monetico](monetico/)
 - [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
