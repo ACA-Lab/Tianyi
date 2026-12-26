@@ -151,6 +151,7 @@
 - [Anything-Preservation](anything_preservation/)
 - [Ekmix Diffusion](ekmix_diffusion/)
 - [AniReal](anireal/)
+- [2.5D Toonimies](toonimies_2_5d/)
 
 ## CryptoGAN
 
