@@ -13,3 +13,4 @@
 
 - [boredapeyachtclub](huggingnft_boredapeyachtclub/)
 - [cryptoadz-by-gremplin](huggingnft_cryptoadz/)
+- [cryptopunks](huggingnft_cryptopunks/)
