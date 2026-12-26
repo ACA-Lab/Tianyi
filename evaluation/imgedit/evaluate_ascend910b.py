@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "sd15_brightness_controlnet",
     "eimis_anime_diffusion_img2img",
     "lcm_lora_sd15",
     "controlnet_sd15_tile",
