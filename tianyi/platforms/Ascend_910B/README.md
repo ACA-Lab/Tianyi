@@ -377,7 +377,7 @@
 - [AnimeBackgroundGAN Miyazaki](anime_background_gan_miyazaki/)
 - [AnimeBackgroundGAN Shinkai](anime_background_gan_shinkai/)
 
-## SD 1.5 image editing
+## Stable Diffusion image editing
 
 - [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
 - [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
@@ -389,6 +389,7 @@
 - [EimisAnimeDiffusion 1.0v image-to-image](eimis_anime_diffusion_img2img/)
 - [SD 1.5 Brightness ControlNet](sd15_brightness_controlnet/)
 - [Room Segmentation ControlNet](controlnet_seg_room/)
+- [Stable Diffusion 2 inpainting](sd2_inpainting/)
 
 ## InstructPix2Pix
 

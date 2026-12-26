@@ -1,4 +1,4 @@
-"""Share one Philox stream between the VAE and the SD 1.5 editing pipeline."""
+"""Share one Philox stream between the VAE and the Stable Diffusion editing pipeline."""
 
 from contextlib import ExitStack, contextmanager
 from functools import partial
