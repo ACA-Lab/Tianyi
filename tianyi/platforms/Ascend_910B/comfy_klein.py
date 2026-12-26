@@ -125,8 +125,11 @@ def render(graph, lookup, models, worker=None, *, save_node="9"):
     return Image.fromarray(np.clip(pixels * 255, 0, 255).astype(np.uint8))
 
 
-def main(name, *, image_node, prompt_node, seed_node, copy_input=False):
-    requests = read_requests(__doc__)
+def main(name, *, image_node, prompt_node, seed_node, save_node="9", copy_input=False):
+    nodes = (image_node,) if isinstance(image_node, str) else image_node
+    requests = read_requests(
+        __doc__, image_count=len(nodes) if len(nodes) > 1 else None
+    )
     use_fp32()
     model = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((model / "config.json").read_text())
@@ -137,17 +140,22 @@ def main(name, *, image_node, prompt_node, seed_node, copy_input=False):
         prepare_workspace(work, config["models"])
         lookup = configure_nodes(work, config)
         for request in requests:
-            source = Path(request["image"])
-            if copy_input:
-                filename = source.name
-                shutil.copyfile(source, work / "input" / filename)
-            else:
-                filename = "input.png"
-                with Image.open(source) as image:
-                    image.convert("RGB").save(work / "input" / filename)
-            graph[image_node]["inputs"]["image"] = filename
+            images = [request["image"]] if len(nodes) == 1 else request["image"]
+            for key, path in zip(nodes, images, strict=True):
+                source = Path(path)
+                filename = f"input-{key}"
+                if copy_input:
+                    filename += source.suffix
+                    shutil.copyfile(source, work / "input" / filename)
+                else:
+                    filename += ".png"
+                    with Image.open(source) as image:
+                        image.convert("RGB").save(work / "input" / filename)
+                graph[key]["inputs"]["image"] = filename
             graph[prompt_node]["inputs"]["text"] = request["prompt"]
             graph[seed_node]["inputs"]["noise_seed"] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            render(graph, lookup, models, worker).save(output, compress_level=4)
+            render(graph, lookup, models, worker, save_node=save_node).save(
+                output, compress_level=4
+            )
