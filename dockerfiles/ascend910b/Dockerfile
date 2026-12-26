@@ -355,3 +355,14 @@ RUN . /tmp/model-sources.env \
         "genforce-$GENFORCE_COMMIT/LICENSE" \
     && touch "$root/models/__init__.py" \
     && rm /tmp/genforce.tgz /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/k-diffusion && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/crowsonkb/k-diffusion/tar.gz/$DIFFREE_K_DIFFUSION_REVISION', '/tmp/k-diffusion.tgz')" \
+    && tar xzf /tmp/k-diffusion.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/k_diffusion/external.py' '*/k_diffusion/sampling.py' '*/k_diffusion/utils.py' \
+    && tar xOzf /tmp/k-diffusion.tgz "k-diffusion-$DIFFREE_K_DIFFUSION_REVISION/LICENSE" > "$root/k_diffusion/LICENSE" \
+    && echo 'from . import external' > "$root/k_diffusion/__init__.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" torchdiffeq==0.2.5 \
+    && rm /tmp/k-diffusion.tgz /tmp/model-sources.env

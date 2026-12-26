@@ -90,9 +90,11 @@ def generate(
     return pipe.image_processor.postprocess(image, output_type="pil")[0]
 
 
-def main():
+def main(*, device="cuda:0"):
     def load(config):
-        pipe = load_pipeline(config, scheduler_class=LMSDiscreteScheduler)
+        pipe = load_pipeline(
+            config, device=device, scheduler_class=LMSDiscreteScheduler
+        )
         # The last VAE residual block can overflow in FP16 at 1024 × 1024.
         pipe.vae.float()
         return pipe

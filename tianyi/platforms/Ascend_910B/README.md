@@ -186,6 +186,7 @@
 - [Manojb Stable Diffusion 2.1 Base](manojb_sd21_base/)
 - [MagicalMix v2](magical_mix_v2/)
 - [Yayoi Mix v2.8 beta](yayoi_mix/)
+- [X-mix V2.0](x_mix_v2/)
 - [FuzzyHazel](fuzzyhazel/)
 - [AB4.5](ab4_5/)
 - [Apple SD 1.4](apple_sd14_cuda/)
