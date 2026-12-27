@@ -1230,3 +1230,13 @@ RUN root=/opt/tianyi/hiar && source="HiAR-$HIAR_REVISION" && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 < /tmp/hiar.patch \
     && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
     && rm /tmp/wan-causal.patch /tmp/hiar.tgz /tmp/hiar.patch
+
+ARG MAR_REVISION=a89a6d383f64d686dd08f5438a706ef48fe44540
+COPY ascend910b/mar.patch /tmp/mar.patch
+RUN root=/opt/tianyi/mar/mar_source && mkdir -p "$root" \
+    && hf download jadechoghari/mar --revision "$MAR_REVISION" --local-dir "$root" --include \
+        __init__.py mar.py vae.py diffusion.py diffusion_utils.py respace.py diffloss.py gaussian_diffusion.py \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/mar.patch \
+    && sed -i 's/\.cuda()/.to("npu:0")/g' "$root"/*.py \
+    && ln -s /opt/vbench/timm /opt/tianyi/mar/timm \
+    && rm -rf "$root/.cache" /tmp/mar.patch

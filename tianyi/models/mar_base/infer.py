@@ -12,30 +12,31 @@ from safetensors.torch import load_file
 from tianyi.models.imagenet_sampling import main
 
 
-def load_model():
+def load_model(*, root=None, device="cuda"):
     torch.set_num_threads(4)
-    root = Path(mar_source.__file__).parent
+    if root is None:
+        root = Path(mar_source.__file__).parent
     model = mar_base(
         buffer_size=64, diffloss_d=6, diffloss_w=1024, num_sampling_steps="100"
-    ).cuda()
+    ).to(device)
     model.load_state_dict(load_file(root / "mar-base.safetensors"))
     vae = AutoencoderKL(
         embed_dim=16, ch_mult=(1, 1, 2, 2, 4), ckpt_path=str(root / "kl16.safetensors")
     )
-    return model.eval(), vae.cuda().eval()
+    return model.eval(), vae.to(device).eval()
 
 
 @torch.inference_mode()
-def generate(model, vae, *, label, seed):
+def generate(model, vae, *, label, seed, device="cuda"):
     torch.manual_seed(seed)
     np.random.seed(seed)
-    with torch.autocast("cuda", dtype=torch.float16):
+    with torch.autocast(torch.device(device).type, dtype=torch.float16):
         tokens = model.sample_tokens(
             bsz=1,
             num_iter=64,
             cfg=4,
             cfg_schedule="constant",
-            labels=torch.tensor([label], device="cuda"),
+            labels=torch.tensor([label], device=device),
             temperature=1.0,
             progress=False,
         )

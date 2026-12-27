@@ -474,6 +474,7 @@
 ## Class-conditional image generation
 
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
+- [MAR-Base](mar_base/)
 
 ## R3GAN
 
