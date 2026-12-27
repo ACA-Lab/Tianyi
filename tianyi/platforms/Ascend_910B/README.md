@@ -6,6 +6,10 @@
 
 - [LAMP Qwen2.5-VL](lamp_qwen25_vl/)
 
+## Brick structures
+
+- [BrickGPT](brickgpt/)
+
 ## CAD scripting
 
 - [BlenderLLM](blenderllm/)

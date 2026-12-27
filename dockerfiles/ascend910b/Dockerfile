@@ -809,3 +809,13 @@ RUN curl -fsSL --retry 3 https://download.blender.org/release/Blender4.0/blender
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lamp \
     transformers==4.56.2 tokenizers==0.22.1
+
+ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
+COPY brickgpt-inference.patch /tmp/brickgpt-inference.patch
+RUN root=/opt/tianyi/brickgpt \
+    && source="BrickGPT-$BRICKGPT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AvaLovelace1/BrickGPT/tar.gz/$BRICKGPT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/brickgpt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
+    && rm /tmp/brickgpt-inference.patch

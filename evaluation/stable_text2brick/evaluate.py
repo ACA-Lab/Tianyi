@@ -27,7 +27,7 @@ def test_captions():
         yield row["structure_id"], row["captions"][caption_index]
 
 
-def main():
+def main(*, load_model=load_model, generate=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/stable_text2brick")
