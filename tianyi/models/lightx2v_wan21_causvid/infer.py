@@ -46,14 +46,14 @@ def generate(checkpoint, negative_prompt, request):
     WanCausalRunner(options).run_pipeline()
 
 
-def main():
+def main(generate_fn=generate):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
     context = get_context("spawn")
     for request in requests:
         worker = context.Process(
-            target=generate, args=(checkpoint, config["negative_prompt"], request)
+            target=generate_fn, args=(checkpoint, config["negative_prompt"], request)
         )
         worker.start()
         worker.join()

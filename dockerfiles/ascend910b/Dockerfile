@@ -2084,3 +2084,15 @@ COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
 RUN root=/opt/tianyi/stable-fast-3d \
     && python -m pip install --no-cache-dir --no-deps --target "$root" open-clip-torch==2.24.0 \
     && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/"
+
+COPY video-sources.env lightx2v-causal-optional-imports.patch ascend910b/lightx2v-causal.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/lightx-causal && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_CAUSAL_REVISION" -o /tmp/lightx.tgz \
+    && echo '7ccdcc3ae8b653a8a9df559722fc48d9cc3d3a3f2920abe914ffc85ad48d58ec  /tmp/lightx.tgz' | sha256sum -c - \
+    && tar xzf /tmp/lightx.tgz -C "$root" --strip-components=1 "LightX2V-$LIGHTX_CAUSAL_REVISION/lightx2v" "LightX2V-$LIGHTX_CAUSAL_REVISION/README.md" \
+    && cd "$root" && patch --fuzz=0 -p1 < /tmp/lightx2v-causal-optional-imports.patch \
+    && find lightx2v -name '*.py' -exec sed -i '/^import torch\.cuda\.amp as amp$/d; s/torch\.cuda/torch.npu/g; s/\.cuda(/.npu(/g; s/"cuda/"npu/g; s/\x27cuda/\x27npu/g; s/\.is_cuda/.is_npu/g' {} + \
+    && patch --fuzz=0 -p1 < /tmp/lightx2v-causal.patch \
+    && ln -s /opt/tianyi/lightx-distill/loguru /opt/tianyi/lightx-distill/prometheus_client \
+        /opt/tianyi/lightx-distill/zmq /opt/tianyi/lightx-distill/pyzmq.libs "$root/" \
+    && rm /tmp/lightx.tgz /tmp/video-sources.env /tmp/lightx2v-causal-optional-imports.patch /tmp/lightx2v-causal.patch

@@ -1,0 +1,194 @@
+--- a/lightx2v/attentions/__init__.py
++++ b/lightx2v/attentions/__init__.py
+@@ -2,5 +2,4 @@
+ from lightx2v.attentions.common.flash_attn2 import flash_attn2
+ from lightx2v.attentions.common.flash_attn3 import flash_attn3
+-from lightx2v.attentions.common.sage_attn2 import sage_attn2
+
+
+@@ -13,4 +12,5 @@
+         return flash_attn3(*args, **kwargs)
+     elif attention_type == "sage_attn2":
++        from lightx2v.attentions.common.sage_attn2 import sage_attn2
+         return sage_attn2(*args, **kwargs)
+     else:
+--- a/lightx2v/attentions/distributed/ring/attn.py
++++ b/lightx2v/attentions/distributed/ring/attn.py
+@@ -5,6 +5,4 @@
+ # from lightx2v.attentions import attention
+ from lightx2v.attentions.distributed.comm.ring_comm import RingComm
+-import flash_attn
+-from flash_attn.flash_attn_interface import _flash_attn_forward
+ from typing import Optional, Tuple
+
+@@ -62,4 +60,7 @@
+     if softmax_scale is None:
+         softmax_scale = q.shape[-1] ** (-0.5)
++    import flash_attn
++    from flash_attn.flash_attn_interface import _flash_attn_forward
++
+     if flash_attn.__version__ < "2.6.3":
+         block_out, _, _, _, _, block_lse, _, _ = _flash_attn_forward(
+--- a/lightx2v/common/ops/norm/rms_norm_weight.py
++++ b/lightx2v/common/ops/norm/rms_norm_weight.py
+@@ -58,8 +58,5 @@
+
+     def apply(self, input_tensor):
+-        import sgl_kernel
+-        input_tensor = input_tensor.contiguous()
+-        orig_shape = input_tensor.shape
+-        input_tensor = input_tensor.view(-1, orig_shape[-1])
+-        input_tensor = sgl_kernel.rmsnorm(input_tensor, self.weight, self.eps).view(orig_shape)
+-        return input_tensor
++        x = input_tensor.float()
++        scale = torch.rsqrt(x.square().mean(-1, keepdim=True) + self.eps)
++        return (x * scale * self.weight.float()).to(input_tensor.dtype)
+--- a/lightx2v/models/networks/wan/infer/causal/transformer_infer.py
++++ b/lightx2v/models/networks/wan/infer/causal/transformer_infer.py
+@@ -50,17 +50,23 @@
+         return self.infer_func(weights, grid_sizes, embed, x, embed0, seq_lens, freqs, context, kv_start, kv_end)
+
++    @staticmethod
++    def release_block(block):
++        for module, name, tensor in vars(block).pop("_host_weights", ()):
++            setattr(module, name, tensor)
++
+     def _infer_with_offload(self, weights, grid_sizes, embed, x, embed0, seq_lens, freqs, context, kv_start, kv_end):
+-        for block_idx in range(self.blocks_num):
+-            if block_idx == 0:
+-                self.weights_stream_mgr.active_weights[0] = weights.blocks_weights[0]
+-                self.weights_stream_mgr.active_weights[0].to_cuda()
+-
+-            with torch.npu.stream(self.weights_stream_mgr.compute_stream):
+-                x = self.infer_block(self.weights_stream_mgr.active_weights[0], grid_sizes, embed, x, embed0, seq_lens, freqs, context, block_idx, kv_start, kv_end)
+-
+-            if block_idx < self.blocks_num - 1:
+-                self.weights_stream_mgr.prefetch_weights(block_idx + 1, weights.blocks_weights)
+-            self.weights_stream_mgr.swap_weights()
+-
++        for index, block in enumerate(weights.blocks_weights):
++            if not hasattr(block, "_host_weights"):
++                # Restore the original CPU tensors without another device-to-host copy.
++                block._host_weights = [
++                    (module, name, tensor)
++                    for module in (block, *block.weight_list)
++                    for name, tensor in vars(module).items()
++                    if isinstance(tensor, torch.Tensor)
++                ]
++                block.to_cuda()
++            x = self.infer_block(block, grid_sizes, embed, x, embed0, seq_lens, freqs, context, index, kv_start, kv_end)
++            if index >= 32:
++                self.release_block(block)
+         return x
+
+--- a/lightx2v/models/networks/wan/infer/pre_infer.py
++++ b/lightx2v/models/networks/wan/infer/pre_infer.py
+@@ -17,5 +17,5 @@
+             ],
+             dim=1,
+-        ).npu()
++        )
+         self.freq_dim = config["freq_dim"]
+         self.dim = config["dim"]
+--- a/lightx2v/models/networks/wan/infer/utils.py
++++ b/lightx2v/models/networks/wan/infer/utils.py
+@@ -16,5 +16,5 @@
+     ).reshape(seq_len, 1, -1)
+
+-    return freqs_i
++    return torch.view_as_real(freqs_i).float().to("npu")
+
+
+@@ -32,5 +32,5 @@
+     ).reshape(seq_len, 1, -1)
+
+-    return freqs_i
++    return torch.view_as_real(freqs_i).float().to("npu")
+
+
+@@ -68,7 +68,7 @@
+     seq_len = freqs_i.size(0)
+
+-    x_i = torch.view_as_complex(x[:seq_len].to(torch.float64).reshape(seq_len, n, -1, 2))
+-    # Apply rotary embedding
+-    x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++    real, imag = x[:seq_len].float().reshape(seq_len, n, -1, 2).unbind(-1)
++    cos, sin = freqs_i.unbind(-1)
++    x_i = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(2)
+     x_i = torch.cat([x_i, x[seq_len:]]).to(torch.bfloat16)
+     return x_i
+@@ -89,8 +89,9 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+     # calculation
+     sinusoid = torch.outer(position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1).to(torch.bfloat16)
+-    return x
++    return x.to(device)
+--- a/lightx2v/models/runners/wan/wan_causal_runner.py
++++ b/lightx2v/models/runners/wan/wan_causal_runner.py
+@@ -138,3 +138,9 @@
+                 start_block_idx += 1
+
++        transformer = self.model.transformer_infer
++        for block in self.model.transformer_weights.blocks_weights:
++            transformer.release_block(block)
++        transformer.kv_cache = None
++        transformer.crossattn_cache = None
++        torch.npu.empty_cache()
+         return output_latents, self.model.scheduler.generator
+--- a/lightx2v/models/schedulers/wan/causal/scheduler.py
++++ b/lightx2v/models/schedulers/wan/causal/scheduler.py
+@@ -4,4 +4,5 @@
+ from typing import List, Optional, Tuple, Union
+ from lightx2v.models.schedulers.wan.scheduler import WanScheduler
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+
+
+@@ -11,7 +12,10 @@
+         self.denoising_step_list = config.denoising_step_list
+
++    def prepare_latents(self, target_shape, dtype=torch.float32):
++        self.latents = self.noise(target_shape, device=self.device, dtype=dtype)
++
+     def prepare(self, image_encoder_output):
+-        self.generator = torch.Generator(device=self.device)
+-        self.generator.manual_seed(self.config.seed)
++        self.noise = PhiloxNoise(self.config.seed)
++        self.generator = self.noise.generator
+
+         self.prepare_latents(self.config.target_shape, dtype=torch.float32)
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -164,5 +164,5 @@
+
+         rks.append(1.0)
+-        rks = torch.tensor(rks, device=device)
++        rks = torch.tensor(rks, device="cpu")
+
+         R = []
+@@ -184,5 +184,5 @@
+
+         R = torch.stack(R)
+-        b = torch.tensor(b, device=device)
++        b = torch.tensor(b, device="cpu")
+
+         if len(D1s) > 0:
+@@ -263,5 +263,5 @@
+
+         rks.append(1.0)
+-        rks = torch.tensor(rks, device=device)
++        rks = torch.tensor(rks, device="cpu")
+
+         R = []
+@@ -283,5 +283,5 @@
+
+         R = torch.stack(R)
+-        b = torch.tensor(b, device=device)
++        b = torch.tensor(b, device="cpu")
+
+         if len(D1s) > 0:
