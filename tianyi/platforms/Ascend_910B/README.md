@@ -639,6 +639,7 @@
 - [Drbaph LTX-2.3 FP8](drbaph_ltx23_fp8/)
 - [LTX-2 LoRA TEAR](ltx2_lora_tear/)
 - [LTX-2 Squish](ltx2_squish/)
+- [LTX-2.3 Cinemagraph LoRA](ltx23_cinemagraph_lora/)
 
 ## Wan2.1-Fun
 

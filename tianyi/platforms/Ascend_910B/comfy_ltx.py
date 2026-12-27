@@ -142,6 +142,8 @@ def main(
     prompt_key="text",
     seed_nodes=("12",),
     save_node="21",
+    handlers=None,
+    encode=None,
 ):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
@@ -160,7 +162,9 @@ def main(
             prompt = config.get("prompt_prefix", "") + format_prompt(request["prompt"])
             graph[prompt_node]["inputs"][prompt_key] = prompt
             for node in seed_nodes:
-                graph[node]["inputs"]["noise_seed"] = request["seed"]
+                graph[node]["inputs"]["noise_seed"] = request["seed"] + config.get(
+                    "seed_offsets", {}
+                ).get(node, 0)
             if image_node:
                 source = Path(request["image"])
                 path = work / "input" / f"input-{index:03d}.png"
@@ -176,20 +180,24 @@ def main(
                 lookup,
                 models,
                 save_node=save_node,
-                output_field="video",
+                output_field="images" if encode else "video",
                 handlers={
                     "ResizeImageMaskNode": resize_image,
                     "ComfyMathExpression": math_expression,
                     "LTXRestorationGPUDecode": restoration_decode,
+                    **(handlers or {}),
                 },
             )
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            video.save_to(
-                str(output),
-                format=Types.VideoContainer("mp4"),
-                codec=Types.VideoCodec("auto"),
-                metadata=None,
-                crf=None,
-            )
+            if encode:
+                encode(video, output, graph[save_node]["inputs"]["frame_rate"])
+            else:
+                video.save_to(
+                    str(output),
+                    format=Types.VideoContainer("mp4"),
+                    codec=Types.VideoCodec("auto"),
+                    metadata=None,
+                    crf=None,
+                )
             torch.npu.synchronize()
