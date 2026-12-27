@@ -361,6 +361,7 @@
 - [FLUX Dev2Pro Single](flux_dev2pro_single/)
 - [FLUX.1 Krea Dev](flux_1_krea_dev/)
 - [FLUX Krea BLAZE](flux_krea_blaze/)
+- [FHDR FLUX](fhdr_flux/)
 - [FLUX.1 Schnell](flux_1_schnell/)
 - [FLUX.1 Lite 8B Alpha](flux_lite_8b_alpha/)
 
