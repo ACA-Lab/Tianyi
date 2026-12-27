@@ -10,7 +10,7 @@ from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 from tianyi.models.text_to_image import download_component, run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = config["checkpoint"]
     tokens = download_component(
         checkpoint,
@@ -44,7 +44,7 @@ def load_pipeline(config):
     vae.load_state_dict(weights)
     vae.float()
     vae.register_to_config(force_upcast=False)
-    return load_sd_pipeline(config, tokenizer=tokenizer, vae=vae)
+    return load_sd_pipeline(config, device=device, tokenizer=tokenizer, vae=vae)
 
 
 if __name__ == "__main__":
