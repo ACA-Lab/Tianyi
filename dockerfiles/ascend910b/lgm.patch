@@ -1,0 +1,100 @@
+--- a/core/gs.py
++++ b/core/gs.py
+@@ -5,12 +5,6 @@
+ import torch.nn.functional as F
+
+-from diff_gaussian_rasterization import (
+-    GaussianRasterizationSettings,
+-    GaussianRasterizer,
+-)
+-
+ from core.options import Options
+
+-import kiui
+
+ class GaussianRenderer:
+@@ -18,5 +12,5 @@
+
+         self.opt = opt
+-        self.bg_color = torch.tensor([1, 1, 1], dtype=torch.float32, device="cuda")
++        self.bg_color = torch.tensor([1, 1, 1], dtype=torch.float32, device="cpu")
+
+         # intrinsics
+@@ -123,5 +117,5 @@
+         # invert activation to make it compatible with the original ply format
+         if compatible:
+-            opacity = kiui.op.inverse_sigmoid(opacity)
++            opacity = torch.logit(opacity, eps=1e-6)
+             scales = torch.log(scales + 1e-8)
+             shs = (shs - 0.5) / 0.28209479177387814
+--- a/core/utils.py
++++ b/core/utils.py
+@@ -5,6 +5,6 @@
+ import torch.nn.functional as F
+
+-import roma
+-from kiui.op import safe_normalize
++def safe_normalize(x):
++    return x / (x * x).sum(dim=-1, keepdim=True).clamp_min(1e-20).sqrt()
+
+ def get_rays(pose, h, w, fovy, opengl=True):
+--- a/core/options.py
++++ b/core/options.py
+@@ -1,3 +1,2 @@
+-import tyro
+ from dataclasses import dataclass
+ from typing import Tuple, Literal, Dict, Optional
+@@ -118,3 +117,2 @@
+ )
+
+-AllConfigs = tyro.extras.subcommand_type_from_defaults(config_defaults, config_doc)
+--- a/core/models.py
++++ b/core/models.py
+@@ -4,6 +4,4 @@
+ import numpy as np
+
+-import kiui
+-from kiui.lpips import LPIPS
+
+ from core.unet import UNet
+@@ -43,10 +41,4 @@
+         self.rot_act = lambda x: F.normalize(x, dim=-1)
+         self.rgb_act = lambda x: 0.5 * torch.tanh(x) + 0.5 # NOTE: may use sigmoid if train again
+-
+-        # LPIPS loss
+-        if self.opt.lambda_lpips > 0:
+-            self.lpips_loss = LPIPS(net='vgg')
+-            self.lpips_loss.requires_grad_(False)
+-
+
+     def state_dict(self, **kwargs):
+--- a/core/attention.py
++++ b/core/attention.py
+@@ -7,25 +7,9 @@
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+ #   https://github.com/rwightman/pytorch-image-models/tree/master/timm/models/vision_transformer.py
+
+-import os
+-import warnings
++from torch import Tensor, nn
+
+-from torch import Tensor
+-from torch import nn
+-
+-XFORMERS_ENABLED = os.environ.get("XFORMERS_DISABLED") is None
+-try:
+-    if XFORMERS_ENABLED:
+-        from xformers.ops import memory_efficient_attention, unbind
+-
+-        XFORMERS_AVAILABLE = True
+-        warnings.warn("xFormers is available (Attention)")
+-    else:
+-        warnings.warn("xFormers is disabled (Attention)")
+-        raise ImportError
+-except ImportError:
+-    XFORMERS_AVAILABLE = False
+-    warnings.warn("xFormers is not available (Attention)")
++XFORMERS_AVAILABLE = False
+
+
+ class Attention(nn.Module):

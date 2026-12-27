@@ -12,3 +12,9 @@ conditioning views, held-out views and foreground masks are used.
 ```sh
 python3 -m evaluation.gso_lgm.evaluate_MUXIC500 --model lgm
 ```
+
+On Ascend 910B, the evaluator downloads the [IBRNet renderings](https://drive.google.com/uc?id=1tKHhH-L1viCvTuBO1xg--B_ioK7JUrrE), checks each input and renders the held-out views on the CPU.
+
+```sh
+bash tianyi/platforms/Ascend_910B/lgm/run.sh --evaluate
+```

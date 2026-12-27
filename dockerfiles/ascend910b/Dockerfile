@@ -22,6 +22,10 @@ RUN . /tmp/model-sources.env \
     && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
     && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
 
+FROM philox AS lgm_raster
+COPY ascend910b/lgm_blend.cpp /tmp/
+RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/lgm_blend.cpp -o /tmp/blend.so
+
 FROM philox AS imm_noise
 ARG SFU_SIM_REVISION=42926e7c95e210e21b2a5a624368d60b24cbabfa
 COPY ascend910b/imm_normal.cpp /tmp/imm_normal.cpp
@@ -1856,3 +1860,18 @@ RUN root=/opt/tianyi/vista/src && src="Vista-$VISTA_REVISION" && mkdir -p "$root
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/vista.patch \
     && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/vista.tgz /tmp/vista.patch
+
+ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
+COPY --from=lgm_raster /tmp/blend.so /opt/tianyi/lgm/
+COPY ascend910b/lgm.patch /tmp/
+COPY ascend910b/LGM_RASTER_LICENSE.md /opt/tianyi/lgm/
+RUN root=/opt/tianyi/lgm && src="LGM-$LGM_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" -o /tmp/lgm.tgz \
+    && echo 'e77941a91b66c997fc8193d0cefe9b98cbd45ae246ad76afc3b9a6d3ef5413d9  /tmp/lgm.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lgm.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/core" \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/lgm.patch \
+    && sed -i '/^    def state_dict/,/^    def forward_gaussians/{ /^    def forward_gaussians/!d; }; /^    def forward(/,$d' "$root/core/models.py" \
+    && sed -i '/^    def render(/,/^    def save_ply(/{ /^    def save_ply(/!d; }; /^    def load_ply(/,$d' "$root/core/gs.py" \
+    && sed -i '/^def orbit_camera_jitter(/,$d' "$root/core/utils.py" \
+    && ln -s /opt/tianyi/geoquery/python/plyfile.py "$root/" \
+    && rm /tmp/lgm.tgz /tmp/lgm.patch

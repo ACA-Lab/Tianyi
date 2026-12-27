@@ -36,10 +36,10 @@ def prepare_views(archive, row, directory):
     return files[:5], files[5:10], files[-1]
 
 
-def projection(options):
+def projection(options, device=DEVICE):
     near, far = options.znear, options.zfar
     tangent = math.tan(math.radians(options.fovy) / 2)
-    matrix = torch.zeros(4, 4, device=DEVICE)
+    matrix = torch.zeros(4, 4, device=device)
     matrix[0, 0] = matrix[1, 1] = 1 / tangent
     matrix[2, 2] = (far + near) / (far - near)
     matrix[3, 2] = -(far * near) / (far - near)
@@ -49,7 +49,7 @@ def projection(options):
 
 @torch.inference_mode()
 def render_view(renderer, gaussians, transform, path, projection_matrix, radius):
-    pose = transform @ camera_pose(path, radius)
+    pose = transform @ camera_pose(path, radius, transform.device)
     pose[:3, 1:3] *= -1
     view = torch.inverse(pose).transpose(0, 1)[None]
     camera = (-pose[:3, 3]).reshape(1, 1, 3)
@@ -63,9 +63,9 @@ def score(render, target, depth):
     height, width = render.shape[-2:]
     with Image.open(target) as image:
         resized = image.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
-    gt = TF.to_tensor(resized).to(DEVICE)
+    gt = TF.to_tensor(resized).to(render.device)
     with Image.open(depth) as image:
-        mask = torch.tensor(np.asarray(image) > 0, device=DEVICE)
+        mask = torch.tensor(np.asarray(image) > 0, device=render.device)
     if mask.shape != render.shape[-2:]:
         mask = (
             F.interpolate(
@@ -80,22 +80,23 @@ def score(render, target, depth):
     }
 
 
-def main():
+def main(*, device=DEVICE, geometry_device=None, renderer_cls=GaussianRenderer):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/gso_lgm"))
     output = parser.parse_args().output_dir
     fixtures = json.loads(FIXTURES.read_text())
-    model = load_model()
+    geometry_device = geometry_device or device
+    model = load_model(device)
     options = model[1]
-    renderer = GaussianRenderer(options)
-    matrix = projection(options)
+    renderer = renderer_cls(options)
+    matrix = projection(options, geometry_device)
     scores = []
     with ZipFile(rendering_archive()) as archive:
         for index, row in enumerate(fixtures):
             directory = output / f"{index:02d}"
             views, poses, depth = prepare_views(archive, row, directory)
             gaussians, transform = generate(
-                model, views[:4], poses[:4], directory / "scene.ply"
+                model, views[:4], poses[:4], directory / "scene.ply", geometry_device
             )
             image = render_view(
                 renderer, gaussians, transform, poses[4], matrix, options.cam_radius
