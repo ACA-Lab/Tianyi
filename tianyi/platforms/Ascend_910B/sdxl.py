@@ -58,7 +58,9 @@ def load_scaled_lora(config, device):
     return pipe
 
 
-def main(name, loader, *, exact_geglu=True, scheduler_module=None):
+def main(
+    name, loader, *, exact_geglu=True, scheduler_module=None, latent_dtype=torch.float16
+):
     use_fp32()
     torch.set_num_threads(4)
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
@@ -82,14 +84,14 @@ def main(name, loader, *, exact_geglu=True, scheduler_module=None):
         if generator_device == "cpu":
             if worker is None:
                 worker = stack.enter_context(start_generator())
-            latents = cpu_noise(worker, seed, shape, torch.float16).to("npu:0")
+            latents = cpu_noise(worker, seed, shape, latent_dtype).to("npu:0")
 
             def draw(shape, *, device, dtype, **kwargs):
                 return cpu_noise(worker, None, shape, dtype).to(device)
         else:
             # KDPM2 can draw twice per step in addition to the initial latent.
             draw = Philox(seed, 1 + 2 * sampling["num_inference_steps"]).draw
-            latents = draw(shape, device="npu:0", dtype=torch.float16)
+            latents = draw(shape, device="npu:0", dtype=latent_dtype)
 
         scheduler = scheduler_module or import_module(type(pipe.scheduler).__module__)
         # Deterministic schedulers such as DEIS never draw noise during a step.
