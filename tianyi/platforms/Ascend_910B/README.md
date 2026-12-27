@@ -288,6 +288,7 @@
 - [PaperCutCraft v1](papercutcraft_v1/)
 - [Plat Diffusion](plat_diffusion/)
 - [Guohua Diffusion](guohua_diffusion/)
+- [Food Crit](food_crit/)
 
 ## SDXS
 
