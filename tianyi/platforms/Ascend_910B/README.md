@@ -967,6 +967,7 @@
 - [HiAR](hiar/)
 - [ShotStream](shotstream/)
 - [LightX2V Wan2.1 14B StepDistill-CfgDistill](lightx2v_wan21_cfg_distill/)
+- [Wan2.1 I2V LightX2V Distill](wan21_i2v_lightx2v_distill/)
 - [Wan2.1 T2V LightX2V Distill](wan21_t2v_lightx2v_distill/)
 - [Self-Forcing DMD](self_forcing_dmd/)
 - [PhyMotion Causal Forcing](phymotion_causal_forcing/)
