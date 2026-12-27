@@ -846,3 +846,4 @@
 - [SakuraMix v4](sakura_mix_v4/)
 - [Basil Mix](basil_mix/)
 - [Comic Diffusion](comic_diffusion/)
+- [Ghibli Kontext LoRA](ghibli_kontext_lora/)
