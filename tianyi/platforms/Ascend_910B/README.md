@@ -772,6 +772,7 @@
 
 ## Qwen-Image text to image
 
+- [Qwen-Image](qwen_image/)
 - [Qwen 360 Diffusion](qwen_360_diffusion/)
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
 - [Qwen-Image HeadshotX](qwen_image_headshotx/)
