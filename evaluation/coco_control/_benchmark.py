@@ -36,7 +36,7 @@ def load_protocol(name, device="cuda:0"):
     if name == "dexined":
         from .dexined import DexiNedEdges
 
-        return ConditionImage(DexiNedEdges())
+        return ConditionImage(DexiNedEdges("cpu" if device == "npu:0" else device))
     if name == "depth":
         from .depth import RelativeDepth
 

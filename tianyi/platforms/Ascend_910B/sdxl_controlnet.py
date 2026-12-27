@@ -1,9 +1,13 @@
 """Generate an image from a control map and caption with SDXL ControlNet."""
 
+from contextlib import nullcontext
 from functools import partial
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
+from diffusers import EulerAncestralDiscreteScheduler
+from diffusers.schedulers import scheduling_euler_ancestral_discrete
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.sdxl_controlnet import generate_from_map, load_dpm_pipeline
@@ -13,8 +17,8 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.sdxl import use_exact_geglu
 
 
-def load_pipeline(config):
-    pipe = load_dpm_pipeline(config, device="npu:0")
+def load_pipeline(config, *, loader):
+    pipe = loader(config, device="npu:0")
     use_exact_geglu(pipe.unet)
     use_exact_geglu(pipe.controlnet)
     return pipe
@@ -22,13 +26,22 @@ def load_pipeline(config):
 
 def generate(pipe, request, sampling):
     shape = (1, 4, sampling["height"] // 8, sampling["width"] // 8)
-    latents = Philox(request["seed"], 1).draw(
-        shape, device="npu:0", dtype=torch.float16
+    ancestral = isinstance(pipe.scheduler, EulerAncestralDiscreteScheduler)
+    steps = sampling["num_inference_steps"] if ancestral else 0
+    stream = Philox(request["seed"], 1 + steps)
+    latents = stream.draw(shape, device="npu:0", dtype=torch.float16)
+    noise = (
+        patch.object(scheduling_euler_ancestral_discrete, "randn_tensor", stream.draw)
+        if ancestral
+        else nullcontext()
     )
-    generate_from_map(pipe, request, sampling, sample=partial(sample, latents=latents))
+    with noise:
+        generate_from_map(
+            pipe, request, sampling, sample=partial(sample, latents=latents)
+        )
 
 
-def main(name):
+def main(name, loader=load_dpm_pipeline):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    run_cli(load_pipeline, generate, config, __doc__)
+    run_cli(partial(load_pipeline, loader=loader), generate, config, __doc__)

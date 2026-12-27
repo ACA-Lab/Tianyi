@@ -1597,3 +1597,8 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/terdit && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit-ternary.patch \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/terdit.patch \
     && rm /tmp/terdit.tgz /tmp/terdit-ternary.patch /tmp/terdit.patch /tmp/model-sources.env
+
+RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536a9719cdc1b829fb74fc1 \
+    && root=/opt/dexined/tianyi_dexined && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "$source/model.py" -o "$root/model.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
