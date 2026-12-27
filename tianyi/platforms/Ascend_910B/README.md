@@ -990,6 +990,7 @@
 
 ## Text-to-motion
 
+- [HY-Motion 1.0](hy_motion_1_0/)
 - [MotionStreamer](motionstreamer/)
 
 ## 3D reconstruction

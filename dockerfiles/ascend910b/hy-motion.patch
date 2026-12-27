@@ -1,0 +1,39 @@
+--- a/hymotion/utils/type_converter.py
++++ b/hymotion/utils/type_converter.py
+@@ -1,2 +1,3 @@
++# Modified by Tianyi to use the module device on Ascend.
+ import torch
+ from torch import nn
+@@ -13,10 +14,5 @@
+     """
+     try:
+-        next(module.parameters())
+-    except StopIteration:
+-        raise ValueError("The input module should contain parameters.")
+-
+-    if next(module.parameters()).is_cuda:
+-        return torch.device(next(module.parameters()).get_device())
+-
+-    return torch.device("cpu")
++        return next(module.parameters()).device
++    except StopIteration as exc:
++        raise ValueError("The input module should contain parameters.") from exc
+--- a/hymotion/pipeline/motion_diffusion.py
++++ b/hymotion/pipeline/motion_diffusion.py
+@@ -1,2 +1,3 @@
++# Modified by Tianyi to load the motion checkpoint with the wooden mesh buffers.
+ import os
+ import os.path as osp
+@@ -186,6 +187,10 @@
+                 warnings.warn(f"Checkpoint {ckpt_name} not found, skipping model loading")
+             else:
+-                checkpoint = torch.load(ckpt_name, map_location="cpu", weights_only=False)
+-                self.load_state_dict(checkpoint["model_state_dict"], strict=False)
++                checkpoint = torch.load(ckpt_name, map_location="cpu", weights_only=True)
++                state = checkpoint["model_state_dict"]
++                # The wooden mesh comes from the author's static viewer assets.
++                for key, value in self.body_model.state_dict().items():
++                    state.setdefault(f"body_model.{key}", value)
++                self.load_state_dict(state)
+         self.motion_transformer.eval()
+         if build_text_encoder and not self.uncondition_mode:

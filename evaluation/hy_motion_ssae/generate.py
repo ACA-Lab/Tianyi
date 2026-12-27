@@ -22,13 +22,13 @@ QUOTAS = {
 def examples():
     rows = []
     for category, count in QUOTAS.items():
-        with urlopen(f"{DATA}/{category}.jsonl") as stream:
+        with urlopen(f"{DATA}/{category}.jsonl?download=1") as stream:
             population = [json.loads(line) for line in stream if line.strip()]
         rows.extend(random.Random(f"20261118:{category}").sample(population, count))
     return rows
 
 
-def main(*, load_pipeline=load_model):
+def main(load_pipeline=None, *, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     output = parser.parse_args().output_dir
@@ -36,7 +36,7 @@ def main(*, load_pipeline=load_model):
     (output / "examples.json").write_text(
         json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
     )
-    pipeline = load_pipeline()
+    pipeline = load_pipeline() if load_pipeline else load_model(device)
     for row in rows:
         generate(pipeline, row["prompt"], 42, output / "motions", row["idx"])
 

@@ -2,6 +2,11 @@ FROM ubuntu:22.04 AS ffmpeg44
 COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
 RUN bash /tmp/build-ffmpeg44.sh
 
+FROM node:20.19.5-bullseye-slim AS hymotion_renderer
+RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160.0 \
+    && PLAYWRIGHT_BROWSERS_PATH=/opt/hy-render/browsers /opt/hy-render/node_modules/.bin/playwright install chromium --no-shell \
+    && mkdir -p /opt/hy-render/bin && cp /usr/local/bin/node /opt/hy-render/bin/node
+
 FROM python:3.10.20-slim-bookworm AS philox
 RUN apt-get update && apt-get install -y --no-install-recommends g++
 COPY ascend910b/philox.cpp /tmp/philox.cpp
@@ -2247,3 +2252,29 @@ RUN root=/opt/tianyi/nvcomposer \
         /opt/tianyi/ultrashape/pytorch_lightning* /opt/tianyi/ultrashape/lightning_fabric \
         /opt/tianyi/ultrashape/lightning_utilities* /opt/tianyi/diffree/torchmetrics* "$root/" \
     && rm "$root/app.py" /tmp/nvcomposer.tgz /tmp/nvcomposer*.patch
+
+COPY --from=hymotion_renderer /opt/hy-render /opt/tianyi/hy-render
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libasound2 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0 libcairo2 libcups2 libdrm2 libgbm1 libnspr4 libnss3 \
+        libpango-1.0-0 libx11-xcb1 libxcb1 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /opt/tianyi/hy-render/bin/ffmpeg
+
+ARG HY_MOTION_REVISION=4e426f5a1021cbcf7f375458c37b840ee7225229
+COPY ascend910b/hy-motion.patch /tmp/
+RUN root=/opt/tianyi/hy-motion \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HY-Motion-1.0/tar.gz/$HY_MOTION_REVISION" -o /tmp/hy-motion.tgz \
+    && echo '2ae1b3f3f66f6109bd1d1764e1c06796a8d8320cb92a04a686875f8c98459f2c  /tmp/hy-motion.tgz' | sha256sum -c - \
+    && tar xzf /tmp/hy-motion.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/License.txt' '*/hymotion/*' '*/stats/*' '*/scripts/gradio/static/assets/dump_wooden/*' \
+        '*/scripts/gradio/templates/index_wooden_static.html' \
+    && cd "$root" \
+    && for file in stats/*.npy scripts/gradio/static/assets/dump_wooden/*.bin; do \
+        digest=$(sed -n 's/^oid sha256://p' "$file"); \
+        curl -fsSL --retry 3 "https://media.githubusercontent.com/media/Tencent-Hunyuan/HY-Motion-1.0/$HY_MOTION_REVISION/$file" -o "$file" \
+        && echo "$digest  $file" | sha256sum -c - || exit 1; done \
+    && sed -n 's/^d\..*following notice: “\(Tencent HY-MOTION.*\)”.*/\1/p' License.txt > Notice && test -s Notice \
+    && patch -l -p1 --fuzz=0 < /tmp/hy-motion.patch \
+    && ln -s /opt/tianyi/ultrashape/torchdiffeq . \
+    && rm /tmp/hy-motion.tgz /tmp/hy-motion.patch
