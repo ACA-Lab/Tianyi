@@ -395,6 +395,7 @@
 - [Waifu Diffusion XL Aesthetic 0.9](waifu_diffusion_xl/)
 - [Illustrious XL v1.0](illustrious_xl_v1_0/)
 - [NitroSD-Realism](nitrofusion_realism/)
+- [Boreal FLUX Dev v0.4](boreal_flux_dev/)
 
 ## CryptoGAN
 
