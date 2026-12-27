@@ -1913,3 +1913,16 @@ RUN root=/opt/tianyi/erp-projection && mkdir -p "$root" \
     && echo '3df27ef5b4aaa38b0d038bf627c682c0a7d7ea6921e997e5684d5ad66b557b29  /tmp/erp.tgz' | sha256sum -c - \
     && tar xzf /tmp/erp.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/comfyui_pano_suite" \
     && rm /tmp/erp.tgz
+
+ARG HUMO_REVISION=845f44736e21be93aa5d8cf406b6eb01af9bff67
+COPY humo-imports.patch ascend910b/humo.patch /tmp/
+RUN root=/opt/tianyi/humo && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Phantom-video/HuMo/tar.gz/$HUMO_REVISION" -o /tmp/humo.tgz \
+    && echo '155580a1a4714c146425930f017803e35e50740fa3ae54168aa0119f6e30d673  /tmp/humo.tgz' | sha256sum -c - \
+    && tar xzf /tmp/humo.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/humo/*' '*/examples/audio1.wav' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/humo-imports.patch \
+    && patch --fuzz=0 -l -d "$root" -p1 < /tmp/humo.patch \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        librosa==0.10.2.post1 soundfile==0.14.0 soxr==1.1.0 msgpack==1.1.1 decorator==4.4.2 \
+    && rm /tmp/humo.tgz /tmp/humo*.patch

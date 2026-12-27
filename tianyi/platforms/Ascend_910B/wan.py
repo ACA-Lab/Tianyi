@@ -16,9 +16,9 @@ def flash_attention(q, k, v, k_lens=None, window_size=(-1, -1)):
 
 
 def single_attention(q, k, v, k_lens=None, window_size=(-1, -1)):
-    """Attend to the valid keys of a single Wan sample."""
-    if q.shape[0] != 1 or window_size != (-1, -1):
-        raise ValueError("Expected a single sample with full attention")
+    """Attend to one Wan video. HuMo groups unpadded audio keys by frame."""
+    if tuple(window_size) != (-1, -1) or (k_lens is not None and q.shape[0] != 1):
+        raise ValueError("Expected full attention with at most one key length")
     if k_lens is not None:
         length = int(k_lens.item())
         k, v = k[:, :length], v[:, :length]

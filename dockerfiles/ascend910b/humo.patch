@@ -1,0 +1,290 @@
+--- a/humo/common/distributed/basic.py
++++ b/humo/common/distributed/basic.py
+@@ -50,5 +50,5 @@
+     Get current rank device.
+     """
+-    return torch.device("cuda", get_local_rank())
++    return torch.device("npu", get_local_rank())
+
+
+@@ -65,10 +65,8 @@
+     Common PyTorch initialization configuration.
+     """
+-    torch.backends.cuda.matmul.allow_tf32 = True
+-    torch.backends.cudnn.allow_tf32 = True
+-    torch.backends.cudnn.benchmark = cudnn_benchmark
+-    torch.cuda.set_device(get_local_rank())
++    torch.npu.set_device(get_local_rank())
+     dist.init_process_group(
+-        backend="nccl",
++        backend="gloo",
++        store=dist.HashStore(),
+         rank=get_global_rank(),
+         world_size=get_world_size(),
+@@ -103,5 +101,5 @@
+                     materialized_param = torch.empty_like(buffer, device="cpu")
+                     setattr(submodule, buffer_name, materialized_param)
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+
+--- a/humo/generate_1_7B.py
++++ b/humo/generate_1_7B.py
+@@ -18,5 +18,5 @@
+ import random
+ import sys
+-import mediapy
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ import torch
+ import torch.distributed as dist
+@@ -56,5 +56,5 @@
+ from humo.models.utils.utils import tensor_to_video, prepare_json_dataset
+ from contextlib import contextmanager
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ from humo.models.utils.fm_solvers_unipc import FlowUniPCMultistepScheduler
+ from humo.utils.audio_processor_whisper import AudioProcessor
+@@ -116,5 +116,5 @@
+             and device_mesh_config is not None
+         ):
+-            device_mesh = init_device_mesh("cuda", tuple(device_mesh_config))
++            device_mesh = init_device_mesh("npu", tuple(device_mesh_config))
+         return device_mesh, fsdp_strategy
+
+@@ -126,7 +126,9 @@
+         self.configure_text_model(device="cpu")
+
+-        # Initialize fsdp.
+-        self.configure_dit_fsdp_model()
+-        self.configure_text_fsdp_model()
++        # One rank uses FSDP's parameter precision without sharding.
++        self.dit.bfloat16()
++        self.dit.time_embedding.float()
++        self.dit.time_projection.float()
++        self.dit.head.head.float()
+
+     def configure_dit_model(self, device=get_device()):
+@@ -172,5 +174,5 @@
+
+         self.dit = meta_non_persistent_buffer_init_fn(self.dit)
+-        if device in [get_device(), "cuda"]:
++        if device in [get_device(), "npu"]:
+             self.dit.to(get_device())
+
+@@ -188,5 +190,5 @@
+
+         if self.config.generation.height == 480:
+-            self.zero_vae = torch.load(self.config.dit.zero_vae_path)
++            self.zero_vae = torch.load(self.config.dit.zero_vae_path, map_location=device)
+         elif self.config.generation.height == 720:
+             self.zero_vae = torch.load(self.config.dit.zero_vae_720p_path)
+@@ -535,5 +537,5 @@
+             n_prompt = self.config.generation.sample_neg_prompt
+         seed = seed if seed >= 0 else random.randint(0, sys.maxsize)
+-        seed_g = torch.Generator(device=device)
++        seed_g = torch.Generator(device="cpu")
+         seed_g.manual_seed(seed)
+
+@@ -544,9 +546,6 @@
+
+         noise = [
+-            torch.randn(
+-                target_shape[0],
+-                target_shape[1], # - latents_ref[0].shape[1],
+-                target_shape[2],
+-                target_shape[3],
++            draw_noise(
++                target_shape,
+                 dtype=torch.float32,
+                 device=device,
+@@ -581,5 +580,5 @@
+             arg_null = {'context': context_null, 'seq_len': seq_len, 'audio': audio_emb_neg}
+
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             self.dit.to(device=get_device())
+             for _, t in enumerate(tqdm(timesteps)):
+@@ -603,5 +602,5 @@
+
+                 del timestep
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+
+             x0 = latents
+@@ -610,5 +609,5 @@
+             # if offload_model:
+             self.dit.cpu()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             # if get_local_rank() == 0:
+             self.vae.model.to(device=device)
+@@ -620,7 +619,7 @@
+         del x0, temp_x0
+         del sample_scheduler
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+         gc.collect()
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+         if dist.is_initialized():
+             dist.barrier()
+@@ -662,5 +661,5 @@
+             )
+
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             gc.collect()
+
+@@ -676,5 +675,5 @@
+
+             del video, prompt
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             gc.collect()
+
+@@ -699,4 +698,5 @@
+                     fps=gen_config.fps)
+             else:
++                import mediapy
+                 mediapy.write_video(
+                 path=pathname,
+--- a/humo/models/wan_modules/model_humo.py
++++ b/humo/models/wan_modules/model_humo.py
+@@ -5,7 +5,7 @@
+ from models.audio.audio_proj import AudioProjModel
+
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ import math
+-from humo.models.wan_modules.attention import flash_attention
++from tianyi.platforms.Ascend_910B.wan import rotate_pairs, single_attention as flash_attention
+ from common.distributed.advanced import is_unified_parallel_initialized
+
+@@ -16,5 +16,6 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+     # calculation
+@@ -22,5 +23,5 @@
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
++    return x.float().to(device)
+
+
+@@ -29,7 +30,7 @@
+     assert dim % 2 == 0
+     freqs = torch.outer(
+-        torch.arange(max_seq_len),
++        torch.arange(max_seq_len, device="cpu"),
+         1.0 / torch.pow(theta,
+-                        torch.arange(0, dim, 2).to(torch.float32).div(dim)))
++                        torch.arange(0, dim, 2, device="cpu").to(torch.float32).div(dim)))
+     freqs = torch.polar(torch.ones_like(freqs), freqs)
+     return freqs
+@@ -49,6 +50,5 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        x_i = x[i, :seq_len].float().reshape(seq_len, n, -1, 2)
+         freqs_i = torch.cat([
+             freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -59,5 +59,5 @@
+
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        x_i = rotate_pairs(x_i, freqs_i)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+
+@@ -267,5 +267,5 @@
+
+         # Cross-attention
+-        x = flash_attention(q, k, v, k_lens=None)  # No masking for audio
++        x = flash_attention(q, k, v, k_lens=None).contiguous()
+
+         x = x.view(b, -1, n, d).flatten(2)
+@@ -394,5 +394,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+@@ -402,5 +402,5 @@
+             self.norm1(x).float() * (1 + e[1]) + e[0], seq_lens, grid_sizes,
+             freqs)
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             x = x + y * e[2]
+
+@@ -413,5 +413,5 @@
+
+             y = self.ffn(self.norm2(x).float() * (1 + e[4]) + e[3])
+-            with amp.autocast(dtype=torch.float32):
++            with amp.autocast(enabled=False):
+                 x = x + y * e[5]
+             return x
+@@ -446,5 +446,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+             x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+@@ -640,6 +640,4 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+
+         if y is not None:
+@@ -661,5 +659,5 @@
+
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             e = self.time_embedding(
+                 sinusoidal_embedding_1d(self.freq_dim, t).float()).float()
+--- a/humo/models/wan_modules/vae.py
++++ b/humo/models/wan_modules/vae.py
+@@ -3,5 +3,5 @@
+
+ import torch
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ import torch.nn as nn
+ import torch.nn.functional as F
+@@ -623,5 +623,5 @@
+                  vae_pth=None,
+                  dtype=torch.float,
+-                 device="cuda"):
++                 device="npu"):
+         self.dtype = dtype
+         self.device = device
+--- a/humo/models/utils/utils.py
++++ b/humo/models/utils/utils.py
+@@ -10,5 +10,4 @@
+ import torch
+ import torchvision
+-from moviepy.editor import AudioFileClip, VideoClip
+
+ __all__ = ['tensor_to_video', 'prepare_json_dataset']
+@@ -30,4 +29,5 @@
+
+     video_duration = tensor.shape[0] / fps
++    from moviepy.editor import AudioFileClip, VideoClip
+     audio_clip = AudioFileClip(input_audio_path)
+     audio_duration = audio_clip.duration
+--- a/humo/utils/audio_processor_whisper.py
++++ b/humo/utils/audio_processor_whisper.py
+@@ -57,5 +57,5 @@
+         audio_separator_model_name:str=None,
+         cache_dir:str='',
+-        device="cuda:0",
++        device="npu:0",
+     ) -> None:
+         self.sample_rate = sample_rate
