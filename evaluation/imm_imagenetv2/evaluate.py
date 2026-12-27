@@ -44,19 +44,19 @@ def prepare_references(root, rows):
     return directory
 
 
-def generate_set(folder, rows):
+def generate_set(folder, rows, load, generate_images):
     folder.mkdir(parents=True, exist_ok=True)
-    model, encoder, sampler = load_model()
+    model, encoder, sampler = load()
     for start in range(0, len(rows), 4):
         labels = [row["class_id"] for row in rows[start : start + 4]]
         seeds = range(42 + start, 42 + start + len(labels))
-        images = generate(model, encoder, sampler, labels, seeds)
+        images = generate_images(model, encoder, sampler, labels, seeds)
         for position, image in enumerate(images, start):
             image.save(folder / f"{position:04d}.png")
 
 
 @torch.inference_mode()
-def features(model, root, count):
+def features(model, root, count, device):
     paths = [root / f"{position:04d}.png" for position in range(count)]
     chunks = []
     for start in range(0, count, 16):
@@ -64,12 +64,12 @@ def features(model, root, count):
         for path in paths[start : start + 16]:
             with Image.open(path) as image:
                 tensors.append(to_tensor(image.convert("RGB")))
-        batch = torch.stack(tensors).cuda()
+        batch = torch.stack(tensors).to(device)
         chunks.append(model(batch)[0].flatten(1).float().cpu().numpy())
     return np.concatenate(chunks)
 
 
-def main():
+def main(load=load_model, generate_images=generate, *, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--score-only", action="store_true")
@@ -80,14 +80,15 @@ def main():
     reference = prepare_references(root, rows)
     generated = root / "generated"
     if not args.score_only:
-        generate_set(generated, rows)
+        generate_set(generated, rows, load, generate_images)
+    if device == "cuda":
         torch.cuda.empty_cache()
-    torch.backends.cudnn.benchmark = False
-    torch.backends.cuda.matmul.allow_tf32 = False
-    inception = load_inception("cuda")
-    gen = features(inception, generated, len(rows))
-    ref = features(inception, reference, len(rows))
-    kid, kid_std = polynomial_kid(gen, ref, subset_size=50)
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cuda.matmul.allow_tf32 = False
+    inception = load_inception(device)
+    gen = features(inception, generated, len(rows), device)
+    ref = features(inception, reference, len(rows), device)
+    kid, kid_std = polynomial_kid(gen, ref, subset_size=50, device=device)
     result = {
         "kid_mean": kid,
         "kid_std": kid_std,

@@ -16,7 +16,7 @@ CONFIG = Path("/opt/tianyi/imm/configs/im256_generate_images.yaml")
 SAMPLER = "8_steps_cfg1.5_pushforward_uniform"
 
 
-def load_model():
+def load_model(device="cuda", *, read_checkpoint=pickle.load):
     checkpoint = hf_hub_download(
         "lumaai/imm",
         "imagenet256_s_a1.pkl",
@@ -30,9 +30,10 @@ def load_model():
     config = OmegaConf.load(CONFIG)
     config.network.temb_type = "identity"
     config.encoder.vae_name = vae
-    torch.backends.cudnn.benchmark = config.eval.cudnn_benchmark
-    torch.backends.cudnn.allow_tf32 = True
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if device == "cuda":
+        torch.backends.cudnn.benchmark = config.eval.cudnn_benchmark
+        torch.backends.cudnn.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_tf32 = True
 
     model = (
         dnnlib.util.construct_class_by_name(
@@ -43,11 +44,11 @@ def load_model():
         )
         .eval()
         .requires_grad_(False)
-        .cuda()
+        .to(device)
     )
     with Path(checkpoint).open("rb") as source:
         misc.copy_params_and_buffers(
-            pickle.load(source)["ema"], model, require_all=True
+            read_checkpoint(source)["ema"], model, require_all=True
         )
     encoder = dnnlib.util.construct_class_by_name(**config.encoder)
     return model, encoder, config.sampling[SAMPLER]
@@ -67,11 +68,19 @@ def generate(model, encoder, sampler, labels, seeds):
             for seed in seeds
         ]
     ).to(torch.float64)
+    return decode(encoder, sample(model, sampler, latents, labels))
+
+
+def sample(model, sampler, latents, labels):
     classes = one_hot(
-        torch.tensor(labels, device="cuda"), num_classes=model.label_dim
+        torch.tensor(labels, device=latents.device), num_classes=model.label_dim
     ).float()
     times = torch.linspace(
-        model.T, model.eps, sampler.num_steps + 1, dtype=torch.float64, device="cuda"
+        model.T,
+        model.eps,
+        sampler.num_steps + 1,
+        dtype=torch.float64,
+        device=latents.device,
     )
     for current, following in zip(times[:-1], times[1:]):
         latents = model.cfg_forward(
@@ -81,11 +90,15 @@ def generate(model, encoder, sampler, labels, seeds):
             class_labels=classes,
             cfg_scale=sampler.cfg_scale,
         ).to(torch.float64)
+    return latents
+
+
+def decode(encoder, latents):
     pixels = encoder.decode(latents).detach().cpu().permute(0, 2, 3, 1).numpy()
     return [Image.fromarray(image) for image in pixels]
 
 
-def main():
+def main(load=load_model, generate_images=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--class-id", type=int, required=True, choices=range(1000), metavar="0..999"
@@ -94,7 +107,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    (image,) = generate(*load_model(), [args.class_id], [args.seed])
+    (image,) = generate_images(*load(), [args.class_id], [args.seed])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
 

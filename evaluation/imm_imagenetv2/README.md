@@ -12,3 +12,9 @@ On MetaX C500, use the shared C500 image and set `MUXI_RENDER_DEVICE` to the all
 ```sh
 python3 -m evaluation.imm_imagenetv2.evaluate_MUXIC500
 ```
+
+On Ascend 910B, run the same split with CPU scoring.
+
+```sh
+bash tianyi/platforms/Ascend_910B/luma_imm/run.sh --evaluate --output-dir /outputs/imm
+```

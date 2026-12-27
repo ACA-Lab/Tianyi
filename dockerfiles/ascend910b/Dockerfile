@@ -22,6 +22,16 @@ RUN . /tmp/model-sources.env \
     && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
     && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
 
+FROM philox AS imm_noise
+ARG SFU_SIM_REVISION=42926e7c95e210e21b2a5a624368d60b24cbabfa
+COPY ascend910b/imm_normal.cpp /tmp/imm_normal.cpp
+RUN mkdir /tmp/sfu && cd /tmp/sfu \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/hzX40000000/SFU-Sim/tar.gz/$SFU_SIM_REVISION', 'sfu.tgz')" \
+    && echo 'f2f90fc0b0b0ea1861d9898e02e21965ccfc0f795e18a26375dafbdddf4c32b1  sfu.tgz' | sha256sum -c - \
+    && tar xzf sfu.tgz --strip-components=1 \
+    && g++ -O3 -std=c++17 -shared -fPIC -ffp-contract=off $(python -m pybind11 --includes) -I. -Iinclude \
+        /tmp/imm_normal.cpp -Llib -lmufu_model -o /tmp/_imm_normal.so
+
 FROM philox AS surfa
 ARG SURFA_REVISION=ca4e26317d3556776268ede7de20752743bf49a2
 RUN python -m pip install --no-cache-dir numpy==1.26.4 Cython==3.1.4 \
@@ -1563,3 +1573,15 @@ RUN root=/opt/tianyi/imdb2 \
     && curl -fsSL --retry 3 "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0
+
+ARG IMM_REVISION=e124a9d40ffa4ace9680a0bbbae6894e2fabc250
+RUN root=/opt/tianyi/imm \
+    && source="imm-$IMM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lumalabs/imm/tar.gz/$IMM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/dnnlib" \
+            "$source/torch_utils" "$source/training" "$source/configs/im256_generate_images.yaml" \
+    && ln -s /opt/tianyi/make-it-animatable/timm /opt/tianyi/make-it-animatable/timm-*.dist-info \
+        /opt/sd15/numpy /opt/sd15/numpy-1.26.4.dist-info "$root/"
+COPY --from=imm_noise /tmp/_imm_normal.so /opt/tianyi/imm/
+COPY --from=imm_noise /tmp/sfu/LICENSE /opt/tianyi/imm/SFU-Sim.LICENSE
