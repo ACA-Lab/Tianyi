@@ -82,7 +82,11 @@ def video_nodes(work, config, *, native_noise=False):
             )
 
             return LockedVideoFixture
-        if name in {"LockedRestorationFixture", "ProfileOfficialGpuTiledDecode"}:
+        if name in {
+            "LockedRestorationFixture",
+            "CompleteActualLoraLoader",
+            "ProfileOfficialGpuTiledDecode",
+        }:
             from tianyi.models.ltx23_deblur.comfy_nodes import deblur
 
             return deblur.NODE_CLASS_MAPPINGS[name]

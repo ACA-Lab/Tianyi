@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -47,11 +48,8 @@ def score(work):
 
     generated = work / "generated.mp4"
     metadata = video_stream(generated)
-    if (metadata["width"], metadata["height"], metadata["avg_frame_rate"]) != (
-        WIDTH,
-        HEIGHT,
-        "25/1",
-    ):
+    size = metadata["width"], metadata["height"]
+    if size != (WIDTH, HEIGHT) or Fraction(metadata["avg_frame_rate"]) != 25:
         raise ValueError("Generated output must be 1280×736 at 25 fps.")
     output = decode_frames(generated, WIDTH, HEIGHT, "null")
     reference = decode_frames(

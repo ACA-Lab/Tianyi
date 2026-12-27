@@ -34,7 +34,7 @@ def make_guide(frames, count, width, height):
     return guide
 
 
-def main():
+def parse_request():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -42,27 +42,35 @@ def main():
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
+    return vars(parser.parse_args())
 
-    config = json.loads((MODEL / "config.json").read_text())
-    graph = json.loads((MODEL / "workflow.json").read_text())
+
+def save_guide(directory, graph, request):
     canvas = graph["8"]["inputs"]
     width, height, count = canvas["width"], canvas["height"], canvas["length"]
-    if args.video:
-        stream = video_stream(args.video)
+    video = request["video"]
+    if video:
+        stream = video_stream(video)
         if (stream["width"], stream["height"]) != (width, height):
-            parser.error(f"--video must be {width}×{height}")
-        frames = decode_frames(args.video, width, height, "null")
+            raise ValueError(f"--video must be {width}×{height}")
+        frames = decode_frames(video, width, height, "null")
     else:
-        frames = png_frames(args.guide_dir)
-    graph["5"]["inputs"]["text"] = args.prompt
-    graph["12"]["inputs"]["noise_seed"] = args.seed
+        frames = png_frames(request["guide_dir"])
+    np.save(directory / "guide.npy", make_guide(frames, count, width, height))
+
+
+def main():
+    request = parse_request()
+    config = json.loads((MODEL / "config.json").read_text())
+    graph = json.loads((MODEL / "workflow.json").read_text())
+    graph["5"]["inputs"]["text"] = request["prompt"]
+    graph["12"]["inputs"]["noise_seed"] = request["seed"]
     with TemporaryDirectory(prefix="obscura-remova-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        np.save(work / "input" / "guide.npy", make_guide(frames, count, width, height))
+        save_guide(work / "input", graph, request)
         with comfy_server(work, config["server_args"]) as server:
-            save_output(server, work, graph, args.output)
+            save_output(server, work, graph, request["output"])
 
 
 if __name__ == "__main__":

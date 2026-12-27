@@ -829,6 +829,7 @@
 - [LTX 2.3 Fantasy Realism](ltx23_fantasy_realism/)
 - [LTX 2.3 Pixar Toon](ltx23_pixar_toon/)
 - [LTX 2.3 Post-Apocalyptic](ltx23_post_apocalyptic/)
+- [Obscura Remova](obscura_remova/)
 - [Singularity LTX-2.3 OmniCine V1](singularity_ltx23_omnicine/)
 - [LTX-2.3 Googly Eyes](ltx23_googlyeyes/)
 
