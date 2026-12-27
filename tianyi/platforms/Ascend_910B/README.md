@@ -66,6 +66,7 @@
 - [Diffusers Depth ControlNet SDXL](diffusers_depth_sdxl/)
 - [Diffusers Canny ControlNet SDXL](diffusers_canny_sdxl/)
 - [SDXL DexiNed ControlNet](sdxl_dexined_controlnet/)
+- [SDXL ZoeDepth ControlNet](sdxl_zoe_depth_controlnet/)
 - [ControlNet 1.1 SD 1.5 Shuffle](controlnet_sd15_shuffle_coco25/)
 - [ControlNet 1.1 SD 1.5 Canny](controlnet_v11p_sd15_canny/)
 - [SD ControlNet Canny](sd_controlnet_canny_coco25/)

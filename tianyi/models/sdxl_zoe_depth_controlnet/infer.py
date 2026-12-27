@@ -11,7 +11,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.sdxl_base import download_base
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     controlnet = ControlNetModel.from_pretrained(
         **config["controlnet"], torch_dtype=torch.float32, use_safetensors=True
     )
@@ -20,15 +20,15 @@ def load_pipeline(config):
         controlnet=controlnet,
         torch_dtype=torch.float32,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
     return pipe
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, sample=sample_image):
     with Image.open(request["image"]) as depth:
-        sample_image(pipe, request, sampling, depth.convert("RGB"))
+        sample(pipe, request, sampling, depth.convert("RGB"))
 
 
 if __name__ == "__main__":

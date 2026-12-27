@@ -5,7 +5,6 @@ from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
-import torch
 from diffusers import EulerAncestralDiscreteScheduler
 from diffusers.schedulers import scheduling_euler_ancestral_discrete
 
@@ -24,24 +23,27 @@ def load_pipeline(config, *, loader):
     return pipe
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, generate_image=generate_from_map):
     shape = (1, 4, sampling["height"] // 8, sampling["width"] // 8)
     ancestral = isinstance(pipe.scheduler, EulerAncestralDiscreteScheduler)
     steps = sampling["num_inference_steps"] if ancestral else 0
     stream = Philox(request["seed"], 1 + steps)
-    latents = stream.draw(shape, device="npu:0", dtype=torch.float16)
+    latents = stream.draw(shape, device="npu:0", dtype=pipe.unet.dtype)
     noise = (
         patch.object(scheduling_euler_ancestral_discrete, "randn_tensor", stream.draw)
         if ancestral
         else nullcontext()
     )
     with noise:
-        generate_from_map(
-            pipe, request, sampling, sample=partial(sample, latents=latents)
-        )
+        generate_image(pipe, request, sampling, sample=partial(sample, latents=latents))
 
 
-def main(name, loader=load_dpm_pipeline):
+def main(name, loader=load_dpm_pipeline, *, generate_image=generate_from_map):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    run_cli(partial(load_pipeline, loader=loader), generate, config, __doc__)
+    run_cli(
+        partial(load_pipeline, loader=loader),
+        partial(generate, generate_image=generate_image),
+        config,
+        __doc__,
+    )
