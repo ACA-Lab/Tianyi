@@ -289,6 +289,7 @@
 - [Plat Diffusion](plat_diffusion/)
 - [Guohua Diffusion](guohua_diffusion/)
 - [Food Crit](food_crit/)
+- [Vox2](vox2/)
 
 ## SDXS
 
