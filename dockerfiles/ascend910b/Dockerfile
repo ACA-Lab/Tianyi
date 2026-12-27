@@ -836,3 +836,18 @@ RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
         GPUtil==1.4.0 rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
         lightning-utilities==0.15.2 torchmetrics==1.8.2 torcheval==0.0.7 \
         pydantic==2.12.5 pydantic-core==2.41.5 memory-profiler==0.61.0 click==8.2.1 joblib==1.6.0
+
+COPY model-sources.env vincie-a100.patch ascend910b/vincie.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vincie && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ByteDance-Seed/VINCIE/tar.gz/$VINCIE_REVISION" -o /tmp/vincie.tar.gz \
+    && tar -xzf /tmp/vincie.tar.gz -C "$root" --strip-components=1 --wildcards \
+        '*/generate.py' '*/configs' '*/common' '*/models' '*/data' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vincie-a100.patch \
+    && sed -i 's/[[:space:]]*$//' "$root/generate.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vincie.patch \
+    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs/generate.yaml" \
+    && rm /tmp/vincie.tar.gz /tmp/vincie-a100.patch /tmp/vincie.patch /tmp/model-sources.env \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        beartype==0.19.0 deepdiff==8.4.2 orderly-set==5.3.0 tabulate==0.9.0 tiktoken==0.9.0 \
+        transformers-stream-generator==0.0.5 rotary-embedding-torch==0.8.6

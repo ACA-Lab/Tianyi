@@ -15,7 +15,7 @@ SOURCE = Path("/opt/tianyi/vincie")
 ENCODER_CODE = Path("/opt/tianyi/vincie-qwen")
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, encoder_files=()):
     return Path(
         snapshot_download(
             **config["model"],
@@ -25,6 +25,7 @@ def load_pipeline(config):
                 "llm14b/*.bin",
                 "llm14b/*.json",
                 "llm14b/qwen.tiktoken",
+                *encoder_files,
             ],
         )
     )
