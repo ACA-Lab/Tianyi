@@ -65,6 +65,8 @@ def evaluate(*, image_conditioned=False):
         "--expected-frames",
         str(frames),
     ]
+    if image_conditioned and config.get("vbench_i2v_disable_tf32"):
+        options.append("--disable-tf32")
     if image_conditioned and "vbench_i2v_metric" in config:
         options.extend(["--metric-name", config["vbench_i2v_metric"]])
     if not image_conditioned:

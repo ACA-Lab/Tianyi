@@ -1187,3 +1187,16 @@ RUN root=/opt/tianyi/varedit && src="VAREdit-$VAREDIT_REVISION" && mkdir -p "$ro
     && ln -s /opt/tianyi/infiniteyou/deps/accelerate /opt/tianyi/infiniteyou/deps/accelerate-1.6.0.dist-info "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" pytz==2026.3.post1 \
     && rm /tmp/varedit.patch /tmp/varedit.tgz
+
+ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
+RUN root=/opt/tianyi/ltx-iced-insight && source="LTX2-ICEdit-Insight-$LTX_ICEDIT_INSIGHT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/joyfoxai/LTX2-ICEdit-Insight/tar.gz/$LTX_ICEDIT_INSIGHT_REVISION" -o /tmp/ltx-iced.tgz \
+    && echo '80782c9ddfaaa20de9c0f06e8379ddea1d68043a5ce1daffedcc9ca821a8e258  /tmp/ltx-iced.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/ltx-iced.tgz -C "$root" --strip-components=1 \
+        "$source/run_pipeline.py" "$source/ltx_vendor" "$source/release/hf/LTX2.3-ICEdit-Insight/LICENSE" \
+    && cd "$root" && sed -i -e 's/torch\.cuda\./torch.npu./g' -e 's/torch\.device("cuda"/torch.device("npu"/g' \
+        run_pipeline.py ltx_vendor/ltx_core/layer_streaming.py ltx_vendor/ltx_core/loader/fuse_loras.py \
+        ltx_vendor/ltx_core/loader/single_gpu_model_builder.py ltx_vendor/ltx_pipelines/utils/blocks.py \
+        ltx_vendor/ltx_pipelines/utils/gpu_model.py ltx_vendor/ltx_pipelines/utils/helpers.py \
+    && rm /tmp/ltx-iced.tgz
