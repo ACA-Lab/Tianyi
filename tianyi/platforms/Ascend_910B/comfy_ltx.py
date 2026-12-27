@@ -172,6 +172,7 @@ def main(
     prepare_adapter=None,
     image_node=None,
     prepare_image=None,
+    prepare_video=None,
     video_node=None,
     video_key="file",
     prompt_node="5",
@@ -221,7 +222,10 @@ def main(
             if image_node:
                 source = Path(request["image"])
                 path = work / "input" / f"input-{index:03d}.png"
-                if copy_input:
+                if prepare_video:
+                    path = path.with_suffix(".mp4")
+                    prepare_video(source, path)
+                elif copy_input:
                     path = path.with_suffix(source.suffix)
                     shutil.copyfile(source, path)
                 else:
@@ -230,7 +234,9 @@ def main(
                         if prepare_image:
                             rgb = prepare_image(rgb, request)
                         rgb.save(path)
-                graph[image_node]["inputs"]["image"] = path.name
+                graph[image_node]["inputs"]["file" if prepare_video else "image"] = (
+                    path.name
+                )
             if video_node:
                 filename = f"input-{index:03d}.mp4"
                 shutil.copyfile(request["video"], work / "input" / filename)
@@ -263,3 +269,20 @@ def main(
                     crf=None,
                 )
             torch.npu.synchronize()
+
+
+def run_zoom_workflow(name):
+    import imageio_ffmpeg
+
+    from tianyi.models.ltx_zoom_control import write_zoom_control
+
+    def prepare_video(source, target):
+        write_zoom_control(source, target, ffmpeg=(imageio_ffmpeg.get_ffmpeg_exe(),))
+
+    main(
+        name,
+        image_node="8",
+        seed_nodes=("16",),
+        save_node="26",
+        prepare_video=prepare_video,
+    )
