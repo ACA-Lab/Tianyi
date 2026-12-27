@@ -19,16 +19,17 @@ def final_caption(stdout):
     )
 
 
-def main():
+def main(llama=LLAMA, *, flash_attention=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = {"repo_id": config["repo_id"], "revision": config["revision"]}
     model = hf_hub_download(**source, filename=config["model"])
     projector = hf_hub_download(**source, filename=config["projector"])
+    attention_args = [] if flash_attention is None else ["-fa", flash_attention]
     for request in requests:
         output = subprocess.run(
             [
-                LLAMA,
+                llama,
                 "-m",
                 model,
                 "--mmproj",
@@ -47,6 +48,7 @@ def main():
                 str(config["image_min_tokens"]),
                 "-lv",
                 "3",
+                *attention_args,
                 "--temp",
                 "0",
                 "--seed",

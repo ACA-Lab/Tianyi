@@ -42,6 +42,24 @@ RUN python -m pip install --no-cache-dir numpy==1.26.4 Cython==3.1.4 \
     && python -m pip install --no-cache-dir --no-build-isolation --no-deps --target /opt/surfa \
         "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION#sha256=6cf111ffa360726c26ae63b3948ab6a9d2bd4ae6e47a549f941cdd997e0ceae8"
 
+FROM swr.cn-south-1.myhuaweicloud.com/ascendhub/cann:9.1.0-910b-ubuntu22.04-py3.10 AS llama_cann
+ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
+COPY ascend910b/llama-cann.patch /tmp/
+RUN python3 -m pip install --no-cache-dir cmake==3.31.6 ninja==1.11.1.4 \
+    && mkdir -p /tmp/llama /opt/tianyi/llama-vision \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_VISION_REVISION" -o /tmp/llama.tar.gz \
+    && echo 'af433e4cfa960c3f257c9cba972a95e69108306368301e35da7be3df5383fb05  /tmp/llama.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/llama.tar.gz -C /tmp/llama --strip-components=1 \
+    && patch --fuzz=0 -d /tmp/llama -p1 < /tmp/llama-cann.patch
+RUN . /usr/local/Ascend/ascend-toolkit/set_env.sh \
+    && cmake -S /tmp/llama -B /tmp/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DGGML_CANN=ON -DCANN_INSTALL_DIR=/usr/local/Ascend/cann-9.1.0 -DSOC_TYPE=Ascend910B2 -DUSE_ACL_GRAPH=OFF \
+        -DGGML_NATIVE=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF \
+        -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_APP=OFF \
+        -DLLAMA_BUILD_COMMIT=836d571 \
+    && LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:$LIBRARY_PATH cmake --build /tmp/build --target llama-mtmd-cli -j 6 \
+    && cp /tmp/build/bin/llama-mtmd-cli /tmp/llama/LICENSE /opt/tianyi/llama-vision/
+
 FROM python:3.10.20-slim-bookworm
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
@@ -2003,3 +2021,12 @@ RUN root=/opt/tianyi/stabledelight && mkdir -p "$root" \
         '*/README.md' '*/hubconf.py' '*/stabledelight/__init__.py' '*/stabledelight/system/pipeline_yoso_delight.py' \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
     && rm /tmp/stabledelight.tar.gz
+
+COPY --from=llama_cann /opt/tianyi/llama-vision /opt/tianyi/llama-vision
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && package=/opt/tianyi/coco-caption/pycocoevalcap \
+    && mkdir -p "$package/bleu" "$package/cider" \
+    && for file in license.txt bleu/bleu.py bleu/bleu_scorer.py cider/cider.py cider/cider_scorer.py; do \
+        curl -fsSL --retry 3 "https://raw.githubusercontent.com/salaniz/pycocoevalcap/$COCO_CAPTION_REVISION/$file" -o "$package/$file" || exit 1; \
+    done && rm /tmp/video-sources.env

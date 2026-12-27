@@ -2,6 +2,10 @@
 
 [Docker setup](../../../dockerfiles/README.md#ascend-910b)
 
+## Image captioning
+
+- [Qwen3-VL 8B Thinking MAX GGUF](qwen3_vl_8b_thinking_max_gguf/)
+
 ## Camera calibration
 
 - [Puffin Base](puffin/)
