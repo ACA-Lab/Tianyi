@@ -247,6 +247,7 @@
 - [AB4.5](ab4_5/)
 - [Apple SD 1.4](apple_sd14_cuda/)
 - [AOM3 HLL4 Final](aom3_hll4_final/)
+- [Clarity v3](clarity_v3/)
 
 ## SDXS
 

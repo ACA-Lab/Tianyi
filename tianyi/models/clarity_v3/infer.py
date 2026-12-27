@@ -9,7 +9,7 @@ from tianyi.models.stable_diffusion import load_sd15_single_file, sd15_config_di
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     vae = Float32Decoder.from_single_file(
         hf_hub_download(**config["vae"]),
         config=sd15_config_directory(),
@@ -17,7 +17,7 @@ def load_pipeline(config):
         local_files_only=True,
     )
     vae.register_to_config(force_upcast=False)
-    return load_sd15_single_file(config, vae=vae, upcast_vae=False)
+    return load_sd15_single_file(config, vae=vae, upcast_vae=False, device=device)
 
 
 if __name__ == "__main__":
