@@ -1822,3 +1822,16 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/invsr.patch \
     && ln -s /opt/wan/cv2 "$root/" \
     && rm /tmp/invsr.tgz /tmp/invsr-dataset-import.patch /tmp/invsr.patch /tmp/model-sources.env
+
+COPY model-sources.env diffbir-validation-lpips.patch ascend910b/diffbir.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffbir-v1 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/XPixelGroup/DiffBIR/tar.gz/$DIFFBIR_V1_REVISION" -o /tmp/diffbir.tgz \
+    && echo '5d969f0a6a8267ad9eaabb0915b3f3bc2db5aa3c138e12b197e25d07bc21fbd7  /tmp/diffbir.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/diffbir.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/inference.py' '*/configs/model/*' '*/ldm/*' '*/model/*' '*/utils/*' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffbir-validation-lpips.patch \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/diffbir.patch \
+    && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/wan/timm /opt/wan/cv2 \
+        /opt/pixart/ftfy /opt/pixart/wcwidth /opt/comfy/kornia /opt/comfy/kornia_rs /opt/tianyi/lbm/src/lpips "$root/" \
+    && rm /tmp/diffbir.tgz /tmp/diffbir-validation-lpips.patch /tmp/diffbir.patch /tmp/model-sources.env

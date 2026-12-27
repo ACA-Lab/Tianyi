@@ -1,6 +1,7 @@
 """Restore an image with DiffBIR v1 general, SwinIR and 50-step DDIM."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from utils.image import auto_resize, pad
 CONFIG = Path("/opt/tianyi/diffbir-v1/configs/model/cldm.yaml")
 
 
-def load_model():
+def load_model(device="cuda:0", *, checkpoint_hashes=None):
     source = json.loads(Path(__file__).with_name("config.json").read_text())
     weights = {"repo_id": source["repo_id"], "revision": source["revision"]}
     disable_xformers()
@@ -31,17 +32,27 @@ def load_model():
         (model.preprocess_model, "general_swinir_v1.ckpt"),
     ]:
         path = hf_hub_download(filename=filename, **weights)
-        load_state_dict(
-            component,
-            torch.load(path, map_location="cpu", weights_only=True),
-            strict=True,
-        )
+        with open(path, "rb") as file:
+            if checkpoint_hashes is not None:
+                digest = hashlib.sha256()
+                for block in iter(lambda: file.read(8 << 20), b""):
+                    digest.update(block)
+                if digest.hexdigest() != checkpoint_hashes[filename]:
+                    raise ValueError(
+                        f"Unexpected DiffBIR checkpoint contents: {filename}"
+                    )
+                file.seek(0)
+            state = torch.load(
+                file, map_location="cpu", weights_only=checkpoint_hashes is None
+            )
+        load_state_dict(component, state, strict=True)
+        del state
     model.freeze()
-    return model.cuda()
+    return model.to(device)
 
 
-def upscale(model, image, *, seed):
-    pl.seed_everything(seed)
+def upscale(model, image, *, seed, seed_everything=pl.seed_everything):
+    seed_everything(seed)
     full = image.convert("RGB").resize(
         (4 * image.width, 4 * image.height), Image.Resampling.BICUBIC
     )
@@ -64,17 +75,28 @@ def upscale(model, image, *, seed):
     )
 
 
-def main():
+def main(*, load=load_model, restore=upscale):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--image", type=Path)
+    source.add_argument("--requests", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    model = load_model()
-    with Image.open(args.image) as image:
-        restored = upscale(model, image, seed=args.seed)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    restored.save(args.output)
+    if args.requests:
+        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    elif args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--image requires --output")
+
+    model = load()
+    for request in requests:
+        with Image.open(request["image"]) as image:
+            restored = restore(model, image, seed=request["seed"])
+        output = Path(request["output"])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        restored.save(output)
 
 
 if __name__ == "__main__":

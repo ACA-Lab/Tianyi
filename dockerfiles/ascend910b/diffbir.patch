@@ -1,0 +1,41 @@
+--- a/inference.py
++++ b/inference.py
+@@ -71,5 +71,9 @@
+
+     shape = (n_samples, 4, height // 8, width // 8)
+-    x_T = torch.randn(shape, device=model.device, dtype=torch.float32)
++    from tianyi.platforms.Ascend_910B.noise import draw_noise
++
++    x_T = draw_noise(
++        shape, generator=torch.default_generator, device=model.device, dtype=torch.float32
++    )
+     if isinstance(sampler, SpacedSampler):
+         samples = sampler.sample(
+--- a/ldm/modules/attention.py
++++ b/ldm/modules/attention.py
+@@ -174,5 +174,5 @@
+         if _ATTN_PRECISION =="fp32":
+             # with torch.autocast(enabled=False, device_type = 'cuda'):
+-            with torch.autocast(enabled=False, device_type=str(x.device)):
++            with torch.autocast(enabled=False, device_type=x.device.type):
+                 q, k = q.float(), k.float()
+                 sim = einsum('b i d, b j d -> b i j', q, k) * self.scale
+--- a/model/ddim_sampler.py
++++ b/model/ddim_sampler.py
+@@ -17,6 +17,6 @@
+     def register_buffer(self, name, attr):
+         if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            if attr.device != self.model.device:
++                attr = attr.to(self.model.device)
+         setattr(self, name, attr)
+
+@@ -43,4 +43,7 @@
+                                                                                    ddim_timesteps=self.ddim_timesteps,
+                                                                                    eta=ddim_eta,verbose=verbose)
++        if ddim_eta == 0:
++            # DDIM uses zero variance here. Keep its buffers in FP32 on the NPU.
++            ddim_sigmas = ddim_sigmas.float()
+         self.register_buffer('ddim_sigmas', ddim_sigmas)
+         self.register_buffer('ddim_alphas', ddim_alphas)
