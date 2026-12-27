@@ -54,6 +54,7 @@ def evaluate(*, image_conditioned=False):
                 "EmptyHunyuanLatentVideo",
                 "WanImageToVideo",
                 "WanFunInpaintToVideo",
+                "WanVaceToVideo",
                 "LTXVImgToVideo",
                 "EmptyLTXVLatentVideo",
             }

@@ -2,7 +2,7 @@
 
 import json
 import sys
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -94,6 +94,8 @@ def wan_workspace(config, sampler, *, npu_solver=False):
         from comfy.k_diffusion import sampling
 
         solver = patch.object(sampling, "default_noise_sampler", sampler_noise)
+    elif sampler == "euler":
+        solver = nullcontext()
     elif npu_solver:
         solver = patch.object(uni_pc, "torch", UniPCTorch())
     else:
@@ -111,6 +113,33 @@ def wan_workspace(config, sampler, *, npu_solver=False):
                 folder.name, str(folder), is_default=True
             )
         yield work, nodes
+
+
+def lookup(kind):
+    import nodes
+    from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
+
+    if kind == "EmptyHunyuanLatentVideo":
+        return nodes_hunyuan.EmptyHunyuanLatentVideo
+    if kind == "CreateVideo":
+        return nodes_video.CreateVideo
+    return (
+        getattr(nodes_wan, kind) if hasattr(nodes_wan, kind) else getattr(nodes, kind)
+    )
+
+
+def render_video(graph, models, output, target):
+    from comfy_extras import nodes_video
+
+    settings = graph[output]["inputs"]
+    video = render_frames(graph, lookup, models, save_node=output, output_field="video")
+    video.save_to(
+        str(target),
+        format=nodes_video.Types.VideoContainer(settings["format"]),
+        codec=nodes_video.Types.VideoCodec("auto"),
+        metadata=None,
+        crf=None,
+    )
 
 
 @torch.inference_mode()
@@ -134,19 +163,7 @@ def generate(
         config, graph[sampler]["inputs"]["sampler_name"], npu_solver=npu_solver
     ) as (work, nodes):
         from comfy_api.latest import _ui as ui
-        from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
         from comfy_extras.nodes_model_advanced import ModelSamplingSD3
-
-        def lookup(kind):
-            if kind == "EmptyHunyuanLatentVideo":
-                return nodes_hunyuan.EmptyHunyuanLatentVideo
-            if kind == "CreateVideo":
-                return nodes_video.CreateVideo
-            return (
-                getattr(nodes_wan, kind)
-                if hasattr(nodes_wan, kind)
-                else getattr(nodes, kind)
-            )
 
         clip = load_text_encoder(graph["2"])
         model = load_transformer(graph["1"]["inputs"])
@@ -175,16 +192,7 @@ def generate(
             if condition:
                 condition(row, graph, models)
             if graph[output]["class_type"] == "SaveVideo":
-                video = render_frames(
-                    graph, lookup, models, save_node=output, output_field="video"
-                )
-                video.save_to(
-                    str(target),
-                    format=nodes_video.Types.VideoContainer(settings["format"]),
-                    codec=nodes_video.Types.VideoCodec("auto"),
-                    metadata=None,
-                    crf=None,
-                )
+                render_video(graph, models, output, target)
                 continue
             frames = render_frames(graph, lookup, models, save_node=output)
             ui.ImageSaveHelper.save_animated_webp(
