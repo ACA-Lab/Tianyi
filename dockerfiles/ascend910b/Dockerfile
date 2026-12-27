@@ -933,3 +933,10 @@ RUN root=/opt/tianyi/wan-alpha-v1 && mkdir -p "$root" \
     && patch -d "$root" --fuzz=0 -p1 < /tmp/wan-alpha-merged-dit.patch \
     && patch -d "$root" --fuzz=0 --ignore-whitespace -p1 < /tmp/wan-alpha.patch \
     && rm /tmp/wan22-lazy-device.patch /tmp/wan-alpha-merged-dit.patch /tmp/wan-alpha.patch
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/fastwan && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' \
+            '*/fastvideo/models/schedulers/base.py' '*/fastvideo/models/schedulers/scheduling_flow_unipc_multistep.py' \
+    && rm /tmp/video-sources.env
