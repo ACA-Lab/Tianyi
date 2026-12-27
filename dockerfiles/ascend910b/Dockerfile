@@ -1702,3 +1702,16 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/vgg-ttt.tgz --strip-components=1 -C "$root" --wildcards '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vgg-ttt.patch \
     && rm /tmp/vgg-ttt.tgz /tmp/vgg-ttt.patch /tmp/model-sources.env
+
+ARG OPENVID_REVISION=215fa7dc8adbc76cb183b4704c463b312181d3d1
+COPY ascend910b/openvid.patch /tmp/
+RUN root=/opt/tianyi/openvid && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NJU-PCALab/OpenVid/tar.gz/$OPENVID_REVISION" -o /tmp/openvid.tgz \
+    && tar -xzf /tmp/openvid.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/openvid/acceleration/checkpoint.py' '*/openvid/acceleration/communications.py' \
+        '*/openvid/acceleration/parallel_states.py' '*/openvid/models/layers/blocks.py' \
+        '*/openvid/models/stdit/stdit.py' '*/openvid/models/text_encoder/t5.py' \
+        '*/openvid/models/vae/vae.py' '*/openvid/schedulers/iddpm' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/openvid.patch \
+    && ln -s /opt/flux/sentencepiece /opt/flux/sentencepiece-0.2.1.dist-info "$root/" \
+    && rm /tmp/openvid.tgz /tmp/openvid.patch

@@ -840,6 +840,7 @@
 - [CineScale 1.3B](cinescale_1_3b/)
 - [ContentV-8B](contentv_8b/)
 - [NAVA](nava/)
+- [OpenVid STDiT](openvid_stdit/)
 - [I2VGen-XL](i2vgen_xl/)
 - [JoyVASA](joyvasa/)
 - [Kiwi-Edit 5B](kiwi_edit_5b/)

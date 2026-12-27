@@ -1,0 +1,152 @@
+--- a/openvid/models/layers/blocks.py
++++ b/openvid/models/layers/blocks.py
+@@ -19,5 +19,4 @@
+ import torch.nn.functional as F
+ import torch.utils.checkpoint
+-import xformers.ops
+ from einops import rearrange
+ from timm.models.vision_transformer import Mlp
+@@ -25,5 +24,4 @@
+ from openvid.acceleration.communications import all_to_all, split_forward_gather_backward
+ from openvid.acceleration.parallel_states import get_sequence_parallel_group
+-import ipdb
+
+ approx_gelu = lambda: nn.GELU(approximate="tanh")
+@@ -356,12 +354,9 @@
+         k, v = kv.unbind(2)
+
+-        #ipdb.set_trace()
+-
+-        attn_bias = None
+-        if mask is not None:
+-            attn_bias = xformers.ops.fmha.BlockDiagonalMask.from_seqlens([N] * B, mask)
+-        x = xformers.ops.memory_efficient_attention(q, k, v, p=self.attn_drop.p, attn_bias=attn_bias)
+-        #ipdb.set_trace()
+-
++        # Guidance pairs each prompt with a null embedding of the same length.
++        q = q.reshape(B, N, self.num_heads, self.head_dim).transpose(1, 2)
++        k = k.reshape(B, mask[0], self.num_heads, self.head_dim).transpose(1, 2)
++        v = v.reshape(B, mask[0], self.num_heads, self.head_dim).transpose(1, 2)
++        x = F.scaled_dot_product_attention(q, k, v).transpose(1, 2).contiguous()
+         x = x.view(B, -1, C)
+         x = self.proj(x)
+--- a/openvid/models/stdit/stdit.py
++++ b/openvid/models/stdit/stdit.py
+@@ -25,7 +25,5 @@
+     t2i_modulate,
+ )
+-from openvid.registry import MODELS
+-from openvid.utils.ckpt_utils import load_checkpoint
+-import ipdb
++
+
+
+@@ -118,5 +116,4 @@
+
+
+-@MODELS.register_module()
+ class STDiT(nn.Module):
+     def __init__(
+@@ -382,8 +379,12 @@
+
+
+-@MODELS.register_module("STDiT-XL/2")
+ def STDiT_XL_2(from_pretrained=None, del_y_embedder=False, **kwargs):
+     model = STDiT(depth=28, hidden_size=1152, patch_size=(1, 2, 2), num_heads=16, **kwargs)
+     if from_pretrained is not None:
+-        load_checkpoint(model, from_pretrained, del_y_embedder)
++        checkpoint = torch.load(from_pretrained, map_location="cpu", weights_only=True)
++        state = checkpoint.get("state_dict", checkpoint)
++        # The input grid determines both sinusoidal position tables.
++        state["pos_embed"] = model.pos_embed
++        state["pos_embed_temporal"] = model.pos_embed_temporal
++        model.load_state_dict(state, strict=True)
+     return model
+--- a/openvid/models/text_encoder/t5.py
++++ b/openvid/models/text_encoder/t5.py
+@@ -34,5 +34,4 @@
+ from transformers import AutoTokenizer, T5EncoderModel
+
+-from openvid.registry import MODELS
+
+
+@@ -258,5 +257,4 @@
+
+
+-@MODELS.register_module("t5")
+ class T5Encoder:
+     def __init__(
+--- a/openvid/models/vae/vae.py
++++ b/openvid/models/vae/vae.py
+@@ -4,8 +4,6 @@
+ from einops import rearrange
+
+-from openvid.registry import MODELS
+
+
+-@MODELS.register_module()
+ class VideoAutoencoderKL(nn.Module):
+     def __init__(self, from_pretrained=None, micro_batch_size=None):
+@@ -58,5 +56,4 @@
+
+
+-@MODELS.register_module()
+ class VideoAutoencoderKLTemporalDecoder(nn.Module):
+     def __init__(self, from_pretrained=None):
+--- a/openvid/schedulers/iddpm/__init__.py
++++ b/openvid/schedulers/iddpm/__init__.py
+@@ -3,12 +3,9 @@
+ import torch
+
+-from openvid.registry import SCHEDULERS
+
+ from . import gaussian_diffusion as gd
+ from .respace import SpacedDiffusion, space_timesteps
+-import ipdb
+
+
+-@SCHEDULERS.register_module("iddpm")
+ class IDDPM(SpacedDiffusion):
+     def __init__(
+@@ -66,8 +63,10 @@
+     ):
+         n = len(prompts)
+-        z = torch.randn(n, *z_size, device=device)
++        z = self.noise((n, *z_size), device=device, dtype=torch.float32)
+         z = torch.cat([z, z], 0)
+         model_args = text_encoder.encode(prompts)
+-        y_null = text_encoder.null(n)
++        model_args["y"] = model_args["y"].to(device)
++        model_args["mask"] = model_args["mask"].to(device)
++        y_null = text_encoder.null(n).to(device)
+         model_args["y"] = torch.cat([model_args["y"], y_null], 0)
+         if additional_args is not None:
+@@ -81,5 +80,5 @@
+             clip_denoised=False,
+             model_kwargs=model_args,
+-            progress=True,
++            progress=False,
+             device=device,
+         )
+--- a/openvid/schedulers/iddpm/gaussian_diffusion.py
++++ b/openvid/schedulers/iddpm/gaussian_diffusion.py
+@@ -18,5 +18,4 @@
+
+ from .diffusion_utils import discretized_gaussian_log_likelihood, normal_kl
+-import ipdb
+ import torch
+
+@@ -397,5 +396,5 @@
+             model_kwargs=model_kwargs,
+         )
+-        noise = th.randn_like(x)
++        noise = self.noise.like(x)
+         nonzero_mask = (t != 0).float().view(-1, *([1] * (len(x.shape) - 1)))  # no noise when t == 0
+         if cond_fn is not None:
+@@ -845,5 +844,5 @@
+     :return: a tensor of shape [batch_size, 1, ...] where the shape has K dims.
+     """
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+     while len(res.shape) < len(broadcast_shape):
+         res = res[..., None]
