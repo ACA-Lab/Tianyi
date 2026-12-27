@@ -69,3 +69,26 @@ def evaluate_kid(model, benchmark):
         check=True,
         env=env,
     )
+
+
+def evaluate_directory(benchmark, python_path, *command):
+    parser = argparse.ArgumentParser(
+        description=f"Evaluate {benchmark} on Ascend 910B."
+    )
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / benchmark)
+    args = parser.parse_args()
+    subprocess.run(
+        [
+            "bash",
+            ROOT / "scripts/run_ascend910b.sh",
+            *command,
+            "--output-dir",
+            "/outputs",
+        ],
+        env={
+            **os.environ,
+            "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve()),
+            "TIANYI_ASCEND_PYTHONPATH": python_path,
+        },
+        check=True,
+    )

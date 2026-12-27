@@ -1008,6 +1008,7 @@
 
 ## 3D reconstruction
 
+- [CraftsMan v1.5](craftsman/)
 - [FreeSplatter-S](freesplatter_scene/)
 - [InstantMesh](instantmesh/)
 - [LGM](lgm/)

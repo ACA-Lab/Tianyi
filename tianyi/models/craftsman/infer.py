@@ -11,7 +11,7 @@ REPO_ID = "craftsman3d/craftsman"
 REVISION = "df4ddf7544cc2e75c5d24cb8605d8e91f0fa4abc"
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     model = Path(
         snapshot_download(
             REPO_ID, revision=REVISION, allow_patterns=["config.yaml", "model.ckpt"]
@@ -25,7 +25,7 @@ def load_pipeline():
         OmegaConf.save(config, directory / "config.yaml")
         (directory / "model.ckpt").symlink_to(model / "model.ckpt")
         return CraftsManPipeline.from_pretrained(
-            str(directory), device="cuda:0", torch_dtype=torch.float32
+            str(directory), device=device, torch_dtype=torch.float32
         )
 
 
@@ -42,7 +42,7 @@ def reconstruct(pipeline, image, output, seed=417):
     result.meshes[0].export(str(output))
 
 
-def main():
+def main(loader=load_pipeline):
     parser = argparse.ArgumentParser(
         description="Reconstruct an OBJ mesh from one image using CraftsMan."
     )
@@ -50,7 +50,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=417)
     args = parser.parse_args()
-    reconstruct(load_pipeline(), args.image, args.output, args.seed)
+    reconstruct(loader(), args.image, args.output, args.seed)
 
 
 if __name__ == "__main__":

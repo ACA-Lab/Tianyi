@@ -2367,3 +2367,14 @@ RUN root=/opt/tianyi/wala && source="WaLa-$WALA_REVISION" \
         /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/ultrashape/lightning_utilities* \
         /opt/tianyi/ultrashape/torchmetrics* "$root/" \
     && rm /tmp/wala.tgz /tmp/wala*.patch
+
+ARG CRAFTSMAN_REVISION=f87d6a54ef7e818581b1c97a2aa962dc731306a0
+COPY craftsman-inference.patch ascend910b/craftsman.patch /tmp/
+RUN root=/opt/tianyi/craftsman && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/CraftsMan3D/tar.gz/$CRAFTSMAN_REVISION" -o /tmp/craftsman.tgz \
+    && tar xzf /tmp/craftsman.tgz -C "$root" --strip-components=1 --wildcards '*/craftsman' '*/README.md' \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/craftsman-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/craftsman.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" jaxtyping==0.2.28 typeguard==2.13.3 \
+    && ln -s /opt/wan/timm "$root/" \
+    && rm /tmp/craftsman.tgz /tmp/craftsman*.patch

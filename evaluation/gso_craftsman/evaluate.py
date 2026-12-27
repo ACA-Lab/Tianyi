@@ -10,7 +10,7 @@ from evaluation.gso_similarity import score_mesh
 from tianyi.models.craftsman.infer import load_pipeline, reconstruct
 
 
-def main():
+def main(loader=load_pipeline):
     parser = argparse.ArgumentParser(
         description="Evaluate CraftsMan on the frozen 30-image GSO subset."
     )
@@ -19,7 +19,7 @@ def main():
 
     fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
     subset = fixtures[::2][:25] + fixtures[1::2][:5]
-    pipeline = load_pipeline()
+    pipeline = loader()
     rows = []
     for fixture, directory in prepare_rgb(args.output_dir, subset):
         output = directory / "mesh.obj"

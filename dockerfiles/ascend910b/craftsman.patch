@@ -1,0 +1,97 @@
+--- a/craftsman/models/autoencoders/michelangelo_autoencoder.py
++++ b/craftsman/models/autoencoders/michelangelo_autoencoder.py
+@@ -207,5 +207,5 @@
+                          bounds: Union[Tuple[float], List[float], float] = (-1.05, -1.05, -1.05, 1.05, 1.05, 1.05),
+                          octree_depth: int = 8,
+-                         num_chunks: int = 100000,
++                         num_chunks: int = 8192,
+                          use_flashVDM: bool = True,
+                          ):
+--- a/craftsman/models/autoencoders/volume_decoders.py
++++ b/craftsman/models/autoencoders/volume_decoders.py
+@@ -194,5 +194,5 @@
+         **kwargs,
+     ):
+-        device = latents.device
++        device = torch.device("cpu")
+         dtype = latents.dtype
+
+@@ -232,5 +232,5 @@
+             queries = xyz_samples[start: start + num_chunks, :]
+             batch_queries = repeat(queries, "p c -> b p c", b=batch_size)
+-            features = geo_decoder(queries=batch_queries, latents=latents)
++            features = geo_decoder(queries=batch_queries.to(latents), latents=latents).cpu()
+             batch_features.append(features)
+
+@@ -267,5 +267,5 @@
+                 queries = next_points[start: start + num_chunks, :]
+                 batch_queries = repeat(queries, "p c -> b p c", b=batch_size)
+-                features = geo_decoder(queries=batch_queries.to(latents.dtype), latents=latents)
++                features = geo_decoder(queries=batch_queries.to(latents), latents=latents).cpu()
+                 batch_features.append(features)
+             grid_features = torch.cat(batch_features, dim=1)
+--- a/craftsman/systems/shape_diffusion.py
++++ b/craftsman/systems/shape_diffusion.py
+@@ -260,5 +260,5 @@
+
+         if seed != None:
+-            generator = torch.Generator(device="cuda").manual_seed(seed)
++            generator = torch.Generator(device="cpu").manual_seed(seed)
+         else:
+             generator = None
+--- a/craftsman/systems/utils.py
++++ b/craftsman/systems/utils.py
+@@ -161,5 +161,7 @@
+     if do_classifier_free_guidance:
+         bsz = bsz // 2
+-    latents = torch.randn(
++    from tianyi.platforms.Ascend_910B.noise import draw_noise
++
++    latents = draw_noise(
+         (bsz, *shape),
+         generator=generator,
+--- a/craftsman/utils/misc.py
++++ b/craftsman/utils/misc.py
+@@ -35,5 +35,5 @@
+
+ def get_device():
+-    return torch.device(f"cuda:{get_rank()}")
++    return torch.device("npu:0")
+
+
+--- a/craftsman/utils/saving.py
++++ b/craftsman/utils/saving.py
+@@ -10,5 +10,4 @@
+ import torch
+ import trimesh
+-import wandb
+ from matplotlib import cm
+ from matplotlib.colors import LinearSegmentedColormap
+@@ -121,4 +120,6 @@
+         cv2.imwrite(filename, img)
+         if name and self._wandb_logger:
++            import wandb
++
+             wandb.log(
+                 {
+@@ -233,4 +234,6 @@
+         cv2.imwrite(filename, img)
+         if name and self._wandb_logger:
++            import wandb
++
+             wandb.log(
+                 {
+@@ -325,4 +328,6 @@
+         cv2.imwrite(save_path, img)
+         if name and self._wandb_logger:
++            import wandb
++
+             wandb.log({name: wandb.Image(save_path), "trainer/global_step": step})
+         return save_path
+@@ -423,4 +428,6 @@
+             imageio.mimsave(save_path, imgs, fps=fps)
+         if name and self._wandb_logger:
++            import wandb
++
+             wandb.log(
+                 {
