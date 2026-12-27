@@ -2298,3 +2298,15 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/partcrafter && mkdir -p "$root"
     && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter-inference.patch \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/partcrafter.patch \
     && rm /tmp/partcrafter.tgz /tmp/partcrafter-inference.patch /tmp/partcrafter.patch /tmp/model-sources.env
+
+ARG MIDI_3D_REVISION=b6ec9f62532320ff0db671da84381cd60ac1db9b
+RUN root=/opt/tianyi/midi-3d && mkdir -p "$root" \
+    && source="MIDI-3D-$MIDI_3D_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/MIDI-3D/tar.gz/$MIDI_3D_REVISION" -o /tmp/midi-3d.tgz \
+    && echo 'ec4b7265949549abb0203e2f723eb354bdbd9a51d6afa5434ecb75336a13043e  /tmp/midi-3d.tgz' | sha256sum -c - \
+    && tar xzf /tmp/midi-3d.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/midi" \
+        "$source/scripts/__init__.py" "$source/scripts/inference_midi.py" \
+    && sed -i '/^import gradio as gr$/d; s/torch.cuda.empty_cache()/torch.npu.empty_cache()/' "$root/scripts/inference_midi.py" \
+    && sed -i '/^from torch_cluster import fps$/d; /# fps sampling/a\        from torch_cluster import fps' \
+        "$root/midi/models/autoencoders/autoencoder_kl_triposg.py" \
+    && rm /tmp/midi-3d.tgz

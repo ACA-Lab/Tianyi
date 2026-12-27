@@ -1002,6 +1002,7 @@
 
 - [FreeSplatter-S](freesplatter_scene/)
 - [LGM](lgm/)
+- [MIDI-3D](midi_3d/)
 - [One-2-3-45](one2345/)
 - [Stable Fast 3D](stable_fast_3d/)
 - [TripoSR](triposr/)

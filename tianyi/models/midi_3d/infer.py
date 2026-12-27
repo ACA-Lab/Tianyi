@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def reconstruct(config, image, mask, output, seed):
+def reconstruct(config, image, mask, output, seed, *, device="cuda"):
     import torch
     from midi.pipelines.pipeline_midi import MIDIPipeline
 
@@ -17,7 +17,7 @@ def reconstruct(config, image, mask, output, seed):
 
     checkpoint = snapshot_download(**config["checkpoint"])
     model = MIDIPipeline.from_pretrained(checkpoint, local_files_only=True)
-    model = model.to("cuda", torch.bfloat16)
+    model = model.to(device, torch.bfloat16)
     model.init_custom_adapter(
         set_self_attn_module_names=[f"blocks.{index}" for index in range(8, 13)]
     )
@@ -33,7 +33,7 @@ def reconstruct(config, image, mask, output, seed):
     scene.export(str(output))
 
 
-def main():
+def main(generate=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--mask", type=Path, required=True)
@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text())
-    reconstruct(config, args.image, args.mask, args.output, args.seed)
+    generate(config, args.image, args.mask, args.output, args.seed)
 
 
 if __name__ == "__main__":

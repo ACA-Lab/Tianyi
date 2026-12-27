@@ -87,7 +87,7 @@ def score(mesh, reference):
     }
 
 
-def main():
+def main(generate=reconstruct):
     from evaluation.gso_registered_data import rendering_archive
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -104,7 +104,7 @@ def main():
     mesh = output / "scene.glb"
     if not args.score_only:
         config = json.loads(CONFIG.read_text())
-        reconstruct(config, image, mask, mesh, fixture["seed"])
+        generate(config, image, mask, mesh, fixture["seed"])
     metrics = {
         "object_key": fixture["object_key"],
         "seed": fixture["seed"],
