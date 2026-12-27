@@ -605,6 +605,7 @@
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
 - [Qwen Edit 2511 Anything2Real](qwen_edit_anything2real/)
 - [Qwen Image Edit 2511 Lightning 4-step BF16](qwen_edit_2511_lightning_4step/)
+- [Qwen Edit 2511 Extract Outfit](qwen_edit_extract_outfit/)
 - [Qwen Edit 2511 Object Remover V2](qwen_edit_object_remover_v2/)
 - [Qwen Edit 2509 Multi-Angle Lighting](qwen_multi_angle_lighting/)
 - [Qwen Gaussian Splash](qwen_gaussian_splash/)
