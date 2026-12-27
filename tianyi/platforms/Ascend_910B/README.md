@@ -777,6 +777,10 @@
 - [Wan2.1 LongCat step 500](wan21_longcat_step500/)
 - [Wan2.1 LongCat step 1500](wan21_longcat_step1500/)
 
+## Face detection
+
+- [FaceXLib RetinaFace ResNet50](facexlib_retinaface/)
+
 ## Surface normals
 
 - [DSINE](dsine/)
