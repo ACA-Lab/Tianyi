@@ -39,3 +39,19 @@ C500 writes the videos and `metrics.json` to `outputs/omnidreams/cmht15-c500`.
 Both judges run on CPU. The file contains the mean subject and background
 scores and both scores for each seed. Use the subject score for the original
 CMHT comparison and report the background score separately.
+
+## Ascend 910B
+
+Use the A100 Ludus renderer to prepare the same 15 windows from the CMHT download above.
+
+```bash
+python3 -m evaluation.cmht_omnidreams.evaluate --prepare-only --output-dir outputs/omnidreams/cmht15-ascend910b
+```
+
+Copy that directory to the same path on the 910B host. Generate the clips and score them with DINO and DreamSim on CPU.
+
+```bash
+python3 -m evaluation.cmht_omnidreams.evaluate_ascend910b
+```
+
+The comparison uses `vbench_i2v_subject_proxy` in `metrics.json`. The file also includes the background score and per-window results.

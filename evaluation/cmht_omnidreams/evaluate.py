@@ -13,6 +13,11 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/omnidreams/cmht15")
     )
+    parser.add_argument(
+        "--prepare-only",
+        action="store_true",
+        help="Stop after rendering the CMHT inputs.",
+    )
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
@@ -29,6 +34,8 @@ def main():
         env=env,
         check=True,
     )
+    if args.prepare_only:
+        return
     subprocess.run(
         [inference, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )

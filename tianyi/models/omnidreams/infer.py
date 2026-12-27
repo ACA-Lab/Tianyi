@@ -14,11 +14,10 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from omnidreams.config import OMNIDREAMS_PIPELINE_CONFIG
 from PIL import Image
 
-DEVICE = "cuda:0"
 BLOCKS = [(0, 5), (5, 13), (13, 21), (21, 29)]
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     checkpoint = hf_hub_download(
         "nvidia/omni-dreams-models",
         "single_view/2b_res720p_30fps_i2v_hdmap_distilled.pt",
@@ -53,31 +52,32 @@ def load_pipeline():
         },
     )
     torch.manual_seed(42)
-    return config.setup().to(DEVICE).eval()
+    return config.setup().to(device).eval()
 
 
-def read_frames(paths):
+def read_frames(paths, device):
     images = []
     for path in paths:
         with Image.open(path) as image:
             images.append(np.asarray(image.convert("RGB"), dtype=np.uint8))
     stack = np.stack(images)
     tensor = torch.from_numpy(stack).permute(0, 3, 1, 2)[None, None].contiguous()
-    return tensor.to(DEVICE, dtype=torch.bfloat16) / 127.5 - 1.0
+    return tensor.to(device, dtype=torch.bfloat16) / 127.5 - 1.0
 
 
-def generate_frames(pipe, request, directory):
+def generate_frames(pipe, request, directory, device):
     seed = request["seed"]
     torch.manual_seed(seed)
     pipe.diffusion_model.rng.manual_seed(seed)
-    image = read_frames([request["image"]])
+    image = read_frames([request["image"]], device)
     cache = pipe.initialize_cache(
         text=[[request["prompt"]]], image=image, view_names=["front"]
     )
     condition_dir = Path(request["condition"])
     for block, (start, stop) in enumerate(BLOCKS):
         condition = read_frames(
-            condition_dir / f"condition_{i:03d}.png" for i in range(start, stop)
+            (condition_dir / f"condition_{i:03d}.png" for i in range(start, stop)),
+            device,
         )
         frames = pipe.generate(autoregressive_index=block, input=condition, cache=cache)
         if (
@@ -98,10 +98,10 @@ def generate_frames(pipe, request, directory):
             )
         pipe.finalize(autoregressive_index=block, cache=cache)
         del condition, frames, pixels
-        torch.cuda.empty_cache()
+        torch.get_device_module(device).empty_cache()
 
 
-def main():
+def main(*, device="cuda:0", ffmpeg="ffmpeg"):
     parser = argparse.ArgumentParser(description=__doc__)
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--requests", type=Path)
@@ -120,18 +120,19 @@ def main():
             parser.error("--image requires --condition, --prompt and --output")
         requests = [vars(args)]
 
-    pipe = load_pipeline()
+    device = torch.device(device)
+    pipe = load_pipeline(device)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory() as temporary:
             frames = Path(temporary)
-            generate_frames(pipe, request, frames)
+            generate_frames(pipe, request, frames, device)
             gc.collect()
-            torch.cuda.empty_cache()
+            torch.get_device_module(device).empty_cache()
             subprocess.run(
                 [
-                    "ffmpeg",
+                    ffmpeg,
                     "-y",
                     "-v",
                     "error",

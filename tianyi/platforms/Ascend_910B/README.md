@@ -1032,6 +1032,7 @@
 
 ## Autoregressive video
 
+- [OmniDreams](omnidreams/)
 - [MemFlow](memflow/)
 - [HiAR](hiar/)
 - [ShotStream](shotstream/)

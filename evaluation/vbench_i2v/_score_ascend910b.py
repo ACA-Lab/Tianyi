@@ -5,8 +5,9 @@ from unittest.mock import patch
 from evaluation.vbench_t2v._score_ascend910b import run
 
 
-def score():
-    from evaluation.vbench_i2v._score import main
+def score(main=None):
+    if main is None:
+        from evaluation.vbench_i2v._score import main
 
     with (
         patch("peft.peft_model.infer_device", return_value="cpu"),

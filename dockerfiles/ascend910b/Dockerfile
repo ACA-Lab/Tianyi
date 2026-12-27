@@ -1785,3 +1785,19 @@ RUN root=/opt/tianyi/one2345 \
     && sed -i 's/clip.load(name=model, device=device, jit=jit)/clip.load(name=model, device=device, jit=jit, download_root=torch.hub.get_dir())/' \
         "$root/ldm/modules/encoders/modules.py" \
     && rm /tmp/one2345.tgz /tmp/one2345-inference.patch /tmp/one2345.patch
+
+ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
+COPY omnidreams-text-encoder.patch ascend910b/omnidreams.patch /tmp/
+RUN root=/opt/tianyi/flashdreams \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/flashdreams/tar.gz/$FLASHDREAMS_REVISION" -o /tmp/flashdreams.tgz \
+    && tar -xzf /tmp/flashdreams.tgz --strip-components=1 -C "$root" \
+        "flashdreams-$FLASHDREAMS_REVISION/LICENSE" "flashdreams-$FLASHDREAMS_REVISION/LICENSES" \
+        "flashdreams-$FLASHDREAMS_REVISION/NOTICE" "flashdreams-$FLASHDREAMS_REVISION/flashdreams/flashdreams" \
+        "flashdreams-$FLASHDREAMS_REVISION/integrations_v2/omnidreams" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/omnidreams-text-encoder.patch \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/omnidreams.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        loguru==0.7.3 nvidia-ml-py==13.615.71 triton==3.8.0 tyro==1.0.17 docstring-parser==0.18.0 typeguard==4.7.0 \
+    && ln -s /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio "$root/" \
+    && rm /tmp/flashdreams.tgz /tmp/omnidreams-text-encoder.patch /tmp/omnidreams.patch

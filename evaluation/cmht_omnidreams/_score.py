@@ -9,7 +9,7 @@ from evaluation.vbench_i2v._judge_assets import prepare_judges
 from evaluation.vbench_i2v._score import decode_all_frames
 
 
-def main():
+def main(*, device="cuda", threads=8):
     output = Path("/outputs")
     requests = [
         json.loads(line)
@@ -22,7 +22,7 @@ def main():
         if decode_all_frames(video) != 29:
             raise ValueError(f"Expected 29 decoded frames in {video}")
 
-    torch.set_num_threads(8)
+    torch.set_num_threads(threads)
     torch.manual_seed(0)
     work = output / "judges"
     with prepare_judges(work):
@@ -30,15 +30,18 @@ def main():
         from vbench2_beta_i2v.i2v_background import i2v_background
         from vbench2_beta_i2v.i2v_subject import i2v_subject
 
-        dino = torch.hub.load("/opt/dino", "dino_vitb16", source="local").cuda().eval()
-        dino.requires_grad_(False)
-        subject, subject_rows = i2v_subject(dino, pairs, "cuda")
-        del dino
-        torch.cuda.empty_cache()
-        dream, _ = dreamsim(
-            pretrained=True, device="cuda", cache_dir=str(work / "models")
+        dino = (
+            torch.hub.load("/opt/dino", "dino_vitb16", source="local").to(device).eval()
         )
-        background, background_rows = i2v_background(dream, pairs, "cuda")
+        dino.requires_grad_(False)
+        subject, subject_rows = i2v_subject(dino, pairs, device)
+        del dino
+        if device == "cuda":
+            torch.cuda.empty_cache()
+        dream, _ = dreamsim(
+            pretrained=True, device=device, cache_dir=str(work / "models")
+        )
+        background, background_rows = i2v_background(dream, pairs, device)
 
     per_sample = [
         {

@@ -1,0 +1,186 @@
+--- a/flashdreams/flashdreams/core/attention/cp.py
++++ b/flashdreams/flashdreams/core/attention/cp.py
+@@ -42,6 +42,11 @@
+     query: Tensor, key: Tensor, value: Tensor, return_lse: bool = False
+ ) -> tuple[Tensor, Tensor | None]:
+     """Scaled dot-product attention via CuDNN backend."""
++    if not return_lse:
++        out = torch.nn.functional.scaled_dot_product_attention(
++            query.contiguous(), key.contiguous(), value.contiguous()
++        )
++        return out, None
+     out, lse, *_ = _sdpa_cudnn(
+         query,
+         key,
+--- a/flashdreams/flashdreams/core/attention/rope.py
++++ b/flashdreams/flashdreams/core/attention/rope.py
+@@ -28,7 +28,6 @@
+ from torch.distributed import ProcessGroup
+ from torch.distributed.tensor.device_mesh import DeviceMesh
+
+-from flashdreams.core.attention.rope_kernel import apply_rotary_pos_emb
+ from flashdreams.core.distributed.context_parallel import split_inputs_cp
+
+ T = TypeVar("T")
+@@ -461,7 +460,7 @@
+
+
+ def apply_rope_freqs(x: Tensor, freqs: Tensor, interleaved: bool = False) -> Tensor:
+-    """Apply RoPE frequencies to ``x`` in place via the fused Triton kernel.
++    """Apply RoPE frequencies to ``x`` in place for the split-half layout.
+
+     Writes back in place because every call site passes a freshly
+     materialised Q or K — there is no autograd graph to preserve.
+@@ -477,4 +476,9 @@
+     Returns:
+         Rotated tensor of shape ``[B, S, H, D]``, sharing storage with ``x``.
+     """
+-    return apply_rotary_pos_emb(x, freqs, interleaved=interleaved, inplace=True)
++    if interleaved:
++        raise ValueError("OmniDreams uses split-half RoPE")
++    a, b = x.chunk(2, dim=-1)
++    angle = freqs[:, 0, 0, : a.shape[-1]][None, :, None].float()
++    cos, sin = angle.cos().to(a.dtype), angle.sin().to(a.dtype)
++    return x.copy_(torch.cat([a * cos - b * sin, b * cos + a * sin], dim=-1))
+--- a/flashdreams/flashdreams/core/checkpoint/load.py
++++ b/flashdreams/flashdreams/core/checkpoint/load.py
+@@ -45,7 +45,7 @@
+     disk_space_error_from_exception,
+     ensure_free_disk,
+ )
+-from flashdreams.core.io.s3_filesystem import S3FileSystem, S3StorageReader
++
+
+ _OMNIDREAMS_CHECKPOINT_CREDENTIAL_PATH = "credentials/s3_checkpoint.secret"
+ _OMNIDREAMS_CHECKPOINT_LOCAL_CACHE_DIR = os.path.expanduser(
+@@ -556,6 +556,8 @@
+         ``S3StorageReader`` for ``s3://`` paths, ``FileSystemReader`` otherwise.
+     """
+     if checkpoint_path.startswith("s3://"):
++        from flashdreams.core.io.s3_filesystem import S3StorageReader
++
+         return S3StorageReader(credential_path=credential_path, path=checkpoint_path)
+     else:
+         return FileSystemReader(checkpoint_path)
+@@ -1085,6 +1087,8 @@
+ ) -> dict[str, torch.Tensor]:
+     """Load checkpoint from S3."""
+     logger.info(f"Downloading checkpoint from S3: {s3_path}")
++    from flashdreams.core.io.s3_filesystem import S3FileSystem
++
+     s3_fs = S3FileSystem(credential_path=credential_path)
+     with s3_fs.create_stream(s3_path, "rb") as stream:
+         data_bytes = stream.read()
+--- a/flashdreams/flashdreams/infra/diffusion/model/base.py
++++ b/flashdreams/flashdreams/infra/diffusion/model/base.py
+@@ -131,10 +131,10 @@
+         """
+         if self.config.seed is None:
+             return None
+-        if self._rng is None or self._rng.device != self.device:
+-            self._rng = torch.Generator(device=self.device).manual_seed(
+-                self.config.seed
+-            )
++        if self._rng is None:
++            from tianyi.platforms.Ascend_910B.omnidreams.noise import OmniDreamsNoise
++
++            self._rng = OmniDreamsNoise(self.config.seed)
+         return self._rng
+
+     @property
+--- a/flashdreams/flashdreams/infra/diffusion/scheduler/fm.py
++++ b/flashdreams/flashdreams/infra/diffusion/scheduler/fm.py
+@@ -256,10 +256,10 @@
+             if i > 0:
+                 assert clean is not None
+                 if reference_sampling:
+-                    noise = torch.empty_like(clean).normal_(generator=rng)
++                    noise = rng.like(clean)
+                     state_dtype = clean.dtype
+                 else:
+-                    noise = torch.empty_like(noisy).normal_(generator=rng)
++                    noise = rng.like(noisy)
+                     state_dtype = input_dtype
+                 noisy = ((1.0 - sigma) * clean + sigma * noise).to(state_dtype)
+             flow = predict_flow(noisy, timestep)
+@@ -285,5 +285,5 @@
+         full_t = self._full_timesteps
+         idx = torch.argmin((full_t - timestep.to(full_t.dtype)).abs()).reshape(1)
+         sigma = self._full_sigmas.index_select(0, idx).reshape(())
+-        noise = torch.empty_like(clean_input).normal_(generator=rng)
++        noise = rng.like(clean_input)
+         return ((1.0 - sigma) * clean_input + sigma * noise).to(clean_input.dtype)
+--- a/flashdreams/flashdreams/infra/diffusion/transformer/base.py
++++ b/flashdreams/flashdreams/infra/diffusion/transformer/base.py
+@@ -193,12 +193,7 @@
+             Initial latent tensor for scheduler sampling.
+         """
+         del cache, input
+-        return torch.randn(
+-            latent_shape,
+-            device=self.device,
+-            dtype=self.dtype,
+-            generator=rng,
+-        )
++        return rng(latent_shape, device=self.device, dtype=self.dtype)
+
+     def postprocess_clean_latent(
+         self,
+--- a/integrations_v2/omnidreams/impl/transformer/network.py
++++ b/integrations_v2/omnidreams/impl/transformer/network.py
+@@ -352,17 +352,18 @@
+         assert x.ndim == 6, f"x must be a 6D tensor, but got shape {x.shape}"
+
+         if flatten_thw:
+-            pattern = "... v (t kt) c (h kh) (w kw) -> ... v (t h w) (c kt kh kw)"
++            pattern = "bv (t kt) c (h kh) (w kw) -> bv (t h w) (c kt kh kw)"
+         else:
+-            pattern = "... v (t kt) c (h kh) (w kw) -> ... v t (h w) (c kt kh kw)"
+-
++            pattern = "bv (t kt) c (h kh) (w kw) -> bv t (h w) (c kt kh kw)"
++
++        batch_views = x.shape[:2]
+         x = rearrange(
+-            x,
++            x.flatten(0, 1),
+             pattern,
+             kt=self.config.patch_temporal,
+             kh=self.config.patch_spatial,
+             kw=self.config.patch_spatial,
+-        )
++        ).unflatten(0, batch_views)
+
+         if process_groups is not None:
+             assert cp_dims is not None and len(cp_dims) == len(process_groups), (
+@@ -396,10 +397,10 @@
+             Unpatched tensor with shape ``[B, V, T, C, H, W]``.
+         """
+         if flatten_thw:
+-            pattern = "b v (t h w) (c kt kh kw) -> b v (t kt) c (h kh) (w kw)"
++            pattern = "bv (t h w) (c kt kh kw) -> bv (t kt) c (h kh) (w kw)"
+             assert x.ndim == 4, f"x must be a 4D tensor, but got shape {x.shape}"
+         else:
+-            pattern = "b v t (h w) (c kt kh kw) -> b v (t kt) c (h kh) (w kw)"
++            pattern = "bv t (h w) (c kt kh kw) -> bv (t kt) c (h kh) (w kw)"
+             assert x.ndim == 5, f"x must be a 5D tensor, but got shape {x.shape}"
+
+         if process_groups is not None:
+@@ -414,15 +415,16 @@
+                     )
+                     x = cat_outputs_cp(x, seq_dim=cp_dim, cp_group=process_group)
+
++        batch_views = x.shape[:2]
+         x = rearrange(
+-            x,
++            x.flatten(0, 1),
+             pattern,
+             h=pH,
+             w=pW,
+             kt=self.config.patch_temporal,
+             kh=self.config.patch_spatial,
+             kw=self.config.patch_spatial,
+-        )
++        ).unflatten(0, batch_views)
+         return x  # [B, V, T, C, H, W]
+
+     def initialize_cache(
