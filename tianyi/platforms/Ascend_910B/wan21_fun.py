@@ -1,26 +1,13 @@
 """Run Wan2.1-Fun on one Ascend 910B."""
 
-import math
 import os
 from pathlib import Path
 from unittest.mock import patch
 
-import numpy as np
 import torch
 
 from tianyi.platforms.Ascend_910B.device import use_fp32
-from tianyi.platforms.Ascend_910B.noise import normal_block
-
-
-def draw_noise(shape, *, generator, device, dtype):
-    # Each request draws one video latent, up to four values per A100 thread.
-    size = math.prod(shape)
-    block = 4 * 108 * 2048
-    values = np.empty(size, dtype=np.float32)
-    for counter, start in enumerate(range(0, size, block)):
-        part = values[start : start + block]
-        part[:] = normal_block(generator.initial_seed(), part.shape, counter)
-    return torch.from_numpy(values.reshape(shape)).to(dtype).to(device)
+from tianyi.platforms.Ascend_910B.noise import draw_noise
 
 
 def main(name, *, prepare=None):

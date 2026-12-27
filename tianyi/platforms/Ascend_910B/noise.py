@@ -82,3 +82,18 @@ def klein_latents(seed):
     import torch
 
     return torch.from_numpy(normal_block(seed, (1, 128, 64, 64), 0)).bfloat16()
+
+
+def draw_noise(shape, *, generator, device, dtype):
+    """Draw the first latent of a request, up to four values per A100 thread."""
+    import math
+
+    import torch
+
+    size = math.prod(shape)
+    block = 4 * 108 * 2048
+    values = np.empty(size, dtype=np.float32)
+    for counter, start in enumerate(range(0, size, block)):
+        part = values[start : start + block]
+        part[:] = normal_block(generator.initial_seed(), part.shape, counter)
+    return torch.from_numpy(values.reshape(shape)).to(dtype).to(device)

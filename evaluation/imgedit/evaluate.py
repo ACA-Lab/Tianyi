@@ -16,6 +16,7 @@ def main(
     *,
     ascend=False,
     judge_451=(),
+    fast_processor=False,
     prepare_module=None,
 ):
     p = argparse.ArgumentParser(description=__doc__)
@@ -102,7 +103,11 @@ def main(
             "-m",
             "evaluation.imgedit._judge",
             *(["--device-map", "npu:0"] if ascend else []),
-            *(["--fast-processor"] if options.get("imgedit_fast_processor") else []),
+            *(
+                ["--fast-processor"]
+                if fast_processor or options.get("imgedit_fast_processor")
+                else []
+            ),
         ],
         env=env,
         check=True,

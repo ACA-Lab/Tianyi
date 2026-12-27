@@ -22,7 +22,7 @@ class TryOnWithLocalParser(TryOnPipeline):
         self.hp_model = FashnHumanParser(model_id=self.parser_dir, device="cuda")
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, pipeline_cls=TryOnWithLocalParser):
     parser_dir = snapshot_download(
         **config["parser"],
         allow_patterns=["config.json", "model.safetensors", "preprocessor_config.json"],
@@ -35,7 +35,7 @@ def load_pipeline(config):
             hf_hub_download(**config["checkpoint"])
         )
         (weights / "dwpose").symlink_to(pose_dir, target_is_directory=True)
-        return TryOnWithLocalParser(weights, parser_dir)
+        return pipeline_cls(weights, parser_dir)
 
 
 def edit(pipe, request, sampling):

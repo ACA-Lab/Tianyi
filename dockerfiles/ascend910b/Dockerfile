@@ -690,3 +690,16 @@ RUN root=/opt/tianyi/spatialedit && mkdir -p "$root" \
     && sed -i "s/amp.autocast(dtype=torch.bfloat16)/torch.autocast(device_type='npu',dtype=torch.bfloat16)/g" "$root/src/models/mmdit/vae/wanvae.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 tokenizers==0.22.1 huggingface-hub==0.36.0 \
     && rm /tmp/spatialedit.tgz /tmp/spatialedit-a100.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/fashn-vton && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/fashn-AI/fashn-vton-1.5/tar.gz/$FASHN_VTON_REVISION', '/tmp/fashn.tgz'); urlretrieve('https://raw.githubusercontent.com/NVlabs/SegFormer/$SEGFORMER_LICENSE_REVISION/LICENSE', '$root/SegFormer-LICENSE')" \
+    && tar xzf /tmp/fashn.tgz -C "$root" --strip-components=1 --wildcards '*/src/fashn_vton' '*/LICENSE' \
+    && sed -i -e 's/self.device.type == "cuda" and torch.cuda.is_bf16_supported()/self.device.type == "npu"/' \
+        -e 's/load_checkpoint(model_path, device=str(self.device))/load_checkpoint(model_path, device="cpu")/' \
+        -e 's/images = torch.randn(/images = self.initial_noise(/' "$root/src/fashn_vton/pipeline.py" \
+    && sed -i -e '/^def rope(/a\    device = pos.device\n    pos = pos.cpu()' \
+        -e 's/return out.float()$/return out.float().to(device)/' "$root/src/fashn_vton/tryon_mmdit.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" onnxruntime==1.23.2 fashn-human-parser==0.1.1 loguru==0.7.3 \
+    && rm /tmp/fashn.tgz /tmp/model-sources.env
