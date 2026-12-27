@@ -26,6 +26,10 @@
 - [SDXL VAE](sdxl_vae/)
 - [SDXL VAE FP16 Fix](sdxl_vae_fp16_fix/)
 
+## VAE image generation
+
+- [Forza-ia](forza_ia/)
+
 ## HuggingNFT
 
 - [boredapeyachtclub](huggingnft_boredapeyachtclub/)
