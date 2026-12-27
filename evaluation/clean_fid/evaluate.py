@@ -47,6 +47,8 @@ def main(*, ascend=False):
     if args.generate_only:
         return
     score = ["-m", f"evaluation.{protocol}._score", config]
+    if ascend and protocol == "nuosu_sil":
+        score.extend(["--workers", "0"])
     if ascend and protocol in (
         "clean_fid",
         "celeba_kid",

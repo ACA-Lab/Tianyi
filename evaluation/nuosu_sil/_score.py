@@ -50,6 +50,7 @@ def load_font():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     output = Path("/outputs")
@@ -64,7 +65,7 @@ def main():
         get_files_features(
             files,
             model,
-            num_workers=4,
+            num_workers=args.workers,
             batch_size=protocol["batch_size"],
             device=device,
             mode="clean",

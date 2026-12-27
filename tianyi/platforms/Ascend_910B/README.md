@@ -387,6 +387,7 @@
 - [Few-shot Anime Face DDPM](fewshot_anime_face_ddpm/)
 - [DDPM Anime Faces 64](ddpm_anime_faces_64/)
 - [DDPM MNIST](ddpm_mnist/)
+- [Yi Syllable Diffusion](yi_syllable_diffusion/)
 - [ffxxxx/sd-class-butterflies-32](ffxxxx_butterflies_32/)
 - [herooooooooo/sd-class-butterflies-32](herooooooooo_butterflies_32/)
 - [Hongyu12123/sd-class-butterflies-32](hongyu_butterflies_32/)

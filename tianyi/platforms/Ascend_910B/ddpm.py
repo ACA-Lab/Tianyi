@@ -5,6 +5,7 @@ from functools import partial
 from pathlib import Path
 
 import torch
+from diffusers import DDIMScheduler
 from diffusers.models.attention_processor import AttnProcessor
 from diffusers.utils.torch_utils import randn_tensor
 
@@ -49,7 +50,9 @@ def generate(pipe, config, args, *, batch_size, philox, save=save_image):
         count = len(positions)
         steps = config["num_inference_steps"]
         noise = (
-            scheduler_noise(args.seed + start, steps)
+            scheduler_noise(
+                args.seed + start, 1 if isinstance(scheduler, DDIMScheduler) else steps
+            )
             if philox
             else nullcontext(randn_tensor)
         )
