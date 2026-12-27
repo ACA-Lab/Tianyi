@@ -1095,3 +1095,13 @@ RUN root=/opt/tianyi/kairos-dmd && mkdir -p "$root" \
     && cp -a /opt/tianyi/kairos/kairos "$root/" \
     && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/kairos-dmd.patch \
     && rm /tmp/kairos-dmd.patch
+
+ARG RES4LYF_REV=56e44755d866c87ff9cb4b6608c8e42155db6ecc
+COPY ascend910b/res4lyf.patch /tmp/
+RUN root=/opt/comfy/RES4LYF && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ClownsharkBatwing/RES4LYF/tar.gz/$RES4LYF_REV" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*.py' '*/LICENSE' '*/web/js/res4lyf.default.json' \
+    && rm "$root/__init__.py" "$root/beta/__init__.py" \
+    && sed -i 's/\r$//' "$root"/beta/*.py "$root"/res4lyf.py \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/res4lyf.patch \
+    && rm /tmp/res4lyf.patch

@@ -692,6 +692,7 @@
 - [LTX-2.3 Distilled I2V](ltx23_distilled_diffusers_i2v/)
 - [LTX-2 DeepZoom](ltx2_deepzoom/)
 - [LTX-2 Fluid Burst](ltx2_fluid_burst/)
+- [LTX-2 Camera Control Dolly Left](ltx2_camera_dolly_left/)
 
 ## Wan2.1-Fun
 

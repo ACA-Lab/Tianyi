@@ -41,8 +41,8 @@ def video_nodes(work, config, *, native_noise=False):
     import comfy.float
     import comfy.k_diffusion.sampling as sampling
     from comfy_extras import nodes_lt, nodes_lt_audio, nodes_video
+    from ltx_video import tiled_vae_decode
     from ltx_video.quantization import stochastic_rounding_fp8
-    from ltx_video.tiled_vae_decode import LTXVTiledVAEDecode
 
     from tianyi.models.ltx19_nodes.distill import CompleteLTX19BDistill
 
@@ -95,8 +95,8 @@ def video_nodes(work, config, *, native_noise=False):
             from ltx_video.latents import LTXVImgToVideoConditionOnly
 
             return LTXVImgToVideoConditionOnly
-        if name == "LTXVTiledVAEDecode":
-            return LTXVTiledVAEDecode
+        if name in {"LTXVTiledVAEDecode", "LTXVSpatioTemporalTiledVAEDecode"}:
+            return getattr(tiled_vae_decode, name)
         for module in (nodes_lt, nodes_lt_audio, nodes_video):
             if hasattr(module, name):
                 return getattr(module, name)

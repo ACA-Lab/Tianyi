@@ -1,0 +1,88 @@
+--- a/beta/noise_classes.py
++++ b/beta/noise_classes.py
+@@ -7,5 +7,5 @@
+
+ import numpy as np
+-import pywt
++
+ import functools
+
+@@ -465,4 +465,6 @@
+
+         # noise for spatial dimensions only
++        import pywt
++
+         coeffs = pywt.wavedecn(torch.randn(self.size, dtype=self.dtype, layout=self.layout, device=self.device, generator=self.generator).to('cpu'), wavelet=self.wavelet, mode='periodization')
+         noise = pywt.waverecn(coeffs, wavelet=self.wavelet, mode='periodization')
+--- a/beta/rk_method_beta.py
++++ b/beta/rk_method_beta.py
+@@ -152,5 +152,5 @@
+         s_in     = x.new_ones([x.shape[0]])
+         self._offload_peripherals()
+-        denoised = self.model(x, sigma * s_in, **extra_args)
++        denoised = self.model(x.to(self.model_device), (sigma * s_in).to(self.model_device), **extra_args).to(self.work_device)
+         self._restore_peripherals()
+         # increment counters (single call path)
+@@ -274,5 +274,5 @@
+
+         else:
+-            denoised = self.model(x, sigma * s_in, **extra_args)
++            denoised = self.model(x.to(self.model_device), (sigma * s_in).to(self.model_device), **extra_args).to(self.work_device)
+             # increment counters (single call path)
+             self.model_calls_total    += 1
+--- a/beta/rk_sampler_beta.py
++++ b/beta/rk_sampler_beta.py
+@@ -282,5 +282,5 @@
+     extra_args     = {} if extra_args     is None else extra_args
+     model_device   = model.inner_model.inner_model.device #x.device
+-    work_device    = 'cpu' if EO("work_device_cpu") else model_device
++    work_device    = 'cpu'
+
+     state_info     = {} if state_info     is None else state_info
+@@ -2209,7 +2209,7 @@
+             x = denoised
+
+-    eps      = eps     .to(model_device)
+-    denoised = denoised.to(model_device)
+-    x        = x       .to(model_device)
++    eps      = eps     .to(work_dtype).to(model_device)
++    denoised = denoised.to(work_dtype).to(model_device)
++    x        = x       .to(work_dtype).to(model_device)
+
+     progress_bar.close()
+--- a/res4lyf.py
++++ b/res4lyf.py
+@@ -12,5 +12,5 @@
+ import comfy.samplers
+ from aiohttp import web
+-from server import PromptServer
++
+ from tqdm import tqdm
+
+@@ -88,5 +88,4 @@
+     return display_sampler_category
+
+-@PromptServer.instance.routes.post("/reslyf/settings")
+ async def update_settings(request):
+     try:
+@@ -130,5 +129,4 @@
+         return web.Response(status=500, text=str(e))
+
+-@PromptServer.instance.routes.post("/reslyf/log")
+ async def log_message(request):
+     try:
+@@ -267,12 +265,10 @@
+     if not os.path.exists(config_path):
+         config = default_config
+-        with open(config_path, "w") as f:
+-            json.dump(config, f, indent=4)
++
+     else:
+         with open(config_path, "r") as f:
+             config = json.loads(f.read())
+         config = merge_default_config(config, default_config)
+-        with open(config_path, "w") as f:
+-            json.dump(config, f, indent=4)
++
+
+     return config
