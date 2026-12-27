@@ -416,6 +416,7 @@
 - [Illustrious XL v1.0](illustrious_xl_v1_0/)
 - [NitroSD-Realism](nitrofusion_realism/)
 - [Boreal FLUX Dev v0.4](boreal_flux_dev/)
+- [DreamShaper XL 1.0](dreamshaper_xl_1_0/)
 
 ## CryptoGAN
 

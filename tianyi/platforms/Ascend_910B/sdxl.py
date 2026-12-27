@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from importlib import import_module
 from pathlib import Path
 from types import MethodType
+from unittest.mock import patch
 
 import torch
 from diffusers.models.activations import GEGLU
@@ -77,12 +78,9 @@ def main(name, loader, *, exact_geglu=True, scheduler_module=None):
             latents = draw(shape, device="npu:0", dtype=torch.float16)
 
         scheduler = scheduler_module or import_module(type(pipe.scheduler).__module__)
-        original = scheduler.randn_tensor
-        scheduler.randn_tensor = draw
-        try:
+        # Deterministic schedulers such as DEIS never draw noise during a step.
+        with patch.object(scheduler, "randn_tensor", draw, create=True):
             return pipe(prompt=prompt, latents=latents, **sampling).images[0]
-        finally:
-            scheduler.randn_tensor = original
 
     with ExitStack() as stack:
         run_cli(load_pipeline, config, __doc__, generate=generate)
