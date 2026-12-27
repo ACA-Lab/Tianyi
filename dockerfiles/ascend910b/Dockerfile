@@ -940,3 +940,9 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/fastwan && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' \
             '*/fastvideo/models/schedulers/base.py' '*/fastvideo/models/schedulers/scheduling_flow_unipc_multistep.py' \
     && rm /tmp/video-sources.env
+
+COPY f-lite.env /tmp/
+RUN . /tmp/f-lite.env && root=/opt/tianyi/f-lite && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/fal-ai/f-lite/tar.gz/$F_LITE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/f_lite' \
+    && rm /tmp/f-lite.env

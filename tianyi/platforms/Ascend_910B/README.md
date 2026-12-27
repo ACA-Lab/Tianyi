@@ -810,3 +810,7 @@
 - [DALL-E Mega](dalle_mega/)
 - [Flax Community DALL-E Mini](flax_dalle_mini/)
 - [ruDALL-E Malevich](rudalle_malevich/)
+
+## F-Lite
+
+- [F-Lite](f_lite/)

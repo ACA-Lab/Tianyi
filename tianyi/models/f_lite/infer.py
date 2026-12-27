@@ -11,7 +11,7 @@ from transformers import T5EncoderModel, T5TokenizerFast
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     snapshot = Path(
         snapshot_download(
             **config["checkpoint"], allow_patterns=config["component_files"]
@@ -30,7 +30,7 @@ def load_pipeline(config):
     )
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
