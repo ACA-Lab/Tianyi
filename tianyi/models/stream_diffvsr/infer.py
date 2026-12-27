@@ -16,7 +16,7 @@ from torchvision.models.optical_flow import Raft_Large_Weights, raft_large
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(checkpoint):
+def load_model(checkpoint, device="cuda"):
     weights = snapshot_download(**checkpoint)
     model = StreamDiffVSRPipeline.from_pretrained(
         weights,
@@ -24,8 +24,8 @@ def load_model(checkpoint):
         unet=UNet2DConditionModel.from_pretrained(weights, subfolder="unet"),
         vae=TemporalAutoencoderTiny.from_pretrained(weights, subfolder="vae"),
         scheduler=DDIMScheduler.from_pretrained(weights, subfolder="scheduler"),
-    ).to("cuda")
-    flow = raft_large(weights=Raft_Large_Weights.C_T_SKHT_V2).to("cuda").eval()
+    ).to(device)
+    flow = raft_large(weights=Raft_Large_Weights.C_T_SKHT_V2).to(device).eval()
     return model, flow.requires_grad_(False)
 
 
@@ -42,7 +42,7 @@ def restore_sequence(model, flow, sequence, output, seed, sampling):
         frame[0].save(output / path.name)
 
 
-def main():
+def main(*, device="cuda", restore=restore_sequence):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--input",
@@ -55,12 +55,13 @@ def main():
     parser.add_argument("--config", type=Path, default=CONFIG)
     args = parser.parse_args()
 
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     config = json.loads(args.config.read_text())
-    model, flow = load_model(config["checkpoint"])
+    model, flow = load_model(config["checkpoint"], device)
     clips = sorted(path for path in args.input.iterdir() if path.is_dir())
     for position, sequence in enumerate(clips):
-        restore_sequence(
+        restore(
             model,
             flow,
             sequence,

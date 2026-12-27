@@ -1302,3 +1302,12 @@ RUN root=/opt/tianyi/lightx-distill && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 < /tmp/lightx2v-distill.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 prometheus-client==0.21.1 pyzmq==26.2.1 \
     && rm /tmp/lightx.tgz /tmp/lightx2v-distill-runner.patch /tmp/lightx2v-distill.patch
+
+ARG STREAM_DIFFVSR_REVISION=9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2
+RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
+    && source="Stream-DiffVSR-$STREAM_DIFFVSR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jamichss/Stream-DiffVSR/tar.gz/$STREAM_DIFFVSR_REVISION" -o /tmp/stream-diffvsr.tgz \
+    && echo '2c278432dfdc9dd2e6745853aa8ca4bcb5839ee908fd1f42db6cc38e2b90a922  /tmp/stream-diffvsr.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/stream-diffvsr.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/pipeline" "$source/scheduler" "$source/temporal_autoencoder" "$source/util" \
+    && rm /tmp/stream-diffvsr.tgz
