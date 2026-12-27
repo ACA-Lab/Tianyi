@@ -139,6 +139,7 @@ def main(
     *,
     load_workflow=None,
     resolve=download_weight,
+    prepare_adapter=None,
     image_node=None,
     prompt_node="5",
     format_prompt=str,
@@ -162,6 +163,8 @@ def main(
     with TemporaryDirectory() as directory, cpu_generator():
         work = Path(directory)
         prepare_workspace(work, config["models"], resolve)
+        if prepare_adapter:
+            prepare_adapter(work, config)
         prepare_reference_audio(work, config)
         lookup = video_nodes(work, config, native_noise=native_noise)
         from comfy_api.latest import Types
