@@ -667,3 +667,11 @@ RUN root=/opt/tianyi/energy-matching \
     && sed -i '/^from .conditional_flow_matching import /d' "$root/torchcfm/__init__.py" \
     && cd "$root" \
     && python -c "from urllib.request import urlretrieve; base='https://raw.githubusercontent.com/m1balcerak/EnergyMatching/$ENERGY_MATCHING_REVISION/'; urlretrieve(base+'experiments/cifar10/network_transformer_vit.py','network_transformer_vit.py'); urlretrieve(base+'LICENSE','LICENSE')"
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV', '/tmp/kontext.tgz')" \
+    && mkdir -p /opt/tianyi/kontext041 \
+    && tar xzf /tmp/kontext.tgz -C /opt/tianyi/kontext041 --strip-components=2 "diffusers-$KONTEXT_DIFFUSERS_REV/src/diffusers" \
+    && tar xOzf /tmp/kontext.tgz "diffusers-$KONTEXT_DIFFUSERS_REV/LICENSE" > /opt/tianyi/kontext041/LICENSE \
+    && rm /tmp/kontext.tgz /tmp/model-sources.env
