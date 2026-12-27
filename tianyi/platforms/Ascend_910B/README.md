@@ -90,6 +90,10 @@
 
 - [Ceyda Butterfly GAN](ceyda_butterfly_gan/)
 
+## Portrait generation
+
+- [FaceGen v1](facegen_v1/)
+
 ## Dog image generation
 
 - [LaikaDream v1](laikadream_v1/)
