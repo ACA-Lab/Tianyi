@@ -48,6 +48,16 @@ def use_clip_activations(pipe):
             layer.forward = gelu
 
 
+def load_scaled_lora(config, device):
+    from tianyi.models.diffusion_lora import load_pipeline
+
+    pipe = load_pipeline(config, device=device)
+    pipe.set_adapters(
+        pipe.get_active_adapters(), adapter_weights=[config["lora_scale"]]
+    )
+    return pipe
+
+
 def main(name, loader, *, exact_geglu=True, scheduler_module=None):
     use_fp32()
     torch.set_num_threads(4)
