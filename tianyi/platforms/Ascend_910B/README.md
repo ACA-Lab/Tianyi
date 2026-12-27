@@ -959,6 +959,7 @@
 
 - [LGM](lgm/)
 - [One-2-3-45](one2345/)
+- [Stable Fast 3D](stable_fast_3d/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
 

@@ -1,0 +1,57 @@
+--- a/sf3d/system.py
++++ b/sf3d/system.py
+@@ -2,5 +2,4 @@
+
+ import os
+-from contextlib import nullcontext
+ from dataclasses import dataclass, field
+ from typing import Any, List, Literal, Optional, Tuple, Union
+@@ -30,5 +29,5 @@
+     scale_tensor,
+ )
+-from sf3d.utils import create_intrinsic_from_fov_deg, default_cond_c2w, get_device
++from sf3d.utils import create_intrinsic_from_fov_deg, default_cond_c2w
+
+ try:
+@@ -151,4 +150,12 @@
+         self.image_processor = ImageProcessor()
+
++    def decode_field(self, x, **kwargs):
++        # Bound NPU memory while keeping the full-resolution grid on the CPU.
++        values = []
++        for chunk in x.split(65536, dim=-2):
++            pred = self.decoder(chunk.contiguous().to(self.device), **kwargs)
++            values.append({k: v.cpu() for k, v in pred.items()})
++        return {k: torch.cat([row[k] for row in values], dim=-2) for k in values[0]}
++
+     def triplane_to_meshes(
+         self, triplanes: Float[Tensor, "B 3 Cp Hp Wp"]
+@@ -164,5 +171,5 @@
+
+             values = self.query_triplane(grid_vertices, triplane)
+-            decoded = self.decoder(values, include=["vertex_offset", "density"])
++            decoded = self.decode_field(values, include=["vertex_offset", "density"])
+             sdf = decoded["density"] - self.cfg.isosurface_threshold
+
+@@ -341,9 +348,10 @@
+             global_dict.update(self.global_estimator(non_postprocessed_codes))
+
+-        device = get_device()
+         with torch.no_grad():
+-            with torch.autocast(
+-                device_type=device, enabled=False
+-            ) if "cuda" in device else nullcontext():
++            with torch.autocast(device_type=self.device.type, enabled=False):
++                scene_codes = scene_codes.cpu()
++                for k in global_dict:
++                    if k.startswith("decoder_"):
++                        global_dict[k] = global_dict[k].cpu()
+                 meshes = self.triplane_to_meshes(scene_codes)
+
+@@ -382,5 +390,5 @@
+
+                     tri_query = self.query_triplane(gb_pos, scene_codes[i])[0]
+-                    decoded = self.decoder(
++                    decoded = self.decode_field(
+                         tri_query, exclude=["density", "vertex_offset"]
+                     )

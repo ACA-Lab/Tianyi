@@ -12,7 +12,7 @@ from safetensors.torch import load_model as load_weights
 from sf3d.system import SF3D
 
 
-def load_model():
+def load_model(*, device="cuda"):
     settings = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = Path(snapshot_download(**settings["checkpoint"]))
     config = OmegaConf.load(checkpoint / "config.yaml")
@@ -24,7 +24,7 @@ def load_model():
     OmegaConf.resolve(config)
     model = SF3D(config)
     load_weights(model, str(checkpoint / "model.safetensors"))
-    return model.to("cuda").eval()
+    return model.to(device).eval()
 
 
 def export_mesh(model, image_path, output):
@@ -32,7 +32,7 @@ def export_mesh(model, image_path, output):
         image = source.convert("RGBA")
     if image.getchannel("A").getextrema() == (255, 255):
         raise ValueError("The input image needs a foreground alpha mask")
-    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.no_grad(), torch.autocast(model.device.type, dtype=torch.bfloat16):
         mesh, _ = model.run_image(
             [image], bake_resolution=512, remesh="none", vertex_count=-1
         )
@@ -40,12 +40,12 @@ def export_mesh(model, image_path, output):
     mesh.export(str(output), include_normals=True)
 
 
-def main():
+def main(model_loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    export_mesh(load_model(), args.image, args.output)
+    export_mesh(model_loader(), args.image, args.output)
 
 
 if __name__ == "__main__":

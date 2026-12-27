@@ -60,7 +60,7 @@ RUN . /usr/local/Ascend/ascend-toolkit/set_env.sh \
     && LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:$LIBRARY_PATH cmake --build /tmp/build --target llama-mtmd-cli -j 6 \
     && cp /tmp/build/bin/llama-mtmd-cli /tmp/llama/LICENSE /opt/tianyi/llama-vision/
 
-FROM python:3.10.20-slim-bookworm
+FROM python:3.10.20-slim-bookworm AS ascend_runtime
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
     PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4
@@ -2054,3 +2054,33 @@ RUN root=/opt/tianyi/merlin \
     && ln -s /opt/tianyi/wavedit/deps/monai /opt/tianyi/wavedit/deps/nibabel "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" nltk==3.9.1 click==8.1.8 joblib==1.5.3 \
     && rm /tmp/merlin.tar.gz /tmp/merlin-contrastive.patch
+
+FROM philox AS sf3d_build
+COPY --from=ascend_runtime /usr/bin/patch /usr/bin/patch
+
+COPY stable-fast-3d/Notice /opt/tianyi/stable-fast-3d/
+COPY stable-fast-3d/inference.patch ascend910b/stable-fast-3d.patch /tmp/
+RUN --mount=type=bind,from=ascend_runtime,source=/usr/local/lib/python3.10/site-packages,target=/opt/torch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/stable-fast-3d \
+    && source="stable-fast-3d-$SF3D_REVISION" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Stability-AI/stable-fast-3d/tar.gz/$SF3D_REVISION', '/tmp/sf3d.tgz')" \
+    && echo 'de1252f8ea75d249dbffccaad2625be510d93dce7470722b412f278b61eeed9a  /tmp/sf3d.tgz' | sha256sum -c - \
+    && tar xzf /tmp/sf3d.tgz -C "$root" --strip-components=1 "$source/sf3d" "$source/LICENSE.md" \
+        "$source/load/tets/160_tets.npz" "$source/texture_baker" "$source/uv_unwrapper" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stable-fast-3d.patch \
+    && export PYTHONPATH=/opt/torch MAX_JOBS=2 USE_CUDA=0 USE_METAL=0 USE_NATIVE_ARCH=0 TORCH_DEVICE_BACKEND_AUTOLOAD=0 \
+        CFLAGS="-O2 -g0 -fopenmp" CXXFLAGS="-O2 -g0 -fopenmp" LDFLAGS="-fopenmp" \
+    && for ext in texture_baker uv_unwrapper; do \
+        mv "$root/$ext" "/tmp/$ext" && cd "/tmp/$ext" \
+            && python setup.py build_ext --build-lib "$root" \
+            && cp "$ext/"*.py "$root/$ext/" || exit 1; \
+    done \
+    && rm /tmp/sf3d.tgz /tmp/inference.patch /tmp/stable-fast-3d.patch
+
+FROM ascend_runtime
+COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
+RUN root=/opt/tianyi/stable-fast-3d \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" open-clip-torch==2.24.0 \
+    && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/"

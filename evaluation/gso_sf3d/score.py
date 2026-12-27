@@ -12,13 +12,13 @@ from evaluation.gso_tableware.score import chamfer
 from tianyi.models.stable_fast_3d.infer import export_mesh, load_model
 
 
-def main():
+def main(model_loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["stable_fast_3d"])
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
     fixtures = list(prepare(args.output_dir))
-    model = load_model()
+    model = model_loader()
     scores = []
     for key, image, reference in fixtures:
         predicted = image.with_name("mesh.glb")
