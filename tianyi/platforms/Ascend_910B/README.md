@@ -526,6 +526,7 @@
 - [Monochrome Charachange](qwen_monochrome_charachange/)
 - [Qwen Green Screen Inpainting](qwen_green_screen_inpainting/)
 - [Ovedrive Qwen Edit 2509 NF4](ovedrive_qwen_edit_2509_nf4/)
+- [SpatialEdit-16B](spatialedit_16b/)
 - [Qwen-Image-Edit-Pruning](qwen_image_edit_pruning/)
 - [Anything2Real Alpha](qwen_edit_anything_to_real/)
 - [InstantX Qwen ControlNet Inpainting](instantx_qwen_controlnet_inpaint/)

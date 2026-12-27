@@ -675,3 +675,18 @@ RUN . /tmp/model-sources.env \
     && tar xzf /tmp/kontext.tgz -C /opt/tianyi/kontext041 --strip-components=2 "diffusers-$KONTEXT_DIFFUSERS_REV/src/diffusers" \
     && tar xOzf /tmp/kontext.tgz "diffusers-$KONTEXT_DIFFUSERS_REV/LICENSE" > /opt/tianyi/kontext041/LICENSE \
     && rm /tmp/kontext.tgz /tmp/model-sources.env
+
+ARG SPATIALEDIT_REVISION=8b0b3519e88a7f91213f8ad4cf079f8f27f1d91d
+COPY spatialedit-a100.patch /tmp/
+RUN root=/opt/tianyi/spatialedit && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/EasonXiao-888/SpatialEdit/tar.gz/$SPATIALEDIT_REVISION', '/tmp/spatialedit.tgz')" \
+    && echo '2d96e8318970d59bd70977444f42e40824a097fbf026dd870860e7a682fd5cf7  /tmp/spatialedit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/spatialedit.tgz -C "$root" --strip-components=1 --wildcards '*/License' '*/src' '*/configs/spatialedit_base_config.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialedit-a100.patch \
+    && sed -i -e 's/device_type="cuda"/device_type="npu"/g' \
+        -e 's/print("handle with nan\/inf data")/raise FloatingPointError("DiT output")/g' \
+        -e 's/AutoProcessor.from_pretrained(text_encoder_ckpt)/AutoProcessor.from_pretrained(text_encoder_ckpt,local_files_only=True)/' \
+        "$root/src/models/common/diffusion/pipelines/pipeline.py" \
+    && sed -i "s/amp.autocast(dtype=torch.bfloat16)/torch.autocast(device_type='npu',dtype=torch.bfloat16)/g" "$root/src/models/mmdit/vae/wanvae.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 tokenizers==0.22.1 huggingface-hub==0.36.0 \
+    && rm /tmp/spatialedit.tgz /tmp/spatialedit-a100.patch

@@ -64,17 +64,17 @@ def encode(pipeline, request, device, base_size):
     }
 
 
-def place_denoiser(pipeline, device):
+def place_denoiser(pipeline, device, *, second_device="cuda:1"):
     pipeline.vae.to(device)
     dit = pipeline.transformer
     for layer in (dit.img_in, dit.condition_embedder, dit.norm_out, dit.proj_out):
         layer.to(device)
     for index, block in enumerate(dit.double_blocks):
-        block.to(device if index < 20 else "cuda:1")
+        block.to(device if index < 20 else second_device)
 
 
 @torch.inference_mode()
-def edit(pipeline, device, request, prepared, sampling, denormalize):
+def edit(pipeline, generator_device, request, prepared, sampling, denormalize):
     image, embeddings = prepared
     width, height = image.size
     output = pipeline(
@@ -83,7 +83,7 @@ def edit(pipeline, device, request, prepared, sampling, denormalize):
         images=[image],
         height=height,
         width=width,
-        generator=torch.Generator(device=device).manual_seed(request["seed"]),
+        generator=torch.Generator(device=generator_device).manual_seed(request["seed"]),
         num_videos_per_prompt=1,
         output_type="pt",
         return_dict=False,
