@@ -1105,3 +1105,12 @@ RUN root=/opt/comfy/RES4LYF && mkdir -p "$root" \
     && sed -i 's/\r$//' "$root"/beta/*.py "$root"/res4lyf.py \
     && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/res4lyf.patch \
     && rm /tmp/res4lyf.patch
+
+ARG INT8_FAST_REV=48a88b2fde88e986c6444fa1f51589b6089d04f3
+COPY ascend910b/int8-fast.patch /tmp/
+RUN root=/opt/comfy/int8fast && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/$INT8_FAST_REV" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/convrot.py' '*/int8_lora.py' '*/int8_quant.py' '*/int8_unet_loader.py' \
+    && sed -i 's/\r$//' "$root/int8_quant.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/int8-fast.patch \
+    && rm /tmp/int8-fast.patch

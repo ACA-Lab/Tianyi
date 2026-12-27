@@ -695,6 +695,7 @@
 - [LTX-2 Camera Control Dolly Left](ltx2_camera_dolly_left/)
 - [LTX-2.3 MLX FP16](ltx23_mlx_fp16_cuda/)
 - [Sulphur 2 Distilled MLX Q4](sulphur_2_distill_mlx_q4/)
+- [10Eros v1.4 INT8 ConvRot](ltx23_10eros_int8_convrot/)
 
 ## Wan2.1-Fun
 

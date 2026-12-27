@@ -1,0 +1,35 @@
+--- a/int8_quant.py
++++ b/int8_quant.py
+@@ -1,3 +1,4 @@
+ import torch
++import torch_npu
+ from torch import Tensor, nn
+ import torch.nn.functional as F
+@@ -106,4 +107,13 @@
+
+ @torch.no_grad()
++def int8_matmul(x, weight):
++    if x.device.type != "npu":
++        return torch._int_mm(x, weight.T)
++    scale = torch.ones(1, device=x.device, dtype=torch.float32)
++    return torch_npu.npu_quant_matmul(
++        x.contiguous(), weight.T, scale, output_dtype=torch.int32
++    )
++
++
+ def int8_forward_dynamic(x: Tensor, weight: Tensor, weight_scale: float | Tensor, bias: Tensor | None, compute_dtype: torch.dtype) -> Tensor:
+     """Forward with dynamic per-token activation quantization."""
+@@ -118,5 +128,5 @@
+
+     # INT8 Matmul (Outputs Int32)
+-    res = torch._int_mm(x_8, weight.T)
++    res = int8_matmul(x_8, weight)
+
+     # Dequantize: (res * weight_scale * x_scale)
+@@ -148,5 +158,5 @@
+
+     # INT8 Matmul (Outputs Int32)
+-    res = torch._int_mm(x_8, weight.T)  # [batch, out_features]
++    res = int8_matmul(x_8, weight)  # [batch, out_features]
+
+     # Dequantize with per-row weight scales

@@ -92,6 +92,10 @@ def video_nodes(work, config, *, native_noise=False):
             return SolidMask
         if name == "CompleteLTX19BDistill":
             return CompleteLTX19BDistill
+        if name == "OTUNetLoaderW8A8":
+            from int8fast.int8_unet_loader import UNetLoaderINTW8A8
+
+            return UNetLoaderINTW8A8
         if name == "LTXVImgToVideoConditionOnly":
             from ltx_video.latents import LTXVImgToVideoConditionOnly
 

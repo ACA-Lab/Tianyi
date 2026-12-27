@@ -121,6 +121,7 @@ def render_frames(
             "LTXVAudioVAELoader",
             "CLIPSetLastLayer",
             "UNETLoader",
+            "OTUNetLoaderW8A8",
             "CLIPLoader",
             "DualCLIPLoader",
             "VAELoader",
