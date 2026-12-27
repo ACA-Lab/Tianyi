@@ -68,7 +68,7 @@ def infer(requests, *, extra_server_args=()):
                 guide.unlink()
 
 
-def main(*, extra_server_args=()):
+def parse_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -83,7 +83,11 @@ def main(*, extra_server_args=()):
         requests = [vars(args)]
     else:
         parser.error("--video requires --prompt and --output")
-    infer(requests, extra_server_args=extra_server_args)
+    return requests
+
+
+def main(*, extra_server_args=()):
+    infer(parse_requests(), extra_server_args=extra_server_args)
 
 
 if __name__ == "__main__":

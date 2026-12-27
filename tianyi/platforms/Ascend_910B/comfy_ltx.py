@@ -66,6 +66,10 @@ def video_nodes(work, config, *, native_noise=False):
     comfy.float._ck_stochastic_rounding_fp8 = rounded
 
     def resolve(name):
+        if name in {"MergeGreenGuide", "TianyiImageBatch"}:
+            from tianyi.models.comfy_nodes.image_batch import ImageBatch
+
+            return ImageBatch
         if name == "LockedVideoFixture":
             from tianyi.models.ltx23_3dreal.comfy_nodes.video_fixture import (
                 LockedVideoFixture,
