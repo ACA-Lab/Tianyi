@@ -34,18 +34,19 @@ def score_mesh(generated, reference):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--platform", choices=("A100", "MUXI_C500"), default="A100")
     args = parser.parse_args()
-    inference = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    model_dir = Path(__file__).resolve().parents[2] / "tianyi" / "models" / args.model
+    config = json.loads((model_dir / "config.json").read_text())
     images, reference = prepare(config["views"], args.output_dir / "inputs")
     predicted = args.output_dir / config.get("mesh_filename", "generated.glb")
     if args.platform == "MUXI_C500":
-        inference = import_module(f"tianyi.platforms.MUXI_C500.{args.model}.infer")
+        model_package = "tianyi.platforms.MUXI_C500"
+    inference = import_module(f"{model_package}.{args.model}.infer")
     inference.reconstruct(images, predicted)
     metrics = score_mesh(predicted, reference)
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")

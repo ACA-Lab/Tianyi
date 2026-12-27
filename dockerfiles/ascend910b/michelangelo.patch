@@ -1,0 +1,30 @@
+--- a/michelangelo/models/asl_diffusion/inference_utils.py
++++ b/michelangelo/models/asl_diffusion/inference_utils.py
+@@ -6,0 +7,2 @@
++
++from tianyi.platforms.Ascend_910B.noise import normal_block
+@@ -31,6 +33,3 @@
+-    latents = torch.randn(
+-        (bsz, *shape),
+-        generator=generator,
+-        device=cond.device,
+-        dtype=cond.dtype,
+-    )
++    seed = generator.initial_seed() if generator is not None else torch.initial_seed()
++    noise = normal_block(seed, (bsz, *shape), 0)
++    latents = torch.from_numpy(noise).to(cond)
+@@ -41 +40 @@
+-    timesteps = ddim_scheduler.timesteps.to(device)
++    timesteps = ddim_scheduler.timesteps.cpu()
+@@ -73 +72 @@
+-            noise_pred, t, latents, **extra_step_kwargs
++            noise_pred, int(t), latents, **extra_step_kwargs
+--- a/michelangelo/models/conditional_encoders/encoder_factory.py
++++ b/michelangelo/models/conditional_encoders/encoder_factory.py
+@@ -365,3 +365,3 @@
+-        image = image.to(self.device, dtype=self.clip.visual_projection.weight.dtype)
+-
+-        z = self.clip.vision_model(self.transform(image)).last_hidden_state
++        image = self.transform(image.cpu()).to(self.device, dtype=self.clip.visual_projection.weight.dtype)
++
++        z = self.clip.vision_model(image).last_hidden_state

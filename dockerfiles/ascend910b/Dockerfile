@@ -1662,3 +1662,13 @@ RUN root=/opt/tianyi/meshgpt-preview \
         "$root/x_transformers/attend.py" \
     && ln -s /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/requirements-meshgpt-preview.txt
+
+ARG MICHELANGELO_REVISION=6d83b0bacef92715dd5179d45647ed9a3d39bc95
+COPY ascend910b/michelangelo.patch /tmp/
+RUN root=/opt/tianyi/michelangelo \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NeuralCarver/Michelangelo/tar.gz/$MICHELANGELO_REVISION" -o /tmp/michelangelo.tar.gz \
+    && tar xzf /tmp/michelangelo.tar.gz -C "$root" --strip-components=1 --wildcards '*/michelangelo/*' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/michelangelo.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" webdataset==0.2.86 braceexpand==0.1.7 \
+    && rm /tmp/michelangelo.tar.gz /tmp/michelangelo.patch
