@@ -12,6 +12,7 @@ JUDGE_451 = {
     "ovedrive_qwen_edit_2509_nf4",
     "qwen_green_screen_inpainting",
     "overlay_kontext_lora",
+    "glittering_portrait_kontext_lora",
     "instantx_qwen_controlnet_inpaint",
     "fluffy_kontext_lora",
     "bullerwins_kontext_gguf",
