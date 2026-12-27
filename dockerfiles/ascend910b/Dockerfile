@@ -1027,3 +1027,18 @@ RUN . /opt/tianyi/model-sources.env \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' dust3r/inference.py dust3r/heads/dpt_head.py dust3r/heads/linear_head.py \
     && python -m pip install --no-cache-dir --no-deps smplx==0.1.28 \
     && rm /tmp/human3r-inference.patch /tmp/human3r.patch
+
+ARG MAST3R_REVISION=f5209afc300cec36239a7ac992263f36847bbba0
+ARG MAST3R_DUST3R_REVISION=3cc8c88c413bb9e34c41db0e0eef99c2ee010b12
+ARG MAST3R_CROCO_REVISION=d7de0705845239092414480bd829228723bf20de
+RUN root=/opt/tianyi/mast3r \
+    && mkdir -p "$root/dust3r/croco" \
+    && curl -fsSL "https://codeload.github.com/naver/mast3r/tar.gz/$MAST3R_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/mast3r' '*/LICENSE' '*/NOTICE' '*/CHECKPOINTS_NOTICE' \
+    && curl -fsSL "https://codeload.github.com/naver/dust3r/tar.gz/$MAST3R_DUST3R_REVISION" \
+        | tar -xz -C "$root/dust3r" --strip-components=1 --wildcards '*/dust3r' '*/LICENSE' '*/NOTICE' \
+    && curl -fsSL "https://codeload.github.com/naver/croco/tar.gz/$MAST3R_CROCO_REVISION" \
+        | tar -xz -C "$root/dust3r/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' '*/NOTICE' \
+    && cd "$root" \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' dust3r/dust3r/inference.py dust3r/dust3r/model.py \
+    && sed -i "s/startswith('cuda')/startswith(('cuda', 'npu'))/g" mast3r/fast_nn.py

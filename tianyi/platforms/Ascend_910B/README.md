@@ -293,6 +293,7 @@
 - [VGGSfM](vggsfm/)
 - [MonST3R](monst3r/)
 - [Human3R](human3r/)
+- [MASt3R](mast3r/)
 - [Align3R Depth Pro](align3r_depthpro/)
 - [MV-DUSt3R](mv_dust3r/)
 - [STream3R](stream3r/)
