@@ -545,6 +545,7 @@
 - [MAR-Base](mar_base/)
 - [Luma IMM](luma_imm/)
 - [RiT-XL/16](rit_xl/)
+- [TerDiT 600M](terdit_600m/)
 
 ## R3GAN
 

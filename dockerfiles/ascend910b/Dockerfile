@@ -1585,3 +1585,15 @@ RUN root=/opt/tianyi/imm \
         /opt/sd15/numpy /opt/sd15/numpy-1.26.4.dist-info "$root/"
 COPY --from=imm_noise /tmp/_imm_normal.so /opt/tianyi/imm/
 COPY --from=imm_noise /tmp/sfu/LICENSE /opt/tianyi/imm/SFU-Sim.LICENSE
+
+COPY model-sources.env terdit-ternary.patch ascend910b/terdit.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/terdit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lucky-Lance/TerDiT/tar.gz/$TERDIT_REVISION" -o /tmp/terdit.tgz \
+    && echo '388ca062a159a9c951f53e0e5dc6699b6c7ef9dc461d4d818e0d8bb095db84d2  /tmp/terdit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/terdit.tgz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+        '*/class_to_idx.json' '*/models.py' '*/diffusion' '*/LICENSE' '*/fairscale/LICENSE' \
+        '*/fairscale/NOTICE' '*/fairscale/fairscale/nn/model_parallel' \
+    && touch "$root/fairscale/fairscale/__init__.py" "$root/fairscale/fairscale/nn/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit-ternary.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/terdit.patch \
+    && rm /tmp/terdit.tgz /tmp/terdit-ternary.patch /tmp/terdit.patch /tmp/model-sources.env

@@ -1,0 +1,144 @@
+--- a/diffusion/gaussian_diffusion.py
++++ b/diffusion/gaussian_diffusion.py
+@@ -408,5 +408,5 @@
+             model_kwargs=model_kwargs,
+         )
+-        noise = th.randn_like(x)
++        noise = self.step_noise(x)
+         nonzero_mask = (
+             (t != 0).float().view(-1, *([1] * (len(x.shape) - 1)))
+@@ -869,5 +869,5 @@
+     :return: a tensor of shape [batch_size, 1, ...] where the shape has K dims.
+     """
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+     while len(res.shape) < len(broadcast_shape):
+         res = res[..., None]
+--- a/fairscale/fairscale/nn/model_parallel/initialize.py
++++ b/fairscale/fairscale/nn/model_parallel/initialize.py
+@@ -149,12 +149,12 @@
+
+ def get_model_parallel_world_size() -> int:
+     """Return world size for the model parallel group."""
+-    return torch.distributed.get_world_size(group=get_model_parallel_group())
++    return 1  # one independent model per process
+
+
+ def get_model_parallel_rank() -> int:
+     """Return my rank for the model parallel group."""
+-    return torch.distributed.get_rank(group=get_model_parallel_group())
++    return 0
+
+
+ def get_model_parallel_src_rank() -> int:
+--- a/fairscale/fairscale/nn/model_parallel/layer_inference.py
++++ b/fairscale/fairscale/nn/model_parallel/layer_inference.py
+@@ -376,5 +376,5 @@
+         input_parallel = copy_to_model_parallel_region(input_)
+         # Matrix multiply.
+-        w = self.alphas * self.get_ternary_weights()
++        w = self.decoded
+         # output_parallel = F.linear(input_parallel, self.weight, self.bias)
+         output_parallel = F.linear(input_parallel, w, self.bias)
+@@ -562,5 +562,5 @@
+             input_parallel = scatter_to_model_parallel_region(input_)
+         # Matrix multiply.
+-        w = self.alphas * self.get_ternary_weights()
++        w = self.decoded
+         # output_parallel = F.linear(input_parallel, self.weight)
+         output_parallel = F.linear(input_parallel, w)
+--- a/fairscale/fairscale/nn/model_parallel/mappings.py
++++ b/fairscale/fairscale/nn/model_parallel/mappings.py
+@@ -29,6 +29,8 @@
+
+ def _reduce(ctx: Any, input_: torch.Tensor) -> torch.Tensor:
+     """All-reduce the the input tensor across model parallel group."""
++    if not torch.distributed.is_initialized():
++        return input_
+     group = get_model_parallel_group()
+
+     if ctx:
+@@ -47,6 +49,8 @@
+ def _split(input_: torch.Tensor) -> torch.Tensor:
+     """Split the tensor along its last dimension and keep the
+     corresponding slice."""
++    if not torch.distributed.is_initialized():
++        return input_
+     group = get_model_parallel_group()
+
+     # Bypass the function if we are using only 1 GPU.
+@@ -66,6 +70,8 @@
+
+ def _gather(input_: torch.Tensor) -> torch.Tensor:
+     """Gather tensors and concatinate along the last dimension."""
++    if not torch.distributed.is_initialized():
++        return input_
+     group = get_model_parallel_group()
+
+     # Bypass the function if we are using only 1 GPU.
+--- a/models.py
++++ b/models.py
+@@ -19,5 +19,4 @@
+     ColumnParallelLinear, RowParallelLinear, ParallelEmbedding, TernaryColumnParallelLinear, TernaryRowParallelLinear
+ )
+-from flash_attn import flash_attn_func
+ import torch
+ import torch.distributed as dist
+@@ -242,11 +241,12 @@
+                 and key tensor with rotary embeddings.
+         """
+-        with torch.cuda.amp.autocast(enabled=False):
+-            xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+-            xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+-            freqs_cis = Attention.reshape_for_broadcast(freqs_cis, xq_)
+-            xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+-            xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+-            return xq_out.type_as(xq), xk_out.type_as(xk)
++        # Use real pairs for complex multiplication on NPU.
++        c, s = freqs_cis[None, :, None, :, :].unbind(-1)
++
++        def rotate(q):
++            a, b = q.reshape(*q.shape[:-1], -1, 2).unbind(-1)
++            return torch.stack((a * c - b * s, a * s + b * c), dim=-1).flatten(3)
++
++        return rotate(xq), rotate(xk)
+
+     def forward(
+@@ -278,17 +278,11 @@
+         xq, xk = xq.to(dtype), xk.to(dtype)
+
+-        if dtype in [torch.float16, torch.bfloat16]:
+-            output = flash_attn_func(xq, xk, xv, dropout_p=0., causal=False)
+-        else:
+-            n_rep = self.n_local_heads // self.n_local_kv_heads
+-            if n_rep >= 1:
+-                xk = xk.unsqueeze(3).repeat(1, 1, 1, n_rep, 1).flatten(2, 3)
+-                xv = xv.unsqueeze(3).repeat(1, 1, 1, n_rep, 1).flatten(2, 3)
+-            output = F.scaled_dot_product_attention(
+-                xq.permute(0, 2, 1, 3),
+-                xk.permute(0, 2, 1, 3),
+-                xv.permute(0, 2, 1, 3),
+-                dropout_p=0., is_causal=False,
+-            ).permute(0, 2, 1, 3)
++        n_rep = self.n_local_heads // self.n_local_kv_heads
++        if n_rep > 1:
++            xk = xk.repeat_interleave(n_rep, dim=2)
++            xv = xv.repeat_interleave(n_rep, dim=2)
++        output = F.scaled_dot_product_attention(
++            xq.transpose(1, 2), xk.transpose(1, 2), xv.transpose(1, 2),
++        ).transpose(1, 2)
+         output = output.flatten(-2)
+
+@@ -345,5 +339,4 @@
+         )
+
+-    @torch.compile
+     def _forward_silu_gating(self, x1, x3):
+         return F.silu(x1) * x3
+@@ -622,5 +615,5 @@
+         freqs = torch.outer(t, freqs).float()  # type: ignore
+         freqs_cis = torch.polar(torch.ones_like(freqs), freqs)  # complex64
+-        return freqs_cis
++        return torch.view_as_real(freqs_cis).contiguous()
+
+     def parameter_count(self) -> int:
