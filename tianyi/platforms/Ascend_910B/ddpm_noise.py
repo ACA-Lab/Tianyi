@@ -39,14 +39,20 @@ class Philox:
 
 
 @contextmanager
-def scheduler_noise(seed, steps):
+def variance_noise(draw):
     # DDPMScheduler.step draws variance noise through its module-level helper.
-    stream = Philox(seed, steps)
     original = scheduling_ddpm.randn_tensor
-    scheduling_ddpm.randn_tensor = stream.draw
+    scheduling_ddpm.randn_tensor = draw
     try:
+        yield
+    finally:
+        scheduling_ddpm.randn_tensor = original
+
+
+@contextmanager
+def scheduler_noise(seed, steps):
+    stream = Philox(seed, steps)
+    with variance_noise(stream.draw):
         yield stream.draw
         if stream.index != steps:
             raise RuntimeError(f"Expected {steps} DDPM draws, got {stream.index}")
-    finally:
-        scheduling_ddpm.randn_tensor = original

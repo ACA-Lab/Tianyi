@@ -96,8 +96,8 @@ def normal_block(seed, shape, counter, *, fused_angle=False):
     return _normal_block(seed, shape, counter, pair)
 
 
-def sfu_noise(shape, *, generator, device, dtype):
-    """Match the A100 sine and cosine rounding before the BF16 cast."""
+def sfu_noise(shape, *, generator, device, dtype, counter=0):
+    """Match the A100 sine and cosine rounding before the output cast."""
     import torch
     from _imm_normal import normal, normal_cos
 
@@ -105,7 +105,7 @@ def sfu_noise(shape, *, generator, device, dtype):
         x, y = x.astype(np.float32), y.astype(np.float32)
         return normal(x, y), normal_cos(x, y)
 
-    values = _normal_block(generator.initial_seed(), shape, 0, pair)
+    values = _normal_block(generator.initial_seed(), shape, counter, pair)
     return torch.from_numpy(values).to(dtype).to(device)
 
 

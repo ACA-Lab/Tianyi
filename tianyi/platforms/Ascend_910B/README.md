@@ -797,6 +797,10 @@
 
 - [Ovis-Image-7B](ovis_image_7b/)
 
+## HunyuanDiT
+
+- [HunyuanDiT v1.2](hunyuandit_v1_2/)
+
 ## PixArt
 
 - [PixArt-XL/2 1024 MS](pixart_xl_2_1024_ms/)
