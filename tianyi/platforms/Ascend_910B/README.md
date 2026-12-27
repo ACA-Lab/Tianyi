@@ -1005,6 +1005,7 @@
 
 ## Image restoration
 
+- [PMRF](pmrf/)
 - [NVIDIA Fixer](fixer/)
 - [MAXIM SIDD](maxim_s3_sidd/)
 - [MAXIM GoPro](maxim_s3_gopro/)

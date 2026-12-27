@@ -1952,3 +1952,18 @@ RUN root=/opt/tianyi/magihuman-fp8 \
     && patch --fuzz=0 -l -p1 -d "$root" < /tmp/magihuman-fp8.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" unfoldNd==0.2.3 \
     && rm /tmp/magi.tgz /tmp/magihuman-fp8*.patch
+
+ARG PMRF_REVISION=b6f16a41af45646a6a726f4fd55459b382594633
+COPY ascend910b/pmrf.patch /tmp/
+RUN root=/opt/tianyi/pmrf && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ohayonguy/PMRF/tar.gz/$PMRF_REVISION" -o /tmp/pmrf.tgz \
+    && tar xzf /tmp/pmrf.tgz -C "$root" --strip-components=1 \
+        "PMRF-$PMRF_REVISION/arch" "PMRF-$PMRF_REVISION/utils" "PMRF-$PMRF_REVISION/LICENSE" \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/pmrf.patch \
+    && ln -s /opt/wan/timm "$root/" \
+    && curl -fsSL --retry 3 https://files.pythonhosted.org/packages/8b/06/f41e0d7b6404be190545cc81afb27f84497f8feb33ff6f3175e693817709/basicsr-fixed-1.4.2.tar.gz -o /tmp/basicsr.tgz \
+    && tar xzf /tmp/basicsr.tgz -C "$root" --strip-components=1 \
+        basicsr-fixed-1.4.2/basicsr basicsr-fixed-1.4.2/LICENSE.txt \
+    && : > "$root/basicsr/__init__.py" && : > "$root/basicsr/data/__init__.py" \
+    && echo 'from .img_util import img2tensor' > "$root/basicsr/utils/__init__.py" \
+    && rm /tmp/pmrf.tgz /tmp/pmrf.patch /tmp/basicsr.tgz
