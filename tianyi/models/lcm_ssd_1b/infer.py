@@ -11,7 +11,7 @@ from tianyi.models.lcm_img2img import edit, load_sdxl
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     checkpoint = config["unet"]
     unet = UNet2DConditionModel.from_pretrained(
         checkpoint["repo_id"],
@@ -19,7 +19,7 @@ def load_pipeline(config):
         variant="fp16",
         torch_dtype=torch.float16,
     )
-    return load_sdxl(download_files(**config["base"]), unet=unet).to("cuda:0")
+    return load_sdxl(download_files(**config["base"]), unet=unet).to(device)
 
 
 if __name__ == "__main__":

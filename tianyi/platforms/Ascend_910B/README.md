@@ -461,6 +461,7 @@
 - [ControlNet 1.1 Tile for SD 1.5](controlnet_sd15_tile/)
 - [LCM-LoRA for Stable Diffusion 1.5](lcm_lora_sd15/)
 - [LCM SDXL](lcm_sdxl/)
+- [LCM SSD-1B](lcm_ssd_1b/)
 - [EimisAnimeDiffusion 1.0v image-to-image](eimis_anime_diffusion_img2img/)
 - [SD 1.5 Brightness ControlNet](sd15_brightness_controlnet/)
 - [Room Segmentation ControlNet](controlnet_seg_room/)
