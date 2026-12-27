@@ -1982,3 +1982,15 @@ RUN root=/opt/tianyi/one-to-all && mkdir -p "$root" \
         accelerate==0.29.3 imageio==2.37.0 timm==1.0.12 \
     && ln -s /opt/tianyi/liveportrait/onnxruntime /opt/tianyi/liveportrait/onnxruntime-*.dist-info "$root/deps/" \
     && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch /tmp/one-to-all.patch
+
+ARG SONY_CTM_REVISION=f034847c62532d79939adbe76af9ff33b9d6783d
+COPY ascend910b/ctm.patch /tmp/
+RUN root=/opt/tianyi/ctm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/sony/ctm/tar.gz/$SONY_CTM_REVISION" -o /tmp/ctm.tar.gz \
+    && echo "32d1cbb5250258db0277561286605b390b4ddf11743b6d349172a914f4b1b637  /tmp/ctm.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/ctm.tar.gz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.txt' '*/code/LICENSE' '*/code/image_sample.py' '*/code/cm' '*/code/pg_modules/diffaug.py' \
+    && patch --fuzz=0 -l -d "$root/code" -p1 < /tmp/ctm.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3 \
+    && rm /tmp/ctm.tar.gz /tmp/ctm.patch

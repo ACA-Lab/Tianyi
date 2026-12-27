@@ -58,6 +58,9 @@ def main(*, ascend=False):
         score.extend(["--device", "cpu"])
         if args.model == "ncsnpp_bedroom":
             score.extend(["--threads", "8"])
+        elif args.model == "ctm_lsun_bedroom":
+            score.extend(["--threads", "4"])
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd15"
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     if ascend:
         if protocol == "wikiart_style":

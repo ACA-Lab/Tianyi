@@ -566,6 +566,7 @@
 
 - [NCSN++ Church](ncsnpp_church/)
 - [NCSN++ Bedroom](ncsnpp_bedroom/)
+- [CTM LSUN Bedroom](ctm_lsun_bedroom/)
 - [NCSN++ FFHQ 1024](ncsnpp_ffhq_1024/)
 - [NCSN++ FFHQ 256](ncsnpp_ffhq_256/)
 - [Score SDE VE CelebA-HQ Mask](scoresdeve_ema_celeba_hq_mask64/)
