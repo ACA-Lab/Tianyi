@@ -96,14 +96,11 @@ def main(
         )
     if args.generate_only:
         return
-    if ascend and args.model in judge_pillow12:
+    if ascend and args.model in judge_451:
+        # Use the 4.51 build that keeps NumPy 2 for the image processor.
         env["TIANYI_ASCEND_PYTHONPATH"] = (
-            "/opt/tianyi/imgedit-judge"
-            if args.model in judge_451
-            else "/opt/comfy-qwen"
+            "/opt/comfy-qwen:/opt/wan" if args.model in judge_pillow12 else "/opt/wan"
         )
-    elif ascend and args.model in judge_451:
-        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd15"
     subprocess.run(
         [
             *score,

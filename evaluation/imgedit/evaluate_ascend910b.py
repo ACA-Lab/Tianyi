@@ -107,6 +107,12 @@ if __name__ == "__main__":
     main(
         ascend=True,
         judge_451=JUDGE_451,
-        judge_pillow12={"instantir"},
+        judge_pillow12={
+            "instantir",
+            "kolors_inpainting",
+            "lbm_relighting",
+            "lcm_lora_ssd_1b",
+            "stablesr_turbo",
+        },
         fast_processor_models=FAST_PROCESSOR,
     )

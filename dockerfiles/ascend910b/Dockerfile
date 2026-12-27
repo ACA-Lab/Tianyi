@@ -1522,8 +1522,3 @@ RUN root=/opt/tianyi/instantir && source="InstantIR-$INSTANTIR_REVISION" && mkdi
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
         accelerate==0.25.0 huggingface-hub==0.23.5
-
-# ImgEdit Judge uses Transformers 4.51 with Pillow 12 and NumPy 2.
-RUN mkdir -p /opt/tianyi/imgedit-judge \
-    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* \
-        /opt/comfy-qwen/PIL /opt/comfy-qwen/pillow* /opt/tianyi/imgedit-judge/
