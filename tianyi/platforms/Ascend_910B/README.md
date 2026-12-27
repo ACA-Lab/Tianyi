@@ -303,6 +303,7 @@
 - [Borderlands](borderlands/)
 - [Fantassified Icons](fantassified_icons/)
 - [Kurzgesagt Style Finetune](kurzgesagt_style_finetune/)
+- [Small Stable Diffusion](small_sd/)
 
 ## SDXS
 
