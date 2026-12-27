@@ -11,12 +11,12 @@ from tianyi.models.sdxl_merge import load_weights, merge_unets
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config, device="cuda:0"):
+def load_pipeline(config, device="cuda:0", *, load_unet=load_weights):
     base = snapshot_download(**config["base"])
     japanese = snapshot_download(**config["japanese_clip"])
-    sources = [load_weights(source, device=device) for source in config["unets"]]
+    sources = [load_unet(source, device=device) for source in config["unets"]]
     merged = merge_unets(sources, config["mix"])
-    torch.cuda.empty_cache()
+    torch.get_device_module(device).empty_cache()
     architecture = UNet2DConditionModel.load_config(base, subfolder="unet")
     unet = UNet2DConditionModel.from_config(architecture).to(device)
     unet.load_state_dict(merged)
