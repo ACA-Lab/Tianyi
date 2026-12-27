@@ -37,7 +37,7 @@ def load_pipeline(config):
     return pipe.to("npu:0")
 
 
-def main(name, loader=load_pipeline):
+def main(name, loader=load_pipeline, *, format_prompt=None):
     use_fp32()
     worker = None
 
@@ -54,6 +54,8 @@ def main(name, loader=load_pipeline):
         **sampling,
     ):
         nonlocal worker
+        if format_prompt is not None:
+            prompt = format_prompt(prompt)
         shape = (1, 16, height // 8, width // 8)
         if generator_device == "cpu":
             if worker is None:

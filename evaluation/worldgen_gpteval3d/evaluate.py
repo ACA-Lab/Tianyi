@@ -32,13 +32,13 @@ def score(image_path, prompt, checkpoint, device="cuda"):
         ).item()
 
 
-def main():
+def main(*, inference="tianyi.models.worldgen_panorama.infer", device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/worldgen_panorama")
     )
     parser.add_argument("--score-only", action="store_true")
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--device", choices=(device, "cpu"), default=device)
     args = parser.parse_args()
     protocol = json.loads(Path(__file__).with_name("protocol.json").read_text())
     index = protocol["prompt_index"]
@@ -49,7 +49,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.worldgen_panorama.infer",
+                inference,
                 "--prompt",
                 prompt,
                 "--seed",
