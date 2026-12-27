@@ -302,6 +302,7 @@
 - [Dark Victorian Artstyle](dark_victorian_artstyle/)
 - [Borderlands](borderlands/)
 - [Fantassified Icons](fantassified_icons/)
+- [Kurzgesagt Style Finetune](kurzgesagt_style_finetune/)
 
 ## SDXS
 
