@@ -404,6 +404,10 @@
 - [Pokémon DDPM 32](pokemon_ddpm_32/)
 - [Pokémon DDPM 64](pokemon_ddpm_64/)
 
+## EDM
+
+- [Neon EDM FFHQ](neon_edm_ffhq/)
+
 ## Score SDE VE
 
 - [NCSN++ Church](ncsnpp_church/)

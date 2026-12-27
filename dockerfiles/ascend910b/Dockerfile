@@ -652,3 +652,11 @@ RUN mkdir -p /opt/tianyi/stylegan3 \
     && tar -xzf /tmp/stylegan3.tar.gz -C /opt/tianyi/stylegan3 --strip-components=1 \
         --wildcards '*/LICENSE.txt' '*/dnnlib' '*/torch_utils' '*/training/__init__.py' '*/training/networks_stylegan2.py' \
     && rm /tmp/stylegan3.tar.gz
+
+ARG NEON_EDM_REVISION=754f12ba7cf4f6a1e72827848e09cea9a0bd14ae
+RUN mkdir -p /opt/tianyi/neon && cd /opt/tianyi/neon \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/VITA-Group/Neon/tar.gz/$NEON_EDM_REVISION', 'neon.tar.gz')" \
+    && tar -xzf neon.tar.gz --strip-components=1 "Neon-$NEON_EDM_REVISION/LICENSE" \
+        "Neon-$NEON_EDM_REVISION/edm/generate.py" "Neon-$NEON_EDM_REVISION/edm/dnnlib" "Neon-$NEON_EDM_REVISION/edm/torch_utils" \
+    && rm neon.tar.gz
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/neon/edm click==8.0.3

@@ -10,7 +10,7 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download
 
 
-def main(*, torchrun=True):
+def main(*, torchrun=True, generate=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -18,8 +18,11 @@ def main(*, torchrun=True):
     args = parser.parse_args()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
-    sampler = Path(os.environ["TIANYI_NEON_SOURCE"]) / "generate.py"
     checkpoint = hf_hub_download(**config["checkpoint"])
+    if generate is not None:
+        generate(checkpoint, args.output_dir, args.seed, args.count, **sampling)
+        return
+    sampler = Path(os.environ["TIANYI_NEON_SOURCE"]) / "generate.py"
     launcher = ["-m", "torch.distributed.run", "--standalone", "--nproc-per-node=1"]
     subprocess.run(
         [
