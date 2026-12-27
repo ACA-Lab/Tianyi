@@ -847,3 +847,4 @@
 - [Basil Mix](basil_mix/)
 - [Comic Diffusion](comic_diffusion/)
 - [Ghibli Kontext LoRA](ghibli_kontext_lora/)
+- [LTX 2.3 Dev GGUF](ltx23_dev_gguf/)
