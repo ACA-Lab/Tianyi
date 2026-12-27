@@ -38,11 +38,25 @@ def extract_script(text):
     return (text[bpy_import.start() :] if bpy_import else text).strip()
 
 
-def execute_script(script, image):
+def execute_script(script, image, *, reviewed=None):
+    options = []
+    if reviewed is not None:
+        digest = hashlib.sha256(script.read_bytes()).hexdigest()
+        if digest not in reviewed:
+            raise ValueError(f"Review {script} before execution (SHA256 {digest})")
+        options = [
+            "--pull=never",
+            "--user",
+            "65534:65534",
+            "-e",
+            "HOME=/tmp",
+            "--workdir=/tmp",
+        ]
     name = f"tianyi-cadbench-{uuid4().hex}"
     command = [
         "docker",
         "run",
+        *options,
         "--rm",
         "--name",
         name,
@@ -90,7 +104,7 @@ def execute_script(script, image):
     return result.returncode == 0, result.stdout
 
 
-def score_case(directory, index, case, image):
+def score_case(directory, index, case, image, *, reviewed=None):
     raw = (directory / f"{index:02}.txt").read_text()
     code = extract_script(raw)
     script = directory / f"{index:02}.py"
@@ -108,7 +122,7 @@ def score_case(directory, index, case, image):
             "error": str(error),
         }
 
-    success, log = execute_script(script, image)
+    success, log = execute_script(script, image, reviewed=reviewed)
     script.with_suffix(".blender.log").write_bytes(log)
     return {**result, "syntax_valid": True, "execution_success": success}
 
@@ -117,6 +131,7 @@ def main(
     launcher=ROOT / "tianyi/models/blenderllm/run.sh",
     image="tianyi:a100-cu124",
     build_command=None,
+    reviewed=None,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -151,7 +166,8 @@ def main(
         check=True,
     )
     details = [
-        score_case(directory, index, case, image) for index, case in enumerate(cases)
+        score_case(directory, index, case, image, reviewed=reviewed)
+        for index, case in enumerate(cases)
     ]
     executed = sum(row["execution_success"] for row in details)
     metrics = {

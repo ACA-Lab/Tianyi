@@ -2,6 +2,10 @@
 
 [Docker setup](../../../dockerfiles/README.md#ascend-910b)
 
+## CAD scripting
+
+- [BlenderLLM](blenderllm/)
+
 ## Image reconstruction
 
 - [ImageNet VQGAN f16 16384](vqgan_imagenet_f16_16384/)

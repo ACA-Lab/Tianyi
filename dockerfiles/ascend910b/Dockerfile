@@ -798,3 +798,11 @@ RUN root=/opt/tianyi/vggsfm \
     && rm /tmp/vggsfm-inference.patch /tmp/vggsfm.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         hydra-core==1.3.2 poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 h5py==3.13.0
+
+# CADBench scores scripts with Blender 4.0.2.
+RUN curl -fsSL --retry 3 https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o /tmp/blender.tar.xz \
+    && echo '5583a5588736da8858c522ef17fff5d73be59c47a6fe91ad29c6f3263e22086a  /tmp/blender.tar.xz' | sha256sum -c - \
+    && mkdir /opt/blender-4.0.2 \
+    && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender-4.0.2 \
+    && rm /tmp/blender.tar.xz \
+    && /opt/blender-4.0.2/blender --version
