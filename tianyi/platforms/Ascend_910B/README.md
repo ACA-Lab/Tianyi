@@ -1012,6 +1012,7 @@
 - [MIDI-3D](midi_3d/)
 - [One-2-3-45](one2345/)
 - [Pixal3D](pixal3d/)
+- [Sat3DGen](sat3dgen/)
 - [Stable Fast 3D](stable_fast_3d/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)

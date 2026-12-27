@@ -2337,3 +2337,17 @@ COPY ascend910b/pixal3d-conv.py /opt/tianyi/pixal3d/pixal3d/modules/sparse/conv/
 COPY ascend910b/pixal3d.patch /tmp/
 RUN patch -l -p1 --fuzz=0 -d /opt/tianyi/pixal3d < /tmp/pixal3d.patch && rm /tmp/pixal3d.patch \
     && ln -s /opt/insightface/easydict /opt/wan/timm /opt/tianyi/geoquery/python/plyfile.py /opt/tianyi/pixal3d/
+
+ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
+RUN root=/opt/tianyi/sat3dgen && mkdir -p "$root" \
+    && source="Sat3DGen-$SAT3DGEN_REVISION" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/qianmingduowan/Sat3DGen/tar.gz/$SAT3DGEN_REVISION', '/tmp/sat3dgen.tgz')" \
+    && echo 'abe51f5900358c4e37e392b8dbb9c88be7d06783b1b0f8a634287a1fa6cb536e  /tmp/sat3dgen.tgz' | sha256sum -c - \
+    && tar xzf /tmp/sat3dgen.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/source" "$source/DSM_processing/calculate_DSM_metric2.py" \
+    && sed -i 's/from transformers.modeling_utils import no_init_weights/from transformers.initialization import no_init_weights/' "$root/source/generator.py" \
+    && sed -i 's/\.cuda()/\.npu()/g; s/torch\.cuda\./torch.npu./g' "$root/source/generator.py" \
+        "$root/source/rendering/point_sampler.py" "$root/source/rendering/sat2density_transform_eg3d.py" \
+        "$root/source/rendering/transform_perspective.py" \
+    && ln -s /opt/wan/cv2 /opt/wan/timm /opt/insightface/easydict /opt/tianyi/geoquery/python/remotezip* "$root/" \
+    && rm /tmp/sat3dgen.tgz

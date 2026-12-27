@@ -20,7 +20,7 @@ DINO_LAYER = "unet_model.dino_model.layer."
 DINO_MODEL_LAYER = "unet_model.dino_model.model.layer."
 
 
-def load_model():
+def build_model():
     directory = Path(
         snapshot_download(
             REPO, revision=REVISION, allow_patterns=["config.json", WEIGHTS]
@@ -42,7 +42,11 @@ def load_model():
     if len(mapped) != len(state):
         raise ValueError("Overlapping DINOv3 checkpoint keys")
     model.load_state_dict(mapped, strict=True)
-    return model.to("cuda:0").eval()
+    return model
+
+
+def load_model():
+    return build_model().to("cuda:0").eval()
 
 
 @torch.no_grad()
@@ -58,14 +62,18 @@ def predict(model, image):
         ]
     )
     with Image.open(image) as source:
-        tensor = transform(source.convert("RGB")).unsqueeze(0).cuda()
+        tensor = (
+            transform(source.convert("RGB"))
+            .unsqueeze(0)
+            .to(next(model.parameters()).device)
+        )
     planes = model.from_sat_to_triplane(tensor)
     return model.from_3D_to_results(
         planes, syn_pano=False, syn_sat=True, random_sat_crop=False
     ).sat_output
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/sat3dgen"))
@@ -74,9 +82,9 @@ def main():
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
-    satellite = predict(load_model(), args.image)
+    satellite = predict(load(), args.image)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    save_image(satellite.feature_raw[:, :3], args.output_dir / "pred_satrgb.png")
+    save_image(satellite.feature_raw[:, :3].cpu(), args.output_dir / "pred_satrgb.png")
     dsm = ((2 - satellite.image_depth) / 2).squeeze().cpu().numpy()
     np.savez_compressed(args.output_dir / "prediction.npz", dsm)
 
