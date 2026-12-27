@@ -703,6 +703,7 @@
 - [Sulphur 2 Distilled MLX Q4](sulphur_2_distill_mlx_q4/)
 - [10Eros v1.4 INT8 ConvRot](ltx23_10eros_int8_convrot/)
 - [QuantStack LTX-2 Dev Q8_0](quantstack_ltx2_dev_q8/)
+- [LTX-2.3 Dual Character](ltx23_dual_character/)
 
 ## Wan2.1-Fun
 
