@@ -6,6 +6,7 @@
 
 - [ImageNet VQGAN f16 16384](vqgan_imagenet_f16_16384/)
 - [FLUX.2 Small Decoder](flux2_small_decoder/)
+- [Furception VAE](furception_vae/)
 - [Emu3.5 Vision Tokenizer](emu35_vision_tokenizer/)
 - [VA-VAE ImageNet 256](vavae_imagenet256/)
 - [SD VAE FT-MSE](sd_vae_ft_mse/)

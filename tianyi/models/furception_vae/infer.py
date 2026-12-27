@@ -16,7 +16,7 @@ def load_model():
 @torch.inference_mode()
 def reconstruct(model, image):
     pixels = np.asarray(image.convert("RGB"), dtype=np.float32) / 127.5 - 1.0
-    tensor = torch.from_numpy(pixels).permute(2, 0, 1).unsqueeze(0).cuda()
+    tensor = torch.from_numpy(pixels).permute(2, 0, 1).unsqueeze(0).to(model.device)
     latent = model.encode(tensor).latent_dist.mode()
     decoded = model.decode(latent).sample
     rgb = decoded[0].clamp(-1, 1).permute(1, 2, 0).cpu().numpy()
