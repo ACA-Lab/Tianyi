@@ -11,6 +11,12 @@ For the C500 run, set `MUXI_RENDER_DEVICE` and use the shared C500 image.
 python3 -m evaluation.voxtell_pediatric_ct.evaluate_MUXIC500
 ```
 
+On Ascend 910B the same case scored 0.965983 mean Dice.
+
+```bash
+python3 -m evaluation.voxtell_pediatric_ct.evaluate_ascend910b
+```
+
 Run the same case on A100.
 
 ```bash

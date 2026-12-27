@@ -469,8 +469,9 @@
 - [SDXL Wrong LoRA](sdxl_wrong_lora/)
 - [SDXL Perturbed Attention Guidance](sdxl_perturbed_attention_guidance/)
 
-## Brain MRI generation
+## Medical imaging
 
+- [VoxTell v1.1](voxtell/)
 - [WaveDiT Base](wavedit/)
 
 ## ECG generation

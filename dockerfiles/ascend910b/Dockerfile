@@ -1612,3 +1612,17 @@ RUN root=/opt/tianyi/pixnerd && mkdir -p "$root" \
         '*/LICENSE' '*/src/__init__.py' '*/src/diffusion' '*/src/models' \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/pixnerd.patch \
     && rm /tmp/pixnerd.tgz /tmp/pixnerd.patch
+
+COPY ascend910b/voxtell.patch /tmp/
+ARG VOXTELL_REVISION=14f459ee30a92fd3c3668a667fc33ff9b7b8d981
+RUN root=/opt/tianyi/voxtell \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        "https://codeload.github.com/MIC-DKFZ/VoxTell/tar.gz/$VOXTELL_REVISION" \
+        nnunetv2==2.7.0 acvl-utils==0.2.6 dynamic-network-architectures==0.4.2 \
+        batchgenerators==0.25.1 batchgeneratorsv2==0.3.2 SimpleITK==2.3.1 \
+        blosc2==3.5.1 msgpack==1.1.1 ndindex==1.10.0 numexpr==2.10.2 py-cpuinfo==9.0.0 \
+        positional-encodings==6.0.3 connected-components-3d==3.26.1 \
+        pydicom==3.0.2 rt-utils==2.5.0 platformdirs==4.3.8 \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/voxtell.patch \
+    && ln -s /opt/tianyi/wavedit/deps/nibabel "$root/" \
+    && rm /tmp/voxtell.patch

@@ -1,0 +1,15 @@
+--- a/voxtell/inference/predictor.py
++++ b/voxtell/inference/predictor.py
+@@ -402 +402 @@
+-        with torch.autocast(self.device.type, enabled=True) if self.device.type == 'cuda' else dummy_context():
++        with torch.autocast(self.device.type, dtype=torch.float16, enabled=True) if self.device.type == 'npu' else dummy_context():
+@@ -458,2 +458,4 @@
+             try:
++                if self.device.type == 'npu':
++                    torch.npu.set_device(self.device)
+                 for slicer in slicer_list:
+@@ -532,3 +534,3 @@
+         # Check for inf values
+-        if torch.any(torch.isinf(predicted_logits)):
++        if not torch.isfinite(predicted_logits).all().item():
+             raise RuntimeError(
