@@ -676,6 +676,7 @@
 
 ## StyleGAN
 
+- [StyleGAN2 OmniArt](stylegan2_omniart/)
 - [StyleGAN AnimeFace 512](huggan_stylegan_animeface512/)
 - [StyleGAN Cat 256](huggan_stylegan_cat/)
 

@@ -645,3 +645,10 @@ RUN . /opt/tianyi/model-sources.env \
     && sed -i "s/'cuda'/'npu:0'/g" "$root/core/models/emmdit_pipeline.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.32.2 soupsieve==2.6 \
     && rm /tmp/nitro-e.tgz
+
+ARG STYLEGAN3_REVISION=c233a919a6faee6e36a316ddd4eddababad1adf9
+RUN mkdir -p /opt/tianyi/stylegan3 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/NVlabs/stylegan3/tar.gz/$STYLEGAN3_REVISION', '/tmp/stylegan3.tar.gz')" \
+    && tar -xzf /tmp/stylegan3.tar.gz -C /opt/tianyi/stylegan3 --strip-components=1 \
+        --wildcards '*/LICENSE.txt' '*/dnnlib' '*/torch_utils' '*/training/__init__.py' '*/training/networks_stylegan2.py' \
+    && rm /tmp/stylegan3.tar.gz

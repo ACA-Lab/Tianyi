@@ -39,6 +39,8 @@ def main():
     parser.add_argument("config", nargs="?")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
+    if args.device == "cpu":
+        torch.set_num_threads(4)
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
