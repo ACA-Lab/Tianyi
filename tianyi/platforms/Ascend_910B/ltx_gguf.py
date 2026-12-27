@@ -106,3 +106,25 @@ def run(name, *, prompt_node, seed_nodes, save_node, native_noise, reuse_weights
             "SamplerCustomAdvanced": sampler(reuse_weights=reuse_weights),
         },
     )
+
+
+def load_transformer(unet_name, connector_name):
+    import nodes
+    from gguf_nodes.nodes import UnetLoaderGGUF
+
+    from tianyi.models.ltx_gguf_nodes.connectors import LTX2GGUFWithConnectors
+
+    with patch.dict(nodes.NODE_CLASS_MAPPINGS, UnetLoaderGGUF=UnetLoaderGGUF):
+        return LTX2GGUFWithConnectors().load(unet_name, connector_name)
+
+
+def run_with_connectors(name):
+    """Load LTX-2 audio and video connectors from a separate checkpoint."""
+    main(
+        name,
+        prompt_node="4",
+        handlers={
+            "LTX2GGUFWithConnectors": load_transformer,
+            "SamplerCustomAdvanced": sampler(reuse_weights=False),
+        },
+    )
