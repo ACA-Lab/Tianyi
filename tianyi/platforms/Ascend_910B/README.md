@@ -417,6 +417,7 @@
 - [NitroSD-Realism](nitrofusion_realism/)
 - [Boreal FLUX Dev v0.4](boreal_flux_dev/)
 - [DreamShaper XL 1.0](dreamshaper_xl_1_0/)
+- [DreamShaper XL Lightning](dreamshaper_xl_lightning/)
 
 ## CryptoGAN
 
