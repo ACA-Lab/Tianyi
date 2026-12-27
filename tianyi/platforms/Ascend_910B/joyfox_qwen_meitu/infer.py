@@ -1,6 +1,5 @@
-from tianyi.platforms.Ascend_910B.comfy_quantization import install
+from tianyi.platforms.Ascend_910B.comfy_quantization import install, install_writeback
 from tianyi.platforms.Ascend_910B.comfy_qwen import main
-from tianyi.platforms.Ascend_910B.joyfox_qwen_meitu.fp8 import install_writeback
 
 
 def nodes():

@@ -1905,3 +1905,11 @@ RUN root=/opt/tianyi/phantom && src="Phantom-$PHANTOM_REVISION" && mkdir -p "$ro
     && : > "$root/phantom_wan/modules/__init__.py" \
     && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/phantom.tgz /tmp/phantom*.patch
+
+ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
+RUN root=/opt/tianyi/erp-projection && mkdir -p "$root" \
+    && src="ComfyUI-Panorama-Stickers-$ERP_PROJECTION_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$ERP_PROJECTION_REVISION" -o /tmp/erp.tgz \
+    && echo '3df27ef5b4aaa38b0d038bf627c682c0a7d7ea6921e997e5684d5ad66b557b29  /tmp/erp.tgz' | sha256sum -c - \
+    && tar xzf /tmp/erp.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/comfyui_pano_suite" \
+    && rm /tmp/erp.tgz

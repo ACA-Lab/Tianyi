@@ -17,17 +17,3 @@ def cast(value, dtype):
     return torch.nn.functional.embedding(value.view(torch.uint8).int(), table).squeeze(
         -1
     )
-
-
-def install_writeback():
-    import comfy.float as rounding
-    from comfy_kitchen.backends.eager.quantization import stochastic_rounding_fp8
-
-    def writeback(value, rng, dtype):
-        if value.device.type != "npu":
-            return stochastic_rounding_fp8(value, rng, dtype)
-        # Keep ComfyUI's random bytes. NPU rounding changes some LoRA weights.
-        rounded = stochastic_rounding_fp8(value.cpu(), rng.cpu(), dtype)
-        return rounded.view(torch.uint8).to(value.device).view(dtype)
-
-    rounding._ck_stochastic_rounding_fp8 = writeback

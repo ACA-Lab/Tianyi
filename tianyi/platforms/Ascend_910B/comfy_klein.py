@@ -12,7 +12,11 @@ from PIL import Image
 
 from tianyi.models.comfy_video import prepare_workspace, text_requests
 from tianyi.models.image_to_image import read_requests
-from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
+from tianyi.platforms.Ascend_910B.cpu_noise import (
+    cpu_generator,
+    cpu_noise,
+    start_generator,
+)
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
@@ -168,6 +172,7 @@ def main(
     image_node=(),
     prompt_node,
     seed_node,
+    seed_field="noise_seed",
     save_node="9",
     copy_input=False,
     setup=None,
@@ -185,7 +190,9 @@ def main(
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
     models = {}
-    with TemporaryDirectory(dir=work_dir) as directory, start_generator() as worker:
+    # KSampler draws its own noise. RandomNoise accepts a precomputed tensor.
+    generator = cpu_generator if seed_field == "seed" else start_generator
+    with TemporaryDirectory(dir=work_dir) as directory, generator() as worker:
         work = Path(directory)
         prepare_workspace(work, config["models"])
         lookup = configure_nodes(work, config)
@@ -204,7 +211,7 @@ def main(
                         image.convert("RGB").save(work / "input" / filename)
                 graph[key]["inputs"]["image"] = filename
             graph[prompt_node]["inputs"]["text"] = request["prompt"]
-            graph[seed_node]["inputs"]["noise_seed"] = request["seed"]
+            graph[seed_node]["inputs"][seed_field] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
             render(
