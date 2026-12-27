@@ -524,6 +524,7 @@
 - [DreamShaper XL Lightning](dreamshaper_xl_lightning/)
 - [DreamShaper XL Turbo](dreamshaper_xl_turbo/)
 - [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
+- [Playground v2 512px Base](playground_v2_512px_base/)
 - [Pony Diffusion V6 XL](pony_diffusion_v6_xl/)
 - [SDXL Wrong LoRA](sdxl_wrong_lora/)
 - [SDXL Perturbed Attention Guidance](sdxl_perturbed_attention_guidance/)

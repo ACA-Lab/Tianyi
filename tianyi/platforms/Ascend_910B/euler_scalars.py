@@ -52,3 +52,11 @@ def use_euler_scalars(pipe):
     )
     pipe.scheduler.step = preserve_scalars(pipe.scheduler.step)
     return pipe
+
+
+def load_with_clip_activations(config, device):
+    from tianyi.platforms.Ascend_910B.sdxl import use_clip_activations
+
+    pipe = load_pipeline(config, device=device)
+    use_clip_activations(pipe)
+    return pipe
