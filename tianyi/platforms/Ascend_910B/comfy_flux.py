@@ -36,7 +36,7 @@ def sampler_noise():
         yield
 
 
-def load_gguf(graph, *, folder="diffusion_models"):
+def load_gguf(graph, *, folder="diffusion_models", cast_unquantized=False):
     import comfy.sd
     import folder_paths
     import nodes
@@ -48,7 +48,7 @@ def load_gguf(graph, *, folder="diffusion_models"):
     state, extra = gguf_sd_loader(path)
     # Expand quantized weights on CPU before transferring the model to the NPU.
     for key, tensor in state.items():
-        if is_quantized(tensor):
+        if cast_unquantized or is_quantized(tensor):
             tensor = dequantize_tensor(tensor, dtype=torch.bfloat16)
         state[key] = tensor.as_subclass(torch.Tensor)
     model = comfy.sd.load_diffusion_model_state_dict(
