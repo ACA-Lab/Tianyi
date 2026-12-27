@@ -308,6 +308,7 @@
 - [Kurzgesagt Style Finetune](kurzgesagt_style_finetune/)
 - [Small Stable Diffusion](small_sd/)
 - [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
+- [All-In-One Pixel Model](all_in_one_pixel_model/)
 
 ## SDXS
 
