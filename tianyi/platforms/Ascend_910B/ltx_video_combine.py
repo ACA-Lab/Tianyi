@@ -1,3 +1,4 @@
+import json
 import subprocess
 
 import imageio_ffmpeg
@@ -36,17 +37,29 @@ def frame_count(expression, **inputs):
     return float(value), int(value)
 
 
-def save_silent_video(images, output, frame_rate):
+def save_silent_video(
+    images, output, frame_rate, *, pix_fmt="yuv420p", crf=19, prompt=None
+):
     _, height, width, _ = images.shape
     rgb = np.clip(images.cpu().numpy() * 255 + 0.5, 0, 255).astype(np.uint8)
     options = (
         "-v error -f rawvideo -pix_fmt rgb24 -color_range pc -colorspace rgb "
         f"-color_primaries bt709 -color_trc bt709 -s {width}x{height} -r {frame_rate} "
-        "-i - -y -c:v libx264 -pix_fmt yuv420p -crf 19 -vf scale=out_color_matrix=bt709 "
+        f"-i - -y -c:v libx264 -pix_fmt {pix_fmt} -crf {crf} -vf scale=out_color_matrix=bt709 "
         "-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709"
     )
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), *options.split()]
+    if prompt is not None:
+        command.extend(
+            [
+                "-metadata",
+                "prompt=" + json.dumps(prompt),
+                "-movflags",
+                "use_metadata_tags",
+            ]
+        )
     subprocess.run(
-        [imageio_ffmpeg.get_ffmpeg_exe(), *options.split(), output],
+        [*command, output],
         input=rgb.tobytes(),
         check=True,
     )

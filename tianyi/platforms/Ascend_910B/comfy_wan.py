@@ -117,8 +117,10 @@ def wan_workspace(config, sampler, *, npu_solver=False):
 
 def lookup(kind):
     import nodes
-    from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
+    from comfy_extras import nodes_hunyuan, nodes_model_advanced, nodes_video, nodes_wan
 
+    if kind == "ModelSamplingSD3":
+        return nodes_model_advanced.ModelSamplingSD3
     if kind == "EmptyHunyuanLatentVideo":
         return nodes_hunyuan.EmptyHunyuanLatentVideo
     if kind == "CreateVideo":
