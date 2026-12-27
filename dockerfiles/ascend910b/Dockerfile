@@ -2118,3 +2118,13 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/omnigen && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/omnigen.patch \
     && ln -s /opt/phymotion/deps/transformers* /opt/sdxl030/tokenizers* /opt/sdxl030/peft* /opt/sdxl030/diffusers* "$root/" \
     && rm /tmp/omnigen.tgz /tmp/model-sources.env /tmp/omnigen.patch
+
+ARG WORLDMIRROR_REVISION=c61300e47ce06db2f02c8e2551aae68be7ae3a0b
+COPY ascend910b/worldmirror.patch /tmp/
+RUN root=/opt/tianyi/worldmirror && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/tar.gz/$WORLDMIRROR_REVISION" -o /tmp/mirror.tgz \
+    && echo 'c462b3d46fc6228cac8b611dddc8306a9ad89611929274dd3c95bb7b2f02caf2  /tmp/mirror.tgz' | sha256sum -c - \
+    && tar xzf /tmp/mirror.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/License.txt' '*/Notice.txt' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/worldmirror.patch \
+    && ln -s /opt/wan/cv2 "$root/" \
+    && rm /tmp/mirror.tgz /tmp/worldmirror.patch
