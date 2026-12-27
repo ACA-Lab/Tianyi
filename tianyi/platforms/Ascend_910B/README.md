@@ -278,6 +278,7 @@
 - [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
 - [FLUX.2 Klein 9B](flux2_klein_9b_edit/)
 - [FLUX.2 Klein 9B Sun Direction](klein_sun_direction/)
+- [FLUX.2 Klein 9B Mannequin](flux2_klein_9b_mannequin/)
 - [BFS Head Swap](bfs_head_swap/)
 - [FLUX.2 Klein Base 4B](flux2_klein_base_4b_edit/)
 - [FLUX.2 Klein Base 9B](flux2_klein_base_9b_edit/)
