@@ -1,0 +1,56 @@
+--- a/src/dvlt/common/amp.py
++++ b/src/dvlt/common/amp.py
+@@ -9,5 +9,5 @@
+
+
+-def force_fp32(func, device_type: str = "cuda") -> callable:
++def force_fp32(func, device_type: str = "npu") -> callable:
+     """Force function to run in full precision (fp32) mode.
+
+--- a/src/dvlt/model/dvlt/heads.py
++++ b/src/dvlt/model/dvlt/heads.py
+@@ -246,8 +246,8 @@
+             x = F.interpolate(x, (H, W), mode="bilinear", align_corners=False)
+             x = _concat_uv(x, aspect_ratio)
+-            with torch.amp.autocast("cuda", enabled=False):
++            with torch.amp.autocast(x.device.type, enabled=False):
+                 x = self.output_block(x.float())
+         else:
+-            with torch.amp.autocast("cuda", enabled=False):
++            with torch.amp.autocast(x.device.type, enabled=False):
+                 x = self.head(x.float())
+                 x = x.transpose(-1, -2).view(B, -1, ph, pw)
+@@ -272,5 +272,5 @@
+     def forward(self, cls_token, B, S):
+         x = self.mlp(cls_token)
+-        with torch.amp.autocast("cuda", enabled=False):
++        with torch.amp.autocast(x.device.type, enabled=False):
+             pose = self.fc_pose(x.float())
+             pose[:, 7:] = F.relu(pose[:, 7:])
+--- a/src/dvlt/model/dvlt/model.py
++++ b/src/dvlt/model/dvlt/model.py
+@@ -940,6 +940,6 @@
+     def _postprocess_predictions(self, batch, predictions):
+         H, W = batch[DataField.IMAGES].shape[-2:]
+-        rays = predictions["rays"]
+-        depth_conf = predictions["depth_conf"]
++        rays = predictions["rays"].cpu()
++        depth_conf = predictions["depth_conf"].cpu()
+         pose_conf = depth_conf if self.use_depth_conf_for_pose else torch.ones_like(depth_conf)
+         extrinsics_c2w, intrinsics = rays_to_pose(rays, pose_conf, H, W, self.patch_size)
+@@ -947,5 +947,5 @@
+         preds = {
+             PredictionField.CAMERAS: cameras,
+-            PredictionField.DEPTHS: predictions["depth"].squeeze(-1),
++            PredictionField.DEPTHS: predictions["depth"].cpu().squeeze(-1),
+             PredictionField.DEPTHS_CONF: depth_conf,
+         }
+--- a/src/dvlt/model_components/layers/attention.py
++++ b/src/dvlt/model_components/layers/attention.py
+@@ -23,6 +23,4 @@
+     _fa3_flash_attn_func = None
+
+-
+-flex_attention = torch.compile(flex_attention, dynamic=True)
+
+ XFORMERS_AVAILABLE = False

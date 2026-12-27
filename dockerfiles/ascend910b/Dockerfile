@@ -1684,3 +1684,13 @@ RUN root=/opt/tianyi/motionstreamer \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         sentence-transformers==3.2.1 pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
     && rm /tmp/motionstreamer.tar.gz /tmp/motionstreamer.patch
+
+COPY model-sources.env dvlt-geometry-imports.patch ascend910b/dvlt.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/dvlt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/nv-tlabs/dvlt/tar.gz/$DVLT_REVISION" -o /tmp/dvlt.tgz \
+    && tar -xzf /tmp/dvlt.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' '*/LICENSES' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt-geometry-imports.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt.patch \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/eth3d hydra-core==1.3.2 omegaconf==2.3.1 \
+    && rm /tmp/dvlt.tgz /tmp/dvlt*.patch /tmp/model-sources.env
