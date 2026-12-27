@@ -711,3 +711,11 @@ RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
     && tar xzf /tmp/cinescale.tgz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
     && patch -d "$root" -p0 < /tmp/cinescale.patch \
     && rm /tmp/cinescale.tgz /tmp/cinescale.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/mapanything/dinov2 && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/dinov2/tar.gz/$MAPANYTHING_DINO_REVISION', '/tmp/dinov2.tgz')" \
+    && echo 'c27dcdaf50e9fb5bbdf2bb529da357716372e19c6afab17d5350f3f0094aed4b  /tmp/dinov2.tgz' | sha256sum -c - \
+    && tar xzf /tmp/dinov2.tgz -C "$root" --strip-components=1 --wildcards '*/dinov2' '*/hubconf.py' '*/LICENSE' \
+    && rm /tmp/dinov2.tgz /tmp/model-sources.env

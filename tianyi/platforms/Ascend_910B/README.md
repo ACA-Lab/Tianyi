@@ -292,6 +292,7 @@
 - [FLUX.2 dev NF4](flux2_dev_bnb_4bit_edit/)
 - [FLUX.2 dev](flux2_dev/)
 - [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
+- [FLUX.2 Klein Illustration Style Transfer](klein_illustration_style_transfer/)
 - [FLUX.2 Klein 9B](flux2_klein_9b_edit/)
 - [FLUX.2 Klein 9B Sun Direction](klein_sun_direction/)
 - [FLUX.2 Klein 9B Mannequin](flux2_klein_9b_mannequin/)
