@@ -1207,7 +1207,7 @@ RUN root=/opt/tianyi/ltx-iced-insight && source="LTX2-ICEdit-Insight-$LTX_ICEDIT
     && rm /tmp/ltx-iced.tgz
 
 ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
-COPY memflow-inference.patch ascend910b/memflow.patch ascend910b/wan-causal.patch /tmp/
+COPY memflow-inference.patch ascend910b/memflow.patch ascend910b/wan-causal.patch ascend910b/wan-flow.patch /tmp/
 RUN root=/opt/tianyi/memflow && source="MemFlow-$MEMFLOW_REVISION" && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/MemFlow/tar.gz/$MEMFLOW_REVISION" -o /tmp/memflow.tgz \
     && echo '44ea00715a82090f2a1f56ecdf2d2bdec335f187a5dd03d34cbc6eb8e0365963  /tmp/memflow.tgz' | sha256sum -c - \
@@ -1217,10 +1217,11 @@ RUN root=/opt/tianyi/memflow && source="MemFlow-$MEMFLOW_REVISION" && mkdir -p "
     && cd "$root" && sed -i 's/torch\.cuda\./torch.npu./g' pipeline/causal_inference.py utils/memory.py utils/misc.py \
     && patch -l --fuzz=0 -p1 < /tmp/memflow.patch \
     && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
-    && rm /tmp/wan-causal.patch /tmp/memflow.tgz /tmp/memflow.patch /tmp/memflow-inference.patch
+    && patch -l --fuzz=0 -p1 < /tmp/wan-flow.patch \
+    && rm /tmp/wan-causal.patch /tmp/wan-flow.patch /tmp/memflow.tgz /tmp/memflow.patch /tmp/memflow-inference.patch
 
 ARG HIAR_REVISION=a3d8b5ada470aacca5139384798e666f37f8cab2
-COPY ascend910b/hiar.patch ascend910b/wan-causal.patch /tmp/
+COPY ascend910b/hiar.patch ascend910b/wan-causal.patch ascend910b/wan-flow.patch /tmp/
 RUN root=/opt/tianyi/hiar && source="HiAR-$HIAR_REVISION" && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Jacky-hate/HiAR/tar.gz/$HIAR_REVISION" -o /tmp/hiar.tgz \
     && echo '1a3576bf94e6f014f88a6b8b693a681e59e495279c2c4de276ace2955046e811  /tmp/hiar.tgz' | sha256sum -c - \
@@ -1229,7 +1230,8 @@ RUN root=/opt/tianyi/hiar && source="HiAR-$HIAR_REVISION" && mkdir -p "$root" \
     && cd "$root" && sed -i 's/torch\.cuda\./torch.npu./g' pipeline/causal_inference.py utils/memory.py utils/misc.py \
     && patch -l --fuzz=0 -p1 < /tmp/hiar.patch \
     && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
-    && rm /tmp/wan-causal.patch /tmp/hiar.tgz /tmp/hiar.patch
+    && patch -l --fuzz=0 -p1 < /tmp/wan-flow.patch \
+    && rm /tmp/wan-causal.patch /tmp/wan-flow.patch /tmp/hiar.tgz /tmp/hiar.patch
 
 ARG MAR_REVISION=a89a6d383f64d686dd08f5438a706ef48fe44540
 COPY ascend910b/mar.patch /tmp/mar.patch
@@ -1275,3 +1277,15 @@ RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
         accelerate==1.4.0 diffusers==0.32.2 einops==0.7.0 lpips==0.1.4 \
         peft==0.9.0 tokenizers==0.19.1 transformers==4.42.3 numpy==1.26.4 \
     && rm /tmp/lbm.tgz
+
+ARG SHOTSTREAM_REVISION=c6a11719ee8ac203ee20afc27056446fe25cef86
+COPY shotstream-inference.patch ascend910b/shotstream.patch ascend910b/wan-flow.patch /tmp/
+RUN root=/opt/tianyi/shotstream && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/ShotStream/tar.gz/$SHOTSTREAM_REVISION" -o /tmp/shotstream.tgz \
+    && echo 'f9edae7886c79761d93381af8e46adac4915b411613e82d45d940d95f371ce09  /tmp/shotstream.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/shotstream.tgz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/model' '*/pipeline' '*/utils' '*/wan' \
+    && cd "$root" && patch --fuzz=0 -p1 < /tmp/shotstream-inference.patch \
+    && sed -i 's/torch\.cuda\./torch.npu./g' pipeline/causal_inference_ar.py utils/misc.py \
+    && patch -l --fuzz=0 -p1 < /tmp/shotstream.patch \
+    && patch -l --fuzz=0 -p1 < /tmp/wan-flow.patch \
+    && rm /tmp/shotstream.tgz /tmp/shotstream-inference.patch /tmp/shotstream.patch /tmp/wan-flow.patch

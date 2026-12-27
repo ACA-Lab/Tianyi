@@ -5,51 +5,6 @@
 -gpu = torch.device(f'cuda:{torch.npu.current_device()}')
 +gpu = torch.device('npu:0')
  gpu_complete_modules = []
---- a/utils/wan_wrapper.py
-+++ b/utils/wan_wrapper.py
-@@ -39,5 +39,5 @@
-     def device(self):
-         # Assume we are always on GPU
--        return torch.cuda.current_device()
-+        return torch.device('npu:0')
-
-     def forward(self, text_prompts: List[str]) -> dict:
-@@ -189,7 +189,9 @@
-         """
-         # use higher precision for calculations
-+        device = flow_pred.device
-+        timestep = timestep.cpu()
-         original_dtype = flow_pred.dtype
-         flow_pred, xt, sigmas, timesteps = map(
--            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
-+            lambda x: x.cpu().double(), [flow_pred, xt,
-                                                         self.scheduler.sigmas,
-                                                         self.scheduler.timesteps]
-@@ -200,5 +202,5 @@
-         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
-         x0_pred = xt - sigma_t * flow_pred
--        return x0_pred.to(original_dtype)
-+        return x0_pred.to(device=device, dtype=original_dtype)
-
-     @staticmethod
-@@ -213,7 +215,9 @@
-         """
-         # use higher precision for calculations
-+        device = x0_pred.device
-+        timestep = timestep.cpu()
-         original_dtype = x0_pred.dtype
-         x0_pred, xt, sigmas, timesteps = map(
--            lambda x: x.double().to(x0_pred.device), [x0_pred, xt,
-+            lambda x: x.cpu().double(), [x0_pred, xt,
-                                                       scheduler.sigmas,
-                                                       scheduler.timesteps]
-@@ -223,5 +227,5 @@
-         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
-         flow_pred = (xt - x0_pred) / sigma_t
--        return flow_pred.to(original_dtype)
-+        return flow_pred.to(device=device, dtype=original_dtype)
-
-     def forward(
 --- a/wan/modules/causal_model.py
 +++ b/wan/modules/causal_model.py
 @@ -46,4 +46,3 @@
@@ -77,25 +32,6 @@
 -            self.freqs = self.freqs.to(device)
 +        # Keep complex rotary frequencies on CPU until the real-valued multiply.
 
---- a/wan/modules/model.py
-+++ b/wan/modules/model.py
-@@ -16,13 +16,14 @@
-     # preprocess
-     assert dim % 2 == 0
-     half = dim // 2
--    position = position.type(torch.float64)
-+    device = position.device
-+    position = position.cpu().double()
-
-     # calculation
-     sinusoid = torch.outer(
-         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
-     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
--    return x
-+    return x.float().to(device)
-
-
- # @amp.autocast(enabled=False)
 --- a/wan/modules/t5.py
 +++ b/wan/modules/t5.py
 @@ -476,5 +476,5 @@
