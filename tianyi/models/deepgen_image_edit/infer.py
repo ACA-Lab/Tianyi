@@ -10,7 +10,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     weights = snapshot_download(
         config["repo_id"],
         revision=config["revision"],
@@ -31,7 +31,7 @@ def load_pipeline(config):
         local_files_only=True,
         attn_implementation="sdpa",
     )
-    pipe.to("cuda")
+    pipe.to(device)
     return pipe
 
 

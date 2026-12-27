@@ -1,0 +1,9 @@
+--- a/deepgen_pipeline.py
++++ b/deepgen_pipeline.py
+@@ -1221 +1221,2 @@
+-        pixel_values = pixel_values.view(
++        transport_device = pixel_values.device
++        pixel_values = pixel_values.cpu().view(
+@@ -1226 +1227 @@
+-            pixel_values, 'b t tp c h m p w n q -> (b t h w m n) (c tp p q)')
++            pixel_values, 'b t tp c h m p w n q -> (b t h w m n) (c tp p q)').to(transport_device)

@@ -859,3 +859,14 @@ RUN . /tmp/model-sources.env \
         | tar -xz --strip-components=1 --wildcards -C "$root" '*/omnigen2' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/omnigen2.patch \
     && rm /tmp/model-sources.env /tmp/omnigen2.patch
+
+COPY model-sources.env deepgen-image-edit.patch ascend910b/deepgen.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/deepgen && mkdir -p "$root" \
+    && url="https://huggingface.co/deepgenteam/DeepGen-1.0-diffusers/resolve/$DEEPGEN_PIPELINE_REVISION" \
+    && curl -fsSL "$url/deepgen_pipeline.py" -o "$root/deepgen_pipeline.py" \
+    && curl -fsSL "$url/README.md" -o "$root/UPSTREAM.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/deepgen.patch \
+    && rm /tmp/model-sources.env /tmp/deepgen-image-edit.patch /tmp/deepgen.patch
