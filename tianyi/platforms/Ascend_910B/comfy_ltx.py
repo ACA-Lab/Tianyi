@@ -36,7 +36,7 @@ def ancestral_sampler(x, seed):
     return draw
 
 
-def video_nodes(work, config):
+def video_nodes(work, config, *, native_noise=False):
     lookup = configure_nodes(work, config)
     import comfy.float
     import comfy.k_diffusion.sampling as sampling
@@ -53,7 +53,8 @@ def video_nodes(work, config):
             return ancestral_sampler(x, seed)
         return default_sampler(x, seed=seed)
 
-    sampling.default_noise_sampler = sampler
+    if not native_noise:
+        sampling.default_noise_sampler = sampler
     native = comfy.float._ck_stochastic_rounding_fp8
 
     def rounded(value, rng, dtype):
@@ -145,6 +146,7 @@ def main(
     handlers=None,
     encode=None,
     output_field="video",
+    native_noise=False,
 ):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
@@ -155,7 +157,7 @@ def main(
         work = Path(directory)
         prepare_workspace(work, config["models"])
         prepare_reference_audio(work, config)
-        lookup = video_nodes(work, config)
+        lookup = video_nodes(work, config, native_noise=native_noise)
         from comfy_api.latest import Types
 
         models = {}
