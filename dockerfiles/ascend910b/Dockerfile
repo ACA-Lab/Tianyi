@@ -1074,3 +1074,18 @@ RUN . /tmp/video-sources.env && root=/opt/phymotion && mkdir -p "$root" \
         transformers==4.45.2 tokenizers==0.20.3 peft==0.10.0 diffusers==0.33.1 \
         huggingface-hub==0.29.1 accelerate==1.4.0 easydict==1.13 \
     && rm /tmp/phymotion.tgz /tmp/phymotion.patch /tmp/video-sources.env
+
+ARG KAIROS_REVISION=1bd040c44c6d6b0b651f7060edadc4ecb963167a
+COPY kairos/native-inference.patch ascend910b/kairos.patch /tmp/
+RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
+    && source="kairos-$KAIROS_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DAXIAORobotics/kairos/tar.gz/$KAIROS_REVISION" -o /tmp/kairos.tgz \
+    && echo "5fc1e72394eef22bdb6d8fede5e365dec0d56d2a5c03bab2a3a00dc6d31b4c3e  /tmp/kairos.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/kairos.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/kairos" "$source/examples/example_t2v_480P.json" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/native-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/kairos.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        mmengine==0.10.7 addict==2.4.0 yapf==0.43.0 platformdirs==4.11.11 tomli==2.4.1 \
+        termcolor==3.1.0 rich==14.3.3 markdown-it-py==4.0.0 mdurl==0.1.2 \
+    && rm /tmp/kairos.tgz /tmp/native-inference.patch /tmp/kairos.patch

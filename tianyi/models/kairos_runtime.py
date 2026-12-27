@@ -40,7 +40,7 @@ def restore_awq_floats(encoder, source):
                 target.copy_(expected)
 
 
-def load_model(settings, *, recover_awq):
+def load_model(settings, *, recover_awq, autoawq=True):
     from kairos.apis.builder import build_model_pipeline
     from kairos.modules.utils import parallel_state
     from mmengine import Config
@@ -50,11 +50,12 @@ def load_model(settings, *, recover_awq):
     ).pipeline
     parallel_state.reset_cfg()
 
-    # Load AutoAWQ after Kairos installs the Transformers activation alias.
-    from awq.modules.linear import gemm
+    if autoawq:
+        # Load AutoAWQ after Kairos installs the Transformers activation alias.
+        from awq.modules.linear import gemm
 
-    # The recorded CUDA 12.4 route uses dequantization followed by torch.matmul.
-    gemm.TRITON_AVAILABLE = False
+        # The recorded CUDA 12.4 route dequantizes before torch.matmul.
+        gemm.TRITON_AVAILABLE = False
     config.pretrained_dit = hf_hub_download(
         settings["repository"],
         filename=settings["checkpoint"],
@@ -91,7 +92,15 @@ def save_video(model, preset, prompt, seed, output, *, warmup):
     write_video(frames, str(output), fps=16, quality=5)
 
 
-def run(config, description, *, recover_awq, warmup, distributed_backend="nccl"):
+def run(
+    config,
+    description,
+    *,
+    recover_awq=False,
+    warmup,
+    distributed_backend="nccl",
+    device="cuda",
+):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -121,14 +130,18 @@ def run(config, description, *, recover_awq, warmup, distributed_backend="nccl")
             "tiled",
         )
     }
-    torch.cuda.set_device(0)
+    torch.get_device_module(device).set_device(0)
     with TemporaryDirectory() as work:
         rendezvous = (Path(work) / distributed_backend).as_uri()
         dist.init_process_group(
             distributed_backend, init_method=rendezvous, rank=0, world_size=1
         )
         try:
-            model = load_model(json.loads(config.read_text()), recover_awq=recover_awq)
+            model = load_model(
+                json.loads(config.read_text()),
+                recover_awq=recover_awq,
+                autoawq=device == "cuda",
+            )
             for request in requests:
                 save_video(
                     model,
