@@ -5,12 +5,12 @@ import sys
 from collections import OrderedDict
 
 
-def run(score):
+def run(score, *, threads=8):
     os.environ["TORCH_DEVICE_BACKEND_AUTOLOAD"] = "0"
     sys.modules["torch_npu"] = None
     import torch
 
-    torch.set_num_threads(8)
+    torch.set_num_threads(threads)
     with torch.serialization.safe_globals([(OrderedDict, "typing.OrderedDict")]):
         score()
 

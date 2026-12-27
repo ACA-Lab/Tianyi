@@ -11,7 +11,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/ltx_best_face_id")
@@ -22,6 +22,26 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     fixture = json.loads(Path(__file__).with_name("fixture.json").read_text())
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
+    if ascend:
+        models = ROOT / "tianyi/platforms/Ascend_910B"
+        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/vbench:/opt/pixart"
+        score = [
+            "bash",
+            ROOT / "scripts/run_ascend910b.sh",
+            "-m",
+            "evaluation.vbench_t2v.score_clip_ascend910b",
+            "--device",
+            "cpu",
+        ]
+    else:
+        models = ROOT / "tianyi/models"
+        score = [
+            ROOT / "scripts/run_a100.sh",
+            "a100-cu117-vbench",
+            "python",
+            "-m",
+            "evaluation.vbench_t2v.score_clip",
+        ]
     if not args.score_only:
         with urlopen(fixture["image_url"], timeout=60) as response:
             portrait = response.read()
@@ -30,7 +50,7 @@ def main():
         (output / "reference.png").write_bytes(portrait)
         subprocess.run(
             [
-                ROOT / "tianyi/models/ltx_best_face_id/run.sh",
+                models / "ltx_best_face_id/run.sh",
                 "--image",
                 "/outputs/reference.png",
                 "--prompt",
@@ -45,11 +65,7 @@ def main():
         )
     subprocess.run(
         [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu117-vbench",
-            "python",
-            "-m",
-            "evaluation.vbench_t2v.score_clip",
+            *score,
             "--video",
             "/outputs/generated.mp4",
             "--prompt",

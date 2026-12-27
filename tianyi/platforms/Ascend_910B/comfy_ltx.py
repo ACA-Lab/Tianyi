@@ -70,6 +70,12 @@ def video_nodes(work, config, *, native_noise=False):
             from tianyi.models.comfy_nodes.image_batch import ImageBatch
 
             return ImageBatch
+        if name == "LTXIdentityOverlapConditioning":
+            from BFSIdentityOverlap.ltx_identity_overlap import (
+                LTXIdentityOverlapConditioning,
+            )
+
+            return LTXIdentityOverlapConditioning
         if name == "LockedVideoFixture":
             from tianyi.models.ltx23_3dreal.comfy_nodes.video_fixture import (
                 LockedVideoFixture,

@@ -1134,3 +1134,12 @@ RUN root=/opt/tianyi/annotators-openpose && mkdir -p "$root" \
         "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/dwpose" \
     && tar -xOf /tmp/dwpose.tgz "comfyui_controlnet_aux-$DWPOSE_AUX_REV/LICENSE.txt" > "$root/LICENSE" \
     && rm /tmp/dwpose.tgz /tmp/openpose.tgz
+
+ARG BFS_IDENTITY_REVISION=5c8c41abbd6ff626bba821f3b2af47df7ed0992e
+RUN source="https://raw.githubusercontent.com/alisson-anjos/ComfyUI-BFSNodes/$BFS_IDENTITY_REVISION" \
+    && mkdir -p /opt/comfy/BFSIdentityOverlap && cd /opt/comfy/BFSIdentityOverlap \
+    && for file in ltx_identity_overlap.py reference_temporal_offset.py LICENSE NOTICE; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$file" || exit 1; \
+    done \
+    && echo 'c24906bdd013697832a9f64bd8cf9e4d307da7517dd1f1aeefe82bf9fa5d84e2  ltx_identity_overlap.py' | sha256sum -c - \
+    && echo '0a35dcbbe19c697c47a7669aafccff09e7db183934420499114821992f961297  reference_temporal_offset.py' | sha256sum -c -
