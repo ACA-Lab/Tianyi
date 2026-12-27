@@ -4,7 +4,7 @@
 // One Philox subsequence per pixel, one four-word draw per scheduler step.
 extern "C" void noise(float *output, uint64_t seed, int start, int draws,
                       int batch, int elements) {
-#pragma omp parallel for num_threads(4)
+#pragma omp parallel for num_threads(4) if(draws * batch > 16)
     for (int row = 0; row < draws * batch; ++row) {
         const uint64_t sample = seed + row % batch;
         for (int i = 0; i < elements; ++i) {

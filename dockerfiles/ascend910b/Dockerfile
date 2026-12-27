@@ -660,3 +660,10 @@ RUN mkdir -p /opt/tianyi/neon && cd /opt/tianyi/neon \
         "Neon-$NEON_EDM_REVISION/edm/generate.py" "Neon-$NEON_EDM_REVISION/edm/dnnlib" "Neon-$NEON_EDM_REVISION/edm/torch_utils" \
     && rm neon.tar.gz
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/neon/edm click==8.0.3
+
+ARG ENERGY_MATCHING_REVISION=4fb994498d379324b4bfe67ee353105f0d1e3541
+RUN root=/opt/tianyi/energy-matching \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" torchcfm==1.0.7 trampoline==0.1.2 \
+    && sed -i '/^from .conditional_flow_matching import /d' "$root/torchcfm/__init__.py" \
+    && cd "$root" \
+    && python -c "from urllib.request import urlretrieve; base='https://raw.githubusercontent.com/m1balcerak/EnergyMatching/$ENERGY_MATCHING_REVISION/'; urlretrieve(base+'experiments/cifar10/network_transformer_vit.py','network_transformer_vit.py'); urlretrieve(base+'LICENSE','LICENSE')"

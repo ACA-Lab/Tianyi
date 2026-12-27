@@ -404,6 +404,10 @@
 - [Pokémon DDPM 32](pokemon_ddpm_32/)
 - [Pokémon DDPM 64](pokemon_ddpm_64/)
 
+## Energy Matching
+
+- [Energy Matching CIFAR-10](energy_matching_cifar10/)
+
 ## EDM
 
 - [Neon EDM FFHQ](neon_edm_ffhq/)
