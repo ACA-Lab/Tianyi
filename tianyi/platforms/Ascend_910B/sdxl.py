@@ -31,6 +31,22 @@ def use_exact_geglu(unet):
             layer.forward = MethodType(geglu, layer)
 
 
+def quick_gelu(x):
+    product = (x.float() * 1.702).to(x.dtype)
+    return x * torch.sigmoid(product.float()).to(x.dtype)
+
+
+def use_clip_activations(pipe):
+    from transformers.activations import GELUActivation, QuickGELUActivation
+
+    for layer in pipe.text_encoder.modules():
+        if isinstance(layer, QuickGELUActivation):
+            layer.forward = quick_gelu
+    for layer in pipe.text_encoder_2.modules():
+        if isinstance(layer, GELUActivation):
+            layer.forward = gelu
+
+
 def main(name, loader, *, exact_geglu=True, scheduler_module=None):
     use_fp32()
     torch.set_num_threads(4)

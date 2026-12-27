@@ -42,6 +42,10 @@ def load_pipeline(config, device):
     from tianyi.models.stable_diffusion_xl import load_pipeline as load_sdxl
 
     pipe = load_sdxl(config, device=device)
+    return use_euler_scalars(pipe)
+
+
+def use_euler_scalars(pipe):
     pipe.prepare_latents = preserve_scalars(pipe.prepare_latents)
     pipe.scheduler.scale_model_input = preserve_scalars(
         pipe.scheduler.scale_model_input

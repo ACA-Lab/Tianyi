@@ -351,6 +351,7 @@
 - [e621 Rising v3](e621_rising_v3/)
 - [BandW Manga](bandw_manga/)
 - [StickersRedmond](stickers_redmond/)
+- [3D Render Style XL](goofyai_3d_render_style_xl/)
 - [SSD-1B Anime v2](ssd_1b_anime_v2/)
 - [Proteus v0.4](proteus_v0_4/)
 - [Anime Detailer XL LoRA](anime_detailer_xl_lora/)
