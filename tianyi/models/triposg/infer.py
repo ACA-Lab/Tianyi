@@ -12,16 +12,16 @@ from triposg.pipelines.pipeline_triposg import TripoSGPipeline
 
 
 @torch.inference_mode()
-def reconstruct(images, output, pipeline_type=TripoSGPipeline):
+def reconstruct(images, output, pipeline_type=TripoSGPipeline, *, device="cuda"):
     settings = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**settings["checkpoint"])
     image = prepare_image(str(images["front"]), bg_color=np.ones(3))
     model = pipeline_type.from_pretrained(checkpoint, torch_dtype=torch.float16).to(
-        "cuda", torch.float16
+        device, torch.float16
     )
     result = model(
         image=image,
-        generator=torch.Generator(device="cuda").manual_seed(42),
+        generator=torch.Generator(device=device).manual_seed(42),
         num_inference_steps=50,
         guidance_scale=7,
         num_tokens=2048,

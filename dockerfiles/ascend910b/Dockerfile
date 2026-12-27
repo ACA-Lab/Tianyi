@@ -2278,3 +2278,14 @@ RUN root=/opt/tianyi/hy-motion \
     && patch -l -p1 --fuzz=0 < /tmp/hy-motion.patch \
     && ln -s /opt/tianyi/ultrashape/torchdiffeq . \
     && rm /tmp/hy-motion.tgz /tmp/hy-motion.patch
+
+COPY model-sources.env triposg-inference.patch ascend910b/triposg.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/triposg && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TripoSG/tar.gz/$TRIPOSG_REVISION" -o /tmp/triposg.tgz \
+    && echo '3d06f11eb795bcabea7863e670e9cea02f96bfc6ec3e6db20e015e5710653682  /tmp/triposg.tgz' | sha256sum -c - \
+    && tar xzf /tmp/triposg.tgz -C "$root" --strip-components=1 --wildcards '*/triposg' '*/scripts/image_process.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposg-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/triposg.patch \
+    && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" opencv-python-headless==4.12.0.88 \
+    && rm /tmp/triposg.tgz /tmp/triposg-inference.patch /tmp/triposg.patch /tmp/model-sources.env

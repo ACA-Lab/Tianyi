@@ -5,7 +5,10 @@ from evaluation.ascend910b import evaluate
 if __name__ == "__main__":
     evaluate(
         "hy3d_test_object",
-        ("michelangelo",),
+        ("michelangelo", "triposg"),
         "hy3d",
-        python_paths={"michelangelo": "/opt/tianyi/michelangelo:/opt/lightning19"},
+        python_paths={
+            "michelangelo": "/opt/tianyi/michelangelo:/opt/lightning19",
+            "triposg": "/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/sd1:/opt/sd15:/opt/tianyi/imm:/opt/peft017",
+        },
     )
