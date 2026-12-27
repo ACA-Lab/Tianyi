@@ -10,6 +10,18 @@ RUN python -m pip install --no-cache-dir Cython==0.29.37 setuptools==79.0.1 whee
     && python -m pip install --no-cache-dir --no-deps --no-build-isolation \
         --target /opt/tianyi/rudalle youtokentome==1.0.6
 
+# Only the CPU sparse marching cubes binding is needed from cuBVH.
+COPY model-sources.env /tmp/model-sources.env
+RUN . /tmp/model-sources.env \
+    && python -m pip install --no-cache-dir pybind11==3.0.1 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ashawkey/cubvh/tar.gz/$CUBVH_REVISION', '/tmp/cubvh.tgz')" \
+    && mkdir /tmp/cubvh && cd /tmp/cubvh \
+    && tar xzf /tmp/cubvh.tgz --strip-components=1 --wildcards '*/include/cpu' '*/LICENSE' \
+    && printf '%s\n' '#include <pybind11/numpy.h>' '#include "spmc.h"' 'namespace py = pybind11;' > spmc.cpp \
+    && sed -n '/^static .* sparse_marching_cubes_cpu(/,/^}/p' include/cpu/api_cpu.h >> spmc.cpp \
+    && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
+    && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
+
 FROM python:3.10.20-slim-bookworm
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
@@ -1471,3 +1483,23 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/rit && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/rit.patch \
     && ln -s /opt/wan/timm /opt/wan/cv2 "$root/" \
     && rm /tmp/rit.tgz /tmp/model-sources.env /tmp/rit.patch
+
+COPY --from=philox /tmp/_spmc.so /opt/tianyi/ultrashape/
+COPY --from=philox /tmp/cubvh/LICENSE /opt/tianyi/ultrashape/LICENSE.cubvh
+COPY model-sources.env hy3d-bench-inference.patch ultrashape-inference.patch ascend910b/hy3d-bench.patch ascend910b/ultrashape.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ultrashape \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HY3D-Bench/tar.gz/$HY3D_BENCH_REVISION" -o /tmp/hy3d-bench.tgz \
+    && tar xzf /tmp/hy3d-bench.tgz --strip-components=1 -C "$root" --wildcards '*/baselines' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/LICENSE.hy3d-bench" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/UltraShape-1.0/tar.gz/$ULTRASHAPE_REVISION" -o /tmp/ultrashape.tgz \
+    && tar xzf /tmp/ultrashape.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/configs/infer_dit_refine.yaml' '*/scripts/infer_dit_refine.py' '*/ultrashape' '*/LICENSE' '*/Notice.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ultrashape-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/ultrashape.patch \
+    && mv "$root/scripts/infer_dit_refine.py" "$root/" \
+    && ln -s /opt/tianyi/lightningdit/torchdiffeq /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" pytorch-lightning==2.6.6 \
+    && rm /tmp/hy3d-bench* /tmp/ultrashape* /tmp/model-sources.env

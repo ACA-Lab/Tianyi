@@ -1,0 +1,169 @@
+--- a/baselines/core/__init__.py
++++ b/baselines/core/__init__.py
+@@ -14,4 +14,3 @@
+
+ from .pipelines import Hunyuan3DDiTPipeline, Hunyuan3DDiTFlowMatchingPipeline
+-from .postprocessors import FaceReducer, FloaterRemover, DegenerateFaceRemover, MeshSimplifier
+ from .preprocessors import ImageProcessorV2, IMAGE_PROCESSORS, DEFAULT_IMAGEPROCESSOR
+--- a/baselines/core/models/autoencoders/volume_decoders.py
++++ b/baselines/core/models/autoencoders/volume_decoders.py
+@@ -153,6 +153,5 @@
+     )
+
+-    dilate = nn.Conv3d(1, 1, 3, padding=1, bias=False, device=device, dtype=dtype)
+-    dilate.weight = torch.nn.Parameter(torch.ones(dilate.weight.shape, dtype=dtype, device=device))
++    from tianyi.platforms.Ascend_910B.ultrashape.ops import dilate
+     grid_size = np.array(grid_size)
+
+--- a/baselines/core/models/denoisers/hunyuan3d_v21/hunyuandit.py
++++ b/baselines/core/models/denoisers/hunyuan3d_v21/hunyuandit.py
+@@ -213,24 +213,14 @@
+         k = self.k_norm(k)
+
+-        with torch.backends.cuda.sdp_kernel(
+-            enable_flash=True,
+-            enable_math=False,
+-            enable_mem_efficient=True
+-        ):
+-            q, k, v = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads), (q, k, v))
+-            context = F.scaled_dot_product_attention(
+-                q, k, v
+-            ).transpose(1, 2).reshape(b, s1, -1)
++        q, k, v = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads), (q, k, v))
++        context = F.scaled_dot_product_attention(
++            q, k, v
++        ).transpose(1, 2).reshape(b, s1, -1)
+
+         if self.with_dca:
+-            with torch.backends.cuda.sdp_kernel(
+-                enable_flash=True,
+-                enable_math=False,
+-                enable_mem_efficient=True
+-            ):
+-                k_dca, v_dca = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads),
+-                                   (k_dca, v_dca))
+-                context_dca = F.scaled_dot_product_attention(
+-                    q, k_dca, v_dca).transpose(1, 2).reshape(b, s1, -1)
++            k_dca, v_dca = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads),
++                               (k_dca, v_dca))
++            context_dca = F.scaled_dot_product_attention(
++                q, k_dca, v_dca).transpose(1, 2).reshape(b, s1, -1)
+
+             context = context + self.dca_weight * context_dca
+@@ -304,11 +294,6 @@
+         k = self.k_norm(k)  # [b, h, s, d]
+
+-        with torch.backends.cuda.sdp_kernel(
+-            enable_flash=True,
+-            enable_math=False,
+-            enable_mem_efficient=True
+-        ):
+-            x = F.scaled_dot_product_attention(q, k, v)
+-            x = x.transpose(1, 2).reshape(B, N, -1)
++        x = F.scaled_dot_product_attention(q, k, v)
++        x = x.transpose(1, 2).reshape(B, N, -1)
+
+         x = self.out_proj(x)
+--- a/baselines/core/models/diffusion/flow_matching_sit.py
++++ b/baselines/core/models/diffusion/flow_matching_sit.py
+@@ -161,9 +161,10 @@
+
+         missing, unexpected = self.load_state_dict(state_dict, strict=False)
+-        print(f"Restored from {path} with {len(missing)} missing and {len(unexpected)} unexpected keys")
+-        if len(missing) > 0:
+-            print(f"Missing Keys: {missing}")
+-            print(f"Unexpected Keys: {unexpected}")
+-
++        # The image encoder has its own DINOv2 checkpoint.
++        encoder = self.cond_stage_model.main_image_encoder.model
++        expected = {"cond_stage_model.main_image_encoder.model." + k for k in encoder.state_dict()}
++        if unexpected or set(missing) != expected:
++            raise ValueError(f"Unexpected HY3D-Bench weights in {path}")
++
+     def init_from_ckpt_scale_up(self, path, ignore_keys=()):
+         ckpt_pre = torch.load(path, map_location="cpu")
+--- a/baselines/core/pipelines.py
++++ b/baselines/core/pipelines.py
+@@ -24,5 +24,5 @@
+ import yaml
+ from PIL import Image
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.ultrashape.ops import initial_noise
+ from diffusers.utils.import_utils import is_accelerate_version, is_accelerate_available
+ from tqdm import tqdm
+@@ -139,5 +139,5 @@
+         ckpt_path,
+         config_path,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         use_safetensors=None,
+@@ -198,5 +198,5 @@
+         cls,
+         model_path,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         use_safetensors=False,
+@@ -235,5 +235,5 @@
+         conditioner,
+         image_processor,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         **kwargs
+@@ -480,5 +480,5 @@
+
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = initial_noise(shape, generator=generator, device=device, dtype=dtype)
+         else:
+             latents = latents.to(device)
+--- a/baselines/core/utils/utils.py
++++ b/baselines/core/utils/utils.py
+@@ -61,6 +61,6 @@
+         """Context manager entry: start timing."""
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+-            self.start = torch.cuda.Event(enable_timing=True)
+-            self.end = torch.cuda.Event(enable_timing=True)
++            self.start = torch.npu.Event(enable_timing=True)
++            self.end = torch.npu.Event(enable_timing=True)
+             self.start.record()
+             return lambda: self.time
+@@ -70,5 +70,5 @@
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+             self.end.record()
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+             self.time = self.start.elapsed_time(self.end)
+             if self.name is not None:
+--- a/baselines/scripts_infer/infer.py
++++ b/baselines/scripts_infer/infer.py
+@@ -3,5 +3,5 @@
+ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+-from path import Path
++from pathlib import Path
+ from baselines.core.utils import get_config_from_file, instantiate_from_config
+ import pytorch_lightning as pl
+@@ -71,5 +71,5 @@
+         # 只初始化进程组，不进行模型并行
+         dist.init_process_group(backend='nccl')
+-        torch.cuda.set_device(local_rank)
++        torch.npu.set_device(local_rank)
+
+     return rank, world_size, local_rank
+@@ -98,5 +98,5 @@
+     # 设置分布式环境（仅用于数据分片）
+     rank, world_size, local_rank = setup_distributed()
+-    device = torch.device(f'cuda:{local_rank}')
++    device = torch.device(f'npu:{local_rank}')
+
+     # 设置日志
+@@ -185,5 +185,5 @@
+         except Exception as e:
+             logging.error(f"Rank {rank}: Error processing {image_path_stem}: {str(e)}")
+-            continue
++            raise
+
+     end_time = time.time()

@@ -10,6 +10,8 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from omegaconf import OmegaConf
 from PIL import Image
 
+COARSE_MODULE = "tianyi.models.hy3d_bench_2048.infer"
+
 
 def refine(image, coarse, output):
     with Image.open(image) as view:

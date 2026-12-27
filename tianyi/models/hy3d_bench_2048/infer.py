@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from omegaconf import OmegaConf
 
 
-def reconstruct(images, output, pipeline_target=None):
+def reconstruct(images, output, pipeline_target=None, *, seed_device=torch.cuda):
     sources = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**sources["checkpoint"])
     author_config = Path(infer.__file__).parents[1] / "configs/baseline_2048token.yaml"
@@ -30,7 +30,7 @@ def reconstruct(images, output, pipeline_target=None):
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    torch.cuda.manual_seed_all(42)
+    seed_device.manual_seed_all(42)
 
     image = images["front"].resolve()
     output.parent.mkdir(parents=True, exist_ok=True)

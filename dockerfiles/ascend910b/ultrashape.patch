@@ -1,0 +1,241 @@
+--- a/scripts/infer_dit_refine.py
++++ b/scripts/infer_dit_refine.py
+@@ -58,5 +58,5 @@
+
+ def run_inference(args):
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = torch.device("npu:0")
+
+     components, config = load_models(args.config, args.ckpt, device)
+@@ -91,14 +91,17 @@
+         image = rembg(image)
+
++    np.random.seed(42)
+     surface = loader(args.mesh, normalize_scale=args.scale).to(device, dtype=torch.float16)
+     pc = surface[:, :, :3] # [B, N, 3]
+
+     # Voxelize
+-    _, voxel_idx = voxelize_from_point(pc, token_num, resolution=voxel_res)
++    torch.random.default_generator.manual_seed(42)
++    _, voxel_idx = voxelize_from_point(pc.cpu(), token_num, resolution=voxel_res)
++    voxel_idx = voxel_idx.to(device)
+
+     print("Running diffusion process...")
+     generator = torch.Generator(device).manual_seed(args.seed)
+
+-    with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
++    with torch.autocast(device_type="npu", dtype=torch.bfloat16):
+         mesh, _ = pipeline(
+             image=image,
+--- a/ultrashape/__init__.py
++++ b/ultrashape/__init__.py
+@@ -14,4 +14,3 @@
+
+ from .pipelines import UltraShapePipeline
+-from .postprocessors import FaceReducer, FloaterRemover, DegenerateFaceRemover, MeshSimplifier
+ from .preprocessors import ImageProcessorV2, IMAGE_PROCESSORS, DEFAULT_IMAGEPROCESSOR
+--- a/ultrashape/models/autoencoders/surface_extractors.py
++++ b/ultrashape/models/autoencoders/surface_extractors.py
+@@ -25,5 +25,5 @@
+ import torch
+ from skimage import measure
+-import cubvh
++from tianyi.platforms.Ascend_910B.ultrashape.ops import sparse_marching_cubes
+
+
+@@ -213,9 +213,9 @@
+         """
+
+-        grid_logit = grid_logit.detach()
++        grid_logit = grid_logit.detach().cpu()
+
+         sparse_coords, sparse_logits = get_sparse_valid_voxels(grid_logit)
+         # Convert to float32 only for the sparse set
+-        vertices, faces = cubvh.sparse_marching_cubes(sparse_coords, sparse_logits.float(), mc_level)
++        vertices, faces = sparse_marching_cubes(sparse_coords, sparse_logits.float(), mc_level)
+
+         vertices, faces = vertices.cpu().numpy(), faces.cpu().numpy()
+--- a/ultrashape/models/autoencoders/volume_decoders.py
++++ b/ultrashape/models/autoencoders/volume_decoders.py
+@@ -234,5 +234,5 @@
+             next_index_shape = next_index.shape
+             del next_index
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+             next_points = torch.stack(nidx, dim=1)
+@@ -314,6 +314,5 @@
+         )
+
+-        dilate = nn.Conv3d(1, 1, 3, padding=1, bias=False, device=device, dtype=dtype)
+-        dilate.weight = torch.nn.Parameter(torch.ones(dilate.weight.shape, dtype=dtype, device=device))
++        from tianyi.platforms.Ascend_910B.ultrashape.ops import dilate
+
+         grid_size = np.array(grid_size)
+@@ -385,5 +384,5 @@
+             next_index_shape = next_index.shape
+             del next_index
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+             next_points = torch.stack(nidx, dim=1)
+@@ -429,5 +428,5 @@
+                 logits_grid_list.append(logits_grid)
+             logits_grid = torch.cat(logits_grid_list, dim=1)
+-            grid_logits[index.indices] = logits_grid.squeeze(0).squeeze(-1)
++            grid_logits[index.indices] = logits_grid.squeeze(0).squeeze(-1).to(grid_logits.dtype)
+
+             # Delayed allocation of next_logits
+@@ -436,5 +435,9 @@
+             grid_logits = next_logits.unsqueeze(0)
+
+-        grid_logits[grid_logits == -10000.] = float('nan')
+-
++        # MC operates on the CPU. Transfer the unchanged tensor before marking empty cells.
++        grid_logits = grid_logits.detach().cpu()
++        for slab in grid_logits.split(16, dim=1):
++            if not torch.isfinite(slab).all():
++                raise ValueError("Non-finite values in the decoder grid")
++            slab.masked_fill_(slab == -10000., float('nan'))
+         return grid_logits
+--- a/ultrashape/models/denoisers/dit_mask.py
++++ b/ultrashape/models/denoisers/dit_mask.py
+@@ -43,5 +43,5 @@
+ from ...utils import logger, synchronize_timer, smart_load_model
+
+-from flash_attn import flash_attn_varlen_func
++from tianyi.platforms.Ascend_910B.ultrashape.ops import attention
+
+
+@@ -217,25 +217,13 @@
+             v_flat = v_flat.to(torch.bfloat16)
+
+-            context = flash_attn_varlen_func(
+-                q_flat, k_flat, v_flat,
+-                cu_seqlens_q, cu_seqlens_k,
+-                s1, seqlens_k.max().item(),
+-                dropout_p=0.0,
+-                softmax_scale=None,
+-                causal=False
+-            )
++            context = attention(q_flat, k_flat, v_flat, cu_seqlens_q, cu_seqlens_k)
+             context = context.reshape(b, s1, -1)
+         else:
+-            with torch.backends.cuda.sdp_kernel(
+-                enable_flash=True,
+-                enable_math=False,
+-                enable_mem_efficient=True
+-            ):
+-                q, k, v = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads), (q, k, v))
+-
+-                attn_mask = None
+-                context = F.scaled_dot_product_attention(
+-                    q, k, v, attn_mask=attn_mask
+-                ).transpose(1, 2).reshape(b, s1, -1)
++            q, k, v = map(lambda t: rearrange(t, 'b n h d -> b h n d', h=self.num_heads), (q, k, v))
++
++            attn_mask = None
++            context = F.scaled_dot_product_attention(
++                q, k, v, attn_mask=attn_mask
++            ).transpose(1, 2).reshape(b, s1, -1)
+
+         out = self.out_proj(context)
+@@ -299,11 +287,6 @@
+         # ==============================================================
+
+-        with torch.backends.cuda.sdp_kernel(
+-            enable_flash=True,
+-            enable_math=False,
+-            enable_mem_efficient=True
+-        ):
+-            x = F.scaled_dot_product_attention(q, k, v)
+-            x = x.transpose(1, 2).reshape(B, N, -1)
++        x = F.scaled_dot_product_attention(q, k, v)
++        x = x.transpose(1, 2).reshape(B, N, -1)
+
+         x = self.out_proj(x)
+--- a/ultrashape/models/denoisers/moe_layers.py
++++ b/ultrashape/models/denoisers/moe_layers.py
+@@ -160,4 +160,5 @@
+         tokens_per_expert = flat_expert_indices.bincount().cpu().numpy().cumsum(0)
+         token_idxs = idxs // self.moe_top_k
++        host_indices = token_idxs.cpu().numpy()
+         for i, end_idx in enumerate(tokens_per_expert):
+             start_idx = 0 if i == 0 else tokens_per_expert[i-1]
+@@ -172,6 +173,9 @@
+             # for fp16 and other dtype
+             expert_cache = expert_cache.to(expert_out.dtype)
+-            expert_cache.scatter_reduce_(0, exp_token_idx.view(-1, 1).repeat(1, x.shape[-1]),
+-                                         expert_out,
+-                                         reduce='sum')
++            routed = host_indices[start_idx:end_idx]
++            if np.unique(routed).size == routed.size:
++                expert_cache[exp_token_idx] = expert_cache[exp_token_idx] + expert_out
++            else:
++                indices = exp_token_idx[:, None].expand_as(expert_out).contiguous()
++                expert_cache.scatter_reduce_(0, indices, expert_out, reduce="sum")
+         return expert_cache
+--- a/ultrashape/pipelines.py
++++ b/ultrashape/pipelines.py
+@@ -31,5 +31,5 @@
+ import yaml
+ from PIL import Image
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.ultrashape.ops import initial_noise
+ from diffusers.utils.import_utils import is_accelerate_version, is_accelerate_available
+ from tqdm import tqdm
+@@ -145,5 +145,5 @@
+         ckpt_path,
+         config_path,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         use_safetensors=None,
+@@ -204,5 +204,5 @@
+         cls,
+         model_path,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         use_safetensors=False,
+@@ -241,5 +241,5 @@
+         conditioner,
+         image_processor,
+-        device='cuda',
++        device='npu:0',
+         dtype=torch.float16,
+         ref_model=None,
+@@ -480,5 +480,5 @@
+
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = initial_noise(shape, generator=generator, device=device, dtype=dtype)
+         else:
+             latents = latents.to(device)
+--- a/ultrashape/surface_loaders.py
++++ b/ultrashape/surface_loaders.py
+@@ -175,5 +175,5 @@
+         sharpedge_label = np.ones((sharp_surface.shape[0], 1))
+         sharp_surface = np.concatenate((sharp_surface, sharpedge_label), axis=1)
+-    rng = np.random.default_rng()
++    rng = np.random.default_rng(42)
+     ind = rng.choice(surface.shape[0], num_points, replace=False)
+     surface = torch.FloatTensor(surface[ind])
+--- a/ultrashape/utils/utils.py
++++ b/ultrashape/utils/utils.py
+@@ -61,6 +61,6 @@
+         """Context manager entry: start timing."""
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+-            self.start = torch.cuda.Event(enable_timing=True)
+-            self.end = torch.cuda.Event(enable_timing=True)
++            self.start = torch.npu.Event(enable_timing=True)
++            self.end = torch.npu.Event(enable_timing=True)
+             self.start.record()
+             return lambda: self.time
+@@ -70,5 +70,5 @@
+         if os.environ.get('HY3DGEN_DEBUG', '0') == '1':
+             self.end.record()
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+             self.time = self.start.elapsed_time(self.end)
+             if self.name is not None:

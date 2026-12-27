@@ -4,19 +4,20 @@ import argparse
 import json
 import subprocess
 import sys
+from importlib import import_module
 from pathlib import Path
 
 from evaluation.hy3d_test_object.data import prepare
 from evaluation.hy3d_test_object.score import score_mesh
-from tianyi.models.ultrashape.infer import refine
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["ultrashape"])
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--coarse", type=Path)
     args = parser.parse_args()
+    model = import_module(f"{model_package}.ultrashape.infer")
     output = args.output_dir
     images, reference = prepare({"front": "000.png"}, output / "inputs")
     coarse = args.coarse or output / "coarse.glb"
@@ -26,7 +27,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.hy3d_bench_2048.infer",
+                model.COARSE_MODULE,
                 "--image",
                 str(images["front"]),
                 "--output",
@@ -34,7 +35,7 @@ def main():
             ],
             check=True,
         )
-    refine(images["front"], coarse, refined)
+    model.refine(images["front"], coarse, refined)
     coarse_cd = score_mesh(coarse, reference)["chamfer"]
     refined_cd = score_mesh(refined, reference)["chamfer"]
     metrics = {
