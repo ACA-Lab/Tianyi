@@ -1,0 +1,275 @@
+--- a/far/models/transformer_far_wan_model.py
++++ b/far/models/transformer_far_wan_model.py
+@@ -36,29 +36,28 @@
+ from diffusers.utils import logging
+ from einops import rearrange
+-from torch.nn.attention.flex_attention import create_block_mask, flex_attention
+-
+ from far.utils.registry import MODEL_REGISTRY
+
+-logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+-
+-flex_attention = torch.compile(flex_attention, dynamic=True)
+-
+-
+-def build_block_mask(mask_2d, device):
+-    assert mask_2d.dim() == 2 and mask_2d.dtype == torch.bool
+-    mask_2d = mask_2d.contiguous()
+-
+-    Q_LEN, KV_LEN = mask_2d.shape
+-
+-    def mask_mod(b, h, q_idx, kv_idx):
+-        return mask_2d[q_idx, kv_idx]
+-
+-    return create_block_mask(mask_mod, B=None, H=None, Q_LEN=Q_LEN, KV_LEN=KV_LEN, device=device, _compile=False)
+-
+-
+-def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-    x_rotated = torch.view_as_complex(hidden_states.to(torch.float64).unflatten(3, (-1, 2)))
+-    x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-    return x_out.type_as(hidden_states)
++logger = logging.get_logger(__name__)
++
++
++def apply_rotary_emb(hidden_states, freqs):
++    # Keep the complex frequency table on CPU. Rotate real pairs on the NPU.
++    u, v = hidden_states.float().unflatten(-1, (-1, 2)).unbind(-1)
++    c, s = freqs.unbind(-1)
++    rotated = torch.stack((u * c - v * s, u * s + v * c), dim=-1)
++    return rotated.flatten(-2).type_as(hidden_states)
++
++
++def prefix_attention(query, key, value, lengths):
++    # Each chunk attends to its own tokens and all earlier chunks.
++    chunks = []
++    start = 0
++    for count in lengths:
++        end = start + count
++        chunks.append(F.scaled_dot_product_attention(
++            query[:, :, start:end], key[:, :, :end], value[:, :, :end]
++        ))
++        start = end
++    return torch.cat(chunks, dim=2)
+
+
+@@ -120,11 +119,5 @@
+             hidden_states = F.scaled_dot_product_attention(query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False)
+         else:
+-            seq_len = query.shape[2]
+-            padded_length = int(math.ceil(seq_len / 128.0) * 128.0 - seq_len)
+-            query = torch.cat([query, torch.zeros([query.shape[0], query.shape[1], padded_length, query.shape[3]], device=query.device, dtype=query.dtype)], dim=2)  # noqa: E501
+-            key = torch.cat([key, torch.zeros([key.shape[0], key.shape[1], padded_length, key.shape[3]], device=key.device, dtype=key.dtype)], dim=2)  # noqa: E501
+-            value = torch.cat([value, torch.zeros([value.shape[0], value.shape[1], padded_length, value.shape[3]], device=value.device, dtype=value.dtype)], dim=2)  # noqa: E501
+-
+-            hidden_states = flex_attention(query, key, value, block_mask=attention_mask)[:, :, :seq_len]
++            hidden_states = prefix_attention(query, key, value, attention_mask)
+
+         hidden_states = hidden_states.transpose(1, 2).flatten(2, 3)
+@@ -422,5 +415,4 @@
+         downscale = [self.compressed_patch_size[i] // self.patch_size[i] for i in range(len(self.patch_size))]
+
+-        self.freqs = self.freqs.to(device)
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -446,5 +438,4 @@
+         ppf, pph, ppw = num_frames, height, width
+
+-        self.freqs = self.freqs.to(device)
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -489,4 +480,5 @@
+             freqs = freqs[None, None, ...]
+
++            freqs = torch.view_as_real(freqs).float().to(device)
+             return {'query': freqs, 'key': freqs}
+         else:
+@@ -499,4 +491,5 @@
+             freqs = freqs.flatten(start_dim=0, end_dim=2)
+             freqs = freqs[None, None, ...]
++            freqs = torch.view_as_real(freqs).float().to(device)
+             return {'query': freqs, 'key': freqs}
+
+@@ -767,113 +760,11 @@
+
+     def _build_causal_mask(self, far_cfg, clean_hidden_states, device, dtype):
+-        chunk_partition = far_cfg['chunk_partition']
+-
+-        noise_seq_len = clean_seq_len = far_cfg['num_full_frames'] * far_cfg['full_token_per_frame']
+-        context_seq_len = far_cfg['num_compressed_frames'] * far_cfg['compressed_token_per_frame']
+-
+-        noise_start = context_seq_len
+-        noise_end = noise_start + noise_seq_len
+-
+-        clean_start = context_seq_len + noise_seq_len
+-        clean_end = clean_start + clean_seq_len
+-
+         if clean_hidden_states is not None:
+-            real_seq_len = context_seq_len + noise_seq_len + clean_seq_len
+-        else:
+-            real_seq_len = context_seq_len + noise_seq_len
+-
+-        padded_seq_len = int(math.ceil(real_seq_len / 128.0) * 128.0)
+-
+-        if clean_hidden_states is not None:
+-            context_chunk_partition, noise_chunk_partition = chunk_partition[:far_cfg['num_compressed_chunk']], chunk_partition[far_cfg['num_compressed_chunk']:]  # noqa: E501
+-
+-            if len(context_chunk_partition) != 0:
+-                context_frame_idx = torch.cat([torch.ones(chunk_len * far_cfg['compressed_token_per_frame'], device=device) * chunk_idx for chunk_idx, chunk_len in enumerate(context_chunk_partition)])  # noqa: E501
+-            else:
+-                context_frame_idx = None
+-            noise_frame_idx = clean_frame_idx = torch.cat([torch.ones(chunk_len * far_cfg['full_token_per_frame'], device=device) * (chunk_idx + len(context_chunk_partition)) for chunk_idx, chunk_len in enumerate(noise_chunk_partition)])  # noqa: E501
+-            pad_frame_idx = torch.zeros(padded_seq_len - real_seq_len, device=device)
+-
+-            if len(context_chunk_partition) != 0:
+-                frame_idx = torch.cat([context_frame_idx, noise_frame_idx, clean_frame_idx, pad_frame_idx], dim=0)
+-            else:
+-                frame_idx = torch.cat([noise_frame_idx, clean_frame_idx, pad_frame_idx], dim=0)
+-
+-            def mask_mod(b, h, q_idx, kv_idx):
+-                # q_idx, kv_idx: LongTensor, range: [0, padded_seq_len)
+-
+-                # 1) whether is padding
+-                is_padding = (q_idx >= real_seq_len) | (kv_idx >= real_seq_len)
+-
+-                # 3) chunk casual
+-                base = frame_idx[q_idx] >= frame_idx[kv_idx]
+-
+-                # 4) interval mask
+-                q_is_context = q_idx < context_seq_len  # noqa: F841
+-                q_is_noise = (q_idx >= noise_start) & (q_idx < noise_end)
+-                q_is_clean = (q_idx >= clean_start) & (q_idx < clean_end)
+-
+-                k_is_context = kv_idx < context_seq_len  # noqa: F841
+-                k_is_noise = (kv_idx >= noise_start) & (kv_idx < noise_end)
+-                k_is_clean = (kv_idx >= clean_start) & (kv_idx < clean_end)
+-
+-                # 5) clean -> noise: disallowed
+-                is_clean_to_noise = q_is_clean & k_is_noise
+-
+-                # 6) noise -> noise: only same frame
+-                same_frame_idx = frame_idx[q_idx] == frame_idx[kv_idx]
+-
+-                noise_to_noise = q_is_noise & k_is_noise
+-                noise_to_clean = q_is_noise & k_is_clean
+-
+-                noise_to_noise_allow = noise_to_noise & same_frame_idx
+-                noise_to_noise_mask = (~noise_to_noise) | noise_to_noise_allow
+-
+-                noise_to_clean_same = noise_to_clean & same_frame_idx
+-                noise_to_clean_disallow = noise_to_clean_same
+-
+-                # attention mask is chunk casual
+-                allowed = base & ~is_padding & ~is_clean_to_noise & noise_to_noise_mask & ~noise_to_clean_disallow
+-                return allowed
+-
+-            return create_block_mask(
+-                mask_mod,
+-                B=None,
+-                H=None,
+-                Q_LEN=padded_seq_len,
+-                KV_LEN=padded_seq_len,
+-                device=device,
+-                _compile=False,
+-            )
+-        else:
+-            context_chunk_partition, noise_chunk_partition = chunk_partition[:far_cfg['num_compressed_chunk']], chunk_partition[far_cfg['num_compressed_chunk']:]  # noqa: E501
+-
+-            if len(context_chunk_partition) != 0:
+-                context_frame_idx = torch.cat([torch.ones(chunk_len * far_cfg['compressed_token_per_frame'], device=device) * chunk_idx for chunk_idx, chunk_len in enumerate(context_chunk_partition)])  # noqa: E501
+-            else:
+-                context_frame_idx = None
+-
+-            noise_frame_idx = torch.cat([torch.ones(chunk_len * far_cfg['full_token_per_frame'], device=device) * (chunk_idx + len(context_chunk_partition)) for chunk_idx, chunk_len in enumerate(noise_chunk_partition)])  # noqa: E501
+-            pad_frame_idx = torch.zeros(padded_seq_len - real_seq_len, device=device)
+-
+-            if len(context_chunk_partition) != 0:
+-                frame_idx = torch.cat([context_frame_idx, noise_frame_idx, pad_frame_idx], dim=0)
+-            else:
+-                frame_idx = torch.cat([noise_frame_idx, pad_frame_idx], dim=0)
+-
+-            def mask_mod(b, h, q_idx, kv_idx):
+-                is_padding = (q_idx >= real_seq_len) | (kv_idx >= real_seq_len)
+-                base = base = frame_idx[q_idx] >= frame_idx[kv_idx]
+-                return base & ~is_padding
+-
+-            return create_block_mask(
+-                mask_mod,
+-                B=None,
+-                H=None,
+-                Q_LEN=padded_seq_len,
+-                KV_LEN=padded_seq_len,
+-                device=device,
+-                _compile=False,
+-            )
++            raise ValueError("Chunk attention only supports inference")
++        compressed = far_cfg["num_compressed_chunk"]
++        return [
++            frames * far_cfg["compressed_token_per_frame" if i < compressed else "full_token_per_frame"]
++            for i, frames in enumerate(far_cfg["chunk_partition"])
++        ]
+
+     def forward(self, *args, **kwargs):
+--- a/far/pipelines/pipeline_wan_anyflow.py
++++ b/far/pipelines/pipeline_wan_anyflow.py
+@@ -29,5 +29,5 @@
+ from diffusers.pipelines.wan.pipeline_output import WanPipelineOutput
+ from diffusers.utils import is_ftfy_available, logging
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.noise import draw_noise as randn_tensor
+ from diffusers.video_processor import VideoProcessor
+ from einops import rearrange
+@@ -120,5 +120,5 @@
+         dtype: Optional[torch.dtype] = None,
+     ):
+-        device = device or self._execution_device
++        device = device or torch.device("npu:0")
+         dtype = dtype or self.text_encoder.dtype
+
+@@ -191,5 +191,5 @@
+                 torch dtype
+         """
+-        device = device or self._execution_device
++        device = device or torch.device("npu:0")
+
+         prompt = [prompt] if isinstance(prompt, str) else prompt
+@@ -336,5 +336,5 @@
+         # normalize: [0, 1] -> [-1, 1]
+         context_sequence = context_sequence * 2 - 1
+-        context_sequence = self.encode_latents(context_sequence.to(dtype=self.vae.dtype, device=self._execution_device), sample=False)
++        context_sequence = self.encode_latents(context_sequence.to(dtype=self.vae.dtype, device=torch.device("npu:0")), sample=False)
+         context_sequence = rearrange(context_sequence, 'b c t h w -> b t c h w')
+         return context_sequence
+@@ -412,6 +412,6 @@
+                 noise_pred = self.transformer(
+                     hidden_states=latent_model_input,
+-                    timestep=timestep,
+-                    r_timestep=r_timestep,
++                    timestep=timestep.float().to(device),
++                    r_timestep=r_timestep.float().to(device),
+                     encoder_hidden_states=prompt_embeds,
+                     return_dict=False,
+@@ -423,12 +423,14 @@
+                     noise_pred = noise_uncond + guidance_scale * (noise_pred - noise_uncond)
+
+-                latents = self.scheduler.step(noise_pred, t, latents, r).prev_sample
++
++                # FlowMap uses FP64 timesteps. Keep the update on CPU.
++                latents = self.scheduler.step(noise_pred.cpu(), t, latents.cpu(), r).prev_sample.to(device)
+
+             return latents
+
+-        device = self._execution_device
++        device = torch.device("npu:0")
+
+         # 4. Prepare timesteps
+-        self.scheduler.set_timesteps(num_inference_steps, device=device)
++        self.scheduler.set_timesteps(num_inference_steps, device="cpu")
+         timesteps = self.scheduler.timesteps
+         timesteps = torch.cat([timesteps, timesteps.new_tensor([0])])
+@@ -502,5 +504,5 @@
+         self._interrupt = False
+
+-        device = self._execution_device
++        device = torch.device("npu:0")
+
+         # 2. Define call parameters

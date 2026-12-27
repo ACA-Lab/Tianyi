@@ -1734,3 +1734,19 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/facm.patch \
     && ln -s /opt/wan/timm /opt/vbench/fairscale "$root/" \
     && rm /tmp/facm.patch /tmp/model-sources.env
+
+COPY model-sources.env anyflow-diffusers038.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/anyflow && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" -o /tmp/anyflow.tgz \
+    && tar xzf /tmp/anyflow.tgz --strip-components=1 -C "$root" \
+        "AnyFlow-$ANYFLOW_REVISION/far" "AnyFlow-$ANYFLOW_REVISION/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-diffusers038.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/tr450" transformers==4.50.0 \
+    && rm /tmp/anyflow.tgz /tmp/anyflow-diffusers038.patch /tmp/model-sources.env
+
+COPY ascend910b/anyflow.patch /tmp/
+RUN root=/opt/tianyi/anyflow \
+    && sed -i 's/[[:space:]]*$//' "$root/far/models/transformer_far_wan_model.py" "$root/far/pipelines/pipeline_wan_anyflow.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow.patch \
+    && rm /tmp/anyflow.patch

@@ -872,6 +872,7 @@
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
+- [AnyFlow Wan 1.3B](anyflow_wan_13b/)
 - [FastWan QAD 1.3B SA2](fastwan_qad_1_3b_sa2/)
 - [Wan2.1 LongCat step 1000](wan21_longcat_step1000/)
 - [Wan2.1 LongCat step 500](wan21_longcat_step500/)
