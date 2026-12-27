@@ -792,6 +792,7 @@
 - [Unsloth LTX-2 Dev Q4_K_M](unsloth_ltx2_dev_q4/)
 - [Vantage LTX-2.3 Dev Q4_K_M](vantage_ltx23_dev_q4/)
 - [LTX-2.3 Dual Character](ltx23_dual_character/)
+- [LTX-2.3 10Eros v1 FP8 Split](ltx_10eros_v1_split/)
 - [LTX-2.3 Split Distilled](ltx23_split_distilled/)
 - [LTX-2.3 Bodypositivity](ltx23_bodypositivity/)
 - [LTX-2.3 Googly Eyes](ltx23_googlyeyes/)
