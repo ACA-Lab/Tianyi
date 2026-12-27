@@ -829,3 +829,4 @@
 - [HimawariMix v8](himawari_mix_v8/)
 - [Elden Ring Diffusion](elden_ring_diffusion/)
 - [Redshift Diffusion 768](redshift_diffusion_768/)
+- [Jovie MJ5 FLUX LoRA](jovie_flux_mj5/)
