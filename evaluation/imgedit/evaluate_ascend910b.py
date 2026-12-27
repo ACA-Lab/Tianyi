@@ -64,5 +64,27 @@ JUDGE_451 = {
     "qwen_edit_inscene_2509",
 }
 
+# These runs used the vectorized Qwen2-VL resize and normalization in Transformers 4.57.
+FAST_PROCESSOR = {
+    "deepgen_image_edit",
+    "dreamer_sdxl_controlnet_inpaint",
+    "ecomxl_controlnet_inpaint",
+    "edit_r1_qwen_2509",
+    "ip_adapter_instruct",
+    "lcm_sdxl",
+    "lcm_ssd_1b",
+    "maxim_s3_sidd",
+    "qwen_edit_2509_workflow",
+    "qwen_edit_multiple_angles",
+    "qwen_edit_photo_to_anime",
+    "qwen_edit_relight",
+    "qwen_edit_white_to_scene",
+    "sdxl_inpainting_0_1",
+    "sdxl_instructpix2pix_768",
+    "umo_omnigen2",
+    "vibe_image_edit",
+    "whitebox_cartoonizer",
+}
+
 if __name__ == "__main__":
-    main(ascend=True, judge_451=JUDGE_451)
+    main(ascend=True, judge_451=JUDGE_451, fast_processor_models=FAST_PROCESSOR)

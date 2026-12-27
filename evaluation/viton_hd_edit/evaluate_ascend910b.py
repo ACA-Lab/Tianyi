@@ -7,5 +7,5 @@ if __name__ == "__main__":
         benchmark="viton_hd_edit",
         settings="viton.json",
         ascend=True,
-        fast_processor=True,
+        fast_processor_models={"fashn_vton_15", "leffa"},
     )
