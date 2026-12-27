@@ -1760,3 +1760,28 @@ RUN root=/opt/tianyi/vbvr-ltx23 && mkdir -p "$root" \
     && sed -i '/^from \.flow_match /!d' "$root/diffsynth/diffusion/__init__.py" \
     && sed -i '/^from modelscope import snapshot_download$/d; /^            snapshot_download(/i\            from modelscope import snapshot_download' "$root/diffsynth/core/loader/config.py" \
     && rm /tmp/vbvr.tgz
+
+RUN root=/opt/tianyi/one2345/deps \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        openai-clip==1.0.1 yacs==0.1.8 pyhocon==0.3.61 loguru==0.7.3 \
+        rembg==2.0.63 PyMatting==1.1.16 jsonschema==4.26.0 jsonschema-specifications==2025.9.1 \
+        referencing==0.37.0 rpds-py==0.30.0 \
+    && ln -s /opt/sam/segment_anything /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && ln -s /opt/audio/numba /opt/audio/llvmlite /opt/audio/pooch /opt/audio/platformdirs "$root/" \
+    && ln -s /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/ultrashape/pytorch_lightning* /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/"
+
+ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
+COPY one2345-inference.patch ascend910b/one2345.patch /tmp/
+COPY one2345-inplace-abn.py /opt/tianyi/one2345/deps/inplace_abn.py
+RUN root=/opt/tianyi/one2345 \
+    && source="One-2-3-45-$ONE2345_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/One-2-3-45/One-2-3-45/tar.gz/$ONE2345_REVISION" -o /tmp/one2345.tgz \
+    && tar -xzf /tmp/one2345.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" \
+        "$source/configs" "$source/ldm" "$source/elevation_estimate" "$source/reconstruction" "$source/utils" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/one2345-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/one2345.patch \
+    && sed -i 's/torch\.cuda\.empty_cache()/torch.npu.empty_cache()/g' "$root/run.py" "$root/utils/zero123_utils.py" \
+        "$root/reconstruction/models/trainer_generic.py" \
+    && sed -i 's/clip.load(name=model, device=device, jit=jit)/clip.load(name=model, device=device, jit=jit, download_root=torch.hub.get_dir())/' \
+        "$root/ldm/modules/encoders/modules.py" \
+    && rm /tmp/one2345.tgz /tmp/one2345-inference.patch /tmp/one2345.patch

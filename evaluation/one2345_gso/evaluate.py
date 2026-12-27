@@ -50,7 +50,7 @@ def score_mesh(prediction, target, transform):
     }
 
 
-def main():
+def main(*, infer_module="tianyi.models.one2345.infer"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/one2345_gso"))
     output = parser.parse_args().output_dir
@@ -61,7 +61,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.one2345.infer",
+                infer_module,
                 "--image",
                 directory / "input.png",
                 "--output-dir",

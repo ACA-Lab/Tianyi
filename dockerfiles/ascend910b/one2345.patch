@@ -1,0 +1,332 @@
+--- a/elevation_estimate/utils/elev_est_api.py
++++ b/elevation_estimate/utils/elev_est_api.py
+@@ -13,3 +13,2 @@
+ from ..loftr import LoFTR, default_cfg
+-from . import plt_utils
+ from .plotting import make_matching_figure
+@@ -30,4 +29,4 @@
+             ckpt_path = os.environ.get("ONE2345_ELEVATION_CHECKPOINT", os.path.join(current_dir, "weights/indoor_ds_new.ckpt"))
+-            matcher.load_state_dict(torch.load(ckpt_path)['state_dict'])
+-            matcher = matcher.eval().cuda()
++            matcher.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=False)['state_dict'])
++            matcher = matcher.eval().to("npu")
+             cls._feature_matcher = matcher
+@@ -37,3 +36,3 @@
+ def mask_out_bkgd(img_path, dbg=False):
+-    img = imageio.imread_v2(img_path)
++    img = imageio.v2.imread(img_path)
+     if img.shape[-1] == 4:
+@@ -69,4 +68,4 @@
+
+-            img0 = torch.from_numpy(img0_raw_resized)[None][None].cuda() / 255.
+-            img1 = torch.from_numpy(img1_raw_resized)[None][None].cuda() / 255.
++            img0 = torch.from_numpy(img0_raw_resized)[None][None].to("npu") / 255.
++            img1 = torch.from_numpy(img1_raw_resized)[None][None].to("npu") / 255.
+             batch = {'image0': img0, 'image1': img1}
+@@ -124,3 +123,3 @@
+     Xref = Xref.T
+-    Xref = torch.from_numpy(Xref).cuda().float()
++    Xref = torch.from_numpy(Xref).float()
+     reproj_error = 0
+@@ -174,4 +173,4 @@
+             match_ji = np.concatenate([match_ij[:, 2:4], match_ij[:, 0:2], match_ij[:, 4:5]], axis=1)
+-            matches[f"{i}_{j}"] = torch.from_numpy(match_ij).float().cuda()
+-            matches[f"{j}_{i}"] = torch.from_numpy(match_ji).float().cuda()
++            matches[f"{i}_{j}"] = torch.from_numpy(match_ij).float()
++            matches[f"{j}_{i}"] = torch.from_numpy(match_ji).float()
+     if not flag:
+@@ -196,3 +195,3 @@
+                       [0, 0, 1]])
+-    K = torch.from_numpy(K).cuda().float()
++    K = torch.from_numpy(K).float()
+     elev = get_elev_est(feature_matching, min_elev, max_elev, K, dbg=dbg)
+--- a/elevation_estimate/utils/utils3d.py
++++ b/elevation_estimate/utils/utils3d.py
+@@ -29,5 +29,4 @@
+ def rect_to_img(K, pts_rect):
+-    from dl_ext.vision_ext.datasets.kitti.structures import Calibration
+     pts_2d_hom = pts_rect @ K.t()
+-    pts_img = Calibration.hom_to_cart(pts_2d_hom)
++    pts_img = hom_to_cart(pts_2d_hom)
+     return pts_img
+@@ -40,3 +39,3 @@
+
+-    device = torch.device('cuda')
++    device = torch.device('cpu')
+     thetas = torch.FloatTensor(thetas).to(device)
+--- a/ldm/models/autoencoder.py
++++ b/ldm/models/autoencoder.py
+@@ -5,3 +5,2 @@
+
+-from taming.modules.vqvae.quantize import VectorQuantizer2 as VectorQuantizer
+
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -31,2 +31,4 @@
+         if type(attr) == torch.Tensor:
++            if attr.dtype == torch.float64:
++                attr = attr.float()
+             attr = attr.to(device)
+@@ -139,3 +141,3 @@
+         if x_T is None:
+-            img = torch.randn(shape, device=device)
++            img = self.model.rng(shape, device=device, dtype=torch.float32)
+         else:
+@@ -238,3 +240,3 @@
+         dir_xt = (1. - a_prev - sigma_t**2).sqrt() * e_t
+-        noise = sigma_t * noise_like(x.shape, device, repeat_noise) * temperature
++        noise = sigma_t * self.model.rng(x.shape, device=device, dtype=torch.float32) * temperature
+         if noise_dropout > 0.:
+--- a/ldm/modules/encoders/modules.py
++++ b/ldm/modules/encoders/modules.py
+@@ -211,3 +211,2 @@
+
+-from ldm.thirdp.psp.id_loss import IDFeatures
+ import kornia.augmentation as K
+--- a/reconstruction/data/scene.py
++++ b/reconstruction/data/scene.py
+@@ -71,3 +71,3 @@
+             w2c = torch.tensor(extrinsics[i])
+-            c2w = torch.inverse(w2c)
++            c2w = torch.inverse(w2c.cpu()).to(w2c.device)
+         else:
+@@ -75,3 +75,3 @@
+             w2c = extrinsics[i]
+-            c2w = torch.inverse(w2c)
++            c2w = torch.inverse(w2c.cpu()).to(w2c.device)
+         min_depth, max_depth = near_fars[i][0], near_fars[i][1]
+--- a/reconstruction/exp_runner_generic_blender_val.py
++++ b/reconstruction/exp_runner_generic_blender_val.py
+@@ -6,5 +6,5 @@
+ import torch
++import torch_npu
+ from torch.utils.data import DataLoader
+-from torch.utils.tensorboard import SummaryWriter
+-from rich import print
++from torch.utils._pytree import tree_map
+ from tqdm import tqdm
+@@ -30,5 +30,4 @@
+         # Initial setting
+-        self.device = torch.device('cuda:%d' % local_rank)
+-        # self.device = torch.device('cuda')
+-        self.num_devices = torch.cuda.device_count()
++        self.device = torch.device('npu:%d' % local_rank)
++        self.num_devices = 1
+         self.is_continue = is_continue or (mode == "export_mesh")
+@@ -40,3 +39,2 @@
+
+-        print("detected %d GPUs" % self.num_devices)
+
+@@ -150,3 +148,3 @@
+
+-        self.trainer = torch.nn.DataParallel(self.trainer).to(self.device)
++        self.trainer = self.trainer.to(self.device)
+
+@@ -191,6 +189,6 @@
+                                            shuffle=True,
+-                                           num_workers=4 * self.batch_size,
++                                           num_workers=0,
+                                         #    num_workers=1,
+                                            batch_size=self.batch_size,
+-                                           pin_memory=True,
++                                           pin_memory=False,
+                                            drop_last=True
+@@ -201,6 +199,6 @@
+                                          shuffle=False,
+-                                         num_workers=4 * self.batch_size,
++                                         num_workers=0,
+                                         #  num_workers=1,
+                                          batch_size=self.batch_size,
+-                                         pin_memory=True,
++                                         pin_memory=False,
+                                          drop_last=False
+@@ -438,15 +436,5 @@
+             if network is not None:
+-                try:
+-                    pretrained_dict = checkpoint[comment]
+-
+-                    model_dict = network.state_dict()
+-
+-                    # 1. filter out unnecessary keys
+-                    pretrained_dict = {k: v for k, v in pretrained_dict.items() if k in model_dict}
+-                    # 2. overwrite entries in the existing state dict
+-                    model_dict.update(pretrained_dict)
+-                    # 3. load the new state dict
+-                    network.load_state_dict(pretrained_dict)
+-                except:
+-                    print(comment + " load fails")
++                params = checkpoint[comment]
++                keys = network.state_dict()
++                network.load_state_dict({k: v for k, v in params.items() if k in keys})
+
+@@ -569,3 +557,4 @@
+
+-        batch['batch_idx'] = torch.tensor([x for x in range(self.batch_size)])
++        batch['batch_idx'] = torch.arange(self.batch_size)
++        batch = tree_map(lambda x: x.to(self.device) if torch.is_tensor(x) else x, batch)
+
+@@ -611,4 +600,5 @@
+
+-    torch.cuda.set_device(args.local_rank)
+-    torch.backends.cudnn.benchmark = True  # ! make training 2x faster
++    torch.npu.set_device(args.local_rank)
++    torch.npu.conv.allow_hf32 = False
++    torch.npu.matmul.allow_hf32 = False
+
+--- a/reconstruction/models/fast_renderer.py
++++ b/reconstruction/models/fast_renderer.py
+@@ -3,3 +3,2 @@
+ import torch.nn as nn
+-from icecream import ic
+
+--- a/reconstruction/models/patch_projector.py
++++ b/reconstruction/models/patch_projector.py
+@@ -75,10 +75,10 @@
+         ref_intr = ref_intrinsic[:3, :3]
+-        inv_ref_intr = torch.inverse(ref_intr)
++        inv_ref_intr = torch.inverse(ref_intr.cpu()).to(ref_intr.device)
+         src_intrs = src_intrinsics[:, :3, :3]
+-        inv_src_intrs = torch.inverse(src_intrs)
++        inv_src_intrs = torch.inverse(src_intrs.cpu()).to(src_intrs.device)
+
+         ref_pose = ref_c2w
+-        inv_ref_pose = torch.inverse(ref_pose)
++        inv_ref_pose = torch.inverse(ref_pose.cpu()).to(ref_pose.device)
+         src_poses = src_c2ws
+-        inv_src_poses = torch.inverse(src_poses)
++        inv_src_poses = torch.inverse(src_poses.cpu()).to(src_poses.device)
+
+--- a/reconstruction/models/projector.py
++++ b/reconstruction/models/projector.py
+@@ -130,3 +130,3 @@
+         device = pts.device
+-        c2ws = torch.inverse(w2cs)
++        c2ws = torch.inverse(w2cs.cpu()).to(w2cs.device)
+
+@@ -269,3 +269,3 @@
+         device = pts.device
+-        c2ws = torch.inverse(w2cs)
++        c2ws = torch.inverse(w2cs.cpu()).to(w2cs.device)
+
+--- a/reconstruction/models/rays.py
++++ b/reconstruction/models/rays.py
+@@ -29,3 +29,3 @@
+
+-    intrinsic_inv = torch.inverse(intrinsic)
++    intrinsic_inv = torch.inverse(intrinsic.cpu()).to(intrinsic.device)
+
+@@ -132,3 +132,3 @@
+
+-    intrinsic_inv = torch.inverse(intrinsic)
++    intrinsic_inv = torch.inverse(intrinsic.cpu()).to(intrinsic.device)
+
+@@ -209,3 +209,3 @@
+
+-    intrinsic_inv = torch.inverse(intrinsic)
++    intrinsic_inv = torch.inverse(intrinsic.cpu()).to(intrinsic.device)
+
+@@ -292,3 +292,3 @@
+
+-    intrinsic_inv = torch.inverse(intrinsic[:3, :3])
++    intrinsic_inv = torch.inverse(intrinsic[:3, :3].cpu()).to(intrinsic[:3, :3].device)
+     p = torch.matmul(intrinsic_inv[None, None, :3, :3], p[:, :, :, None]).squeeze()  # W, H, 3
+@@ -315,4 +315,4 @@
+     c2w = torch.from_numpy(pose).to(device)
+-    rot = torch.from_numpy(pose[:3, :3]).cuda()
+-    trans = torch.from_numpy(pose[:3, 3]).cuda()
++    rot = torch.from_numpy(pose[:3, :3]).to("npu")
++    trans = torch.from_numpy(pose[:3, 3]).to("npu")
+     rays_v = torch.matmul(rot[None, None, :3, :3], rays_v[:, :, :, None]).squeeze()  # W, H, 3
+--- a/reconstruction/models/rendering_network.py
++++ b/reconstruction/models/rendering_network.py
+@@ -18,3 +18,2 @@
+
+-@torch.jit.script
+ def fused_mean_variance(x, weight):
+--- a/reconstruction/models/sparse_neus_renderer.py
++++ b/reconstruction/models/sparse_neus_renderer.py
+@@ -12,3 +12,2 @@
+ import mcubes
+-from icecream import ic
+ from models.render_utils import sample_pdf
+@@ -268,3 +267,3 @@
+                     intrinsics[0], intrinsics,
+-                    query_c2w[0], torch.inverse(w2cs), img_wh=None
++                    query_c2w[0], torch.inverse(w2cs.cpu()).to(w2cs.device), img_wh=None
+                 )  # (N_rays, n_samples, N_src, Npx, 3), (N_rays, n_samples, N_src, Npx)
+@@ -958,3 +957,3 @@
+
+-            intrinsics_inv = torch.inverse(intrinsics)
++            intrinsics_inv = torch.inverse(intrinsics.cpu()).to(intrinsics.device)
+
+--- a/reconstruction/models/sparse_sdf_network.py
++++ b/reconstruction/models/sparse_sdf_network.py
+@@ -4,4 +4,3 @@
+ import torch.nn.functional as F
+-from torchsparse.tensor import PointTensor, SparseTensor
+-import torchsparse.nn as spnn
++from tianyi.platforms.Ascend_910B.one2345.sparse import SparseTensor
+
+@@ -27,3 +26,2 @@
+
+-@torch.jit.script
+ def fused_mean_variance(x, weight):
+--- a/reconstruction/tsparse/modules.py
++++ b/reconstruction/tsparse/modules.py
+@@ -2,5 +2,3 @@
+ import torch.nn as nn
+-import torchsparse
+-import torchsparse.nn as spnn
+-from torchsparse.tensor import PointTensor
++from tianyi.platforms.Ascend_910B.one2345 import sparse as spnn
+
+--- a/reconstruction/tsparse/torchsparse_utils.py
++++ b/reconstruction/tsparse/torchsparse_utils.py
+@@ -5,6 +5,2 @@
+ import torch
+-import torchsparse.nn.functional as F
+-from torchsparse import PointTensor, SparseTensor
+-from torchsparse.nn.utils import get_kernel_offsets
+-
+ import numpy as np
+--- a/utils/sam_utils.py
++++ b/utils/sam_utils.py
+@@ -12,3 +12,3 @@
+
+-    device = "cuda:{}".format(device_id) if torch.cuda.is_available() else "cpu"
++    device = f"npu:{device_id}"
+
+--- a/utils/utils.py
++++ b/utils/utils.py
+@@ -5,3 +5,3 @@
+ from PIL import Image
+-from rembg import remove
++from rembg import new_session, remove
+ import trimesh
+@@ -10,3 +10,4 @@
+ def pred_bbox(image):
+-    image_nobg = remove(image.convert('RGBA'), alpha_matting=True)
++    session = new_session("u2net", providers=["CPUExecutionProvider"])
++    image_nobg = remove(image.convert('RGBA'), alpha_matting=True, session=session)
+     alpha = np.asarray(image_nobg)[:,:,-1]
+@@ -79,3 +80,3 @@
+ # pose generation
+-def calc_pose(phis, thetas, size, radius = 1.2, device='cuda'):
++def calc_pose(phis, thetas, size, radius = 1.2, device='cpu'):
+     import torch
+--- a/utils/zero123_utils.py
++++ b/utils/zero123_utils.py
+@@ -9,3 +9,2 @@
+ from PIL import Image
+-from rich import print
+ from torch import autocast
+@@ -18,3 +17,3 @@
+     # the default to weights_only=True. This is the exact published checkpoint.
+-    pl_sd = torch.load(ckpt, map_location='cpu', weights_only=False)
++    pl_sd = torch.load(ckpt, map_location='cpu', weights_only=False, mmap=True)
+     if 'global_step' in pl_sd:
+@@ -58,3 +57,3 @@
+     precision_scope = autocast if precision == 'autocast' else nullcontext
+-    with precision_scope("cuda"):
++    with precision_scope("npu", dtype=torch.float16):
+         with model.ema_scope():

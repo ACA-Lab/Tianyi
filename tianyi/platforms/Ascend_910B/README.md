@@ -926,8 +926,9 @@
 
 - [MotionStreamer](motionstreamer/)
 
-## TripoSR
+## Single-image 3D reconstruction
 
+- [One-2-3-45](one2345/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
 
