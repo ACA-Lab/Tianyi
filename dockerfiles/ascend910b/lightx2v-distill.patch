@@ -1,0 +1,170 @@
+--- a/lightx2v/infer.py
++++ b/lightx2v/infer.py
+@@ -13,4 +13,5 @@
+ from lightx2v.utils.set_config import print_config, set_config, set_parallel_config
+ from lightx2v.utils.utils import seed_all
++from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+@@ -86,5 +87,8 @@
+
+     # set config
++    use_fp32()
+     config = set_config(args)
++    for key in ("self_attn_1_type", "cross_attn_1_type", "cross_attn_2_type"):
++        config[key] = "torch_sdpa"
+
+     if config["parallel"]:
+--- a/lightx2v/common/ops/mm/mm_weight.py
++++ b/lightx2v/common/ops/mm/mm_weight.py
+@@ -63,23 +63,23 @@
+
+     def to_cuda(self, non_blocking=False):
+-        self.weight = self.pin_weight.npu(non_blocking=non_blocking)
++        self.weight = self.pin_weight.npu(non_blocking=False)
+         if hasattr(self, "pin_weight_scale"):
+-            self.weight_scale = self.pin_weight_scale.npu(non_blocking=non_blocking)
++            self.weight_scale = self.pin_weight_scale.npu(non_blocking=False)
+         if hasattr(self, "pin_bias") and self.pin_bias is not None:
+-            self.bias = self.pin_bias.npu(non_blocking=non_blocking)
++            self.bias = self.pin_bias.npu(non_blocking=False)
+
+     def to_cpu(self, non_blocking=False):
+         if hasattr(self, "pin_weight"):
+-            self.weight = self.pin_weight.copy_(self.weight, non_blocking=non_blocking).cpu()
++            self.weight = self.pin_weight.copy_(self.weight, non_blocking=False).cpu()
+             if hasattr(self, "weight_scale_name"):
+-                self.weight_scale = self.pin_weight_scale.copy_(self.weight_scale, non_blocking=non_blocking).cpu()
++                self.weight_scale = self.pin_weight_scale.copy_(self.weight_scale, non_blocking=False).cpu()
+             if self.bias is not None:
+-                self.bias = self.pin_bias.copy_(self.bias, non_blocking=non_blocking).cpu()
+-        else:
+-            self.weight = self.weight.to("cpu", non_blocking=non_blocking)
++                self.bias = self.pin_bias.copy_(self.bias, non_blocking=False).cpu()
++        else:
++            self.weight = self.weight.to("cpu", non_blocking=False)
+             if hasattr(self, "weight_scale"):
+-                self.weight_scale = self.weight_scale.to("cpu", non_blocking=non_blocking)
++                self.weight_scale = self.weight_scale.to("cpu", non_blocking=False)
+             if hasattr(self, "bias") and self.bias is not None:
+-                self.bias = self.bias.to("cpu", non_blocking=non_blocking)
++                self.bias = self.bias.to("cpu", non_blocking=False)
+
+
+@@ -98,5 +98,5 @@
+             weight_shape = weight_dict[self.weight_name].t().shape
+             weight_dtype = weight_dict[self.weight_name].dtype
+-            self.pin_weight = torch.empty(weight_shape, pin_memory=True, dtype=weight_dtype)
++            self.pin_weight = torch.empty(weight_shape, pin_memory=False, dtype=weight_dtype)
+             self.pin_weight.copy_(weight_dict[self.weight_name].t())
+
+@@ -104,5 +104,5 @@
+                 bias_shape = weight_dict[self.bias_name].shape
+                 bias_dtype = weight_dict[self.bias_name].dtype
+-                self.pin_bias = torch.empty(bias_shape, pin_memory=True, dtype=bias_dtype)
++                self.pin_bias = torch.empty(bias_shape, pin_memory=False, dtype=bias_dtype)
+                 self.pin_bias.copy_(weight_dict[self.bias_name])
+             else:
+--- a/lightx2v/models/networks/wan/distill_model.py
++++ b/lightx2v/models/networks/wan/distill_model.py
+@@ -29,5 +29,5 @@
+             weight_dict = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+             weight_dict = {
+-                key: (weight_dict[key].to(GET_DTYPE()) if unified_dtype or all(s not in key for s in sensitive_layer) else weight_dict[key].to(GET_SENSITIVE_DTYPE())).pin_memory().to(self.device)
++                key: (weight_dict[key].to(GET_DTYPE()) if unified_dtype or all(s not in key for s in sensitive_layer) else weight_dict[key].to(GET_SENSITIVE_DTYPE())).to(self.device)
+                 for key in weight_dict.keys()
+             }
+--- a/lightx2v/models/networks/wan/infer/utils.py
++++ b/lightx2v/models/networks/wan/infer/utils.py
+@@ -17,7 +17,7 @@
+         dim=-1,
+     ).reshape(seq_len, 1, -1)
+
+-    return freqs_i
++    return torch.view_as_real(freqs_i).float().to("npu")
+
+
+ def compute_freqs_dist(s, c, grid_sizes, freqs, seq_p_group):
+@@ -54,7 +54,7 @@
+         dim=-1,
+     ).reshape(seq_len, 1, -1)
+
+-    return freqs_i
++    return torch.view_as_real(freqs_i).float().to("npu")
+
+
+ def pad_freqs(original_tensor, target_len):
+@@ -69,15 +69,14 @@
+     n = x.size(1)
+     seq_len = freqs_i.size(0)
+
+-    x_i = torch.view_as_complex(x[:seq_len].to(torch.float32).reshape(seq_len, n, -1, 2))
+-    # Apply rotary embedding
+-    x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++    real, imag = x[:seq_len].float().reshape(seq_len, n, -1, 2).unbind(-1)
++    cos, sin = freqs_i.unbind(-1)
++    x_i = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(2)
+     x_i = torch.cat([x_i, x[seq_len:]])
+     return x_i.to(GET_DTYPE())
+
+
+ def apply_rotary_emb_chunk(x, freqs_i, chunk_size, remaining_chunk_size=100):
+-    n = x.size(1)
+     seq_len = freqs_i.size(0)
+
+     output_chunks = []
+@@ -86,10 +85,7 @@
+         x_chunk = x[start:end]
+         freqs_chunk = freqs_i[start:end]
+
+-        x_chunk_complex = torch.view_as_complex(x_chunk.to(torch.float32).reshape(end - start, n, -1, 2))
+-        x_chunk_embedded = torch.view_as_real(x_chunk_complex * freqs_chunk).flatten(2).to(GET_DTYPE())
+-        output_chunks.append(x_chunk_embedded)
+-        del x_chunk_complex, x_chunk_embedded
++        output_chunks.append(apply_rotary_emb(x_chunk, freqs_chunk))
+         torch.npu.empty_cache()
+
+     result = []
+--- a/lightx2v/models/networks/wan/infer/pre_infer.py
++++ b/lightx2v/models/networks/wan/infer/pre_infer.py
+@@ -21,5 +21,5 @@
+             ],
+             dim=1,
+-        ).npu()
++        )
+         self.freq_dim = config["freq_dim"]
+         self.dim = config["dim"]
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -6,4 +6,5 @@
+ from lightx2v.models.schedulers.scheduler import BaseScheduler
+ from lightx2v.utils.utils import masks_like
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+
+
+@@ -49,14 +50,6 @@
+
+     def prepare_latents(self, seed, latent_shape, dtype=torch.float32):
+-        self.generator = torch.Generator(device=self.device).manual_seed(seed)
+-        self.latents = torch.randn(
+-            latent_shape[0],
+-            latent_shape[1],
+-            latent_shape[2],
+-            latent_shape[3],
+-            dtype=dtype,
+-            device=self.device,
+-            generator=self.generator,
+-        )
++        self.noise = PhiloxNoise(seed)
++        self.latents = self.noise(latent_shape, dtype=dtype, device=self.device)
+         if self.config["model_cls"] == "wan2.2" and self.config["task"] in ["i2v", "s2v"]:
+             self.mask = masks_like(self.latents, zero=True)
+--- a/lightx2v/models/schedulers/wan/step_distill/scheduler.py
++++ b/lightx2v/models/schedulers/wan/step_distill/scheduler.py
+@@ -45,5 +45,5 @@
+         if self.step_index < self.infer_steps - 1:
+             sigma = self.sigmas[self.step_index + 1].item()
+-            noise = torch.randn(noisy_image_or_video.shape, dtype=torch.float32, device=self.device, generator=self.generator)
++            noise = self.noise.like(noisy_image_or_video)
+             noisy_image_or_video = self.add_noise(noisy_image_or_video, noise=noise, sigma=self.sigmas[self.step_index + 1].item())
+         self.latents = noisy_image_or_video.to(self.latents.dtype)

@@ -1289,3 +1289,16 @@ RUN root=/opt/tianyi/shotstream && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 < /tmp/shotstream.patch \
     && patch -l --fuzz=0 -p1 < /tmp/wan-flow.patch \
     && rm /tmp/shotstream.tgz /tmp/shotstream-inference.patch /tmp/shotstream.patch /tmp/wan-flow.patch
+
+ARG LIGHTX2V_DISTILL_REVISION=8df528450485ce8eb19c9490d9478c86687078a7
+COPY lightx2v-distill-runner.patch ascend910b/lightx2v-distill.patch /tmp/
+RUN root=/opt/tianyi/lightx-distill && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_DISTILL_REVISION" -o /tmp/lightx.tgz \
+    && echo '0d8ae199fc5416124678ef4672e6afb2bb7fea97f9dc4edab91639f489bf7359  /tmp/lightx.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lightx.tgz -C "$root" --strip-components=1 "LightX2V-$LIGHTX2V_DISTILL_REVISION/lightx2v" "LightX2V-$LIGHTX2V_DISTILL_REVISION/README.md" \
+    && cd "$root" && patch --fuzz=0 -p1 < /tmp/lightx2v-distill-runner.patch \
+    && sed -i '/from .torch_sdpa import/!d' lightx2v/common/ops/attn/__init__.py \
+    && find lightx2v -name '*.py' -exec sed -i 's/torch\.cuda/torch.npu/g; s/\.cuda(/.npu(/g; s/"cuda/"npu/g; s/\x27cuda/\x27npu/g' {} + \
+    && patch -l --fuzz=0 -p1 < /tmp/lightx2v-distill.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 prometheus-client==0.21.1 pyzmq==26.2.1 \
+    && rm /tmp/lightx.tgz /tmp/lightx2v-distill-runner.patch /tmp/lightx2v-distill.patch

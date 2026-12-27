@@ -14,9 +14,8 @@ def evaluate(*, image_conditioned=False):
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    config = json.loads(
-        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
-    )
+    model_dir = ROOT / "tianyi/models" / args.model
+    config = json.loads((model_dir / "config.json").read_text())
     model = ROOT / "tianyi/platforms/Ascend_910B" / args.model
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-ascend910b"
     output.mkdir(parents=True, exist_ok=True)
@@ -42,10 +41,11 @@ def evaluate(*, image_conditioned=False):
         frames = config["vbench_decoded_frames"]
     elif "sampling" in config:
         frames = config["sampling"]["num_frames"]
+    elif (model_dir / "sampling.json").is_file():
+        sampling = json.loads((model_dir / "sampling.json").read_text())
+        frames = sampling["target_video_length"]
     else:
-        graph = json.loads(
-            (ROOT / "tianyi/models" / args.model / "workflow.json").read_text()
-        )
+        graph = json.loads((model_dir / "workflow.json").read_text())
         frame_keys = {
             "EmptyHunyuanLatentVideo": "length",
             "WanImageToVideo": "length",
