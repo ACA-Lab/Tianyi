@@ -866,3 +866,4 @@
 - [Taiyi Stable Diffusion XL 3.5B](taiyi_sd_xl_3_5b/)
 - [FLUX Yarn Art](flux_yarn_art/)
 - [LibreFLUX](libreflux/)
+- [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)

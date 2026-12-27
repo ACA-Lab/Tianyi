@@ -8,14 +8,14 @@ from tianyi.models.lcm_img2img import edit, load_sdxl
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     pipe = load_sdxl(download_files(**config["base"]))
     lora = config["lora"]
     pipe.load_lora_weights(
         lora["repo_id"], revision=lora["revision"], weight_name=lora["weight_name"]
     )
     pipe.fuse_lora()
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
