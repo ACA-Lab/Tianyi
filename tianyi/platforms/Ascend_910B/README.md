@@ -299,6 +299,7 @@
 - [Luna Diffusion](luna_diffusion/)
 - [Openjourney v4](openjourney_v4/)
 - [Poolsuite Diffusion](poolsuite_diffusion/)
+- [Dark Victorian Artstyle](dark_victorian_artstyle/)
 
 ## SDXS
 
