@@ -2,7 +2,7 @@
 
 import json
 from collections import deque
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import partial
 from pathlib import Path
 from types import MethodType
@@ -192,10 +192,11 @@ def run_checkpoint(name, edit, *, original=False):
             config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
         )
 
-    with (
-        edit_noise(original=original),
-        patch.dict(qwen.ROPE_PER_DEVICE, npu=partial(rotate, use_real=False)),
-    ):
+    # Diffusers 0.36 calls apply_rotary_emb_qwen directly.
+    rope = nullcontext()
+    if hasattr(qwen, "ROPE_PER_DEVICE"):
+        rope = patch.dict(qwen.ROPE_PER_DEVICE, npu=partial(rotate, use_real=False))
+    with edit_noise(original=original), rope:
         run_staged(name, load_pipeline, edit)
 
 
