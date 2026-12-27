@@ -462,6 +462,7 @@
 - [DALL-E 3 XL LoRA](dalle_3_xl_lora/)
 - [DALL-E 3 XL v2 LoRA](dalle_3_xl_v2/)
 - [IKEA Instructions XL](ikea_instructions_xl/)
+- [Watercolor Style XL](watercolor_style_xl/)
 - [Apple SDXL Base](apple_sdxl_base_cuda/)
 - [e621 Rising v3](e621_rising_v3/)
 - [BandW Manga](bandw_manga/)
