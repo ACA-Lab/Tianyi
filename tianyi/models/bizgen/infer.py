@@ -9,11 +9,11 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = Path(snapshot_download(**config["checkpoint"])) / "spo"
     return StableDiffusionXLPipeline.from_pretrained(
         checkpoint, torch_dtype=torch.float16, use_safetensors=True
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":
