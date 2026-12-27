@@ -71,7 +71,7 @@ def generate(models, prompt, seed, device, end_latent, sampling):
     return decoder.forward_decoder(latents).squeeze(0).float().cpu().numpy()
 
 
-def main():
+def main(device="cuda", generate_motion=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
     source = parser.add_mutually_exclusive_group(required=True)
@@ -97,12 +97,12 @@ def main():
     )
     mean = np.load(stats / "mean_std/Mean.npy")
     std = np.load(stats / "mean_std/Std.npy")
-    device = torch.device("cuda")
+    device = torch.device(device)
     models = load_model(config, device)
     end_latent = torch.from_numpy(np.load(END_LATENT)).to(device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for request in requests:
-        motion = generate(
+        motion = generate_motion(
             models,
             request["prompt"],
             request["seed"],

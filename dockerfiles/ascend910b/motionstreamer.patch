@@ -1,0 +1,35 @@
+--- a/models/diffloss.py
++++ b/models/diffloss.py
+@@ -39 +39 @@
+-            noise = torch.randn(z.shape[0] // 2, self.in_channels).to(z.device)
++            noise = next(self.gen_diffusion.initial_noise)
+--- a/models/diffusion/gaussian_diffusion.py
++++ b/models/diffusion/gaussian_diffusion.py
+@@ -416 +416 @@
+-        noise = th.randn_like(x)
++        noise = self.step_noise.draw((1, x.numel()), device=x.device, dtype=x.dtype).view_as(x)
+@@ -535 +535 @@
+-            t = th.tensor([i] * shape[0]).cuda()
++            t = th.tensor([i] * shape[0], device=img.device)
+@@ -914 +914 @@
+-    res = th.from_numpy(arr).to(device=timesteps.device)[timesteps].float()
++    res = th.from_numpy(arr).float().to(device=timesteps.device)[timesteps]
+--- a/models/llama_model.py
++++ b/models/llama_model.py
+@@ -1391 +1391,3 @@
+-        y = F.scaled_dot_product_attention(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=True, scale=self.scale.item())
++        if not hasattr(self, "inference_scale"):
++            self.inference_scale = self.scale.item()
++        y = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=self.inference_scale)
+@@ -1568,0 +1571 @@
++    target_device, device = device, torch.device("cpu")
+@@ -1589 +1592 @@
+-    return cache
++    return torch.view_as_real(cache).to(target_device)
+@@ -1599,3 +1602,3 @@
+-    xc = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-    rope_cache = rope_cache.view(1, xc.size(1), 1, xc.size(3))
+-    x_out = torch.view_as_real(xc * rope_cache).flatten(3)
++    real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++    cos, sin = rope_cache.reshape(1, T, 1, real.size(3), 2).unbind(-1)
++    x_out = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(3)

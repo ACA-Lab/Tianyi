@@ -891,6 +891,10 @@
 
 - [Make-It-Animatable](make_it_animatable/)
 
+## Text-to-motion
+
+- [MotionStreamer](motionstreamer/)
+
 ## TripoSR
 
 - [TripoSR](triposr/)

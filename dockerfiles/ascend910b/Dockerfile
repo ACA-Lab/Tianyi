@@ -1672,3 +1672,15 @@ RUN root=/opt/tianyi/michelangelo \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/michelangelo.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" webdataset==0.2.86 braceexpand==0.1.7 \
     && rm /tmp/michelangelo.tar.gz /tmp/michelangelo.patch
+
+ARG MOTIONSTREAMER_REVISION=8aace3f6f5f564ae1518aa77d925ae1380070c80
+COPY ascend910b/motionstreamer.patch /tmp/
+RUN root=/opt/tianyi/motionstreamer \
+    && mkdir -p "$root/src" \
+    && curl -fsSL "https://codeload.github.com/zju3dv/MotionStreamer/tar.gz/$MOTIONSTREAMER_REVISION" -o /tmp/motionstreamer.tar.gz \
+    && tar xzf /tmp/motionstreamer.tar.gz -C "$root/src" --strip-components=1 --wildcards \
+        '*/models' '*/utils' '*/visualization' '*/Evaluator_272/mld' '*/reference_end_latent_t2m_272.npy' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root/src" < /tmp/motionstreamer.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        sentence-transformers==3.2.1 pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
+    && rm /tmp/motionstreamer.tar.gz /tmp/motionstreamer.patch
