@@ -1001,6 +1001,7 @@
 ## 3D reconstruction
 
 - [FreeSplatter-S](freesplatter_scene/)
+- [InstantMesh](instantmesh/)
 - [LGM](lgm/)
 - [MIDI-3D](midi_3d/)
 - [One-2-3-45](one2345/)

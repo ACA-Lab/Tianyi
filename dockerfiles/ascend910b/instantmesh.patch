@@ -1,0 +1,149 @@
+--- a/src/models/geometry/rep_3d/flexicubes_geometry.py
++++ b/src/models/geometry/rep_3d/flexicubes_geometry.py
+@@ -41,18 +41,20 @@
+         self.device = device
+         self.args = args
+-        self.fc = FlexiCubes(device, weight_scale=0.5)
+-        self.verts, self.indices = self.fc.construct_voxel_grid(grid_res)
+-        if isinstance(scale, list):
+-            self.verts[:, 0] = self.verts[:, 0] * scale[0]
+-            self.verts[:, 1] = self.verts[:, 1] * scale[1]
+-            self.verts[:, 2] = self.verts[:, 2] * scale[1]
+-        else:
+-            self.verts = self.verts * scale
+-
+-        all_edges = self.indices[:, self.fc.cube_edges].reshape(-1, 2)
+-        self.all_edges = torch.unique(all_edges, dim=0)
+-
+-        # Parameters used for fix boundary sdf
+-        self.center_indices, self.boundary_indices = get_center_boundary_index(self.grid_res, device)
++        self.fc = FlexiCubes('cpu', weight_scale=0.5)
++        # The regular lattice is already sorted in the order used by torch.unique.
++        width = grid_res + 1
++        axis = torch.arange(width, dtype=torch.float32) / grid_res
++        axis = torch.round(axis * 100000) / 100000
++        vertices = torch.cartesian_prod(axis, axis, axis)
++        indices = torch.arange(width**3).view(width, width, width)
++        origins = indices[:-1, :-1, :-1].reshape(-1, 1)
++        strides = torch.tensor([width**2, width, 1])
++        offsets = (self.fc.cube_corners.long() * strides).sum(1)
++        self.cpu_indices = origins + offsets
++        self.verts = ((vertices - 0.5) * scale).to(device)
++        self.indices = self.cpu_indices.to(device)
++        center, boundary = get_center_boundary_index(grid_res, 'cpu')
++        self.center_indices = center.to(device)
++        self.boundary_indices = boundary.to(device)
+         self.renderer = renderer
+         self.render_type = render_type
+@@ -62,13 +64,12 @@
+
+     def get_mesh(self, v_deformed_nx3, sdf_n, weight_n=None, with_uv=False, indices=None, is_training=False):
+-        if indices is None:
+-            indices = self.indices
+-
+-        verts, faces, v_reg_loss = self.fc(v_deformed_nx3, sdf_n, indices, self.grid_res,
+-                                            beta_fx12=weight_n[:, :12], alpha_fx8=weight_n[:, 12:20],
+-                                            gamma_f=weight_n[:, 20], training=is_training
+-                                            )
+-        return verts, faces, v_reg_loss
+-
++        # The NPU predicts the weights. FlexiCubes sorts 64-bit edge IDs on CPU.
++        weights = weight_n.cpu()
++        results = self.fc(
++            v_deformed_nx3.cpu(), sdf_n.cpu(), self.cpu_indices, self.grid_res,
++            beta_fx12=weights[:, :12], alpha_fx8=weights[:, 12:20],
++            gamma_f=weights[:, 20], training=False,
++        )
++        return tuple(tensor.to(self.device) for tensor in results)
+
+     def render_mesh(self, mesh_v_nx3, mesh_f_fx3, camera_mv_bx4x4, resolution=256, hierarchical_mask=False):
+--- a/src/models/lrm_mesh.py
++++ b/src/models/lrm_mesh.py
+@@ -16,5 +16,4 @@
+ import torch
+ import torch.nn as nn
+-import nvdiffrast.torch as dr
+ from einops import rearrange, repeat
+
+@@ -22,6 +21,4 @@
+ from .decoder.transformer import TriplaneTransformer
+ from .renderer.synthesizer_mesh import TriplaneSynthesizer
+-from .geometry.camera.perspective_camera import PerspectiveCamera
+-from .geometry.render.neural_render import NeuralRender
+ from .geometry.rep_3d.flexicubes_geometry import FlexiCubesGeometry
+ from ..utils.mesh_util import xatlas_uvmap
+@@ -76,10 +73,8 @@
+
+     def init_flexicubes_geometry(self, device, fovy=50.0):
+-        camera = PerspectiveCamera(fovy=fovy, device=device)
+-        renderer = NeuralRender(device, camera_model=camera)
+         self.geometry = FlexiCubesGeometry(
+             grid_res=self.grid_res,
+             scale=self.grid_scale,
+-            renderer=renderer,
++            renderer=None,
+             render_type='neural_render',
+             device=device,
+@@ -368,4 +363,5 @@
+
+         # use x-atlas to get uv mapping for the mesh
++        import nvdiffrast.torch as dr
+         ctx = dr.RasterizeCudaContext(device=device)
+         uvs, mesh_tex_idx, gb_pos, tex_hard_mask = xatlas_uvmap(
+--- a/src/models/renderer/synthesizer_mesh.py
++++ b/src/models/renderer/synthesizer_mesh.py
+@@ -74,9 +74,12 @@
+         deformation = self.net_deformation(sampled_features)
+
+-        grid_features = torch.index_select(input=sampled_features, index=flexicubes_indices.reshape(-1), dim=1)
+-        grid_features = grid_features.reshape(
+-            sampled_features.shape[0], flexicubes_indices.shape[0], flexicubes_indices.shape[1] * sampled_features.shape[-1])
+-        weight = self.net_weight(grid_features) * 0.1
+
++        # Each weight depends on just the eight corners of its cube.
++        def predict(corners):
++            features = sampled_features.index_select(1, corners.reshape(-1))
++            features = features.reshape(sampled_features.shape[0], corners.shape[0], -1)
++            return self.net_weight(features) * 0.1
++
++        weight = torch.cat([predict(part) for part in flexicubes_indices.split(65536)], dim=1)
+         return sdf, deformation, weight
+
+--- a/src/models/renderer/utils/renderer.py
++++ b/src/models/renderer/utils/renderer.py
+@@ -56,5 +56,6 @@
+     n_planes, _, _ = planes.shape
+     coordinates = coordinates.unsqueeze(1).expand(-1, n_planes, -1, -1).reshape(N*n_planes, M, 3)
+-    inv_planes = torch.linalg.inv(planes).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
++    # The three constant permutation matrices are orthogonal.
++    inv_planes = planes.transpose(-1, -2).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
+     projections = torch.bmm(coordinates, inv_planes)
+     return projections[..., :2]
+--- a/src/utils/mesh_util.py
++++ b/src/utils/mesh_util.py
+@@ -7,11 +7,9 @@
+ # license agreement from NVIDIA CORPORATION & AFFILIATES is strictly prohibited.
+
+ import torch
+-import xatlas
+ import trimesh
+ import cv2
+ import numpy as np
+-import nvdiffrast.torch as dr
+ from PIL import Image
+
+
+@@ -155,10 +153,13 @@
+
+ # ==============================================================================================
+ def interpolate(attr, rast, attr_idx, rast_db=None):
++    import nvdiffrast.torch as dr
+     return dr.interpolate(attr.contiguous(), rast, attr_idx, rast_db=rast_db, diff_attrs=None if rast_db is None else 'all')
+
+
+ def xatlas_uvmap(ctx, mesh_v, mesh_pos_idx, resolution):
++    import nvdiffrast.torch as dr
++    import xatlas
+     vmapping, indices, uvs = xatlas.parametrize(mesh_v.detach().cpu().numpy(), mesh_pos_idx.detach().cpu().numpy())
+
+     # Convert to tensors

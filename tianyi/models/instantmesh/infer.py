@@ -32,7 +32,7 @@ def load_sources():
     }
 
 
-def load_diffusion(sources):
+def load_diffusion(sources, *, device="cuda"):
     base = sources["zero123plus"]
     unet = UNet2DConditionModel.from_config(str(base / "unet")).to(dtype=torch.float16)
     pipe = DiffusionPipeline.from_pretrained(
@@ -50,7 +50,7 @@ def load_diffusion(sources):
         weights_only=True,
     )
     pipe.unet.load_state_dict(state, strict=True)
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 @torch.inference_mode()
@@ -58,7 +58,7 @@ def generate_views(pipe, image, seed, steps):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    torch.get_device_module(pipe.device).manual_seed_all(seed)
     views = pipe(
         image,
         num_inference_steps=steps,
@@ -70,7 +70,7 @@ def generate_views(pipe, image, seed, steps):
     return views
 
 
-def load_reconstructor(sources):
+def load_reconstructor(sources, *, device="cuda"):
     config = OmegaConf.load(UPSTREAM / "configs/instant-mesh-large.yaml")
     config.model_config.params.encoder_model_name = str(sources["image_encoder"])
     model = train_util.instantiate_from_config(config.model_config)
@@ -85,9 +85,9 @@ def load_reconstructor(sources):
         if key.startswith("lrm_generator.")
     }
     model.load_state_dict(weights, strict=True)
-    model = model.to("cuda").eval()
-    model.init_flexicubes_geometry("cuda", fovy=30.0)
-    cameras = get_zero123plus_input_cameras(batch_size=1, radius=4.0).to("cuda")
+    model = model.to(device).eval()
+    model.init_flexicubes_geometry(device, fovy=30.0)
+    cameras = get_zero123plus_input_cameras(batch_size=1, radius=4.0).to(device)
     return model, cameras, config.infer_config
 
 
@@ -98,7 +98,7 @@ def export_mesh(reconstructor, views, output):
     images = torch.from_numpy(pixels).permute(2, 0, 1).contiguous()
     images = rearrange(images, "c (n h) (m w) -> (n m) c h w", n=3, m=2)
     images = v2.functional.resize(
-        images.unsqueeze(0).to("cuda"),
+        images.unsqueeze(0).to(cameras.device),
         320,
         interpolation=InterpolationMode.BICUBIC,
         antialias=True,
@@ -111,7 +111,7 @@ def export_mesh(reconstructor, views, output):
     save_obj(vertices, faces, colors, str(output))
 
 
-def main():
+def main(*, device="cuda", view_generator=generate_views):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -119,12 +119,12 @@ def main():
     parser.add_argument("--steps", type=int, default=8)
     args = parser.parse_args()
     sources = load_sources()
-    diffusion = load_diffusion(sources)
+    diffusion = load_diffusion(sources, device=device)
     with Image.open(args.image) as image:
-        views = generate_views(diffusion, image, args.seed, args.steps)
+        views = view_generator(diffusion, image, args.seed, args.steps)
     del diffusion
-    torch.cuda.empty_cache()
-    export_mesh(load_reconstructor(sources), views, args.output)
+    torch.get_device_module(torch.device(device)).empty_cache()
+    export_mesh(load_reconstructor(sources, device=device), views, args.output)
 
 
 if __name__ == "__main__":

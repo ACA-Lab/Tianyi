@@ -2310,3 +2310,15 @@ RUN root=/opt/tianyi/midi-3d && mkdir -p "$root" \
     && sed -i '/^from torch_cluster import fps$/d; /# fps sampling/a\        from torch_cluster import fps' \
         "$root/midi/models/autoencoders/autoencoder_kl_triposg.py" \
     && rm /tmp/midi-3d.tgz
+
+ARG INSTANTMESH_REVISION=08822c52fdc399b93ea00e4fa9e596344ed52ccc
+COPY instantmesh-inference.patch ascend910b/instantmesh.patch /tmp/
+RUN root=/opt/tianyi/instantmesh && mkdir -p "$root" \
+    && source="InstantMesh-$INSTANTMESH_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/InstantMesh/tar.gz/$INSTANTMESH_REVISION" -o /tmp/instantmesh.tgz \
+    && echo 'c0eb568a8361b19881c46381769af03773e9a8663d88b22ffa119c8ed104eab7  /tmp/instantmesh.tgz' | sha256sum -c - \
+    && tar xzf /tmp/instantmesh.tgz -C "$root" --strip-components=1 "$source/src" "$source/zero123plus" \
+        "$source/configs/instant-mesh-large.yaml" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/instantmesh-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/instantmesh.patch \
+    && rm /tmp/instantmesh.tgz /tmp/instantmesh-inference.patch /tmp/instantmesh.patch
