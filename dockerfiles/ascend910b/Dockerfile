@@ -1394,3 +1394,13 @@ RUN root=/opt/tianyi/anysplat \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/anysplat.patch \
     && : > "$root/src/dataset/__init__.py" \
     && rm /tmp/anysplat*.patch
+
+ARG SAIL_RECON_REVISION=9045ec5ebe3f5b16af62376ee0782907532b5120
+COPY ascend910b/sail-recon.patch /tmp/
+RUN root=/opt/tianyi/sail-recon \
+    && source="sail-recon-$SAIL_RECON_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/$SAIL_RECON_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/sailrecon" "$source/LICENSE.txt" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/sail-recon.patch \
+    && rm /tmp/sail-recon.patch

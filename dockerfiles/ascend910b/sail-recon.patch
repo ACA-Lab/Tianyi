@@ -1,0 +1,71 @@
+--- a/sailrecon/layers/attention.py
++++ b/sailrecon/layers/attention.py
+@@ -57,8 +57,8 @@
+         """Clear the KV cache. Should be called between different sequences."""
+         if self.k_cache is not None:
+-            if self.k_cache.is_cuda:
++            if self.k_cache.is_npu:
+                 del self.k_cache
+                 del self.v_cache
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+             else:
+                 del self.k_cache
+@@ -85,11 +85,8 @@
+         if self.kv_cache:
+             if self.k_cache is not None:
+-                # if self.k_cache.device != x.device:
+-                #     self.k_cache = self.k_cache.cuda()
+-                #     self.v_cache = self.v_cache.cuda()
+                 # We are in generation mode. Concatenate the new keys and values to the cache.
+                 # The new k and v have a sequence length of N (usually 1).
+-                k = torch.cat([self.k_cache.cuda(), k], dim=2)
+-                v = torch.cat([self.v_cache.cuda(), v], dim=2)
++                k = torch.cat([self.k_cache.to(q.device), k], dim=2)
++                v = torch.cat([self.v_cache.to(q.device), v], dim=2)
+             else:
+                 # This is the first pass (prompt processing). Initialize the cache.
+@@ -100,5 +97,18 @@
+                 return torch.zeros_like(x)  # Return zero tensor for the first pass
+
+-        if self.fused_attn:
++        if self.fused_attn and attn_mask is not None and not self.training:
++            # Chunk queries only so each row still attends to the full KV cache.
++            with torch.autocast("npu", enabled=False):
++                query = q.float()
++                key = k.float().transpose(-2, -1)
++                value = v.float()
++                chunks = []
++                for start in range(0, N, 512):
++                    rows = slice(start, start + 512)
++                    scores = (query[..., rows, :] @ key) * self.scale
++                    scores.masked_fill_(~attn_mask[..., rows, :], float("-inf"))
++                    chunks.append(scores.softmax(-1) @ value)
++                x = torch.cat(chunks, dim=-2).to(v.dtype)
++        elif self.fused_attn:
+             x = F.scaled_dot_product_attention(
+                 q,
+--- a/sailrecon/layers/rope.py
++++ b/sailrecon/layers/rope.py
+@@ -53,9 +53,9 @@
+             for each position in the grid, repeated for each batch item.
+         """
+         if (height, width) not in self.position_cache:
+-            y_coords = torch.arange(height, device=device)
+-            x_coords = torch.arange(width, device=device)
+-            positions = torch.cartesian_prod(y_coords, x_coords)
++            y_coords = torch.arange(height)
++            x_coords = torch.arange(width)
++            positions = torch.cartesian_prod(y_coords, x_coords).to(device)
+             self.position_cache[height, width] = positions
+
+         cached_positions = self.position_cache[height, width]
+--- a/sailrecon/models/sail_recon.py
++++ b/sailrecon/models/sail_recon.py
+@@ -122,5 +122,5 @@
+         final_results = [{} for _ in range(len(views))]
+         # Turn off the AMP for the decoder heads for better stability
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast("npu", enabled=False):
+             # Camera decoder head
+             cam_maps = self.camera_head(
