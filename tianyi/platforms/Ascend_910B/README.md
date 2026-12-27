@@ -310,6 +310,7 @@
 - [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
 - [All-In-One Pixel Model](all_in_one_pixel_model/)
 - [Realistic Vision v2.0](realistic_vision_v2_0/)
+- [Realistic Vision V3.0 VAE](realistic_vision_v3_0_vae/)
 
 ## SDXS
 
