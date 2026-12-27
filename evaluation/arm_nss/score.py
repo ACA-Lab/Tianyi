@@ -10,7 +10,7 @@ from ng_model_gym.core.evaluator.metrics import get_metrics
 from tianyi.models.arm_nss.infer import CONFIG, load_config, restore_frames, write_frame
 
 
-def score(output):
+def score(output, *, device="cuda"):
     weights = hf_hub_download(
         "Arm/neural-graphics-dataset",
         "nss/test/test_full_resolution_sample.safetensors",
@@ -19,11 +19,13 @@ def score(output):
     )
     test_dir = Path(weights).parent
     params = load_config(CONFIG, test_dir)
-    metrics = [metric.to("cuda") for metric in get_metrics(params, mode="test")]
+    metrics = [metric.to(device) for metric in get_metrics(params, mode="test")]
     history = {str(metric): {} for metric in metrics}
     predictions = output / "predicted"
     predictions.mkdir(parents=True, exist_ok=True)
-    for index, (prediction, target, sequence) in enumerate(restore_frames(params)):
+    for index, (prediction, target, sequence) in enumerate(
+        restore_frames(params, device=device)
+    ):
         for metric in metrics:
             if metric.is_streaming:
                 metric.update(prediction, target, seq_id=sequence)

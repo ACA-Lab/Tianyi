@@ -1,0 +1,118 @@
+--- a/ng_model_gym/core/model/__init__.py
++++ b/ng_model_gym/core/model/__init__.py
+@@ -33,4 +33,3 @@
+     register_model,
+ )
+ from .model_tracer import model_tracer
+-from .shaders.slang_utils import load_slang_module
+--- a/ng_model_gym/core/model/base_ng_model.py
++++ b/ng_model_gym/core/model/base_ng_model.py
+@@ -1,6 +1,7 @@
+ # SPDX-FileCopyrightText: <text>Copyright 2025-2026 Arm Limited and/or
+ # its affiliates <open-source-office@arm.com></text>
+ # SPDX-License-Identifier: Apache-2.0
++from __future__ import annotations
+ import logging
+ from abc import ABC, abstractmethod
+ from dataclasses import dataclass
+@@ -10,26 +11,8 @@
+ from torch import nn
+ from torch.fx import GraphModule
+ from torch.nn.modules.module import T
+-from torchao.quantization.pt2e import (
+-    FusedMovingAvgObsFakeQuantize,
+-    move_exported_model_to_eval,
+-    move_exported_model_to_train,
+-    MovingAverageMinMaxObserver,
+-    MovingAveragePerChannelMinMaxObserver,
+-)
+-from torchao.quantization.pt2e.quantize_pt2e import prepare_qat_pt2e
+-from torchao.quantization.pt2e.quantizer import (
+-    FixedQParamsQuantizationSpec,
+-    QuantizationSpec,
+-)
+
+ from ng_model_gym.core.config.config_model import ConfigModel
+-from ng_model_gym.core.quantization.observers import (
+-    enable_all_observers,
+-    freeze_all_observers,
+-    FusedMovingAvgObsFakeQuantizeFix,
+-    replace_fixed_qparams_fake_quant,
+-)
+ from ng_model_gym.core.utils.enum_definitions import ExportSpec
+ from ng_model_gym.core.utils.torch_utils import TensorData
+
+@@ -157,6 +140,8 @@
+         self.training = mode
+         if mode:
+             current_network = self.get_neural_network()
++            from torchao.quantization.pt2e import move_exported_model_to_train
++            from ng_model_gym.core.quantization.observers import enable_all_observers
+             move_exported_model_to_train(current_network)
+             enable_all_observers(current_network)
+         else:
+@@ -172,6 +157,8 @@
+                 "Internal quantize_modules method not called on QAT model before eval"
+             )
+         current_network = self.get_neural_network()
++        from torchao.quantization.pt2e import move_exported_model_to_eval
++        from ng_model_gym.core.quantization.observers import freeze_all_observers
+         freeze_all_observers(current_network)
+         move_exported_model_to_eval(current_network)
+
+@@ -192,6 +179,10 @@
+         Must be done before training starts.
+         """
+
++        from torchao.quantization.pt2e import FusedMovingAvgObsFakeQuantize, MovingAverageMinMaxObserver, MovingAveragePerChannelMinMaxObserver
++        from torchao.quantization.pt2e.quantize_pt2e import prepare_qat_pt2e
++        from torchao.quantization.pt2e.quantizer import FixedQParamsQuantizationSpec, QuantizationSpec
++        from ng_model_gym.core.quantization.observers import FusedMovingAvgObsFakeQuantizeFix, replace_fixed_qparams_fake_quant
+         from executorch.backends.arm.quantizer.arm_quantizer import (
+             QuantizationConfig,
+             TOSAQuantizer,
+--- a/ng_model_gym/core/model/checkpoint_loader.py
++++ b/ng_model_gym/core/model/checkpoint_loader.py
+@@ -92,7 +92,7 @@
+
+     trained_model: BaseNGModel = create_model(params, device)
+     ng_model = trained_model
+-    checkpoint = torch.load(model_path, weights_only=True)
++    checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
+
+     if isinstance(trained_model, BaseNGModel):
+         ng_model = trained_model
+--- a/ng_model_gym/usecases/nss/model/model_v1.py
++++ b/ng_model_gym/usecases/nss/model/model_v1.py
+@@ -19,7 +19,6 @@
+     generate_lr_to_hr_tile,
+ )
+ from ng_model_gym.core.model.model_registry import register_model
+-from ng_model_gym.core.model.shaders.slang_utils import load_slang_module, SlangOutput
+ from ng_model_gym.core.utils.torch_utils import clamp_tensor
+ from ng_model_gym.usecases.nss.model.model_blocks_v1 import (
+     AutoEncoderV1,
+@@ -238,6 +237,7 @@
+         """Create the autoencoder input with the existing Slang kernels."""
+
+         self._require_cuda_for_slang_forward(preprocess_input)
++        from ng_model_gym.core.model.shaders.slang_utils import SlangOutput
+         slang = self._get_slang()
+         device = str(preprocess_input["colour_linear"].device)
+
+@@ -423,6 +423,7 @@
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Run the existing Slang NSS v1 post-processing kernel."""
+
++        from ng_model_gym.core.model.shaders.slang_utils import SlangOutput
+         slang = self._get_slang()
+         device = str(inputs["colour_linear"].device)
+         return slang.post_process(
+@@ -879,6 +880,7 @@
+                 # NSS v1 always uses the shader-accurate Slang variant at runtime.
+                 "SHADER_ACCURATE": True,
+             }
++            from ng_model_gym.core.model.shaders.slang_utils import load_slang_module
+             self.slang = load_slang_module(
+                 self.slang_shader_dir,
+                 self.slang_shader_file,

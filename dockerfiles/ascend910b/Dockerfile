@@ -819,3 +819,20 @@ RUN root=/opt/tianyi/brickgpt \
         | tar -xz -C "$root" --strip-components=1 "$source/src/brickgpt" "$source/LICENSE" \
     && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
     && rm /tmp/brickgpt-inference.patch
+
+ARG ARM_NSS_REVISION=cd738f23af990c53260e2b3aeb104bc091541e96
+COPY arm-nss-optional-imports.patch /tmp/arm-nss-optional-imports.patch
+COPY ascend910b/arm-nss.patch /tmp/arm-nss.patch
+RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
+    && source="neural-graphics-model-gym-$ARM_NSS_REVISION" \
+    && curl -fsSL "https://codeload.github.com/arm/neural-graphics-model-gym/tar.gz/$ARM_NSS_REVISION" -o /tmp/arm-nss.tgz \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=2 "$source/src/ng_model_gym" \
+    && tar -xOzf /tmp/arm-nss.tgz "$source/LICENSE.md" > "$root/LICENSE.md" \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=1 "$source/LICENSES" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/arm-nss-optional-imports.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/arm-nss.patch \
+    && rm /tmp/arm-nss.tgz /tmp/arm-nss-optional-imports.patch /tmp/arm-nss.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        GPUtil==1.4.0 rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+        lightning-utilities==0.15.2 torchmetrics==1.8.2 torcheval==0.0.7 \
+        pydantic==2.12.5 pydantic-core==2.41.5 memory-profiler==0.61.0 click==8.2.1 joblib==1.6.0
