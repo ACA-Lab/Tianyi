@@ -1345,3 +1345,5 @@ RUN root=/opt/tianyi/nunchaku && mkdir -p "$root" \
             '*/nunchaku/models/*.py' \
     && patch -l --fuzz=0 -d "$root/nunchaku" -p1 -i /tmp/nunchaku-int4.patch \
     && rm /tmp/nunchaku-int4.patch
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/maxim rdkit==2024.3.2

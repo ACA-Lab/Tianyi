@@ -428,6 +428,10 @@
 - [DreamShaper XL Turbo](dreamshaper_xl_turbo/)
 - [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
 
+## Molecular graph generation
+
+- [Keras WGAN Molecular Graphs](wgan_molecular_graphs/)
+
 ## CryptoGAN
 
 - [CryptoGAN](crypto_gan/)
