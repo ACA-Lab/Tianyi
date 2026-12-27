@@ -845,3 +845,4 @@
 - [Relighting Kontext LoRA v3](relighting_kontext_lora_v3/)
 - [SakuraMix v4](sakura_mix_v4/)
 - [Basil Mix](basil_mix/)
+- [Comic Diffusion](comic_diffusion/)
