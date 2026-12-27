@@ -33,6 +33,7 @@
 
 ## ControlNet
 
+- [QR Code ControlNet SD 1.5](qrcode_controlnet_sd15/)
 - [ControlNet Union SDXL ProMax](controlnet_union_promax/)
 - [MediaPipe Face ControlNet](controlnet_mediapipe_face/)
 - [Diffusers ZoeDepth ControlNet SDXL](diffusers_zoe_depth_sdxl/)
