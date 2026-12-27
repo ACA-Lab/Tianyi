@@ -900,3 +900,12 @@ RUN root=/opt/tianyi/leffa && mkdir -p "$root" "$root/pose" \
         fvcore==0.1.5.post20221221 iopath==0.1.10 portalocker==2.10.1 cloudpickle==3.1.2 \
         hydra-core==1.3.2 omegaconf==2.3.1 pycocotools==2.0.10 tabulate==0.9.0 \
         termcolor==2.5.0 yacs==0.1.8 accelerate==0.23.0 peft==0.5.0
+
+ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
+COPY tryoffanyone-local-checkpoints.patch ascend910b/tryoffanyone.patch /tmp/
+RUN root=/opt/tianyi/tryoffanyone && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone-local-checkpoints.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch \
+    && rm /tmp/tryoffanyone-local-checkpoints.patch /tmp/tryoffanyone.patch

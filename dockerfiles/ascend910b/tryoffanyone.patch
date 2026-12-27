@@ -1,0 +1,13 @@
+--- a/config.py
++++ b/config.py
+@@ -4 +4 @@
+-device = 'cuda'
++device = 'npu:0'
+@@ -6 +6 @@
+-dtype = torch.bfloat16 if device == 'cuda' else torch.float32
++dtype = torch.bfloat16
+--- a/src/model/pipeline.py
++++ b/src/model/pipeline.py
+@@ -51 +51 @@
+-        torch.backends.cuda.matmul.allow_tf32 = True
++        torch.npu.matmul.allow_hf32 = True

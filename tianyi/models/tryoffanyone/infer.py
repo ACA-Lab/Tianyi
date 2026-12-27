@@ -17,7 +17,7 @@ MODEL_REVISION = "141ca652718a1414908b68cee1f0fc55d72d8cec"
 WIDTH, HEIGHT = 384, 512
 
 
-def load_models():
+def load_models(*, segmenter_device="cuda"):
     checkpoint = hf_hub_download(
         MODEL_REPO, "model.safetensors", revision=MODEL_REVISION
     )
@@ -42,12 +42,22 @@ def load_models():
     )
     extractor = TryOffAnyone(base, vae, checkpoint)
     segmenter = pipeline(
-        "image-segmentation", model=rmbg, trust_remote_code=True, device="cuda"
+        "image-segmentation",
+        model=rmbg,
+        trust_remote_code=True,
+        device=segmenter_device,
     )
-    return extractor, segmenter
+    image_processor = VaeImageProcessor(vae_scale_factor=8)
+    mask_processor = VaeImageProcessor(
+        vae_scale_factor=8,
+        do_normalize=False,
+        do_binarize=True,
+        do_convert_grayscale=True,
+    )
+    return extractor, segmenter, image_processor, mask_processor
 
 
-def main():
+def read_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image")
@@ -64,28 +74,30 @@ def main():
         requests = [
             {"image": [args.image, args.mask], "output": args.output, "seed": args.seed}
         ]
+    return requests
 
-    extractor, segmenter = load_models()
-    image_processor = VaeImageProcessor(vae_scale_factor=8)
-    mask_processor = VaeImageProcessor(
-        vae_scale_factor=8,
-        do_normalize=False,
-        do_binarize=True,
-        do_convert_grayscale=True,
-    )
+
+def edit(components, request, generator):
+    extractor, segmenter, image_processor, mask_processor = components
+    image_path, mask_path = request["image"]
+    with Image.open(image_path) as source:
+        image = source.convert("RGB").resize((WIDTH, HEIGHT))
+        image = image_processor.preprocess(image, HEIGHT, WIDTH)[0]
+    with Image.open(mask_path) as source:
+        mask = source.resize((WIDTH, HEIGHT))
+        mask = mask_processor.preprocess(mask, HEIGHT, WIDTH)[0]
+    garment = extractor(image, mask, 50, 2.5, HEIGHT, WIDTH, generator)[0]
+    output = Path(request["output"])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    background_whitening(segmenter(garment), WIDTH, HEIGHT).save(output)
+
+
+def main():
+    requests = read_requests()
+    components = load_models()
     for request in requests:
-        image_path, mask_path = request["image"]
-        with Image.open(image_path) as source:
-            image = source.convert("RGB").resize((WIDTH, HEIGHT))
-            image = image_processor.preprocess(image, HEIGHT, WIDTH)[0]
-        with Image.open(mask_path) as source:
-            mask = source.resize((WIDTH, HEIGHT))
-            mask = mask_processor.preprocess(mask, HEIGHT, WIDTH)[0]
         generator = torch.Generator(device="cuda").manual_seed(request["seed"])
-        garment = extractor(image, mask, 50, 2.5, HEIGHT, WIDTH, generator)[0]
-        output = Path(request["output"])
-        output.parent.mkdir(parents=True, exist_ok=True)
-        background_whitening(segmenter(garment), WIDTH, HEIGHT).save(output)
+        edit(components, request, generator)
 
 
 if __name__ == "__main__":
