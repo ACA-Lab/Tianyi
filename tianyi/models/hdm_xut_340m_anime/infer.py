@@ -35,7 +35,7 @@ def support_empty_conditioning(encoder):
     encoder.forward = forward
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     import xut.env
 
     xut.env.TORCH_COMPILE = False
@@ -70,7 +70,7 @@ def load_pipeline(config):
     scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(
         root / "scheduler", local_files_only=True
     )
-    return HDMXUTPipeline(transformer, text.model, tokenizer, vae, scheduler).to("cuda")
+    return HDMXUTPipeline(transformer, text.model, tokenizer, vae, scheduler).to(device)
 
 
 def generate(pipe, prompt, *, seed, negative_prompt, guidance_scale, **sampling):

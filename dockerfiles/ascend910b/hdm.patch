@@ -1,0 +1,25 @@
+--- a/src/xut/xut.py
++++ b/src/xut/xut.py
+@@ -276,4 +276,6 @@
+     Xross-U-Transformer for Image Gen (XUDiT).
+     """
++
++    randperm = staticmethod(torch.randperm)
+
+     def __init__(
+@@ -495,5 +497,5 @@
+                 selection = torch.stack(
+                     [
+-                        torch.randperm(length, device=x.device) < selection_length
++                        self.randperm(length, device=x.device) < selection_length
+                         for _ in range(n)
+                     ]
+--- a/src/hdm/pipeline.py
++++ b/src/hdm/pipeline.py
+@@ -152,5 +152,5 @@
+             current_t -= dt
+
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+         image = image * self.vae_std.to(self.device) + self.vae_mean.to(self.device)
+         image = torch.concat([self.vae.decode(i[None].to(self.dtype)).sample for i in image])

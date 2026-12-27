@@ -613,6 +613,10 @@
 - [Fluxteus v1](fluxteus_v1/)
 - [PixelWave FLUX.1-dev 03](pixelwave_flux_dev_03/)
 
+## HDM
+
+- [HDM XUT 340M Anime](hdm_xut_340m_anime/)
+
 ## AuraFlow
 
 - [AuraFlow v0.2](aura_flow_v0_2/)
