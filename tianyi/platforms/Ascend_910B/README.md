@@ -844,3 +844,4 @@
 - [Jovie MJ5 FLUX LoRA](jovie_flux_mj5/)
 - [Relighting Kontext LoRA v3](relighting_kontext_lora_v3/)
 - [SakuraMix v4](sakura_mix_v4/)
+- [Basil Mix](basil_mix/)
