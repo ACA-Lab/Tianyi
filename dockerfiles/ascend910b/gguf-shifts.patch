@@ -1,0 +1,63 @@
+--- a/dequant.py
++++ b/dequant.py
+@@ -4,0 +5,8 @@
++
++
++def right_shift(x, shifts):
++    # aclnnRightShift needs both operands materialized at the output shape.
++    if x.device.type == "npu":
++        x, shifts = torch.broadcast_tensors(x, shifts)
++        return x.contiguous() >> shifts.contiguous()
++    return x >> shifts
+@@ -79,2 +87,2 @@
+-    qh = qh.reshape((n_blocks, 1)) >> torch.arange(32, device=d.device, dtype=torch.int32).reshape(1, 32)
+-    ql = qs.reshape((n_blocks, -1, 1, block_size // 2)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1)
++    qh = right_shift(qh.reshape((n_blocks, 1)), torch.arange(32, device=d.device, dtype=torch.int32).reshape(1, 32))
++    ql = right_shift(qs.reshape((n_blocks, -1, 1, block_size // 2)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1))
+@@ -94,2 +102,2 @@
+-    qh = qh.reshape(n_blocks, 1) >> torch.arange(32, device=d.device, dtype=torch.int32).reshape(1, 32)
+-    ql = qs.reshape(n_blocks, -1, 1, block_size // 2) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1)
++    qh = right_shift(qh.reshape(n_blocks, 1), torch.arange(32, device=d.device, dtype=torch.int32).reshape(1, 32))
++    ql = right_shift(qs.reshape(n_blocks, -1, 1, block_size // 2), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1))
+@@ -110 +118 @@
+-    qs = qs.reshape((n_blocks, -1, 1, block_size // 2)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1)
++    qs = right_shift(qs.reshape((n_blocks, -1, 1, block_size // 2)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape(1, 1, 2, 1))
+@@ -121 +129 @@
+-    qs = qs.reshape((n_blocks, -1, 1, block_size // 2)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = right_shift(qs.reshape((n_blocks, -1, 1, block_size // 2)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1)))
+@@ -150 +158 @@
+-    ql = ql.reshape((n_blocks, -1, 1, 64)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    ql = right_shift(ql.reshape((n_blocks, -1, 1, 64)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1)))
+@@ -152 +160 @@
+-    qh = qh.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1))
++    qh = right_shift(qh.reshape((n_blocks, -1, 1, 32)), torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1)))
+@@ -172,2 +180,2 @@
+-    ql = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
+-    qh = qh.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([i for i in range(8)], device=d.device, dtype=torch.uint8).reshape((1, 1, 8, 1))
++    ql = right_shift(qs.reshape((n_blocks, -1, 1, 32)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1)))
++    qh = right_shift(qh.reshape((n_blocks, -1, 1, 32)), torch.tensor([i for i in range(8)], device=d.device, dtype=torch.uint8).reshape((1, 1, 8, 1)))
+@@ -192 +200 @@
+-    qs = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = right_shift(qs.reshape((n_blocks, -1, 1, 32)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1)))
+@@ -204 +212 @@
+-    lscales = lscales.reshape((n_blocks, 1, 8)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 2, 1))
++    lscales = right_shift(lscales.reshape((n_blocks, 1, 8)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 2, 1)))
+@@ -206 +214 @@
+-    hscales = hscales.reshape((n_blocks, 1, 4)) >> torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 4, 1))
++    hscales = right_shift(hscales.reshape((n_blocks, 1, 4)), torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 4, 1)))
+@@ -213,2 +221,2 @@
+-    ql = qs.reshape((n_blocks, -1, 1, 32)) >> torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1))
+-    qh = hmask.reshape(n_blocks, -1, 1, 32) >> torch.tensor([i for i in range(8)], device=d.device, dtype=torch.uint8).reshape((1, 1, 8, 1))
++    ql = right_shift(qs.reshape((n_blocks, -1, 1, 32)), torch.tensor([0, 2, 4, 6], device=d.device, dtype=torch.uint8).reshape((1, 1, 4, 1)))
++    qh = right_shift(hmask.reshape(n_blocks, -1, 1, 32), torch.tensor([i for i in range(8)], device=d.device, dtype=torch.uint8).reshape((1, 1, 8, 1)))
+@@ -249 +257 @@
+-    qs = qs.reshape((n_blocks, -1, 1, block_size//2)) >> torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1))
++    qs = right_shift(qs.reshape((n_blocks, -1, 1, block_size//2)), torch.tensor([0, 4], device=d.device, dtype=torch.uint8).reshape((1, 1, 2, 1)))
+@@ -267,2 +275,2 @@
+-    scales_l = scales_l.reshape((n_blocks, -1, 1)) >> shift_a.reshape((1, 1, 2))
+-    scales_h = scales_h.reshape((n_blocks, -1, 1)) >> shift_b.reshape((1, -1, 1))
++    scales_l = right_shift(scales_l.reshape((n_blocks, -1, 1)), shift_a.reshape((1, 1, 2)))
++    scales_h = right_shift(scales_h.reshape((n_blocks, -1, 1)), shift_b.reshape((1, -1, 1)))
+@@ -276 +284 @@
+-    qs = qs.reshape((n_blocks, -1, 1, 16)) >> shift_a.reshape((1, 1, 2, 1))
++    qs = right_shift(qs.reshape((n_blocks, -1, 1, 16)), shift_a.reshape((1, 1, 2, 1)))

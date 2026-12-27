@@ -722,3 +722,9 @@ RUN . /tmp/model-sources.env \
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/peft019 \
         peft==0.19.1 regex==2025.11.3 typer==0.20.0 anyio==4.11.0
+
+COPY ascend910b/gguf-shifts.patch /tmp/
+RUN cd /opt/comfy/gguf_nodes \
+    && sed -i 's/\r$//' dequant.py \
+    && patch -p1 < /tmp/gguf-shifts.patch \
+    && rm /tmp/gguf-shifts.patch
