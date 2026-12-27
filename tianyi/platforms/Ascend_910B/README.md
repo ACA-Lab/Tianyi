@@ -852,3 +852,4 @@
 - [LTX-2.3 Chinese Drama Canny](ltx23_chinese_drama_canny/)
 - [LTX-2.3 Ingredients](ltx23_ingredients/)
 - [LTX-2.3 Ingredients Multishot](ltx23_ingredients_multishot/)
+- [LTX-2.3 Relight](ltx23_relight/)

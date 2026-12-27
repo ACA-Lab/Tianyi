@@ -28,11 +28,14 @@ def edit_videos(model_dir, requests, *, server_args=None):
                 save_output(server, work, graph, request["output"], save_node="26")
 
 
-def run_cli(model_dir, description, *, server_args=None):
+def parse_request(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--prompt")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    edit_videos(model_dir, [vars(args)], server_args=server_args)
+    return vars(parser.parse_args())
+
+
+def run_cli(model_dir, description, *, server_args=None):
+    edit_videos(model_dir, [parse_request(description)], server_args=server_args)

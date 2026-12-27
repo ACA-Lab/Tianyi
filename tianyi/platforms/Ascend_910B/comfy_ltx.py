@@ -152,6 +152,7 @@ def main(
     prepare_adapter=None,
     image_node=None,
     prepare_image=None,
+    video_node=None,
     prompt_node="5",
     format_prompt=str,
     copy_input=False,
@@ -182,8 +183,15 @@ def main(
         from comfy_api.latest import Types
 
         models = {}
+        if video_node:
+            default_prompt = graph[prompt_node]["inputs"][prompt_key]
         for index, request in enumerate(requests):
-            prompt = config.get("prompt_prefix", "") + format_prompt(request["prompt"])
+            if video_node:
+                prompt = request.get("prompt") or default_prompt
+            else:
+                prompt = config.get("prompt_prefix", "") + format_prompt(
+                    request["prompt"]
+                )
             graph[prompt_node]["inputs"][prompt_key] = prompt
             for node in seed_nodes:
                 graph[node]["inputs"]["noise_seed"] = request["seed"] + config.get(
@@ -202,6 +210,10 @@ def main(
                             rgb = prepare_image(rgb, request)
                         rgb.save(path)
                 graph[image_node]["inputs"]["image"] = path.name
+            if video_node:
+                filename = f"input-{index:03d}.mp4"
+                shutil.copyfile(request["video"], work / "input" / filename)
+                graph[video_node]["inputs"]["file"] = filename
             if prepare_input:
                 prepare_input(work / "input", graph, request)
             video = render_frames(
