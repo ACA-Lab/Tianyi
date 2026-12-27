@@ -65,6 +65,7 @@ JUDGE_451 = {
     "qwen_2511_color_grade_transfer",
     "qwen_2511_style_transfer",
     "qwen_edit_2511_lightning_4step",
+    "qwen_edit_2511_hyper_realistic_portrait",
     "qwen_edit_2511_multiple_angles",
     "qwen_edit_anything2real",
     "qwen_face_to_portrait",

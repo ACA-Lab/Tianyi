@@ -673,6 +673,7 @@
 - [Qwen Image Edit InStyle](qwen_edit_instyle/)
 - [Qwen Image Edit InSubject](qwen_edit_insubject/)
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
+- [Qwen Edit 2511 Hyper-Realistic Portrait](qwen_edit_2511_hyper_realistic_portrait/)
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
 - [Qwen Edit 2511 Anything2Real](qwen_edit_anything2real/)
 - [Qwen Image Edit 2511 Lightning 4-step BF16](qwen_edit_2511_lightning_4step/)
