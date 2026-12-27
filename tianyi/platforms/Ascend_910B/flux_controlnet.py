@@ -12,7 +12,8 @@ from tianyi.platforms.Ascend_910B.noise import normal_block
 
 
 def draw(shape, *, generator, device, dtype, counter):
-    values = normal_block(generator.initial_seed(), shape, counter, fused_angle=True)
+    seed = generator.initial_seed() if generator is not None else torch.initial_seed()
+    values = normal_block(seed, shape, counter, fused_angle=True)
     return torch.from_numpy(values).to(dtype).to(device)
 
 

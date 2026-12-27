@@ -1,0 +1,35 @@
+--- a/pipelines/pipeline_infu_flux.py
++++ b/pipelines/pipeline_infu_flux.py
+@@ -192,18 +192,22 @@
+         # Load face encoder
+         self.app_640 = FaceAnalysis(name='antelopev2',
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+-        self.app_640.prepare(ctx_id=0, det_size=(640, 640))
++                                root=insightface_root_path, providers=['CPUExecutionProvider'])
++        self.app_640.prepare(ctx_id=-1, det_size=(640, 640))
+
+         self.app_320 = FaceAnalysis(name='antelopev2',
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+-        self.app_320.prepare(ctx_id=0, det_size=(320, 320))
++                                root=insightface_root_path, providers=['CPUExecutionProvider'])
++        self.app_320.prepare(ctx_id=-1, det_size=(320, 320))
+
+         self.app_160 = FaceAnalysis(name='antelopev2',
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+-        self.app_160.prepare(ctx_id=0, det_size=(160, 160))
+-
+-        self.arcface_model = init_recognition_model(
+-            'arcface', device='npu', model_rootpath=arcface_model_root
+-        )
++                                root=insightface_root_path, providers=['CPUExecutionProvider'])
++        self.app_160.prepare(ctx_id=-1, det_size=(160, 160))
++
++        from pathlib import Path
++        from facexlib.recognition.arcface_arch import Backbone
++        # facexlib hardcodes CUDA before honoring device.
++        self.arcface_model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se")
++        weights = Path(arcface_model_root) / "recognition_arcface_ir_se50.pth"
++        self.arcface_model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True), strict=True)
++        self.arcface_model.eval().to("npu")
+
+     def load_loras(self, loras):

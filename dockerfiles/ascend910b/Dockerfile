@@ -981,3 +981,16 @@ RUN cd /opt/tianyi/nava \
         nava_src/models/nava/modules/model_mm.py nava_src/models/nava/modules/t5.py \
         nava_src/models/nava/modules/vae2_2.py nava_src/models/nava/utils/fm_solvers_unipc.py \
     && patch -l --fuzz=0 -p1 -i /tmp/nava.patch && rm /tmp/nava.patch
+
+ARG INFINITEYOU_REVISION=aaa6ea5f75ba2ff58b9025fa7df45e4a139ed717
+COPY infiniteyou-a100.patch ascend910b/infiniteyou.patch /tmp/
+RUN root=/opt/tianyi/infiniteyou && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/InfiniteYou/tar.gz/$INFINITEYOU_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/pipelines' '*/assets/examples/man.jpg' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou-a100.patch \
+    && sed -i 's/\bcuda\b/npu/g' "$root"/pipelines/pipeline_*.py \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.6.0 diffusers==0.31.0 huggingface-hub==0.28.1 facexlib==0.3.0 filterpy==1.4.5 \
+        peft==0.14.0 tokenizers==0.21.0 transformers==4.48.0 \
+    && rm /tmp/infiniteyou-a100.patch /tmp/infiniteyou.patch
