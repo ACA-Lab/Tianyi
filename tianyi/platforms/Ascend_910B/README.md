@@ -290,6 +290,7 @@
 - [Guohua Diffusion](guohua_diffusion/)
 - [Food Crit](food_crit/)
 - [Vox2](vox2/)
+- [Voxel-ish](voxel_ish/)
 
 ## SDXS
 
