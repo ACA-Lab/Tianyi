@@ -33,13 +33,13 @@ def main(name, loader=load_pipeline, *, image_list=True):
     )
 
 
-def main_pair(name, description, *, size=(512, 512)):
+def main_pair(name, description, *, size=(512, 512), edit_fn=None):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     with cpu_generator():
         run_cli(
             partial(load, loader=load_pipeline),
-            partial(edit_pair, size=size),
+            edit_fn or partial(edit_pair, size=size),
             config,
             description,
             image_count=2,
