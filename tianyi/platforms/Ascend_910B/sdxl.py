@@ -59,7 +59,13 @@ def load_scaled_lora(config, device):
 
 
 def main(
-    name, loader, *, exact_geglu=True, scheduler_module=None, latent_dtype=torch.float16
+    name,
+    loader,
+    *,
+    exact_geglu=True,
+    scheduler_module=None,
+    latent_dtype=torch.float16,
+    draws_per_step=2,
 ):
     use_fp32()
     torch.set_num_threads(4)
@@ -76,10 +82,9 @@ def main(
     def generate(pipe, prompt, *, seed, generator_device, **sampling):
         nonlocal worker
         scale = pipe.vae_scale_factor
-        if "height" not in sampling or "width" not in sampling:
-            side = pipe.default_sample_size * scale
-            sampling.setdefault("height", side)
-            sampling.setdefault("width", side)
+        for axis in ("height", "width"):
+            if sampling.get(axis) is None:
+                sampling[axis] = pipe.default_sample_size * scale
         shape = (1, 4, sampling["height"] // scale, sampling["width"] // scale)
         if generator_device == "cpu":
             if worker is None:
@@ -90,7 +95,9 @@ def main(
                 return cpu_noise(worker, None, shape, dtype).to(device)
         else:
             # KDPM2 can draw twice per step in addition to the initial latent.
-            draw = Philox(seed, 1 + 2 * sampling["num_inference_steps"]).draw
+            draw = Philox(
+                seed, 1 + draws_per_step * sampling["num_inference_steps"]
+            ).draw
             latents = draw(shape, device="npu:0", dtype=latent_dtype)
 
         scheduler = scheduler_module or import_module(type(pipe.scheduler).__module__)
