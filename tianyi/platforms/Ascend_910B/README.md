@@ -299,6 +299,7 @@
 - [SoftServe Anime](softserve_anime/)
 - [FLUX Synthetic Anime](flux_synthetic_anime/)
 - [Boreal FLUX Dev v2](boreal_flux_dev_v2/)
+- [FLUX Isometric Skeumorphic 3D](flux_isometric_skeumorphic/)
 
 ## FLUX.1 checkpoints
 
