@@ -2,6 +2,7 @@
 
 from types import MethodType
 
+import torch
 import torch.nn.functional as F
 
 
@@ -12,6 +13,28 @@ def flash_attention(q, k, v, k_lens=None, window_size=(-1, -1)):
         raise ValueError("Wan-Alpha expects full attention over the padded sequence")
     q, k, v = (t.transpose(1, 2).contiguous().bfloat16() for t in (q, k, v))
     return F.scaled_dot_product_attention(q, k, v).transpose(1, 2).contiguous()
+
+
+def single_attention(q, k, v, k_lens=None, window_size=(-1, -1)):
+    """Attend to the valid keys of a single Wan sample."""
+    if q.shape[0] != 1 or window_size != (-1, -1):
+        raise ValueError("Expected a single sample with full attention")
+    if k_lens is not None:
+        length = int(k_lens.item())
+        k, v = k[:, :length], v[:, :length]
+    dtype = v.dtype if v.dtype in (torch.float16, torch.bfloat16) else torch.bfloat16
+    query, key, value = (t.to(dtype).transpose(1, 2).contiguous() for t in (q, k, v))
+    output = F.scaled_dot_product_attention(query, key, value)
+    return output.transpose(1, 2).to(q.dtype)
+
+
+def rotate_pairs(x, freqs):
+    """Keep the complex frequency table on CPU and rotate real FP32 pairs on NPU."""
+    real, imag = x.unbind(-1)
+    cos, sin = torch.view_as_real(freqs).float().to(x.device).unbind(-1)
+    return torch.stack((real * cos - imag * sin, imag * cos + real * sin), -1).flatten(
+        2
+    )
 
 
 def project_patches(layer, x):

@@ -1875,3 +1875,20 @@ RUN root=/opt/tianyi/lgm && src="LGM-$LGM_REVISION" \
     && sed -i '/^def orbit_camera_jitter(/,$d' "$root/core/utils.py" \
     && ln -s /opt/tianyi/geoquery/python/plyfile.py "$root/" \
     && rm /tmp/lgm.tgz /tmp/lgm.patch
+
+COPY video-sources.env ascend910b/vace-preview.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/vace-preview && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/$WAN21_REVISION" -o /tmp/wan21.tgz \
+    && echo 'c3fd208c5b1169023ff024eeb56af6b75e6a4515ade74f871924eeee03e7ebd6  /tmp/wan21.tgz' | sha256sum -c - \
+    && tar xzf /tmp/wan21.tgz -C "$root" --strip-components=1 "Wan2.1-$WAN21_REVISION/wan" "Wan2.1-$WAN21_REVISION/LICENSE.txt" \
+    && mv "$root/LICENSE.txt" "$root/wan/LICENSE.txt" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" -o /tmp/vace.tgz \
+    && echo 'cd857e45e6a6c2cc3d2664e1e1931a5df6fcc986e62605a275324fcd1a1cb6a2  /tmp/vace.tgz' | sha256sum -c - \
+    && src="VACE-$VACE_PREVIEW_REVISION" \
+    && tar xzf /tmp/vace.tgz -C "$root" --strip-components=1 "$src/LICENSE.txt" \
+    && tar xzf /tmp/vace.tgz -C "$root" --strip-components=2 "$src/vace/models/__init__.py" "$src/vace/models/wan" "$src/vace/models/utils" \
+    && : > "$root/models/__init__.py" && : > "$root/wan/__init__.py" && : > "$root/wan/modules/__init__.py" \
+    && sed -i '/^class WanVaceMP/,$d' "$root/models/wan/wan_vace.py" \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/vace-preview.patch \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/wan21.tgz /tmp/vace.tgz /tmp/vace-preview.patch /tmp/video-sources.env

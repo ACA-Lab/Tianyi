@@ -872,6 +872,7 @@
 - [Kiwi-Edit 5B](kiwi_edit_5b/)
 - [LivePortrait](liveportrait/)
 - [Lumen](lumen/)
+- [VACE-Wan2.1-1.3B-Preview](vace_wan21_1_3b_preview/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
 - [Wan2.1-Fun-Reward-LoRAs](wan21_fun_reward_loras/)
 - [Wan2.1-Fun-V1.1-1.3B-Control-Camera](wan21_fun_v11_1_3b_control_camera/)

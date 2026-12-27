@@ -18,7 +18,7 @@ def native_frames(video):
         yield (pixels * 255).to(torch.uint8).permute(1, 2, 0).cpu().numpy()
 
 
-def main():
+def main(device=torch.device("cuda:0")):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     model = WanVace(
@@ -35,7 +35,7 @@ def main():
             [[str(row["image"])]],
             options["frame_num"],
             size,
-            torch.device("cuda:0"),
+            device,
         )
         result = model.generate(
             row["prompt"], video, mask, refs, size=size, seed=row["seed"], **options
