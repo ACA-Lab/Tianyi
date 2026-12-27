@@ -256,6 +256,7 @@
 - [Spider-Verse Diffusion](spider_verse_diffusion/)
 - [Anything F222 Elysium](anything_f222_elysium/)
 - [Illustration Diffusion](illustration_diffusion/)
+- [Superhero Diffusion](superhero_diffusion/)
 
 ## SDXS
 
