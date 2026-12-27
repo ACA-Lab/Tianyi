@@ -953,3 +953,10 @@ RUN . /opt/tianyi/model-sources.env && root=/opt/tianyi/kolors && mkdir -p "$roo
     && sed -i '/^@torch.jit.script$/d' "$root/kolors/models/modeling_chatglm.py" \
     && sed -i -e "s/\.to('cuda')/.to('npu:0')/g" -e 's/torch\.cuda\.empty_cache/torch.npu.empty_cache/g' \
         -e 's/cuda:{gpu_id}/npu:{gpu_id}/g' "$root/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID.py"
+
+ARG CONTENTV_REVISION=8ad3ca206e4c9f0a29885de87476ce190a6c746d
+RUN root=/opt/tianyi/contentv && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/ContentV/tar.gz/$CONTENTV_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+          "ContentV-$CONTENTV_REVISION/contentv_pipeline.py" "ContentV-$CONTENTV_REVISION/contentv_transformer.py" \
+          "ContentV-$CONTENTV_REVISION/LICENSE.txt" "ContentV-$CONTENTV_REVISION/Notice"
