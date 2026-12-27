@@ -1042,3 +1042,18 @@ RUN root=/opt/tianyi/mast3r \
     && cd "$root" \
     && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' dust3r/dust3r/inference.py dust3r/dust3r/model.py \
     && sed -i "s/startswith('cuda')/startswith(('cuda', 'npu'))/g" mast3r/fast_nn.py
+
+ARG SELF_FORCING_REVISION=33593df3e81fa3ec10239271dd2c100facac6de1
+COPY self-forcing-a100.patch ascend910b/self-forcing.patch /tmp/
+RUN root=/opt/tianyi/self-forcing \
+    && mkdir -p "$root" \
+    && source="Self-Forcing-$SELF_FORCING_REVISION" \
+    && curl -fsSL "https://codeload.github.com/guandeh17/Self-Forcing/tar.gz/$SELF_FORCING_REVISION" -o /tmp/self-forcing.tgz \
+    && echo "9c8ea88fccca61b6421035add7605cb3a96a939b384dad7d9a9e5ff32beeae26  /tmp/self-forcing.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/self-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing-a100.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing.patch \
+    && echo 'from .causal_inference import CausalInferencePipeline' > "$root/pipeline/__init__.py" \
+    && : > "$root/wan/__init__.py" \
+    && rm /tmp/self-forcing.tgz /tmp/self-forcing-a100.patch /tmp/self-forcing.patch

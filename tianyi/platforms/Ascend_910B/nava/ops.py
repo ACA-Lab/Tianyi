@@ -1,32 +1,16 @@
 """NAVA video and audio attention, noise and weight placement on Ascend 910B."""
 
-import math
-from functools import lru_cache
+from functools import lru_cache, partial
 
 import torch
 import torch.nn.functional as F
 from NAVA_FP8.fp8_linear import FP8Linear
 
-from tianyi.platforms.Ascend_910B.noise import draw_noise
+from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
 from tianyi.platforms.Ascend_910B.wan import project_umt5, split_umt5
 
-
-class LatentNoise:
-    def __init__(self, seed):
-        self.generator = torch.Generator().manual_seed(seed)
-        # UMT5-XXL initialization consumes 51,932 Philox words before the first video draw.
-        self.counter = 51932 // 4
-
-    def __call__(self, shape, *, device, dtype):
-        values = draw_noise(
-            shape,
-            generator=self.generator,
-            device=device,
-            dtype=dtype,
-            counter=self.counter,
-        )
-        self.counter += math.ceil(math.prod(shape) / (4 * 108 * 2048))
-        return values
+# UMT5-XXL initialization consumes 51,932 Philox words before the first video draw.
+LatentNoise = partial(PhiloxNoise, counter=51932 // 4)
 
 
 def expand_weights(model, expected):

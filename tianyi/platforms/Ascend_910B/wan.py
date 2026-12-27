@@ -42,3 +42,18 @@ def split_umt5(encoder, projection=project_umt5):
         attn = block.attn
         for layer in (attn.q, attn.k, attn.v, attn.o, block.ffn.fc2):
             layer.forward = MethodType(projection, layer)
+
+
+def write_video(filename, video_tensor, fps, video_codec="libx264", options=None):
+    """Encode uint8 RGB frames with the same PyAV settings as torchvision."""
+    import av
+
+    with av.open(str(filename), mode="w") as output:
+        stream = output.add_stream(video_codec, rate=int(fps))
+        stream.height, stream.width = video_tensor.shape[1:3]
+        stream.pix_fmt = "yuv420p"
+        stream.options = options or {}
+        for pixels in video_tensor.contiguous().numpy():
+            frame = av.VideoFrame.from_ndarray(pixels, format="rgb24")
+            output.mux(stream.encode(frame))
+        output.mux(stream.encode())

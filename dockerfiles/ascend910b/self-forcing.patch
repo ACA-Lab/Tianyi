@@ -1,0 +1,124 @@
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -4,5 +4,5 @@
+ from utils.wan_wrapper import WanDiffusionWrapper, WanTextEncoder, WanVAEWrapper
+
+-from demo_utils.memory import gpu, get_cuda_free_memory_gb, DynamicSwapInstaller, move_model_to_device_with_memory_preservation
++
+
+
+@@ -87,6 +87,5 @@
+
+         if low_memory:
+-            gpu_memory_preservation = get_cuda_free_memory_gb(gpu) + 5
+-            move_model_to_device_with_memory_preservation(self.text_encoder, target_device=gpu, preserved_memory_gb=gpu_memory_preservation)
++            raise ValueError("Self-Forcing on Ascend requires resident weights")
+
+         output = torch.zeros(
+@@ -206,5 +205,5 @@
+                     noisy_input = self.scheduler.add_noise(
+                         denoised_pred.flatten(0, 1),
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.randn_like(denoised_pred.flatten(0, 1)),
+                         next_timestep * torch.ones(
+                             [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -33,5 +33,5 @@
+     def device(self):
+         # Assume we are always on GPU
+-        return torch.cuda.current_device()
++        return torch.device("npu")
+
+     def forward(self, text_prompts: List[str]) -> dict:
+@@ -182,5 +182,5 @@
+         original_dtype = flow_pred.dtype
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.cpu().double(), [flow_pred, xt,
+                                                         self.scheduler.sigmas,
+                                                         self.scheduler.timesteps]
+@@ -188,8 +188,8 @@
+
+         timestep_id = torch.argmin(
+-            (timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
++            (timesteps.unsqueeze(0) - timestep.to(timesteps.device).unsqueeze(1)).abs(), dim=1)
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         x0_pred = xt - sigma_t * flow_pred
+-        return x0_pred.to(original_dtype)
++        return x0_pred.to(device=timestep.device, dtype=original_dtype)
+
+     @staticmethod
+@@ -211,5 +211,5 @@
+         )
+         timestep_id = torch.argmin(
+-            (timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
++            (timesteps.unsqueeze(0) - timestep.to(timesteps.device).unsqueeze(1)).abs(), dim=1)
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         flow_pred = (xt - x0_pred) / sigma_t
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -60,5 +60,5 @@
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'npu' and q.size(-1) <= 256
+
+     # A100 runtime fallback: the fixed Docker image has PyTorch SDPA but no
+@@ -77,5 +77,5 @@
+             if softmax_scale is not None:
+                 kwargs['scale'] = softmax_scale
+-            result = torch.nn.functional.scaled_dot_product_attention(qi, ki, vi, **kwargs)
++            result = torch.nn.functional.scaled_dot_product_attention(qi.contiguous(), ki.contiguous(), vi.contiguous(), **kwargs)
+             result = result.transpose(1, 2).to(q.dtype)
+             if qn < q.shape[1]:
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -38,6 +38,5 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
++        re, im = x[i, :seq_len].float().reshape(seq_len, n, -1, 2).unbind(-1)
+         freqs_i = torch.cat([
+             freqs[0][start_frame:start_frame + f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -48,5 +47,6 @@
+
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        cos, sin = torch.view_as_real(freqs_i).float().to(x.device).unbind(-1)
++        x_i = torch.stack((re * cos - im * sin, re * sin + im * cos), -1).flatten(2)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+
+@@ -752,6 +752,4 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+
+         if y is not None:
+@@ -877,6 +875,4 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+
+         # Construct blockwise causal attn mask
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -17,5 +17,5 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    position = position.cpu().double()
+
+     # calculation
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -476,5 +476,5 @@
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=torch.device("cpu"),
+         checkpoint_path=None,
+         tokenizer_path=None,
