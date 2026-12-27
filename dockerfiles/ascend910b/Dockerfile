@@ -881,3 +881,22 @@ RUN root=/opt/tianyi/magicquill && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/magicquill.patch \
     && rm /tmp/magicquill.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" webcolors==1.13
+
+ARG LEFFA_REVISION=05a259104b6927607776c7edb3e86b75406f20aa
+ARG LEFFA_DETECTRON2_REVISION=1e3e13bbf607b54f62205c4c33922521822fb298
+COPY ascend910b/leffa.patch /tmp/
+RUN root=/opt/tianyi/leffa && mkdir -p "$root" "$root/pose" \
+    && source="Leffa-$LEFFA_REVISION" \
+    && curl -fsSL "https://codeload.github.com/franciszzj/Leffa/tar.gz/$LEFFA_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/leffa" "$source/leffa_utils" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/leffa.patch \
+    && rm /tmp/leffa.patch \
+    && source="detectron2-$LEFFA_DETECTRON2_REVISION" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/detectron2/tar.gz/$LEFFA_DETECTRON2_REVISION" \
+        | tar xz -C "$root/pose" --strip-components=1 "$source/LICENSE" "$source/detectron2" \
+            "$source/projects/DensePose/densepose" "$source/projects/DeepLab/deeplab" \
+            "$source/projects/PointRend/point_rend" "$source/projects/Panoptic-DeepLab/panoptic_deeplab" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/pose" \
+        fvcore==0.1.5.post20221221 iopath==0.1.10 portalocker==2.10.1 cloudpickle==3.1.2 \
+        hydra-core==1.3.2 omegaconf==2.3.1 pycocotools==2.0.10 tabulate==0.9.0 \
+        termcolor==2.5.0 yacs==0.1.8 accelerate==0.23.0 peft==0.5.0

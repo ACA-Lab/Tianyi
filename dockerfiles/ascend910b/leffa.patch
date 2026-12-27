@@ -1,0 +1,42 @@
+--- a/leffa/inference.py
++++ b/leffa/inference.py
+@@ -19,3 +19,3 @@
+     ) -> None:
+-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
++        self.device = "npu:0"
+
+@@ -24,3 +24,3 @@
+
+-        self.pipe = LeffaPipeline(model=self.model)
++        self.pipe = LeffaPipeline(model=self.model, device=self.device)
+
+@@ -40,3 +40,3 @@
+         repaint = kwargs.get("repaint", False)
+-        generator = torch.Generator(self.pipe.device).manual_seed(seed)
++        generator = torch.Generator("cpu").manual_seed(seed)
+         images = self.pipe(
+--- a/leffa/model.py
++++ b/leffa/model.py
+@@ -124,3 +124,3 @@
+             self.load_state_dict(torch.load(
+-                pretrained_model, map_location="cpu"))
++                pretrained_model, map_location="cpu", mmap=True, weights_only=True))
+             logger.info(
+--- a/leffa/pipeline.py
++++ b/leffa/pipeline.py
+@@ -7,2 +7,3 @@
+ import tqdm
++from diffusers.models.autoencoders import vae
+ from PIL import Image, ImageFilter
+@@ -80,3 +81,3 @@
+         # 2. prepare noise
+-        noise = torch.randn_like(masked_image_latent)
++        noise = vae.randn_tensor(masked_image_latent.shape, device=self.vae.device, dtype=self.vae.dtype)
+         self.noise_scheduler.set_timesteps(
+--- a/leffa_utils/densepose_predictor.py
++++ b/leffa_utils/densepose_predictor.py
+@@ -21,3 +21,3 @@
+         cfg.MODEL.WEIGHTS = weights_path  # Use the path to the pre-trained model weights
+-        cfg.MODEL.DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
++        cfg.MODEL.DEVICE = "cpu"
+         cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.5  # Adjust as needed
