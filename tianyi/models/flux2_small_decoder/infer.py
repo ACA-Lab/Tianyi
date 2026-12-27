@@ -11,13 +11,13 @@ from PIL import Image
 from tianyi.models.sr_cli import main
 
 
-def load_model():
+def load_model(device="cuda"):
     source = json.loads(Path(__file__).with_name("config.json").read_text())[
         "autoencoder"
     ]
     return (
         AutoencoderKLFlux2.from_pretrained(**source, torch_dtype=torch.float32)
-        .to("cuda")
+        .to(device)
         .eval()
     )
 
@@ -26,7 +26,11 @@ def load_model():
 def reconstruct(model, image):
     rgb = np.asarray(image.convert("RGB"))
     pixels = (
-        torch.from_numpy(rgb.copy()).permute(2, 0, 1).unsqueeze(0).float().cuda()
+        torch.from_numpy(rgb.copy())
+        .permute(2, 0, 1)
+        .unsqueeze(0)
+        .float()
+        .to(model.device)
         / 127.5
         - 1
     )
