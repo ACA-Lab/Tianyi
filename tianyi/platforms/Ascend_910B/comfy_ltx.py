@@ -66,6 +66,10 @@ def video_nodes(work, config, *, native_noise=False):
     comfy.float._ck_stochastic_rounding_fp8 = rounded
 
     def resolve(name):
+        if name in {"LockedRestorationFixture", "ProfileOfficialGpuTiledDecode"}:
+            from tianyi.models.ltx23_deblur.comfy_nodes import deblur
+
+            return deblur.NODE_CLASS_MAPPINGS[name]
         if name in {"LTXICLoRALoaderModelOnly", "LTXAddVideoICLoRAGuide"}:
             from ltx_video import iclora
 
@@ -141,6 +145,8 @@ def resize_image(**inputs):
 def main(
     name,
     *,
+    requests=None,
+    prepare_input=None,
     load_workflow=None,
     resolve=download_weight,
     prepare_adapter=None,
@@ -156,7 +162,8 @@ def main(
     output_field="video",
     native_noise=False,
 ):
-    requests = image_requests(__doc__) if image_node else text_requests(__doc__)
+    if requests is None:
+        requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
     if load_workflow:
@@ -191,6 +198,8 @@ def main(
                     with Image.open(source) as image:
                         image.convert("RGB").save(path)
                 graph[image_node]["inputs"]["image"] = path.name
+            if prepare_input:
+                prepare_input(work / "input", graph, request)
             video = render_frames(
                 graph,
                 lookup,

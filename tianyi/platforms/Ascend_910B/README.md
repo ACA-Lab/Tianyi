@@ -849,3 +849,4 @@
 - [Ghibli Kontext LoRA](ghibli_kontext_lora/)
 - [LTX 2.3 Dev GGUF](ltx23_dev_gguf/)
 - [Pixel Art LoRA for FLUX.2 Klein 4B](klein_pixel_art/)
+- [LTX-2.3 Chinese Drama Canny](ltx23_chinese_drama_canny/)
