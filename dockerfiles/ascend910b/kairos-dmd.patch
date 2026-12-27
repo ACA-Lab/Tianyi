@@ -1,0 +1,44 @@
+--- a/kairos/modules/vaes/wan_video_vae.py
++++ b/kairos/modules/vaes/wan_video_vae.py
+@@ -48,9 +48,10 @@
+             cache_x = cache_x.to(x.device)
+             x = torch.cat([cache_x, x], dim=2)
+             padding[4] -= cache_x.shape[2]
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)
+
+
+ class RMS_norm(nn.Module):
+--- a/kairos/pipelines/kairos_embodied_pipeline.py
++++ b/kairos/pipelines/kairos_embodied_pipeline.py
+@@ -1020,3 +1020,3 @@
+     )
+-    assert torch.distributed.get_world_size() == 1
++    torch.distributed.all_reduce(t, op=torch.distributed.ReduceOp.MAX)
+     return bool(t.item())
+--- a/kairos/pipelines/kairos_embodied_pipeline_dmd.py
++++ b/kairos/pipelines/kairos_embodied_pipeline_dmd.py
+@@ -222,6 +222,9 @@
+             torch.manual_seed(seed)
+             torch.npu.manual_seed(seed)
+             torch.npu.manual_seed_all(seed)
++            from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
++
++            draws = PhiloxNoise(seed)
+
+         # Scheduler
+         # 1) 计算 latent 时间尺寸
+@@ -305,7 +308,7 @@
+                 sigma = self.scheduler.sigmas[progress_id].to(dtype=self.torch_dtype, device=self.device)
+                 x0 = inputs_shared["latents"] - velocity_pred * sigma
+                 next_timestep = self.scheduler.timesteps[progress_id+1].to(dtype=self.torch_dtype, device=self.device)
+-                noise = torch.randn_like(inputs_shared["latents"])
++                noise = draws.like(inputs_shared["latents"])
+                 inputs_shared["latents"] = self.scheduler.add_noise(x0, noise, next_timestep)
+
+                 if "first_frame_latents" in inputs_shared:

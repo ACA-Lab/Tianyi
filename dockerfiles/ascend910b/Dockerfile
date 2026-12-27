@@ -1089,3 +1089,9 @@ RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
         mmengine==0.10.7 addict==2.4.0 yapf==0.43.0 platformdirs==4.11.11 tomli==2.4.1 \
         termcolor==3.1.0 rich==14.3.3 markdown-it-py==4.0.0 mdurl==0.1.2 \
     && rm /tmp/kairos.tgz /tmp/native-inference.patch /tmp/kairos.patch
+
+COPY ascend910b/kairos-dmd.patch /tmp/
+RUN root=/opt/tianyi/kairos-dmd && mkdir -p "$root" \
+    && cp -a /opt/tianyi/kairos/kairos "$root/" \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/kairos-dmd.patch \
+    && rm /tmp/kairos-dmd.patch
