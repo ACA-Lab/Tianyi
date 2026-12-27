@@ -638,6 +638,7 @@
 
 - [Lora-Daddy LTX 2.3 Transition](ltx23_lora_daddy_transition/)
 - [LTX-2.3 Transition LoRA](ltx23_transition_lora/)
+- [Sulphur 2 Q4_K_M (aman5g)](sulphur_2_q4_k_m/)
 - [Sulphur 2 Q4_K_M (Abiray)](abiray_sulphur_2_q4_k_m/)
 - [LTX 2.3 Distilled Q6_K](ltx_distilled_gguf/)
 - [LTX-2.3 Distilled INT4](ltx23_mlx_q4_cuda/)
