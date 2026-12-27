@@ -11,7 +11,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = download_files(**config["base"])
     vae = Float32Decoder.from_pretrained(
         base, subfolder="vae", torch_dtype=torch.float16, local_files_only=True
@@ -32,7 +32,7 @@ def load_pipeline(config):
         adapter_name="hotaru_comic1",
     )
     pipe.set_adapters(["hotaru_comic1"], adapter_weights=[1.0])
-    pipe.to("cuda")
+    pipe.to(device)
     pipe.vae.float()
     return pipe
 

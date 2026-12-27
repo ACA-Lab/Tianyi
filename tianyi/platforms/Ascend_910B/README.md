@@ -65,6 +65,7 @@
 
 ## Stable Diffusion 1.x and 2.x
 
+- [JujoHotaru Comic 1 Eye LoRA](jujohotaru_comic_eye/)
 - [Pony Diffusion](pony_diffusion/)
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
