@@ -2479,3 +2479,22 @@ RUN root=/opt/tianyi/pixelsplat \
     && ln -s /opt/dino /opt/tianyi/vggsfm/deps/hydra /opt/tianyi/mvsplat/dacite /opt/tianyi/mvsplat/opt_einsum* "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         e3nn==0.5.1 jaxtyping==0.2.31 beartype==0.18.5
+
+# Use the workflow nodes without registering their web interfaces.
+COPY install-raena-comfy.sh ascend910b/city96.patch /tmp/
+RUN root=/opt/tianyi/raena-comfy \
+    && bash /tmp/install-raena-comfy.sh "$root" \
+    && sed -i '/SDPA_BACKEND_PRIORITY.insert(0, SDPBackend.CUDNN_ATTENTION)/d' "$root/comfy/ops.py" \
+    && cd "$root/custom_nodes/GGUF" \
+    && sed -i 's/\r$//' dequant.py \
+    && patch -p1 < /tmp/city96.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" gguf==0.17.1 \
+    && rm /tmp/install-raena-comfy.sh /tmp/city96.patch \
+    && cd "$root/custom_nodes" \
+    && rm rgthree/__init__.py \
+    && ln -s 42lux/nodes/latent_size_picker.py latent_size_picker.py \
+    && { printf 'import torch\nfrom math import atan, pi\n'; \
+         sed -n '/^def get_bong_tangent_sigmas(/,/^    return tan_sigmas[[:space:]]*$/p' RES4LYF/sigmas.py; } > bong_tangent.py \
+    && grep -q 'return tan_sigmas' bong_tangent.py \
+    && sed -i '/^from server import PromptServer/d; /PromptServer.instance/i\            from server import PromptServer' 42lux/nodes/latent_size_picker.py \
+    && sed -i '/^from .server.utils_info import get_model_info/d; /asyncio.run(get_model_info/i\      from .server.utils_info import get_model_info' rgthree/py/power_lora_loader.py
