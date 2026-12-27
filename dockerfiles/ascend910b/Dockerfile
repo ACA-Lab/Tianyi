@@ -2289,3 +2289,12 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/triposg && mkdir -p "$root" \
     && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" opencv-python-headless==4.12.0.88 \
     && rm /tmp/triposg.tgz /tmp/triposg-inference.patch /tmp/triposg.patch /tmp/model-sources.env
+
+COPY model-sources.env partcrafter-inference.patch ascend910b/partcrafter.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/partcrafter && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/wgsxm/PartCrafter/tar.gz/$PARTCRAFTER_REVISION" -o /tmp/partcrafter.tgz \
+    && echo 'd7d1cf92c8d642af134f225ab447ff63b3b4784f1516d0c133c41e7cd0e2ccb6  /tmp/partcrafter.tgz' | sha256sum -c - \
+    && tar xzf /tmp/partcrafter.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/partcrafter.patch \
+    && rm /tmp/partcrafter.tgz /tmp/partcrafter-inference.patch /tmp/partcrafter.patch /tmp/model-sources.env

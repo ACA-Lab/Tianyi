@@ -1,0 +1,29 @@
+--- a/src/utils/inference_utils.py
++++ b/src/utils/inference_utils.py
+@@ -123,5 +123,5 @@
+
+ def expand_edge_region_fast(edge_coords, grid_size, dtype):
+-    expanded_tensor = torch.zeros(grid_size, grid_size, grid_size, device='cuda', dtype=dtype, requires_grad=False)
++    expanded_tensor = torch.zeros(grid_size, grid_size, grid_size, device=edge_coords.device, dtype=dtype, requires_grad=False)
+     expanded_tensor[edge_coords[:, 0], edge_coords[:, 1], edge_coords[:, 2]] = 1
+     if grid_size < 512:
+@@ -173,4 +173,5 @@
+         bounds = [-bounds, -bounds, -bounds, bounds, bounds, bounds]
+
++    device = torch.device("cpu")
+     bbox_min = torch.tensor(bounds[0:3]).to(device)
+     bbox_max = torch.tensor(bounds[3:6]).to(device)
+@@ -187,5 +188,5 @@
+     if verbose:
+         print(f'step 1 query num: {xyz_samples.shape[0]}')
+-    grid_logits = geometric_func(xyz_samples.unsqueeze(0)).to(dtype).view(grid_size[0], grid_size[1], grid_size[2])
++    grid_logits = geometric_func(xyz_samples.unsqueeze(0)).to(device=device, dtype=dtype).view(grid_size[0], grid_size[1], grid_size[2])
+     # print(f'step 1 grid_logits shape: {grid_logits.shape}')
+     for i in range(hierarchical_octree_depth - dense_octree_depth):
+@@ -207,5 +208,5 @@
+         all_logits = None
+
+-        all_logits = geometric_func(expanded_coords_norm.unsqueeze(0)).to(dtype)
++        all_logits = geometric_func(expanded_coords_norm.unsqueeze(0)).to(device=device, dtype=dtype)
+         all_logits = torch.cat([expanded_coords_norm, all_logits[0]], dim=1)
+         # print("all logits shape = ", all_logits.shape)

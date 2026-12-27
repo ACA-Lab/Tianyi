@@ -377,6 +377,7 @@
 - [UltraShape](ultrashape/)
 - [MeshGPT-preview](meshgpt_preview/)
 - [Michelangelo](michelangelo/)
+- [PartCrafter](partcrafter/)
 - [TripoSG](triposg/)
 - [Reloc3r-512](reloc3r_512/)
 - [Fast3R ViT-Large 512](fast3r/)
