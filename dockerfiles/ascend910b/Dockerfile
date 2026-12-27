@@ -2204,3 +2204,13 @@ RUN root=/opt/tianyi/motioncrafter \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter-vae.patch \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter.patch \
     && rm /tmp/motioncrafter.tar.gz
+
+ARG GENFOCUS_REVISION=54752a13a1357d485fc524b77360183886045f76
+RUN set -eu; root=/opt/tianyi/genfocus; mkdir -p "$root/Genfocus/pipeline"; \
+    for file in Genfocus/pipeline/flux.py Inference_deblurNet.py LICENSE; do \
+        curl -fsSL --retry 5 "https://raw.githubusercontent.com/rayray9999/Genfocus/$GENFOCUS_REVISION/$file" -o "$root/$file"; \
+    done; \
+    cd "$root"; \
+    echo 'be1bf8c7ac831aa84679638172daa6f83ebc8437c627151d2060d98a427b2257  Genfocus/pipeline/flux.py' | sha256sum -c -; \
+    echo 'cc01e137d12c8ded88324f5ca1cc43104637ebf07bccccc1ae69bac7b4ce40d9  Inference_deblurNet.py' | sha256sum -c -; \
+    echo 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE' | sha256sum -c -

@@ -11,3 +11,11 @@ Generation receives the blurred photo, the fixed instruction “a sharp photo wi
 ```sh
 python3 -m evaluation.commons_deblur.evaluate_MUXIC500 --model genfocus_deblur
 ```
+
+## Ascend 910B
+
+Run [Genfocus deblurNet](../../tianyi/platforms/Ascend_910B/genfocus_deblur/) and the ImgEdit Judge on the same 50 pairs.
+
+```bash
+python3 -m evaluation.commons_deblur.evaluate_ascend910b --model genfocus_deblur
+```

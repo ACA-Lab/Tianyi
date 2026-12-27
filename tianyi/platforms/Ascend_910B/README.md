@@ -1056,6 +1056,7 @@
 ## Image restoration
 
 - [PMRF](pmrf/)
+- [Genfocus deblurNet](genfocus_deblur/)
 - [NVIDIA Fixer](fixer/)
 - [MAXIM SIDD](maxim_s3_sidd/)
 - [MAXIM GoPro](maxim_s3_gopro/)
