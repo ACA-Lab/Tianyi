@@ -9,9 +9,9 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, pipeline=Flux2Pipeline, offload=True):
     torch.set_num_threads(4)
-    pipe = Flux2Pipeline.from_pretrained(
+    pipe = pipeline.from_pretrained(
         download_files(**config["base"]),
         torch_dtype=torch.bfloat16,
         local_files_only=True,
@@ -23,7 +23,8 @@ def load_pipeline(config):
         adapter_name="indexed",
     )
     pipe.set_adapters(["indexed"], adapter_weights=[1.0])
-    pipe.enable_sequential_cpu_offload()
+    if offload:
+        pipe.enable_sequential_cpu_offload()
     return pipe
 
 
