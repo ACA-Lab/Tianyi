@@ -67,6 +67,7 @@
 
 ## Stable Diffusion 1.x and 2.x
 
+- [Small Stable Diffusion v0](small_stable_diffusion_v0/)
 - [JujoHotaru Comic 1 Eye LoRA](jujohotaru_comic_eye/)
 - [Pony Diffusion](pony_diffusion/)
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
