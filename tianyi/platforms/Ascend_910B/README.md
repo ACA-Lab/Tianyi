@@ -798,6 +798,10 @@
 - [SANA-1600M 1024px](sana_1600m_1024/)
 - [SANA-1600M 512px](sana_1600m_512/)
 
+## Painting generation
+
+- [ArtGAN](artgan/)
+
 ## Projected GAN
 
 - [Projected GAN Abstract Expressionism](projected_gan_abstract_expressionism/)

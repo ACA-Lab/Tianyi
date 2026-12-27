@@ -1,5 +1,6 @@
 """Score the archived ArtGAN protocol with PyTorch FID Inception pool3 features."""
 
+import argparse
 import hashlib
 import itertools
 import json
@@ -8,12 +9,11 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
 
-import numpy as np
 import torch
 from PIL import Image
-from torchvision.transforms.functional import to_tensor
 
 from evaluation.pytorch_fid_features import (
+    extract_features,
     frechet_distance,
     load_inception,
     polynomial_kid,
@@ -52,21 +52,15 @@ def generated_images():
             yield image.convert("RGB")
 
 
-@torch.inference_mode()
-def embed(model, images):
-    features = []
-    while batch := list(itertools.islice(images, 64)):
-        tensors = torch.stack([to_tensor(image) for image in batch]).cuda()
-        features.append(model(tensors)[0].flatten(1).cpu().numpy())
-    return np.concatenate(features)
-
-
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", default="cuda")
+    device = parser.parse_args().device
     torch.set_num_threads(4)
-    model = load_inception("cuda")
-    generated = embed(model, generated_images())
-    reference = embed(model, reference_images())
-    mean, std = polynomial_kid(generated, reference)
+    model = load_inception(device)
+    generated = extract_features(model, generated_images(), 64, device=device)
+    reference = extract_features(model, reference_images(), 64, device=device)
+    mean, std = polynomial_kid(generated, reference, device=device)
     metrics = {
         "kid_mean": mean,
         "kid_std": std,
