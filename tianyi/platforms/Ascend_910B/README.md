@@ -94,6 +94,7 @@
 
 ## Stable Diffusion 1.x and 2.x
 
+- [360 Diffusion LoRA](panorama_360_diffusion_lora/)
 - [Small Stable Diffusion v0](small_stable_diffusion_v0/)
 - [JujoHotaru Comic 1 Eye LoRA](jujohotaru_comic_eye/)
 - [Pony Diffusion](pony_diffusion/)

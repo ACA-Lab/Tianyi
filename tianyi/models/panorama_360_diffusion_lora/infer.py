@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     base = config["base"]
     checkpoint = hf_hub_download(**base, filename=config["checkpoint_file"])
     original_config = hf_hub_download(**base, filename=config["original_config_file"])
@@ -24,7 +24,7 @@ def load_pipeline(config):
         local_files_only=True,
         safety_checker=None,
         feature_extractor=None,
-    ).to("cuda:0")
+    ).to(device)
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipe.load_lora_weights(adapter.parent, weight_name=adapter.name)
     return pipe
