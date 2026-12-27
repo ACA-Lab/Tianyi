@@ -12,11 +12,10 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_edit_lora import EDIT_2511
 
 
-def load_pipeline(config):
-    pipe = QwenImageEditPlusPipeline.from_pretrained(
-        **EDIT_2511, torch_dtype=torch.bfloat16
-    )
-    pipe.enable_sequential_cpu_offload()
+def load_pipeline(config, *, pipeline=QwenImageEditPlusPipeline, offload=True):
+    pipe = pipeline.from_pretrained(**EDIT_2511, torch_dtype=torch.bfloat16)
+    if offload:
+        pipe.enable_sequential_cpu_offload()
     for name, adapter in (
         ("lightning", config["lightning"]),
         ("color", config["lora"]),
@@ -41,7 +40,7 @@ def read_image(path):
         return image.convert("RGB")
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda"):
     content, reference = map(read_image, request["image"])
     ratio = content.width / content.height
     width = math.sqrt(1024**2 * ratio)
@@ -51,7 +50,7 @@ def edit(pipe, request, sampling):
         request,
         {**sampling, **size},
         [content, reference],
-        generator_device="cuda",
+        generator_device=generator_device,
     )
 
 

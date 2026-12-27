@@ -629,6 +629,7 @@
 - [Qwen Edit 2511 Object Remover V2](qwen_edit_object_remover_v2/)
 - [Qwen Edit 2509 Multi-Angle Lighting](qwen_multi_angle_lighting/)
 - [Qwen Gaussian Splash](qwen_gaussian_splash/)
+- [QIE-2511 Color Grade Transfer](qwen_2511_color_grade_transfer/)
 - [Qwen-Image-Edit-2511 Style Transfer](qwen_2511_style_transfer/)
 - [FireRed Image Edit 1.0](firered_image_edit_1/)
 - [FireRed Image Edit 1.1](firered_image_edit_1_1/)

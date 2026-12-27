@@ -60,6 +60,7 @@ JUDGE_451 = {
     "qwen_image_edit_causal",
     "firered_image_edit_1_1",
     "firered_image_edit_1",
+    "qwen_2511_color_grade_transfer",
     "qwen_2511_style_transfer",
     "qwen_edit_2511_lightning_4step",
     "qwen_edit_2511_multiple_angles",
