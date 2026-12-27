@@ -463,6 +463,7 @@
 - [RealWebPhoto v4 DAT2 4×](realwebphoto_dat2_x4/)
 - [ClearRealityV1](clearreality_v1/)
 - [Keras ESPCN](keras_espcn/)
+- [Keras DDIM Flowers](keras_ddim_flowers/)
 - [AuraSR v2](aura_sr_v2/)
 - [UltraSharp](ultrasharp/)
 - [UltraSharpV2](ultrasharp_v2/)
