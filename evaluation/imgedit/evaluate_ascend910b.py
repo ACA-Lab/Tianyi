@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "magicquill",
     "vincie_3b",
     "qwen2vl_flux",
     "onereward",

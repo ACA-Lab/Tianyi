@@ -870,3 +870,14 @@ RUN . /tmp/model-sources.env \
     && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/deepgen.patch \
     && rm /tmp/model-sources.env /tmp/deepgen-image-edit.patch /tmp/deepgen.patch
+
+ARG MAGICQUILL_REVISION=8958300027238b259cfcabbc8aa38793d7c4ac47
+COPY ascend910b/magicquill.patch /tmp/
+RUN root=/opt/tianyi/magicquill && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/magic-quill/MagicQuill/tar.gz/$MAGICQUILL_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/MagicQuill' '*/LICENSE' \
+            --exclude='*/LLaVA' --exclude='*/llava_new.py' \
+    && ln -s /workspace/tianyi/models/magicquill/progress.py "$root/gradio.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magicquill.patch \
+    && rm /tmp/magicquill.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" webcolors==1.13

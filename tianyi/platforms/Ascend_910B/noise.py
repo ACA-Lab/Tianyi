@@ -97,3 +97,17 @@ def draw_noise(shape, *, generator, device, dtype):
         part = values[start : start + block]
         part[:] = normal_block(generator.initial_seed(), part.shape, counter)
     return torch.from_numpy(values.reshape(shape)).to(dtype).to(device)
+
+
+def sampler_noise(x, seed=None):
+    import torch
+
+    counter = 0
+
+    def draw(sigma, sigma_next):
+        nonlocal counter
+        values = normal_block(seed, x.shape, counter)
+        counter += 1
+        return torch.from_numpy(values).to(x)
+
+    return draw

@@ -1,0 +1,68 @@
+--- a/MagicQuill/comfy/model_management.py
++++ b/MagicQuill/comfy/model_management.py
+@@ -87,3 +87,3 @@
+         else:
+-            return torch.device(torch.cuda.current_device())
++            return torch.device("npu", torch.npu.current_device())
+
+@@ -107,5 +107,5 @@
+         else:
+-            stats = torch.cuda.memory_stats(dev)
++            stats = torch.npu.memory_stats(dev)
+             mem_reserved = stats['reserved_bytes.all.current']
+-            _, mem_total_cuda = torch.cuda.mem_get_info(dev)
++            _, mem_total_cuda = torch.npu.mem_get_info(dev)
+             mem_total_torch = mem_reserved
+@@ -188,2 +188,7 @@
+
++if get_torch_device().type == 'npu':
++    VAE_DTYPES = [torch.bfloat16, torch.float32]
++    ENABLE_PYTORCH_ATTENTION = True
++    XFORMERS_IS_AVAILABLE = False
++
+ if args.cpu_vae:
+@@ -283,2 +288,7 @@
+         patch_model_to = self.device
++        # The 910B cannot cast E4M3 weights to FP16 on device.
++        if patch_model_to.type == "npu":
++            for param in self.model.model.parameters():
++                if param.dtype == torch.float8_e4m3fn:
++                    param.data = param.detach().cpu().half().to(param.device)
+
+@@ -508,2 +518,4 @@
+ def unet_inital_load_device(parameters, dtype):
++    if dtype == torch.float8_e4m3fn and get_torch_device().type == "npu":
++        return torch.device('cpu')
+     torch_dev = get_torch_device()
+@@ -774,6 +786,6 @@
+         else:
+-            stats = torch.cuda.memory_stats(dev)
++            stats = torch.npu.memory_stats(dev)
+             mem_active = stats['active_bytes.all.current']
+             mem_reserved = stats['reserved_bytes.all.current']
+-            mem_free_cuda, _ = torch.cuda.mem_get_info(dev)
++            mem_free_cuda, _ = torch.npu.mem_get_info(dev)
+             mem_free_torch = mem_reserved - mem_active
+@@ -841,2 +853,4 @@
+
++    if get_torch_device().type == "npu":
++        return True
+     props = torch.cuda.get_device_properties("cuda")
+@@ -897,2 +911,4 @@
+
++    if get_torch_device().type == "npu":
++        return True
+     props = torch.cuda.get_device_properties(device)
+@@ -916,2 +932,4 @@
+         torch.xpu.empty_cache()
++    elif torch.npu.is_available():
++        torch.npu.empty_cache()
+     elif torch.cuda.is_available():
+--- a/MagicQuill/comfy/k_diffusion/sampling.py
++++ b/MagicQuill/comfy/k_diffusion/sampling.py
+@@ -155,2 +155,5 @@
+     extra_args = {} if extra_args is None else extra_args
++    if noise_sampler is None and x.device.type == 'npu':
++        from tianyi.platforms.Ascend_910B.noise import sampler_noise
++        noise_sampler = sampler_noise(x, extra_args["seed"])
+     noise_sampler = default_noise_sampler(x) if noise_sampler is None else noise_sampler
