@@ -13,6 +13,7 @@ def load_pipeline(
     face_root,
     providers=("CUDAExecutionProvider", "CPUExecutionProvider"),
     face_context=0,
+    device="cuda:0",
 ):
     import torch
     from diffusers import AutoencoderKL, DDIMScheduler, StableDiffusionPipeline
@@ -52,7 +53,7 @@ def load_pipeline(
     adapter = IPAdapterFaceID(
         pipeline,
         hf_hub_download(**config["adapter"]),
-        device="cuda:0",
+        device=device,
         torch_dtype=torch.float16,
     )
     return adapter, detector

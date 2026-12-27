@@ -71,6 +71,7 @@
 - [Pony Diffusion](pony_diffusion/)
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
+- [IP-Adapter FaceID](ip_adapter_faceid/)
 - [Modern Disney Diffusion](mo_di_diffusion/)
 - [Redshift Diffusion](redshift_diffusion/)
 - [Classic Animation Diffusion](classic_anim_diffusion/)

@@ -728,3 +728,11 @@ RUN cd /opt/comfy/gguf_nodes \
     && sed -i 's/\r$//' dequant.py \
     && patch -p1 < /tmp/gguf-shifts.patch \
     && rm /tmp/gguf-shifts.patch
+
+# Detection and recognition use ONNX. Skip the optional 3D mesh extension.
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/insightface easydict==1.13 prettytable==3.10.2 onnx==1.17.0 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://files.pythonhosted.org/packages/source/i/insightface/insightface-0.7.3.tar.gz', '/tmp/insightface.tgz')" \
+    && echo 'f191f719612ebb37018f41936814500544cd0f86e6fcd676c023f354c668ddf7  /tmp/insightface.tgz' | sha256sum -c - \
+    && tar xzf /tmp/insightface.tgz -C /opt/insightface --strip-components=1 insightface-0.7.3/insightface \
+    && sed -i '/mask_renderer/d' /opt/insightface/insightface/app/__init__.py \
+    && rm /tmp/insightface.tgz
