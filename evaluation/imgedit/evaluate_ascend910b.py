@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "diffree",
     "instantir",
     "lbm_relighting",
     "kolors_inpainting",

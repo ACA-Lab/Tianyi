@@ -1626,3 +1626,19 @@ RUN root=/opt/tianyi/voxtell \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/voxtell.patch \
     && ln -s /opt/tianyi/wavedit/deps/nibabel "$root/" \
     && rm /tmp/voxtell.patch
+
+COPY model-sources.env diffree-own-clip.patch ascend910b/diffree.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffree && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenGVLab/Diffree/tar.gz/$DIFFREE_REVISION" -o /tmp/diffree.tgz \
+    && tar -xzf /tmp/diffree.tgz -C "$root" --strip-components=1 \
+        "Diffree-$DIFFREE_REVISION/app.py" "Diffree-$DIFFREE_REVISION/LICENSE" \
+        "Diffree-$DIFFREE_REVISION/config/generate.yaml" "Diffree-$DIFFREE_REVISION/stable_diffusion/ldm" "Diffree-$DIFFREE_REVISION/stable_diffusion/LICENSE" \
+    && sed '/^parser = ArgumentParser()/,$d; /import gradio as gr/d; /sys.path.append/d' "$root/app.py" > "$root/diffree_sampler.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffree-own-clip.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/diffree.patch \
+    && sed -i '/^import clip$/d' "$root/stable_diffusion/ldm/modules/encoders/modules.py" \
+    && sed -i '/^from taming.modules.vqvae/d' "$root/stable_diffusion/ldm/models/autoencoder.py" \
+    && sed -i 's/pytorch_lightning.utilities.distributed/pytorch_lightning.utilities.rank_zero/g' "$root"/stable_diffusion/ldm/models/diffusion/ddpm*.py \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" torchmetrics==1.9.0 \
+    && rm /tmp/diffree.tgz /tmp/diffree*.patch /tmp/model-sources.env

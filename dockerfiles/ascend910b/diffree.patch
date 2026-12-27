@@ -1,0 +1,13 @@
+--- a/diffree_sampler.py
++++ b/diffree_sampler.py
+@@ -84 +84 @@
+-        eps_0, eps_1 = self.get_eps(input_0 * c_in, self.sigma_to_t(sigma).cuda(), **kwargs)
++        eps_0, eps_1 = self.get_eps(input_0 * c_in, self.sigma_to_t(sigma).to(input_0.device), **kwargs)
+--- a/stable_diffusion/ldm/modules/encoders/modules.py
++++ b/stable_diffusion/ldm/modules/encoders/modules.py
+@@ -143 +143,4 @@
+-        self.transformer = CLIPTextModel(CLIPTextConfig.from_pretrained(version, local_files_only=True))
++        config = CLIPTextConfig.from_pretrained(version, local_files_only=True)
++        config._attn_implementation = "eager"
++        self.transformer = CLIPTextModel(config)
++        self.transformer.text_model.embeddings._non_persistent_buffers_set.discard("position_ids")
