@@ -474,6 +474,7 @@
 
 ## DDPM
 
+- [Latent 32 GA-8](latent_32_ga8/)
 - [Few-shot Anime Face DDPM](fewshot_anime_face_ddpm/)
 - [DDPM Anime Faces 64](ddpm_anime_faces_64/)
 - [DDPM MNIST](ddpm_mnist/)

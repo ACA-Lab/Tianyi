@@ -1554,3 +1554,12 @@ RUN root=/opt/tianyi/wavedit && source="WaveDiT-$WAVEDIT_REVISION" \
     && curl -fsSL --retry 3 "$medicalnet/models/resnet.py" -o "$root/medicalnet/resnet.py" \
     && curl -fsSL --retry 3 "$synthstrip/mri_synthstrip/mri_synthstrip" -o "$root/synthstrip/mri_synthstrip.py" \
     && curl -fsSL --retry 3 "$synthstrip/LICENSE.txt" -o "$root/synthstrip/LICENSE.txt"
+
+ARG IMDB2_CONVERTER_REVISION=8c994deaf526ee9109d93850824166dee6a86286
+RUN root=/opt/tianyi/imdb2 \
+    && mkdir -p "$root" \
+    && release="https://raw.githubusercontent.com/krithikarangarajan-coe/imdb_ibia/$IMDB2_CONVERTER_REVISION" \
+    && curl -fsSL --retry 3 "$release/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL --retry 3 "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0

@@ -28,6 +28,10 @@ def generate(unet, scheduler, vae, seed):
         latent = scheduler.step(
             predicted_noise, step, latent, generator=generator
         ).prev_sample
+    return decode(vae, latent)
+
+
+def decode(vae, latent):
     decoded = vae.decode(latent / vae.config.scaling_factor).sample
     first_channel = decoded[0, 0].cpu().numpy()
     low, high = float(first_channel.min()), float(first_channel.max())
@@ -37,20 +41,32 @@ def generate(unet, scheduler, vae, seed):
     return Image.fromarray(pixels)
 
 
-def main():
+def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
+    return parser.parse_args()
+
+
+def load_models(device):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = snapshot_download(**config["checkpoint"])
     vae_files = download_files(**config["vae"]) / "vae"
     torch.set_num_threads(8)
-    unet = UNet2DModel.from_pretrained(source, local_files_only=True).cuda().eval()
+    unet = UNet2DModel.from_pretrained(source, local_files_only=True).to(device).eval()
     scheduler = DDPMScheduler.from_pretrained(source, local_files_only=True)
-    vae = AutoencoderKL.from_pretrained(vae_files, local_files_only=True).cuda().eval()
+    vae = (
+        AutoencoderKL.from_pretrained(vae_files, local_files_only=True)
+        .to(device)
+        .eval()
+    )
+    return unet, scheduler, vae
 
+
+def main():
+    args = parse_args()
+    unet, scheduler, vae = load_models("cuda")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for position in range(args.count):
         preview = generate(unet, scheduler, vae, args.seed + position)

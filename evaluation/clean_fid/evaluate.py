@@ -62,6 +62,8 @@ def main(*, ascend=False):
     if ascend:
         if protocol == "wikiart_style":
             env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/fid"
+        elif profile == "a100-cu124-imdb2-score":
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/tianyi/imdb2/deps"
         elif profile == "a100-cu124-parquet19":
             env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/parquet19"
         command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
