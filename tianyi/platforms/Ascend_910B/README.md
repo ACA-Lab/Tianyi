@@ -968,6 +968,7 @@
 - [Wan2.1 T2V 1.3B Q4_0](wan21_t2v_1_3b_q4_0/)
 - [Calcuis Wan2.1 T2V 14B Q4_K_M](calcuis_wan21_t2v_q4_k_m/)
 - [Wan2.1 T2V 14B Q3_K_M](wan21_t2v_14b_q3_k_m/)
+- [Wan2.1 T2V FusionX Q6_K](wan21_t2v_fusionx_q6_k/)
 - [Wan2.1 VACE 14B Q6_K](wan21_vace_q6_k/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
