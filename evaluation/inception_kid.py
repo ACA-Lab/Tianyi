@@ -6,11 +6,11 @@ from PIL import Image
 from torchvision.models import Inception_V3_Weights, inception_v3
 
 
-def load_model():
+def load_model(device="cuda"):
     model = inception_v3(weights=Inception_V3_Weights.IMAGENET1K_V1)
     model.transform_input = False
     model.fc = torch.nn.Identity()
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 @torch.inference_mode()

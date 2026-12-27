@@ -48,12 +48,12 @@ def features(model, paths):
     )
 
 
-def score(video, references, frame_count):
+def score(video, references, frame_count, *, device="cuda", ffmpeg="ffmpeg"):
     with TemporaryDirectory(dir=video.parent) as temporary:
         directory = Path(temporary)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-i",
@@ -69,7 +69,7 @@ def score(video, references, frame_count):
             raise ValueError(
                 f"Expected {frame_count} decoded frames, found {len(frames)}"
             )
-        model = load_model()
+        model = load_model(device)
         return kid(features(model, references), features(model, frames))
 
 
@@ -77,7 +77,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/nvcomposer"))
     parser.add_argument("--score-only", action="store_true")
+    parser.add_argument("--platform", choices=("a100", "ascend910b"), default="a100")
     args = parser.parse_args()
+    inference = "tianyi.models.nvcomposer.infer"
+    device, ffmpeg = "cuda", "ffmpeg"
+    if args.platform == "ascend910b":
+        from imageio_ffmpeg import get_ffmpeg_exe
+
+        inference = "tianyi.platforms.Ascend_910B.nvcomposer.infer"
+        device, ffmpeg = "cpu", get_ffmpeg_exe()
     protocol = json.loads(Path(__file__).with_name("protocol.json").read_text())
     directory = args.output_dir
     inputs = directory / "inputs"
@@ -89,7 +97,7 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.nvcomposer.infer",
+                inference,
                 "--images",
                 *(inputs / f"{index}.jpg" for index in protocol["context_indices"]),
                 "--output",
@@ -108,7 +116,9 @@ def main():
             check=True,
         )
     references = [inputs / f"{index}.jpg" for index in protocol["reference_indices"]]
-    value = score(video, references, protocol["generated_frames"])
+    value = score(
+        video, references, protocol["generated_frames"], device=device, ffmpeg=ffmpeg
+    )
     metrics = {
         "metric": "Single-scene unpaired polynomial KID",
         "value": value,

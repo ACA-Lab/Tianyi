@@ -1124,6 +1124,7 @@
 
 ## Image and video models
 
+- [NVComposer](nvcomposer/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 - [HimawariMix v8](himawari_mix_v8/)
 - [Elden Ring Diffusion](elden_ring_diffusion/)

@@ -1,0 +1,96 @@
+--- a/core/common.py
++++ b/core/common.py
+@@ -170,6 +170,13 @@
+ def sdpa_flat_heads(query, key, value, bias=None):
+     # The upstream attention uses [batch * heads, length, channels].
+-    mask = None if bias is None else bias.unsqueeze(1)
+-    return torch.nn.functional.scaled_dot_product_attention(
+-        query.unsqueeze(1), key.unsqueeze(1), value.unsqueeze(1), attn_mask=mask
+-    ).squeeze(1)
++    # Cap the attention matrix at 2**28 elements without splitting the keys.
++    step = max(1, (1 << 28) // (query.size(0) * key.size(1)))
++    chunks = []
++    for start in range(0, query.size(1), step):
++        rows = slice(start, start + step)
++        mask = None if bias is None else bias[:, rows, :].unsqueeze(1)
++        output = torch.nn.functional.scaled_dot_product_attention(
++            query[:, rows].unsqueeze(1), key.unsqueeze(1), value.unsqueeze(1), attn_mask=mask
++        )
++        chunks.append(output.squeeze(1))
++    return chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=1)
+--- a/core/models/autoencoder.py
++++ b/core/models/autoencoder.py
+@@ -12,5 +12,4 @@
+ from pytorch_lightning.utilities import rank_zero_only
+
+-from taming.modules.vqvae.quantize import VectorQuantizer as VectorQuantizer
+
+ from core.modules.networks.ae_modules import Encoder, Decoder
+--- a/core/models/samplers/ddim.py
++++ b/core/models/samplers/ddim.py
+@@ -6,5 +6,5 @@
+ from tqdm import tqdm
+
+-from core.common import noise_like
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+ from core.models.utils_diffusion import (
+     make_ddim_sampling_parameters,
+@@ -18,4 +18,5 @@
+         super().__init__()
+         self.model = model
++        self.noise = PhiloxNoise(torch.initial_seed(), fused_angle=True)
+         self.ddpm_num_time_steps = model.num_time_steps
+         self.schedule = schedule
+@@ -24,6 +25,6 @@
+     def register_buffer(self, name, attr):
+         if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            if attr.device != self.model.betas.device:
++                attr = attr.to(self.model.betas.device)
+         setattr(self, name, attr)
+
+@@ -222,5 +223,5 @@
+         b = shape[0]
+         if x_T is None:
+-            img = torch.randn(shape, device=device, dtype=self.model.dtype)
++            img = self.noise(shape, device=device, dtype=self.model.dtype)
+             if self.model.bd_noise:
+                 noise_decor = self.model.bd(img)
+@@ -524,5 +525,8 @@
+         dir_xt = (1.0 - a_prev - sigma_t**2).sqrt() * e_t
+
+-        noise = noise_like(x.shape, device, repeat_noise)
++        shape = (1, *x.shape[1:]) if repeat_noise else x.shape
++        noise = self.noise(shape, device=device, dtype=torch.float32)
++        if repeat_noise:
++            noise = noise.expand_as(x)
+         if self.model.bd_noise:
+             noise_decor = self.model.bd(noise)
+--- a/core/modules/encoders/condition.py
++++ b/core/modules/encoders/condition.py
+@@ -378,5 +378,5 @@
+         arch="ViT-H-14",
+         version=None,
+-        device="cuda",
++        device="npu",
+         freeze=True,
+         layer="pooled",
+@@ -489,5 +489,5 @@
+         clip_version="openai/clip-vit-large-patch14",
+         t5_version="google/t5-v1_1-xl",
+-        device="cuda",
++        device="npu",
+         clip_max_length=77,
+         t5_max_length=77,
+--- a/nvcomposer_views.py
++++ b/nvcomposer_views.py
+@@ -194,5 +194,7 @@
+     grid = (grid * 255).to(torch.uint8).permute(0, 2, 3, 1)
+     # print(f'Save video to {savepath}')
+-    torchvision.io.write_video(
++    from tianyi.platforms.Ascend_910B.wan import write_video
++
++    write_video(
+         savepath, grid, fps=fps, video_codec="h264", options={"crf": "10"}
+     )

@@ -9,18 +9,23 @@ from huggingface_hub import hf_hub_download
 from PIL import Image
 
 
-def load_model(config):
-    from main.evaluation.funcs import load_model_checkpoint
+def build_model():
     from omegaconf import OmegaConf
     from utils.utils import instantiate_from_config
 
     torch.set_float32_matmul_precision("medium")
-    checkpoint = hf_hub_download(**config["checkpoint"])
     model_config = OmegaConf.load(
         "/opt/tianyi/nvcomposer/configs/dual_stream/nvcomposer.yaml"
     ).model
     model_config.params.train_with_multi_view_feature_alignment = False
-    model = instantiate_from_config(model_config).cuda().half()
+    return instantiate_from_config(model_config)
+
+
+def load_model(config):
+    from main.evaluation.funcs import load_model_checkpoint
+
+    checkpoint = hf_hub_download(**config["checkpoint"])
+    model = build_model().cuda().half()
     return load_model_checkpoint(model, checkpoint).eval()
 
 
@@ -33,7 +38,7 @@ def generate(model, images, *, height, width, seed, steps, angle_x, angle_y, rad
     num_views = model.temporal_length
     target_views = num_views - len(images)
     torch.manual_seed(seed)
-    with torch.autocast("cuda", dtype=torch.float16):
+    with torch.autocast(model.device.type, dtype=torch.float16):
         data = compose_data_item(
             num_views=num_views,
             cond_pil_image_list=images,
@@ -70,7 +75,7 @@ def generate(model, images, *, height, width, seed, steps, angle_x, angle_y, rad
     return ((frames + 1) / 2).clamp(0, 1).cpu()
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs=2, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -88,7 +93,7 @@ def main():
         with Image.open(path) as image:
             images.append(image.convert("RGB"))
     frames = generate(
-        load_model(config),
+        loader(config),
         images,
         height=config["height"],
         width=config["width"],

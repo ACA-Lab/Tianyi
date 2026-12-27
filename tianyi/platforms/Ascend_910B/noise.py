@@ -116,7 +116,7 @@ def klein_latents(seed, *, width=1024, height=1024):
     return torch.from_numpy(normal_block(seed, shape, 0)).bfloat16()
 
 
-def draw_noise(shape, *, generator, device, dtype, counter=0):
+def draw_noise(shape, *, generator, device, dtype, counter=0, fused_angle=False):
     """Draw a latent from a Philox block offset, up to four values per A100 thread."""
     import torch
 
@@ -125,18 +125,21 @@ def draw_noise(shape, *, generator, device, dtype, counter=0):
     values = np.empty(size, dtype=np.float32)
     for index, start in enumerate(range(0, size, block), start=counter):
         part = values[start : start + block]
-        part[:] = normal_block(generator.initial_seed(), part.shape, index)
+        part[:] = normal_block(
+            generator.initial_seed(), part.shape, index, fused_angle=fused_angle
+        )
     return torch.from_numpy(values.reshape(shape)).to(dtype).to(device)
 
 
 class PhiloxNoise:
     """Advance the A100 Philox offset across successive denoising steps."""
 
-    def __init__(self, seed, *, counter=0):
+    def __init__(self, seed, *, counter=0, fused_angle=False):
         import torch
 
         self.generator = torch.Generator().manual_seed(seed)
         self.counter = counter
+        self.fused_angle = fused_angle
 
     def __call__(self, shape, *, device, dtype):
         values = draw_noise(
@@ -145,6 +148,7 @@ class PhiloxNoise:
             device=device,
             dtype=dtype,
             counter=self.counter,
+            fused_angle=self.fused_angle,
         )
         self.counter += math.ceil(math.prod(shape) / (4 * 108 * 2048))
         return values

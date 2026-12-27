@@ -2227,3 +2227,23 @@ RUN root=/opt/tianyi/longlive-rag \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag-inference.patch \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag.patch \
     && rm /tmp/longlive-rag.tgz /tmp/longlive-rag-inference.patch /tmp/longlive-rag.patch
+
+ARG NVCOMPOSER_REVISION=41a43ffb1c39585014ea7b0e46749862d2d9a43a
+COPY nvcomposer-sdpa.patch ascend910b/nvcomposer.patch /tmp/
+RUN root=/opt/tianyi/nvcomposer \
+    && source="NVComposer-$NVCOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/NVComposer/tar.gz/$NVCOMPOSER_REVISION" -o /tmp/nvcomposer.tgz \
+    && echo 'a355c736ef72914e4419d925843ed19946869db39f5860bc6a8ab35ea5351e69  /tmp/nvcomposer.tgz' | sha256sum -c - \
+    && tar xzf /tmp/nvcomposer.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/app.py" "$source/configs/dual_stream/nvcomposer.yaml" \
+        "$source/core" "$source/main/evaluation" "$source/utils" \
+    && sed -n -e '/^import PIL.Image/,/^from core.models.samplers.ddim /p' \
+        -e '/^def compose_data_item(/,/^def parse_to_np_array(/{ /^def parse_to_np_array(/d; p; }' \
+        "$root/app.py" > "$root/nvcomposer_views.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer-sdpa.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer.patch \
+    && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth \
+        /opt/tianyi/ultrashape/pytorch_lightning* /opt/tianyi/ultrashape/lightning_fabric \
+        /opt/tianyi/ultrashape/lightning_utilities* /opt/tianyi/diffree/torchmetrics* "$root/" \
+    && rm "$root/app.py" /tmp/nvcomposer.tgz /tmp/nvcomposer*.patch
