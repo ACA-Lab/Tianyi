@@ -1801,3 +1801,13 @@ RUN root=/opt/tianyi/flashdreams \
         loguru==0.7.3 nvidia-ml-py==13.615.71 triton==3.8.0 tyro==1.0.17 docstring-parser==0.18.0 typeguard==4.7.0 \
     && ln -s /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio "$root/" \
     && rm /tmp/flashdreams.tgz /tmp/omnidreams-text-encoder.patch /tmp/omnidreams.patch
+
+ARG FIXER_REVISION=b39dfcaf4eeec90dc943b057ff368c16252c6c6e
+COPY fixer_runtime/fixer_ops.py /opt/tianyi/fixer/
+COPY ascend910b/fixer.patch /tmp/
+RUN root=/opt/tianyi/fixer \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nv-tlabs/Fixer/tar.gz/$FIXER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE.txt' '*/THIRD_PARTY_LICENSE.txt' \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" cosmos-predict2==1.0.9 \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/fixer.patch \
+    && rm /tmp/fixer.patch

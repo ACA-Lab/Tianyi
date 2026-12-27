@@ -1,0 +1,224 @@
+--- a/cosmos_predict2/models/text2image_dit.py
++++ b/cosmos_predict2/models/text2image_dit.py
+@@ -23,5 +23,4 @@
+ import numpy as np
+ import torch
+-import transformer_engine as te
+ from einops import rearrange, repeat
+ from einops.layers.torch import Rearrange
+@@ -33,15 +32,15 @@
+ from torch.utils.checkpoint import CheckpointPolicy, create_selective_checkpoint_contexts
+ from torchvision import transforms
+-from transformer_engine.pytorch.attention import DotProductAttention, apply_rotary_pos_emb
+-
+-from cosmos_predict2.conditioner import DataType
+-from cosmos_predict2.module.a2a_cp import MinimalA2AAttnOp, NattenA2AAttnOp
+-from cosmos_predict2.module.neighborhood_attn import NeighborhoodAttention
++from fixer_ops import RMSNorm as FusedRMSNorm, rotary_bshd
++
+ from cosmos_predict2.networks.model_weights_stats import WeightTrainingStat
+ from cosmos_predict2.networks.selective_activation_checkpoint import SACConfig as _SACConfig
+-from cosmos_predict2.utils.context_parallel import split_inputs_cp
+-from imaginaire.constants import TEXT_ENCODER_CLASS, TextEncoderClass
+-from imaginaire.utils import log
+-from imaginaire.utils.graph import create_cuda_graph
++import logging as log
++
++
++class DataType(str, Enum):
++    IMAGE = "image"
++    VIDEO = "video"
++    MIX = "mix"
+
+
+@@ -288,8 +287,8 @@
+
+         self.q_proj = nn.Linear(query_dim, inner_dim, bias=False)
+-        self.q_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.q_norm = FusedRMSNorm(self.head_dim, eps=1e-6)
+
+         self.k_proj = nn.Linear(context_dim, inner_dim, bias=False)
+-        self.k_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_norm = FusedRMSNorm(self.head_dim, eps=1e-6)
+
+         self.v_proj = nn.Linear(context_dim, inner_dim, bias=False)
+@@ -299,21 +298,5 @@
+         self.output_dropout = nn.Dropout(dropout) if dropout > 1e-4 else nn.Identity()
+
+-        if self.backend == "transformer_engine":
+-            self.attn_op = DotProductAttention(
+-                self.n_heads,
+-                self.head_dim,
+-                num_gqa_groups=self.n_heads,
+-                attention_dropout=0,
+-                qkv_format=qkv_format,
+-                attn_mask_type="no_mask",
+-            )
+-        elif self.backend == "minimal_a2a":
+-            self.attn_op = MinimalA2AAttnOp()
+-        elif self.backend == "natten":
+-            if natten_params is None:
+-                raise ValueError("You must specify `natten_params` when using the NATTEN backend, got None.")
+-            self.attn_op = NattenA2AAttnOp(natten_parameters=natten_params)
+-
+-        elif self.backend == "torch":
++        if self.backend in ("transformer_engine", "torch"):
+             self.attn_op = torch_attention_op
+         else:
+@@ -361,6 +344,6 @@
+             v = self.v_norm(v)
+             if self.is_selfattn and rope_emb is not None:  # only apply to self-attention!
+-                q = apply_rotary_pos_emb(q, rope_emb, tensor_format=self.qkv_format, fused=True)
+-                k = apply_rotary_pos_emb(k, rope_emb, tensor_format=self.qkv_format, fused=True)
++                q = rotary_bshd(q, rope_emb)
++                k = rotary_bshd(k, rope_emb)
+             return q, k, v
+
+@@ -372,9 +355,6 @@
+         self, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, video_size: VideoSize | None = None
+     ) -> torch.Tensor:
+-        additional_args = {}
+-        if isinstance(self.attn_op, (NattenA2AAttnOp, NeighborhoodAttention)):
+-            additional_args["video_size"] = video_size
+-
+-        result = self.attn_op(q, k, v, **additional_args)  # [B, S, H, D]
++        result = self.attn_op(q, k, v)
++
+         return self.output_dropout(self.output_proj(result))
+
+@@ -437,4 +417,5 @@
+     def _split_for_context_parallel(self, embeddings: torch.Tensor) -> torch.Tensor:
+         if self._cp_group is not None:
++            from cosmos_predict2.utils.context_parallel import split_inputs_cp
+             embeddings = split_inputs_cp(x=embeddings, seq_dim=self.seq_dim, cp_group=self._cp_group)
+         return embeddings
+@@ -1176,5 +1157,5 @@
+         # cross attention settings
+         crossattn_emb_channels: int = 1024,
+-        use_crossattn_projection: bool = TEXT_ENCODER_CLASS is TextEncoderClass.COSMOS_REASON1,
++        use_crossattn_projection: bool = False,
+         crossattn_proj_in_channels: int = 100352,
+         # positional embedding settings
+@@ -1291,5 +1272,5 @@
+             self.crossattn_proj = None
+
+-        self.t_embedding_norm = te.pytorch.RMSNorm(model_channels, eps=1e-6)
++        self.t_embedding_norm = FusedRMSNorm(model_channels, eps=1e-6)
+         self.init_weights()
+         self.enable_selective_checkpoint(sac_config)
+@@ -1472,4 +1453,5 @@
+
+         if use_cuda_graphs:
++            from imaginaire.utils.graph import create_cuda_graph
+             shapes_key = create_cuda_graph(
+                 self.cuda_graphs,
+--- a/cosmos_predict2/tokenizers/tokenizer.py
++++ b/cosmos_predict2/tokenizers/tokenizer.py
+@@ -23,7 +23,6 @@
+
+ from cosmos_predict2.tokenizers.interface import VideoTokenizerInterface
+-from imaginaire.utils import log
+-from imaginaire.utils.distributed import broadcast, get_rank, sync_model_states
+-from imaginaire.utils.easy_io import easy_io
++import logging as log
++
+
+ __all__ = [
+@@ -567,4 +566,6 @@
+     cfg.update(**kwargs)
+
++    from imaginaire.utils.distributed import broadcast, get_rank, sync_model_states
++    from imaginaire.utils.easy_io import easy_io
+     # init model
+     with torch.device("meta"):
+@@ -599,5 +600,5 @@
+             log.info(f"Loading {pretrained_path}")
+             model.load_state_dict(ckpt, assign=True)
+-            log.success(f"Successfully loaded {pretrained_path}")
++            log.info(f"Successfully loaded {pretrained_path}")
+         else:
+             model.to_empty(device=device)
+@@ -790,8 +791,8 @@
+         self.squeeze_for_image = squeeze_for_image
+
+-        tokenizer_ckpt = torch.load(vae_pth)
+-
+-        self.encoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["encoder"]))
+-        self.decoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["decoder"]))
++        tokenizer_ckpt = torch.load(vae_pth, map_location="cpu", weights_only=True)
++
++        self.encoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["encoder"]), map_location="cpu")
++        self.decoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["decoder"]), map_location="cpu")
+         self.encoder.eval()
+         self.decoder.eval()
+@@ -807,6 +808,4 @@
+     def register_mean_std(self, mean, std) -> None:
+         latent_mean, latent_std = mean, std
+-        latent_mean = latent_mean.to(torch.device(torch.cuda.current_device()))
+-        latent_std = latent_std.to(torch.device(torch.cuda.current_device()))
+         latent_mean = latent_mean.view(self.latent_ch, -1)
+         latent_std = latent_std.view(self.latent_ch, -1)
+--- a/src/inference_pretrained_model.py
++++ b/src/inference_pretrained_model.py
+@@ -16,5 +16,4 @@
+ import sys
+ import warnings
+-from pix2pix_turbo_nocond_cosmos_base_faster_tokenizer import Pix2Pix_Turbo
+
+ from tqdm import tqdm
+@@ -23,5 +22,4 @@
+ import torch
+ import argparse
+-import transformer_engine as te #important
+ from glob import glob
+ import os
+@@ -33,7 +31,5 @@
+ import torchvision.transforms.functional as F
+
+-from natsort import natsorted
+-
+-import imageio
++
+
+ # Suppress warnings
+@@ -48,4 +44,6 @@
+     else:
+         video_file = os.path.join(save_dir,  "video_removekey_" + str(remove_key) + ".mp4")
++    from natsort import natsorted
++    import imageio
+     im_files = natsorted(glob(os.path.join(save_dir, "*.png")) + glob(os.path.join(save_dir, "*.jpg")))
+     # Loads all images at once - can run out of memory if too many frames
+@@ -73,5 +71,5 @@
+ def encode_step(vae, batch_size: int, h: int, w: int, dtype: torch.dtype, device: torch.device):
+     x = torch.randn(batch_size, 3, 1, h, w, dtype=dtype, device=device)
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         #print('x.shape', x.shape)
+         latent = vae.encode(x)
+@@ -85,5 +83,5 @@
+
+
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         output = model.denoise(xt_B_C_T_H_W = x,
+                                sigma = sigma_B_T,
+@@ -94,5 +92,5 @@
+     compression = 8
+     latent = torch.randn(batch_size, 16, 1, h // compression, w // compression, dtype=dtype, device=device)
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         y = vae.decode(latent)
+
+@@ -103,5 +101,5 @@
+         x = torch.randn(batch_size, 3,  h, w, dtype=dtype, device=device)
+
+-    with torch.autocast(device_type="cuda", dtype=dtype, enabled=True):
++    with torch.autocast(device_type=device.type, dtype=dtype, enabled=True):
+         output = model(x)
+         return output
+@@ -246,4 +244,5 @@
+ ) -> torch.nn.Module:
+     """Initialize and optionally compile the model."""
++    from pix2pix_turbo_nocond_cosmos_base_faster_tokenizer import Pix2Pix_Turbo
+     model = Pix2Pix_Turbo(
+         pretrained_path=model_path,

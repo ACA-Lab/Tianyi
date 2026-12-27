@@ -5,20 +5,26 @@ from pathlib import Path
 import torch
 from huggingface_hub import snapshot_download
 from inference_pretrained_model import load_and_compile_model, process_single_image
-from pix2pix_turbo_nocond_cosmos_base_faster_tokenizer import config as cosmos_config
 
 from tianyi.models.image_to_image import run_cli
 
 
 def download_checkpoint(config):
-    root = Path(snapshot_download(**config["checkpoint"]))
+    return configure_checkpoint(Path(snapshot_download(**config["checkpoint"])))
+
+
+def configure_checkpoint(root):
+    from pix2pix_turbo_nocond_cosmos_base_faster_tokenizer import (
+        config as cosmos_config,
+    )
+
     cosmos_config.dit_path = str(root / "base/model_fast_tokenizer.pt")
     cosmos_config.tokenizer["vae_pth"] = str(root / "base/tokenizer_fast.pth")
     return root / "pretrained/pretrained_fixer.pkl"
 
 
-def restore(checkpoint, request, sampling):
-    device = torch.device("cuda")
+def restore(checkpoint, request, sampling, *, device="cuda"):
+    device = torch.device(device)
     dtype = torch.bfloat16
     # The archived runner seeds before loading the model for each image.
     torch.manual_seed(request["seed"])
@@ -31,6 +37,10 @@ def restore(checkpoint, request, sampling):
         dtype=dtype,
         compile=False,
     ).eval()
+    restore_image(model, request, sampling, device=device)
+
+
+def restore_image(model, request, sampling, *, device):
     with torch.inference_mode():
         image, _ = process_single_image(
             model,
@@ -39,7 +49,7 @@ def restore(checkpoint, request, sampling):
             batch_size=1,
             h=sampling["height"],
             w=sampling["width"],
-            dtype=dtype,
+            dtype=torch.bfloat16,
             device=device,
         )
     output = Path(request["output"])
