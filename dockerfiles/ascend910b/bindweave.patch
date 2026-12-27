@@ -1,0 +1,83 @@
+--- a/nodes_sampler.py
++++ b/nodes_sampler.py
+@@ -1613,10 +1613,9 @@
+
+                 return noise_pred, noise_pred_ovi, [cache_state_cond, cache_state_uncond]
+
+-        if args.preview_method in [LatentPreviewMethod.Auto, LatentPreviewMethod.Latent2RGB]: #default for latent2rgb
+-            from latent_preview import prepare_callback
+-        else:
+-            from .latent_preview import prepare_callback #custom for tiny VAE previews
++        # The sampler still constructs preview latents when running without a server.
++        def prepare_callback(*args, **kwargs):
++            return lambda *values: None
+         callback = prepare_callback(patcher, len(timesteps))
+
+         if not multitalk_sampling and not framepack and not wananimate_loop:
+--- a/wanvideo/modules/model.py
++++ b/wanvideo/modules/model.py
+@@ -187,5 +187,5 @@
+ def rope_riflex(pos, dim, i, theta, L_test, k, ntk_factor=1.0):
+     assert dim % 2 == 0
+-    if mm.is_device_mps(pos.device) or mm.is_intel_xpu() or mm.is_directml_enabled():
++    if pos.device.type == "npu" or mm.is_device_mps(pos.device) or mm.is_intel_xpu() or mm.is_directml_enabled():
+         device = torch.device("cpu")
+     else:
+@@ -286,27 +286,16 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
++        real, imag = x[i, :seq_len].float().unflatten(-1, (-1, 2)).unbind(-1)
++        temporal = freqs[0][:f]
+         if reverse_time:
+-            time_freqs = freqs[0][:f].view(f, 1, 1, -1)
+-            time_freqs = torch.flip(time_freqs, dims=[0])
+-            time_freqs = time_freqs.expand(f, h, w, -1)
+-
+-            spatial_freqs = torch.cat([
+-                freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-                freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-            ], dim=-1)
+-
+-            freqs_i = torch.cat([time_freqs, spatial_freqs], dim=-1).reshape(seq_len, 1, -1)
+-        else:
+-            freqs_i = torch.cat([
+-                freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-                freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-                freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-            ],
+-                                dim=-1).reshape(seq_len, 1, -1)
+-
+-        # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++            temporal = temporal.flip((0,))
++        rotary = torch.cat([
++            temporal[:, None, None].expand(f, h, w, -1, 2),
++            freqs[1][None, :h, None].expand(f, h, w, -1, 2),
++            freqs[2][None, None, :w].expand(f, h, w, -1, 2),
++        ], dim=3)
++        cos, sin = rotary.reshape(seq_len, 1, -1, 2).unbind(-1)
++        rotated = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
++        x_i = rotated.flatten(2).to(x.dtype)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+
+@@ -2311,5 +2300,5 @@
+
+         if freqs is not None and freqs.device != device:
+-           freqs = freqs.to(device)
++           freqs = torch.view_as_real(freqs).float().to(device)
+
+         _, F, H, W = x[0].shape
+@@ -2891,9 +2880,9 @@
+                 cuda_stream = None #torch.cuda.Stream(device=device, priority=0) # todo causes issues on some systems
+                 events = [torch.cuda.Event() for _ in self.blocks]
+-                swap_start_idx = len(self.blocks) - self.blocks_to_swap if self.blocks_to_swap > 0 else len(self.blocks)
+             else:
+                 cuda_stream = None
+                 events = None
+-                swap_start_idx = len(self.blocks)
++
++            swap_start_idx = len(self.blocks) - max(0, self.blocks_to_swap)
+
+             # lynx ref

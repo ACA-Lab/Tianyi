@@ -84,6 +84,7 @@ def render_frames(
     save_node="9",
     handlers=None,
     output_field="images",
+    cache_keys=(),
 ):
     cache = {}
 
@@ -113,7 +114,7 @@ def render_frames(
                 else getattr(cls(), cls.FUNCTION)
             )
             result = execute(**inputs)
-        if name in {
+        if key in cache_keys or name in {
             "CheckpointLoaderSimple",
             "CompleteLTX19BDistill",
             "LTX2GGUFWithConnectors",

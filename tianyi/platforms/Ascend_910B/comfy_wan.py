@@ -142,6 +142,24 @@ def render_video(graph, models, output, target):
     )
 
 
+def save_animation(frames, settings, directory, save, target):
+    from comfy_api.latest import _ui as ui
+
+    ui.ImageSaveHelper.save_animated_webp(
+        frames,
+        settings["filename_prefix"],
+        ui.FolderType.output,
+        None,
+        settings["fps"],
+        settings["lossless"],
+        settings["quality"],
+        4,
+    )
+    (webp,) = directory.glob("*.webp")
+    save(webp, target, settings["fps"])
+    webp.unlink(missing_ok=True)
+
+
 @torch.inference_mode()
 def generate(
     name,
@@ -162,7 +180,6 @@ def generate(
     with wan_workspace(
         config, graph[sampler]["inputs"]["sampler_name"], npu_solver=npu_solver
     ) as (work, nodes):
-        from comfy_api.latest import _ui as ui
         from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
         clip = load_text_encoder(graph["2"])
@@ -195,19 +212,7 @@ def generate(
                 render_video(graph, models, output, target)
                 continue
             frames = render_frames(graph, lookup, models, save_node=output)
-            ui.ImageSaveHelper.save_animated_webp(
-                frames,
-                settings["filename_prefix"],
-                ui.FolderType.output,
-                None,
-                settings["fps"],
-                settings["lossless"],
-                settings["quality"],
-                4,
-            )
-            (webp,) = (work / "output").glob("*.webp")
-            save(webp, target, settings["fps"])
-            webp.unlink(missing_ok=True)
+            save_animation(frames, settings, work / "output", save, target)
 
 
 def start_image(row, graph, models, *, node="4"):

@@ -14,7 +14,7 @@ from tianyi.models.video_diffusion import read_requests, write_video
 
 
 @torch.inference_mode()
-def save_features(work, requests, negative, qwen, size):
+def save_features(work, requests, negative, qwen, size, *, device="cuda:0"):
     source = snapshot_download(**qwen)
     processor = AutoProcessor.from_pretrained(source, local_files_only=True)
     model = (
@@ -25,7 +25,7 @@ def save_features(work, requests, negative, qwen, size):
             local_files_only=True,
         )
         .eval()
-        .to("cuda:0")
+        .to(device)
     )
     for index, request in enumerate(requests):
         with Image.open(request["image"]) as reference:
@@ -50,12 +50,20 @@ def save_features(work, requests, negative, qwen, size):
             )
             inputs = processor(
                 text=chat, images=[qwen_image], padding=True, return_tensors="pt"
-            ).to("cuda:0")
+            ).to(device)
             hidden_states = model(
                 **inputs, output_hidden_states=True, use_cache=False
             ).hidden_states
             torch.save(hidden_states[-1].cpu(), work / f"{index}-{polarity}.pt")
             del hidden_states
+
+
+def set_inputs(graph, request, index):
+    graph["4"]["inputs"]["image"] = f"{index}.png"
+    graph["10"]["inputs"]["text"] = request["prompt"]
+    graph["15"]["inputs"]["seed"] = request["seed"]
+    graph["18"]["inputs"]["feature_path"] = f"{index}-positive.pt"
+    graph["19"]["inputs"]["feature_path"] = f"{index}-negative.pt"
 
 
 def main():
@@ -90,11 +98,7 @@ def main():
         torch.cuda.empty_cache()
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
-                graph["4"]["inputs"]["image"] = f"{index}.png"
-                graph["10"]["inputs"]["text"] = request["prompt"]
-                graph["15"]["inputs"]["seed"] = request["seed"]
-                graph["18"]["inputs"]["feature_path"] = f"{index}-positive.pt"
-                graph["19"]["inputs"]["feature_path"] = f"{index}-negative.pt"
+                set_inputs(graph, request, index)
                 save_output(
                     server,
                     work,

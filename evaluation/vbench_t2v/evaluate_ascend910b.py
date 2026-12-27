@@ -46,18 +46,19 @@ def evaluate(*, image_conditioned=False):
         graph = json.loads(
             (ROOT / "tianyi/models" / args.model / "workflow.json").read_text()
         )
+        frame_keys = {
+            "EmptyHunyuanLatentVideo": "length",
+            "WanImageToVideo": "length",
+            "WanVideoImageToVideoEncode": "num_frames",
+            "WanFunInpaintToVideo": "length",
+            "WanVaceToVideo": "length",
+            "LTXVImgToVideo": "length",
+            "EmptyLTXVLatentVideo": "length",
+        }
         frames = next(
-            node["inputs"]["length"]
+            node["inputs"][frame_keys[node["class_type"]]]
             for node in graph.values()
-            if node["class_type"]
-            in {
-                "EmptyHunyuanLatentVideo",
-                "WanImageToVideo",
-                "WanFunInpaintToVideo",
-                "WanVaceToVideo",
-                "LTXVImgToVideo",
-                "EmptyLTXVLatentVideo",
-            }
+            if node["class_type"] in frame_keys
         )
     options = [
         "--device",

@@ -1240,3 +1240,17 @@ RUN root=/opt/tianyi/mar/mar_source && mkdir -p "$root" \
     && sed -i 's/\.cuda()/.to("npu:0")/g' "$root"/*.py \
     && ln -s /opt/vbench/timm /opt/tianyi/mar/timm \
     && rm -rf "$root/.cache" /tmp/mar.patch
+
+ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
+COPY bindweave-reference-latents.patch ascend910b/bindweave.patch /tmp/
+RUN root=/opt/tianyi/bindweave/WanVideoWrapper && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$BINDWEAVE_WRAPPER_REVISION', '/tmp/bindweave.tgz')" \
+    && echo '19335e055b0fb6473ecca02dee86fc268be33ff9ce2ac4fcc462a0251fea61e4  /tmp/bindweave.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/bindweave.tgz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/bindweave-reference-latents.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/bindweave.patch \
+    && truncate -s 0 "$root/__init__.py" \
+    && sed -i 's/torch.cuda.reset_peak_memory_stats/torch.npu.reset_peak_memory_stats/g' "$root/nodes_sampler.py" \
+    && ln -s /opt/wan/timm /opt/wan/imageio /opt/wan/cv2 /opt/pixart/ftfy /opt/pixart/wcwidth /opt/tianyi/bindweave/ \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/bindweave blake3==1.0.8 pyloudnorm==0.1.1 \
+    && rm /tmp/bindweave.tgz /tmp/bindweave-reference-latents.patch /tmp/bindweave.patch

@@ -710,7 +710,9 @@
 - [QuantStack LTX-2 Dev Q8_0](quantstack_ltx2_dev_q8/)
 - [LTX-2.3 Dual Character](ltx23_dual_character/)
 
-## Wan2.1-Fun
+## Wan and image-to-video models
+
+- [BindWeave 14B](bindweave/)
 
 - [CineScale 1.3B](cinescale_1_3b/)
 - [ContentV-8B](contentv_8b/)
