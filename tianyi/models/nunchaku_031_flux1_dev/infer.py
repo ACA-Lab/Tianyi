@@ -5,19 +5,21 @@ from pathlib import Path
 import torch
 from diffusers import AutoencoderKL, FluxPipeline
 from huggingface_hub import snapshot_download
-from nunchaku import NunchakuFluxTransformer2dModel
 from transformers import CLIPTextModel, T5EncoderModel
 
 from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda", load_transformer=None):
+    if load_transformer is None:
+        from nunchaku import NunchakuFluxTransformer2dModel
+
+        load_transformer = NunchakuFluxTransformer2dModel.from_pretrained
+
     torch.set_num_threads(8)
     source = snapshot_download(**config["quantized_transformer"])
-    transformer = NunchakuFluxTransformer2dModel.from_pretrained(
-        source, device="cuda", torch_dtype=torch.bfloat16
-    )
+    transformer = load_transformer(source, device=device, torch_dtype=torch.bfloat16)
     base = download_files(**config["base"])
     components = {}
     for name, module in (
@@ -38,7 +40,7 @@ def load_pipeline(config):
         local_files_only=True,
         **components,
     )
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

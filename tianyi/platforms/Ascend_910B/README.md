@@ -335,6 +335,7 @@
 - [Jasper FLUX Surface Normals](flux_surface_normals_controlnet/)
 - [FLUX.1 Canny [dev]](flux_1_canny_dev/)
 - [FLUX.1-dev Abliterated](flux_1_dev_abliterated/)
+- [Nunchaku 0.3.1 FLUX.1-dev](nunchaku_031_flux1_dev/)
 - [InfiniteYou](infiniteyou/)
 - [XVerse](xverse/)
 - [FLUX Dev2Pro](flux_dev2pro/)

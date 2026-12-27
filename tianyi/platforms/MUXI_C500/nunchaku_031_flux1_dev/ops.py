@@ -3,6 +3,7 @@
 import torch
 from nunchaku.lora.flux.packer import NunchakuWeightPacker
 
+from tianyi.models.nunchaku_031_flux1_dev.blocks import OFFSETS, bf16_round
 from tianyi.platforms.MUXI_C500.nunchaku_qwen_image.ops import (
     GROUP_SIZE,
     unpack_awq_weight,
@@ -13,24 +14,6 @@ from tianyi.platforms.MUXI_C500.nunchaku_qwen_image.ops import (
 PACKER = NunchakuWeightPacker(bits=4, warp_n=128)
 
 
-def reciprocal_offsets(positive, negative):
-    offsets = torch.zeros(128, dtype=torch.int32)
-    offsets[positive] = 1
-    offsets[negative] = -1
-    return offsets
-
-
-# PTX approximate reciprocal differs from rounded FP32 division by one ULP
-# for these BF16 fraction bits. The divisor is 7 for INT4 and 15 for UINT4.
-OFFSETS = {
-    7: reciprocal_offsets(
-        [0, 10, 34, 42, 55, 65, 72, 77],
-        [8, 24, 53, 99, 101, 103, 109, 115, 120, 125],
-    ),
-    15: reciprocal_offsets([8, 9, 47, 53, 55, 114], [5, 36, 79, 119]),
-}
-
-
 def inverse_scale(maximum, limit):
     values = maximum.contiguous().cpu()
     fraction = (values.view(torch.int32) >> 16) & 127
@@ -39,10 +22,6 @@ def inverse_scale(maximum, limit):
     return (
         (bits + OFFSETS[limit][fraction.long()]).view(torch.float32).to(maximum.device)
     )
-
-
-def bf16_round(x):
-    return x.bfloat16().float()
 
 
 class Modulation:
