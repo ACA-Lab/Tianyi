@@ -296,6 +296,7 @@
 - [Kawaiinimal Icons](kawaiinimal_icons/)
 - [Openjourney](openjourney/)
 - [Fantassified Icons v2](fantassified_icons_v2/)
+- [Luna Diffusion](luna_diffusion/)
 
 ## SDXS
 
