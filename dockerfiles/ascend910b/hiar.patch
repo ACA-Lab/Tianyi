@@ -1,0 +1,99 @@
+--- a/inference.py
++++ b/inference.py
+@@ -1,4 +1,8 @@
+ import argparse
+ import torch
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
++
++use_fp32()
+ import os
+ import imageio
+@@ -42,10 +46,10 @@
+     dist.init_process_group(backend='nccl')
+     local_rank = int(os.environ["LOCAL_RANK"])
+-    torch.cuda.set_device(local_rank)
+-    device = torch.device(f"cuda:{local_rank}")
++    torch.npu.set_device(local_rank)
++    device = torch.device(f"npu:{local_rank}")
+     world_size = dist.get_world_size()
+     set_seed(args.seed + local_rank)
+ else:
+-    device = torch.device("cuda")
++    device = torch.device("npu:0")
+     local_rank = 0
+     world_size = 1
+@@ -133,5 +137,7 @@
+         prompts = [prompt] * args.num_samples
+
+-    sampled_noise = torch.randn(
++    draw = PhiloxNoise(args.seed)
++    pipeline.draw_like = draw.like
++    sampled_noise = draw(
+         [args.num_samples, args.num_output_frames, 16, 60, 104], device=device, dtype=torch.bfloat16
+     )
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -212,5 +212,5 @@
+                     noisy_input = self.scheduler.add_noise(
+                         denoised_pred.flatten(0, 1),
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.draw_like(denoised_pred.flatten(0, 1)),
+                         next_timestep * torch.ones(
+                             [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -627,5 +627,5 @@
+                             noisy_inputs[block_index] = self.scheduler.add_noise(
+                                 denoised_pred.flatten(0, 1),
+-                                torch.randn_like(denoised_pred.flatten(0, 1)),
++                                self.draw_like(denoised_pred.flatten(0, 1)),
+                                 next_timestep * torch.ones(
+                                     [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -649,5 +649,5 @@
+                                 noisy_inputs[block_index] = self.scheduler.add_noise(
+                                     denoised_pred.flatten(0, 1),
+-                                    torch.randn_like(denoised_pred.flatten(0, 1)),
++                                    self.draw_like(denoised_pred.flatten(0, 1)),
+                                     next_timestep * torch.ones(
+                                         [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -668,5 +668,5 @@
+                             noisy_input = self.scheduler.add_noise(
+                                 denoised_pred.flatten(0, 1),
+-                                torch.randn_like(denoised_pred.flatten(0, 1)),
++                                self.draw_like(denoised_pred.flatten(0, 1)),
+                                 next_timestep * torch.ones(
+                                     [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -765,5 +765,5 @@
+                                 noisy_inputs[block_index] = self.scheduler.add_noise(
+                                     denoised_pred.flatten(0, 1),
+-                                    torch.randn_like(denoised_pred.flatten(0, 1)),
++                                    self.draw_like(denoised_pred.flatten(0, 1)),
+                                     next_timestep * torch.ones(
+                                         [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -839,5 +839,5 @@
+                                     noisy_next = self.scheduler.add_noise(
+                                         denoised_pred.flatten(0, 1),
+-                                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                                        self.draw_like(denoised_pred.flatten(0, 1)),
+                                         next_timestep * torch.ones(
+                                             [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+@@ -1112,5 +1112,5 @@
+                         noisy_input = self.scheduler.add_noise(
+                             denoised_pred.flatten(0, 1),
+-                            torch.randn_like(denoised_pred.flatten(0, 1)),
++                            self.draw_like(denoised_pred.flatten(0, 1)),
+                             next_timestep * torch.ones(
+                                 [batch_size * current_num_frames],
+@@ -1177,5 +1177,5 @@
+                             noisy_inputs[block_index] = self.scheduler.add_noise(
+                                 denoised_pred.flatten(0, 1),
+-                                torch.randn_like(denoised_pred.flatten(0, 1)),
++                                self.draw_like(denoised_pred.flatten(0, 1)),
+                                 next_timestep * torch.ones(
+                                     [batch_size * current_num_frames],
+@@ -1475,5 +1475,5 @@
+                         noisy_inputs[block_idx] = self.scheduler.add_noise(
+                             denoised_pred.flatten(0, 1),
+-                            torch.randn_like(denoised_pred.flatten(0, 1)),
++                            self.draw_like(denoised_pred.flatten(0, 1)),
+                             next_timestep * torch.ones(
+                                 [batch_size * cur_nf], device=noise.device, dtype=torch.long)

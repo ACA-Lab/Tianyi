@@ -1215,3 +1215,15 @@ RUN root=/opt/tianyi/memflow && source="MemFlow-$MEMFLOW_REVISION" && mkdir -p "
     && patch -l --fuzz=0 -p1 < /tmp/memflow.patch \
     && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
     && rm /tmp/wan-causal.patch /tmp/memflow.tgz /tmp/memflow.patch /tmp/memflow-inference.patch
+
+ARG HIAR_REVISION=a3d8b5ada470aacca5139384798e666f37f8cab2
+COPY ascend910b/hiar.patch ascend910b/wan-causal.patch /tmp/
+RUN root=/opt/tianyi/hiar && source="HiAR-$HIAR_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Jacky-hate/HiAR/tar.gz/$HIAR_REVISION" -o /tmp/hiar.tgz \
+    && echo '1a3576bf94e6f014f88a6b8b693a681e59e495279c2c4de276ace2955046e811  /tmp/hiar.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hiar.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && cd "$root" && sed -i 's/torch\.cuda\./torch.npu./g' pipeline/causal_inference.py utils/memory.py utils/misc.py \
+    && patch -l --fuzz=0 -p1 < /tmp/hiar.patch \
+    && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
+    && rm /tmp/wan-causal.patch /tmp/hiar.tgz /tmp/hiar.patch

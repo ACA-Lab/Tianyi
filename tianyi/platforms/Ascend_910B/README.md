@@ -840,6 +840,7 @@
 ## Autoregressive video
 
 - [MemFlow](memflow/)
+- [HiAR](hiar/)
 - [Self-Forcing DMD](self_forcing_dmd/)
 - [PhyMotion Causal Forcing](phymotion_causal_forcing/)
 - [Kairos 4B 480p Pretrained](kairos_pretrained_480p/)
