@@ -960,3 +960,24 @@ RUN root=/opt/tianyi/contentv && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 \
           "ContentV-$CONTENTV_REVISION/contentv_pipeline.py" "ContentV-$CONTENTV_REVISION/contentv_transformer.py" \
           "ContentV-$CONTENTV_REVISION/LICENSE.txt" "ContentV-$CONTENTV_REVISION/Notice"
+
+ARG NAVA_REVISION=168117080cd5a5142b94c2cea9dc4719bc5c27ca
+COPY nava-a100.patch /tmp/
+RUN root=/opt/tianyi/nava && mkdir -p "$root" \
+    && source="NAVA-$NAVA_REVISION" \
+    && curl -fsSL "https://codeload.github.com/ernie-research/NAVA/tar.gz/$NAVA_REVISION" -o /tmp/nava.tgz \
+    && tar -xzf /tmp/nava.tgz -C "$root" --strip-components=1 \
+        "$source/inference_nava.py" "$source/nava_src" "$source/NAVA_FP8" "$source/pe_src" \
+        "$source/README.md" "$source/pyproject.toml" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/nava-a100.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        --index-url https://download.pytorch.org/whl/cpu torchaudio==2.11.0+cpu \
+    && rm /tmp/nava.tgz /tmp/nava-a100.patch
+
+COPY ascend910b/nava.patch /tmp/
+RUN cd /opt/tianyi/nava \
+    && sed -i -e 's/\bcuda\b/npu/g' -e 's/\.is_cuda/\.is_npu/g' \
+        inference_nava.py nava_src/model_nava.py nava_src/pipeline_nava.py nava_src/utils/common.py \
+        nava_src/models/nava/modules/model_mm.py nava_src/models/nava/modules/t5.py \
+        nava_src/models/nava/modules/vae2_2.py nava_src/models/nava/utils/fm_solvers_unipc.py \
+    && patch -l --fuzz=0 -p1 -i /tmp/nava.patch && rm /tmp/nava.patch
