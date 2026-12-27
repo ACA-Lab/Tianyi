@@ -1,0 +1,20 @@
+--- a/PrithviWxC/model.py
++++ b/PrithviWxC/model.py
+@@ -184 +184,3 @@
+-        if TORCH_VERSION > '2.3.0':
++        if q.device.type == "npu":
++            x = F.scaled_dot_product_attention(q, k, v, dropout_p=self.dropout)
++        elif TORCH_VERSION > '2.3.0':
+@@ -198 +200 @@
+-        x = x.transpose(1, 2).view(B, S, C)
++        x = x.transpose(1, 2).contiguous().view(B, S, C)
+--- a/granitewxc/datasets/eccc.py
++++ b/granitewxc/datasets/eccc.py
+@@ -274 +274,3 @@
+-            gdps_input, hrdps_input = self.__read_gdps_hrdps__(idx)
++            gdps_input, hrdps_input = self.__read_gdps_hrdps__(idx)
++            self.__read_gdps_hrdps__.cache_clear()
++            self.__position_signal.cache_clear()
+@@ -283 +285 @@
+-                hrdps_input[k] = tensor[:, :1280,:2528]
++                hrdps_input[k] = tensor[:, :1280, :2528].contiguous()

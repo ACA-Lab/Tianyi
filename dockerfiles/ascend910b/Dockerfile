@@ -2401,3 +2401,22 @@ RUN root=/opt/tianyi/shape-vqvae \
     done \
     && touch "$root/trellis/__init__.py" "$root/trellis/models/__init__.py" "$root/trellis/modules/__init__.py" \
     && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py"
+
+ARG GRANITE_WXC_REVISION=a6c4f3165660e93d7d8cb7da2dce6f5e8e9abd80
+ARG PRITHVI_WXC_REVISION=79dabfcd17abe77e2d5c696707c0164a04f2ec01
+COPY ascend910b/granite-wxc.patch /tmp/
+RUN root=/opt/tianyi/granite-wxc \
+    && granite="granite-wxc-$GRANITE_WXC_REVISION" \
+    && prithvi="Prithvi-WxC-$PRITHVI_WXC_REVISION" \
+    && mkdir -p "$root/prithvi" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/IBM/granite-wxc/tar.gz/$GRANITE_WXC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$granite/LICENSE" "$granite/granitewxc" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/NASA-IMPACT/Prithvi-WxC/tar.gz/$PRITHVI_WXC_REVISION" \
+        | tar xz -C "$root/prithvi" --strip-components=1 "$prithvi/LICENSE" "$prithvi/PrithviWxC" \
+    && ln -s prithvi/PrithviWxC "$root/PrithviWxC" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/granite-wxc.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        h5netcdf==1.3.0 h5py==3.11.0 pandas==2.2.3 python-dateutil==2.9.0.post0 \
+        pytz==2026.1 tzdata==2026.1 xarray==2024.9.0 \
+    && ln -s /opt/tianyi/wam/six.py /opt/sd15/numpy* "$root/" \
+    && rm /tmp/granite-wxc.patch

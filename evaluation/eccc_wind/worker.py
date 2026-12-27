@@ -60,7 +60,7 @@ def read_target(path):
         ).astype(np.float32)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, required=True)
     parser.add_argument("--count", type=int, required=True)
@@ -76,22 +76,26 @@ def main():
     predictions.mkdir(exist_ok=True)
     if not args.score_only:
         assets = model_assets()
-        model, config = load_pipeline(assets)
+        model, config = load_pipeline(assets, device)
     for offset in range(args.count):
         index = args.start + offset * args.stride
         paths, metadata = pairs[index]
         with TemporaryDirectory(dir=args.output_dir) as scratch:
             directory = Path(scratch)
             destination = predictions / f"{index:03d}.npy"
+            hrdps = fetch_file(directory, DIRECTORIES[1], paths[1], metadata[1])
             if args.score_only:
                 prediction = np.load(destination)
+                target = read_target(hrdps)
             else:
                 gdps = fetch_file(directory, DIRECTORIES[0], paths[0], metadata[0])
-                dataset = input_dataset(assets, config, {index: gdps}, directory)
-                prediction = predict(model, dataset, index, 42 + index)
+                dataset = input_dataset(
+                    assets, config, {index: (gdps, hrdps)}, directory
+                )
+                sample = dataset[index]
+                prediction = predict(model, sample, 42 + index)
+                target = sample["y"].float().numpy()
                 np.save(destination, prediction, allow_pickle=False)
-            hrdps = fetch_file(directory, DIRECTORIES[1], paths[1], metadata[1])
-            target = read_target(hrdps)
             metrics = score_grid(prediction, target)
             report = {
                 "official_test_index": index,

@@ -1096,6 +1096,10 @@
 
 - [White-box Cartoonizer](whitebox_cartoonizer/)
 
+## Weather downscaling
+
+- [Granite WxC](granite_wxc/)
+
 ## Trajectory prediction
 
 - [ZipMo Sparse](zipmo_sparse/)
