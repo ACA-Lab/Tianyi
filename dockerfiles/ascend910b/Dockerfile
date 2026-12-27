@@ -1835,3 +1835,10 @@ RUN . /tmp/model-sources.env \
     && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/wan/timm /opt/wan/cv2 \
         /opt/pixart/ftfy /opt/pixart/wcwidth /opt/comfy/kornia /opt/comfy/kornia_rs /opt/tianyi/lbm/src/lpips "$root/" \
     && rm /tmp/diffbir.tgz /tmp/diffbir-validation-lpips.patch /tmp/diffbir.patch /tmp/model-sources.env
+
+ARG ZENCTRL_REVISION=542415e3d13f1ce7880a036c6681e9bbb1ba187d
+RUN root=/opt/tianyi/zenctrl && src="ZenCtrl-$ZENCTRL_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/FotographerAI/ZenCtrl/tar.gz/$ZENCTRL_REVISION" -o /tmp/zenctrl.tgz \
+    && echo 'cd3330bef01a4e2edb00ba201530b6fce29d92d6c5a750e6f73dd0f2cf4bf5f3  /tmp/zenctrl.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/zenctrl.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/flux" \
+    && rm /tmp/zenctrl.tgz

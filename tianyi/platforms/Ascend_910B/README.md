@@ -375,6 +375,7 @@
 - [FLUX.1-dev Abliterated](flux_1_dev_abliterated/)
 - [Nunchaku 0.3.1 FLUX.1-dev](nunchaku_031_flux1_dev/)
 - [InfiniteYou](infiniteyou/)
+- [ZenCtrl](zenctrl/)
 - [XVerse](xverse/)
 - [FLUX Dev2Pro](flux_dev2pro/)
 - [FLUX Dev2Pro Single](flux_dev2pro_single/)

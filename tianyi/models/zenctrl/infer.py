@@ -23,7 +23,7 @@ CONFIG = {
 }
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     source = json.loads(
         Path(__file__).with_name("base.json").read_text(encoding="utf-8")
     )
@@ -31,7 +31,7 @@ def load_pipeline():
     adapter = Path(hf_hub_download(REPO_ID, ADAPTER, revision=REVISION))
     pipeline = FluxPipeline.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
-    ).to("cuda:0")
+    ).to(device)
     pipeline.load_lora_weights(
         str(adapter.parent), weight_name=adapter.name, adapter_name="subject"
     )
@@ -66,7 +66,7 @@ def infer(pipeline, image, prompt, seed, output):
         Condition("subject", subject, position_delta=(0, -64)),
     ]
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    getattr(torch, pipeline.device.type).manual_seed_all(seed)
     with set_lora_scale(["subject"], scale=3.0):
         result = generate(
             pipeline,
@@ -84,7 +84,7 @@ def infer(pipeline, image, prompt, seed, output):
     result.save(output)
 
 
-def main():
+def main(*, device="cuda:0", generate_image=infer):
     parser = argparse.ArgumentParser(
         description="Generate a scene from a subject reference with ZenCtrl."
     )
@@ -113,9 +113,9 @@ def main():
             }
         ]
 
-    pipeline = load_pipeline()
+    pipeline = load_pipeline(device)
     for request in requests:
-        infer(pipeline, **request)
+        generate_image(pipeline, **request)
 
 
 if __name__ == "__main__":

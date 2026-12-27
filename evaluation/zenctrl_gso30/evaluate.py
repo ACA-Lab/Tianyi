@@ -12,7 +12,7 @@ PROMPT = (
 )
 
 
-def main():
+def main(*, inference_module="tianyi.models.zenctrl.infer", gallery_device="cpu"):
     parser = argparse.ArgumentParser(
         description="Evaluate ZenCtrl identity retrieval on the frozen GSO-30 set."
     )
@@ -42,14 +42,14 @@ def main():
             [
                 sys.executable,
                 "-m",
-                "tianyi.models.zenctrl.infer",
+                inference_module,
                 "--requests",
                 str(manifest),
             ],
             check=True,
         )
 
-    metrics = score(work, fixtures)
+    metrics = score(work, fixtures, gallery_device=gallery_device)
     (work / "metrics.json").write_text(
         json.dumps(metrics, indent=2) + "\n", encoding="utf-8"
     )
