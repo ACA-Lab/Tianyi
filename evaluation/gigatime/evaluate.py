@@ -56,16 +56,24 @@ def prepare(output):
     return [f"/outputs/inputs/{Path(name).name}" for name in names]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/gigatime"))
+    if ascend:
+        runner = ROOT / "tianyi/platforms/Ascend_910B/gigatime/run.sh"
+        launcher = [ROOT / "scripts/run_ascend910b.sh"]
+        default = Path("outputs/gigatime-ascend910b")
+    else:
+        runner = ROOT / "tianyi/models/gigatime/run.sh"
+        launcher = [ROOT / "scripts/run_a100.sh", "a100-cu124-py310-cpu", "python"]
+        default = Path("outputs/gigatime")
+    parser.add_argument("--output-dir", type=Path, default=default)
     output = parser.parse_args().output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     images = prepare(output)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     subprocess.run(
         [
-            ROOT / "tianyi/models/gigatime/run.sh",
+            runner,
             "--image",
             *images,
             "--output-dir",
@@ -74,17 +82,9 @@ def main():
         env=env,
         check=True,
     )
-    subprocess.run(
-        [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-py310-cpu",
-            "python",
-            "-m",
-            "evaluation.gigatime._score",
-        ],
-        env=env,
-        check=True,
-    )
+    if ascend:
+        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/wan"
+    subprocess.run([*launcher, "-m", "evaluation.gigatime._score"], env=env, check=True)
 
 
 if __name__ == "__main__":

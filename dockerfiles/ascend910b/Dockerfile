@@ -2030,3 +2030,12 @@ RUN . /tmp/video-sources.env \
     && for file in license.txt bleu/bleu.py bleu/bleu_scorer.py cider/cider.py cider/cider_scorer.py; do \
         curl -fsSL --retry 3 "https://raw.githubusercontent.com/salaniz/pycocoevalcap/$COCO_CAPTION_REVISION/$file" -o "$package/$file" || exit 1; \
     done && rm /tmp/video-sources.env
+
+ARG GIGATIME_REVISION=acc49b2567fd15ce95b5a82caaab5f0a295b88f7
+RUN root=/opt/tianyi/gigatime \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/prov-gigatime/GigaTIME/tar.gz/$GIGATIME_REVISION" -o /tmp/gigatime.tar.gz \
+    && echo '54b7eea39e27727695f10780dc3d4749921fd71eaac00d1c94014a083dfd6ea6  /tmp/gigatime.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/gigatime.tar.gz --strip-components=1 -C "$root" \
+        "GigaTIME-$GIGATIME_REVISION/LICENSE" "GigaTIME-$GIGATIME_REVISION/scripts/archs.py" \
+    && rm /tmp/gigatime.tar.gz

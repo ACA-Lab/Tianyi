@@ -505,6 +505,7 @@
 
 ## Medical imaging
 
+- [GigaTIME](gigatime/)
 - [VoxTell v1.1](voxtell/)
 - [WaveDiT Base](wavedit/)
 
