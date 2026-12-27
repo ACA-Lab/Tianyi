@@ -1,0 +1,171 @@
+--- a/wan/modules/model_dora_lightx2v.py
++++ b/wan/modules/model_dora_lightx2v.py
+@@ -4,3 +4,3 @@
+ import torch
+-import torch.cuda.amp as amp
++import torch.amp as amp
+ import torch.nn as nn
+@@ -9,3 +9,3 @@
+
+-from .attention import flash_attention
++from tianyi.platforms.Ascend_910B.wan import flash_attention, project_patches
+ from safetensors import safe_open
+@@ -23,3 +23,4 @@
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+@@ -29,6 +30,6 @@
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@amp.autocast("npu", enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+@@ -43,3 +44,3 @@
+
+-@amp.autocast(enabled=False)
++@amp.autocast("npu", enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
+@@ -56,4 +57,4 @@
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
++        x_i = x[i, :seq_len].to(torch.float32).reshape(
++            seq_len, n, -1, 2)
+         freqs_i = torch.cat([
+@@ -63,6 +64,8 @@
+         ],
+-                            dim=-1).reshape(seq_len, 1, -1)
++                            dim=-1).reshape(seq_len, 1, -1, 2)
+
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        a, b = x_i.unbind(-1)
++        u, v = freqs_i.unbind(-1)
++        x_i = torch.stack((a * u - b * v, b * u + a * v), -1).flatten(2)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+@@ -154,3 +157,3 @@
+             v=v,
+-            k_lens=seq_lens,
++            k_lens=None,
+             window_size=self.window_size)
+@@ -298,3 +301,3 @@
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+             e = (self.modulation + e).chunk(6, dim=1)
+@@ -306,3 +309,3 @@
+             freqs)
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+             x = x + y * e[2]
+@@ -313,3 +316,3 @@
+             y = self.ffn(self.norm2(x).float() * (1 + e[4]) + e[3])
+-            with amp.autocast(dtype=torch.float32):
++            with amp.autocast("npu", enabled=False):
+                 x = x + y * e[5]
+@@ -345,3 +348,3 @@
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+@@ -599,3 +602,3 @@
+         if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = torch.view_as_real(self.freqs).float().to(device)
+
+@@ -605,3 +608,3 @@
+         # embeddings
+-        x = [self.patch_embedding(u.unsqueeze(0)) for u in x]
++        x = [project_patches(self.patch_embedding, u.unsqueeze(0)) for u in x]
+         grid_sizes = torch.stack(
+@@ -617,3 +620,3 @@
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+             e = self.time_embedding(
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -4,3 +4,3 @@
+ import torch
+-import torch.cuda.amp as amp
++import torch.amp as amp
+ import torch.nn as nn
+@@ -727,3 +727,3 @@
+         """
+-        with amp.autocast(dtype=self.dtype):
++        with amp.autocast("npu", enabled=False):
+             return [
+@@ -734,3 +734,3 @@
+     def decode(self, zs):
+-        with amp.autocast(dtype=self.dtype):
++        with amp.autocast("npu", enabled=False):
+             return [
+--- a/wan/text2video_dora_lightx2v.py
++++ b/wan/text2video_dora_lightx2v.py
+@@ -12,4 +12,5 @@
+ import torch
+-import torch.cuda.amp as amp
++import torch.amp as amp
+ import torch.distributed as dist
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ from tqdm import tqdm
+@@ -68,3 +69,3 @@
+         """
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device(f"npu:{device_id}")
+         self.config = config
+@@ -106,3 +107,6 @@
+
+-        self.model.eval().requires_grad_(False)
++        self.model.eval().requires_grad_(False).bfloat16()
++        self.model.time_embedding.float()
++        self.model.time_projection.float()
++        self.model.head.float()
+
+@@ -121,3 +125,4 @@
+         else:
+-            self.sp_size = 1
++            # Retain the two unmasked padding tokens from four-way USP.
++            self.sp_size = 4
+
+@@ -189,3 +194,3 @@
+         seed = seed if seed >= 0 else random.randint(0, sys.maxsize)
+-        seed_g = torch.Generator(device=self.device)
++        seed_g = torch.Generator(device="cpu")
+         seed_g.manual_seed(seed)
+@@ -204,12 +209,3 @@
+
+-        noise = [
+-            torch.randn(
+-                target_shape[0],
+-                target_shape[1],
+-                target_shape[2],
+-                target_shape[3],
+-                dtype=torch.float32,
+-                device=self.device,
+-                generator=seed_g)
+-        ]
++        noise = [draw_noise(target_shape, generator=seed_g, dtype=torch.float32, device=self.device)]
+
+@@ -222,3 +218,3 @@
+         # evaluation mode
+-        with amp.autocast(dtype=self.param_dtype), torch.no_grad(), no_sync():
++        with amp.autocast("npu", dtype=self.param_dtype), torch.no_grad(), no_sync():
+
+@@ -283,3 +279,3 @@
+                 self.model.cpu()
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+
+@@ -292,3 +288,3 @@
+             gc.collect()
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+         if dist.is_initialized():

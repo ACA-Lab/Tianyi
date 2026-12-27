@@ -923,3 +923,13 @@ RUN root=/opt/tianyi/hairfastgan && src="HairFastGAN-$HAIRFASTGAN_REVISION" \
     && cp /tmp/hairfastgan_abn.py "$root/models/face_parsing/modules/functions.py" \
     && cp /tmp/hairfastgan_abn.py "$root/models/CtrlHair/external_code/face_parsing/modules/functions.py" \
     && rm /tmp/hairfastgan.patch /tmp/hairfastgan_abn.py
+
+ARG WAN_ALPHA_REVISION=58044108cd4b9896c41d6149f0f2e7195feec166
+COPY wan22-lazy-device.patch wan-alpha-merged-dit.patch ascend910b/wan-alpha.patch /tmp/
+RUN root=/opt/tianyi/wan-alpha-v1 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$WAN_ALPHA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --transform='s,/Wan-Alpha_v1.0/,/,' --wildcards '*/LICENSE' '*/Wan-Alpha_v1.0/wan' \
+    && patch -d "$root" --fuzz=0 -p1 < /tmp/wan22-lazy-device.patch \
+    && patch -d "$root" --fuzz=0 -p1 < /tmp/wan-alpha-merged-dit.patch \
+    && patch -d "$root" --fuzz=0 --ignore-whitespace -p1 < /tmp/wan-alpha.patch \
+    && rm /tmp/wan22-lazy-device.patch /tmp/wan-alpha-merged-dit.patch /tmp/wan-alpha.patch

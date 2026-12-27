@@ -697,6 +697,7 @@
 - [Calcuis Wan2.1 T2V 14B Q4_K_M](calcuis_wan21_t2v_q4_k_m/)
 - [Wan2.1 T2V 14B Q3_K_M](wan21_t2v_14b_q3_k_m/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
+- [Wan-Alpha](wan_alpha_native/)
 - [Wan2.1 LongCat step 1000](wan21_longcat_step1000/)
 
 ## Surface normals
