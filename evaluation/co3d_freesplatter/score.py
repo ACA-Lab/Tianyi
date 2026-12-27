@@ -44,14 +44,14 @@ def auc20(errors):
     return float(np.trapz(recall[:end] + [recall[end - 1]], errors[:end] + [20]) / 20)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["freesplatter_scene"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     output = parser.parse_args().output_dir
     pose_dir = output / "poses"
     pose_dir.mkdir(parents=True, exist_ok=True)
-    model, config = load_model()
+    model, config = load_model(device=device)
 
     rows = []
     for position, (name, paths, annotations) in enumerate(
@@ -74,7 +74,7 @@ def main():
                 "max_error_degrees": max(rotation, translation),
             }
         )
-        torch.cuda.empty_cache()
+        torch.get_device_module(torch.device(device)).empty_cache()
 
     metrics = {
         "auc20": auc20([row["max_error_degrees"] for row in rows]),

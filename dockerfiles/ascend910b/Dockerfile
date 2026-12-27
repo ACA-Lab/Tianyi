@@ -2128,3 +2128,14 @@ RUN root=/opt/tianyi/worldmirror && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/worldmirror.patch \
     && ln -s /opt/wan/cv2 "$root/" \
     && rm /tmp/mirror.tgz /tmp/worldmirror.patch
+
+ARG FREESPLATTER_REVISION=70ef1ff0a8b618d80aab6eaad3cc580536da2ece
+COPY freesplatter-pose-imports.patch ascend910b/freesplatter.patch /tmp/
+RUN root=/opt/tianyi/freesplatter && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/FreeSplatter/tar.gz/$FREESPLATTER_REVISION" -o /tmp/fs.tgz \
+    && echo '1227c415dd7653ab3e8e5df7d4cd8490259d737f0986b43cf9932dfb435a7f6f  /tmp/fs.tgz' | sha256sum -c - \
+    && tar xzf /tmp/fs.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/configs/freesplatter-scene.yaml' '*/freesplatter' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/freesplatter-pose-imports.patch \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/freesplatter.patch \
+    && ln -s /opt/sd15/cv2 /opt/wan/imageio "$root/" \
+    && rm /tmp/fs.tgz /tmp/freesplatter-pose-imports.patch /tmp/freesplatter.patch

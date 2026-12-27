@@ -1,0 +1,62 @@
+--- a/freesplatter/models/transformer.py
++++ b/freesplatter/models/transformer.py
+@@ -1,2 +1,3 @@
++# Modified by Tianyi to run FP32 attention in blocks of 1024 queries on Ascend.
+ import math
+ import torch
+@@ -5,5 +6,4 @@
+ from inspect import isfunction
+ from einops import rearrange, repeat
+-import xformers.ops as xops
+
+
+@@ -43,8 +43,9 @@
+         v = self.to_v(context)
+
+-        q, k, v = map(lambda t: rearrange(t, 'b n (h d) -> (b h) n d', h=h), (q, k, v))
++        q, k, v = map(lambda t: rearrange(t, 'b n (h d) -> b h n d', h=h), (q, k, v))
+
+-        out = xops.memory_efficient_attention(q, k, v)
+-        out = rearrange(out, '(b h) n d -> b n (h d)', h=h)
++        blocks = [F.scaled_dot_product_attention(qi, k, v) for qi in q.split(1024, dim=2)]
++        out = torch.cat(blocks, dim=2)
++        out = rearrange(out, 'b h n d -> b n (h d)')
+
+         return self.to_out(out)
+--- a/freesplatter/models/renderer/gaussian_utils.py
++++ b/freesplatter/models/renderer/gaussian_utils.py
+@@ -1,2 +1,3 @@
++# Modified by Tianyi to load rendering dependencies only when rendering or exporting.
+ """
+ Gaussian Splatting.
+@@ -9,9 +10,4 @@
+ from torch import nn
+ import numpy as np
+-from diff_gaussian_rasterization import (
+-    GaussianRasterizationSettings,
+-    GaussianRasterizer,
+-)
+-from plyfile import PlyData, PlyElement
+ from scipy.spatial.transform import Rotation as R
+
+@@ -245,4 +241,5 @@
+
+     def save_ply_vis(self, path):
++        from plyfile import PlyData, PlyElement
+         os.makedirs(os.path.dirname(path), exist_ok=True)
+
+@@ -269,4 +266,5 @@
+
+     def save_ply(self, path):
++        from plyfile import PlyData, PlyElement
+         os.makedirs(os.path.dirname(path), exist_ok=True)
+
+@@ -335,4 +333,8 @@
+     Render the scene.
+     """
++    from diff_gaussian_rasterization import (
++        GaussianRasterizationSettings,
++        GaussianRasterizer,
++    )
+     screenspace_points = (
+         torch.zeros_like(
