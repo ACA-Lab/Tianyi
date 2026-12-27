@@ -603,6 +603,7 @@
 - [AnimeSharp 4×](animesharp_x4/)
 - [AnimeSharp V4 2×](animesharp_v4_x2/)
 - [Arm Neural Super Sampling](arm_nss/)
+- [InvSR](invsr/)
 - [Nomos8k DAT 4×](nomos8k_dat_x4/)
 - [RealWebPhoto v4 DAT2 4×](realwebphoto_dat2_x4/)
 - [ClearRealityV1](clearreality_v1/)

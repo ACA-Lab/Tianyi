@@ -38,15 +38,15 @@ def evaluate(infer, variant, directory):
     return {"count": len(scores), "mean_psnr_db": sum(scores) / len(scores)}
 
 
-def main():
+def main(*, model_package="tianyi.models", variants=("v5", "diftune")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     metrics = {
         variant: evaluate(infer, variant, args.output_dir / variant)
-        for variant in ("v5", "diftune")
+        for variant in variants
     }
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))

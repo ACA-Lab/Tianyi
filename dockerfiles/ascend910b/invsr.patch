@@ -1,0 +1,50 @@
+--- a/sampler_invsr.py
++++ b/sampler_invsr.py
+@@ -8,5 +8,4 @@
+ import numpy as np
+ from pathlib import Path
+-from loguru import logger
+ from omegaconf import OmegaConf
+
+@@ -47,5 +46,5 @@
+         np.random.seed(seed)
+         torch.manual_seed(seed)
+-        torch.cuda.manual_seed_all(seed)
++        torch.npu.manual_seed_all(seed)
+
+     def write_log(self, log_str):
+@@ -79,5 +78,5 @@
+         else:
+             raise ValueError(f"Unsupported base model: {self.configs.base_model}!")
+-        sd_pipe.to(f"cuda")
++        sd_pipe.to("npu")
+         if self.configs.sliced_vae:
+             sd_pipe.vae.enable_slicing()
+@@ -94,9 +93,9 @@
+         params = model_configs.get('params', dict)
+         model_start = util_common.get_obj_from_str(model_configs.target)(**params)
+-        model_start.cuda()
++        model_start.to("npu")
+         ckpt_path = model_configs.get('ckpt_path')
+         assert ckpt_path is not None
+         self.write_log(f"Loading started model from {ckpt_path}...")
+-        state = torch.load(ckpt_path, map_location=f"cuda")
++        state = torch.load(ckpt_path, map_location="cpu")
+         if 'state_dict' in state:
+             state = state['state_dict']
+--- a/src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inversion_sr.py
++++ b/src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inversion_sr.py
+@@ -1050,5 +1050,5 @@
+         # 6. Prepare latent variables
+         if getattr(self, 'start_noise_predictor', None) is not None:
+-            with torch.amp.autocast('cuda'):
++            with torch.amp.autocast('npu', dtype=torch.float16):
+                 noise = self.start_noise_predictor(
+                     image, latent_timestep, sample_posterior=True, center_input_sample=True,
+@@ -1110,5 +1110,5 @@
+                 if getattr(self, 'intermediate_noise_predictor', None) is not None and i + 1 < len(timesteps):
+                     t_next = timesteps[i+1]
+-                    with torch.amp.autocast('cuda'):
++                    with torch.amp.autocast('npu', dtype=torch.float16):
+                         noise = self.intermediate_noise_predictor(image, t_next, center_input_sample=True)
+                     extra_step_kwargs['noise'] = noise

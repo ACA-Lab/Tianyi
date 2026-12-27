@@ -6,6 +6,12 @@ On A100, run both noise predictors with the same 96 portraits.
 python3 evaluation/invsr/evaluate.py --model invsr
 ```
 
+On Ascend 910B, run both variants on one NPU.
+
+```sh
+python3 -m evaluation.invsr.evaluate_ascend910b --model invsr
+```
+
 On MetaX C500, follow the [InvSR setup](../../tianyi/platforms/MUXI_C500/invsr/README.md#inference) and run the shared scorer.
 
 ```sh

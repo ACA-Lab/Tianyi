@@ -1811,3 +1811,14 @@ RUN root=/opt/tianyi/fixer \
     && python -m pip install --no-cache-dir --no-deps --target "$root" cosmos-predict2==1.0.9 \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/fixer.patch \
     && rm /tmp/fixer.patch
+
+COPY model-sources.env invsr-dataset-import.patch ascend910b/invsr.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/invsr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zsyOAOA/InvSR/tar.gz/$INVSR_REVISION" -o /tmp/invsr.tgz \
+    && tar -xzf /tmp/invsr.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/src/diffusers/*' '*/utils/*' '*/configs/sample-sd-turbo.yaml' '*/sampler_invsr.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/invsr-dataset-import.patch \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/invsr.patch \
+    && ln -s /opt/wan/cv2 "$root/" \
+    && rm /tmp/invsr.tgz /tmp/invsr-dataset-import.patch /tmp/invsr.patch /tmp/model-sources.env
