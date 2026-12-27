@@ -1892,3 +1892,16 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/vace-preview && mkdir -p "$root
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/vace-preview.patch \
     && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/wan21.tgz /tmp/vace.tgz /tmp/vace-preview.patch /tmp/video-sources.env
+
+ARG PHANTOM_REVISION=bd84b602dcc949e23c89cbbf266b6f5975f2f025
+COPY phantom-a100.patch ascend910b/phantom.patch /tmp/
+RUN root=/opt/tianyi/phantom && src="Phantom-$PHANTOM_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Phantom-video/Phantom/tar.gz/$PHANTOM_REVISION" -o /tmp/phantom.tgz \
+    && echo '8117f2d5d01f51880265c6162a3ad5ff31393e680d8d1a88fe4a0704ff75e320  /tmp/phantom.tgz' | sha256sum -c - \
+    && tar xzf /tmp/phantom.tgz -C "$root" --strip-components=1 "$src/LICENSE.txt" "$src/phantom_wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/phantom-a100.patch \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/phantom.patch \
+    && echo 'from .subject2video import Phantom_Wan_S2V' > "$root/phantom_wan/__init__.py" \
+    && : > "$root/phantom_wan/modules/__init__.py" \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/phantom.tgz /tmp/phantom*.patch
