@@ -2454,3 +2454,19 @@ RUN root=/opt/tianyi/mvsplat \
     && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* /opt/tianyi/vggsfm/deps/hydra "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         e3nn==0.5.6 opt_einsum_fx==0.1.4 opt_einsum==3.4.0 dacite==1.8.1
+
+ARG PIXELSPLAT_REVISION=59d420a409cd0f059366808a9f956001536b55f1
+COPY pixelsplat-inference.patch ascend910b/pixelsplat.patch /tmp/
+RUN root=/opt/tianyi/pixelsplat \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/dcharatan/pixelsplat/tar.gz/$PIXELSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat.patch \
+    && rm /tmp/pixelsplat-inference.patch /tmp/pixelsplat.patch \
+    && sed -i '/^class EvaluationIndexGenerator(/,$d; /import LightningModule/d; /from \.\.visualization/d; /import save_image/d' \
+        "$root/src/evaluation/evaluation_index_generator.py" \
+    && sed -i '/^from \.visualization/,$d' "$root/src/model/encoder/__init__.py" \
+    && ln -s /opt/dino /opt/tianyi/vggsfm/deps/hydra /opt/tianyi/mvsplat/dacite /opt/tianyi/mvsplat/opt_einsum* "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        e3nn==0.5.1 jaxtyping==0.2.31 beartype==0.18.5

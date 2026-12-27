@@ -1,0 +1,67 @@
+--- a/src/geometry/epipolar_lines.py
++++ b/src/geometry/epipolar_lines.py
+@@ -167 +167 @@
+-    world_to_cam = torch.linalg.inv(extrinsics)
++    world_to_cam = torch.linalg.inv(extrinsics.cpu()).to(extrinsics.device)
+--- a/src/geometry/projection.py
++++ b/src/geometry/projection.py
+@@ -44 +44 @@
+-    return transform_rigid(homogeneous_coordinates, extrinsics.inverse())
++    return transform_rigid(homogeneous_coordinates, extrinsics.cpu().inverse().to(extrinsics.device))
+@@ -84 +84 @@
+-        intrinsics.inverse(), coordinates, "... i j, ... j -> ... i"
++        intrinsics.cpu().inverse().to(intrinsics.device), coordinates, "... i j, ... j -> ... i"
+@@ -225 +225 @@
+-    result = torch.linalg.lstsq(lhs, rhs).solution
++    result = torch.linalg.lstsq(lhs.cpu(), rhs.cpu(), driver="gels").solution.to(device)
+@@ -234 +234 @@
+-    intrinsics_inv = intrinsics.inverse()
++    intrinsics_inv = intrinsics.cpu().inverse().to(intrinsics.device)
+--- a/src/misc/discrete_probability_distribution.py
++++ b/src/misc/discrete_probability_distribution.py
+@@ -9,0 +10,2 @@
++    *,
++    block: int,
+@@ -18 +20,2 @@
+-    samples = torch.rand((*batch, num_samples), device=pdf.device)
++    from tianyi.platforms.Ascend_910B.pixelsplat.sampling import sample
++    samples = sample((*batch, num_samples), block)
+--- a/src/model/decoder/cuda_splatting.py
++++ b/src/model/decoder/cuda_splatting.py
+@@ -5 +5 @@
+-from diff_gaussian_rasterization import (
++from tianyi.platforms.Ascend_910B.pixelsplat.raster import (
+--- a/src/model/encoder/backbone/backbone_dino.py
++++ b/src/model/encoder/backbone/backbone_dino.py
+@@ -26 +26 @@
+-        self.dino = torch.hub.load(Path(__file__).resolve().parents[4] / "dino", cfg.model, source="local")
++        self.dino = torch.hub.load(str(Path(__file__).resolve().parents[4] / "dino"), cfg.model, source="local", pretrained=False)
+--- a/src/model/encoder/backbone/backbone_resnet.py
++++ b/src/model/encoder/backbone/backbone_resnet.py
+@@ -44 +44 @@
+-            self.model = torch.hub.load(Path(__file__).resolve().parents[4] / "dino", "dino_resnet50", source="local")
++            self.model = torch.hub.load(str(Path(__file__).resolve().parents[4] / "dino"), "dino_resnet50", source="local", pretrained=False)
+--- a/src/model/encoder/encoder_epipolar.py
++++ b/src/model/encoder/encoder_epipolar.py
+@@ -153,0 +154,2 @@
++        device = torch.device("cpu")
++        context = {k: v.cpu() for k, v in context.items()}
+@@ -157 +159 @@
+-            self.to_gaussians(features),
++            self.to_gaussians(features).cpu(),
+--- a/src/model/encoder/epipolar/depth_predictor_monocular.py
++++ b/src/model/encoder/epipolar/depth_predictor_monocular.py
+@@ -51 +51,2 @@
+-        features = self.projection(features)
++        features = self.projection(features).cpu()
++        near, far = near.cpu(), far.cpu()
+--- a/src/model/encoder/epipolar/distribution_sampler.py
++++ b/src/model/encoder/epipolar/distribution_sampler.py
+@@ -11,0 +12,3 @@
++    def __init__(self):
++        self.block = 0
++
+@@ -27 +30,2 @@
+-            index, densities = sample_discrete_distribution(pdf, num_samples)
++            index, densities = sample_discrete_distribution(pdf, num_samples, block=self.block)
++            self.block += 1

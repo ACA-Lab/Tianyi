@@ -1017,6 +1017,7 @@
 - [LucidFusion](lucidfusion/)
 - [MIDI-3D](midi_3d/)
 - [MVSplat](mvsplat/)
+- [pixelSplat](pixelsplat/)
 - [One-2-3-45](one2345/)
 - [Pixal3D](pixal3d/)
 - [Sat3DGen](sat3dgen/)

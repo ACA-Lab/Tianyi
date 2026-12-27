@@ -1,4 +1,5 @@
 // CPU forward pass for ashawkey/diff-gaussian-rasterization at 8829d14f.
+// pixelSplat uses the same front-to-back pass on black (dcharatan, 1250c420).
 // See LGM_RASTER_LICENSE.md for the Gaussian-Splatting license.
 #include <algorithm>
 #include <cmath>
@@ -15,9 +16,9 @@ struct Splat {
     float color[3];
 };
 static_assert(sizeof(Splat) == 10 * sizeof(float));
-}  // namespace
 
-extern "C" void blend(const Splat* splats, int count, int width, float* image) {
+template <bool white_background>
+void composite(const Splat* splats, int count, int width, float* image) {
     const int side = width / tile_size;
     std::vector<std::vector<int>> tiles(side * side);
     auto tile = [side](float position) {
@@ -58,7 +59,18 @@ extern "C" void blend(const Splat* splats, int count, int width, float* image) {
                 }
                 transmittance = next;
             }
-            for (int c = 0; c < 3; ++c) rgb[c] += transmittance;
+            if constexpr (white_background) {
+                for (int c = 0; c < 3; ++c) rgb[c] += transmittance;
+            }
         }
     }
+}
+}  // namespace
+
+extern "C" void blend(const Splat* splats, int count, int width, float* image) {
+    composite<true>(splats, count, width, image);
+}
+
+extern "C" void blend_black(const Splat* splats, int count, int width, float* image) {
+    composite<false>(splats, count, width, image);
 }
