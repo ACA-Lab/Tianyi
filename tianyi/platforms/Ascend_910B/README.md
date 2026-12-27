@@ -325,6 +325,7 @@
 - [Nail Set Diffuser](nail_set_diffuser/)
 - [Japanese Stable Diffusion](japanese_stable_diffusion/)
 - [Runway Stable Diffusion v1.5](runway_stable_diffusion_v1_5/)
+- [Midjourney v4 PaintArt](midjourney_paintart/)
 
 ## SDXS
 
