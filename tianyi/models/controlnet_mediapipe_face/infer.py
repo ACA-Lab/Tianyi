@@ -19,7 +19,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     controlnet = ControlNetModel.from_pretrained(
         **config["controlnet"], variant="fp16", torch_dtype=torch.float16
     )
@@ -49,15 +49,17 @@ def load_pipeline(config):
         feature_extractor=None,
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
     return pipe, MediapipeFaceDetector()
 
 
-def generate(runtime, request, sampling):
+def generate(runtime, request, sampling, *, sample=None):
     pipe, detector = runtime
     with Image.open(request["image"]) as source:
         condition = render_face(detector, source.convert("RGB"))
+    if sample is not None:
+        return sample(pipe, request, sampling, condition)
     generator = torch.Generator(device="cuda:0").manual_seed(request["seed"])
     with torch.inference_mode():
         image = pipe(

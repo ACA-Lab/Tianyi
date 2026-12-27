@@ -617,3 +617,6 @@ RUN . /opt/tianyi/model-sources.env \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flax \
         absl-py==2.3.1 flax==0.10.7 msgpack==1.1.2 treescope==0.1.10 rich==13.9.4 \
         markdown-it-py==3.0.0 mdurl==0.1.2 Pygments==2.19.2
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/face-mesh \
+        mediapipe==0.10.18 protobuf==4.25.8 attrs==26.1.0 absl-py==2.5.0 flatbuffers==24.3.25
