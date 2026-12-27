@@ -452,7 +452,11 @@ RUN . /tmp/meissonic.env \
     && tar xzf /tmp/meissonic.tgz -C "$package" --strip-components=2 --wildcards '*/src/pipeline.py' '*/src/scheduler.py' '*/src/transformer.py' \
     && tar xOzf /tmp/meissonic.tgz "Meissonic-$MEISSONIC_REVISION/LICENSE" > "$package/LICENSE" \
     && sed -i -e 's/^from src\.scheduler import/from .scheduler import/' -e 's/^from src\.transformer import/from .transformer import/' "$package/pipeline.py" \
-    && sed -i -e 's/torch.zeros_like(t, device=device).uniform_(0, 1, generator=generator)/sampler.uniform(t, generator)/' -e 's/torch.multinomial(probs_/sampler.multinomial(probs_/' "$package/scheduler.py" \
+    && weights="https://huggingface.co/MeissonFlow/Meissonic/resolve/$MEISSONIC_MODEL_REVISION" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('$weights/scheduler/scheduler.py', '$package/checkpoint_scheduler.py')" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('$weights/transformer/transformer.py', '$package/checkpoint_transformer.py')" \
+    && sed -i -e 's/torch.zeros_like(t, device=device).uniform_(0, 1, generator=generator)/sampler.uniform(t, generator)/' -e 's/torch.multinomial(probs_/sampler.multinomial(probs_/' \
+        "$package/scheduler.py" "$package/checkpoint_scheduler.py" \
     && rm /tmp/meissonic.tgz /tmp/meissonic.env
 
 ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2

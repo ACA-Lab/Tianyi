@@ -134,6 +134,7 @@
 - [Archer Diffusion](archer_diffusion/)
 - [TrinArt CUDA Successor](trinart_cuda_successor/)
 - [Arcane Diffusion](arcane_diffusion/)
+- [Meissonic](meissonic/)
 - [Monetico](monetico/)
 - [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
 - [BigLoveKlein1 FP8](biglove_klein_1_fp8/)

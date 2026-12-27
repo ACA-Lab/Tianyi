@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 from contextlib import contextmanager
+from unittest.mock import patch
 
 import torch
 
@@ -42,7 +43,7 @@ class TokenSampler:
 
     def multinomial(self, probs, count, generator):
         if count != 1 or probs.shape != self.probs.shape:
-            raise ValueError("Expected one draw per Monetico image token")
+            raise ValueError("Expected one draw per image token")
         self.probs.copy_(probs)
         return self.draw(torch.int64, generator).view(TOKENS, 1)
 
@@ -51,8 +52,8 @@ class TokenSampler:
 
 
 @contextmanager
-def token_sampler():
-    fd = os.memfd_create("monetico")
+def token_sampler(scheduler):
+    fd = os.memfd_create("token_probs")
     try:
         probs = probabilities(fd)
         env = {
@@ -67,7 +68,9 @@ def token_sampler():
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
         ) as worker:
-            yield TokenSampler(worker, probs)
+            sampler = TokenSampler(worker, probs)
+            with patch.object(scheduler, "sampler", sampler, create=True):
+                yield sampler
     finally:
         os.close(fd)
 
