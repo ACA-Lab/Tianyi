@@ -211,35 +211,51 @@
      def forward(self, *args, **kwargs):
 --- a/far/pipelines/pipeline_wan_anyflow.py
 +++ b/far/pipelines/pipeline_wan_anyflow.py
-@@ -29,5 +29,5 @@
- from diffusers.pipelines.wan.pipeline_output import WanPipelineOutput
+@@ -30,4 +30,5 @@
  from diffusers.utils import is_ftfy_available, logging
--from diffusers.utils.torch_utils import randn_tensor
-+from tianyi.platforms.Ascend_910B.noise import draw_noise as randn_tensor
+ from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.noise import draw_noise
  from diffusers.video_processor import VideoProcessor
  from einops import rearrange
-@@ -120,5 +120,5 @@
+@@ -85,4 +86,6 @@
+     """
+
++    stage_models = False
++    use_cpu_noise = False
+     model_cpu_offload_seq = 'text_encoder->transformer->vae'
+     _callback_tensor_inputs = ['latents', 'prompt_embeds', 'negative_prompt_embeds']
+@@ -120,5 +123,5 @@
          dtype: Optional[torch.dtype] = None,
      ):
 -        device = device or self._execution_device
 +        device = device or torch.device("npu:0")
          dtype = dtype or self.text_encoder.dtype
 
-@@ -191,5 +191,5 @@
+@@ -191,5 +194,5 @@
                  torch dtype
          """
 -        device = device or self._execution_device
 +        device = device or torch.device("npu:0")
 
          prompt = [prompt] if isinstance(prompt, str) else prompt
-@@ -336,5 +336,5 @@
+@@ -304,5 +307,8 @@
+             )
+
+-        latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++        if self.use_cpu_noise:
++            latents = randn_tensor(shape, generator=generator, device="cpu", dtype=dtype).to(device)
++        else:
++            latents = draw_noise(shape, generator=generator, device=device, dtype=dtype)
+         latents = rearrange(latents, 'b c t h w -> b t c h w')
+         return latents
+@@ -336,5 +342,5 @@
          # normalize: [0, 1] -> [-1, 1]
          context_sequence = context_sequence * 2 - 1
 -        context_sequence = self.encode_latents(context_sequence.to(dtype=self.vae.dtype, device=self._execution_device), sample=False)
 +        context_sequence = self.encode_latents(context_sequence.to(dtype=self.vae.dtype, device=torch.device("npu:0")), sample=False)
          context_sequence = rearrange(context_sequence, 'b c t h w -> b t c h w')
          return context_sequence
-@@ -412,6 +412,6 @@
+@@ -412,6 +418,6 @@
                  noise_pred = self.transformer(
                      hidden_states=latent_model_input,
 -                    timestep=timestep,
@@ -248,7 +264,7 @@
 +                    r_timestep=r_timestep.float().to(device),
                      encoder_hidden_states=prompt_embeds,
                      return_dict=False,
-@@ -423,12 +423,14 @@
+@@ -423,12 +429,14 @@
                      noise_pred = noise_uncond + guidance_scale * (noise_pred - noise_uncond)
 
 -                latents = self.scheduler.step(noise_pred, t, latents, r).prev_sample
@@ -266,10 +282,43 @@
 +        self.scheduler.set_timesteps(num_inference_steps, device="cpu")
          timesteps = self.scheduler.timesteps
          timesteps = torch.cat([timesteps, timesteps.new_tensor([0])])
-@@ -502,5 +504,5 @@
+@@ -502,5 +510,5 @@
          self._interrupt = False
 
 -        device = self._execution_device
 +        device = torch.device("npu:0")
 
          # 2. Define call parameters
+@@ -512,4 +520,6 @@
+             batch_size = prompt_embeds.shape[0]
+
++        if self.stage_models:
++            self.text_encoder.to(device)
+         # 3. Encode input prompt
+         prompt_embeds, negative_prompt_embeds = self.encode_prompt(
+@@ -524,4 +534,8 @@
+         )
+
++        if self.stage_models:
++            self.text_encoder.cpu()
++            torch.npu.empty_cache()
++            self.transformer.to(device)
+         transformer_dtype = torch.bfloat16
+         prompt_embeds = prompt_embeds.to(transformer_dtype)
+@@ -563,4 +577,8 @@
+
+         if not output_type == 'latent':
++            if self.stage_models:
++                self.transformer.cpu()
++                torch.npu.empty_cache()
++                self.vae.to(device)
+             latents = latents.to(self.vae.dtype)
+             latents_mean = (
+@@ -574,4 +592,7 @@
+             latents = latents / latents_std + latents_mean
+             video = self.vae.decode(latents, return_dict=False)[0]
++            if self.stage_models:
++                self.vae.cpu()
++                torch.npu.empty_cache()
+             video = self.video_processor.postprocess_video(video, output_type=output_type)
+         else:
