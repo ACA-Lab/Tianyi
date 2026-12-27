@@ -144,6 +144,7 @@ def main(
     save_node="21",
     handlers=None,
     encode=None,
+    output_field="video",
 ):
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
@@ -180,7 +181,7 @@ def main(
                 lookup,
                 models,
                 save_node=save_node,
-                output_field="images" if encode else "video",
+                output_field=output_field,
                 handlers={
                     "ResizeImageMaskNode": resize_image,
                     "ComfyMathExpression": math_expression,

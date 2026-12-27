@@ -136,8 +136,15 @@ def render_frames(
         cache[key] = result
         return result
 
-    output, index = graph[save_node]["inputs"][output_field]
-    frames = run(output)[index]
+    def resolve(field):
+        output, index = graph[save_node]["inputs"][field]
+        return run(output)[index]
+
+    frames = (
+        tuple(resolve(field) for field in output_field)
+        if isinstance(output_field, tuple)
+        else resolve(output_field)
+    )
     cache.clear()
     return frames
 

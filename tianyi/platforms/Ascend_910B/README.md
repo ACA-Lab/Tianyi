@@ -648,6 +648,7 @@
 - [LTX-2 LoRA TEAR](ltx2_lora_tear/)
 - [LTX-2 Squish](ltx2_squish/)
 - [LTX-2.3 Cinemagraph LoRA](ltx23_cinemagraph_lora/)
+- [RuneXX LTX-2.3 Workflows](ltx23_runexx_workflows/)
 
 ## Wan2.1-Fun
 
