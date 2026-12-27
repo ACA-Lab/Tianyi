@@ -467,6 +467,7 @@
 
 ## Stable Diffusion image editing
 
+- [Lambda Image Variations (PNDM)](sd_image_variations/)
 - [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
 - [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
 - [DreamShaper 8 inpainting](dreamshaper_8_inpainting/)
