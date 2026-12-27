@@ -28,7 +28,7 @@ def generate(requests, *, extra_server_args=()):
                 save_output(server, work, graph, request["output"])
 
 
-def main(*, extra_server_args=()):
+def parse_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -43,7 +43,11 @@ def main(*, extra_server_args=()):
         if not args.prompt or args.output is None:
             parser.error("--video requires --prompt and --output")
         requests = [vars(args)]
-    generate(requests, extra_server_args=extra_server_args)
+    return requests
+
+
+def main(*, extra_server_args=()):
+    generate(parse_requests(), extra_server_args=extra_server_args)
 
 
 if __name__ == "__main__":

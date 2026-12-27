@@ -66,6 +66,12 @@ def video_nodes(work, config, *, native_noise=False):
     comfy.float._ck_stochastic_rounding_fp8 = rounded
 
     def resolve(name):
+        if name == "LockedVideoFixture":
+            from tianyi.models.ltx23_3dreal.comfy_nodes.video_fixture import (
+                LockedVideoFixture,
+            )
+
+            return LockedVideoFixture
         if name in {"LockedRestorationFixture", "ProfileOfficialGpuTiledDecode"}:
             from tianyi.models.ltx23_deblur.comfy_nodes import deblur
 
@@ -153,6 +159,7 @@ def main(
     image_node=None,
     prepare_image=None,
     video_node=None,
+    video_key="file",
     prompt_node="5",
     format_prompt=str,
     copy_input=False,
@@ -213,7 +220,7 @@ def main(
             if video_node:
                 filename = f"input-{index:03d}.mp4"
                 shutil.copyfile(request["video"], work / "input" / filename)
-                graph[video_node]["inputs"]["file"] = filename
+                graph[video_node]["inputs"][video_key] = filename
             if prepare_input:
                 prepare_input(work / "input", graph, request)
             video = render_frames(

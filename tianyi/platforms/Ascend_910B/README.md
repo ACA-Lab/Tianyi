@@ -854,3 +854,4 @@
 - [LTX-2.3 Ingredients](ltx23_ingredients/)
 - [LTX-2.3 Ingredients Multishot](ltx23_ingredients_multishot/)
 - [LTX-2.3 Relight](ltx23_relight/)
+- [LTX-2.3 3DREAL](ltx23_3dreal/)
