@@ -39,7 +39,6 @@ def sampler_noise():
 def load_gguf(graph, *, folder="diffusion_models", cast_unquantized=False):
     import comfy.sd
     import folder_paths
-    import nodes
     from gguf_nodes.dequant import dequantize_tensor, is_quantized
     from gguf_nodes.loader import gguf_sd_loader
 
@@ -56,6 +55,12 @@ def load_gguf(graph, *, folder="diffusion_models", cast_unquantized=False):
         model_options={"dtype": torch.bfloat16},
         metadata=extra.get("metadata", {}),
     )
+    return load_components(graph, model)
+
+
+def load_components(graph, model):
+    import nodes
+
     clip = nodes.DualCLIPLoader().load_clip(**graph["2"]["inputs"])[0]
     vae = nodes.VAELoader().load_vae(**graph["3"]["inputs"])[0]
     return model, clip, vae, nodes.VAEDecode()
@@ -110,6 +115,39 @@ def render(graph, requests, loader):
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray((pixels.clip(0, 1) * 255).astype(np.uint8)).save(output)
+
+
+def rms_norm(x, weight, eps):
+    # PyTorch 2.6 rounds epsilon to the input dtype before FP32 accumulation.
+    eps = (
+        torch.finfo(x.dtype).eps
+        if eps is None
+        else float(torch.tensor(eps, dtype=x.dtype))
+    )
+    values = x.contiguous().float()
+    scale = torch.rsqrt(values.square().mean(dim=-1, keepdim=True) + eps)
+    normalized = (values * scale).to(x.dtype)
+    return normalized if weight is None else normalized * weight
+
+
+def render_with_rms_norm(graph, requests, loader):
+    import comfy.ops as ops
+
+    norm = ops.disable_weight_init.RMSNorm
+    original = norm.forward
+
+    def forward(layer, x):
+        if x.device.type != "npu" or x.dtype != torch.bfloat16:
+            return original(layer, x)
+        ops.run_every_op()
+        if layer.comfy_cast_weights or layer.weight_function or layer.bias_function:
+            source = layer if layer.weight is not None else None
+            with ops.CastBiasWeightContext(source, x, offloadable=True) as (weight, _):
+                return rms_norm(x, weight, layer.eps)
+        return rms_norm(x, layer.weight, layer.eps)
+
+    with patch.object(norm, "forward", forward):
+        render(graph, requests, loader)
 
 
 def main(name, loader=load_gguf):
