@@ -16,3 +16,9 @@ Build the shared image and select a C500 render node.
 ```sh
 python3 -m evaluation.vkitti2_future.evaluate_MUXIC500
 ```
+
+[Ascend 910B inference](../../tianyi/platforms/Ascend_910B/vista/README.md)
+
+```sh
+python3 -m evaluation.vkitti2_future.evaluate_ascend910b
+```

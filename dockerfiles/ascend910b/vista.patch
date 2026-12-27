@@ -1,0 +1,268 @@
+--- a/sample.py
++++ b/sample.py
+@@ -172,5 +172,5 @@
+
+
+-def load_img(file_name, target_height=320, target_width=576, device="cuda"):
++def load_img(file_name, target_height=320, target_width=576, device="npu"):
+     if file_name is not None:
+         image = Image.open(file_name)
+--- a/sample_utils.py
++++ b/sample_utils.py
+@@ -13,5 +13,5 @@
+ from tqdm import tqdm
+
+-from train import save_img_seq_to_video
++from video_writer import save_img_seq_to_video
+ from vwm.modules.diffusionmodules.sampling import EulerEDMSampler
+ from vwm.util import default, instantiate_from_config
+@@ -37,10 +37,10 @@
+         model.model.half()
+     else:
+-        model.cuda()
++        model.npu()
+     return model
+
+
+ def load_model(model):
+-    model.cuda()
++    model.npu()
+
+
+@@ -49,5 +49,5 @@
+     if lowvram_mode:
+         model.cpu()
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+
+@@ -70,9 +70,5 @@
+             raise NotImplementedError("Please convert the checkpoint to safetensors first")
+
+-        missing, unexpected = model.load_state_dict(svd, strict=False)
+-        if len(missing) > 0:
+-            print(f"Missing keys: {missing}")
+-        if len(unexpected) > 0:
+-            print(f"Unexpected keys: {unexpected}")
++        model.load_state_dict(svd, strict=True)
+
+     model = initial_model_load(model)
+@@ -230,5 +226,5 @@
+
+
+-def get_batch(keys, value_dict, N: Union[List, ListConfig], device="cuda"):
++def get_batch(keys, value_dict, N: Union[List, ListConfig], device="npu"):
+     # hardcoded demo setups, might undergo some changes in the future
+     batch = dict()
+@@ -293,5 +289,5 @@
+         force_uc_zero_embeddings: Optional[List] = None,
+         initial_cond_indices: Optional[List] = None,
+-        device="cuda"
++        device="npu"
+ ):
+     if initial_cond_indices is None:
+--- a/vwm/models/diffusion.py
++++ b/vwm/models/diffusion.py
+@@ -152,5 +152,5 @@
+         n_samples = default(self.en_and_decode_n_samples_a_time, z.shape[0])
+         all_out = list()
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+             if overlap < n_samples:
+                 previous_z = z[:overlap]
+@@ -185,5 +185,5 @@
+         n_rounds = math.ceil(x.shape[0] / n_samples)
+         all_out = list()
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+             for n in range(n_rounds):
+                 out = self.first_stage_model.encode(
+--- a/vwm/modules/attention.py
++++ b/vwm/modules/attention.py
+@@ -47,12 +47,5 @@
+     )
+
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    print("No module `xformers`, processing without it")
++from tianyi.platforms.Ascend_910B.vista.attention import attention
+
+
+@@ -281,10 +274,5 @@
+             nn.Dropout(dropout)
+         )
+-        self.attention_op: Optional[Any] = None
+-
+-        if causal:
+-            self.attn_bias = xformers.ops.LowerTriangularMask()
+-        else:
+-            self.attn_bias = None
++        self.causal = causal
+
+         if zero_init:
+@@ -381,29 +369,5 @@
+             raise NotImplementedError
+         else:
+-            # actually compute the attention, what we cannot get enough of
+-            if batchify_xformers:
+-                max_bs = 32768  # >65536 will result in wrong outputs
+-                n_batches = math.ceil(q.shape[0] / max_bs)
+-                out = list()
+-                for i_batch in range(n_batches):
+-                    batch = slice(i_batch * max_bs, (i_batch + 1) * max_bs)
+-                    out.append(
+-                        xformers.ops.memory_efficient_attention(
+-                            q[batch],
+-                            k[batch],
+-                            v[batch],
+-                            attn_bias=self.attn_bias,
+-                            op=self.attention_op
+-                        )
+-                    )
+-                out = torch.cat(out, 0)
+-            else:
+-                out = xformers.ops.memory_efficient_attention(
+-                    q,
+-                    k,
+-                    v,
+-                    attn_bias=self.attn_bias,
+-                    op=self.attention_op
+-                )
++            out = attention(q, k, v, causal=self.causal)
+
+         out = (
+@@ -445,19 +409,4 @@
+         super().__init__()
+         assert attn_mode in self.ATTENTION_MODES
+-        if attn_mode != "softmax" and not XFORMERS_IS_AVAILABLE:
+-            print(
+-                f"Attention mode `{attn_mode}` is not available. Falling back to native attention. "
+-                f"This is not a problem in Pytorch >= 2.0. You are running with PyTorch version {torch.__version__}"
+-            )
+-            attn_mode = "softmax"
+-        elif attn_mode == "softmax" and not SDP_IS_AVAILABLE:
+-            print("We do not support vanilla attention anymore, as it is too expensive")
+-            if not XFORMERS_IS_AVAILABLE:
+-                assert (
+-                    False
+-                ), "Please install xformers via e.g. `pip install xformers==0.0.16`"
+-            else:
+-                print("Falling back to xformers efficient attention")
+-                attn_mode = "softmax-xformers"
+         attn_cls = self.ATTENTION_MODES[attn_mode]
+         if version.parse(torch.__version__) >= version.parse("2.0.0"):
+--- a/vwm/modules/diffusionmodules/model.py
++++ b/vwm/modules/diffusionmodules/model.py
+@@ -10,12 +10,5 @@
+ from packaging import version
+
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    print("No module `xformers`, processing without it")
++from tianyi.platforms.Ascend_910B.vista.attention import attention
+
+ from vwm.modules.attention import LinearAttention, MemoryEfficientCrossAttention
+@@ -214,7 +207,5 @@
+             (q, k, v)
+         )
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        out = attention(q, k, v)
+
+         out = (
+@@ -250,10 +241,4 @@
+         "none"
+     ], f"attn_type `{attn_type}` unknown"
+-    if version.parse(torch.__version__) < version.parse("2.0.0") and attn_type != "none":
+-        assert XFORMERS_IS_AVAILABLE, (
+-            f"We do not support vanilla attention in {torch.__version__} anymore as it is too expensive, "
+-            f"please install xformers via e.g. `pip install xformers==0.0.16`"
+-        )
+-        attn_type = "vanilla-xformers"
+     print(f"Making attention of type `{attn_type}` with {in_channels} in_channels")
+     if attn_type == "vanilla":
+--- a/vwm/modules/diffusionmodules/sampling.py
++++ b/vwm/modules/diffusionmodules/sampling.py
+@@ -20,5 +20,5 @@
+             guider_config: Union[Dict, ListConfig, OmegaConf, None] = None,
+             verbose: bool = False,
+-            device: str = "cuda"
++            device: str = "npu"
+     ):
+         self.num_steps = num_steps
+--- a/vwm/modules/diffusionmodules/util.py
++++ b/vwm/modules/diffusionmodules/util.py
+@@ -26,5 +26,5 @@
+
+     B, C, H, W = x_freq.shape
+-    mask = torch.ones((B, C, H, W)).cuda()
++    mask = torch.ones((B, C, H, W)).npu()
+
+     for h in range(H):
+@@ -54,5 +54,5 @@
+
+     B, C, T, H, W = x_freq.shape
+-    mask = torch.ones((B, C, T, H, W)).cuda()
++    mask = torch.ones((B, C, T, H, W)).npu()
+
+     for t in range(T):
+@@ -111,5 +111,5 @@
+         ctx.gpu_autocast_kwargs = {
+             "enabled": torch.is_autocast_enabled(),
+-            "dtype": torch.get_autocast_gpu_dtype(),
++            "dtype": torch.get_autocast_dtype("npu"),
+             "cache_enabled": torch.is_autocast_cache_enabled()
+         }
+@@ -122,5 +122,5 @@
+         ctx.input_params = [x.requires_grad_(True) for x in ctx.input_params]
+         ctx.input_tensors = [x.detach().requires_grad_(True) for x in ctx.input_tensors]
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.npu.amp.autocast(**ctx.gpu_autocast_kwargs):
+             # fixes a bug where the first op in run_function modifies the Tensor storage in place,
+             # which is not allowed for detach()'d Tensors
+--- a/vwm/modules/encoders/modules.py
++++ b/vwm/modules/encoders/modules.py
+@@ -190,5 +190,5 @@
+             # version="path_to/openai/clip-vit-large-patch14/pytorch_model.bin",
+             version="openai/clip-vit-large-patch14",
+-            device="cuda",
++            device="npu",
+             max_length=77,
+             freeze=True,
+@@ -259,5 +259,5 @@
+             # version="path_to/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/open_clip_pytorch_model.bin",
+             version="laion2b_s32b_b79k",
+-            device="cuda",
++            device="npu",
+             max_length=77,
+             freeze=True,
+@@ -480,5 +480,5 @@
+                 vid = vid + noise * append_dims(sigmas, vid.ndim)
+
+-            with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++            with torch.autocast("npu", enabled=not self.disable_encoder_autocast):
+                 n_samples = default(self.en_and_decode_n_samples_a_time, vid.shape[0])
+                 n_rounds = math.ceil(vid.shape[0] / n_samples)
+--- a/vwm/util.py
++++ b/vwm/util.py
+@@ -47,7 +47,7 @@
+ def autocast(f, enabled=True):
+     def do_autocast(*args, **kwargs):
+-        with torch.cuda.amp.autocast(
++        with torch.npu.amp.autocast(
+                 enabled=enabled,
+-                dtype=torch.get_autocast_gpu_dtype(),
++                dtype=torch.get_autocast_dtype("npu"),
+                 cache_enabled=torch.is_autocast_cache_enabled()
+         ):

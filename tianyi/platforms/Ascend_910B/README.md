@@ -970,6 +970,7 @@
 ## Video prediction
 
 - [commaVQ GPT-2 Medium](commavq_gpt2m/)
+- [Vista](vista/)
 
 ## SDXL image editing
 

@@ -56,11 +56,14 @@ def prepare(output):
     (output / "requests.json").write_text(json.dumps(requests, indent=2) + "\n")
 
 
-def main():
+def main(
+    *,
+    inference=ROOT / "tianyi/models/vista/run.sh",
+    score_command=(ROOT / "scripts/run_a100.sh", "a100-cu124-vista-score", "python"),
+    output_dir=ROOT / "outputs/vista/vkitti2",
+):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/vista/vkitti2"
-    )
+    parser.add_argument("--output-dir", type=Path, default=output_dir)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
@@ -69,7 +72,7 @@ def main():
     if not args.score_only:
         subprocess.run(
             [
-                ROOT / "tianyi/models/vista/run.sh",
+                inference,
                 "--requests",
                 "/outputs/requests.json",
                 "--output-dir",
@@ -79,13 +82,7 @@ def main():
             check=True,
         )
     subprocess.run(
-        [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-vista-score",
-            "python",
-            "-m",
-            "evaluation.vkitti2_future.score",
-        ],
+        [*score_command, "-m", "evaluation.vkitti2_future.score"],
         env=env,
         check=True,
     )

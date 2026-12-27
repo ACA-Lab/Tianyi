@@ -1842,3 +1842,17 @@ RUN root=/opt/tianyi/zenctrl && src="ZenCtrl-$ZENCTRL_REVISION" && mkdir -p "$ro
     && echo 'cd3330bef01a4e2edb00ba201530b6fce29d92d6c5a750e6f73dd0f2cf4bf5f3  /tmp/zenctrl.tgz' | sha256sum -c - \
     && tar -xzf /tmp/zenctrl.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/flux" \
     && rm /tmp/zenctrl.tgz
+
+ARG VISTA_REVISION=cc9821b4253ca7987c32757613d2fc2448fa9f5d
+COPY ascend910b/vista.patch /tmp/
+RUN root=/opt/tianyi/vista/src && src="Vista-$VISTA_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenDriveLab/Vista/tar.gz/$VISTA_REVISION" -o /tmp/vista.tgz \
+    && echo '163468a6e664aa7eab8830faab64f3f940b5f8c2e2af96370d2318b7f21561cf  /tmp/vista.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/vista.tgz -C "$root" --strip-components=1 \
+        "$src/LICENSE" "$src/configs/inference/vista.yaml" "$src/vwm" "$src/init_proj_path.py" "$src/sample.py" "$src/sample_utils.py" \
+    && tar -xOf /tmp/vista.tgz "$src/train.py" \
+        | sed -n '/^import imageio$/p; /^def save_img_seq_to_video(/,/^$/p' > "$root/video_writer.py" \
+    && grep -q '^def save_img_seq_to_video(' "$root/video_writer.py" \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/vista.patch \
+    && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/vista.tgz /tmp/vista.patch
