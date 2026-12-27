@@ -781,6 +781,10 @@
 - [QuantStack Qwen-Image Q6_K](quantstack_qwen_image_q6_k/)
 - [QuantStack Qwen-Image-Distill Q6_K](quantstack_qwen_image_distill_q6_k/)
 
+## SVG-T2I
+
+- [SVG-T2I T274M](svg_t2i/)
+
 ## Nitro-E
 
 - [Nitro-E 512](nitro_e/)

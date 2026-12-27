@@ -2150,3 +2150,19 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/pid && mkdir -p "$root" \
     && sed -i '/^from pid\./d; /^def _flux_vae(/,$d' "$root/pid/_src/tokenizers/flux_vae.py" \
     && sed -i '/^from hydra/d; /^from pid\./d; s/L(PidNet)(/dict(/; /^PID_SR4X_V1PT5 =/,$d' "$root/pid/_src/configs/common/defaults/net.py" \
     && rm /tmp/model-sources.env /tmp/pid.tgz /tmp/pid.patch
+
+COPY model-sources.env svg-t2i-inputs.patch ascend910b/svg-t2i.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/svg-t2i && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingTeam/SVG-T2I/tar.gz/$SVG_T2I_REVISION" -o /tmp/svg-t2i.tgz \
+    && echo 'b48e3152129f7d76316bd4812b8bd5d1732c04ecc3e9a657dfb503ac7cba3886  /tmp/svg-t2i.tgz' | sha256sum -c - \
+    && source="SVG-T2I-$SVG_T2I_REVISION" \
+    && tar -xOzf /tmp/svg-t2i.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/svg-t2i.tgz -C "$root" --strip-components=2 \
+        "$source/svg_t2i/sample_svg_t2i.py" "$source/svg_t2i/dinov3" "$source/svg_t2i/ldm" \
+        "$source/svg_t2i/models" "$source/svg_t2i/transport" "$source/svg_t2i/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i-inputs.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i.patch \
+    && ln -s /opt/vbench/fairscale /opt/wan/timm /opt/sd15/numpy* /opt/tianyi/lightningdit/torchdiffeq \
+        /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" pytorch-lightning==2.6.0 \
+    && rm /tmp/model-sources.env /tmp/svg-t2i.tgz /tmp/svg-t2i-inputs.patch /tmp/svg-t2i.patch

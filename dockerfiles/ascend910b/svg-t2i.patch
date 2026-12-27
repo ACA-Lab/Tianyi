@@ -1,0 +1,275 @@
+--- a/models/model_dino.py
++++ b/models/model_dino.py
+@@ -157,24 +157,8 @@
+-        """
+-        Apply rotary embeddings to input tensors using the given frequency
+-        tensor.
+-
+-        This function applies rotary embeddings to the given query 'xq' and
+-        key 'xk' tensors using the provided frequency tensor 'freqs_cis'. The
+-        input tensors are reshaped as complex numbers, and the frequency tensor
+-        is reshaped for broadcasting compatibility. The resulting tensors
+-        contain rotary embeddings and are returned as real tensors.
+-
+-        Args:
+-            x_in (torch.Tensor): Query or Key tensor to apply rotary embeddings.
+-            freqs_cis (torch.Tensor): Precomputed frequency tensor for complex
+-                exponentials.
+-
+-        Returns:
+-            Tuple[torch.Tensor, torch.Tensor]: Tuple of modified query tensor
+-                and key tensor with rotary embeddings.
+-        """
+-        with torch.cuda.amp.autocast(enabled=False):
+-            x = torch.view_as_complex(x_in.float().reshape(*x_in.shape[:-1], -1, 2))
+-            freqs_cis = freqs_cis.unsqueeze(2)
+-            x_out = torch.view_as_real(x * freqs_cis).flatten(3)
+-            return x_out.type_as(x_in)
++        """Apply rotary frequencies stored as real and imaginary FP32 pairs."""
++        with torch.autocast(x_in.device.type, enabled=False):
++            x = x_in.float().reshape(*x_in.shape[:-1], -1, 2)
++            freqs = freqs_cis.unsqueeze(2)
++            xr, xi = x.unbind(-1)
++            fr, fi = freqs.unbind(-1)
++            output = torch.stack((xr * fr - xi * fi, xr * fi + xi * fr), dim=-1)
++            return output.flatten(3).type_as(x_in)
+@@ -238,1 +222,1 @@
+-        x_mask: torch.Tensor,
++        x_mask: List[int],
+@@ -275,49 +259,11 @@
+-        # ====== Key logic: determine whether to use FlashAttention ======
+-        global _HAS_FLASH_ATTN
+-        if _HAS_FLASH_ATTN and dtype in [torch.float16, torch.bfloat16]:
+-            # begin var_len flash attn (only executed when FlashAttention is available and dtype is FP16/BF16)
+-            (
+-                query_states,
+-                key_states,
+-                value_states,
+-                indices_q,
+-                cu_seq_lens,
+-                max_seq_lens,
+-            ) = self._upad_input(xq, xk, xv, x_mask, seqlen)
+-
+-            cu_seqlens_q, cu_seqlens_k = cu_seq_lens
+-            max_seqlen_in_batch_q, max_seqlen_in_batch_k = max_seq_lens
+-
+-            attn_output_unpad = flash_attn_varlen_func(
+-                query_states,
+-                key_states,
+-                value_states,
+-                cu_seqlens_q=cu_seqlens_q,
+-                cu_seqlens_k=cu_seqlens_k,
+-                max_seqlen_q=max_seqlen_in_batch_q,
+-                max_seqlen_k=max_seqlen_in_batch_k,
+-                dropout_p=0.0,
+-                causal=False,
+-                softmax_scale=softmax_scale,
+-            )
+-            output = pad_input(attn_output_unpad, indices_q, bsz, seqlen)
+-            # end var_len_flash_attn
+-        else:
+-            # Standard PyTorch attention path (GQA logic)
+-            n_rep = self.n_local_heads // self.n_local_kv_heads
+-            if n_rep >= 1:
+-                xk = xk.unsqueeze(3).repeat(1, 1, 1, n_rep, 1).flatten(2, 3)
+-                xv = xv.unsqueeze(3).repeat(1, 1, 1, n_rep, 1).flatten(2, 3)
+-
+-            output = (
+-                F.scaled_dot_product_attention(
+-                    xq.permute(0, 2, 1, 3),
+-                    xk.permute(0, 2, 1, 3),
+-                    xv.permute(0, 2, 1, 3),
+-                    attn_mask=x_mask.bool().view(bsz, 1, 1, seqlen).expand(-1, self.n_local_heads, seqlen, -1),
+-                    scale=softmax_scale,
+-                )
+-                .permute(0, 2, 1, 3)
+-                .to(dtype)
+-            )
+-        # ==========================================================
++        # Masks are contiguous prefixes for the prompt and image tokens.
++        import torch_npu
++
++        outputs = []
++        for row, length in enumerate(x_mask):
++            q, k, v = [a[row:row + 1, :length].contiguous() for a in (xq, xk, xv)]
++            out = torch_npu.npu_fusion_attention(
++                q, k, v, self.n_local_heads, "BSND", scale=softmax_scale, keep_prob=1.0
++            )[0]
++            outputs.append(F.pad(out, (0, 0, 0, 0, 0, seqlen - length)) if length != seqlen else out)
++        output = torch.cat(outputs, dim=0)
+@@ -444,1 +390,1 @@
+-        x_mask: torch.Tensor,
++        x_mask: List[int],
+@@ -539,1 +485,3 @@
+-        self.freqs_cis = NextDiT.precompute_freqs_cis(self.axes_dims, self.axes_lens, theta=self.theta)
++        # Keep the author's CPU frequency construction and transfer real pairs.
++        freqs = NextDiT.precompute_freqs_cis(self.axes_dims, self.axes_lens, theta=self.theta)
++        self.freqs_cis = [torch.view_as_real(values).contiguous() for values in freqs]
+@@ -542,1 +490,2 @@
+-        self.freqs_cis = [freqs_cis.to(ids.device) for freqs_cis in self.freqs_cis]
++        self.freqs_cis = [values.to(ids.device) for values in self.freqs_cis]
++        batch, length = ids.shape[:2]
+@@ -544,8 +493,7 @@
+-        for i in range(len(self.axes_dims)):
+-            # import torch.distributed as dist
+-            # if not dist.is_initialized() or dist.get_rank() == 0:
+-            #     import pdb
+-            #     pdb.set_trace()
+-            index = ids[:, :, i:i+1].repeat(1, 1, self.freqs_cis[i].shape[-1]).to(torch.int64)
+-            result.append(torch.gather(self.freqs_cis[i].unsqueeze(0).repeat(index.shape[0], 1, 1), dim=1, index=index))
+-        return torch.cat(result, dim=-1)
++        for axis, values in enumerate(self.freqs_cis):
++            positions, pairs, components = values.shape
++            indices = ids[:, :, axis : axis + 1].to(torch.int64).unsqueeze(-1)
++            indices = indices.expand(batch, length, pairs, components)
++            frequencies = values.unsqueeze(0).expand(batch, positions, pairs, components)
++            result.append(torch.gather(frequencies, 1, indices))
++        return torch.cat(result, dim=2)
+@@ -740,1 +688,1 @@
+-            cap_feats = layer(cap_feats, cap_mask, cap_freqs_cis)
++            cap_feats = layer(cap_feats, l_effective_cap_len, cap_freqs_cis)
+@@ -758,1 +706,1 @@
+-            padded_img_embed = layer(padded_img_embed, padded_img_mask, img_freqs_cis, t)
++            padded_img_embed = layer(padded_img_embed, l_effective_img_len, img_freqs_cis, t)
+@@ -770,1 +718,1 @@
+-        return padded_full_embed, mask, img_sizes, l_effective_cap_len, freqs_cis
++        return padded_full_embed, [cap + img for cap, img in zip(l_effective_cap_len, l_effective_img_len)], img_sizes, l_effective_cap_len, freqs_cis
+--- a/dinov3/dinov3/hub/backbones.py
++++ b/dinov3/dinov3/hub/backbones.py
+@@ -140,1 +140,4 @@
+-        state_dict = torch.hub.load_state_dict_from_url(url, map_location="cpu", check_hash=check_hash)
++        expected = Path("pre-trained/dinov3_vits16plus_pretrain_lvd1689m-4057cbaa.pth")
++        if url != expected.resolve(strict=True).as_uri():
++            raise ValueError("Expected the local DINOv3 ViT-S/16+ checkpoint")
++        state_dict = torch.load(expected, map_location="cpu", weights_only=True)
+--- a/sample_svg_t2i.py
++++ b/sample_svg_t2i.py
+@@ -9,1 +9,2 @@
+-from diffusers.models import AutoencoderKL
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
++from tianyi.platforms.Ascend_910B.device import use_fp32
+@@ -12,1 +12,0 @@
+-import torch.distributed as dist
+@@ -146,2 +146,2 @@
+-            input_ids=text_input_ids.cuda(),
+-            attention_mask=prompt_masks.cuda(),
++            input_ids=text_input_ids.to("npu:0"),
++            attention_mask=prompt_masks.to("npu:0"),
+@@ -213,4 +213,1 @@
+-    os.environ["RANK"] = str(rank)
+-    os.environ["WORLD_SIZE"] = str(args.num_gpus)
+-    os.environ["MASTER_PORT"] = str(master_port)
+-    os.environ["MASTER_ADDR"] = "127.0.0.1"
++    use_fp32()
+@@ -218,7 +215,2 @@
+-
+-    dist.init_process_group("nccl")
+-    torch.cuda.set_device(rank)
+-    device = rank % torch.cuda.device_count()
+-    device_str = f"cuda:{device}"
+-
+-    if dist.get_rank() == 0:
++    device = device_str = "npu:0"
++    if rank == 0:
+@@ -236,2 +228,2 @@
+-            gemma_2_ckpt, torch_dtype=dtype, device_map="cuda"
+-        ).eval()
++            gemma_2_ckpt, torch_dtype=dtype, local_files_only=True
++        ).to(device).eval()
+@@ -240,2 +232,2 @@
+-            gemma_2_ckpt, torch_dtype=dtype, device_map="cuda"
+-        ).eval()
++            gemma_2_ckpt, torch_dtype=dtype, local_files_only=True
++        ).to(device).eval()
+@@ -248,1 +240,1 @@
+-    dinov3 = instantiate_from_config(encoder_config.model).cuda().eval()
++    dinov3 = instantiate_from_config(encoder_config.model).to("npu:0").eval()
+@@ -251,1 +243,1 @@
+-    dinov3_stats = torch.load("pre-trained/dinov3_s16p_layer_patchtoken_stats_dist.pt")
++    dinov3_stats = torch.load("pre-trained/dinov3_s16p_layer_patchtoken_stats_dist.pt", map_location="cpu")
+@@ -261,1 +253,1 @@
+-    if dist.get_rank() == 0:
++    if rank == 0:
+@@ -268,1 +260,1 @@
+-    model.eval().to("cuda", dtype=dtype)
++    model.eval().to(device, dtype=dtype)
+@@ -285,1 +277,2 @@
+-                )
++                ),
++                map_location="cpu",
+@@ -306,32 +299,3 @@
+-    sample_folder_dir = args.image_save_path
+-
+-    if rank == 0:
+-        os.makedirs(sample_folder_dir, exist_ok=True)
+-        os.makedirs(os.path.join(sample_folder_dir, "images"), exist_ok=True)
+-        print(f"Saving .png samples at {sample_folder_dir}")
+-    dist.barrier()
+-
+-    info_path = os.path.join(args.image_save_path, "data.json")
+-    if os.path.exists(info_path):
+-        with open(info_path, "r") as f:
+-            info = json.loads(f.read())
+-        collected_id = []
+-    else:
+-        info = []
+-        collected_id = []
+-
+-    if args.caption_path.endswith("json"):
+-        with open(args.caption_path, "r", encoding="utf-8") as file:
+-            data = json.load(file)
+-    elif args.caption_path.endswith("jsonl"):
+-        data = []
+-        with open(args.caption_path, "r", encoding="utf-8") as file:
+-            for line in file:
+-                data.append(json.loads(line))
+-    else:
+-        data = []
+-        with open(args.caption_path, "r", encoding="utf-8") as file:
+-            for line in file:
+-                text = line.strip()
+-                if text:
+-                    data.append(line.strip())
++    with open(args.caption_path, encoding="utf-8") as captions:
++        data = [json.loads(line) for line in captions]
++    os.makedirs(os.path.join(args.image_save_path, "images"), exist_ok=True)
+@@ -339,1 +302,0 @@
+-    total = len(info)
+@@ -342,1 +305,1 @@
+-    with torch.autocast("cuda", dtype):
++    with torch.autocast("npu", dtype):
+@@ -408,2 +371,2 @@
+-                torch.random.manual_seed(int(args.seed))
+-                z = torch.randn([1, 384, latent_w, latent_h], device="cuda").to(dtype)
++                torch.random.manual_seed(item["seed"])
++                z = PhiloxNoise(item["seed"])((1, 384, latent_w, latent_h), dtype=dtype, device=device)
+@@ -457,27 +420,2 @@
+-                print("sample times:", end_time-start_time)
+-
+-                # Save samples to disk as individual .png files
+-                for i, (sample, cap) in enumerate(zip(samples, caps_list)):
+-                    img = to_pil_image(sample.float())
+-                    save_path = f"{args.image_save_path}/images/{args.solver}_{args.num_sampling_steps}_{sample_id}.png"
+-                    img.save(save_path)
+-                    info.append(
+-                        {
+-                            "caption": cap,
+-                            "image_url": f"{args.image_save_path}/images/{args.solver}_{args.num_sampling_steps}_{sample_id}.png",
+-                            "resolution": f"res: {resolution}\ntime_shift: {args.time_shifting_factor}",
+-                            "solver": args.solver,
+-                            "num_sampling_steps": args.num_sampling_steps,
+-                        }
+-                    )
+-
+-                with open(info_path, "w") as f:
+-                    f.write(json.dumps(info))
+-
+-                total += len(samples)
+-                dist.barrier()
+-    # end_time = time.time()
+-    print("sample times:", end_time-start_time)
+-    dist.barrier()
+-    dist.barrier()
+-    dist.destroy_process_group()
++                img = to_pil_image(samples[0].float().cpu())
++                img.save(os.path.join(args.image_save_path, "images", f"{idx}.png"))

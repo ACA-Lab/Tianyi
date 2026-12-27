@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,7 +24,8 @@ def load_pipeline(config):
     return checkpoint / "pre-trained", text_encoder, dinov3
 
 
-def generate_image(pipeline, prompt, *, seed, **sampling):
+@contextmanager
+def sample_images(pipeline, requests, *, seed, **sampling):
     checkpoint, text_encoder, dinov3 = pipeline
     with TemporaryDirectory(prefix="svg-t2i-") as directory:
         work = Path(directory)
@@ -34,7 +36,7 @@ def generate_image(pipeline, prompt, *, seed, **sampling):
         (weights / dinov3.name).symlink_to(dinov3)
         (work / "dinov3").symlink_to(SOURCE / "dinov3", target_is_directory=True)
         captions = work / "prompt.jsonl"
-        captions.write_text(json.dumps({"prompt": prompt}) + "\n")
+        captions.write_text("".join(json.dumps(request) + "\n" for request in requests))
         output = work / "output"
         command = [
             sys.executable,
@@ -59,7 +61,12 @@ def generate_image(pipeline, prompt, *, seed, **sampling):
             env={**os.environ, "SVG_TEXT_ENCODER": text_encoder},
             check=True,
         )
-        with Image.open(next((output / "images").glob("*.png"))) as image:
+        yield output / "images"
+
+
+def generate_image(pipeline, prompt, *, seed, **sampling):
+    with sample_images(pipeline, [{"prompt": prompt}], seed=seed, **sampling) as images:
+        with Image.open(next(images.glob("*.png"))) as image:
             return image.copy()
 
 
