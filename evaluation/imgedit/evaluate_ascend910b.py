@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "varedit",
     "lcm_lora_ssd_1b",
     "stablesr_turbo",
     "magicquill",

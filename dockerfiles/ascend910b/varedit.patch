@@ -1,0 +1,61 @@
+--- a/tools/run_infinity.py
++++ b/tools/run_infinity.py
+@@ -17,7 +17,7 @@
+ import numpy as np
+ import torch
+ torch._dynamo.config.cache_size_limit=64
+-import pandas as pd
++from tianyi.platforms.Ascend_910B.varedit.sampler import Sampler
+ from transformers import AutoTokenizer, T5EncoderModel, T5TokenizerFast
+ from PIL import Image, ImageEnhance
+ import torch.nn.functional as F
+@@ -244,12 +244,12 @@
+
+         print(f'[Load Infinity weights]')
+         if checkpoint_type == 'torch':
+-            state_dict = torch.load(model_path, map_location=device)
++            state_dict = torch.load(model_path, map_location='cpu')
+             print(infinity_test.load_state_dict(state_dict))
+         elif checkpoint_type == 'torch_shard':
+             from transformers.modeling_utils import load_sharded_checkpoint
+             load_sharded_checkpoint(infinity_test, model_path, strict=False)
+-        infinity_test.rng = torch.Generator(device=device)
++        infinity_test.rng = Sampler()
+         return infinity_test
+
+ def transform(pil_img, tgt_h, tgt_w):
+--- a/infinity/models/basic.py
++++ b/infinity/models/basic.py
+@@ -15,9 +15,7 @@
+ from torch.utils.checkpoint import checkpoint
+
+-# Import flash_attn's attention
+-from flash_attn import flash_attn_func                  # q, k, or v: BLHc, ret: BLHc
+-from flash_attn import flash_attn_varlen_kvpacked_func  # qkv: N3Hc, ret: NHc
+-
+-from torch.nn.functional import scaled_dot_product_attention as slow_attn    # q, k, v: BHLc
++from tianyi.platforms.Ascend_910B.varedit.attention import (
++    flash_attn_func, flash_attn_varlen_kvpacked_func, slow_attn,
++)
+
+ # Import flash_attn's fused ops
+--- a/infinity/models/infinity.py
++++ b/infinity/models/infinity.py
+@@ -782,7 +782,7 @@
+     # sample (have to squeeze cuz multinomial can only be used on 2D tensor)
+     replacement = num_samples >= 0
+     num_samples = abs(num_samples)
+-    return torch.multinomial(logits_BlV.softmax(dim=-1).view(-1, V), num_samples=num_samples, replacement=replacement, generator=rng).view(B, l, num_samples)
++    return rng.multinomial(logits_BlV.softmax(dim=-1).view(-1, V), num_samples=num_samples, replacement=replacement).view(B, l, num_samples)
+
+ def sampling_with_top_k_top_p_also_inplace_modifying_probs_(probs_BlV: torch.Tensor, top_k: int = 0, top_p: float = 0.0, rng=None, num_samples=1) -> torch.Tensor:  # return idx, shaped (B, l)
+     B, l, V = probs_BlV.shape
+@@ -799,7 +799,7 @@
+     probs_BlV = probs_BlV / probs_BlV.sum(-1, keepdims=True)
+     replacement = num_samples >= 0
+     num_samples = abs(num_samples)
+-    return torch.multinomial(probs_BlV.view(-1, V), num_samples=num_samples, replacement=replacement, generator=rng).view(B, l, num_samples)
++    return rng.multinomial(probs_BlV.view(-1, V), num_samples=num_samples, replacement=replacement).view(B, l, num_samples)
+
+
+ def get_params_num(d, w, mlp):

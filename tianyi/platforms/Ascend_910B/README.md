@@ -867,3 +867,4 @@
 - [FLUX Yarn Art](flux_yarn_art/)
 - [LibreFLUX](libreflux/)
 - [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)
+- [VAREdit](varedit/)

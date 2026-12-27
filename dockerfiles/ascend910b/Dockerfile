@@ -1171,3 +1171,19 @@ RUN root=/opt/tianyi/stablesr-turbo && src="StableSR-$STABLESR_REVISION" && mkdi
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/libreflux \
         accelerate==0.34.2 huggingface-hub==0.25.2 timm==0.9.16 \
     && ln -s /opt/phymotion/deps/transformers /opt/phymotion/deps/transformers-4.45.2.dist-info /opt/libreflux/
+
+ARG VAREDIT_REVISION=31c9868853577c8640a8a348ae3f9d5e1b27d9b7
+COPY ascend910b/varedit.patch /tmp/
+RUN root=/opt/tianyi/varedit && src="VAREdit-$VAREDIT_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/VAREdit/tar.gz/$VAREDIT_REVISION" -o /tmp/varedit.tgz \
+    && echo '2032e3cde30357accfbf16cb098fbf5a1ae7783ade0596fb484072d5f1954490  /tmp/varedit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/varedit.tgz -C "$root" --strip-components=1 "$src/LICENSE" "$src/infer.py" "$src/tools/run_infinity.py" \
+        "$src/infinity/models" "$src/infinity/utils/dist.py" "$src/infinity/utils/misc.py" "$src/infinity/utils/dynamic_resolution.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/varedit.patch \
+    && find "$root" -name '*.py' -exec sed -i -e '/^@torch\.compile/d' \
+        -e "s/torch\.cuda\.amp\.autocast(/torch.autocast('npu', /g" \
+        -e 's/\.cuda(/.npu(/g; s/torch\.cuda\./torch.npu./g' \
+        -e "s/'cuda'/'npu'/g" -e 's/"cuda"/"npu"/g' {} + \
+    && ln -s /opt/tianyi/infiniteyou/deps/accelerate /opt/tianyi/infiniteyou/deps/accelerate-1.6.0.dist-info "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" pytz==2026.3.post1 \
+    && rm /tmp/varedit.patch /tmp/varedit.tgz
