@@ -729,6 +729,7 @@
 
 ## Qwen-Image text to image
 
+- [Qwen 360 Diffusion](qwen_360_diffusion/)
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
 - [NVIDIA Qwen-Image-Flash](qwen_image_flash/)
 - [QwenImage Rebalance V1](qwen_image_rebalance_v1/)

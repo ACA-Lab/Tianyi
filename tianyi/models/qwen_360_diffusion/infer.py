@@ -18,7 +18,7 @@ class QwenPromptEncoder(Qwen2_5_VLForConditionalGeneration):
         return False
 
 
-def load_pipeline(config):
+def create_pipeline(config, *, pipeline_class=QwenImagePipeline):
     torch.set_num_threads(4)
     source = snapshot_download(**config["base"])
     encoder = QwenPromptEncoder.from_pretrained(
@@ -27,7 +27,7 @@ def load_pipeline(config):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe = QwenImagePipeline.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         source, text_encoder=encoder, torch_dtype=torch.bfloat16, local_files_only=True
     )
     adapter = Path(hf_hub_download(**config["adapter"]))
@@ -35,6 +35,11 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="qwen360"
     )
     pipe.set_adapters(["qwen360"], adapter_weights=[1.0])
+    return pipe
+
+
+def load_pipeline(config):
+    pipe = create_pipeline(config)
     pipe.enable_sequential_cpu_offload()
     pipe.enable_vae_tiling()
     return pipe

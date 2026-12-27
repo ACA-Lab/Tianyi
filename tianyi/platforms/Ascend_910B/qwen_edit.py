@@ -33,14 +33,18 @@ from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
-@contextmanager
 def edit_noise(*, original=False):
-    """Draw Qwen Edit latents with the PyTorch 2.6 CPU generator."""
+    pipeline = pipeline_qwenimage_edit if original else pipeline_qwenimage_edit_plus
+    return qwen_noise(pipeline)
+
+
+@contextmanager
+def qwen_noise(pipeline):
+    """Draw Qwen latents with the PyTorch 2.6 CPU generator."""
 
     def draw(shape, generator, device, dtype):
         return cpu_noise(worker, generator, shape, dtype).to(device)
 
-    pipeline = pipeline_qwenimage_edit if original else pipeline_qwenimage_edit_plus
     with (
         start_generator() as worker,
         patch.object(pipeline, "randn_tensor", draw),
