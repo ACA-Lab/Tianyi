@@ -1082,6 +1082,7 @@
 - [OneReward](onereward/)
 - [Alimama FLUX ControlNet Inpainting](alimama_flux_controlnet_inpainting/)
 - [FLUX.1 Fill Dev](flux1_fill_dev/)
+- [MIT SVDQuant FLUX.1 Fill](mit_svdq_int4_flux_fill/)
 - [Nunchaku FLUX.1 Fill](nunchaku_flux_fill/)
 - [Nunchaku FLUX.1 Kontext](nunchaku_flux_kontext/)
 

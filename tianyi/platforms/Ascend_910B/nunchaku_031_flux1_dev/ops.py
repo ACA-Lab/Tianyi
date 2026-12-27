@@ -51,14 +51,23 @@ class Projection:
         codes = unpack_weight(read("qweight"), PACKER)
         rows = codes.size(0)
         scales = unpack_scale(read("wscales"), rows, PACKER)
-        weight = codes.view(rows, -1, 64).float() * scales.float().unsqueeze(-1)
-        self.weight = weight.bfloat16().flatten(1).to(device)
+        self.load_weight(codes, scales, device)
         self.bias = vector("bias").float()
         self.smooth = vector("smooth")
         down = PACKER.unpack_lowrank_weight(read("lora_down"), True)
         up = PACKER.unpack_lowrank_weight(read("lora_up"), False)
         self.down = down.float().T.contiguous().to(device)
         self.up = up.float().T.contiguous().to(device)
+
+    def load_weight(self, codes, scales, device):
+        weight = codes.view(codes.size(0), -1, 64).float() * scales.float().unsqueeze(
+            -1
+        )
+        self.weight = weight.bfloat16().flatten(1).to(device)
+
+    def project(self, codes, scales):
+        activations = (codes * scales).flatten(1).bfloat16()
+        return F.linear(activations, self.weight).float()
 
     def __call__(self, x, unsigned=False):
         if unsigned:
@@ -75,7 +84,6 @@ class Projection:
         inverse = table.index_select(0, indices.flatten().long()).view_as(maximum)
         codes = (values * inverse).round().clamp(lower, limit)
         scales = bf16_round(maximum * (1.0 / limit))
-        activations = (codes * scales).flatten(1).bfloat16()
-        output = F.linear(activations, self.weight).float()
+        output = self.project(codes, scales)
         residual = bf16_round(x.float() @ self.down) @ self.up
         return bf16_round(bf16_round(output + self.bias) + residual)

@@ -14,17 +14,28 @@ from tianyi.models.full_frame_inpainting import edit_full_frame
 from tianyi.models.image_to_image import run_cli
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.flux_controlnet import draw
+from tianyi.platforms.Ascend_910B.nunchaku_031_flux1_dev import ops
 from tianyi.platforms.Ascend_910B.nunchaku_031_flux1_dev.transformer import (
     load_transformer,
 )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, block_ops=ops):
     torch.set_num_threads(4)
+    weights = config["transformer"]
+    if "filename" in weights:
+        checkpoint = hf_hub_download(**weights)
+    else:
+        checkpoint = snapshot_download(
+            **weights,
+            allow_patterns=[
+                "config.json",
+                "transformer_blocks.safetensors",
+                "unquantized_layers.safetensors",
+            ],
+        )
     transformer = load_transformer(
-        hf_hub_download(**config["transformer"]),
-        device="npu:0",
-        torch_dtype=torch.bfloat16,
+        checkpoint, device="npu:0", torch_dtype=torch.bfloat16, block_ops=block_ops
     )
     base = snapshot_download(
         **config["base"],
