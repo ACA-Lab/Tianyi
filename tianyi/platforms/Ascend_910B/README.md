@@ -881,6 +881,7 @@
 - [Wan2.1-Fun-14B-InP Q4_K_M](wan21_fun_inp_14b_q4_k_m/)
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
+- [Self-Forcing 2.1 I2V F16](self_forcing_21_i2v_f16/)
 - [Wan2.1 FLF2V 720p Q3_K_S](wan21_flf2v_q3_k_s/)
 - [Wan2.1 I2V 720p Step and CFG Distill](wan21_lightx2v_720p_step_cfg_distill/)
 - [Wan2.1 Motion LoRA Camera Push-In](wan21_motion_camera_push_in/)
