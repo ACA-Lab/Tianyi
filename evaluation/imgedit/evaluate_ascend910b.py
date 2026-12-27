@@ -9,6 +9,7 @@ JUDGE_451 = {
     "alimama_flux_controlnet_inpainting",
     "flux1_fill_dev",
     "qwen_edit_anything_to_real",
+    "ovedrive_qwen_edit_2509_nf4",
     "qwen_green_screen_inpainting",
     "overlay_kontext_lora",
     "instantx_qwen_controlnet_inpaint",
