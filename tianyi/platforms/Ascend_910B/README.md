@@ -342,6 +342,7 @@
 ## FLUX.1 LoRAs
 
 - [WorldGen Panorama](worldgen_panorama/)
+- [FLUX Boris Yeltsin LoRA](openfree_flux_boris_yeltsin/)
 - [FLUX CineStill](flux_cinestill/)
 - [FLUX Ghibsky Illustration LoRA](flux_ghibsky_illustration/)
 - [In-Context LoRA for Couple Profiles](in_context_lora_couple_profile/)
