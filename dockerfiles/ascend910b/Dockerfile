@@ -779,3 +779,22 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/dsine geffnet==1.0.2 \
     && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' /opt/tianyi/dsine/geffnet/model_factory.py
+
+# PoseLib 2.0.2 requires the NumPy 1.x ABI from /opt/sd15.
+ARG VGGSFM_REVISION=e1d9d2eb2b3575525792206fb94b2c749c58dc50
+ARG VGGSFM_LIGHTGLUE_REVISION=eb42fee2d71449efb0aa5c10549752b5d75384d8
+COPY vggsfm-inference.patch ascend910b/vggsfm.patch /tmp/
+RUN root=/opt/tianyi/vggsfm \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/vggsfm/tar.gz/$VGGSFM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE.txt' '*/cfgs/demo.yaml' '*/vggsfm' '*/minipytorch3d' \
+    && mkdir -p "$root/lightglue-source" \
+    && curl -fsSL "https://codeload.github.com/jytime/LightGlue/tar.gz/$VGGSFM_LIGHTGLUE_REVISION" \
+        | tar -xz -C "$root/lightglue-source" --strip-components=1 --wildcards '*/LICENSE' '*/lightglue' \
+    && ln -s lightglue-source/lightglue "$root/lightglue" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vggsfm-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vggsfm.patch \
+    && rm /tmp/vggsfm-inference.patch /tmp/vggsfm.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        hydra-core==1.3.2 poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 h5py==3.13.0

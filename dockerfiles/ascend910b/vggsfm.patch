@@ -1,0 +1,186 @@
+--- a/lightglue/aliked.py
++++ b/lightglue/aliked.py
+@@ -339,5 +339,6 @@
+             mask = None
+         offset = offset.clamp(-max_offset, max_offset)
+-        x = torchvision.ops.deform_conv2d(
++        from tianyi.platforms.Ascend_910B.vggsfm.ops import deform_conv2d
++        x = deform_conv2d(
+             input=x,
+             offset=offset,
+@@ -618,5 +619,5 @@
+     }
+
+-    checkpoint_url = "https://github.com/Shiaoming/ALIKED/raw/main/models/{}.pth"
++    checkpoint_url = "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/{}.pth"
+
+     n_limit_max = 20000
+--- a/vggsfm/runners/runner.py
++++ b/vggsfm/runners/runner.py
+@@ -19,5 +19,5 @@
+ except ImportError:
+     Visdom = None  # viz_visualize=False; no visualization server in offline runner
+-from torch.cuda.amp import autocast
++from tianyi.platforms.Ascend_910B.vggsfm.ops import autocast
+ from hydra.utils import instantiate
+ from lightglue import SuperPoint, SIFT, ALIKED
+@@ -85,5 +85,5 @@
+         self.cfg = cfg
+
+-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
++        self.device = "npu:0"
+
+         self.build_vggsfm_model()
+@@ -129,5 +129,5 @@
+             vggsfm.from_pretrained(self.cfg.model_name)
+         else:
+-            checkpoint = torch.load(self.cfg.resume_ckpt)
++            checkpoint = torch.load(self.cfg.resume_ckpt, map_location="cpu", weights_only=True)
+             vggsfm.load_state_dict(checkpoint, strict=True)
+         self.vggsfm_model = vggsfm.to(self.device).eval()
+@@ -453,5 +453,5 @@
+             )
+
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # Force predictions in padding areas as non-visible
+@@ -468,4 +468,13 @@
+             pred_vis = pred_vis * force_vis.float()
+
++        assert self.cfg.use_poselib and self.cfg.extra_pt_pixel_interval == -1
++        for x in (pred_track, pred_vis, pred_score, pred_cameras.R, pred_cameras.T, pred_cameras.focal_length):
++            assert torch.isfinite(x).all(), "nonfinite predictor result"
++        device = torch.device("cpu")
++        pred_cameras = pred_cameras.to(device)
++        pred_track, pred_vis, pred_score, images, crop_params = [
++            x.cpu().float() if x is not None else None
++            for x in (pred_track, pred_vis, pred_score, images, crop_params)
++        ]
+         if self.cfg.use_poselib:
+             estimate_preliminary_cameras_fn = (
+@@ -1385,5 +1394,5 @@
+                 f"query method {method} is not supprted now"
+             )
+-        extractor = extractor.cuda().eval()
++        extractor = extractor.to(query_image.device).eval()
+         invalid_mask = None
+
+--- a/vggsfm/models/track_modules/refine_track.py
++++ b/vggsfm/models/track_modules/refine_track.py
+@@ -92,8 +92,4 @@
+         # (B*S)x C_in x H x W to (B*S)x C_in x H_new x W_new x Psize x Psize
+         # where Psize is the size of patch
+-        content_to_extract = content_to_extract.unfold(2, psize, 1).unfold(
+-            3, psize, 1
+-        )
+-
+     # Floor the coarse predictions to get integers and save the fractional/decimal
+     track_int = coarse_pred.floor().int()
+@@ -114,15 +110,6 @@
+     topleft = topleft.reshape(B * S, N, 2)
+
+-    # Prepare batches for indexing, shape: (B*S)xN
+-    batch_indices = (
+-        torch.arange(B * S)[:, None].expand(-1, N).to(content_to_extract.device)
+-    )
+-
+-    # Extract image patches based on top left corners
+-    # extracted_patches: (B*S) x N x C_in x Psize x Psize
+-    extracted_patches = content_to_extract[
+-        batch_indices, :, topleft[..., 1], topleft[..., 0]
+-    ]
+-
++    from tianyi.platforms.Ascend_910B.vggsfm.ops import extract_patches
++    extracted_patches = extract_patches(content_to_extract, topleft, psize)
+     # Feed patches to fine fent for features
+     patch_feat = fine_fnet(
+@@ -224,6 +211,4 @@
+     # B x S x N x C_out x (psize - 2*sradius) x (psize - 2*sradius) x ssize x ssize
+     # well a bit scary, but actually not
+-    patch_feat_unfold = patch_feat.unfold(4, ssize, 1).unfold(5, ssize, 1)
+-
+     # Do the same stuffs above, i.e., the same as extracting patches
+     fine_prediction_floor = fine_pred_track.floor().int()
+@@ -234,24 +219,10 @@
+     fine_level_floor_topleft = fine_level_floor_topleft.squeeze(2)
+
+-    # Prepare the batch indices and xy locations
+-
+-    batch_indices_score = torch.arange(B)[:, None, None].expand(
+-        -1, S, N
+-    )  # BxSxN
+-    batch_indices_score = batch_indices_score.reshape(-1).to(
+-        patch_feat_unfold.device
+-    )  # B*S*N
+-    y_indices = fine_level_floor_topleft[..., 0].flatten()  # Flatten H indices
+-    x_indices = fine_level_floor_topleft[..., 1].flatten()  # Flatten W indices
+-
+-    reference_frame_feat = patch_feat_unfold.reshape(
+-        B * S * N, C_out, psize - sradius * 2, psize - sradius * 2, ssize, ssize
+-    )
+-
+-    # Note again, according to pytorch convention
+-    # x_indices cooresponds to [..., 1] and y_indices cooresponds to [..., 0]
+-    reference_frame_feat = reference_frame_feat[
+-        batch_indices_score, :, x_indices, y_indices
+-    ]
++    # Preserve the original all-zero batch_indices_score for single-scene evaluation.
++    assert B == 1
++    from tianyi.platforms.Ascend_910B.vggsfm.ops import extract_patches
++    reference_frame_feat = extract_patches(
++        patch_feat[0, 0, 0].unsqueeze(0), fine_level_floor_topleft.reshape(1, -1, 2), ssize
++    )
+     reference_frame_feat = reference_frame_feat.reshape(
+         B, S, N, C_out, ssize, ssize
+--- a/vggsfm/models/track_predictor.py
++++ b/vggsfm/models/track_predictor.py
+@@ -87,5 +87,5 @@
+
+         if inference:
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         # Coarse prediction
+@@ -99,5 +99,5 @@
+
+         if inference:
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         if fine_tracking:
+@@ -113,5 +113,5 @@
+
+             if inference:
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+         else:
+             fine_pred_track = coarse_pred_track
+--- a/vggsfm/utils/tensor_to_pycolmap.py
++++ b/vggsfm/utils/tensor_to_pycolmap.py
+@@ -162,5 +162,5 @@
+
+ def pycolmap_to_batch_matrix(
+-    reconstruction, device="cuda", camera_type="SIMPLE_PINHOLE"
++    reconstruction, device="cpu", camera_type="SIMPLE_PINHOLE"
+ ):
+     """
+--- a/vggsfm/utils/utils.py
++++ b/vggsfm/utils/utils.py
+@@ -111,5 +111,5 @@
+         rotation_matrices.cpu().numpy()
+     )
+-    avg_rotation_matrices = torch.from_numpy(avg_rotation_matrices).to(device)
++    avg_rotation_matrices = torch.from_numpy(avg_rotation_matrices)
+
+     # Compute the average translation and focal length
+@@ -120,6 +120,6 @@
+     avg_predicted_camera = PerspectiveCameras(
+-        focal_length=avg_focal_length,
++        focal_length=avg_focal_length.cpu(),
+         R=avg_rotation_matrices,
+-        T=avg_translation,
+-        device=device,
++        T=avg_translation.cpu(),
++        device="cpu",
+     )

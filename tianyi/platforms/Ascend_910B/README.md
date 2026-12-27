@@ -274,6 +274,7 @@
 - [Wav2Vec2 Base 960h](wav2vec2_base_960h/)
 - [Reloc3r-512](reloc3r_512/)
 - [Fast3R ViT-Large 512](fast3r/)
+- [VGGSfM](vggsfm/)
 - [MonST3R](monst3r/)
 - [Align3R Depth Pro](align3r_depthpro/)
 - [MV-DUSt3R](mv_dust3r/)
