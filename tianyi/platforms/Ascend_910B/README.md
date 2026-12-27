@@ -86,6 +86,10 @@
 
 - [Ceyda Butterfly GAN](ceyda_butterfly_gan/)
 
+## Dog image generation
+
+- [LaikaDream v1](laikadream_v1/)
+
 ## Karlo and Kandinsky
 
 - [Karlo v1 Alpha](karlo_v1_alpha/)
