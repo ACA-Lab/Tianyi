@@ -15,17 +15,17 @@ def cached_file(_url, cache_dir, force_filename, **_options):
     return str(Path(cache_dir) / force_filename)
 
 
-def filter_logits(logits, top_k, top_p):
+def filter_logits(logits, top_k, top_p, *, stable=False):
     cutoff = torch.topk(logits, top_k)[0][..., -1, None]
     logits = logits.masked_fill(logits < cutoff, -torch.inf)
-    ranked, indices = torch.sort(logits, descending=True)
+    ranked, indices = torch.sort(logits, descending=True, stable=stable)
     remove = ranked.softmax(dim=-1).cumsum(dim=-1) > top_p
     remove[..., 1:] = remove[..., :-1].clone()
     remove[..., 0] = False
     return logits.masked_fill(remove.scatter(1, indices, remove), -torch.inf)
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     # The published sampler uses the pre-v1 Hub cache layout and legacy logit filter.
     huggingface_hub.cached_download = cached_file
     transformers.top_k_top_p_filtering = filter_logits
@@ -34,7 +34,6 @@ def load_pipeline(config):
     checkpoint = hf_hub_download(**config["checkpoint"])
     auxiliary = Path(snapshot_download(**config["auxiliary"]))
     vae_name = "vqgan.gumbelf8-sber-dwt.model.ckpt"
-    device = "cuda:0"
     with TemporaryDirectory(prefix="rudalle-") as directory:
         cache = Path(directory)
         (cache / "Malevich").mkdir()

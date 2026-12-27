@@ -1,0 +1,16 @@
+--- a/rudalle/dalle/model.py
++++ b/rudalle/dalle/model.py
+@@ -136 +136 @@
+-        embeddings = embeddings * alpha + embeddings.detach() * (1-alpha)
++        embeddings = (embeddings.float() * alpha).half() + (embeddings.detach().float() * (1-alpha)).half()
+--- a/rudalle/dalle/transformer.py
++++ b/rudalle/dalle/transformer.py
+@@ -12 +12 @@
+-    return 0.5 * x * (1.0 + torch.tanh(0.7978845608028654 * x * (1.0 + 0.044715 * x * x)))
++    return 0.5 * x * (1.0 + torch.tanh((0.7978845608028654 * x.float()).half() * (1.0 + (0.044715 * x.float()).half() * x)))
+@@ -319 +319 @@
+-                query_layer / math.sqrt(self.hidden_size_per_attention_head),
++                (query_layer.float() / math.sqrt(self.hidden_size_per_attention_head)).half(),
+@@ -373 +373 @@
+-        attention_probs = torch.nn.Softmax(dim=-1)(attention_scores)
++        attention_probs = torch.nn.Softmax(dim=-1)(attention_scores.float()).half()

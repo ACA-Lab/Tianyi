@@ -6,6 +6,9 @@ FROM python:3.10.20-slim-bookworm AS philox
 RUN apt-get update && apt-get install -y --no-install-recommends g++
 COPY ascend910b/philox.cpp /tmp/philox.cpp
 RUN g++ -std=c++17 -shared -fPIC -O3 -fopenmp -ffp-contract=off /tmp/philox.cpp -o /tmp/philox.so
+RUN python -m pip install --no-cache-dir Cython==0.29.37 setuptools==79.0.1 wheel==0.45.1 \
+    && python -m pip install --no-cache-dir --no-deps --no-build-isolation \
+        --target /opt/tianyi/rudalle youtokentome==1.0.6
 
 FROM python:3.10.20-slim-bookworm
 
@@ -744,3 +747,16 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/arc2face
     && echo '07f66f90d1ecc6f500a77f7113fe42e11fcea2bcf16c99e8885d5ed31aa5216d  /tmp/arc2face.tgz' | sha256sum -c - \
     && tar xzf /tmp/arc2face.tgz -C /opt/tianyi/arc2face --strip-components=1 --wildcards '*/LICENSE' '*/arc2face' \
     && rm /tmp/arc2face.tgz
+
+COPY --from=philox /opt/tianyi/rudalle /opt/tianyi/rudalle
+COPY ascend910b/rudalle.patch model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/rudalle \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        more-itertools==8.12.0 PyWavelets==1.8.0 taming-transformers==0.0.1 click==8.1.8 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/ai-forever/ru-dalle/tar.gz/$RUDALLE_REVISION', '/tmp/rudalle.tgz')" \
+    && echo '51fc227ef7b2feb8803d6f71d3f6348d1a5b328d1decbe185b1a6780de76e6f2  /tmp/rudalle.tgz' | sha256sum -c - \
+    && tar xzf /tmp/rudalle.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/rudalle' \
+    && sed -i '1d;5,$d' "$root/rudalle/__init__.py" \
+    && patch -d "$root" -p1 --fuzz=0 < /tmp/rudalle.patch \
+    && rm -f /tmp/model-sources.env /tmp/rudalle.tgz /tmp/rudalle.patch
