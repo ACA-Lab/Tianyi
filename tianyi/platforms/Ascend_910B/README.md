@@ -719,6 +719,7 @@
 - [QuantStack LTX-2 Dev Q8_0](quantstack_ltx2_dev_q8/)
 - [LTX-2.3 Dual Character](ltx23_dual_character/)
 - [LTX-2.3 Bodypositivity](ltx23_bodypositivity/)
+- [LTX-2.3 Googly Eyes](ltx23_googlyeyes/)
 
 ## Wan and image-to-video models
 
