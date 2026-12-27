@@ -32,7 +32,7 @@ def colorize(requests):
                 save_output(server, work, graph, request["output"], save_node="4852")
 
 
-def main():
+def parse_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -57,7 +57,11 @@ def main():
         ]
         if args.prompt is not None:
             requests[0]["prompt"] = args.prompt
-    colorize(requests)
+    return requests
+
+
+def main():
+    colorize(parse_requests())
 
 
 if __name__ == "__main__":

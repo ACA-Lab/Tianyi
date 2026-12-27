@@ -1,12 +1,34 @@
 """Decode RGB frames without changing their time base."""
 
 import json
+import shutil
 import subprocess
 
 import numpy as np
 
 
+def ffmpeg_executable():
+    if path := shutil.which("ffmpeg"):
+        return path
+    from imageio_ffmpeg import get_ffmpeg_exe
+
+    return get_ffmpeg_exe()
+
+
 def video_stream(path):
+    if not shutil.which("ffprobe"):
+        import av
+
+        with av.open(str(path)) as video:
+            stream = video.streams.video[0]
+            return {
+                "width": stream.width,
+                "height": stream.height,
+                "avg_frame_rate": str(stream.average_rate),
+                "r_frame_rate": str(stream.base_rate),
+                "nb_frames": str(stream.frames),
+            }
+
     command = [
         "ffprobe",
         "-v",
@@ -24,7 +46,7 @@ def video_stream(path):
 
 def decode_frames(path, width, height, filters):
     command = [
-        "ffmpeg",
+        ffmpeg_executable(),
         "-v",
         "error",
         "-i",

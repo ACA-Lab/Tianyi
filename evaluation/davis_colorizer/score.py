@@ -13,27 +13,14 @@ from PIL import Image
 
 from evaluation.davis_colorizer.prepare import FRAME_COUNT, frame_paths, windows
 from evaluation.davis_video_vae.data import validation_archive
+from tianyi.models.video_frames import ffmpeg_executable, video_stream
 
 
 def decoded_frames(path):
-    metadata = subprocess.check_output(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-select_streams",
-            "v:0",
-            "-show_entries",
-            "stream=width,height",
-            "-of",
-            "json",
-            path,
-        ]
-    )
-    stream = json.loads(metadata)["streams"][0]
+    stream = video_stream(path)
     raw = subprocess.check_output(
         [
-            "ffmpeg",
+            ffmpeg_executable(),
             "-v",
             "error",
             "-i",

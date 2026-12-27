@@ -9,6 +9,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 from evaluation.davis_video_vae.data import validation_archive
+from tianyi.models.video_frames import ffmpeg_executable
 
 WINDOWS = (
     (0, "bike-packing", 0),
@@ -21,7 +22,14 @@ WINDOWS = (
 
 def ffmpeg(*args):
     subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)],
+        [
+            ffmpeg_executable(),
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            *map(str, args),
+        ],
         check=True,
     )
 

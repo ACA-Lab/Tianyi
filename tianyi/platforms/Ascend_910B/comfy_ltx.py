@@ -76,7 +76,11 @@ def video_nodes(work, config, *, native_noise=False):
             from tianyi.models.ltx23_deblur.comfy_nodes import deblur
 
             return deblur.NODE_CLASS_MAPPINGS[name]
-        if name in {"LTXICLoRALoaderModelOnly", "LTXAddVideoICLoRAGuide"}:
+        if name in {
+            "LTXICLoRALoaderModelOnly",
+            "LTXAddVideoICLoRAGuide",
+            "LTXVSetAudioRefTokens",
+        }:
             from ltx_video import iclora
 
             return getattr(iclora, name)
@@ -92,10 +96,10 @@ def video_nodes(work, config, *, native_noise=False):
             from comfy_extras.nodes_hunyuan import LatentUpscaleModelLoader
 
             return LatentUpscaleModelLoader
-        if name == "LoadAudio":
-            from comfy_extras.nodes_audio import LoadAudio
+        if name in {"LoadAudio", "VAEEncodeAudio"}:
+            from comfy_extras import nodes_audio
 
-            return LoadAudio
+            return getattr(nodes_audio, name)
         if name == "SolidMask":
             from comfy_extras.nodes_mask import SolidMask
 
