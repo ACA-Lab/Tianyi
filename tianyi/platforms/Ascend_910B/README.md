@@ -106,6 +106,7 @@
 - [SynthwavePunk v2](synthwave_punk_v2/)
 - [Sammod](sammod/)
 - [Double Exposure Diffusion](double_exposure_diffusion/)
+- [Flax Midjourney v4](flax_midjourney_v4/)
 - [Anything Midjourney v4.1](anything_midjourney_v4_1/)
 - [Epic Diffusion](epic_diffusion/)
 - [Epic Diffusion v1.1](epic_diffusion_v1_1/)

@@ -613,3 +613,7 @@ RUN . /opt/tianyi/model-sources.env \
     && echo 'e70ed20e2bac63448cc5b665d27a5783ba07e20d0569e0aa3c466a3edb6e55e0  configuration_emu3p5visionvq.py' | sha256sum -c - \
     && echo 'defa797e94651c95169d2506cb638708a0a43dce23232551df3503100f0a46c5  modeling_emu3p5visionvq.py' | sha256sum -c - \
     && cp /usr/share/common-licenses/Apache-2.0 LICENSE
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flax \
+        absl-py==2.3.1 flax==0.10.7 msgpack==1.1.2 treescope==0.1.10 rich==13.9.4 \
+        markdown-it-py==3.0.0 mdurl==0.1.2 Pygments==2.19.2
