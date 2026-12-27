@@ -1602,3 +1602,13 @@ RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536
     && root=/opt/dexined/tianyi_dexined && mkdir -p "$root" \
     && curl -fsSL --retry 3 "$source/model.py" -o "$root/model.py" \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
+
+COPY ascend910b/pixnerd.patch /tmp/
+ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
+RUN root=/opt/tianyi/pixnerd && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MCG-NJU/PixNerd/tar.gz/$PIXNERD_REVISION" -o /tmp/pixnerd.tgz \
+    && echo 'c9dabb78bf2237011483af22809d659c8d4181c94f394d87ec8910b4826e8a00  /tmp/pixnerd.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/pixnerd.tgz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+        '*/LICENSE' '*/src/__init__.py' '*/src/diffusion' '*/src/models' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/pixnerd.patch \
+    && rm /tmp/pixnerd.tgz /tmp/pixnerd.patch

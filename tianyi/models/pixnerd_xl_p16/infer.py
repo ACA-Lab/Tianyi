@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download
 SOURCE = Path("/opt/tianyi/pixnerd")
 
 
-def main():
+def prepare():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -32,11 +32,16 @@ def main():
     rows = [{"seed": args.seed + i, "label": label} for i, label in enumerate(labels)]
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
+    prediction = yaml.safe_load(config_path.with_name("predict.yaml").read_text())
+    return checkpoint, rows, args.output_dir, prediction
+
+
+def main():
+    checkpoint, rows, output_dir, prediction = prepare()
     with TemporaryDirectory() as temporary:
         run = Path(temporary)
         manifest = run / "samples.json"
         manifest.write_text(json.dumps(rows))
-        prediction = yaml.safe_load(config_path.with_name("predict.yaml").read_text())
         prediction["trainer"]["default_root_dir"] = str(run)
         prediction["trainer"]["callbacks"][0]["init_args"]["save_dir"] = str(
             run / "images"
@@ -63,7 +68,7 @@ def main():
             name = (
                 f"sample_{position:03d}_seed{row['seed']}_label{row['label']:04d}.png"
             )
-            shutil.move(run / "images" / "predict" / name, args.output_dir / name)
+            shutil.move(run / "images" / "predict" / name, output_dir / name)
 
 
 if __name__ == "__main__":

@@ -553,6 +553,7 @@
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
 - [MAR-Base](mar_base/)
 - [Luma IMM](luma_imm/)
+- [PixNerd XL/16](pixnerd_xl_p16/)
 - [RiT-XL/16](rit_xl/)
 - [TerDiT 600M](terdit_600m/)
 
