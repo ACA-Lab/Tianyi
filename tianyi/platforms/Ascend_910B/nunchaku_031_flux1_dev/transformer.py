@@ -1,10 +1,12 @@
 """Load the Nunchaku 0.3.1 FLUX checkpoint without the CUDA extension."""
 
+import json
 from pathlib import Path
 
 import torch
 from diffusers import FluxTransformer2DModel
 from diffusers.models.modeling_outputs import Transformer2DModelOutput
+from safetensors import safe_open
 from safetensors.torch import load_file
 
 from tianyi.models.nunchaku_031_flux1_dev.blocks import FluxBlocks
@@ -59,17 +61,25 @@ class QuantizedFluxTransformer(FluxTransformer2DModel):
 
 def load_transformer(source, *, device, torch_dtype):
     root = Path(source)
-    config = QuantizedFluxTransformer.load_config(root)
-    # The dense checkpoint contains only the input and output layers.
+    if root.is_file():
+        with safe_open(root, framework="pt") as checkpoint:
+            config = json.loads(checkpoint.metadata()["config"])
+    else:
+        config = QuantizedFluxTransformer.load_config(root)
     model = QuantizedFluxTransformer.from_config(
         dict(config, num_layers=0, num_single_layers=0)
     )
     model.register_to_config(
         num_layers=config["num_layers"], num_single_layers=config["num_single_layers"]
     )
-    dense = load_file(root / "unquantized_layers.safetensors")
+    # Fill packs the dense layers and the INT4 blocks into one file.
+    if root.is_file():
+        state = load_file(root)
+        dense = {name: state.pop(name) for name in model.state_dict()}
+    else:
+        dense = load_file(root / "unquantized_layers.safetensors")
+        state = load_file(root / "transformer_blocks.safetensors")
     model.load_state_dict(dense, assign=True)
     model.to(device=device, dtype=torch_dtype)
-    state = load_file(root / "transformer_blocks.safetensors")
     model.blocks = FluxBlocks(state, device, ops)
     return model.eval()
