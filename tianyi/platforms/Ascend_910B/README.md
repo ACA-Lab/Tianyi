@@ -283,6 +283,7 @@
 - [Enna Sketch Style](enna_sketch_style/)
 - [SoftServe Anime](softserve_anime/)
 - [FLUX Synthetic Anime](flux_synthetic_anime/)
+- [Boreal FLUX Dev v2](boreal_flux_dev_v2/)
 
 ## FLUX.1 checkpoints
 
