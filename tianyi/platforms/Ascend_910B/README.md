@@ -67,6 +67,7 @@
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
 - [Modern Disney Diffusion](mo_di_diffusion/)
+- [A Certainty](a_certainty/)
 - [TrinArt Characters](trinart_characters/)
 - [Archer Diffusion](archer_diffusion/)
 - [TrinArt CUDA Successor](trinart_cuda_successor/)
