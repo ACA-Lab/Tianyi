@@ -19,7 +19,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     base = download_files(**config["base"])
     weights = {"pretrained_model_name_or_path": base, "torch_dtype": torch.bfloat16}
     transformer = OmniGen2Transformer2DModel.from_pretrained(
@@ -34,8 +34,14 @@ def load_pipeline(config):
             target_modules=["to_k", "to_q", "to_v", "to_out.0"],
         )
     )
-    adapter = load_file(hf_hub_download(**config["adapter"]), device="cuda:0")
-    transformer.load_state_dict(adapter, strict=False)
+    adapter = load_file(
+        hf_hub_download(**config["adapter"]),
+        device="cpu" if device is not None else "cuda:0",
+    )
+    keys = transformer.load_state_dict(adapter, strict=False)
+    if keys.unexpected_keys or any("lora_" in key for key in keys.missing_keys):
+        raise ValueError("UMO adapter keys do not match the OmniGen2 transformer")
+    del adapter
     transformer.fuse_lora(lora_scale=1, safe_fusing=False, adapter_names=["default"])
     transformer.unload_lora()
     pipe = OmniGen2Pipeline(
@@ -47,7 +53,10 @@ def load_pipeline(config):
         ),
         processor=Qwen2_5_VLProcessor.from_pretrained(base / "processor"),
     )
-    pipe.enable_model_cpu_offload()
+    if device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
     return pipe
 
 

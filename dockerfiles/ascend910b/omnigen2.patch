@@ -1,0 +1,37 @@
+--- a/omnigen2/models/embeddings.py
++++ b/omnigen2/models/embeddings.py
+@@ -119,8 +119,5 @@
+     else:
+-        # used for lumina
+-        # x_rotated = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        x_rotated = torch.view_as_complex(x.float().reshape(*x.shape[:-1], x.shape[-1] // 2, 2))
+-        freqs_cis = freqs_cis.unsqueeze(2)
+-        x_out = torch.view_as_real(x_rotated * freqs_cis).flatten(3)
+-
++        real, imag = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++        cos, sin = freqs_cis.unsqueeze(2).unflatten(-1, (-1, 2)).unbind(-1)
++        x_out = torch.stack((real * cos - imag * sin, real * sin + imag * cos), -1).flatten(-2)
+         return x_out.type_as(x)
+\ No newline at end of file
+--- a/omnigen2/models/transformers/repo.py
++++ b/omnigen2/models/transformers/repo.py
+@@ -27,3 +27,3 @@
+             emb = get_1d_rotary_pos_embed(d, e, theta=theta, freqs_dtype=freqs_dtype)
+-            freqs_cis.append(emb)
++            freqs_cis.append(torch.view_as_real(emb).flatten(-2))
+         return freqs_cis
+@@ -37,3 +37,6 @@
+         for i in range(len(self.axes_dim)):
+-            freqs = freqs_cis[i].to(ids.device)
++            freqs = freqs_cis[i]
++            if not freqs.is_complex():
++                freqs = freqs.float()
++            freqs = freqs.to(ids.device)
+             index = ids[:, :, i : i + 1].repeat(1, 1, freqs.shape[-1]).to(torch.int64)
+--- a/omnigen2/utils/import_utils.py
++++ b/omnigen2/utils/import_utils.py
+@@ -38,3 +38,3 @@
+
+-_triton_available, _triton_version = _is_package_available("triton")
++_triton_available, _triton_version = False, "N/A"
+ _flash_attn_available, _flash_attn_version = _is_package_available("flash_attn")

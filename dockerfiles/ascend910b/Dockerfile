@@ -851,3 +851,11 @@ RUN . /tmp/model-sources.env \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         beartype==0.19.0 deepdiff==8.4.2 orderly-set==5.3.0 tabulate==0.9.0 tiktoken==0.9.0 \
         transformers-stream-generator==0.0.5 rotary-embedding-torch==0.8.6
+
+COPY model-sources.env ascend910b/omnigen2.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/omnigen2 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VectorSpaceLab/OmniGen2/tar.gz/$UMO_OMNIGEN2_REVISION" \
+        | tar -xz --strip-components=1 --wildcards -C "$root" '*/omnigen2' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnigen2.patch \
+    && rm /tmp/model-sources.env /tmp/omnigen2.patch
