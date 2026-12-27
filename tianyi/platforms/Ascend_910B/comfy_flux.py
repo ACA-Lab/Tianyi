@@ -36,6 +36,20 @@ def sampler_noise():
         yield
 
 
+def load_fp8_model(checkpoint, *, model_options):
+    import comfy.sd
+    import comfy.utils
+
+    state, metadata = comfy.utils.load_torch_file(checkpoint, return_metadata=True)
+    for key, tensor in state.items():
+        state[key] = tensor.bfloat16()
+    return comfy.sd.load_diffusion_model_state_dict(
+        state,
+        model_options={**model_options, "dtype": torch.bfloat16},
+        metadata=metadata,
+    )
+
+
 def load_gguf(graph, *, folder="diffusion_models", cast_unquantized=False):
     import comfy.sd
     import folder_paths
@@ -130,7 +144,8 @@ def rms_norm(x, weight, eps):
     return normalized if weight is None else normalized * weight
 
 
-def render_with_rms_norm(graph, requests, loader):
+@contextmanager
+def comfy_rms_norm():
     import comfy.ops as ops
 
     norm = ops.disable_weight_init.RMSNorm
@@ -147,6 +162,11 @@ def render_with_rms_norm(graph, requests, loader):
         return rms_norm(x, layer.weight, layer.eps)
 
     with patch.object(norm, "forward", forward):
+        yield
+
+
+def render_with_rms_norm(graph, requests, loader):
+    with comfy_rms_norm():
         render(graph, requests, loader)
 
 
