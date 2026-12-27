@@ -701,6 +701,7 @@
 - [FakeVace2.2](fakevace_22/)
 - [FastWan QAD 1.3B SA2](fastwan_qad_1_3b_sa2/)
 - [Wan2.1 LongCat step 1000](wan21_longcat_step1000/)
+- [Wan2.1 LongCat step 1500](wan21_longcat_step1500/)
 
 ## Surface normals
 
