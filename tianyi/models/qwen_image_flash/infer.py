@@ -11,14 +11,18 @@ from tianyi.models.text_to_image import run_cli
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(config, *, before_offload=None):
+def create_pipeline(config, pipeline_class):
     checkpoint = snapshot_download(**config["checkpoint"])
-    pipe = QwenImagePipeline.from_pretrained(
+    return pipeline_class.from_pretrained(
         checkpoint,
         torch_dtype=torch.bfloat16,
         use_safetensors=True,
         local_files_only=True,
     )
+
+
+def load_pipeline(config, *, before_offload=None):
+    pipe = create_pipeline(config, QwenImagePipeline)
     if before_offload is not None:
         before_offload(pipe)
     pipe.enable_sequential_cpu_offload()
