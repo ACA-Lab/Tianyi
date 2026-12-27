@@ -8,8 +8,8 @@ from tianyi.models.stable_diffusion import load_pipeline as load_sd
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    return load_sd(config).to(dtype=torch.float16)
+def load_pipeline(config, device="cuda:0"):
+    return load_sd(config, device=device).to(dtype=torch.float16)
 
 
 if __name__ == "__main__":
