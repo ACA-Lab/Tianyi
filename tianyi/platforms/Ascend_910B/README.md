@@ -324,6 +324,7 @@
 - [Realistic Vision V4.0 noVAE](realistic_vision_v4_0_novae/)
 - [Nail Set Diffuser](nail_set_diffuser/)
 - [Japanese Stable Diffusion](japanese_stable_diffusion/)
+- [Runway Stable Diffusion v1.5](runway_stable_diffusion_v1_5/)
 
 ## SDXS
 
