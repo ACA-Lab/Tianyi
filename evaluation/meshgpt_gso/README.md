@@ -16,3 +16,5 @@ the same mean Chamfer-L1 of **0.153228**.
 ```sh
 python3 -m evaluation.meshgpt_gso.evaluate_MUXIC500
 ```
+
+On Ascend 910B, [run the same two fixtures](../../tianyi/platforms/Ascend_910B/meshgpt_preview/). The evaluator downloads both reference meshes from [Google Scanned Objects](https://huggingface.co/datasets/hugging-3d/google-scanned-objects).

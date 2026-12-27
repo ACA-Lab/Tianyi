@@ -9,7 +9,7 @@ from evaluation.gso_trellis_text.protocol import FIXTURES, chamfer, references
 from tianyi.models.meshgpt_preview.infer import CONFIG, generate, load_model
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/meshgpt_preview/gso2")
@@ -19,7 +19,7 @@ def main():
     fixtures = json.loads(FIXTURES.read_text())
     references(fixtures, output / "reference")
     config = json.loads(CONFIG.read_text())
-    model = load_model(config["checkpoint"])
+    model = load_model(config["checkpoint"], device)
     results = []
     for seed, fixture in enumerate(fixtures, start=42):
         prompt = fixture["prompt"]

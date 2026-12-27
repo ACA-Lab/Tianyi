@@ -1642,3 +1642,23 @@ RUN . /tmp/model-sources.env \
     && sed -i 's/pytorch_lightning.utilities.distributed/pytorch_lightning.utilities.rank_zero/g' "$root"/stable_diffusion/ldm/models/diffusion/ddpm*.py \
     && python -m pip install --no-cache-dir --no-deps --target "$root" torchmetrics==1.9.0 \
     && rm /tmp/diffree.tgz /tmp/diffree*.patch /tmp/model-sources.env
+
+ARG MESHGPT_BGE_REVISION=a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+COPY requirements-meshgpt-preview.txt /tmp/
+RUN root=/opt/tianyi/meshgpt-preview \
+    && python -m pip install --target "$root" --no-deps --no-cache-dir -r /tmp/requirements-meshgpt-preview.txt \
+    && sed -i -e 's/from packaging import version$/from packaging import version as packaging_version/' \
+        -e 's/version\.parse/packaging_version.parse/g' \
+        -e 's/self.print(/print(/' -e 's/{__version__}/{version}/' \
+        -e "s/map_location = 'cpu')/map_location = 'cpu', weights_only = False)/" \
+        "$root/pytorch_custom_utils/save_load.py" \
+    && sed -i -e "s/from_pretrained(name)/from_pretrained(name, revision='$MESHGPT_BGE_REVISION')/g" \
+        -e '/AutoModel.from_pretrained/s/)$/, use_safetensors=True)/' \
+        -e 's/torch.cuda.is_available()/torch.npu.is_available()/g' \
+        -e 's/model.to("cuda")/model.to("npu:0")/' \
+        "$root/classifier_free_guidance_pytorch/bge.py" \
+    && sed -i -e '1a from contextlib import nullcontext' \
+        -e 's/torch.backends.cuda.sdp_kernel(\*\*self.sdp_kwargs)/nullcontext()/' \
+        "$root/x_transformers/attend.py" \
+    && ln -s /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/requirements-meshgpt-preview.txt
