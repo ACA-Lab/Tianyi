@@ -16,7 +16,7 @@ def main(
     *,
     ascend=False,
     judge_451=(),
-    judge_pillow12=(),
+    judge_pythonpaths=None,
     fast_processor_models=(),
     prepare_module=None,
 ):
@@ -96,11 +96,12 @@ def main(
         )
     if args.generate_only:
         return
-    if ascend and args.model in judge_451:
-        # Use the 4.51 build that keeps NumPy 2 for the image processor.
-        env["TIANYI_ASCEND_PYTHONPATH"] = (
-            "/opt/comfy-qwen:/opt/wan" if args.model in judge_pillow12 else "/opt/wan"
-        )
+    if ascend:
+        path = (judge_pythonpaths or {}).get(args.model)
+        if path:
+            env["TIANYI_ASCEND_PYTHONPATH"] = path
+        elif args.model in judge_451:
+            env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/wan"
     subprocess.run(
         [
             *score,

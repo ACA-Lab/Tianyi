@@ -123,16 +123,19 @@ if __name__ == "__main__":
     main(
         ascend=True,
         judge_451=JUDGE_451,
-        judge_pillow12={
-            "instantir",
-            "kolors_inpainting",
-            "lbm_relighting",
-            "lcm_lora_ssd_1b",
-            "stablesr_turbo",
-            "texture2albedo_v2",
-            "yoso_delight",
-            "omnigen_v1",
-            "versatile_diffusion_dual_guided",
+        judge_pythonpaths={
+            name: "/opt/comfy-qwen:/opt/wan"
+            for name in (
+                "instantir",
+                "kolors_inpainting",
+                "lbm_relighting",
+                "lcm_lora_ssd_1b",
+                "stablesr_turbo",
+                "texture2albedo_v2",
+                "yoso_delight",
+                "omnigen_v1",
+                "versatile_diffusion_dual_guided",
+            )
         },
         fast_processor_models=FAST_PROCESSOR,
     )
