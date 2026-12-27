@@ -865,3 +865,4 @@
 - [NAI Anime v1 Full](nai_anime_v1_full/)
 - [Taiyi Stable Diffusion XL 3.5B](taiyi_sd_xl_3_5b/)
 - [FLUX Yarn Art](flux_yarn_art/)
+- [LibreFLUX](libreflux/)

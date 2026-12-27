@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     source = snapshot_download(**config["checkpoint"])
     pipe = DiffusionPipeline.from_pretrained(
         source,
@@ -19,7 +19,10 @@ def load_pipeline(config):
         trust_remote_code=True,
         local_files_only=True,
     )
-    pipe.enable_model_cpu_offload(gpu_id=0)
+    if device is None:
+        pipe.enable_model_cpu_offload(gpu_id=0)
+    else:
+        pipe.to(device)
     return pipe
 
 

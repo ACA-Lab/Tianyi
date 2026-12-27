@@ -1167,3 +1167,7 @@ RUN root=/opt/tianyi/stablesr-turbo && src="StableSR-$STABLESR_REVISION" && mkdi
     && python -m pip install --no-cache-dir --no-deps --target "$root" open-clip-torch==2.20.0 \
     && touch "$root/scripts/__init__.py" \
     && rm /tmp/stablesr.tgz /tmp/stablesr-turbo.patch
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/libreflux \
+        accelerate==0.34.2 huggingface-hub==0.25.2 timm==0.9.16 \
+    && ln -s /opt/phymotion/deps/transformers /opt/phymotion/deps/transformers-4.45.2.dist-info /opt/libreflux/
