@@ -30,22 +30,21 @@ from tianyi.platforms.Ascend_910B.qwen_edit import (
 
 
 @torch.inference_mode()
-def main():
+def main(name, pipeline_class):
     use_fp32()
     torch.set_num_threads(8)
+    original = pipeline_class is QwenImageEditPipeline
     loader = partial(
         load_pipeline,
-        pipeline_class=QwenImageEditPipeline,
-        transformer_class=QwenTransformerWithTextLengths,
+        pipeline_class=pipeline_class,
         prepare_transformer=prepare_transformer,
-        offload_device="npu:0",
+        device="npu:0",
     )
-    config = (
-        Path(__file__).resolve().parents[3]
-        / "models/nunchaku_qwen_image_edit/config.json"
-    )
+    if original:
+        loader = partial(loader, transformer_class=QwenTransformerWithTextLengths)
+    config = Path(__file__).resolve().parents[3] / "models" / name / "config.json"
     with (
-        edit_noise(original=True),
+        edit_noise(original=original),
         real_rope(),
         patch.object(qwenimage, "apply_rotary_emb_qwen", rotate),
         patch.object(RMSNorm, "forward", rms_norm),
@@ -55,4 +54,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main("nunchaku_qwen_image_edit", QwenImageEditPipeline)

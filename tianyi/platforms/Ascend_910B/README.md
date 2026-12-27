@@ -683,6 +683,7 @@
 ## Qwen Image Edit
 
 - [Nunchaku Qwen-Image-Edit](nunchaku_qwen_image_edit/)
+- [Nunchaku Qwen-Image-Edit-2509](nunchaku_qwen_image_edit_2509/)
 - [Monochrome Charachange](qwen_monochrome_charachange/)
 - [Qwen Green Screen Inpainting](qwen_green_screen_inpainting/)
 - [Ovedrive Qwen Edit 2509 NF4](ovedrive_qwen_edit_2509_nf4/)

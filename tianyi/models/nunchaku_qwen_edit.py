@@ -29,7 +29,7 @@ def load_pipeline(
     pipeline_class,
     transformer_class=NunchakuQwenImageTransformer2DModel,
     prepare_transformer=None,
-    offload_device=None,
+    device=None,
 ):
     if "cpu_threads" in config:
         torch.set_num_threads(config["cpu_threads"])
@@ -51,7 +51,7 @@ def load_pipeline(
     pipe = pipeline_class.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload(device=offload_device)
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

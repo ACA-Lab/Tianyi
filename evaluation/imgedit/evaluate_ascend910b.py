@@ -63,6 +63,7 @@ JUDGE_451 = {
     "firered_image_edit_1_1",
     "firered_image_edit_1",
     "nunchaku_qwen_image_edit",
+    "nunchaku_qwen_image_edit_2509",
     "qwen_2511_color_grade_transfer",
     "qwen_2511_style_transfer",
     "qwen_edit_2511_lightning_4step",
