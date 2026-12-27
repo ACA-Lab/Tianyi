@@ -54,11 +54,11 @@ def centered_crop(image, center):
     return padded[region].contiguous()[None, None]
 
 
-def load_model():
+def load_model(device="cuda:0"):
     checkpoint = hf_hub_download(REPO_ID, CHECKPOINT, revision=REVISION)
     model = MerlinArchitecture()
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
-    return model.eval().to("cuda:0")
+    return model.eval().to(device)
 
 
 @torch.inference_mode()
@@ -69,7 +69,9 @@ def encode_prompts(model, prompts):
 
 @torch.inference_mode()
 def similarities(model, crop, text_features):
-    embedding, _ = model.encode_image(crop.to(device="cuda:0", dtype=torch.float32))
+    embedding, _ = model.encode_image(
+        crop.to(device=text_features.device, dtype=torch.float32)
+    )
     embedding = embedding / embedding.norm(dim=-1, keepdim=True)
     scores = (embedding @ text_features.T)[0]
     if not torch.isfinite(scores).all():
@@ -77,7 +79,7 @@ def similarities(model, crop, text_features):
     return scores.tolist()
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(
         description="Compare a CT crop with text prompts using Merlin."
     )
@@ -99,7 +101,7 @@ def main():
         if args.center is not None
         else [size // 2 for size in image.shape[1:]]
     )
-    model = load_model()
+    model = load_model(device)
     scores = similarities(
         model, centered_crop(image, center), encode_prompts(model, args.prompt)
     )

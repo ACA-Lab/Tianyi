@@ -2039,3 +2039,18 @@ RUN root=/opt/tianyi/gigatime \
     && tar xzf /tmp/gigatime.tar.gz --strip-components=1 -C "$root" \
         "GigaTIME-$GIGATIME_REVISION/LICENSE" "GigaTIME-$GIGATIME_REVISION/scripts/archs.py" \
     && rm /tmp/gigatime.tar.gz
+
+ARG MERLIN_REVISION=e1552df771367aa2589ec7dcfd3151dc91f8ce74
+COPY merlin-contrastive.patch /tmp/
+RUN root=/opt/tianyi/merlin \
+    && source="Merlin-$MERLIN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/StanfordMIMI/Merlin/tar.gz/$MERLIN_REVISION" -o /tmp/merlin.tar.gz \
+    && echo '5d3e5d0c289f922eaa5925a55a018c59b9978ecaa8c6632898696a50a1be60b7  /tmp/merlin.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/merlin.tar.gz --strip-components=1 -C "$root" "$source/LICENSE" \
+        "$source/merlin/models/build.py" "$source/merlin/models/i3res.py" "$source/merlin/models/inflate.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/merlin-contrastive.patch \
+    && sed -i -E 's/checkpoint\.checkpoint\((self\.layer[1-4]), x\)/\1(x)/' "$root/merlin/models/i3res.py" \
+    && ln -s /opt/tianyi/wavedit/deps/monai /opt/tianyi/wavedit/deps/nibabel "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" nltk==3.9.1 click==8.1.8 joblib==1.5.3 \
+    && rm /tmp/merlin.tar.gz /tmp/merlin-contrastive.patch

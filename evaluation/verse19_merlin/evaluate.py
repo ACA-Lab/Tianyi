@@ -34,9 +34,9 @@ NEGATIVE = [
 ]
 
 
-def evaluate(data, labels, subjects):
+def evaluate(data, labels, subjects, device="cuda:0"):
     prompts = POSITIVE + NEGATIVE
-    model = load_model()
+    model = load_model(device)
     text_features = encode_prompts(model, prompts)
     transform = preprocessing(include_mask=True)
     results = []
@@ -76,7 +76,7 @@ def evaluate(data, labels, subjects):
     return results
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(
         description="Evaluate Merlin on the frozen VerSe19 fracture subset."
     )
@@ -88,7 +88,7 @@ def main():
         labels = {
             row["ID"].zfill(3): row for row in csv.DictReader(source, delimiter=";")
         }
-    rows = evaluate(data, labels, subjects)
+    rows = evaluate(data, labels, subjects, device)
     if len(rows) != 319 or {row["subject"] for row in rows} != set(subjects):
         raise ValueError(
             "Expected 319 scorable vertebrae across the 34 frozen subjects"
