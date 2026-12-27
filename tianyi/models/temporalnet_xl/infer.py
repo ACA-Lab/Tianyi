@@ -15,7 +15,7 @@ from PIL import Image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     controls = [
         ControlNetModel.from_pretrained(
             **source, torch_dtype=torch.float16, use_safetensors=True
@@ -25,12 +25,14 @@ def load_pipeline(config):
     pipe = StableDiffusionXLControlNetPipeline.from_pretrained(
         download_files(**config["base"]), controlnet=controls, torch_dtype=torch.float16
     )
+    if device is not None:
+        return pipe.to(device)
     pipe.enable_model_cpu_offload()
     return pipe
 
 
-def edit_video(pipe, config, video, prompt, seed, output, frame_limit, initial_image):
-    fps = subprocess.check_output(
+def frame_rate(video):
+    return subprocess.check_output(
         [
             "ffprobe",
             "-v",
@@ -45,13 +47,29 @@ def edit_video(pipe, config, video, prompt, seed, output, frame_limit, initial_i
         ],
         text=True,
     ).strip()
+
+
+def edit_video(
+    pipe,
+    config,
+    video,
+    prompt,
+    seed,
+    output,
+    frame_limit,
+    initial_image,
+    *,
+    fps=None,
+    ffmpeg="ffmpeg",
+):
+    fps = fps or frame_rate(video)
     source_limit = ["-frames:v", str(frame_limit)] if frame_limit else []
     generator = torch.Generator(device="cpu").manual_seed(seed)
     with TemporaryDirectory() as path:
         work = Path(path)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-i",
@@ -85,7 +103,7 @@ def edit_video(pipe, config, video, prompt, seed, output, frame_limit, initial_i
         output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-y",
@@ -109,7 +127,7 @@ def edit_video(pipe, config, video, prompt, seed, output, frame_limit, initial_i
         )
 
 
-def main():
+def main(*, loader=load_pipeline, edit=edit_video):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -134,9 +152,11 @@ def main():
             }
         ]
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    for source in config["controlnets"]:
+        source["pretrained_model_name_or_path"] = source.pop("repo_id")
+    pipe = loader(config)
     for request in requests:
-        edit_video(
+        edit(
             pipe,
             config,
             Path(request["video"]),

@@ -681,6 +681,7 @@
 
 ## SDXL image editing
 
+- [TemporalNet XL](temporalnet_xl/)
 - [Dreamer SDXL ControlNet](dreamer_sdxl_controlnet_inpaint/)
 - [EcomXL ControlNet](ecomxl_controlnet_inpaint/)
 - [IP-Adapter-Instruct](ip_adapter_instruct/)

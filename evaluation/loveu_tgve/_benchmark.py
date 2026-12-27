@@ -48,31 +48,32 @@ def prepare(config, *, prompt_key="edit_instruction"):
     )
 
 
-def read_frames(video):
-    frame_count = int(
-        subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-select_streams",
-                "v:0",
-                "-show_entries",
-                "stream=nb_frames",
-                "-of",
-                "csv=p=0",
-                str(video),
-            ],
-            text=True,
-        ).strip()
-    )
+def read_frames(video, *, frame_count=None, ffmpeg="ffmpeg"):
+    if frame_count is None:
+        frame_count = int(
+            subprocess.check_output(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "v:0",
+                    "-show_entries",
+                    "stream=nb_frames",
+                    "-of",
+                    "csv=p=0",
+                    str(video),
+                ],
+                text=True,
+            ).strip()
+        )
     positions = [round(index * (frame_count - 1) / 7) for index in range(8)]
     select = "+".join(f"eq(n\\,{position})" for position in positions)
     with TemporaryDirectory() as path:
         directory = Path(path)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-i",
@@ -97,19 +98,19 @@ def read_frames(video):
 
 
 @torch.inference_mode()
-def score(config):
+def score(config, *, device="cuda", reader=read_frames):
     source = config["clip"]
     processor = CLIPProcessor.from_pretrained(**source)
-    model = CLIPModel.from_pretrained(**source, use_safetensors=True).to("cuda").eval()
+    model = CLIPModel.from_pretrained(**source, use_safetensors=True).to(device).eval()
     results = []
     for sample in config["samples"]:
         sample_id = sample["sample_id"]
-        frames, positions = read_frames(OUTPUT / "videos" / f"{sample_id}.mp4")
+        frames, positions = reader(OUTPUT / "videos" / f"{sample_id}.mp4")
         caption = sample["official_target_caption"]
         text = processor(
             text=[caption], return_tensors="pt", padding=True, truncation=True
-        ).to("cuda")
-        pixels = processor(images=frames, return_tensors="pt").to("cuda")
+        ).to(device)
+        pixels = processor(images=frames, return_tensors="pt").to(device)
         te = normalize(model.get_text_features(**text), dim=-1)
         ie = normalize(model.get_image_features(**pixels), dim=-1)
         alignment = (ie @ te.T).squeeze(-1).float().cpu().tolist()
