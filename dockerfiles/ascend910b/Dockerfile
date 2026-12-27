@@ -1723,3 +1723,14 @@ RUN root=/opt/tianyi/storymaker \
     && curl -fsSL --retry 3 "https://codeload.github.com/RedAIGC/StoryMaker/tar.gz/$STORYMAKER_REVISION" \
         | tar xz -C "$root" --strip-components=1 "$source/pipeline_sdxl_storymaker.py" "$source/ip_adapter" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+
+COPY model-sources.env ascend910b/facm.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/facm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/FACM/tar.gz/$FACM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/sampler.py' '*/ldit' '*/LICENSE' \
+    && sed -i 's/\.cuda()/\.to("npu:0")/g' "$root/ldit/model_manager.py" "$root/ldit/vavae.py" \
+    && sed -i 's/[[:blank:]]*$//' "$root/sampler.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/facm.patch \
+    && ln -s /opt/wan/timm /opt/vbench/fairscale "$root/" \
+    && rm /tmp/facm.patch /tmp/model-sources.env

@@ -67,6 +67,15 @@ def normal_pair(a, b, *, fused_angle=False):
     return radius * np.sin(angle), radius * np.cos(angle)
 
 
+def normal_double(seed, shape, counter):
+    a, b, c, d = philox_words(seed, np.arange(np.prod(shape)), counter)
+    left = a ^ (b << 21)
+    right = c ^ (d << 21)
+    radius = np.sqrt(-2 * np.log((left.astype(np.float64) + 0.5) * 2**-53))
+    angle = (right.astype(np.float64) + 0.5) * (2**-52 * np.pi)
+    return (radius * np.sin(angle)).reshape(shape)
+
+
 def normal_block(seed, shape, counter, *, fused_angle=False):
     # A100 launches at most 108 SMs with 2048 threads per SM.
     size = int(np.prod(shape))

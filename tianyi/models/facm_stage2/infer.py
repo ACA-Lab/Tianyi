@@ -12,10 +12,8 @@ from sampler import consistency_model_sampler
 from tianyi.models.imagenet_sampling import main
 
 
-def load_model():
+def load_components():
     torch.set_num_threads(8)
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
     root = Path(
         snapshot_download(
             "Peterande/FACM",
@@ -39,7 +37,14 @@ def load_model():
     stats = torch.load(
         root / "latents_stats.pt", weights_only=False, map_location="cpu"
     )
-    return model.cuda().eval(), vae, stats["mean"].cuda(), stats["std"].cuda()
+    return model.eval(), vae, stats["mean"], stats["std"]
+
+
+def load_model():
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
+    model, vae, mean, std = load_components()
+    return model.cuda(), vae, mean.cuda(), std.cuda()
 
 
 @torch.inference_mode()
@@ -52,11 +57,11 @@ def generate(model, vae, mean, std, *, label, seed):
     latent = consistency_model_sampler(
         model, noise, labels, num_steps=2, cfg_scale=1.0, guidance_low=0.125
     )
-    pixels = (
-        vae.decode_to_images((latent * std + mean).float())
-        .clamp(-1, 1)
-        .to(latent.dtype)
-    )
+    return decode(vae, latent, mean, std)
+
+
+def decode(vae, latent, mean, std):
+    pixels = vae.decode_to_images((latent * std + mean).float()).clamp(-1, 1).to(latent)
     rgb = ((pixels[0] + 1) / 2).clamp(0, 1).permute(1, 2, 0).cpu().numpy()
     return Image.fromarray((rgb * 255).round().astype(np.uint8))
 

@@ -3,23 +3,13 @@
 from functools import partial
 from itertools import count
 
-import numpy as np
 import torch
 import torch_npu  # noqa: F401
 from internal_guidance.samplers import euler_maruyama_ig_sampler
 
 from tianyi.models.imagenet_sampling import main
 from tianyi.models.sit_xl_internal_guidance.infer import load_model, save
-from tianyi.platforms.Ascend_910B.noise import normal_block, philox_words
-
-
-def step_noise(seed, counter, shape):
-    a, b, c, d = philox_words(seed, np.arange(np.prod(shape)), counter)
-    left = a ^ (b << 21)
-    right = c ^ (d << 21)
-    radius = np.sqrt(-2 * np.log((left.astype(np.float64) + 0.5) * 2**-53))
-    angle = (right.astype(np.float64) + 0.5) * (2**-52 * np.pi)
-    return torch.from_numpy((radius * np.sin(angle)).reshape(shape))
+from tianyi.platforms.Ascend_910B.noise import normal_block, normal_double
 
 
 @torch.inference_mode()
@@ -29,7 +19,7 @@ def generate(model, vae, sampling, *, label, seed):
     steps = count(1)
 
     def draw(*shape):
-        return step_noise(seed, next(steps), shape)
+        return torch.from_numpy(normal_double(seed, shape, next(steps)))
 
     def predict(x, t, y):
         velocity, guidance, _ = model(

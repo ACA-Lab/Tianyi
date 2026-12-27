@@ -1,0 +1,28 @@
+--- a/sampler.py
++++ b/sampler.py
+@@ -186,4 +186,6 @@
+     guidance_low=0.1,
+     guidance_high=1.0,
++    *,
++    noises,
+ ):
+     """
+@@ -227,9 +229,9 @@
+         # Forward pass
+         d_cur = model(
+-            model_input.to(dtype=_dtype),
+-            time_input.to(dtype=_dtype),
+-            r_input.to(dtype=_dtype),
++            model_input.to(device=y.device, dtype=_dtype),
++            time_input.to(device=y.device, dtype=_dtype),
++            r_input.to(device=y.device, dtype=_dtype),
+             **kwargs
+-        ).to(torch.float64)
++        ).to(device="cpu", dtype=torch.float64)
+
+         # Apply guidance
+@@ -241,3 +243,3 @@
+         x_end = x_cur + (t_steps[-1] - t_cur) * d_cur
+-        noise = torch.randn_like(x_end)
++        noise = noises[i]
+         x_next = t_next * x_end + (1 - t_next) * noise
