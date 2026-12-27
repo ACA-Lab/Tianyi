@@ -9,7 +9,7 @@ from OmniGen import OmniGenPipeline
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     path = snapshot_download(
         config["repo_id"],
         revision=config["revision"],
@@ -17,7 +17,7 @@ def load_pipeline(config):
     )
     pipe = OmniGenPipeline.from_pretrained(path)
     pipe.model.to(torch.bfloat16)
-    pipe.to("cuda")
+    pipe.to(device)
     return pipe
 
 

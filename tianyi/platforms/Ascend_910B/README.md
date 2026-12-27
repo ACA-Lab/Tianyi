@@ -1046,6 +1046,7 @@
 - [Leffa](leffa/)
 - [MagicQuill](magicquill/)
 - [DeepGen Image Edit](deepgen_image_edit/)
+- [OmniGen v1](omnigen_v1/)
 - [UMO OmniGen2](umo_omnigen2/)
 - [VINCIE-3B](vincie_3b/)
 - [Kandinsky 2.1 image editing](kandinsky_2_1_img2img/)

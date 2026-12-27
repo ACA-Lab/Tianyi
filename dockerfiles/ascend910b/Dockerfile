@@ -2109,3 +2109,12 @@ RUN root=/opt/tianyi/raven && mkdir -p "$root" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" tabulate==0.10.0 \
     && rm /tmp/raven.tgz /tmp/raven.patch
 COPY ascend910b/raven_repeat.py /opt/tianyi/raven/projects/wan_t2v/modeling/pnp_repeat.py
+
+COPY model-sources.env ascend910b/omnigen.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/omnigen && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VectorSpaceLab/OmniGen/tar.gz/$OMNIGEN_REV" -o /tmp/omnigen.tgz \
+    && echo '7874f2de3b0906f19988af74aa7737a4b7dcad6e086a7af2789b86cd23df32f6  /tmp/omnigen.tgz' | sha256sum -c - \
+    && tar xzf /tmp/omnigen.tgz -C "$root" --strip-components=1 "OmniGen-$OMNIGEN_REV/LICENSE" "OmniGen-$OMNIGEN_REV/OmniGen" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/omnigen.patch \
+    && ln -s /opt/phymotion/deps/transformers* /opt/sdxl030/tokenizers* /opt/sdxl030/peft* /opt/sdxl030/diffusers* "$root/" \
+    && rm /tmp/omnigen.tgz /tmp/model-sources.env /tmp/omnigen.patch
