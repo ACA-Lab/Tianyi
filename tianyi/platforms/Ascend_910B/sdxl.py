@@ -64,6 +64,10 @@ def main(name, loader, *, exact_geglu=True, scheduler_module=None):
     def generate(pipe, prompt, *, seed, generator_device, **sampling):
         nonlocal worker
         scale = pipe.vae_scale_factor
+        if "height" not in sampling or "width" not in sampling:
+            side = pipe.default_sample_size * scale
+            sampling.setdefault("height", side)
+            sampling.setdefault("width", side)
         shape = (1, 4, sampling["height"] // scale, sampling["width"] // scale)
         if generator_device == "cpu":
             if worker is None:
