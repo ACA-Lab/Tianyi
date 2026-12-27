@@ -1311,3 +1311,18 @@ RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
     && tar -xzf /tmp/stream-diffvsr.tgz -C "$root" --strip-components=1 \
         "$source/LICENSE" "$source/pipeline" "$source/scheduler" "$source/temporal_autoencoder" "$source/util" \
     && rm /tmp/stream-diffvsr.tgz
+
+ARG MAKE_IT_ANIMATABLE_REVISION=edbe5b8ddda1cc4b45e54b8ccf383a264591de29
+ARG PUPPETEER_REVISION=1c0f9fc6ad209667a0ec5ceac9b59964938a8b51
+COPY make-it-animatable-inference.patch /tmp/make-it-animatable-inference.patch
+RUN root=/opt/tianyi/make-it-animatable \
+    && source="Make-It-Animatable-$MAKE_IT_ANIMATABLE_REVISION" \
+    && mkdir -p "$root/puppeteer" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jasongzy/Make-It-Animatable/tar.gz/$MAKE_IT_ANIMATABLE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/model.py" "$source/models_ae.py" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/make-it-animatable-inference.patch \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION/skeleton/utils/eval_utils.py" \
+        -o "$root/puppeteer/eval_utils.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION/LICENSE" -o "$root/puppeteer/LICENSE" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" timm==1.0.12 \
+    && rm /tmp/make-it-animatable-inference.patch

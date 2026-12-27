@@ -771,6 +771,10 @@
 - [NetaYume v3.5 Pretrained](netayume_v35/)
 - [Calcuis Lumina 2 Q4_K_M](calcuis_lumina2_q4_k_m/)
 
+## Skeleton prediction
+
+- [Make-It-Animatable](make_it_animatable/)
+
 ## TripoSR
 
 - [TripoSR](triposr/)

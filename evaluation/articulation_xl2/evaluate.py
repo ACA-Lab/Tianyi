@@ -52,7 +52,7 @@ def score_joints(pairs, joints, bones):
     }
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
@@ -63,7 +63,7 @@ def main():
 
     fixture = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     split = read_split(fixture)
-    model = load_model(SEED)
+    model = load_model(SEED, device)
     rows, predictions = [], {}
     for index, sample in enumerate(fixture["samples"]):
         item = split[sample["index"]]
