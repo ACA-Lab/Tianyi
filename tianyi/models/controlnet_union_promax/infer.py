@@ -15,7 +15,7 @@ from tianyi.models.modelscope_files import download_files
 MODEL = Path(__file__).resolve().parent
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     bases = json.loads((MODEL.parent / "lora_bases.json").read_text())
     base = download_files(**bases["sdxl_base_1_0"]["checkpoint"])
     controlnet = ControlNetUnionModel.from_pretrained(
@@ -24,12 +24,14 @@ def load_pipeline(config):
     pipeline = StableDiffusionXLControlNetUnionPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.float16
     )
+    if device is not None:
+        return pipeline.to(device)
     pipeline.enable_model_cpu_offload(gpu_id=0)
     return pipeline
 
 
 @torch.inference_mode()
-def generate(pipeline, requests, config):
+def generate(pipeline, requests, config, *, latents=None):
     sampling = config["sampling"]
     size = (sampling["width"], sampling["height"])
     batch = config["batch_size"]
@@ -41,6 +43,7 @@ def generate(pipeline, requests, config):
             control_image=guide,
             negative_prompt=[config["negative_prompt"]] * batch,
             control_mode=[1],
+            latents=next(latents) if latents is not None else None,
             **sampling,
         ).images
         destination = Path(request["output"])
@@ -49,7 +52,7 @@ def generate(pipeline, requests, config):
             image.save(destination / f"{group}.png")
 
 
-def main():
+def main(*, device=None, run=generate):
     requests = read_requests(__doc__)
     config = json.loads((MODEL / "config.json").read_text())
     # ControlNet++ advances one RNG stream across validation rows in order.
@@ -61,7 +64,7 @@ def main():
     torch.backends.cudnn.enabled = False
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    generate(load_pipeline(config), requests, config)
+    run(load_pipeline(config, device=device), requests, config)
 
 
 if __name__ == "__main__":

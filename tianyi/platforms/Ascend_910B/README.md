@@ -33,6 +33,7 @@
 
 ## ControlNet
 
+- [ControlNet Union SDXL ProMax](controlnet_union_promax/)
 - [MediaPipe Face ControlNet](controlnet_mediapipe_face/)
 - [Diffusers ZoeDepth ControlNet SDXL](diffusers_zoe_depth_sdxl/)
 - [Diffusers Depth ControlNet SDXL](diffusers_depth_sdxl/)
