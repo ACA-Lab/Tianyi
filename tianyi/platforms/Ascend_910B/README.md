@@ -691,6 +691,7 @@
 - [RuneXX LTX-2.3 Workflows](ltx23_runexx_workflows/)
 - [LTX-2.3 Distilled I2V](ltx23_distilled_diffusers_i2v/)
 - [LTX-2 DeepZoom](ltx2_deepzoom/)
+- [LTX-2 Fluid Burst](ltx2_fluid_burst/)
 
 ## Wan2.1-Fun
 
