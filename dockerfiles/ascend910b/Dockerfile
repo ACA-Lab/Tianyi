@@ -2391,3 +2391,13 @@ RUN root=/opt/tianyi/lucidfusion \
         -e 's/enable_xformers_memory_efficient_attention()/set_attn_processor(AttnProcessor2_0())/' \
         -e '/self.embeddings = torch.load/s/)).to/), map_location="cpu").to/' "$root/models/gs_core/stable_diffusion.py" \
     && ln -s /opt/sd15/numpy* /opt/sd15/cv2 "$root/"
+
+ARG SHAPE_VQVAE_REVISION=b8c6cc05174942cb51944e9b23af951c84fbdc61
+RUN root=/opt/tianyi/shape-vqvae \
+    && mkdir -p "$root/trellis/models" "$root/trellis/modules" \
+    && source="https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/$SHAPE_VQVAE_REVISION" \
+    && for file in LICENSE trellis/models/sparse_structure_vqvae.py trellis/modules/norm.py trellis/modules/spatial.py trellis/modules/utils.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && touch "$root/trellis/__init__.py" "$root/trellis/models/__init__.py" "$root/trellis/modules/__init__.py" \
+    && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py"

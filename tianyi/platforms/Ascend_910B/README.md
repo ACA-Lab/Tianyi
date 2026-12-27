@@ -1018,6 +1018,7 @@
 - [One-2-3-45](one2345/)
 - [Pixal3D](pixal3d/)
 - [Sat3DGen](sat3dgen/)
+- [3DVQVAE](shape_3d_vqvae/)
 - [Stable Fast 3D](stable_fast_3d/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
