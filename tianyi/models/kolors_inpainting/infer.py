@@ -26,7 +26,7 @@ class KolorsInpaintPipeline(StableDiffusionXLInpaintPipeline):
         self.vae.to(dtype=torch.float32)
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     source = config["repo_id"]
     revision = config["revision"]
     options = {"revision": revision, "torch_dtype": torch.float16}
@@ -49,7 +49,7 @@ def load_pipeline(config):
             source, subfolder="scheduler", revision=revision
         ),
         add_watermarker=False,
-    ).to("cuda:0")
+    ).to(device)
     pipe.enable_attention_slicing()
     return pipe
 

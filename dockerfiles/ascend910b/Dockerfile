@@ -951,6 +951,8 @@ RUN . /opt/tianyi/model-sources.env && root=/opt/tianyi/kolors && mkdir -p "$roo
     && curl -fsSL "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" \
         | tar -xz -C "$root" --strip-components=1 "Kolors-$KOLORS_REV/LICENSE" "Kolors-$KOLORS_REV/kolors" \
     && sed -i '/^@torch.jit.script$/d' "$root/kolors/models/modeling_chatglm.py" \
+    && ln -s /opt/flux/sentencepiece /opt/flux/sentencepiece-0.2.1.dist-info "$root/" \
+    && sed -i -e "s/\.to('cuda')/.to('npu:0')/g" "$root/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_inpainting.py" \
     && sed -i -e "s/\.to('cuda')/.to('npu:0')/g" -e 's/torch\.cuda\.empty_cache/torch.npu.empty_cache/g' \
         -e 's/cuda:{gpu_id}/npu:{gpu_id}/g' "$root/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID.py"
 

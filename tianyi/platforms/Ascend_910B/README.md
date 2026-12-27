@@ -869,3 +869,4 @@
 - [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)
 - [VAREdit](varedit/)
 - [LTX-2.3 ICEdit Insight](ltx23_iced_insight/)
+- [Kolors Inpainting](kolors_inpainting/)
