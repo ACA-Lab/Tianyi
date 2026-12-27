@@ -15,6 +15,7 @@ JUDGE_451 = {
     "spatialedit_16b",
     "ovedrive_qwen_edit_2509_nf4",
     "ovedrive_qwen_edit_2511_nf4",
+    "ovedrive_qwen_edit_nf4",
     "qwen_green_screen_inpainting",
     "overlay_kontext_lora",
     "glittering_portrait_kontext_lora",

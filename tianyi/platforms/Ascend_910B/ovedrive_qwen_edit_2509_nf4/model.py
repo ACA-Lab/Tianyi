@@ -1,3 +1,4 @@
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -6,6 +7,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.qwen_edit_lora import edit_rgb
 from tianyi.platforms.Ascend_910B.qwen_edit import (
     StagedEditPipeline,
+    StagedOriginalPipeline,
     edit_noise,
     run_staged,
 )
@@ -13,7 +15,7 @@ from tianyi.platforms.Ascend_910B.qwen_edit import (
 from .weights import load_component
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, pipeline):
     torch.set_num_threads(8)
     root = Path(
         snapshot_download(
@@ -30,7 +32,7 @@ def load_pipeline(config):
             ],
         )
     )
-    return StagedEditPipeline.from_pretrained(
+    return pipeline.from_pretrained(
         root,
         torch_dtype=torch.bfloat16,
         local_files_only=True,
@@ -40,6 +42,7 @@ def load_pipeline(config):
     )
 
 
-def main(name):
-    with edit_noise():
-        run_staged(name, load_pipeline, edit_rgb)
+def main(name, *, original=False):
+    pipeline = StagedOriginalPipeline if original else StagedEditPipeline
+    with edit_noise(original=original):
+        run_staged(name, partial(load_pipeline, pipeline=pipeline), edit_rgb)

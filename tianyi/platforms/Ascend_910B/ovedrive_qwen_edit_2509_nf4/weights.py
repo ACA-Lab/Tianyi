@@ -33,7 +33,7 @@ def text_key(key):
 
 def load_component(path):
     config = json.loads((path / "config.json").read_text())
-    config.pop("quantization_config")
+    config.pop("quantization_config", None)
     if path.name == "vae":
         model = AutoencoderKLQwenImage.from_config(config)
         state = load_file(path / "diffusion_pytorch_model.safetensors")
