@@ -760,3 +760,16 @@ RUN . /tmp/model-sources.env \
     && sed -i '1d;5,$d' "$root/rudalle/__init__.py" \
     && patch -d "$root" -p1 --fuzz=0 < /tmp/rudalle.patch \
     && rm -f /tmp/model-sources.env /tmp/rudalle.tgz /tmp/rudalle.patch
+
+COPY model-sources.env vec2face-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vec2face && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/HaiyuWu/Vec2Face/tar.gz/$VEC2FACE_REVISION', '/tmp/vec2face.tgz')" \
+    && echo '883f065ec6f521e76e6810f0f7572c26ac0f41433464d0ef283180f81f76c50a  /tmp/vec2face.tgz' | sha256sum -c - \
+    && tar xzf /tmp/vec2face.tgz -C "$root" --strip-components=1 \
+        "Vec2Face-$VEC2FACE_REVISION/pixel_generator/vec2face/model_vec2face.py" \
+        "Vec2Face-$VEC2FACE_REVISION/pixel_generator/vec2face/im_decoder.py" \
+        "Vec2Face-$VEC2FACE_REVISION/configs/vec2face/vqgan.yaml" "Vec2Face-$VEC2FACE_REVISION/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vec2face-inference.patch \
+    && sed -i 's/torch.cuda.amp.autocast(enabled=False)/torch.no_grad()/;s/torch.rand(bsz, seq_len/self.mask_uniform(bsz, seq_len/' "$root/pixel_generator/vec2face/model_vec2face.py" \
+    && rm /tmp/model-sources.env /tmp/vec2face-inference.patch /tmp/vec2face.tgz

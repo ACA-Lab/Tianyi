@@ -73,6 +73,7 @@
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
 - [IP-Adapter FaceID](ip_adapter_faceid/)
 - [Arc2Face](arc2face/)
+- [Vec2Face](vec2face/)
 - [Modern Disney Diffusion](mo_di_diffusion/)
 - [Redshift Diffusion](redshift_diffusion/)
 - [Classic Animation Diffusion](classic_anim_diffusion/)
