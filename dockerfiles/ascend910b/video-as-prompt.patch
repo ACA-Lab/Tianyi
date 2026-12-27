@@ -1,0 +1,92 @@
+--- a/diffusers/src/diffusers/models/transformers/transformer_wan_mot.py
++++ b/diffusers/src/diffusers/models/transformers/transformer_wan_mot.py
+@@ -30,4 +30,11 @@
+
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
++
++
++def apply_rotary_emb(hidden_states, freqs):
++    cos, sin = freqs.unbind(-1)
++    real, imag = hidden_states.float().unflatten(3, (-1, 2)).unbind(-1)
++    pairs = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
++    return pairs.flatten(3, 4).to(hidden_states.dtype)
+
+
+@@ -69,10 +76,4 @@
+         if rotary_emb is not None:
+
+-            def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                return x_out.type_as(hidden_states)
+-
+             query = apply_rotary_emb(query, rotary_emb)
+             key = apply_rotary_emb(key, rotary_emb)
+@@ -143,10 +144,4 @@
+
+         if rotary_emb is not None:
+-
+-            def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                return x_out.type_as(hidden_states)
+
+             query = apply_rotary_emb(query, rotary_emb)
+@@ -227,10 +222,4 @@
+             if rotary_emb is not None:
+
+-                def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                    dtype = torch.float32 if hidden_states.device.type == "mps" else torch.float64
+-                    x_rotated = torch.view_as_complex(hidden_states.to(dtype).unflatten(3, (-1, 2)))
+-                    x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-                    return x_out.type_as(hidden_states)
+-
+                 query = apply_rotary_emb(query, rotary_emb)
+                 key = apply_rotary_emb(key, rotary_emb)
+@@ -393,5 +382,5 @@
+         ppf, pph, ppw = num_frames // p_t, height // p_h, width // p_w
+
+-        freqs = self.freqs.to(hidden_states.device)
++        freqs = self.freqs
+         freqs = freqs.split_with_sizes(
+             [
+@@ -407,5 +396,5 @@
+         freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+         freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1).reshape(1, 1, ppf * pph * ppw, -1)
+-        return freqs
++        return torch.view_as_real(freqs).float().to(hidden_states.device)
+
+
+@@ -448,5 +437,4 @@
+         self.freqs = torch.cat(freqs, dim=1)
+
+-        self.freqs = self.freqs.to(hidden_states.device)
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -462,5 +450,5 @@
+         freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+         freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1).reshape(1, 1, ppf * pph * ppw, -1)
+-        return freqs
++        return torch.view_as_real(freqs).float().to(hidden_states.device)
+
+
+--- a/diffusers/src/diffusers/pipelines/wan/pipeline_wan_i2v_mot.py
++++ b/diffusers/src/diffusers/pipelines/wan/pipeline_wan_i2v_mot.py
+@@ -24,5 +24,5 @@
+ from ...schedulers import FlowMatchEulerDiscreteScheduler
+ from ...utils import is_ftfy_available, is_torch_xla_available, logging, replace_example_docstring
+-from ...utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ from ...video_processor import VideoProcessor
+ from ..pipeline_utils import DiffusionPipeline
+@@ -397,5 +397,7 @@
+
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = draw_noise(
++                shape, generator=generator or torch.default_generator, device=device, dtype=dtype
++            )
+         else:
+             latents = latents.to(device=device, dtype=dtype)

@@ -876,6 +876,7 @@
 - [Lumen](lumen/)
 - [HuMo 1.7B](humo_1_7b/)
 - [Phantom-Wan 1.3B](phantom_wan_1_3b/)
+- [Video-As-Prompt Wan2.1-14B](video_as_prompt_wan21_14b/)
 - [VACE-Wan2.1-1.3B-Preview](vace_wan21_1_3b_preview/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
 - [Wan2.1-Fun-Reward-LoRAs](wan21_fun_reward_loras/)

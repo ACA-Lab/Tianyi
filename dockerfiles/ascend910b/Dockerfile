@@ -1926,3 +1926,12 @@ RUN root=/opt/tianyi/humo && mkdir -p "$root" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         librosa==0.10.2.post1 soundfile==0.14.0 soxr==1.1.0 msgpack==1.1.1 decorator==4.4.2 \
     && rm /tmp/humo.tgz /tmp/humo*.patch
+
+COPY video-sources.env ascend910b/video-as-prompt.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/video-as-prompt && mkdir -p "$root" \
+    && src="Video-As-Prompt-$VIDEO_AS_PROMPT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/vap.tgz \
+    && echo 'b262ab429beb82a0d157133032c232ce9cf2790b3c6d0fa0aad16e0beef7ebbb  /tmp/vap.tgz' | sha256sum -c - \
+    && tar xzf /tmp/vap.tgz -C "$root" --strip-components=1 "$src/diffusers/src" "$src/diffusers/LICENSE" "$src/LICENSE" \
+    && patch --fuzz=0 -l -d "$root" -p1 < /tmp/video-as-prompt.patch \
+    && rm /tmp/vap.tgz /tmp/video-as-prompt.patch /tmp/video-sources.env

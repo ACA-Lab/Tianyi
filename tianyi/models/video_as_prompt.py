@@ -7,7 +7,7 @@ from pathlib import Path
 from tianyi.models.video_diffusion import read_requests
 
 
-def run_cli(config_path, load_pipeline):
+def run_cli(config_path, load_pipeline, *, device_type="cuda"):
     rows = read_requests(__doc__, image_conditioned=True)
     import numpy as np
     import torch
@@ -36,7 +36,7 @@ def run_cli(config_path, load_pipeline):
     for row in rows:
         seed = row["seed"]
         torch.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
+        getattr(torch, device_type).manual_seed_all(seed)
         random.seed(seed)
         np.random.seed(seed)
         with Image.open(row["image"]) as image:

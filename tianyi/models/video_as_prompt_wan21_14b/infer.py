@@ -5,7 +5,7 @@ from pathlib import Path
 from tianyi.models.video_as_prompt import run_cli
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, *, device="cuda:0", block_offload=True):
     import torch
     from accelerate import cpu_offload
     from diffusers import (
@@ -31,14 +31,17 @@ def load_pipeline(checkpoint):
         transformer=transformer,
         torch_dtype=torch.bfloat16,
     )
-    device = torch.device("cuda:0")
-    transformer.enable_group_offload(
-        onload_device=device,
-        offload_device=torch.device("cpu"),
-        offload_type="block_level",
-        num_blocks_per_group=1,
-        use_stream=True,
-    )
+    device = torch.device(device)
+    if block_offload:
+        transformer.enable_group_offload(
+            onload_device=device,
+            offload_device=torch.device("cpu"),
+            offload_type="block_level",
+            num_blocks_per_group=1,
+            use_stream=True,
+        )
+    else:
+        transformer.to(device)
     for component in (pipe.text_encoder, pipe.image_encoder, pipe.vae):
         cpu_offload(component, execution_device=device)
     return pipe
