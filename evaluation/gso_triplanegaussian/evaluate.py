@@ -11,14 +11,14 @@ from evaluation.gso_similarity import score_mesh
 from tianyi.models.triplanegaussian.infer import reconstruct
 
 
-def main():
+def main(*, run=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_triplanegaussian")
     )
     output = parser.parse_args().output_dir
     fixtures = list(prepare_registered_rgb(output, count=10))
-    reconstruct(
+    run(
         [
             (directory / "input.png", directory / "mesh.ply", 42 + position)
             for position, _, directory in fixtures

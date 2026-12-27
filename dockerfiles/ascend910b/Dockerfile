@@ -2498,3 +2498,19 @@ RUN root=/opt/tianyi/raena-comfy \
     && grep -q 'return tan_sigmas' bong_tangent.py \
     && sed -i '/^from server import PromptServer/d; /PromptServer.instance/i\            from server import PromptServer' 42lux/nodes/latent_size_picker.py \
     && sed -i '/^from .server.utils_info import get_model_info/d; /asyncio.run(get_model_info/i\      from .server.utils_info import get_model_info' rgthree/py/power_lora_loader.py
+
+ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
+ARG POINT_E_REVISION=fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
+COPY triplanegaussian-inference.patch point-e-sdf.patch ascend910b/triplanegaussian.patch /tmp/
+RUN root=/opt/tianyi/triplanegaussian \
+    && mkdir -p "$root/point-e" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TriplaneGaussian/tar.gz/$TRIPLANEGAUSSIAN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/tgs' '*/image_preprocess' '*/infer.py' '*/config.yaml' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/point-e/tar.gz/$POINT_E_REVISION" \
+        | tar xz -C "$root/point-e" --strip-components=1 --wildcards '*/point_e' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/triplanegaussian-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root/point-e" < /tmp/point-e-sdf.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/triplanegaussian.patch \
+    && rm -rf "$root/point-e/point_e/examples" "$root/tgs/models/snowflake/pointnet2_ops_lib" \
+    && ln -s /opt/wan/cv2 /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* \
+        /opt/tianyi/craftsman/typeguard* /opt/tianyi/geoquery/python/plyfile.py "$root/"

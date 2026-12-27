@@ -47,7 +47,7 @@ def preprocess(predictor, image_path, output, seed):
     image_preprocess(foreground, str(output), lower_contrast=False, rescale=True)
 
 
-def load_tgs(checkpoint, dino):
+def load_tgs(checkpoint, dino, *, device=DEVICE):
     config = load_config(str(SOURCE / "config.yaml"))
     config.system.image_tokenizer.pretrained_model_name_or_path = dino
     config.system.pointcloud_generator.image_tokenizer.pretrained_model_name_or_path = (
@@ -59,15 +59,15 @@ def load_tgs(checkpoint, dino):
     model = TGS(cfg=config.system)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     model.load_state_dict(state["state_dict"], strict=True)
-    return model.to(DEVICE), config.data
+    return model.to(device), config.data
 
 
 @torch.inference_mode()
-def generate_points(model, data_config, image, seed):
+def generate_points(model, data_config, image, seed, *, device=DEVICE):
     set_seed(seed)
     data_config.image_list = [str(image)]
     dataset = CustomImageOrbitDataset(data_config)
-    batch = todevice(dataset.collate([dataset[0]]))
+    batch = todevice(dataset.collate([dataset[0]]), device=device)
     return model.pointcloud_generator(batch)["points"][0].cpu().numpy()
 
 
@@ -85,9 +85,10 @@ def export_mesh(sdf, points, output):
         mesh.write_ply(stream)
 
 
-def reconstruct(samples):
+def reconstruct(samples, *, device=DEVICE):
     config = json.loads(CONFIG.read_text())
     torch.set_num_threads(4)
+    backend = torch.get_device_module(device)
     cache = Path(torch.hub.get_dir()).parent / "triplanegaussian"
     os.environ.setdefault("U2NET_HOME", str(cache / "u2net"))
     predictor = sam_init(pooch.retrieve(**config["sam"], path=cache), 0)
@@ -97,32 +98,34 @@ def reconstruct(samples):
         preprocess(predictor, image, rgba, seed)
         rgba_paths.append(rgba)
     del predictor
-    torch.cuda.empty_cache()
+    backend.empty_cache()
 
     model, data_config = load_tgs(
-        hf_hub_download(**config["checkpoint"]), snapshot_download(**config["dino"])
+        hf_hub_download(**config["checkpoint"]),
+        snapshot_download(**config["dino"]),
+        device=device,
     )
     clouds = [
-        generate_points(model, data_config, rgba, seed)
+        generate_points(model, data_config, rgba, seed, device=device)
         for (_, _, seed), rgba in zip(samples, rgba_paths, strict=True)
     ]
     del model
-    torch.cuda.empty_cache()
+    backend.empty_cache()
 
     sdf_path = pooch.retrieve(**config["sdf"], path=cache)
-    sdf = model_from_config(MODEL_CONFIGS["sdf"], DEVICE).eval()
+    sdf = model_from_config(MODEL_CONFIGS["sdf"], device).eval()
     sdf.load_state_dict(torch.load(sdf_path, map_location="cpu", weights_only=True))
     for (_, output, _), points in zip(samples, clouds, strict=True):
         export_mesh(sdf, points, output)
 
 
-def main():
+def main(*, run=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    reconstruct([(args.image, args.output_dir / "mesh.ply", args.seed)])
+    run([(args.image, args.output_dir / "mesh.ply", args.seed)])
 
 
 if __name__ == "__main__":

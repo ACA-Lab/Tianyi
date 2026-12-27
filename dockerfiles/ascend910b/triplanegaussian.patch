@@ -1,0 +1,222 @@
+--- a/image_preprocess/utils.py
++++ b/image_preprocess/utils.py
+@@ -9,5 +9,5 @@
+     model_type = "vit_h"
+
+-    device = "cuda:{}".format(device_id) if torch.cuda.is_available() else "cpu"
++    device = f"npu:{device_id}"
+
+     sam = sam_model_registry[model_type](checkpoint=sam_checkpoint).to(device=device)
+@@ -32,5 +32,5 @@
+         masks_bbox[-1].astype(np.uint8) * 255
+     )  # np.argmax(scores_bbox)
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+     return Image.fromarray(out_image_bbox, mode="RGBA")
+
+--- a/tgs/utils/misc.py
++++ b/tgs/utils/misc.py
+@@ -24,5 +24,5 @@
+
+ def get_device():
+-    return torch.device(f"cuda:{get_rank()}")
++    return torch.device("npu:0")
+
+
+--- a/tgs/models/pointclouds/pointnet.py
++++ b/tgs/models/pointclouds/pointnet.py
+@@ -3,5 +3,4 @@
+ import torch
+ import torch.nn as nn
+-from torch_scatter import scatter_mean, scatter_max
+
+ from tgs.utils.base import BaseModule
+@@ -45,13 +44,6 @@
+         self.actvn = nn.ReLU()
+
+-        if self.cfg.scatter_type == 'max':
+-            self.scatter = scatter_max
+-        elif self.cfg.scatter_type == 'mean':
+-            self.scatter = scatter_mean
+-        else:
+-            raise ValueError('incorrect scatter type')
+-
+-
+     def generate_plane_features(self, index, c):
++        from torch_scatter import scatter_mean
+         # acquire indices of features in plane
+         # xy = normalize_coordinate(p.clone(), plane=plane, padding=self.padding) # normalize to the range of (0, 1)
+@@ -67,4 +59,6 @@
+
+     def pool_local(self, xy, index, c):
++        from torch_scatter import scatter_mean, scatter_max
++        scatter = {"max": scatter_max, "mean": scatter_mean}[self.cfg.scatter_type]
+         bs, fea_dim = c.shape[0], c.shape[2]
+         keys = xy.keys()
+@@ -73,6 +67,6 @@
+         for key in keys:
+             # scatter plane features from points
+-            fea = self.scatter(c.permute(0, 2, 1), index[key], dim_size=self.cfg.plane_size ** 2)
+-            if self.scatter == scatter_max:
++            fea = scatter(c.permute(0, 2, 1), index[key], dim_size=self.cfg.plane_size ** 2)
++            if scatter == scatter_max:
+                 fea = fea[0]
+             # gather feature back to points
+--- a/tgs/models/snowflake/utils.py
++++ b/tgs/models/snowflake/utils.py
+@@ -7,6 +7,5 @@
+ import numpy as np
+ from torch import nn, einsum
+-from pointnet2_ops.pointnet2_utils import furthest_point_sample, \
+-    gather_operation, ball_query, three_nn, three_interpolate, grouping_operation
++from tianyi.platforms.Ascend_910B.triplanegaussian.projection import grouping_operation
+
+ class Conv1d(nn.Module):
+@@ -116,4 +115,5 @@
+
+     """
++    from pointnet2_ops.pointnet2_utils import ball_query, furthest_point_sample, gather_operation
+     xyz_flipped = xyz.permute(0, 2, 1).contiguous() # (B, N, 3)
+     new_xyz = gather_operation(xyz, furthest_point_sample(xyz_flipped, npoint)) # (B, 3, npoint)
+@@ -248,4 +248,5 @@
+             new_points: Tensor, (B, mlp[-1], N)
+         """
++        from pointnet2_ops.pointnet2_utils import three_interpolate, three_nn
+         dist, idx = three_nn(xyz1.permute(0, 2, 1).contiguous(), xyz2.permute(0, 2, 1).contiguous())
+         dist = torch.clamp_min(dist, 1e-10)  # (B, N, 3)
+@@ -313,4 +314,5 @@
+
+     """
++    from pointnet2_ops.pointnet2_utils import furthest_point_sample, gather_operation
+     xyz_flipped = xyz.permute(0, 2, 1).contiguous() # (B, N, 3)
+     new_xyz = gather_operation(xyz, furthest_point_sample(xyz_flipped, npoint)) # (B, 3, npoint)
+@@ -392,4 +394,5 @@
+         new_pcd: (b, n_points, 3)
+     """
++    from pointnet2_ops.pointnet2_utils import furthest_point_sample, gather_operation
+     new_pcd = gather_operation(pcd.permute(0, 2, 1).contiguous(), furthest_point_sample(pcd, n_points))
+     new_pcd = new_pcd.permute(0, 2, 1).contiguous()
+--- a/tgs/models/snowflake/model_spdpp.py
++++ b/tgs/models/snowflake/model_spdpp.py
+@@ -6,14 +6,6 @@
+ from tgs.utils.typing import *
+ from dataclasses import dataclass, field
++from tianyi.platforms.Ascend_910B.triplanegaussian.projection import points_projection
+
+-from pytorch3d.renderer import (
+-    AlphaCompositor,
+-    NormWeightedCompositor,
+-    PointsRasterizationSettings,
+-    PointsRasterizer,
+-    PointsRenderer)
+-from pytorch3d.renderer.cameras import CamerasBase
+-from pytorch3d.structures import Pointclouds
+-from pytorch3d.utils.camera_conversions import cameras_from_opencv_projection
+
+ from .utils import fps_subsample
+@@ -31,47 +23,4 @@
+ }
+
+-
+-def points_projection(points: Float[Tensor, "B Np 3"],
+-                      c2ws: Float[Tensor, "B 4 4"],
+-                      intrinsics: Float[Tensor, "B 3 3"],
+-                      local_features: Float[Tensor, "B C H W"],
+-                      raster_point_radius: float = 0.0075,  # point size
+-                      raster_points_per_pixel: int = 1,  # a single point per pixel, for now
+-                      bin_size: int = 0):
+-    """
+-    points: (B, Np, 3)
+-    """
+-
+-    B, C, H, W = local_features.shape
+-    device = local_features.device
+-    raster_settings = PointsRasterizationSettings(
+-        image_size=(H, W),
+-        radius=raster_point_radius,
+-        points_per_pixel=raster_points_per_pixel,
+-        bin_size=bin_size,
+-    )
+-    Np = points.shape[1]
+-    c2ws = c2ws.transpose(0, 1).flatten(0, 1)
+-    intrinsics = intrinsics.transpose(0, 1).flatten(0, 1)
+-    R = raster_settings.points_per_pixel
+-    w2cs = torch.inverse(c2ws)
+-    image_size = torch.as_tensor([H, W]).view(
+-        1, 2).expand(w2cs.shape[0], -1).to(device)
+-    cameras = cameras_from_opencv_projection(
+-        w2cs[:, :3, :3], w2cs[:, :3, 3], intrinsics, image_size)
+-    rasterize = PointsRasterizer(
+-        cameras=cameras, raster_settings=raster_settings)
+-    fragments = rasterize(Pointclouds(points))
+-    fragments_idx: Tensor = fragments.idx.long()
+-    visible_pixels = (fragments_idx > -1)  # (B, H, W, R)
+-    points_to_visible_pixels = fragments_idx[visible_pixels]
+-    # Reshape local features to (B, H, W, R, C)
+-    local_features = local_features.permute(
+-        0, 2, 3, 1).unsqueeze(-2).expand(-1, -1, -1, R, -1)  # (B, H, W, R, C)
+-    # Get local features corresponding to visible points
+-    local_features_proj = torch.zeros(B * Np, C, device=device)
+-    local_features_proj[points_to_visible_pixels] = local_features[visible_pixels]
+-    local_features_proj = local_features_proj.reshape(B, Np, C)
+-    return local_features_proj
+
+
+--- a/tgs/utils/ops.py
++++ b/tgs/utils/ops.py
+@@ -6,10 +6,5 @@
+ from torch.autograd import Function
+ from torch.cuda.amp import custom_bwd, custom_fwd
+-from pytorch3d import io
+-from pytorch3d.renderer import (
+-    PointsRasterizationSettings,
+-    PointsRasterizer)
+-from pytorch3d.structures import Pointclouds
+-from pytorch3d.utils.camera_conversions import cameras_from_opencv_projection
++from tianyi.platforms.Ascend_910B.triplanegaussian.projection import points_projection
+ import cv2
+
+@@ -230,43 +225,4 @@
+     return torch.from_numpy(intrinsic)
+
+-def points_projection(points: Float[Tensor, "B Np 3"],
+-                    c2ws: Float[Tensor, "B 4 4"],
+-                    intrinsics: Float[Tensor, "B 3 3"],
+-                    local_features: Float[Tensor, "B C H W"],
+-                    # Rasterization settings
+-                    raster_point_radius: float = 0.0075,  # point size
+-                    raster_points_per_pixel: int = 1,  # a single point per pixel, for now
+-                    bin_size: int = 0):
+-    B, C, H, W = local_features.shape
+-    device = local_features.device
+-    raster_settings = PointsRasterizationSettings(
+-            image_size=(H, W),
+-            radius=raster_point_radius,
+-            points_per_pixel=raster_points_per_pixel,
+-            bin_size=bin_size,
+-        )
+-    Np = points.shape[1]
+-    R = raster_settings.points_per_pixel
+-
+-    w2cs = torch.inverse(c2ws)
+-    image_size = torch.as_tensor([H, W]).view(1, 2).expand(w2cs.shape[0], -1).to(device)
+-    cameras = cameras_from_opencv_projection(w2cs[:, :3, :3], w2cs[:, :3, 3], intrinsics, image_size)
+-
+-    rasterize = PointsRasterizer(cameras=cameras, raster_settings=raster_settings)
+-    fragments = rasterize(Pointclouds(points))
+-    fragments_idx: Tensor = fragments.idx.long()
+-    visible_pixels = (fragments_idx > -1)  # (B, H, W, R)
+-    points_to_visible_pixels = fragments_idx[visible_pixels]
+-
+-    # Reshape local features to (B, H, W, R, C)
+-    local_features = local_features.permute(0, 2, 3, 1).unsqueeze(-2).expand(-1, -1, -1, R, -1)  # (B, H, W, R, C)
+-
+-    # Get local features corresponding to visible points
+-    local_features_proj = torch.zeros(B * Np, C, device=device)
+-    local_features_proj[points_to_visible_pixels] = local_features[visible_pixels]
+-    local_features_proj = local_features_proj.reshape(B, Np, C)
+-
+-    return local_features_proj
+-
+ def compute_distance_transform(mask: torch.Tensor):
+     image_size = mask.shape[-1]

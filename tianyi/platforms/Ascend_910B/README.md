@@ -1031,6 +1031,7 @@
 - [Sat3DGen](sat3dgen/)
 - [3DVQVAE](shape_3d_vqvae/)
 - [Stable Fast 3D](stable_fast_3d/)
+- [TriplaneGaussian](triplanegaussian/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
 - [WaLa-SV-1B](wala_sv_1b/)
