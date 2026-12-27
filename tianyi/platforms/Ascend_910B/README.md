@@ -593,6 +593,10 @@
 - [Shells](fastgan_shells/)
 - [Universe](fastgan_universe/)
 
+## Image variations
+
+- [DiGIT](digit/)
+
 ## Class-conditional image generation
 
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)

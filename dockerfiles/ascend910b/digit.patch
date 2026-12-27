@@ -1,0 +1,76 @@
+--- a/fairseq_user/image_generation_stage1/model.py
++++ b/fairseq_user/image_generation_stage1/model.py
+@@ -122,2 +122,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).to(imgs.device).unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).to(imgs.device).unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+--- a/fairseq_user/image_generation_stage1/generator.py
++++ b/fairseq_user/image_generation_stage1/generator.py
+@@ -32 +32,4 @@
+-        torch.manual_seed(42 + sample["id"].item())
++        from tianyi.platforms.Ascend_910B.digit.sampling import sampling_noise
++        seed = 42 + sample["id"].item()
++        torch.manual_seed(seed)
++        self.search.noise = sampling_noise(seed, 301, 200, sample["id"].device)
+--- a/fairseq_user/image_generation_stage2/model.py
++++ b/fairseq_user/image_generation_stage2/model.py
+@@ -284,2 +284,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).to(imgs.device).unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).to(imgs.device).unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+--- a/fairseq_user/image_generation_stage2/generator.py
++++ b/fairseq_user/image_generation_stage2/generator.py
+@@ -60 +60,4 @@
+-        torch.manual_seed(42 + sample["id"].item())
++        from tianyi.platforms.Ascend_910B.digit.sampling import sampling_noise
++        seed = 42 + sample["id"].item()
++        torch.manual_seed(seed)
++        self.search.noise = sampling_noise(seed, 601, 1032, sample["id"].device)
+--- a/fairseq_user/image_generation_stage2/taming/models/vqgan.py
++++ b/fairseq_user/image_generation_stage2/taming/models/vqgan.py
+@@ -2 +1,0 @@
+-import pytorch_lightning as pl
+@@ -8 +7 @@
+-class VQModel(pl.LightningModule):
++class VQModel(torch.nn.Module):
+--- a/fairseq_user/pretrained_enc/dino/vits.py
++++ b/fairseq_user/pretrained_enc/dino/vits.py
+@@ -217 +217 @@
+-class SwiGLUFFNFused(SwiGLU):
++class SwiGLUFFNFused(SwiGLUFFN):
+--- a/deps/fairseq_cli/generate.py
++++ b/deps/fairseq_cli/generate.py
+@@ -80 +80 @@
+-    use_cuda = torch.cuda.is_available() and not cfg.common.cpu
++    use_cuda = not cfg.common.cpu
+@@ -133 +133 @@
+-            model.cuda()
++            model.to("npu")
+@@ -188 +188 @@
+-        sample = utils.move_to_cuda(sample) if use_cuda else sample
++        sample = utils.move_to_cuda(sample, device="npu") if use_cuda else sample
+@@ -416,0 +417,2 @@
++    from tianyi.platforms.Ascend_910B.device import use_fp32
++    use_fp32()
+--- a/deps/fairseq/search.py
++++ b/deps/fairseq/search.py
+@@ -703,13 +703,4 @@
+-        # sample
+-        if step == 0:
+-            indices_buf = torch.multinomial(
+-                probs.view(bsz, -1),
+-                beam_size,
+-                replacement=True,
+-            ).view(bsz, beam_size)
+-        else:
+-            indices_buf = torch.multinomial(
+-                probs.view(bsz * beam_size, -1),
+-                1,
+-                replacement=True,
+-            ).view(bsz, beam_size)
++        if bsz != 1 or beam_size != 1:
++            raise ValueError("DiGIT requires batch size and beam size 1")
++        noise = self.noise[step, :probs.size(-1)].to(probs.dtype)
++        indices_buf = (probs / noise).argmax(dim=-1)

@@ -2055,6 +2055,30 @@ RUN root=/opt/tianyi/merlin \
     && python -m pip install --no-cache-dir --no-deps --target "$root" nltk==3.9.1 click==8.1.8 joblib==1.5.3 \
     && rm /tmp/merlin.tar.gz /tmp/merlin-contrastive.patch
 
+FROM philox AS digit_build
+COPY --from=ascend_runtime /usr/bin/patch /usr/bin/patch
+
+ARG DIGIT_REVISION=cd6d8ca30a89d88cd5e4173ed4ec4e5f0d9493a1
+ARG FAIRSEQ_REVISION=4a388e64cd646ed7d7ad8de8fae55df2b8eea91d
+COPY digit-sample-seed.patch ascend910b/digit.patch /tmp/
+RUN --mount=type=bind,from=ascend_runtime,source=/usr/local/lib/python3.10/site-packages,target=/opt/torch \
+    root=/opt/tianyi/digit \
+    && mkdir -p "$root" /tmp/fairseq \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/DAMO-NLP-SG/DiGIT/tar.gz/$DIGIT_REVISION', '/tmp/digit.tgz')" \
+    && echo 'b6e6e8b16a84dcbc8d2a35ecfda68392cc012a497d6b443f603f5cf2b983431d  /tmp/digit.tgz' | sha256sum -c - \
+    && tar xzf /tmp/digit.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/config' '*/fairseq_user' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/digit-sample-seed.patch \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/fairseq/tar.gz/$FAIRSEQ_REVISION', '/tmp/fairseq.tgz')" \
+    && echo '131c106573c9f6635120f286958906dbe7847576036d53d8e64d6ec3ce403ccc  /tmp/fairseq.tgz' | sha256sum -c - \
+    && tar xzf /tmp/fairseq.tgz -C /tmp/fairseq --strip-components=1 \
+    && python -m pip install --no-cache-dir --no-deps --target /tmp/digit-build pip==23.3.2 setuptools==79.0.1 wheel==0.45.1 Cython==0.29.37 \
+    && TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=/tmp/digit-build:/opt/torch MAX_JOBS=2 env -u CUDA_HOME python -m pip install --no-cache-dir \
+        --no-build-isolation --no-deps --target "$root/deps" /tmp/fairseq \
+        hydra-core==1.0.7 omegaconf==2.0.6 antlr4-python3-runtime==4.8 \
+        cffi==1.17.1 pycparser==2.22 bitarray==2.9.3 sacrebleu==2.4.3 colorama==0.4.6 portalocker==2.10.1 tabulate==0.9.0 lxml==5.4.0 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 torch-fidelity==0.4.0 pytorch-fid==0.3.0 \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/digit.patch
+
 FROM philox AS sf3d_build
 COPY --from=ascend_runtime /usr/bin/patch /usr/bin/patch
 
@@ -2166,3 +2190,6 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/svg-t2i && mkdir -p "$root" \
         /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" pytorch-lightning==2.6.0 \
     && rm /tmp/model-sources.env /tmp/svg-t2i.tgz /tmp/svg-t2i-inputs.patch /tmp/svg-t2i.patch
+
+COPY --from=digit_build /opt/tianyi/digit /opt/tianyi/digit
+RUN ln -s /opt/tianyi/wam/six.py /opt/tianyi/digit/deps/
