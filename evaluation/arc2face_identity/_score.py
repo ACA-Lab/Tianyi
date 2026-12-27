@@ -16,9 +16,9 @@ from tianyi.models.arc2face.face_analysis import largest_face, load_detector
 from tianyi.models.facexlib_weights import arcface_weights
 
 
-def load_scorer():
+def load_scorer(device="cuda"):
     path = arcface_weights()
-    model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se").cuda().eval()
+    model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se").to(device).eval()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model
 
@@ -26,7 +26,9 @@ def load_scorer():
 def feature(model, image, faces):
     aligned = norm_crop(image, landmark=largest_face(faces).kps, image_size=112)
     tensor = torch.from_numpy(aligned.astype(np.float32)).permute(2, 0, 1)[None]
-    return F.normalize(model(((tensor - 127.5) / 127.5).cuda()), dim=1)
+    return F.normalize(
+        model(((tensor - 127.5) / 127.5).to(next(model.parameters()).device)), dim=1
+    )
 
 
 @torch.inference_mode()
@@ -49,14 +51,14 @@ def score_pair(model, detector, request):
     return {**counts, "status": "scored", "identity_cosine": float((ref * gen).sum())}
 
 
-def main():
+def main(device="cuda"):
     root = Path("/outputs")
     requests = [
         json.loads(line) for line in (root / "requests.jsonl").read_text().splitlines()
     ]
-    model = load_scorer()
+    model = load_scorer(device)
     with TemporaryDirectory(prefix="arc2face-score-") as directory:
-        detector = load_detector(Path(directory))
+        detector = load_detector(Path(directory), cpu=device == "cpu")
         rows = [
             {**request, **score_pair(model, detector, request)} for request in requests
         ]

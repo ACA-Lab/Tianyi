@@ -736,3 +736,11 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/insightface eas
     && tar xzf /tmp/insightface.tgz -C /opt/insightface --strip-components=1 insightface-0.7.3/insightface \
     && sed -i '/mask_renderer/d' /opt/insightface/insightface/app/__init__.py \
     && rm /tmp/insightface.tgz
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/arc2face \
+        diffusers==0.29.2 transformers==4.36.0 tokenizers==0.15.2 peft==0.8.2 \
+        onnxruntime==1.19.2 huggingface_hub==0.36.2 accelerate==1.10.1 facexlib==0.3.0 filterpy==1.4.5 \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/foivospar/Arc2Face/tar.gz/8f3acd701d17fda7fde4c9f1d170fc88fecbe9ad', '/tmp/arc2face.tgz')" \
+    && echo '07f66f90d1ecc6f500a77f7113fe42e11fcea2bcf16c99e8885d5ed31aa5216d  /tmp/arc2face.tgz' | sha256sum -c - \
+    && tar xzf /tmp/arc2face.tgz -C /opt/tianyi/arc2face --strip-components=1 --wildcards '*/LICENSE' '*/arc2face' \
+    && rm /tmp/arc2face.tgz
