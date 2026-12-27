@@ -1,0 +1,49 @@
+--- a/motioncrafter/base_ppl.py
++++ b/motioncrafter/base_ppl.py
+@@ -44,7 +44,7 @@
+             embeddings: Tensor of shape (T, 1024) containing image embeddings.
+         """
+         # Resize video to 224x224 with antialiasing
+-        video_224 = _resize_with_antialiasing(video.float(), (224, 224))
++        video_224 = _resize_with_antialiasing(video.float().cpu(), (224, 224))
+         # Normalize from [-1, 1] to [0, 1]
+         video_224 = (video_224 + 1.0) / 2.0
+         embeddings = []
+@@ -314,7 +314,7 @@
+
+         if track_time:
+             gc.collect()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         return (
+             video_embeddings, video_latents, need_resize,
+@@ -341,7 +341,7 @@
+         )
+
+         if low_memory_usage:
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         # Decode point map
+         if latents_all.shape[0] > 4:
+@@ -373,7 +373,7 @@
+
+         if track_time:
+             gc.collect()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         self.maybe_free_model_hooks()
+         return results
+--- a/motioncrafter/unet.py
++++ b/motioncrafter/unet.py
+@@ -101,7 +101,7 @@
+             # Handle MPS device compatibility issues
+             is_mps = sample.device.type == "mps"
+             if isinstance(timestep, float):
+-                dtype = torch.float32 if is_mps else torch.float64
++                dtype = torch.float32 if sample.device.type in ("mps", "npu") else torch.float64
+             else:
+                 dtype = torch.int32 if is_mps else torch.int64
+             timesteps = torch.tensor(

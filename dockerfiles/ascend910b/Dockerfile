@@ -2193,3 +2193,14 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/svg-t2i && mkdir -p "$root" \
 
 COPY --from=digit_build /opt/tianyi/digit /opt/tianyi/digit
 RUN ln -s /opt/tianyi/wam/six.py /opt/tianyi/digit/deps/
+
+ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
+COPY motioncrafter-vae.patch ascend910b/motioncrafter.patch /tmp/
+RUN root=/opt/tianyi/motioncrafter \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/MotionCrafter/tar.gz/$MOTIONCRAFTER_REVISION" -o /tmp/motioncrafter.tar.gz \
+    && echo '48e45ee718f87ca1e8cae10ecd4c264e518d97f9b3ebbbc8f51d2177197bf1a8  /tmp/motioncrafter.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/motioncrafter.tar.gz -C "$root" --strip-components=1 --wildcards '*/motioncrafter/*' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter-vae.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter.patch \
+    && rm /tmp/motioncrafter.tar.gz
