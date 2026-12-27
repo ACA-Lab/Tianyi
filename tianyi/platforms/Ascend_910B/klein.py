@@ -3,8 +3,9 @@
 from functools import partial
 from pathlib import Path
 
-from tianyi.models.flux2_klein.model import edit, load_pipeline
+from tianyi.models.flux2_klein.model import edit, edit_pair, load_pipeline
 from tianyi.models.image_to_image import run_cli
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.flux2 import RotaryEmbedding
 from tianyi.platforms.Ascend_910B.noise import klein_latents
@@ -30,3 +31,16 @@ def main(name, loader=load_pipeline, *, image_list=True):
         config,
         __doc__,
     )
+
+
+def main_pair(name, description):
+    use_fp32()
+    config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    with cpu_generator():
+        run_cli(
+            partial(load, loader=load_pipeline),
+            partial(edit_pair, size=(512, 512)),
+            config,
+            description,
+            image_count=2,
+        )

@@ -273,6 +273,7 @@
 ## FLUX.2
 
 - [Klein 9B Face Swap](klein_9b_synvis_face_swap/)
+- [Klein 9B Matching Pose](nhathoang_klein_9b_matching_pose/)
 - [FLUX.2 dev NF4](flux2_dev_bnb_4bit_edit/)
 - [FLUX.2 dev](flux2_dev/)
 - [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
