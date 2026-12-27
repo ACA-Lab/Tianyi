@@ -292,6 +292,7 @@
 - [Vox2](vox2/)
 - [Voxel-ish](voxel_ish/)
 - [Woolitize](plasmo_woolitize/)
+- [Kawaiinimal Icons](kawaiinimal_icons/)
 
 ## SDXS
 
