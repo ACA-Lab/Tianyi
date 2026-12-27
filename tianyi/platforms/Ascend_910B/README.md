@@ -611,6 +611,7 @@
 - [LTX-2 IC-LoRA Detailer](ltx2_ic_lora_detailer/)
 
 - [Drbaph LTX-2.3 FP8](drbaph_ltx23_fp8/)
+- [LTX-2 LoRA TEAR](ltx2_lora_tear/)
 
 ## Wan2.1-Fun
 
