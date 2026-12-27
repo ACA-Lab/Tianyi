@@ -929,6 +929,7 @@
 - [HiAR](hiar/)
 - [ShotStream](shotstream/)
 - [LightX2V Wan2.1 14B StepDistill-CfgDistill](lightx2v_wan21_cfg_distill/)
+- [Wan2.1 T2V LightX2V Distill](wan21_t2v_lightx2v_distill/)
 - [Self-Forcing DMD](self_forcing_dmd/)
 - [PhyMotion Causal Forcing](phymotion_causal_forcing/)
 - [Kairos 4B 480p Pretrained](kairos_pretrained_480p/)

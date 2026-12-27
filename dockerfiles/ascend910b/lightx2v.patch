@@ -1,0 +1,39 @@
+--- a/lightx2v/models/networks/wan/infer/pre_infer.py
++++ b/lightx2v/models/networks/wan/infer/pre_infer.py
+@@ -41,5 +41,5 @@
+             ],
+             dim=1,
+-        ).to(torch.device(AI_DEVICE))
++        )
+         self.rope_t_dim = self.head_size // 2 - 2 * (self.head_size // 6)
+
+@@ -65,4 +65,5 @@
+         if self.rope is None:
+             raise RuntimeError("RoPE must be set before preparing the Wan frequency cache.")
++        freqs = torch.cat((freqs.real, freqs.imag), dim=-1).to(AI_DEVICE)
+         freqs = self.rope.prepare_freqs(freqs, rotary_dim=self.head_size)
+         self.rope_positions = self.rope.prepare_positions(freqs)
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -8,4 +8,5 @@
+ from lightx2v.utils.utils import masks_like
+ from lightx2v_platform.base.global_var import AI_DEVICE
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+
+
+@@ -110,12 +111,9 @@
+     def prepare_latents(self, seed, latent_shape, dtype=torch.float32):
+         if self.generator is None:
+-            self.generator = torch.Generator(device=AI_DEVICE).manual_seed(seed)
++            self.generator = torch.Generator(device="cpu").manual_seed(seed)
+         else:
+             logger.info(f"Generator is not None, using existing generator for latents")
+-        self.latents = torch.randn(
+-            latent_shape[0],
+-            latent_shape[1],
+-            latent_shape[2],
+-            latent_shape[3],
++        self.latents = draw_noise(
++            latent_shape,
+             dtype=dtype,
+             device=AI_DEVICE,

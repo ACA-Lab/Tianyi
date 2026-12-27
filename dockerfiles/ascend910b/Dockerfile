@@ -1404,3 +1404,14 @@ RUN root=/opt/tianyi/sail-recon \
         | tar xz -C "$root" --strip-components=1 "$source/sailrecon" "$source/LICENSE.txt" \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/sail-recon.patch \
     && rm /tmp/sail-recon.patch
+
+COPY video-sources.env ascend910b/lightx2v.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/lightx2v && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_REVISION" -o /tmp/lightx.tgz \
+    && echo '3c660b95108d68b8c051cff5ea661d9d2927f3209a97371de034bf9433b58ffb  /tmp/lightx.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lightx.tgz -C "$root" --strip-components=1 \
+        "LightX2V-$LIGHTX2V_REVISION/lightx2v" "LightX2V-$LIGHTX2V_REVISION/lightx2v_platform" "LightX2V-$LIGHTX2V_REVISION/LICENSE" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/lightx2v.patch \
+    && ln -s /opt/tianyi/lightx-distill/loguru /opt/tianyi/lightx-distill/prometheus_client \
+        /opt/tianyi/lightx-distill/zmq /opt/tianyi/lightx-distill/pyzmq.libs "$root/" \
+    && rm /tmp/lightx.tgz /tmp/lightx2v.patch /tmp/video-sources.env
