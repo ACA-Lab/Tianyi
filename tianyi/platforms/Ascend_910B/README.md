@@ -456,6 +456,7 @@
 - [DreamShaper XL Turbo](dreamshaper_xl_turbo/)
 - [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
 - [Pony Diffusion V6 XL](pony_diffusion_v6_xl/)
+- [SDXL Wrong LoRA](sdxl_wrong_lora/)
 
 ## Brain MRI generation
 
