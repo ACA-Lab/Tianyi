@@ -1018,6 +1018,7 @@
 - [Stable Fast 3D](stable_fast_3d/)
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
+- [WaLa-SV-1B](wala_sv_1b/)
 
 ## SANA
 

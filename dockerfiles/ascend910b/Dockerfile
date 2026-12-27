@@ -2351,3 +2351,19 @@ RUN root=/opt/tianyi/sat3dgen && mkdir -p "$root" \
         "$root/source/rendering/transform_perspective.py" \
     && ln -s /opt/wan/cv2 /opt/wan/timm /opt/insightface/easydict /opt/tianyi/geoquery/python/remotezip* "$root/" \
     && rm /tmp/sat3dgen.tgz
+
+ARG WALA_REVISION=bc2bdd91769e3269b8a51829711082afb5061d22
+COPY wala-inference.patch /tmp/wala-inference.patch
+COPY ascend910b/wala.patch /tmp/wala.patch
+COPY wala-NOTICE /opt/tianyi/wala/NOTICE
+RUN root=/opt/tianyi/wala && source="WaLa-$WALA_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AutodeskAILab/WaLa/tar.gz/$WALA_REVISION" -o /tmp/wala.tgz \
+    && tar xzf /tmp/wala.tgz -C "$root" --strip-components=1 "$source/src" "$source/LICENSE.md" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/wala-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/wala.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        pytorch-wavelets==1.3.0 PyWavelets==1.8.0 h5py==3.13.0 fasteners==0.19 backoff==2.2.1 \
+    && ln -s /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth /opt/tianyi/ultrashape/pytorch_lightning* \
+        /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/ultrashape/lightning_utilities* \
+        /opt/tianyi/ultrashape/torchmetrics* "$root/" \
+    && rm /tmp/wala.tgz /tmp/wala*.patch

@@ -1,0 +1,149 @@
+--- a/src/clip_mod.py
++++ b/src/clip_mod.py
+@@ -21,5 +21,5 @@
+ import warnings
+ from typing import Any, Union, List
+-from pkg_resources import packaging
++import packaging.version
+
+ import torch
+@@ -1088,4 +1088,5 @@
+             model_name,
+             source="local",
++            pretrained=False,
+             num_register_tokens=4,
+             interpolate_antialias=False,
+--- a/src/latent_module.py
++++ b/src/latent_module.py
+@@ -28,5 +28,5 @@
+ from src.latent_model import continous_diffusion_interface
+ from src.diffusion_modules.dwt import DWTInverse3d
+-from src.diffusion_modules.sparse_network import SparseComposer
++from tianyi.platforms.Ascend_910B.wala_sv_1b.runtime import SparseComposer
+ from src.experiments.utils.wavelet_utils import WaveletData
+ from src.experiments.utils.wavelet_utils import (
+@@ -288,5 +288,5 @@
+             for key, item in data.items():
+                 if torch.is_tensor(item):
+-                    data[key] = item.cuda()
++                    data[key] = item.to(self.device)
+
+         assert data_type in [
+@@ -314,5 +314,5 @@
+         elif data_type == "Pointcloud":
+             points_inputs = data["Pointcloud"]
+-            input_features = self.encoder(points_inputs.type(torch.FloatTensor).cuda())
++            input_features = self.encoder(points_inputs.type(torch.FloatTensor).to(self.device))
+         elif data_type == "Voxel":
+             voxels_inputs = data["voxels"]
+@@ -329,8 +329,8 @@
+             )
+         elif data_type == "image":
+-            image = data["images"].type(torch.FloatTensor).cuda()
++            image = data["images"].type(torch.FloatTensor).to(self.device)
+             input_features = self.extract_input_image_features(image, is_train=is_train)
+         elif data_type == "depth":
+-            image = data["depth"].type(torch.FloatTensor).cuda()
++            image = data["depth"].type(torch.FloatTensor).to(self.device)
+             input_features = self.extract_input_image_features(image, is_train=is_train)
+         else:
+@@ -352,5 +352,5 @@
+                 torch.zeros(
+                     batch_size, grid_size**2 - num_images, channels, height, width
+-                ).cuda(),
++                ).to(self.device),
+             ],
+             dim=1,
+@@ -371,5 +371,5 @@
+
+     def extract_images(self, data, img_idx=0, data_type="images"):
+-        image = data[data_type].type(torch.FloatTensor).cuda()
++        image = data[data_type].type(torch.FloatTensor).to(self.device)
+         if len(image.size()) > 4:
+             return self.concat_images_spatially(image)
+@@ -380,5 +380,5 @@
+         """Extract image index if using camera index."""
+         if hasattr(self.args, "use_camera_index") and self.args.use_camera_index:
+-            img_idx = data[f"{data_type}_idx"].type(torch.LongTensor).cuda()
++            img_idx = data[f"{data_type}_idx"].type(torch.LongTensor).to(self.device)
+             return img_idx[data_idx : data_idx + 1] if data_idx is not None else img_idx
+         return None
+@@ -419,5 +419,7 @@
+         low, highs = samples
+         t7 = time.time()
+-        sdf_recon = self.dwt_inverse_3d((low, highs))
++        sdf_recon = self.dwt_inverse_3d.cpu()((low.cpu(), [x.cpu() for x in highs]))
++        if not torch.isfinite(sdf_recon).all():
++            raise ValueError("Non-finite values in the reconstructed volume")
+         t8 = time.time()
+         print('Inverse DWT time elapsed', t8- t7,'s')
+@@ -567,5 +569,5 @@
+             output_stage=self.args.max_training_level,
+             max_depth=self.args.max_depth,
+-            wavelet_volume=pred,
++            wavelet_volume=pred.cpu(),
+         )
+
+@@ -743,5 +745,5 @@
+             output_stage=self.args.max_training_level,
+             max_depth=self.args.max_depth,
+-            wavelet_volume=pred,
++            wavelet_volume=pred.cpu(),
+         )
+
+--- a/src/latent_model/wavelet_vq_model.py
++++ b/src/latent_model/wavelet_vq_model.py
+@@ -10,5 +10,5 @@
+ from src.latent_model.quantize import VectorQuantizer2
+ from src.diffusion_modules.dwt import DWTInverse3d
+-from src.diffusion_modules.sparse_network import SparseComposer
++from tianyi.platforms.Ascend_910B.wala_sv_1b.runtime import SparseComposer
+ from src.experiments.utils.wavelet_utils import (
+     extract_wavelet_coefficients,
+--- a/src/latent_model/gaussian_diffusion.py
++++ b/src/latent_model/gaussian_diffusion.py
+@@ -3,4 +3,6 @@
+ import numpy as np
+ import torch
++
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+
+
+@@ -503,5 +505,5 @@
+             model_kwargs=model_kwargs,
+         )
+-        noise = torch.randn_like(x)
++        noise = self.noise.like(x)
+         nonzero_mask = (
+             (t != 0).float().view(-1, *([1] * (len(x.shape) - 1)))
+@@ -580,8 +582,9 @@
+             device = next(model.parameters()).device
+         assert isinstance(shape, (tuple, list))
++        self.noise = PhiloxNoise(torch.initial_seed())
+         if noise is not None:
+             img = noise
+         else:
+-            img = torch.randn(shape, device=device)
++            img = self.noise(shape, device=device, dtype=torch.float32)
+         indices = list(range(self.num_timesteps))[::-1]
+
+--- a/src/model_utils.py
++++ b/src/model_utils.py
+@@ -103,15 +103,7 @@
+             )
+
+-        device = (
+-            torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+-        )
++        from tianyi.platforms.Ascend_910B.wala_sv_1b.runtime import load_model
+
+-        model = load_latent_model(
+-            json_path,
+-            checkpoint_path,
+-            compile_model=False,
+-            device=device,
+-        )
+-        return model
++        return load_model(json_path, checkpoint_path)
+
+ ########################################################
