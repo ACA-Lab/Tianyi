@@ -161,8 +161,8 @@ def atlas_charts(
     area_penalty_weight=0.1,
     perimeter_area_ratio_weight=0.0001,
 ):
-    if vertices.device.type != "cuda" or faces.device != vertices.device:
-        raise ValueError("CuMesh atlas charts require a common C500 device")
+    if faces.device != vertices.device:
+        raise ValueError("CuMesh atlas charts require a single device")
     if vertices.dtype != torch.float32 or faces.dtype != torch.int32:
         raise ValueError("CuMesh atlas charts require FP32 vertices and int32 faces")
     if refine_iterations != 0 or global_iterations != 1 or smooth_strength != 1:

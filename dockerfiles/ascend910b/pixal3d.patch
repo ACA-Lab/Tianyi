@@ -1,0 +1,567 @@
+--- a/cumesh/__init__.py
++++ b/cumesh/__init__.py
+@@ -1,4 +1,3 @@
++from .xatlas import Atlas
++from tianyi.models.pixal3d.mesh import CuMesh, cuBVH
+ from . import remeshing
+-from .cumesh import CuMesh
+-from .bvh import cuBVH
+-from .xatlas import Atlas
+\ No newline at end of file
+--- a/cumesh/cumesh.py
++++ b/cumesh/cumesh.py
+@@ -5,3 +5,2 @@
+ from .xatlas import Atlas
+-from . import _C
+
+--- a/cumesh/remeshing.py
++++ b/cumesh/remeshing.py
+@@ -3,4 +3,4 @@
+ from tqdm import tqdm
+-from . import _C
+-from .bvh import cuBVH
++from . import cuBVH
++from tianyi.models.pixal3d import dual_contour, voxel_hash
+
+@@ -151,3 +151,3 @@
+     # The kernel expects 3D coords and stores `thread_id` as value.
+-    _C.hashmap_insert_3d_idx_as_val_cuda(*hashmap_vox, torch.cat([torch.zeros_like(coords[:, :1]), coords], dim=1), resolution, resolution, resolution)
++    voxel_hash.insert_3d_idx_as_val(*hashmap_vox, torch.cat([torch.zeros_like(coords[:, :1]), coords], dim=1), resolution, resolution, resolution)
+
+@@ -156,3 +156,3 @@
+     coords = coords.contiguous()
+-    grid_verts = _C.get_sparse_voxel_grid_active_vertices(*hashmap_vox, coords, resolution, resolution, resolution)
++    grid_verts = dual_contour.get_sparse_voxel_grid_active_vertices(*hashmap_vox, coords, resolution, resolution, resolution)
+     Nvert = grid_verts.shape[0]
+@@ -178,3 +178,3 @@
+     # The hashmap maps (x,y,z) -> index in grid_verts/distances_vert
+-    _C.hashmap_insert_3d_idx_as_val_cuda(*hashmap_vert, torch.cat([torch.zeros_like(grid_verts[:, :1]), grid_verts], dim=1), resolution + 1, resolution + 1, resolution + 1)
++    voxel_hash.insert_3d_idx_as_val(*hashmap_vert, torch.cat([torch.zeros_like(grid_verts[:, :1]), grid_verts], dim=1), resolution + 1, resolution + 1, resolution + 1)
+
+@@ -182,3 +182,3 @@
+     # Returns (Nvox, 3) float tensor and (Nvox, 3) int tensor
+-    dual_verts, intersected = _C.simple_dual_contour(
++    dual_verts, intersected = dual_contour.simple_dual_contour(
+         *hashmap_vert, coords, distances_vert, resolution + 1, resolution + 1, resolution + 1
+@@ -198,3 +198,3 @@
+     ], dim=1)
+-    connected_voxel_indices = _C.hashmap_lookup_3d_cuda(*hashmap_vox, connected_voxel_hash_key, resolution, resolution, resolution).reshape(M, 4).int()
++    connected_voxel_indices = voxel_hash.lookup_3d(*hashmap_vox, connected_voxel_hash_key, resolution, resolution, resolution).reshape(M, 4).view(torch.int32)
+     connected_voxel_valid = (connected_voxel_indices != 0xffffffff).all(dim=1)
+--- a/naf/hubconf.py
++++ b/naf/hubconf.py
+@@ -1,2 +1,2 @@
+-dependencies = ["torch", "natten"]
++dependencies = ["torch"]
+
+--- a/naf/src/layers/attentions.py
++++ b/naf/src/layers/attentions.py
+@@ -5,8 +5,6 @@
+
+-try:
+-    NATTEN_RECENT = False
+-    from natten.functional import na2d_av, na2d_qk
+-except:
+-    NATTEN_RECENT = True
+-    from natten import na2d
++from tianyi.models.pixal3d.natten import na2d_av, na2d_qk
++
++NATTEN_RECENT = False
++
+
+--- a/o_voxel/__init__.py
++++ b/o_voxel/__init__.py
+@@ -1,7 +1 @@
+-from . import (
+-    convert,
+-    io,
+-    postprocess,
+-    rasterize,
+-    serialize
+-)
+\ No newline at end of file
++from . import postprocess
+--- a/o_voxel/postprocess.py
++++ b/o_voxel/postprocess.py
+@@ -7,6 +7,6 @@
+ import trimesh
+ import trimesh.visual
+-from flex_gemm.ops.grid_sample import grid_sample_3d
+-import nvdiffrast.torch as dr
++from tianyi.models.pixal3d.voxel_hash import grid_sample_3d
++from tianyi.platforms.Ascend_910B.pixal3d.raster import uv_raster
+ import cumesh
+
+@@ -98,9 +98,7 @@
+         print(f"Original mesh: {vertices.shape[0]} vertices, {faces.shape[0]} faces")
+
+-    # Move data to GPU
+-    vertices = vertices.cuda()
+-    faces = faces.cuda()
+-
+-    # Initialize CUDA mesh handler
++    vertices = vertices.cpu()
++    faces = faces.cpu()
++
+     mesh = cumesh.CuMesh()
+     mesh.init(vertices, faces)
+@@ -209,8 +207,8 @@
+         verbose=verbose,
+     )
+-    out_vertices = out_vertices.cuda()
+-    out_faces = out_faces.cuda()
+-    out_uvs = out_uvs.cuda()
+-    out_vmaps = out_vmaps.cuda()
++    out_vertices = out_vertices.cpu()
++    out_faces = out_faces.cpu()
++    out_uvs = out_uvs.cpu()
++    out_vmaps = out_vmaps.cpu()
+     mesh.compute_vertex_normals()
+     out_normals = mesh.read_vertex_normals()[out_vmaps]
+@@ -227,25 +225,5 @@
+         print("Sampling attributes...", end='', flush=True)
+
+-    # Setup differentiable rasterizer context
+-    ctx = dr.RasterizeCudaContext()
+-    # Prepare UV coordinates for rasterization (rendering in UV space)
+-    uvs_rast = torch.cat([out_uvs * 2 - 1, torch.zeros_like(out_uvs[:, :1]), torch.ones_like(out_uvs[:, :1])], dim=-1).unsqueeze(0)
+-    rast = torch.zeros((1, texture_size, texture_size, 4), device='cuda', dtype=torch.float32)
+-
+-    # Rasterize in chunks to save memory
+-    for i in range(0, out_faces.shape[0], 100000):
+-        rast_chunk, _ = dr.rasterize(
+-            ctx, uvs_rast, out_faces[i:i+100000],
+-            resolution=[texture_size, texture_size],
+-        )
+-        mask_chunk = rast_chunk[..., 3:4] > 0
+-        rast_chunk[..., 3:4] += i # Store face ID in alpha channel
+-        rast = torch.where(mask_chunk, rast_chunk, rast)
+-
+-    # Mask of valid pixels in texture
+-    mask = rast[0, ..., 3] > 0
+-
+-    # Interpolate 3D positions in UV space (finding 3D coord for every texel)
+-    pos = dr.interpolate(out_vertices.unsqueeze(0), rast, out_faces)[0][0]
++    mask, pos = uv_raster(out_uvs, out_vertices, out_faces, texture_size)
+     valid_pos = pos[mask]
+
+@@ -257,5 +235,5 @@
+
+     # Trilinear sampling from the attribute volume (Color, Material props)
+-    attrs = torch.zeros(texture_size, texture_size, attr_volume.shape[1], device='cuda')
++    attrs = torch.zeros(texture_size, texture_size, attr_volume.shape[1], device='cpu')
+     attrs[mask] = grid_sample_3d(
+         attr_volume,
+--- a/pixal3d/models/__init__.py
++++ b/pixal3d/models/__init__.py
+@@ -1,2 +1,3 @@
++import torch
+ import importlib
+
+@@ -64,5 +65,8 @@
+         config = json.load(f)
+     model = __getattr__(config['name'])(**config['args'], **kwargs)
+-    model.load_state_dict(load_file(model_file), strict=False)
++    state = load_file(model_file)
++    model.load_state_dict(state, strict=True)
++    if hasattr(model, "rope_phases") and model.rope_phases is not None:
++        model.rope_phases = torch.view_as_real(model.rope_phases).clone()
+
+     return model
+--- a/pixal3d/models/sc_vaes/fdg_vae.py
++++ b/pixal3d/models/sc_vaes/fdg_vae.py
+@@ -18,5 +18,5 @@
+ )
+ from ...representations import Mesh
+-from o_voxel.convert import flexible_dual_grid_to_mesh
++from tianyi.models.pixal3d.grid import flexible_dual_grid_to_mesh
+
+
+--- a/pixal3d/modules/attention/full_attn.py
++++ b/pixal3d/modules/attention/full_attn.py
+@@ -140,5 +140,5 @@
+         k = k.permute(0, 2, 1, 3)   # [N, H, L, C]
+         v = v.permute(0, 2, 1, 3)   # [N, H, L, C]
+-        out = sdpa(q, k, v)         # [N, H, L, C]
++        out = sdpa(q.contiguous(), k.contiguous(), v.contiguous())
+         out = out.permute(0, 2, 1, 3)   # [N, L, H, C]
+     elif config.BACKEND == 'naive':
+--- a/pixal3d/modules/attention/rope.py
++++ b/pixal3d/modules/attention/rope.py
+@@ -28,9 +28,8 @@
+     @staticmethod
+     def apply_rotary_embedding(x: torch.Tensor, phases: torch.Tensor) -> torch.Tensor:
+-        x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        x_rotated = x_complex * phases.unsqueeze(-2)
+-        x_embed = torch.view_as_real(x_rotated).reshape(*x_rotated.shape[:-1], -1).to(x.dtype)
+-        return x_embed
+-
++        real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++        cos, sin = phases.unsqueeze(-3).unbind(-1)
++        return torch.stack((real * cos - imag * sin, real * sin + imag * cos), -1).flatten(-2).to(x.dtype)
++
+     def forward(self, indices: torch.Tensor) -> torch.Tensor:
+         """
+--- a/pixal3d/modules/sparse/attention/full_attn.py
++++ b/pixal3d/modules/sparse/attention/full_attn.py
+@@ -244,5 +244,8 @@
+             ki = k[kv_offs[i]:kv_offs[i+1]].unsqueeze(0).permute(0, 2, 1, 3)  # [1, H, Lkv, C]
+             vi = v[kv_offs[i]:kv_offs[i+1]].unsqueeze(0).permute(0, 2, 1, 3)  # [1, H, Lkv, C]
+-            out_i = _sdpa(qi, ki, vi)                                            # [1, H, Lq,  C]
++            out_i = torch.cat([
++                _sdpa(block.contiguous(), ki.contiguous(), vi.contiguous())
++                for block in qi.split(2048, dim=2)
++            ], dim=2)
+             outs.append(out_i.permute(0, 2, 1, 3).squeeze(0))                   # [Lq, H, C]
+         out = torch.cat(outs, dim=0)                                             # [T_Q, H, C]
+--- a/pixal3d/modules/sparse/attention/rope.py
++++ b/pixal3d/modules/sparse/attention/rope.py
+@@ -24,13 +24,11 @@
+         self.freqs = self.freqs.to(indices.device)
+         phases = torch.outer(indices, self.freqs)
+-        phases = torch.polar(torch.ones_like(phases), phases)
+         return phases
+-
++
+     def _rotary_embedding(self, x: torch.Tensor, phases: torch.Tensor) -> torch.Tensor:
+-        x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        x_rotated = x_complex * phases.unsqueeze(-2)
+-        x_embed = torch.view_as_real(x_rotated).reshape(*x_rotated.shape[:-1], -1).to(x.dtype)
+-        return x_embed
+-
++        real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++        cos, sin = phases.unsqueeze(-3).unbind(-1)
++        return torch.stack((real * cos - imag * sin, real * sin + imag * cos), -1).flatten(-2).to(x.dtype)
++
+     def forward(self, q: SparseTensor, k: Optional[SparseTensor] = None) -> Tuple[torch.Tensor, torch.Tensor]:
+         """
+@@ -47,8 +45,6 @@
+             if phases.shape[-1] < self.head_dim // 2:
+                 padn = self.head_dim // 2 - phases.shape[-1]
+-                phases = torch.cat([phases, torch.polar(
+-                    torch.ones(*phases.shape[:-1], padn, device=phases.device),
+-                    torch.zeros(*phases.shape[:-1], padn, device=phases.device)
+-                )], dim=-1)
++                phases = torch.nn.functional.pad(phases, (0, padn))
++            phases = torch.stack((phases.cos(), phases.sin()), -1)
+             q.register_spatial_cache(phases_cache_name, phases)
+         q_embed = q.replace(self._rotary_embedding(q.feats, phases))
+--- a/pixal3d/modules/sparse/basic.py
++++ b/pixal3d/modules/sparse/basic.py
+@@ -472,5 +472,5 @@
+
+     def __cal_spatial_shape(self, coords):
+-        return torch.Size((coords[:, 1:].max(0)[0] + 1).tolist())
++        return torch.Size((coords[:, 1:].long().max(0)[0] + 1).tolist())
+
+     @property
+--- a/pixal3d/modules/sparse/spatial/basic.py
++++ b/pixal3d/modules/sparse/spatial/basic.py
+@@ -88,13 +88,14 @@
+                 raise ValueError('Cache not found. Provide subdivision tensor or pair SparseUpsample with SparseDownsample.')
+             else:
+-                sub = subdivision.feats
++                sub = subdivision.feats.cpu()
+                 N_leaf = sub.sum(dim=-1)
+                 subidx = sub.nonzero()[:, -1]
+-                new_coords = x.coords.clone().detach()
++                new_coords = x.coords.detach().cpu().clone()
+                 new_coords[:, 1:] *= self.factor
+                 new_coords = torch.repeat_interleave(new_coords, N_leaf, dim=0, output_size=subidx.shape[0])
+                 for i in range(DIM):
+                     new_coords[:, i+1] += subidx // self.factor ** i % self.factor
+-                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device=x.device), N_leaf, dim=0, output_size=subidx.shape[0])
++                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device="cpu"), N_leaf, dim=0, output_size=subidx.shape[0])
++                new_coords, idx, subidx = (t.to(x.device) for t in (new_coords, idx, subidx))
+         else:
+             new_coords, idx = cache
+--- a/pixal3d/modules/sparse/spatial/spatial2channel.py
++++ b/pixal3d/modules/sparse/spatial/spatial2channel.py
+@@ -73,13 +73,14 @@
+                 raise ValueError('Cache not found. Provide subdivision tensor or pair SparseChannel2Spatial with SparseSpatial2Channel.')
+             else:
+-                sub = subdivision.feats         # [N, self.factor ** DIM]
++                sub = subdivision.feats.cpu()         # [N, self.factor ** DIM]
+                 N_leaf = sub.sum(dim=-1)        # [N]
+                 subidx = sub.nonzero()[:, -1]
+-                new_coords = x.coords.clone().detach()
++                new_coords = x.coords.detach().cpu().clone()
+                 new_coords[:, 1:] *= self.factor
+                 new_coords = torch.repeat_interleave(new_coords, N_leaf, dim=0, output_size=subidx.shape[0])
+                 for i in range(DIM):
+                     new_coords[:, i+1] += subidx // self.factor ** i % self.factor
+-                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device=x.device), N_leaf, dim=0, output_size=subidx.shape[0])
++                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device="cpu"), N_leaf, dim=0, output_size=subidx.shape[0])
++                new_coords, idx, subidx = (t.to(x.device) for t in (new_coords, idx, subidx))
+         else:
+             new_coords, idx, subidx = cache
+--- a/pixal3d/pipelines/base.py
++++ b/pixal3d/pipelines/base.py
+@@ -44,5 +44,5 @@
+                 _models[k] = models.from_pretrained(f"{path}/{v}")
+             except Exception as e:
+-                _models[k] = models.from_pretrained(v)
++                raise RuntimeError(f"Local checkpoint load failed {v}") from e
+
+         new_pipeline = cls(_models)
+--- a/pixal3d/pipelines/pixal3d_image_to_3d.py
++++ b/pixal3d/pipelines/pixal3d_image_to_3d.py
+@@ -9,4 +9,8 @@
+ from ..modules import image_feature_extractor
+ from ..representations import Mesh, MeshWithVoxel
++
++
++def draw(*shape):
++    return torch.randn(*shape, generator=torch.default_generator)
+
+
+@@ -320,5 +324,5 @@
+         reso = flow_model.resolution
+         in_channels = flow_model.in_channels
+-        noise = torch.randn(num_samples, in_channels, reso, reso, reso).to(self.device)
++        noise = draw(num_samples, in_channels, reso, reso, reso).to(self.device)
+         sampler_params = {**self.sparse_structure_sampler_params, **sampler_params}
+         if self.low_vram:
+@@ -345,5 +349,5 @@
+             ratio = decoded.shape[2] // resolution
+             decoded = torch.nn.functional.max_pool3d(decoded.float(), ratio, ratio, 0) > 0.5
+-        coords = torch.argwhere(decoded)[:, [0, 2, 3, 4]].int()
++        coords = torch.argwhere(decoded.cpu()).to(decoded.device)[:, [0, 2, 3, 4]].int()
+
+         return coords
+@@ -366,5 +370,5 @@
+         # Sample structured latent
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model.in_channels).to(self.device),
++            feats=draw(coords.shape[0], flow_model.in_channels).to(self.device),
+             coords=coords,
+         )
+@@ -417,5 +421,5 @@
+         # LR
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model_lr.in_channels).to(self.device),
++            feats=draw(coords.shape[0], flow_model_lr.in_channels).to(self.device),
+             coords=coords,
+         )
+@@ -451,5 +455,5 @@
+                 ((hr_coords[:, 1:] + 0.5) / lr_resolution * (hr_resolution // 16)).int(),
+             ], dim=1)
+-            coords = quant_coords.unique(dim=0)
++            coords = quant_coords.cpu().unique(dim=0).to(quant_coords.device)
+             num_tokens = coords.shape[0]
+             if num_tokens < max_num_tokens or hr_resolution == 1024:
+@@ -461,5 +465,5 @@
+         # Sample structured latent (HR)
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model.in_channels).to(self.device),
++            feats=draw(coords.shape[0], flow_model.in_channels).to(self.device),
+             coords=coords,
+         )
+@@ -530,5 +534,5 @@
+
+         in_channels = flow_model.in_channels if isinstance(flow_model, nn.Module) else flow_model[0].in_channels
+-        noise = shape_slat.replace(feats=torch.randn(shape_slat.coords.shape[0], in_channels - shape_slat.feats.shape[1]).to(self.device))
++        noise = shape_slat.replace(feats=draw(shape_slat.coords.shape[0], in_channels - shape_slat.feats.shape[1]).to(self.device))
+         sampler_params = {**self.tex_slat_sampler_params, **sampler_params}
+         if self.low_vram:
+@@ -591,5 +595,5 @@
+         tex_voxels = self.decode_tex_slat(tex_slat, subs)
+         out_mesh = []
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+         for m, v in zip(meshes, tex_voxels):
+             m.fill_holes()
+@@ -685,5 +689,5 @@
+         )
+         del cond_ss
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # ---- Stage 2: Shape LR 512 (proj) ----
+@@ -699,5 +703,5 @@
+         )
+         del cond_shape_lr
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # ---- Stage 3a: Upsample LR → HR ----
+@@ -718,5 +722,5 @@
+                 ((hr_coords[:, 1:] + 0.5) / lr_resolution * (grid_res - 1)).round().int(),
+             ], dim=1)
+-            hr_coords_unique = quant_coords.unique(dim=0)
++            hr_coords_unique = quant_coords.cpu().unique(dim=0).to(quant_coords.device)
+             num_tokens = hr_coords_unique.shape[0]
+             if num_tokens < max_num_tokens or actual_hr_resolution == 1024:
+@@ -726,5 +730,5 @@
+         actual_grid_res = actual_hr_resolution // 16
+         del lr_slat, hr_coords, quant_coords
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # ---- Stage 3b: Shape HR (proj) ----
+@@ -737,5 +741,5 @@
+         )
+         noise_hr = SparseTensor(
+-            feats=torch.randn(hr_coords_unique.shape[0], self.models['shape_slat_flow_model_1024'].in_channels).to(self.device),
++            feats=draw(hr_coords_unique.shape[0], self.models['shape_slat_flow_model_1024'].in_channels).to(self.device),
+             coords=hr_coords_unique,
+         )
+@@ -758,5 +762,5 @@
+         shape_slat = hr_slat * std + mean
+         del cond_shape_hr, noise_hr, hr_slat, hr_coords_unique
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # ---- Stage 4: Texture (proj) ----
+@@ -774,5 +778,5 @@
+         )
+         del cond_tex
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         # ---- Stage 5: Decode ----
+--- a/pixal3d/representations/mesh/base.py
++++ b/pixal3d/representations/mesh/base.py
+@@ -2,6 +2,6 @@
+ import torch
+ from ..voxel import Voxel
+-import cumesh
+-from flex_gemm.ops.grid_sample import grid_sample_3d
++
++from tianyi.models.pixal3d.voxel_hash import grid_sample_3d
+
+
+@@ -34,27 +34,8 @@
+
+     def fill_holes(self, max_hole_perimeter=3e-2):
+-        vertices = self.vertices.clone().cuda().contiguous()
+-        faces = self.faces.clone().cuda().contiguous()
+-
+-        mesh = cumesh.CuMesh()
+-        mesh.init(vertices, faces)
+-        mesh.get_edges()
+-        mesh.get_boundary_info()
+-        if mesh.num_boundaries == 0:
+-            return
+-        mesh.get_vertex_edge_adjacency()
+-        mesh.get_vertex_boundary_adjacency()
+-        mesh.get_manifold_boundary_adjacency()
+-        mesh.read_manifold_boundary_adjacency()
+-        mesh.get_boundary_connected_components()
+-        mesh.get_boundary_loops()
+-        if mesh.num_boundary_loops == 0:
+-            return
+-        mesh.fill_holes(max_hole_perimeter=max_hole_perimeter)
+-        new_vertices, new_faces = mesh.read()
+-
+-        self.vertices = new_vertices.to(self.device)
+-        self.faces = new_faces.to(self.device)
+-
++        from tianyi.models.pixal3d.fill_holes import fill_holes
++
++        self.vertices, self.faces = fill_holes(self.vertices.cpu(), self.faces.cpu(), max_hole_perimeter)
++
+     def remove_faces(self, face_mask: torch.Tensor):
+         vertices = self.vertices.clone().cuda().contiguous()
+--- a/pixal3d/trainers/flow_matching/mixins/image_conditioned_proj.py
++++ b/pixal3d/trainers/flow_matching/mixins/image_conditioned_proj.py
+@@ -68,5 +68,5 @@
+
+     # Compute world to camera transformation matrix
+-    world_to_camera = torch.linalg.inv(transform_matrix.float()).to(transform_matrix.dtype)  # linalg.inv requires fp32+
++    world_to_camera = torch.linalg.inv(transform_matrix.float().cpu()).to(transform_matrix)  # linalg.inv requires fp32+
+
+     # Batch transform to camera coordinate system: [B, N, 4] @ [B, 4, 4]^T -> [B, N, 3]
+@@ -424,5 +424,5 @@
+
+     # Do the matrix math in fp32 for numerical stability (inv is sensitive).
+-    with torch.amp.autocast('cuda', enabled=False):
++    with torch.amp.autocast('npu', enabled=False):
+         C0f = C0.float().expand(B, V, 4, 4).reshape(B * V, 4, 4)
+         Cif = transform_matrix.float().reshape(B * V, 4, 4)
+@@ -560,5 +560,5 @@
+         position_embeddings = self.model.rope_embeddings(image)
+
+-        for layer_module in self.model.model.layer:
++        for layer_module in (self.model.layer if hasattr(self.model, "layer") else self.model.model.layer):
+             hidden_states = layer_module(
+                 hidden_states,
+@@ -600,5 +600,5 @@
+             image = [np.array(i.convert('RGB')).astype(np.float32) / 255 for i in image]
+             image = [torch.from_numpy(i).permute(2, 0, 1).float() for i in image]
+-            image = torch.stack(image).cuda()
++            image = torch.stack(image).to(next(self.model.parameters()).device)
+         else:
+             raise ValueError(f"Unsupported type of image: {type(image)}")
+@@ -1009,5 +1009,5 @@
+             image = [np.array(i.convert('RGB')).astype(np.float32) / 255 for i in image]
+             image = [torch.from_numpy(i).permute(2, 0, 1).float() for i in image]
+-            image = torch.stack(image).cuda()
++            image = torch.stack(image).to(next(self.model.parameters()).device)
+         else:
+             raise ValueError(f"Unsupported type of image: {type(image)}")
+--- a/pixal3d_inference.py
++++ b/pixal3d_inference.py
+@@ -58,5 +58,5 @@
+
+
+-def load_moge_model(device="cuda", model_name=MOGE_MODEL_NAME):
++def load_moge_model(device="npu", model_name=MOGE_MODEL_NAME):
+     from moge.model.v2 import MoGeModel
+     moge_model = MoGeModel.from_pretrained(model_name)
+@@ -66,5 +66,5 @@
+
+
+-def init_pipeline(model_path=MODEL_PATH, device="cuda", low_vram=False, dino_path=None, naf_checkpoint=None, remove_background=True):
++def init_pipeline(model_path=MODEL_PATH, device="npu", low_vram=False, dino_path=None, naf_checkpoint=None, remove_background=True):
+     print(f"[Pipeline] Loading from {model_path}...")
+     pipeline = Pixal3DImageTo3DPipeline.from_pretrained(model_path, remove_background=remove_background)
+@@ -92,9 +92,9 @@
+         # Standard mode: all models loaded to GPU at once (faster, needs more VRAM).
+         pipeline.low_vram = False
+-        pipeline.cuda()
+-        pipeline.image_cond_model_ss.cuda()
+-        pipeline.image_cond_model_shape_512.cuda()
+-        pipeline.image_cond_model_shape_1024.cuda()
+-        pipeline.image_cond_model_tex_1024.cuda()
++        pipeline.to(device)
++        pipeline.image_cond_model_ss.to(device)
++        pipeline.image_cond_model_shape_512.to(device)
++        pipeline.image_cond_model_shape_1024.to(device)
++        pipeline.image_cond_model_tex_1024.to(device)
+         print("[NAF] Pre-loading NAF upsampler model...")
+         for attr in ['image_cond_model_ss', 'image_cond_model_shape_512',
+@@ -130,5 +130,5 @@
+
+
+-def get_camera_params_wild_moge(image_path, moge_model, device="cuda", mesh_scale=1.0, extend_pixel=0, image_resolution=512):
++def get_camera_params_wild_moge(image_path, moge_model, device="npu", mesh_scale=1.0, extend_pixel=0, image_resolution=512):
+     pil_image = Image.open(image_path).convert("RGB")
+     width, height = pil_image.size
+@@ -212,8 +212,8 @@
+     else:
+         print("[MoGe-2] Loading model for camera estimation...")
+-        moge_model = load_moge_model(device="cuda")
++        moge_model = load_moge_model(device="npu")
+         print("[Inference] Estimating camera parameters...")
+         camera_params = get_camera_params_wild_moge(
+-            tmp_path, moge_model, device="cuda",
++            tmp_path, moge_model, device="npu",
+             mesh_scale=mesh_scale, extend_pixel=extend_pixel,
+             image_resolution=image_resolution,
+@@ -223,5 +223,5 @@
+         moge_model.cpu()
+         del moge_model
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+     os.remove(tmp_path)
+
+@@ -263,6 +263,6 @@
+     print("[Inference] Extracting GLB...")
+     glb = o_voxel.postprocess.to_glb(
+-        vertices=mesh.vertices, faces=mesh.faces, attr_volume=mesh.attrs,
+-        coords=mesh.coords, attr_layout=pipeline.pbr_attr_layout,
++        vertices=mesh.vertices, faces=mesh.faces, attr_volume=mesh.attrs.cpu(),
++        coords=mesh.coords.cpu(), attr_layout=pipeline.pbr_attr_layout,
+         grid_size=res, aabb=[[-0.5, -0.5, -0.5], [0.5, 0.5, 0.5]],
+         decimation_target=1000000, texture_size=4096,

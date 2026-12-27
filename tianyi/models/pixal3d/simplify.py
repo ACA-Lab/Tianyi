@@ -220,8 +220,8 @@ def simplify(
     lambda_edge_length=1e-2,
     lambda_skinny=1e-3,
 ):
-    if vertices.device.type != "cuda" or vertices.device != faces.device:
-        raise ValueError("CuMesh QEM simplification requires a common C500 device")
+    if vertices.device != faces.device:
+        raise ValueError("CuMesh QEM simplification requires a single device")
     if vertices.dtype != torch.float32 or faces.dtype != torch.int32:
         raise ValueError("CuMesh QEM requires FP32 vertices and int32 faces")
     if target_num_faces <= 0:

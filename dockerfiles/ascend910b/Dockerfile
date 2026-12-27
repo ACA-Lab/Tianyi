@@ -2108,6 +2108,12 @@ RUN --mount=type=bind,from=ascend_runtime,source=/usr/local/lib/python3.10/site-
     done \
     && rm /tmp/sf3d.tgz /tmp/inference.patch /tmp/stable-fast-3d.patch
 
+FROM philox AS pixal3d_build
+COPY --from=ascend_runtime /usr/bin/patch /usr/bin/patch
+COPY model-sources.env pixal3d-inference.patch pixal3d-muxic500/build_bvh.py ascend910b/pixal3d-uv.cpp ascend910b/build-pixal3d.sh /tmp/pixal3d/
+RUN --mount=type=bind,from=ascend_runtime,source=/usr/local/lib/python3.10/site-packages,target=/opt/torch \
+    cd /tmp/pixal3d && PYTHONPATH=/opt/torch bash build-pixal3d.sh
+
 FROM ascend_runtime
 COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
 RUN root=/opt/tianyi/stable-fast-3d \
@@ -2325,3 +2331,9 @@ RUN root=/opt/tianyi/instantmesh && mkdir -p "$root" \
 
 RUN mkdir -p /opt/tianyi/mineskin \
     && ln -s /opt/sdxl030/diffusers* /opt/sdxl030/transformers* /opt/sdxl030/tokenizers* /opt/tianyi/mineskin/
+
+COPY --from=pixal3d_build /opt/tianyi/pixal3d /opt/tianyi/pixal3d
+COPY ascend910b/pixal3d-conv.py /opt/tianyi/pixal3d/pixal3d/modules/sparse/conv/conv_puretorch.py
+COPY ascend910b/pixal3d.patch /tmp/
+RUN patch -l -p1 --fuzz=0 -d /opt/tianyi/pixal3d < /tmp/pixal3d.patch && rm /tmp/pixal3d.patch \
+    && ln -s /opt/insightface/easydict /opt/wan/timm /opt/tianyi/geoquery/python/plyfile.py /opt/tianyi/pixal3d/

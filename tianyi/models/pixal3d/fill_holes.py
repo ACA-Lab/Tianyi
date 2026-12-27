@@ -53,8 +53,7 @@ def _fill_holes(vertices, faces, max_hole_perimeter):
     )
     components = _boundary_components(adjacency, count, edges)
 
-    # Test the archived is_bound_conn_comp_loop predicate per endpoint. An
-    # endpoint must share its vertex and component with another boundary.
+    # An endpoint must share its vertex and component with another boundary.
     tokens = (components.repeat_interleave(2) << 32) | endpoints
     sorted_tokens, order = tokens.sort(stable=True)
     changed = torch.cat(
@@ -101,8 +100,8 @@ def _fill_holes(vertices, faces, max_hole_perimeter):
 
 
 def fill_holes(vertices, faces, max_hole_perimeter=3e-2):
-    if vertices.device.type != "cuda" or faces.device != vertices.device:
-        raise ValueError("CuMesh hole fill requires a common C500 device")
+    if faces.device != vertices.device:
+        raise ValueError("CuMesh hole fill requires a single device")
     if (
         vertices.dtype != torch.float32
         or faces.dtype != torch.int32
