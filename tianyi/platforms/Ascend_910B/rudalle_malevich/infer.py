@@ -3,26 +3,18 @@
 from functools import partial
 from pathlib import Path
 
-import numpy as np
 import torch
 
 from tianyi.models.rudalle_malevich import infer
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.Ascend_910B.device import use_fp32
-from tianyi.platforms.Ascend_910B.noise import philox_words
+from tianyi.platforms.Ascend_910B.token_sampling import sample_token
 
 
 def draw(logits, seed, step, sampling):
     filtered = infer.filter_logits(logits.float().cpu(), stable=True, **sampling)
     probabilities = filtered.softmax(-1)[0]
-    columns = torch.where(probabilities > 0)[0]
-    # Each token consumes one Philox block per vocabulary entry on A100.
-    raw = philox_words(seed, columns.numpy(), step)[0]
-    uniform = (raw.astype(np.float32) + 0.5) * np.float32(2**-32)
-    eps = np.finfo(np.float32).eps / 2
-    noise = np.where(uniform >= 1 - eps, eps, -np.log(uniform))
-    index = (probabilities[columns] / torch.from_numpy(noise)).argmax()
-    return int(columns[index])
+    return sample_token(probabilities, seed, step)
 
 
 def next_token(model, token, position, cache, masks):

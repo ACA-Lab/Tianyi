@@ -806,3 +806,6 @@ RUN curl -fsSL --retry 3 https://download.blender.org/release/Blender4.0/blender
     && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender-4.0.2 \
     && rm /tmp/blender.tar.xz \
     && /opt/blender-4.0.2/blender --version
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lamp \
+    transformers==4.56.2 tokenizers==0.22.1

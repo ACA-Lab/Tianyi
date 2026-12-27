@@ -22,7 +22,7 @@ def match_segment(tags, translation, rotations):
         return False
 
 
-def main():
+def main(*, load_model=load_model, generate=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/lamp_motion21")
