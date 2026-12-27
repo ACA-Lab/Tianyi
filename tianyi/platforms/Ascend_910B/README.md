@@ -861,3 +861,4 @@
 - [LTX-2 Pose Control](ltx2_pose_control/)
 - [LTX Best Face ID](ltx_best_face_id/)
 - [InstantID](instantid/)
+- [StableSR Turbo](stablesr_turbo/)

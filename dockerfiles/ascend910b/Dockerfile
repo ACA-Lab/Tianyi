@@ -1151,3 +1151,19 @@ RUN root=/opt/tianyi/instantid && src="InstantID-$INSTANTID_REVISION" && mkdir -
     && tar -xzf /tmp/instantid.tgz -C "$root" --strip-components=1 \
         "$src/LICENSE" "$src/pipeline_stable_diffusion_xl_instantid.py" "$src/ip_adapter" \
     && rm /tmp/instantid.tgz
+
+ARG STABLESR_REVISION=398ee9383777e255540ea027a704c8ce1f32145b
+COPY stablesr-turbo.patch /tmp/
+RUN root=/opt/tianyi/stablesr-turbo && src="StableSR-$STABLESR_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/IceClear/StableSR/tar.gz/$STABLESR_REVISION" -o /tmp/stablesr.tgz \
+    && echo '9e50c820b039f3da5a66fb32210226443e36b43c96837c391a906740b9100c02  /tmp/stablesr.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/stablesr.tgz -C "$root" --strip-components=1 "$src/LICENSE.txt" "$src/ldm" "$src/basicsr" \
+        "$src/scripts/sr_val_ddpm_text_T_vqganfin_old.py" "$src/scripts/wavelet_color_fix.py" \
+        "$src/configs/stableSRNew/v2-finetune_text_T_512.yaml" "$src/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stablesr-turbo.patch \
+    && sed -i '/^from taming.modules.vqvae/d' "$root/ldm/models/autoencoder.py" \
+    && sed -i '/^import clip$/d; /^from .transformer_utils import CLIPTextTransformer_M$/d' "$root/ldm/modules/encoders/modules.py" \
+    && ln -s /opt/sd15/cv2 /opt/sd15/numpy /opt/sd15/numpy-1.26.4.dist-info /opt/wan/timm "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" open-clip-torch==2.20.0 \
+    && touch "$root/scripts/__init__.py" \
+    && rm /tmp/stablesr.tgz /tmp/stablesr-turbo.patch
