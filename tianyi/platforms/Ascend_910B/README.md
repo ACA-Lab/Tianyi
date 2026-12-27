@@ -29,6 +29,7 @@
 ## VAE image generation
 
 - [Forza-ia](forza_ia/)
+- [Syn-dragonsMY](syn_dragons_my/)
 
 ## HuggingNFT
 
