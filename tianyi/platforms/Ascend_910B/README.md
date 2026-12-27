@@ -690,6 +690,7 @@
 - [LTX-2.3 Cinemagraph LoRA](ltx23_cinemagraph_lora/)
 - [RuneXX LTX-2.3 Workflows](ltx23_runexx_workflows/)
 - [LTX-2.3 Distilled I2V](ltx23_distilled_diffusers_i2v/)
+- [LTX-2 DeepZoom](ltx2_deepzoom/)
 
 ## Wan2.1-Fun
 

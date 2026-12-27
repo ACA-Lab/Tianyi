@@ -136,6 +136,7 @@ def resize_image(**inputs):
 def main(
     name,
     *,
+    load_workflow=None,
     image_node=None,
     prompt_node="5",
     format_prompt=str,
@@ -151,7 +152,10 @@ def main(
     requests = image_requests(__doc__) if image_node else text_requests(__doc__)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
-    graph = json.loads((root / "workflow.json").read_text())
+    if load_workflow:
+        config, graph = load_workflow(config)
+    else:
+        graph = json.loads((root / "workflow.json").read_text())
     use_fp32()
     with TemporaryDirectory() as directory, cpu_generator():
         work = Path(directory)
