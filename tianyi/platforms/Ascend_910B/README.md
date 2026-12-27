@@ -327,6 +327,7 @@
 - [Runway Stable Diffusion v1.5](runway_stable_diffusion_v1_5/)
 - [Midjourney v4 PaintArt](midjourney_paintart/)
 - [ReV Animated v1.2.2](rev_animated_v122/)
+- [MidJourney PaperCut](midjourney_papercut/)
 
 ## SDXS
 
