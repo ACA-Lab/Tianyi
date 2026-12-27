@@ -87,6 +87,7 @@
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
 - [IP-Adapter FaceID](ip_adapter_faceid/)
+- [Kolors FaceID Plus](kolors_faceid_plus/)
 - [Arc2Face](arc2face/)
 - [Vec2Face](vec2face/)
 - [Modern Disney Diffusion](mo_di_diffusion/)

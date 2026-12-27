@@ -23,7 +23,7 @@ from tianyi.models.insightface_models import extract_pack
 from tianyi.models.kolors.tokenizer import KolorsTokenizer
 
 
-def load_pipeline(config, *, face_root):
+def load_pipeline(config, *, face_root, device="cuda", cpu_offload=True):
     torch.set_num_threads(4)
     base = Path(snapshot_download(**config["base"]))
     adapter = Path(snapshot_download(**config["adapter"]))
@@ -50,10 +50,11 @@ def load_pipeline(config, *, face_root):
         ).half(),
         face_clip_processor=CLIPImageProcessor(size=336, crop_size=336),
         force_zeros_for_empty_prompt=False,
-    ).to("cuda")
-    pipe.enable_model_cpu_offload()
+    ).to(device)
+    if cpu_offload:
+        pipe.enable_model_cpu_offload()
     pipe.load_ip_adapter_faceid_plus(
-        str(adapter / "ipa-faceid-plus.bin"), device="cuda"
+        str(adapter / "ipa-faceid-plus.bin"), device=device
     )
     pipe.set_face_fidelity_scale(0.8)
     pipe.vae.config.force_upcast = True
@@ -71,7 +72,7 @@ def load_pipeline(config, *, face_root):
 
 
 @lru_cache(maxsize=1)
-def face_inputs(detector, path):
+def face_inputs(detector, path, device="cuda"):
     with Image.open(path) as source:
         image = source.convert("RGB")
     faces = detector.get(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR))
@@ -84,17 +85,20 @@ def face_inputs(detector, path):
     crop = image.crop((x - radius, y - radius, x + radius, y + radius)).resize(
         (336, 336)
     )
-    embedding = torch.from_numpy(face.embedding[None]).to("cuda", dtype=torch.float16)
+    embedding = torch.from_numpy(face.embedding[None]).to(device, dtype=torch.float16)
     return crop, embedding
 
 
 @torch.inference_mode()
-def generate(runtime, request, sampling):
+def generate(runtime, request, sampling, *, device="cuda", latents=None):
     pipe, detector = runtime
-    crop, embedding = face_inputs(detector, request["image"])
+    crop, embedding = face_inputs(detector, request["image"], device)
     image = pipe(
         prompt=request["prompt"],
-        generator=torch.Generator("cuda").manual_seed(request["seed"]),
+        generator=torch.Generator(device).manual_seed(request["seed"])
+        if latents is None
+        else None,
+        latents=latents,
         face_crop_image=[crop],
         face_insightface_embeds=embedding,
         **sampling,

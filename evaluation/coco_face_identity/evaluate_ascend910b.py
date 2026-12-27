@@ -8,14 +8,20 @@ from pathlib import Path
 
 from evaluation.coco_face_identity.evaluate import ROOT
 
+MODEL_OPTIONS = {
+    "ip_adapter_faceid": ("faceid", "2042"),
+    "kolors_faceid_plus": ("kolors_faceid_plus", "2049"),
+}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("ip_adapter_faceid",), required=True)
+    parser.add_argument("--model", choices=MODEL_OPTIONS, required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "coco-face-ascend910b"
     config = ROOT / "tianyi/models" / args.model / "config.json"
+    prompt_style, bootstrap_seed = MODEL_OPTIONS[args.model]
     pack = json.loads(config.read_text())["face_model"]
     env = {
         **os.environ,
@@ -28,7 +34,7 @@ def main():
             *launcher,
             "evaluation.coco_face_identity._dataset",
             "--prompt-style",
-            "faceid",
+            prompt_style,
         ],
         env=env,
         check=True,
@@ -38,7 +44,15 @@ def main():
         [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
     subprocess.run(
-        [*launcher, "evaluation.coco_face_identity._score", pack], env=env, check=True
+        [
+            *launcher,
+            "evaluation.coco_face_identity._score",
+            pack,
+            "--bootstrap-seed",
+            bootstrap_seed,
+        ],
+        env=env,
+        check=True,
     )
 
 
