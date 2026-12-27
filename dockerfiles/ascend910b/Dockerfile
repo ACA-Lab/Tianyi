@@ -1694,3 +1694,11 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt.patch \
     && python -m pip install --no-cache-dir --no-deps --target /opt/eth3d hydra-core==1.3.2 omegaconf==2.3.1 \
     && rm /tmp/dvlt.tgz /tmp/dvlt*.patch /tmp/model-sources.env
+
+COPY model-sources.env ascend910b/vgg-ttt.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vgg-ttt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/nv-dvl/vgg-ttt/tar.gz/$VGG_TTT_REVISION" -o /tmp/vgg-ttt.tgz \
+    && tar -xzf /tmp/vgg-ttt.tgz --strip-components=1 -C "$root" --wildcards '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vgg-ttt.patch \
+    && rm /tmp/vgg-ttt.tgz /tmp/vgg-ttt.patch /tmp/model-sources.env

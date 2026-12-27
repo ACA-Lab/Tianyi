@@ -1,0 +1,126 @@
+--- a/vggttt/nets/ttt.py
++++ b/vggttt/nets/ttt.py
+@@ -132,7 +132,7 @@
+
+     out = []
+     for chunk in x.split(chunk_size, dim):
+-        chunk_out = func(chunk.cuda(non_blocking=True), *args, **kwargs)
++        chunk_out = func(chunk.npu(non_blocking=True), *args, **kwargs)
+         out.append(chunk_out if not offload_to_cpu else move_to_device(chunk_out, torch.device("cpu")))
+
+     if not out:
+@@ -213,10 +213,10 @@
+         if op.compute_grad:
+             # NOTE: All of the below code (magically??) works when start = end and grads will be 0 so no additional care
+             # needs to be taken for the sequence parallel setting
+-            ki, vi = k[:, start:end, :].cuda(non_blocking=True), v[:, start:end, :].cuda(non_blocking=True)  # bf16
+-            lr0i = lr0[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
+-            lr1i = lr1[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
+-            lr2i = lr2[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
++            ki, vi = k[:, start:end, :].npu(non_blocking=True), v[:, start:end, :].npu(non_blocking=True)  # bf16
++            lr0i = lr0[:, start:end, :].npu(non_blocking=True)  # [b, l, d/1] fp32
++            lr1i = lr1[:, start:end, :].npu(non_blocking=True)  # [b, l, d/1] fp32
++            lr2i = lr2[:, start:end, :].npu(non_blocking=True)  # [b, l, d/1] fp32
+
+             if auto_grad:
+                 # Compute gradients using torch.autograd.grad
+@@ -295,7 +295,7 @@
+             if use_best_weights:
+                 w0, w1, w2 = best_weights["w0"], best_weights["w1"], best_weights["w2"]
+
+-            qi = q[:, start:end, :].cuda(non_blocking=True)
++            qi = q[:, start:end, :].npu(non_blocking=True)
+             oi = fast_weight_swish_glu_fwd(qi, w0, w1, w2)
+             output.append(oi if not offload_to_cpu else move_to_device(oi, torch.device("cpu")))
+
+--- a/vggttt/nets/ttt_attention.py
++++ b/vggttt/nets/ttt_attention.py
+@@ -382,7 +382,7 @@
+
+         if self.state_tracking:
+             self.state = state
+-        return output.cuda(non_blocking=True)
++        return output.npu(non_blocking=True)
+
+     def _proj(self, x: torch.Tensor):
+         x = self.proj(x)
+--- a/vggttt/nets/vggt/heads/dpt_head.py
++++ b/vggttt/nets/vggt/heads/dpt_head.py
+@@ -217,7 +217,7 @@
+         if self.feature_only:
+             return out
+
+-        with torch.autocast("cuda", enabled=False, dtype=torch.float32):
++        with torch.autocast("npu", enabled=False, dtype=torch.float32):
+             out = self.scratch.output_conv2(out)
+             preds, conf = activate_head(out, activation=self.activation, conf_activation=self.conf_activation)
+             return preds, conf
+@@ -256,7 +256,7 @@
+
+             # Select frames if processing a chunk
+             if frames_start_idx is not None and frames_end_idx is not None:
+-                x = x[frames_start_idx:frames_end_idx].cuda(non_blocking=True)
++                x = x[frames_start_idx:frames_end_idx].npu(non_blocking=True)
+
+             x = checkpoint(
+                 partial(self.apply_proj_resize, dpt_idx=dpt_idx, patch_h=patch_h, patch_w=patch_w, W=W, H=H),
+--- a/vggttt/nets/vggt/layers/block.py
++++ b/vggttt/nets/vggt/layers/block.py
+@@ -78,7 +78,6 @@
+             drop=drop,
+             bias=ffn_bias,
+         )
+-        torch.compile(self.mlp, dynamic=True)
+
+         self.ls2 = LayerScale(dim, init_values=init_values) if init_values else nn.Identity()
+         self.drop_path2 = DropPath(drop_path) if drop_path > 0.0 else nn.Identity()
+@@ -92,7 +91,7 @@
+         x = x + self.drop_path1(
+             self.ls1(self.attn(self.norm1(x), pos=pos, chunk_size=chunk_size, offload_to_cpu=offload_to_cpu, **kwargs))
+         )
+-        x = x + apply_chunked(mlp_branch, x, dim=1, chunk_size=chunk_size, offload_to_cpu=offload_to_cpu).cuda(
++        x = x + apply_chunked(mlp_branch, x, dim=1, chunk_size=chunk_size, offload_to_cpu=offload_to_cpu).npu(
+             non_blocking=True
+         )
+         return x
+--- a/vggttt/nets/vggt/models/vggt.py
++++ b/vggttt/nets/vggt/models/vggt.py
+@@ -17,6 +17,7 @@
+ import torch.nn as nn
+ from huggingface_hub import PyTorchModelHubMixin  # used for model hub
+ from hydra.utils import instantiate
++
+ from torch.distributed.nn.functional import all_reduce
+
+ from vggttt.data.utils import compute_adaptive_minibatch_size
+@@ -307,8 +308,8 @@
+
+
+         images = images[None]  # add batch dimension
+-        dtype = dtype or torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
+-        with torch.autocast("cuda", dtype=dtype):
++        dtype = dtype or torch.bfloat16
++        with torch.autocast("npu", dtype=dtype):
+             aggregated_tokens_list, ps_idx, _ = self.aggregator(
+                 images,
+                 attn_kwargs=attn_kwargs,
+@@ -322,8 +323,8 @@
+             if existing_cam_tokens is not None:
+                 cam_tokens = torch.cat([existing_cam_tokens.to(cam_tokens), cam_tokens], dim=1)
+
+-        with torch.autocast("cuda", enabled=False):
+-            pose_enc = self.camera_head(cam_tokens.clone().cuda(non_blocking=True))[-1]
++        with torch.autocast("npu", enabled=False):
++            pose_enc = self.camera_head(cam_tokens.clone().npu(non_blocking=True))[-1]
+
+             if existing_cam_tokens is not None:
+                 pose_enc = pose_enc[:, existing_cam_tokens.shape[1] :]
+@@ -332,7 +333,7 @@
+             extrinsic, intrinsic = pose_encoding_to_extri_intri(pose_enc, image_size_hw=(H, W))
+
+             # Predict Depth Maps
+-            minibatch_size = compute_adaptive_minibatch_size(estimated_memory_per_sample_mb=1000)
++            minibatch_size = N
+             depth_map, depth_conf = self.depth_head(
+                 aggregated_tokens_list, images, ps_idx, frames_chunk_size=minibatch_size
+             )

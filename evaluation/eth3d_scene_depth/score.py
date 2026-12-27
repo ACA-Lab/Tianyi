@@ -57,7 +57,7 @@ def crop_depth(target, longest_side, patch_size):
     return resized[top : top + height, left : left + width]
 
 
-def main():
+def main(load_model=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -69,7 +69,7 @@ def main():
     inference = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
     crop = config.get("eth3d_depth_crop")
-    model = inference.load_model()
+    model = (load_model or inference.load_model)()
     results = []
     with (args.output_dir / "views.jsonl").open("w") as log:
         for scene, views in scenes(args.output_dir / "inputs"):
