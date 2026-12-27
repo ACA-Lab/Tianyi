@@ -13,7 +13,7 @@ from src.model.encoder.vggt.utils.pose_enc import pose_encoding_to_extri_intri
 from src.model.model.anysplat import AnySplat
 
 
-def load_model():
+def load_model(device="cuda"):
     snapshot = snapshot_download(
         "lhjiang/anysplat",
         revision="d2e8c343672646041ad4ea518184968f94362f01",
@@ -21,7 +21,7 @@ def load_model():
     )
     return (
         AnySplat.from_pretrained(snapshot, local_files_only=True, strict=True)
-        .cuda()
+        .to(device)
         .eval()
     )
 
@@ -31,9 +31,10 @@ def infer(model, paths, seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    images = load_and_preprocess_images([str(path) for path in paths])[None].cuda()
+    device = next(model.encoder.parameters()).device
+    images = load_and_preprocess_images([str(path) for path in paths])[None].to(device)
     encoder = model.encoder
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.autocast(device.type, dtype=torch.bfloat16):
         tokens, _ = encoder.aggregator(
             images, intermediate_layer_idx=encoder.cfg.intermediate_layer_idx
         )
@@ -42,7 +43,7 @@ def infer(model, paths, seed):
     return extrinsic.float().cpu().numpy(), intrinsic.float().cpu().numpy()
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--images", type=Path, nargs="+")
@@ -59,7 +60,7 @@ def main():
     else:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     torch.set_num_threads(4)
-    model = load_model()
+    model = load_model(device)
     for request in requests:
         extrinsic, intrinsic = infer(model, request["images"], request["seed"])
         output = Path(request["output"])

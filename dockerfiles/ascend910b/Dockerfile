@@ -1382,3 +1382,15 @@ RUN root=/opt/tianyi/geoquery \
     && python -m pip install --no-cache-dir --no-deps --target "$root/train" \
         diffusers==0.25.1 transformers==4.38.0 tokenizers==0.15.2 peft==0.9.0 \
         huggingface-hub==0.25.1 accelerate==0.28.0
+
+# Reuse the pose-only imports and VGGT initialization from the C500 image.
+ARG ANYSPLAT_REVISION=5f5e208a7dd57d52e43ea0d553a95eab526e8775
+COPY anysplat-muxic500.patch ascend910b/anysplat.patch /tmp/
+RUN root=/opt/tianyi/anysplat \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Sage-PhysicalAI/AnySplat/tar.gz/$ANYSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "AnySplat-$ANYSPLAT_REVISION/src" "AnySplat-$ANYSPLAT_REVISION/LICENSE" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/anysplat-muxic500.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/anysplat.patch \
+    && : > "$root/src/dataset/__init__.py" \
+    && rm /tmp/anysplat*.patch

@@ -1,0 +1,57 @@
+--- a/src/misc/utils.py
++++ b/src/misc/utils.py
+@@ -2,3 +2,2 @@
+
+-from src.visualization.color_map import apply_color_map_to_image
+ import torch.distributed as dist
+@@ -26,2 +25,4 @@
+     result = 1 - (result - near) / (far - near)
++    from src.visualization.color_map import apply_color_map_to_image
++
+     return apply_color_map_to_image(result, "turbo")
+@@ -39,2 +40,4 @@
+     result = result / result.view(-1).max()
++    from src.visualization.color_map import apply_color_map_to_image
++
+     return apply_color_map_to_image(result, "magma")
+--- a/src/model/encoder/common/gaussian_adapter.py
++++ b/src/model/encoder/common/gaussian_adapter.py
+@@ -8,7 +8,6 @@
+ from torch import Tensor, nn
+
+ from src.geometry.projection import get_world_rays
+-from src.misc.sh_rotation import rotate_sh
+ from .gaussians import build_covariance
+
+ from ...types import Gaussians
+--- a/src/model/encoder/vggt/layers/rope.py
++++ b/src/model/encoder/vggt/layers/rope.py
+@@ -50,9 +50,9 @@
+             for each position in the grid, repeated for each batch item.
+         """
+         if (height, width) not in self.position_cache:
+-            y_coords = torch.arange(height, device=device)
+-            x_coords = torch.arange(width, device=device)
+-            positions = torch.cartesian_prod(y_coords, x_coords)
++            y_coords = torch.arange(height)
++            x_coords = torch.arange(width)
++            positions = torch.cartesian_prod(y_coords, x_coords).to(device)
+             self.position_cache[height, width] = positions
+
+         cached_positions = self.position_cache[height, width]
+--- a/src/model/encoder/vggt/layers/vision_transformer.py
++++ b/src/model/encoder/vggt/layers/vision_transformer.py
+@@ -188,5 +188,5 @@
+         if npatch == N and w == h:
+             return self.pos_embed
+-        pos_embed = self.pos_embed.float()
++        pos_embed = self.pos_embed.float().cpu()  # CPU antialiased bicubic interpolation
+         class_pos_embed = pos_embed[:, 0]
+         patch_pos_embed = pos_embed[:, 1:]
+@@ -214,5 +214,5 @@
+         assert (w0, h0) == patch_pos_embed.shape[-2:]
+         patch_pos_embed = patch_pos_embed.permute(0, 2, 3, 1).view(1, -1, dim)
+-        return torch.cat((class_pos_embed.unsqueeze(0), patch_pos_embed), dim=1).to(previous_dtype)
++        return torch.cat((class_pos_embed.unsqueeze(0), patch_pos_embed), dim=1).to(device=x.device, dtype=previous_dtype)
+
+     def prepare_tokens_with_masks(self, x, masks=None):
