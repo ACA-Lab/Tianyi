@@ -28,7 +28,8 @@ def main(name, loader=load_pipeline, *, native_cpu=False, draw=initial_noise):
                 )
             if worker is None:
                 worker = stack.enter_context(start_generator())
-            latents = cpu_noise(worker, seed, (1, 4, 64, 64), torch.float16)
+            shape = (1, 4, sampling["height"] // 8, sampling["width"] // 8)
+            latents = cpu_noise(worker, seed, shape, torch.float16)
         else:
             latents = draw(seed, sampling["height"], sampling["width"])
         return pipe(prompt=prompt, latents=latents.to("npu:0"), **sampling).images[0]
