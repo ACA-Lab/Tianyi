@@ -1,4 +1,4 @@
-"""Generate images with the original Qwen-Image checkpoint."""
+"""Generate images with the Qwen-Image checkpoints."""
 
 from functools import partial
 from unittest.mock import patch
@@ -21,7 +21,7 @@ def load_pipeline(config):
     )
 
 
-if __name__ == "__main__":
+def run(name):
     torch.set_num_threads(4)
     with (
         patch.object(pipeline_qwenimage, "randn_tensor", draw_noise),
@@ -29,4 +29,8 @@ if __name__ == "__main__":
             transformer_qwenimage.ROPE_PER_DEVICE, npu=partial(rotate, use_real=False)
         ),
     ):
-        main("qwen_image", load_pipeline)
+        main(name, load_pipeline)
+
+
+if __name__ == "__main__":
+    run("qwen_image")
