@@ -1511,3 +1511,19 @@ RUN root=/opt/tianyi/coco-keypoints \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/openpose.patch \
     && rm /tmp/openpose.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" pycocotools==2.0.11
+
+ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
+RUN root=/opt/tianyi/instantir && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/instantX-research/InstantIR/tar.gz/$INSTANTIR_REVISION" -o /tmp/instantir.tgz \
+    && echo '64072424c95352aba7feab57c171c18e73414376c8447a38a8dc78c295bdc63c  /tmp/instantir.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/instantir.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/infer.py" \
+        "$source/module" "$source/pipelines/sdxl_instantir.py" "$source/schedulers/lcm_single_step_scheduler.py" \
+    && rm /tmp/instantir.tgz \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
+        accelerate==0.25.0 huggingface-hub==0.23.5
+
+# ImgEdit Judge uses Transformers 4.51 with Pillow 12 and NumPy 2.
+RUN mkdir -p /opt/tianyi/imgedit-judge \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* \
+        /opt/comfy-qwen/PIL /opt/comfy-qwen/pillow* /opt/tianyi/imgedit-judge/

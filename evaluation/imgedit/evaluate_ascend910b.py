@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "instantir",
     "lbm_relighting",
     "kolors_inpainting",
     "varedit",
@@ -103,4 +104,9 @@ FAST_PROCESSOR = {
 }
 
 if __name__ == "__main__":
-    main(ascend=True, judge_451=JUDGE_451, fast_processor_models=FAST_PROCESSOR)
+    main(
+        ascend=True,
+        judge_451=JUDGE_451,
+        judge_pillow12={"instantir"},
+        fast_processor_models=FAST_PROCESSOR,
+    )

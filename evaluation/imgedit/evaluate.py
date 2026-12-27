@@ -16,6 +16,7 @@ def main(
     *,
     ascend=False,
     judge_451=(),
+    judge_pillow12=(),
     fast_processor_models=(),
     prepare_module=None,
 ):
@@ -95,7 +96,13 @@ def main(
         )
     if args.generate_only:
         return
-    if ascend and args.model in judge_451:
+    if ascend and args.model in judge_pillow12:
+        env["TIANYI_ASCEND_PYTHONPATH"] = (
+            "/opt/tianyi/imgedit-judge"
+            if args.model in judge_451
+            else "/opt/comfy-qwen"
+        )
+    elif ascend and args.model in judge_451:
         env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd15"
     subprocess.run(
         [

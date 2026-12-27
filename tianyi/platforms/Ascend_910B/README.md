@@ -894,6 +894,7 @@
 - [Dreamer SDXL ControlNet](dreamer_sdxl_controlnet_inpaint/)
 - [EcomXL ControlNet](ecomxl_controlnet_inpaint/)
 - [IP-Adapter-Instruct](ip_adapter_instruct/)
+- [InstantIR](instantir/)
 - [SDXL 1.0 Inpainting 0.1](sdxl_inpainting_0_1/)
 - [SDXL InstructPix2Pix 768](sdxl_instructpix2pix_768/)
 

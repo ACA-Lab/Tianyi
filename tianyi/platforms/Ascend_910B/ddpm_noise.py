@@ -9,11 +9,11 @@ from diffusers.schedulers import scheduling_ddpm
 
 
 class Philox:
-    def __init__(self, seed, steps):
+    def __init__(self, seed, steps, *, offset=0):
         self.seed = seed
-        self.steps = steps
-        self.index = 0
-        self.end = 0
+        self.steps = offset + steps
+        self.index = offset
+        self.end = offset
         self.fill = ctypes.CDLL("/opt/philox.so").noise
         self.fill.restype = None
         self.fill.argtypes = [ctypes.c_void_p, ctypes.c_uint64, *([ctypes.c_int] * 4)]
