@@ -340,6 +340,7 @@
 - [DALL-E 3 XL LoRA](dalle_3_xl_lora/)
 - [DALL-E 3 XL v2 LoRA](dalle_3_xl_v2/)
 - [Apple SDXL Base](apple_sdxl_base_cuda/)
+- [e621 Rising v3](e621_rising_v3/)
 - [BandW Manga](bandw_manga/)
 - [StickersRedmond](stickers_redmond/)
 - [SSD-1B Anime v2](ssd_1b_anime_v2/)
