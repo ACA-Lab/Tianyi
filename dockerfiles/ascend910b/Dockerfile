@@ -2378,3 +2378,16 @@ RUN root=/opt/tianyi/craftsman && mkdir -p "$root" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" jaxtyping==0.2.28 typeguard==2.13.3 \
     && ln -s /opt/wan/timm "$root/" \
     && rm /tmp/craftsman.tgz /tmp/craftsman*.patch
+
+ARG LUCIDFUSION_REVISION=b3fc905bbd809f4beb62f230cb013a477e6d163e
+RUN root=/opt/tianyi/lucidfusion \
+    && source="LucidFusion-$LUCIDFUSION_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EnVision-Research/LucidFusion/tar.gz/$LUCIDFUSION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/data/mv_input_data.py" \
+            "$source/models/gs_core/stable_diffusion.py" "$source/options/demo.yaml" "$source/utils/util.py" \
+    && sed -i '/^import rembg$/d' "$root/data/mv_input_data.py" \
+    && sed -i -e '1i from diffusers.models.attention_processor import AttnProcessor2_0' \
+        -e 's/enable_xformers_memory_efficient_attention()/set_attn_processor(AttnProcessor2_0())/' \
+        -e '/self.embeddings = torch.load/s/)).to/), map_location="cpu").to/' "$root/models/gs_core/stable_diffusion.py" \
+    && ln -s /opt/sd15/numpy* /opt/sd15/cv2 "$root/"

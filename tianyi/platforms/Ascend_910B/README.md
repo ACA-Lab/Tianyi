@@ -1012,6 +1012,7 @@
 - [FreeSplatter-S](freesplatter_scene/)
 - [InstantMesh](instantmesh/)
 - [LGM](lgm/)
+- [LucidFusion](lucidfusion/)
 - [MIDI-3D](midi_3d/)
 - [One-2-3-45](one2345/)
 - [Pixal3D](pixal3d/)

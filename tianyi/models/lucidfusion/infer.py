@@ -17,10 +17,10 @@ SOURCE = Path("/opt/tianyi/lucidfusion")
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(config):
+def load_model(config, device):
     weights = snapshot_download(**config["checkpoint"])
     options = EasyDict(yaml.safe_load((SOURCE / "options/demo.yaml").read_text()))
-    options.device = "cuda:0"
+    options.device = device
     options.model_key = weights
     options.input_H, options.input_W = options.input_size
     options.test_input_frames = config["views"]
@@ -32,6 +32,7 @@ def pointmaps(model, options, folder, output, seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    torch.get_device_module(torch.device(options.device)).manual_seed_all(seed)
     options.data.demo_path = str(folder)
     options.save_path = str(output.parent)
     views, _, _ = prepare_real_data(options)
@@ -44,7 +45,7 @@ def pointmaps(model, options, folder, output, seed):
     np.savez_compressed(output, pointmaps=maps, masks=masks, seed=seed)
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path, help="JSONL requests")
@@ -58,7 +59,7 @@ def main():
         if args.output is None:
             parser.error("--views requires --output")
         requests = [{"views": args.views, "output": args.output, "seed": args.seed}]
-    model, options = load_model(json.loads(CONFIG.read_text()))
+    model, options = load_model(json.loads(CONFIG.read_text()), device)
     for row in requests:
         pointmaps(model, options, Path(row["views"]), Path(row["output"]), row["seed"])
 
