@@ -19,7 +19,7 @@ def load(config, *, loader):
     return pipe
 
 
-def generate_images(name, loader=load_pipeline):
+def generate_images(name, loader=load_pipeline, *, noise=draw_noise):
     from diffusers.pipelines.flux2 import pipeline_flux2_klein
 
     def generate(pipe, prompt, *, seed, generator_device, **sampling):
@@ -29,7 +29,7 @@ def generate_images(name, loader=load_pipeline):
 
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    with patch.object(pipeline_flux2_klein, "randn_tensor", draw_noise):
+    with patch.object(pipeline_flux2_klein, "randn_tensor", noise):
         text_to_image.run_cli(
             partial(load, loader=loader), config, __doc__, generate=generate
         )

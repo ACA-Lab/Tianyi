@@ -402,6 +402,7 @@
 - [Klein 9B Face Swap](klein_9b_synvis_face_swap/)
 - [ExpressionControl](expression_control/)
 - [FLUX.2 Klein Ghost Mannequin](klein_ghost_mannequin/)
+- [Ponpoke FLUX.2 Klein 4B text encoder](ponpoke_flux2_klein_4b_text_encoder/)
 - [Klein Smart Character Swap](klein_smart_character_swap/)
 - [FLUX.2 Klein 9B virtual try-off](klein_virtual_tryoff/)
 - [FLUX.2 Klein 9B virtual try-on](klein_virtual_tryon/)

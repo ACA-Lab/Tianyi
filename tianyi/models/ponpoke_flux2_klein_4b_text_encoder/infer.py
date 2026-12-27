@@ -10,7 +10,7 @@ from transformers import AutoModel, AutoTokenizer
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     source = Path(snapshot_download(**config["text_encoder"])) / config["subfolder"]
     tokenizer = AutoTokenizer.from_pretrained(source, local_files_only=True)
@@ -19,12 +19,12 @@ def load_pipeline(config):
     ).eval()
     pipe = Flux2KleinPipeline.from_pretrained(
         snapshot_download(**config["base"]),
-        text_encoder=encoder.to("cuda:0"),
+        text_encoder=encoder.to(device),
         tokenizer=tokenizer,
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

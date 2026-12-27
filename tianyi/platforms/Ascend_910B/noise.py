@@ -1,6 +1,7 @@
-"""Approximate CUDA Philox normal draws with NumPy."""
+"""Reproduce CUDA Philox thread layout and normal draws on the host."""
 
 import math
+from functools import partial
 
 import numpy as np
 
@@ -76,7 +77,7 @@ def normal_double(seed, shape, counter):
     return (radius * np.sin(angle)).reshape(shape)
 
 
-def normal_block(seed, shape, counter, *, fused_angle=False):
+def _normal_block(seed, shape, counter, pair):
     # A100 launches at most 108 SMs with 2048 threads per SM.
     size = int(np.prod(shape))
     threads = min(256 * ((size + 255) // 256), 108 * 2048)
@@ -84,10 +85,28 @@ def normal_block(seed, shape, counter, *, fused_angle=False):
         raise ValueError(f"Shape {shape} requires more than one Philox block")
     x, y, z, w = _philox(seed, threads, counter)
 
-    values = normal_pair(x, y, fused_angle=fused_angle)
+    values = pair(x, y)
     if size > 2 * threads:
-        values += normal_pair(z, w, fused_angle=fused_angle)
+        values += pair(z, w)
     return np.concatenate(values)[:size].reshape(shape)
+
+
+def normal_block(seed, shape, counter, *, fused_angle=False):
+    pair = partial(normal_pair, fused_angle=fused_angle)
+    return _normal_block(seed, shape, counter, pair)
+
+
+def sfu_noise(shape, *, generator, device, dtype):
+    """Match the A100 sine and cosine rounding before the BF16 cast."""
+    import torch
+    from _imm_normal import normal, normal_cos
+
+    def pair(x, y):
+        x, y = x.astype(np.float32), y.astype(np.float32)
+        return normal(x, y), normal_cos(x, y)
+
+    values = _normal_block(generator.initial_seed(), shape, 0, pair)
+    return torch.from_numpy(values).to(dtype).to(device)
 
 
 def klein_latents(seed, *, width=1024, height=1024):

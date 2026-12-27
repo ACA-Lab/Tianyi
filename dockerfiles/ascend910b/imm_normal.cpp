@@ -17,14 +17,17 @@ static float log_uniform(float u) {
     return std::fma(static_cast<float>(exponent), 0.69314718f, std::fma(p * y, y, y));
 }
 
+template<mufu_model::minimal::Path op>
 static float normal(float x, float y) {
     using namespace mufu_model;
     constexpr float turn = 0x1p-32f * 6.2831855f;
     const float angle = std::fma(y, turn, 0.5f * turn);
-    const float sine = fp32_value(minimal::f32(minimal::Path::SIN, fp32_bits(angle)));
-    return std::sqrt(-2.f * log_uniform(x * 0x1p-32f + 0x1p-33f)) * sine;
+    const float value = fp32_value(minimal::f32(op, fp32_bits(angle)));
+    return std::sqrt(-2.f * log_uniform(x * 0x1p-32f + 0x1p-33f)) * value;
 }
 
 PYBIND11_MODULE(_imm_normal, module) {
-    module.def("normal", pybind11::vectorize(normal));
+    using mufu_model::minimal::Path;
+    module.def("normal", pybind11::vectorize(normal<Path::SIN>));
+    module.def("normal_cos", pybind11::vectorize(normal<Path::COS>));
 }
