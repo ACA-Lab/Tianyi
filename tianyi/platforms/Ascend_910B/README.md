@@ -1010,6 +1010,7 @@
 ## 3D reconstruction
 
 - [CraftsMan v1.5](craftsman/)
+- [EasyVolcap ENeRFi](easyvolcap/)
 - [FreeSplatter-S](freesplatter_scene/)
 - [InstantMesh](instantmesh/)
 - [LGM](lgm/)

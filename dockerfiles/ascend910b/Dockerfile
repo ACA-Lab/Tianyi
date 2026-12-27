@@ -2420,3 +2420,21 @@ RUN root=/opt/tianyi/granite-wxc \
         pytz==2026.1 tzdata==2026.1 xarray==2024.9.0 \
     && ln -s /opt/tianyi/wam/six.py /opt/sd15/numpy* "$root/" \
     && rm /tmp/granite-wxc.patch
+
+ARG EASYVOLCAP_REVISION=c8410c7d41b813a4fdc08fd38e47a4e5f4046656
+COPY ascend910b/easyvolcap.patch /tmp/
+RUN apt-get update && apt-get install -y --no-install-recommends libarchive-tools \
+    && rm -rf /var/lib/apt/lists/* \
+    && root=/opt/tianyi/easyvolcap \
+    && source="EasyVolcap-$EASYVOLCAP_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zju3dv/EasyVolcap/tar.gz/$EASYVOLCAP_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/license" "$source/configs" "$source/easyvolcap" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/easyvolcap.patch \
+    && rm /tmp/easyvolcap.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pdbr==0.9.8 ujson==5.11.0 ruamel.yaml==0.18.16 ruamel.yaml.clib==0.2.15 addict==2.4.0 \
+        h5py==3.14.0 yapf==0.40.1 platformdirs==4.11.0 tomli==2.4.1 lpips==0.1.4 \
+    && ln -s /opt/tianyi/vggsfm/deps/pycolmap* "$root/deps/" \
+    && cd /opt/tianyi/geoquery/python \
+    && ln -s "$PWD"/rich "$PWD"/markdown_it "$PWD"/mdurl "$PWD"/pygments "$PWD"/remotezip.py "$root/deps/"
