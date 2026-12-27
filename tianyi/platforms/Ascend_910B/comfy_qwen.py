@@ -11,6 +11,7 @@ from PIL import Image
 from tianyi.models.comfy_video import prepare_workspace, text_requests
 from tianyi.models.image_to_image import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render
+from tianyi.platforms.Ascend_910B.comfy_quantization import install
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
@@ -146,3 +147,19 @@ def decode_weights(loader, plugin, filename):
         return result
 
     return load
+
+
+def gguf_nodes(filename):
+    import comfy.model_management as mm
+    from comfy.supported_models import QwenImage
+    from comfy_extras.nodes_sd3 import EmptySD3LatentImage
+    from gguf_nodes import NODE_CLASS_MAPPINGS, loader, nodes
+
+    install()
+    if (
+        mm.unet_dtype(supported_dtypes=QwenImage.supported_inference_dtypes)
+        != torch.bfloat16
+    ):
+        raise RuntimeError("Qwen-Image GGUF requires a BF16 denoiser")
+    nodes.gguf_sd_loader = decode_weights(nodes.gguf_sd_loader, loader, filename)
+    return {**NODE_CLASS_MAPPINGS, "EmptySD3LatentImage": EmptySD3LatentImage}
