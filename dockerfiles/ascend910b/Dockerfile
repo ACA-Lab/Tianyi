@@ -1057,3 +1057,20 @@ RUN root=/opt/tianyi/self-forcing \
     && echo 'from .causal_inference import CausalInferencePipeline' > "$root/pipeline/__init__.py" \
     && : > "$root/wan/__init__.py" \
     && rm /tmp/self-forcing.tgz /tmp/self-forcing-a100.patch /tmp/self-forcing.patch
+
+COPY video-sources.env ascend910b/phymotion.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/phymotion && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/h6kplus/PhyMotion/tar.gz/$PHYMOTION_REVISION" -o /tmp/phymotion.tgz \
+    && echo "d517fc2c3aeb39b7ac679cb010a656b8225f1d3e600ba0a7909479ca300ca7df  /tmp/phymotion.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/phymotion.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/scripts/inference_wan.py' '*/pipeline' '*/utils' '*/wan' \
+    && cd "$root" \
+    && sed -i 's/import torch\.cuda\.amp as amp/from torch_npu.npu import amp/; s/torch\.cuda\./torch.npu./g; s/cuda:/npu:/g' \
+        pipeline/causal_inference.py pipeline/scene_causal_inference.py scripts/inference_wan.py \
+        utils/distributed.py utils/memory.py utils/misc.py utils/wan_wrapper.py wan/distributed/xdit_context_parallel.py \
+        wan/image2video.py wan/modules/clip.py wan/modules/t5.py wan/modules/vae.py wan/text2video.py \
+    && patch -l --fuzz=0 -p1 -i /tmp/phymotion.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.45.2 tokenizers==0.20.3 peft==0.10.0 diffusers==0.33.1 \
+        huggingface-hub==0.29.1 accelerate==1.4.0 easydict==1.13 \
+    && rm /tmp/phymotion.tgz /tmp/phymotion.patch /tmp/video-sources.env

@@ -11,9 +11,16 @@ from tempfile import TemporaryDirectory
 from huggingface_hub import hf_hub_download, snapshot_download
 
 AUTHOR = Path("/opt/phymotion")
+TORCHRUN = (
+    "-m",
+    "torch.distributed.run",
+    "--master_addr=127.0.0.1",
+    "--master_port=12355",
+    "--nproc_per_node=1",
+)
 
 
-def main():
+def main(*, launcher=TORCHRUN):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--prompt")
@@ -47,11 +54,7 @@ def main():
             subprocess.run(
                 [
                     sys.executable,
-                    "-m",
-                    "torch.distributed.run",
-                    "--master_addr=127.0.0.1",
-                    "--master_port=12355",
-                    "--nproc_per_node=1",
+                    *launcher,
                     AUTHOR / "scripts/inference_wan.py",
                     "--base_model",
                     base,
