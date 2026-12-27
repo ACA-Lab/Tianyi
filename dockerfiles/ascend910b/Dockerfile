@@ -1994,3 +1994,12 @@ RUN root=/opt/tianyi/ctm && mkdir -p "$root" \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3 \
     && rm /tmp/ctm.tar.gz /tmp/ctm.patch
+
+ARG STABLEDELIGHT_REV=b94737cf03ac03763e9bf95f415a82b3ba3f452d
+RUN root=/opt/tianyi/stabledelight && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stable-X/StableDelight/tar.gz/$STABLEDELIGHT_REV" -o /tmp/stabledelight.tar.gz \
+    && echo "35a376d62cc9092a711c21f2f1a707ee790c99630c5f619c3df8582bf6d69f85  /tmp/stabledelight.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/stabledelight.tar.gz --strip-components=1 -C "$root" --wildcards \
+        '*/README.md' '*/hubconf.py' '*/stabledelight/__init__.py' '*/stabledelight/system/pipeline_yoso_delight.py' \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && rm /tmp/stabledelight.tar.gz

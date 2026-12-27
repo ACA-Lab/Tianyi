@@ -993,6 +993,7 @@
 ## SDXL image editing
 
 - [LBM Relighting](lbm_relighting/)
+- [YOSO Delight](yoso_delight/)
 - [TemporalNet XL](temporalnet_xl/)
 - [Dreamer SDXL ControlNet](dreamer_sdxl_controlnet_inpaint/)
 - [EcomXL ControlNet](ecomxl_controlnet_inpaint/)
