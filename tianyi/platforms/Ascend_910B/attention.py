@@ -30,6 +30,7 @@ def fp32_attention(
     head_dim=None,
     query_chunk=None,
     chunk_threshold=8192,
+    select=None,
 ):
     native = F.scaled_dot_product_attention
 
@@ -50,6 +51,7 @@ def fp32_attention(
             and (heads is None or query.shape[1] == heads)
             and (head_dim is None or query.shape[-1] == head_dim)
             and not (dropout_p or is_causal or enable_gqa)
+            and (select is None or select(query, key, attn_mask))
         ):
             if query_chunk and query.size(-2) > chunk_threshold and attn_mask is None:
                 return torch.cat(
