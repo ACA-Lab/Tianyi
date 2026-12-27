@@ -8,6 +8,7 @@ JUDGE_451 = {
     "lbm_relighting",
     "kolors_inpainting",
     "varedit",
+    "versatile_diffusion_dual_guided",
     "lcm_lora_ssd_1b",
     "stablesr_turbo",
     "magicquill",
@@ -118,6 +119,7 @@ if __name__ == "__main__":
             "lbm_relighting",
             "lcm_lora_ssd_1b",
             "stablesr_turbo",
+            "versatile_diffusion_dual_guided",
         },
         fast_processor_models=FAST_PROCESSOR,
     )

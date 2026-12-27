@@ -636,6 +636,7 @@
 - [Lambda Image Variations (PNDM)](sd_image_variations/)
 - [Benjamin Paine SD 1.5 image-to-image](benjamin_paine_sd15_img2img/)
 - [Benjamin Paine SD 1.5 inpainting](benjamin_paine_sd15_inpainting/)
+- [Versatile Diffusion Dual Guided](versatile_diffusion_dual_guided/)
 - [DreamShaper 8 inpainting](dreamshaper_8_inpainting/)
 - [ControlNet 1.1 InstructPix2Pix](controlnet_sd15_instructpix2pix/)
 - [ControlNet 1.1 Inpaint](controlnet_sd15_inpaint/)
