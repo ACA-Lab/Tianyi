@@ -86,6 +86,7 @@
 
 - [Karlo v1 Alpha](karlo_v1_alpha/)
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
+- [Kandinsky 3](kandinsky_3/)
 
 ## Stable Diffusion 1.x and 2.x
 

@@ -1,5 +1,6 @@
 """Generate images with Kandinsky 3."""
 
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -9,7 +10,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
@@ -18,8 +19,16 @@ def load_pipeline(config):
     )
     pipe.to(dtype=torch.float16)
     pipe.scheduler = DDPMScheduler.from_config(config["scheduler"])
-    return pipe.to("cuda:0")
+    return pipe.to(device)
+
+
+def main(*, device="cuda:0"):
+    run_cli(
+        partial(load_pipeline, device=device),
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    main()
