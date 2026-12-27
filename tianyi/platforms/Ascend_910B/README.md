@@ -455,6 +455,10 @@
 - [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
 - [Pony Diffusion V6 XL](pony_diffusion_v6_xl/)
 
+## Brain MRI generation
+
+- [WaveDiT Base](wavedit/)
+
 ## ECG generation
 
 - [DeepFake ECG](deepfake_ecg/)

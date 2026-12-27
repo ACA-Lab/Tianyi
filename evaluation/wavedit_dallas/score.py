@@ -1,5 +1,6 @@
 """Extract MedicalNet features and score the archived 3D distribution protocol."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -17,12 +18,13 @@ DIMENSIONS = (182, 218, 182)
 
 @torch.inference_mode()
 def features(model, paths):
+    device = next(model.parameters()).device
     vectors = []
     for path in paths:
         data = nib.load(path).get_fdata(dtype=np.float32)
         if data.shape != DIMENSIONS or not np.isfinite(data).all():
             raise ValueError(f"Unexpected MRI geometry or values in {path}")
-        x = torch.from_numpy(data.copy())[None, None].cuda()
+        x = torch.from_numpy(data.copy())[None, None].to(device)
         x = F.interpolate(
             x, size=(128, 128, 128), mode="trilinear", align_corners=False
         )
@@ -35,6 +37,11 @@ def features(model, paths):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--cpu", action="store_true", help="Extract MedicalNet features on CPU"
+    )
+    args = parser.parse_args()
     torch.set_num_threads(4)
     torch.manual_seed(42)
     torch.backends.cudnn.benchmark = False
@@ -53,7 +60,7 @@ def main():
         sample_input_W=128,
         num_seg_classes=2,
         shortcut_type="B",
-        no_cuda=False,
+        no_cuda=args.cpu,
     )
     for key in list(state):
         if key.startswith("conv_seg."):
@@ -61,7 +68,7 @@ def main():
     missing, unexpected = model.load_state_dict(state, strict=False)
     if unexpected or any(not key.startswith("conv_seg.") for key in missing):
         raise ValueError("MedicalNet checkpoint does not cover the scored backbone")
-    model = model.cuda().eval()
+    model = model.to("cpu" if args.cpu else "cuda").eval()
 
     output = Path("/outputs")
     generated = [

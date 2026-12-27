@@ -1,0 +1,91 @@
+--- a/scripts/generate.py
++++ b/scripts/generate.py
+@@ -104,4 +104,7 @@
+     output_dir.mkdir(parents=True, exist_ok=True)
+     setup_logging(output_dir, "wavedit_generate")
++    if args.device.startswith("npu"):
++        from tianyi.platforms.Ascend_910B.device import use_fp32
++        use_fp32()
+     set_seed(args.seed)
+
+@@ -110,5 +113,5 @@
+         raise SystemExit(f"Checkpoint not found: {args.checkpoint}")
+     logger.info("Loading checkpoint %s", args.checkpoint)
+-    checkpoint = torch.load(args.checkpoint, map_location=device)
++    checkpoint = torch.load(args.checkpoint, map_location="cpu")
+
+     try:
+@@ -122,6 +125,7 @@
+
+     model = build_model(cfg, condition_config, condition_ranges, categorical_maps,
+-                        null_conditions, num_flow_steps=args.num_flow_steps).to(device)
++                        null_conditions, num_flow_steps=args.num_flow_steps)
+     load_model_weights(model, checkpoint)
++    model.to(device)
+     model.eval()
+
+--- a/wavedit/evaluation/visualization.py
++++ b/wavedit/evaluation/visualization.py
+@@ -11,5 +11,4 @@
+ import numpy as np
+ import torch
+-import wandb
+
+ from ..utils import get_logger
+--- a/wavedit/generation/generator.py
++++ b/wavedit/generation/generator.py
+@@ -94,5 +94,5 @@
+     device = next(model.parameters()).device
+     amp_dtype = autocast_dtype if autocast_dtype is not None else torch.bfloat16
+-    amp_enabled = device.type == "cuda" and amp_dtype != torch.float32
++    amp_enabled = device.type in ("cuda", "npu") and amp_dtype != torch.float32
+
+     crop_bounds = None
+--- a/wavedit/models/wavelet_flow_matching.py
++++ b/wavedit/models/wavelet_flow_matching.py
+@@ -24,5 +24,4 @@
+ import torch
+ import torch.nn as nn
+-import wandb
+
+ from ..utils import get_logger
+@@ -236,8 +235,14 @@
+         # heavy-tailed high-frequency wavelet bands.
+         amp_dtype = autocast_dtype if autocast_dtype is not None else torch.bfloat16
+-        amp_enabled = device.type == "cuda" and amp_dtype != torch.float32
++        amp_enabled = device.type in ("cuda", "npu") and amp_dtype != torch.float32
+
+         cond, uncond = self._build_sampling_conditions(raw_conditions, num_samples, device)
+-        z0 = torch.randn((num_samples, *self.backbone.latent_shape), device=device)
++        shape = (num_samples, *self.backbone.latent_shape)
++        if device.type == "npu":
++            from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
++            noise = PhiloxNoise(torch.initial_seed())
++            z0 = noise(shape, device=device, dtype=torch.float32)
++        else:
++            z0 = torch.randn(shape, device=device)
+
+         def velocity_fn(t_value: float, z: torch.Tensor) -> torch.Tensor:
+--- a/wavedit/training/checkpoint.py
++++ b/wavedit/training/checkpoint.py
+@@ -32,10 +32,10 @@
+
+ def load_model_weights(model: torch.nn.Module, checkpoint: dict) -> None:
+-    """Load weights from a checkpoint into ``model`` (non-strict, prefix-tolerant)."""
++    """Load weights from a checkpoint into ``model`` (prefix-tolerant)."""
+     if "model_state_dict" not in checkpoint:
+         raise KeyError("Checkpoint has no 'model_state_dict'.")
+     state = strip_wrapper_prefixes(checkpoint["model_state_dict"])
+     target = getattr(model, "_orig_mod", model)
+-    missing, unexpected = target.load_state_dict(state, strict=False)
++    missing, unexpected = target.load_state_dict(state, strict=True)
+     logger.info("Loaded model weights (missing=%d, unexpected=%d).", len(missing), len(unexpected))
+
+--- a/wavedit/training/trainer.py
++++ b/wavedit/training/trainer.py
+@@ -8,5 +8,4 @@
+
+ import torch
+-import wandb
+ from torch.optim.lr_scheduler import CosineAnnealingLR
+ from tqdm import tqdm

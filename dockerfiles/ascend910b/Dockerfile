@@ -22,6 +22,12 @@ RUN . /tmp/model-sources.env \
     && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
     && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
 
+FROM philox AS surfa
+ARG SURFA_REVISION=ca4e26317d3556776268ede7de20752743bf49a2
+RUN python -m pip install --no-cache-dir numpy==1.26.4 Cython==3.1.4 \
+    && python -m pip install --no-cache-dir --no-build-isolation --no-deps --target /opt/surfa \
+        "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION#sha256=6cf111ffa360726c26ae63b3948ab6a9d2bd4ae6e47a549f941cdd997e0ceae8"
+
 FROM python:3.10.20-slim-bookworm
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
@@ -1522,3 +1528,29 @@ RUN root=/opt/tianyi/instantir && source="InstantIR-$INSTANTIR_REVISION" && mkdi
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
         accelerate==0.25.0 huggingface-hub==0.23.5
+
+COPY --from=surfa /opt/surfa /opt/tianyi/wavedit/deps
+RUN root=/opt/tianyi/wavedit/deps \
+    && ln -s /opt/sd15/numpy /opt/sd15/numpy-1.26.4.dist-info "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        antspyx==0.6.1 nibabel==5.3.2 PyWavelets==1.8.0 monai==1.5.0 xxhash==3.5.0 \
+        pandas==2.2.3 tzdata==2025.2 pytz==2025.2 statsmodels==0.14.5 patsy==1.0.1 ml-dtypes==0.5.3
+
+ARG WAVEDIT_REVISION=8718f5cd8f22f6f286c2361315aee6b563b62cc2
+ARG MEDICALNET_REVISION=20f76aaab5cac8056eaf50b79ed97c09dbfbd3bd
+ARG SYNTHSTRIP_REVISION=cf4bccf24875a47245b4df9fc9372d0f1c3d784f
+COPY wavedit-sampling.patch ascend910b/wavedit.patch /tmp/
+RUN root=/opt/tianyi/wavedit && source="WaveDiT-$WAVEDIT_REVISION" \
+    && medicalnet="https://raw.githubusercontent.com/Tencent/MedicalNet/$MEDICALNET_REVISION" \
+    && synthstrip="https://raw.githubusercontent.com/freesurfer/freesurfer/$SYNTHSTRIP_REVISION" \
+    && mkdir -p "$root/medicalnet" "$root/synthstrip" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/sisinflab/WaveDiT/tar.gz/$WAVEDIT_REVISION" -o /tmp/wavedit.tgz \
+    && echo 'e84942e23de701b4ea1f1d13a782e471d227d2eed0ce6e46313484151289769b  /tmp/wavedit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/wavedit.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/wavedit" "$source/scripts/generate.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wavedit-sampling.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/wavedit.patch \
+    && rm /tmp/wavedit.tgz /tmp/wavedit-sampling.patch /tmp/wavedit.patch \
+    && curl -fsSL --retry 3 "$medicalnet/LICENSE" -o "$root/medicalnet/LICENSE" \
+    && curl -fsSL --retry 3 "$medicalnet/models/resnet.py" -o "$root/medicalnet/resnet.py" \
+    && curl -fsSL --retry 3 "$synthstrip/mri_synthstrip/mri_synthstrip" -o "$root/synthstrip/mri_synthstrip.py" \
+    && curl -fsSL --retry 3 "$synthstrip/LICENSE.txt" -o "$root/synthstrip/LICENSE.txt"

@@ -10,7 +10,7 @@ from huggingface_hub import hf_hub_download
 SOURCE = Path("/opt/tianyi/wavedit")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--age", type=float, default=45.0)
@@ -38,6 +38,8 @@ def main():
             "182",
             "--seed",
             str(args.seed),
+            "--device",
+            device,
             "specific",
             "--conditions",
             f"age={args.age}",
