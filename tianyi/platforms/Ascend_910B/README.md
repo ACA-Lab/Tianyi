@@ -257,6 +257,7 @@
 - [Anything F222 Elysium](anything_f222_elysium/)
 - [Illustration Diffusion](illustration_diffusion/)
 - [Superhero Diffusion](superhero_diffusion/)
+- [PaperCutCraft v1](papercutcraft_v1/)
 
 ## SDXS
 
