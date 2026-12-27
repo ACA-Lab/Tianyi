@@ -50,18 +50,23 @@ def unpack_weights(state):
     return state
 
 
-def load_text_encoder(node):
-    import nodes
+def gguf_clip_loader():
     from gguf_nodes.nodes import CLIPLoaderGGUF
-
-    if node["class_type"] == "CLIPLoader":
-        return nodes.CLIPLoader().load_clip(**node["inputs"])
 
     class TextEncoder(CLIPLoaderGGUF):
         def load_data(self, ckpt_paths):
             return [unpack_weights(state) for state in super().load_data(ckpt_paths)]
 
-    return TextEncoder().load_clip(**node["inputs"])
+    return TextEncoder()
+
+
+def load_text_encoder(node):
+    import nodes
+
+    if node["class_type"] == "CLIPLoader":
+        return nodes.CLIPLoader().load_clip(**node["inputs"])
+
+    return gguf_clip_loader().load_clip(**node["inputs"])
 
 
 def load_transformer(inputs):

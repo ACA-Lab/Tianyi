@@ -2,6 +2,10 @@
 
 [Docker setup](../../../dockerfiles/README.md#ascend-910b)
 
+## Text embeddings
+
+- [Wan UMT5-XXL Q4_K_M](wan_umt5_q4_k_m/)
+
 ## Image captioning
 
 - [Qwen3-VL 8B Thinking MAX GGUF](qwen3_vl_8b_thinking_max_gguf/)
