@@ -82,6 +82,7 @@
 - [Small Stable Diffusion v0](small_stable_diffusion_v0/)
 - [JujoHotaru Comic 1 Eye LoRA](jujohotaru_comic_eye/)
 - [Pony Diffusion](pony_diffusion/)
+- [Pokémon Stable Diffusion](pokemon_stable_diffusion/)
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
 - [IP-Adapter FaceID](ip_adapter_faceid/)
