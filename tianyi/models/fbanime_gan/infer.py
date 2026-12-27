@@ -19,7 +19,12 @@ def load_session(source, filename, *, provider="CUDAExecutionProvider", rewrite=
     return session
 
 
-def main(load=load_session):
+def generate_image(mapping, synthesis, latent, psi, noise):
+    mapped = mapping.run(None, {"z": latent, "psi": psi})[0]
+    return synthesis.run(None, {"w": mapped, "noise": noise})[0]
+
+
+def main(load=load_session, *, generate=generate_image):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--count", type=int, default=1)
@@ -39,8 +44,7 @@ def main(load=load_session):
         latent = (
             np.random.default_rng(seed).standard_normal((1, 1024)).astype(np.float32)
         )
-        mapped = mapping.run(None, {"z": latent, "psi": psi})[0]
-        raw = synthesis.run(None, {"w": mapped, "noise": noise})[0]
+        raw = generate(mapping, synthesis, latent, psi, noise)
         if raw.shape != (1, 3, 1024, 512) or not np.isfinite(raw).all():
             raise ValueError(f"Invalid image at seed {seed}: {raw.shape}")
         rgb = np.clip(np.rint((raw[0].transpose(1, 2, 0) + 1) * 127.5), 0, 255)
