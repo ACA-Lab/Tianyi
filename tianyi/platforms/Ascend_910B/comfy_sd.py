@@ -20,12 +20,26 @@ def render(graph, requests):
     model, clip, vae = nodes.CheckpointLoaderSimple().load_checkpoint(
         **graph["1"]["inputs"]
     )
+    sample_images(
+        requests,
+        model,
+        clip,
+        vae,
+        negative_prompt=graph["3"]["inputs"]["text"],
+        latent=graph["4"]["inputs"],
+        sampler=graph["5"]["inputs"],
+    )
+
+
+def sample_images(requests, model, clip, vae, *, negative_prompt, latent, sampler):
+    import nodes
+
     encoder = nodes.CLIPTextEncode()
-    negative = encoder.encode(clip, graph["3"]["inputs"]["text"])[0]
-    latent = nodes.EmptyLatentImage().generate(**graph["4"]["inputs"])[0]
+    negative = encoder.encode(clip, negative_prompt)[0]
+    latent = nodes.EmptyLatentImage().generate(**latent)[0]
     options = {
         key: value
-        for key, value in graph["5"]["inputs"].items()
+        for key, value in sampler.items()
         if key not in {"model", "positive", "negative", "latent_image", "seed"}
     }
     for request in requests:
