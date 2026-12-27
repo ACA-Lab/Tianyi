@@ -1,7 +1,8 @@
-"""Run Wan GGUF workflows on Ascend."""
+"""Run Wan workflows on Ascend."""
 
 import json
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -76,23 +77,8 @@ def load_transformer(inputs):
         return nodes.UnetLoaderGGUF().load_unet(**inputs)
 
 
-@torch.inference_mode()
-def generate(
-    name,
-    requests,
-    condition=None,
-    save=None,
-    *,
-    prompt,
-    negative,
-    shift,
-    sampler,
-    output,
-    npu_solver=False,
-):
-    root = Path(__file__).resolve().parents[2] / "models" / name
-    config = json.loads((root / "config.json").read_text())
-    graph = json.loads((root / "workflow.json").read_text())
+@contextmanager
+def wan_workspace(config, sampler, *, npu_solver=False):
     use_fp32()
     with patch.object(sys, "argv", [sys.argv[0], *config["server_args"]]):
         import comfy.options
@@ -103,22 +89,8 @@ def generate(
     import comfy.model_management as mm
     import folder_paths
     from comfy.extra_samplers import uni_pc
-    from comfy_api.latest import _ui as ui
-    from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
-    from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
-    def lookup(kind):
-        if kind == "EmptyHunyuanLatentVideo":
-            return nodes_hunyuan.EmptyHunyuanLatentVideo
-        if kind == "CreateVideo":
-            return nodes_video.CreateVideo
-        return (
-            getattr(nodes_wan, kind)
-            if hasattr(nodes_wan, kind)
-            else getattr(nodes, kind)
-        )
-
-    if graph[sampler]["inputs"]["sampler_name"] == "lcm":
+    if sampler == "lcm":
         from comfy.k_diffusion import sampling
 
         solver = patch.object(sampling, "default_noise_sampler", sampler_noise)
@@ -138,6 +110,44 @@ def generate(
             folder_paths.add_model_folder_path(
                 folder.name, str(folder), is_default=True
             )
+        yield work, nodes
+
+
+@torch.inference_mode()
+def generate(
+    name,
+    requests,
+    condition=None,
+    save=None,
+    *,
+    prompt,
+    negative,
+    shift,
+    sampler,
+    output,
+    npu_solver=False,
+):
+    root = Path(__file__).resolve().parents[2] / "models" / name
+    config = json.loads((root / "config.json").read_text())
+    graph = json.loads((root / "workflow.json").read_text())
+    with wan_workspace(
+        config, graph[sampler]["inputs"]["sampler_name"], npu_solver=npu_solver
+    ) as (work, nodes):
+        from comfy_api.latest import _ui as ui
+        from comfy_extras import nodes_hunyuan, nodes_video, nodes_wan
+        from comfy_extras.nodes_model_advanced import ModelSamplingSD3
+
+        def lookup(kind):
+            if kind == "EmptyHunyuanLatentVideo":
+                return nodes_hunyuan.EmptyHunyuanLatentVideo
+            if kind == "CreateVideo":
+                return nodes_video.CreateVideo
+            return (
+                getattr(nodes_wan, kind)
+                if hasattr(nodes_wan, kind)
+                else getattr(nodes, kind)
+            )
+
         clip = load_text_encoder(graph["2"])
         model = load_transformer(graph["1"]["inputs"])
         if graph["3"]["class_type"] == "WanPrefixedVAELoader":
