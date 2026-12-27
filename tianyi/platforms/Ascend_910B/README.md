@@ -495,6 +495,7 @@
 ## Qwen Image Edit
 
 - [Monochrome Charachange](qwen_monochrome_charachange/)
+- [Qwen Green Screen Inpainting](qwen_green_screen_inpainting/)
 - [Anything2Real Alpha](qwen_edit_anything_to_real/)
 - [InstantX Qwen ControlNet Inpainting](instantx_qwen_controlnet_inpaint/)
 - [InstantX Qwen ControlNet Union](instantx_qwen_controlnet_union/)

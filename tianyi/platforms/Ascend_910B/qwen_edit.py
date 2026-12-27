@@ -15,7 +15,10 @@ from diffusers import (
 )
 from diffusers.models.normalization import RMSNorm
 from diffusers.models.transformers import transformer_qwenimage as qwen
-from diffusers.pipelines.qwenimage import pipeline_qwenimage_edit_plus
+from diffusers.pipelines.qwenimage import (
+    pipeline_qwenimage_edit,
+    pipeline_qwenimage_edit_plus,
+)
 
 from tianyi.models.image_to_image import read_requests, run_cli
 from tianyi.models.qwen_edit_lora import (
@@ -31,15 +34,16 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
 @contextmanager
-def edit_noise():
-    """Draw Edit Plus latents with the PyTorch 2.6 CPU generator."""
+def edit_noise(*, original=False):
+    """Draw Qwen Edit latents with the PyTorch 2.6 CPU generator."""
 
     def draw(shape, generator, device, dtype):
         return cpu_noise(worker, generator, shape, dtype).to(device)
 
+    pipeline = pipeline_qwenimage_edit if original else pipeline_qwenimage_edit_plus
     with (
         start_generator() as worker,
-        patch.object(pipeline_qwenimage_edit_plus, "randn_tensor", draw),
+        patch.object(pipeline, "randn_tensor", draw),
     ):
         yield
 
