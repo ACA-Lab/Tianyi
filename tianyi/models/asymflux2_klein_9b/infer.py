@@ -12,7 +12,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
@@ -26,7 +26,7 @@ def load_pipeline(config):
         local_files_only=True,
     )
     pipe.load_lakonlab_adapter(adapter, target_module_name="transformer")
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

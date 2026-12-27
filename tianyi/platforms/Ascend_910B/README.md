@@ -324,6 +324,7 @@
 
 ## FLUX.2
 
+- [AsymFLUX.2 Klein 9B](asymflux2_klein_9b/)
 - [Klein 9B Face Swap](klein_9b_synvis_face_swap/)
 - [FLUX.2 Klein 9B virtual try-off](klein_virtual_tryoff/)
 - [FLUX.2 Klein 9B virtual try-on](klein_virtual_tryon/)

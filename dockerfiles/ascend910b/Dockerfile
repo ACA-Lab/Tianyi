@@ -1254,3 +1254,14 @@ RUN root=/opt/tianyi/bindweave/WanVideoWrapper && mkdir -p "$root" \
     && ln -s /opt/wan/timm /opt/wan/imageio /opt/wan/cv2 /opt/pixart/ftfy /opt/pixart/wcwidth /opt/tianyi/bindweave/ \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/bindweave blake3==1.0.8 pyloudnorm==0.1.1 \
     && rm /tmp/bindweave.tgz /tmp/bindweave-reference-latents.patch /tmp/bindweave.patch
+
+RUN root=/opt/tianyi/lakonlab && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Lakonik/LakonLab/tar.gz/refs/tags/v0.2.2', '/tmp/lakonlab.tgz')" \
+    && echo 'cea8807ff0a91e13338cfa8e53e2ecd9a68d8348a9e655ad3a0deb97b51f38c2  /tmp/lakonlab.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lakonlab.tgz -C "$root" --strip-components=1 --wildcards '*/lakonlab' '*/LICENSE' \
+    && sed -i '/^from [.]optimizer import/d' "$root/lakonlab/runner/__init__.py" \
+    && ln -s /opt/tianyi/sana/mmcv "$root/mmcv" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        boto3==1.38.46 botocore==1.38.46 jmespath==1.0.1 s3transfer==0.13.0 python-dateutil==2.9.0.post0 six==1.17.0 \
+        addict==2.4.0 lpips==0.1.4 platformdirs==4.11.11 tomli==2.4.1 yapf==0.43.0 \
+    && rm /tmp/lakonlab.tgz
