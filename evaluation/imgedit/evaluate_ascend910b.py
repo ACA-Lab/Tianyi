@@ -134,6 +134,7 @@ JUDGE_PATHS = {
         "versatile_diffusion_dual_guided",
     )
 }
+JUDGE_PATHS["klein_real_characters"] = "/opt/comfy-qwen:/opt/sd15"
 JUDGE_PATHS["klein_refcontrol_canny"] = "/opt/comfy-qwen:/opt/sd15"
 
 if __name__ == "__main__":

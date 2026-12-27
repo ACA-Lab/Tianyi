@@ -432,6 +432,7 @@
 - [FLUX.2 Klein 4B](flux2_klein_4b_edit/)
 - [FLUX.2 Klein Illustration Style Transfer](klein_illustration_style_transfer/)
 - [Klein Manga Colorization](klein_manga_colorization/)
+- [FLUX.2 Klein Anything to Real Characters](klein_real_characters/)
 - [Klein RefControl Canny](klein_refcontrol_canny/)
 - [Ref2Font V3](ref2font_v3/)
 - [FLUX.2 Klein 9B](flux2_klein_9b_edit/)
