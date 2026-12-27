@@ -251,6 +251,7 @@
 - [Robo Diffusion](robo_diffusion/)
 - [AniFlatMix v2](aniflatmix_v2/)
 - [Stable Diffusion Pokémon](sd_pokemon/)
+- [Stable Diffusion Logo Fine-Tune](logo_finetune/)
 
 ## SDXS
 
