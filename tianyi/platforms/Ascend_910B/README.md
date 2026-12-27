@@ -530,6 +530,7 @@
 
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
 - [MAR-Base](mar_base/)
+- [RiT-XL/16](rit_xl/)
 
 ## R3GAN
 

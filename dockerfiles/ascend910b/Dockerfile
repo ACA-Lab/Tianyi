@@ -1460,3 +1460,14 @@ RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
         rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
     && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
     && rm /tmp/live.tgz /tmp/liveportrait.patch
+
+COPY model-sources.env ascend910b/rit.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/rit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lezhang7/RiT/tar.gz/$RIT_REVISION" -o /tmp/rit.tgz \
+    && echo 'd938204568739290cfc457096e5be5860dea0448fca5c6af38955e0b8b26c895  /tmp/rit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/rit.tgz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+        '*/denoiser.py' '*/model.py' '*/rae.py' '*/rae_decoder.py' '*/util/model_util.py' '*/util/mae_utils.py' \
+        '*/util/__init__.py' '*/decoder_config/dinov2_small' '*/stats/RAE_DINOv2_small' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/rit.patch \
+    && ln -s /opt/wan/timm /opt/wan/cv2 "$root/" \
+    && rm /tmp/rit.tgz /tmp/model-sources.env /tmp/rit.patch

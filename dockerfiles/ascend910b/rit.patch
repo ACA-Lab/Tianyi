@@ -1,0 +1,44 @@
+--- a/denoiser.py
++++ b/denoiser.py
+@@ -21,4 +21,6 @@
+
+ from model import RiT_models
++
++from tianyi.platforms.Ascend_910B.noise import normal_block
+
+
+@@ -232,5 +234,7 @@
+         device = labels.device
+         bsz = labels.size(0)
+-        z = self.noise_scale * torch.randn(bsz, self.latent_channels, self.img_size, self.img_size, device=device)
++        shape = (bsz, self.latent_channels, self.img_size, self.img_size)
++        noise = normal_block(torch.initial_seed(), shape, 0)
++        z = self.noise_scale * torch.from_numpy(noise).to(device)
+         if self.use_cls:
+             if self.coupled_noise:
+@@ -242,7 +246,7 @@
+
+         timesteps = build_sample_timesteps(
+-            self.steps, self.sample_schedule, device=device,
++            self.steps, self.sample_schedule, device="cpu",
+             time_dist_shift=self.time_dist_shift,
+-        ).view(-1, *([1] * z.ndim)).expand(-1, bsz, -1, -1, -1)
++        ).to(device).view(-1, *([1] * z.ndim)).expand(-1, bsz, -1, -1, -1)
+
+         if self.method == 'euler':
+--- a/util/model_util.py
++++ b/util/model_util.py
+@@ -126,9 +126,9 @@
+             sin_pad = torch.zeros(num_cls_token, D, dtype=sin_img.dtype, device=sin_img.device)
+
+-            self.freqs_cos = torch.cat([cos_pad, cos_img], dim=0).cuda()  # [N_cls+N_img, D]
+-            self.freqs_sin = torch.cat([sin_pad, sin_img], dim=0).cuda()
++            self.register_buffer("freqs_cos", torch.cat([cos_pad, cos_img], dim=0), persistent=False)
++            self.register_buffer("freqs_sin", torch.cat([sin_pad, sin_img], dim=0), persistent=False)
+         else:
+-            self.freqs_cos = freqs.cos().view(-1, freqs.shape[-1]).cuda()
+-            self.freqs_sin = freqs.sin().view(-1, freqs.shape[-1]).cuda()
++            self.register_buffer("freqs_cos", freqs.cos().view(-1, freqs.shape[-1]), persistent=False)
++            self.register_buffer("freqs_sin", freqs.sin().view(-1, freqs.shape[-1]), persistent=False)
+
+     def forward(self, t): return  t * self.freqs_cos + rotate_half(t) * self.freqs_sin
