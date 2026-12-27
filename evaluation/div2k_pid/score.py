@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -57,12 +58,13 @@ def score_images(generated, inputs, output):
     print(json.dumps(metrics))
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["pid_flux_2k"])
     parser.add_argument("--output-dir", required=True, type=Path)
-    output = parser.parse_args().output_dir
-    from tianyi.models.pid_flux_2k.infer import upscale_manifest
+    args = parser.parse_args()
+    output = args.output_dir
+    infer = import_module(f"{model_package}.{args.model}.infer")
 
     source_dir = output / "inputs"
     source_dir.mkdir(parents=True, exist_ok=True)
@@ -85,7 +87,7 @@ def main():
                 )
                 + "\n"
             )
-    generated = upscale_manifest(manifest, output / "generated")
+    generated = infer.upscale_manifest(manifest, output / "generated")
     score_images(generated, inputs, output)
 
 

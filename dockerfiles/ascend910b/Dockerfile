@@ -2139,3 +2139,14 @@ RUN root=/opt/tianyi/freesplatter && mkdir -p "$root" \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/freesplatter.patch \
     && ln -s /opt/sd15/cv2 /opt/wan/imageio "$root/" \
     && rm /tmp/fs.tgz /tmp/freesplatter-pose-imports.patch /tmp/freesplatter.patch
+
+# PiD only needs the 4x network and FLUX encoder from the training package.
+COPY model-sources.env ascend910b/pid.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/pid && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nv-tlabs/PiD/tar.gz/$PID_REVISION" -o /tmp/pid.tgz \
+    && echo '826c14e769074f7a970cbdbf87f44282f593a3ba01eed7435d6c367a3aed88bc  /tmp/pid.tgz' | sha256sum -c - \
+    && tar xzf /tmp/pid.tgz -C "$root" --strip-components=1 --wildcards '*/pid' '*/LICENSE' \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/pid.patch \
+    && sed -i '/^from pid\./d; /^def _flux_vae(/,$d' "$root/pid/_src/tokenizers/flux_vae.py" \
+    && sed -i '/^from hydra/d; /^from pid\./d; s/L(PidNet)(/dict(/; /^PID_SR4X_V1PT5 =/,$d' "$root/pid/_src/configs/common/defaults/net.py" \
+    && rm /tmp/model-sources.env /tmp/pid.tgz /tmp/pid.patch

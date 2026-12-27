@@ -1,0 +1,41 @@
+--- a/pid/_src/networks/pid_net.py
++++ b/pid/_src/networks/pid_net.py
+@@ -21 +21 @@
+-from pid._ext.imaginaire.utils import log
++import logging as log
+@@ -388 +388,2 @@
+-        x_patches = torch.nn.functional.unfold(x, kernel_size=self.patch_size, stride=self.patch_size).transpose(1, 2)
++        p = self.patch_size
++        x_patches = x.reshape(B, -1, Hs, p, Ws, p).permute(0, 2, 4, 1, 3, 5).reshape(B, L, -1)
+@@ -550 +551 @@
+-        output = torch.nn.functional.fold(x_pixels, (H, W), kernel_size=self.patch_size, stride=self.patch_size)
++        output = x_pixels.reshape(B, C_out, p, p, Hs, Ws).permute(0, 1, 4, 2, 5, 3).reshape(B, C_out, H, W)
+--- a/pid/_src/networks/pixeldit_official.py
++++ b/pid/_src/networks/pixeldit_official.py
+@@ -23 +23 @@
+-from torch.nn.functional import scaled_dot_product_attention
++from tianyi.platforms.Ascend_910B.pid_flux_2k.attention import scaled_dot_product_attention
+@@ -391 +391 @@
+-        pos = get_2d_sincos_pos_embed(self.hidden_size_output, patch_size, device=device).to(dtype=dtype)  # [P2, D]
++        pos = get_2d_sincos_pos_embed(self.hidden_size_output, patch_size, device="cpu").to(device=device, dtype=dtype)  # [P2, D]
+@@ -392,0 +393 @@
++            self._pos_cache.clear()
+@@ -402 +403 @@
+-        pos = get_2d_sincos_pos_embed(self.hidden_size_output, height, width=width, device=device).to(dtype=dtype)
++        pos = get_2d_sincos_pos_embed(self.hidden_size_output, height, width=width, device="cpu").to(device=device, dtype=dtype)
+@@ -403,0 +405 @@
++            self._pos_cache.clear()
+@@ -499,0 +502 @@
++            self._pos_cache.clear()
+@@ -650 +653 @@
+-        out_joint = F.scaled_dot_product_attention(q_joint, k_joint, v_joint, dropout_p=0.0, attn_mask=attn_mask)
++        out_joint = scaled_dot_product_attention(q_joint, k_joint, v_joint, dropout_p=0.0, attn_mask=attn_mask)
+@@ -1022,0 +1026 @@
++            self._pos_cache.clear()
+@@ -1098,0 +1103 @@
++            self._pos_cache.clear()
+--- a/pid/_src/utils/context_parallel.py
++++ b/pid/_src/utils/context_parallel.py
+@@ -24 +24 @@
+-from pid._ext.imaginaire.utils import distributed
++from torch import distributed
