@@ -555,6 +555,10 @@
 - [TwinFlow Qwen-Image](twinflow_qwen_image/)
 - [City96 Qwen-Image Q4_K_M](city96_qwen_image_q4_k_m/)
 
+## Ovis Image
+
+- [Ovis-Image-7B](ovis_image_7b/)
+
 ## PixArt
 
 - [PixArt-XL/2 1024 MS](pixart_xl_2_1024_ms/)
