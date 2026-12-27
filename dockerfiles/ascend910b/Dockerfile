@@ -79,7 +79,7 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd15 \
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/normalbae controlnet-aux==0.0.3 \
     && printf '%s\n' '__version__ = "0.0.3"' > /opt/normalbae/controlnet_aux/__init__.py
 
-RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==0.36.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sd1 diffusers==0.36.0 segmoe==0.0.4
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/cpu26 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
 RUN python -m pip install --no-cache-dir lmdb==1.6.2
 COPY --from=philox /tmp/philox.so /opt/philox.so

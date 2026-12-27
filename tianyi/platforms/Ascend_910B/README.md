@@ -109,6 +109,7 @@
 
 - [360 Diffusion LoRA](panorama_360_diffusion_lora/)
 - [Openjourney LoRA](openjourney_lora/)
+- [SegMoE SD 4×2 v0](segmoe_sd_4x2_v0/)
 - [Small Stable Diffusion v0](small_stable_diffusion_v0/)
 - [JujoHotaru Comic 1 Eye LoRA](jujohotaru_comic_eye/)
 - [Pony Diffusion](pony_diffusion/)
