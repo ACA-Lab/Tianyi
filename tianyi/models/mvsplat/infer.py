@@ -12,7 +12,8 @@ SOURCE = Path("/opt/tianyi/mvsplat")
 AUTHOR_INDEX = SOURCE / "assets/evaluation_index_dtu_nctx2.json"
 
 
-def render(dataset, output, index=AUTHOR_INDEX):
+def render(dataset, output, index=None, module="src.main"):
+    index = index or AUTHOR_INDEX
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     output = output.resolve()
@@ -20,7 +21,7 @@ def render(dataset, output, index=AUTHOR_INDEX):
         [
             sys.executable,
             "-m",
-            "src.main",
+            module,
             "+experiment=dtu",
             "mode=test",
             "dataset/view_sampler=evaluation",
@@ -42,13 +43,13 @@ def render(dataset, output, index=AUTHOR_INDEX):
     return output / "dtu/views2"
 
 
-def main():
+def main(renderer=render):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--index", type=Path, default=AUTHOR_INDEX)
     args = parser.parse_args()
-    render(args.dataset, args.output_dir, args.index)
+    renderer(args.dataset, args.output_dir, args.index)
 
 
 if __name__ == "__main__":

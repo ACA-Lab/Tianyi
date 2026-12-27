@@ -2438,3 +2438,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends libarchive-tool
     && ln -s /opt/tianyi/vggsfm/deps/pycolmap* "$root/deps/" \
     && cd /opt/tianyi/geoquery/python \
     && ln -s "$PWD"/rich "$PWD"/markdown_it "$PWD"/mdurl "$PWD"/pygments "$PWD"/remotezip.py "$root/deps/"
+
+ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
+COPY mvsplat-inference.patch ascend910b/mvsplat.patch /tmp/
+RUN root=/opt/tianyi/mvsplat \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/donydchen/mvsplat/tar.gz/$MVSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/mvsplat-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mvsplat.patch \
+    && rm /tmp/mvsplat-inference.patch /tmp/mvsplat.patch \
+    && sed -i '/^class EvaluationIndexGenerator(/,$d; /import LightningModule/d; /from \.\.visualization/d; /import save_image/d' \
+        "$root/src/evaluation/evaluation_index_generator.py" \
+    && : > "$root/src/model/encoder/__init__.py" \
+    && ln -s /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* /opt/tianyi/vggsfm/deps/hydra "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        e3nn==0.5.6 opt_einsum_fx==0.1.4 opt_einsum==3.4.0 dacite==1.8.1

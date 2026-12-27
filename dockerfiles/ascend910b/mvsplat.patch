@@ -1,0 +1,24 @@
+--- a/src/model/encoder/costvolume/depth_predictor_multiview.py
++++ b/src/model/encoder/costvolume/depth_predictor_multiview.py
+@@ -38 +38 @@
+-        points = torch.inverse(intrinsics).bmm(grid.view(b, 3, -1))  # [B, 3, H*W]
++        points = torch.inverse(intrinsics.cpu()).to(intrinsics.device).bmm(grid.view(b, 3, -1))  # [B, 3, H*W]
+@@ -105,2 +105,2 @@
+-        pose = pose_tgt.inverse() @ pose_ref
+-        pose_curr_lists = [torch.cat((pose, pose.inverse()), dim=0),]
++        pose = pose_tgt.cpu().inverse() @ pose_ref.cpu()
++        pose_curr_lists = [torch.cat((pose, pose.inverse()), dim=0).to(pose_ref.device),]
+--- a/src/model/encoder/common/gaussian_adapter.py
++++ b/src/model/encoder/common/gaussian_adapter.py
+@@ -59 +59,5 @@
+-        device = extrinsics.device
++        # Run camera inversion and spherical harmonic rotation together on CPU.
++        extrinsics, intrinsics = extrinsics.cpu(), intrinsics.cpu()
++        coordinates, depths = coordinates.cpu(), depths.cpu()
++        opacities, raw_gaussians = opacities.cpu(), raw_gaussians.cpu()
++        device = extrinsics.device
+--- a/src/model/decoder/cuda_splatting.py
++++ b/src/model/decoder/cuda_splatting.py
+@@ -5 +5 @@
+-from diff_gaussian_rasterization import (
++from tianyi.models.mvsplat.rasterizer import (
