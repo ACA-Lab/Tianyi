@@ -1357,3 +1357,28 @@ RUN root=/opt/tianyi/puffin && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/puffin-understanding.patch \
     && ln -s /opt/tianyi/wam/six.py /opt/tianyi/make-it-animatable/timm /opt/tianyi/make-it-animatable/timm-*.dist-info "$root/" \
     && rm /tmp/puffin-understanding.patch
+
+ARG GEOQUERY_REVISION=8439c4ffdf87783c9dbc29329c72df77ab13e01d
+ARG GEOQUERY_PYCOLMAP_REVISION=cc7ea4b7301720ac29287dbe450952511b32125e
+COPY geoquery-a100.patch ascend910b/geoquery.patch /tmp/
+RUN root=/opt/tianyi/geoquery \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Xiaoc7/GeoQuery/tar.gz/$GEOQUERY_REVISION" -o /tmp/geoquery.tgz \
+    && tar xzf /tmp/geoquery.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/examples_geoquery' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nerfstudio-project/gsplat/tar.gz/v1.5.3" -o /tmp/gsplat.tgz \
+    && echo '8a24428b8ea2ce7c3e10fcf5aa20e20fe503b8329c96db797f4eab703729aac3  /tmp/gsplat.tgz' | sha256sum -c - \
+    && tar xzf /tmp/gsplat.tgz -C "$root" --strip-components=1 --wildcards '*/gsplat/*.py' \
+    && tar xOzf /tmp/gsplat.tgz gsplat-1.5.3/LICENSE >"$root/gsplat/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/rmbrualla/pycolmap/tar.gz/$GEOQUERY_PYCOLMAP_REVISION" -o /tmp/pycolmap.tgz \
+    && tar xzf /tmp/pycolmap.tgz -C "$root" --strip-components=1 --wildcards '*/pycolmap' '*/LICENSE.txt' \
+    && mv "$root/LICENSE.txt" "$root/pycolmap/LICENSE.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/geoquery-a100.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/geoquery.patch \
+    && rm /tmp/geoquery*.patch /tmp/geoquery.tgz /tmp/gsplat.tgz /tmp/pycolmap.tgz \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/python" \
+        torchmetrics==1.4.3 lightning-utilities==0.14.0 tyro==0.8.12 tensorly==0.8.1 \
+        plyfile==1.1.3 typeguard==2.13.3 shtab==1.7.2 docstring-parser==0.16 \
+        rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 remotezip==0.12.3 \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/train" \
+        diffusers==0.25.1 transformers==4.38.0 tokenizers==0.15.2 peft==0.9.0 \
+        huggingface-hub==0.25.1 accelerate==0.28.0

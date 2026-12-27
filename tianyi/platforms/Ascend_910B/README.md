@@ -18,6 +18,10 @@
 
 - [BlenderLLM](blenderllm/)
 
+## Novel view synthesis
+
+- [GeoQuery](geoquery/)
+
 ## Image reconstruction
 
 - [ImageNet VQGAN f16 16384](vqgan_imagenet_f16_16384/)

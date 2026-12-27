@@ -23,6 +23,7 @@ from tianyi.models.geoquery.infer import render
 
 DATASET = "https://storage.googleapis.com/gresearch/refraw360/360_v2.zip"
 MANIFEST = Path(__file__).with_name("kitchen.json")
+GEOMETRY_PYTHON = "/opt/geoquery-geometry/bin/python"
 
 
 def extract_scene(scene):
@@ -41,7 +42,7 @@ def extract_scene(scene):
     return [names[index] for index in split["train_ids"]]
 
 
-def prepare_scene(work):
+def prepare_scene(work, device="cuda", geometry_python=GEOMETRY_PYTHON):
     scene = work / "kitchen"
     images = extract_scene(scene)
     depth_weights = snapshot_download(
@@ -49,7 +50,7 @@ def prepare_scene(work):
         revision="4010e39f3634a45bc60553321fb49fb760bd594e",
         allow_patterns=["config.json", "model.safetensors"],
     )
-    model = DepthAnything3.from_pretrained(depth_weights).to(device="cuda").eval()
+    model = DepthAnything3.from_pretrained(depth_weights).to(device=device).eval()
     prediction = model.inference(
         [str(image) for image in images],
         process_res=504,
@@ -61,7 +62,7 @@ def prepare_scene(work):
     np.save(canonical_depth, np.asarray(prediction.depth, dtype=np.float32))
     subprocess.run(
         [
-            "/opt/geoquery-geometry/bin/python",
+            geometry_python,
             str(Path(__file__).with_name("_geometry.py")),
             str(scene),
             str(canonical_depth),
@@ -120,13 +121,13 @@ def score(output):
     print(json.dumps(summary, indent=2))
 
 
-def main():
+def main(*, device="cuda", geometry_python=GEOMETRY_PYTHON):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("/outputs/geoquery"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="kitchen-", dir=args.output.resolve()) as directory:
-        scene, depths = prepare_scene(Path(directory))
+        scene, depths = prepare_scene(Path(directory), device, geometry_python)
         render(scene, depths, args.output.resolve())
     score(args.output)
 

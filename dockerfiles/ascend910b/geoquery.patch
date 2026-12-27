@@ -1,0 +1,375 @@
+--- a/src/model.py
++++ b/src/model.py
+@@ -17,4 +17,4 @@
+     noise_scheduler_1step = DDPMScheduler.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="scheduler")
+-    noise_scheduler_1step.set_timesteps(1, device="cuda")
+-    noise_scheduler_1step.alphas_cumprod = noise_scheduler_1step.alphas_cumprod.cuda()
++    noise_scheduler_1step.set_timesteps(1, device="npu")
++    noise_scheduler_1step.alphas_cumprod = noise_scheduler_1step.alphas_cumprod.to("npu")
+     return noise_scheduler_1step
+@@ -82,3 +82,3 @@
+         self.tokenizer = AutoTokenizer.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="tokenizer")
+-        self.text_encoder = CLIPTextModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="text_encoder").cuda()
++        self.text_encoder = CLIPTextModel.from_pretrained(os.environ["GEOQUERY_SD_TURBO"], subfolder="text_encoder").to("npu")
+         self.sched = make_1step_sched()
+@@ -91,6 +91,6 @@
+
+-        vae.decoder.skip_conv_1 = torch.nn.Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_2 = torch.nn.Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_3 = torch.nn.Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
+-        vae.decoder.skip_conv_4 = torch.nn.Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False).cuda()
++        vae.decoder.skip_conv_1 = torch.nn.Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("npu")
++        vae.decoder.skip_conv_2 = torch.nn.Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("npu")
++        vae.decoder.skip_conv_3 = torch.nn.Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False).to("npu")
++        vae.decoder.skip_conv_4 = torch.nn.Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False).to("npu")
+         vae.decoder.ignore_skip = False
+@@ -121,3 +121,3 @@
+             if "state_dict_geo_modules" in sd:
+-                unet.to("cuda")
++                unet.to("npu")
+                 self.geo_modules = init_geoquery_modules(unet, neighborhood_size=neighborhood_size, low_res_only=low_res_only)
+@@ -126,3 +126,3 @@
+             else:
+-                unet.to("cuda")
++                unet.to("npu")
+                 self.geo_modules = init_geoquery_modules(unet, neighborhood_size=neighborhood_size, low_res_only=low_res_only)
+@@ -157,3 +157,3 @@
+
+-            unet.to("cuda")
++            unet.to("npu")
+             self.geo_modules = init_geoquery_modules(unet, neighborhood_size=neighborhood_size, low_res_only=low_res_only)
+@@ -161,4 +161,4 @@
+
+-        vae.to("cuda")
+-        self.geo_modules.cuda()
++        vae.to("npu")
++        self.geo_modules.to("npu")
+
+@@ -166,3 +166,3 @@
+         self.vae.decoder.gamma = 1
+-        self.timesteps = torch.tensor([timestep], device="cuda").long()
++        self.timesteps = torch.tensor([timestep], device="npu").long()
+         self.text_encoder.requires_grad_(False)
+@@ -246,3 +246,3 @@
+             caption_tokens = self.tokenizer(prompt, max_length=self.tokenizer.model_max_length,
+-                                            padding="max_length", truncation=True, return_tensors="pt").input_ids.cuda()
++                                            padding="max_length", truncation=True, return_tensors="pt").input_ids.to("npu")
+             caption_enc = self.text_encoder(caption_tokens)[0]
+@@ -290,3 +290,3 @@
+
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="npu", enabled=False):
+
+@@ -390,4 +390,4 @@
+
+-        target_tensor = T(target_image).cuda()
+-        reference_tensor = T(reference_image).cuda()
++        target_tensor = T(target_image).to("npu")
++        reference_tensor = T(reference_image).to("npu")
+
+@@ -395,3 +395,3 @@
+
+-        reference_depth_tensor = torch.from_numpy(reference_depth).float().cuda()
++        reference_depth_tensor = torch.from_numpy(reference_depth).float().to("npu")
+         reference_depth_tensor = reference_depth_tensor.unsqueeze(0).unsqueeze(0)
+@@ -412,3 +412,3 @@
+
+-        K_tensor = torch.from_numpy(K).float().cuda()
++        K_tensor = torch.from_numpy(K).float().to("npu")
+         scale_x = new_width / input_width
+@@ -420,4 +420,4 @@
+
+-        reference_pose_tensor = torch.from_numpy(reference_pose).float().cuda().unsqueeze(0)
+-        target_pose_tensor = torch.from_numpy(target_pose).float().cuda().unsqueeze(0)
++        reference_pose_tensor = torch.from_numpy(reference_pose).float().to("npu").unsqueeze(0)
++        target_pose_tensor = torch.from_numpy(target_pose).float().to("npu").unsqueeze(0)
+
+@@ -431,3 +431,3 @@
+
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+         tic = time.time()
+@@ -436,3 +436,3 @@
+
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+         elapsed = time.time()-tic
+--- a/src/geometry_utils.py
++++ b/src/geometry_utils.py
+@@ -3,5 +3,5 @@
+
+ from colmap_loader import qvec2rotmat
+-from softsplat import softsplat
++from tianyi.platforms.Ascend_910B.geoquery.softsplat import softsplat
+
+
+@@ -76,5 +76,5 @@
+     pix_coords = torch.stack([x, y, ones], dim=0).unsqueeze(0).repeat(B, 1, 1, 1)
+
+-    K_inv = torch.inverse(K)
++    K_inv = torch.inverse(K.cpu()).to(K.device)
+     cam_coords = K_inv @ pix_coords.view(B, 3, -1)
+     cam_coords = cam_coords.view(B, 3, H, W)
+@@ -92,5 +92,5 @@
+
+     world_coords = ref_pose @ homo_points
+-    target_cam = torch.inverse(target_pose) @ world_coords
++    target_cam = torch.inverse(target_pose.cpu()).to(target_pose.device) @ world_coords
+     target_cam = target_cam[:, :3]
+
+@@ -101,5 +101,5 @@
+     projected[invalid.expand(-1, 2, -1)] = -1000000.0
+
+-    y, x = torch.meshgrid(torch.arange(H), torch.arange(W), indexing='ij')
++    y, x = torch.meshgrid(torch.arange(H, device=device), torch.arange(W, device=device), indexing='ij')
+     x = x.to(device).float().view(1, -1).expand(B, -1)
+     y = y.to(device).float().view(1, -1).expand(B, -1)
+--- a/src/geometry_guided_attention.py
++++ b/src/geometry_guided_attention.py
+@@ -78,5 +78,5 @@
+         B, C, _, _ = reference_feature_map.shape
+
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="npu", enabled=False):
+             grid = correspondence.clone().float()
+             grid[:, 0] = 2.0 * grid[:, 0] / (W - 1) - 1.0
+@@ -115,5 +115,5 @@
+         reference_values_2d = rearrange(reference_values, 'b (h w) c -> b c h w', h=H, w=W)
+
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type="npu", enabled=False):
+             offsets = torch.stack(torch.meshgrid(
+                 torch.arange(-k, k+1, device=device, dtype=torch.float32),
+--- a/examples_geoquery/gsplat/train_geoquery_gsplat.py
++++ b/examples_geoquery/gsplat/train_geoquery_gsplat.py
+@@ -10,5 +10,4 @@
+
+ import imageio
+-import nerfview
+ import numpy as np
+ import torch
+@@ -16,5 +15,4 @@
+ import tqdm
+ import tyro
+-import viser
+ import yaml
+ import random
+@@ -29,7 +27,8 @@
+ from torch import Tensor
+ from torch.nn.parallel import DistributedDataParallel as DDP
+-from torch.utils.tensorboard import SummaryWriter
++
+ from torchmetrics.image import PeakSignalNoiseRatio, StructuralSimilarityIndexMeasure
+-from fused_ssim import fused_ssim
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.geoquery.raster import fused_ssim, rasterization
+ from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
+ from typing_extensions import Literal, assert_never
+@@ -42,6 +41,4 @@
+ )
+ from gsplat.compression import PngCompression
+-from gsplat.distributed import cli
+-from gsplat.rendering import rasterization
+ from gsplat.strategy import DefaultStrategy, MCMCStrategy
+ from gsplat.optimizers import SelectiveAdam
+@@ -227,5 +224,5 @@
+     batch_size: int = 1,
+     feature_dim: Optional[int] = None,
+-    device: str = "cuda",
++    device: str = "npu",
+     world_rank: int = 0,
+     world_size: int = 1,
+@@ -312,5 +309,5 @@
+         self.local_rank = local_rank
+         self.world_size = world_size
+-        self.device = f"cuda:{local_rank}"
++        self.device = f"npu:{local_rank}"
+
+         # Where to dump results.
+@@ -324,7 +321,4 @@
+         self.render_dir = f"{cfg.result_dir}/renders"
+         os.makedirs(self.render_dir, exist_ok=True)
+-
+-        # Tensorboard
+-        self.writer = SummaryWriter(log_dir=f"{cfg.result_dir}/tb")
+
+         # Load data: Training data should contain initial points and colors.
+@@ -345,6 +339,8 @@
+         )
+         self.valset = Dataset(self.parser, split="test")
+-        self.scene_scale = self.parser.scene_scale * 1.1 * cfg.global_scale
+-        print("Scene scale:", self.scene_scale)
++        with open(os.path.join(cfg.data_dir, "train_test_split_9.json")) as stream:
++            split = json.load(stream)
++        if list(self.trainset.indices) != split["train_ids"] or list(self.valset.indices) != split["test_ids"]:
++            raise ValueError("GeoQuery train/test split does not match the scene")
+
+         # Model
+@@ -464,13 +460,7 @@
+             raise ValueError(f"Unknown LPIPS network: {cfg.lpips_net}")
+
+-        # Viewer
+-        if not self.cfg.disable_viewer:
+-            self.server = viser.ViserServer(port=cfg.port, verbose=False)
+-            self.viewer = nerfview.Viewer(
+-                server=self.server,
+-                render_fn=self._viewer_render_fn,
+-                mode="training",
+-            )
+-
++        if not cfg.disable_viewer:
++            raise ValueError("GeoQuery runs with --disable-viewer on Ascend")
++
+         # Fixer trajectory
+         self.interpolator = CameraPoseInterpolator(rotation_weight=1.0, translation_weight=1.0)
+@@ -490,5 +480,5 @@
+         )
+         self.geoquery.set_eval()
+-        self.geoquery.to("cuda")
++        self.geoquery.to("npu")
+
+         self.forward_times = []
+@@ -532,5 +522,5 @@
+             opacities=opacities,
+             colors=colors,
+-            viewmats=torch.linalg.inv(camtoworlds),  # [C, 4, 4]
++            viewmats=torch.linalg.inv(camtoworlds.cpu()).to(camtoworlds.device),  # [C, 4, 4]
+             Ks=Ks,  # [C, 3, 3]
+             width=width,
+@@ -600,7 +590,7 @@
+             batch_size=cfg.batch_size,
+             shuffle=True,
+-            num_workers=4,
++            num_workers=2,
+             persistent_workers=True,
+-            pin_memory=True,
++            pin_memory=False,
+         )
+         trainloader_iter = iter(trainloader)
+@@ -609,5 +599,5 @@
+         global_tic = time.time()
+         pbar = tqdm.tqdm(range(init_step, max_steps))
+-        torch.cuda.reset_peak_memory_stats()
++        torch.npu.reset_peak_memory_stats()
+
+         for step in pbar:
+@@ -757,24 +747,7 @@
+             pbar.set_description(desc)
+
+-            if world_rank == 0 and cfg.tb_every > 0 and step % cfg.tb_every == 0:
+-                mem = torch.cuda.max_memory_allocated() / 1024**3
+-                self.writer.add_scalar("train/loss", loss.item(), step)
+-                self.writer.add_scalar("train/l1loss", l1loss.item(), step)
+-                self.writer.add_scalar("train/ssimloss", ssimloss.item(), step)
+-                self.writer.add_scalar("train/num_GS", len(self.splats["means"]), step)
+-                self.writer.add_scalar("train/mem", mem, step)
+-                if cfg.depth_loss:
+-                    self.writer.add_scalar("train/depthloss", depthloss.item(), step)
+-                if cfg.use_bilateral_grid:
+-                    self.writer.add_scalar("train/tvloss", tvloss.item(), step)
+-                if cfg.tb_save_image:
+-                    canvas = torch.cat([pixels, colors], dim=2).detach().cpu().numpy()
+-                    canvas = canvas.reshape(-1, *canvas.shape[2:])
+-                    self.writer.add_image("train/render", canvas, step)
+-                self.writer.flush()
+-
+             # save checkpoint before updating the model
+             if step in [i - 1 for i in cfg.save_steps] or step == max_steps - 1:
+-                mem = torch.cuda.max_memory_allocated() / 1024**3
++                mem = torch.npu.max_memory_allocated() / 1024**3
+                 stats = {
+                     "mem": mem,
+@@ -895,5 +868,5 @@
+         if world_rank == 0:
+             total_train_time = time.time() - global_tic
+-            peak_gpu_gb = torch.cuda.max_memory_allocated() / 1024**3
++            peak_gpu_gb = torch.npu.max_memory_allocated() / 1024**3
+             benchmark_path = f"{cfg.result_dir}/benchmark_results.txt"
+             with open(benchmark_path, "w") as f:
+@@ -952,6 +925,5 @@
+
+             if ref_depth is None:
+-                print(f"Warning: No reference depth for view {ref_image_id}, using original")
+-                output_image = novel_image
++                raise RuntimeError("missing geometry")
+             else:
+                 ref_pose = ref_data["camtoworld"].numpy()  # [4, 4]
+@@ -993,7 +965,7 @@
+             batch_size=self.cfg.batch_size,
+             shuffle=True,
+-            num_workers=4,
++            num_workers=2,
+             persistent_workers=True,
+-            pin_memory=True,
++            pin_memory=False,
+         )
+         self.novelloaders.append(dataloader)
+@@ -1023,5 +995,5 @@
+             height, width = pixels.shape[1:3]
+
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+             tic = time.time()
+             colors, alphas, _ = self.rasterize_splats(
+@@ -1036,5 +1008,5 @@
+             )  # [1, H, W, 3]
+             # print(f"colors: {colors.shape}, alphas: {alphas.shape}")
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+             ellipse_time += time.time() - tic
+
+@@ -1090,8 +1062,5 @@
+             with open(f"{self.stats_dir}/{stage}_step{step:04d}.json", "w") as f:
+                 json.dump(stats, f)
+-            # save stats to tensorboard
+-            for k, v in stats.items():
+-                self.writer.add_scalar(f"{stage}/{k}", v, step)
+-            self.writer.flush()
++
+
+     @torch.no_grad()
+@@ -1193,5 +1162,5 @@
+     @torch.no_grad()
+     def _viewer_render_fn(
+-        self, camera_state: nerfview.CameraState, img_wh: Tuple[int, int]
++        self, camera_state: object, img_wh: Tuple[int, int]
+     ):
+         """Callable function for the viewer."""
+@@ -1287,3 +1256,4 @@
+             )
+
+-    cli(main, cfg, verbose=True)
++    use_fp32()
++    main(0, 0, 1, cfg)
+--- a/gsplat/strategy/default.py
++++ b/gsplat/strategy/default.py
+@@ -191,5 +191,5 @@
+             if self.refine_scale2d_stop_iter > 0:
+                 state["radii"].zero_()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+         if step % self.reset_every == 0 & step > 0:
+@@ -241,5 +241,5 @@
+             # grads is [nnz, 2]
+             gs_ids = info["gaussian_ids"]  # [nnz]
+-            radii = info["radii"].max(dim=-1).values  # [nnz]
++            radii = info["radii"].long().max(dim=-1).values  # [nnz]
+         else:
+             # grads is [C, N, 2]
+@@ -247,5 +247,5 @@
+             gs_ids = torch.where(sel)[1]  # [nnz]
+             grads = grads[sel]  # [nnz, 2]
+-            radii = info["radii"][sel].max(dim=-1).values  # [nnz]
++            radii = info["radii"][sel].long().max(dim=-1).values  # [nnz]
+         state["grad2d"].index_add_(0, gs_ids, grads.norm(dim=-1))
+         state["count"].index_add_(
+--- a/pycolmap/scene_manager.py
++++ b/pycolmap/scene_manager.py
+@@ -20,5 +20,5 @@
+
+ class SceneManager:
+-    INVALID_POINT3D = np.uint64(-1)
++    INVALID_POINT3D = np.uint64(np.iinfo(np.uint64).max)
+
+     def __init__(self, colmap_results_folder, image_path=None):
