@@ -18,11 +18,12 @@ python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model kolors_faceid
 ```
 
 StoryMaker uses the same 100 COCO captions and the author's reference face
-and mask on A100 and C500. The CPU evaluator uses InsightFace buffalo_l.
-[C500 inference](../../tianyi/platforms/MUXI_C500/storymaker/README.md)
+and mask on A100, C500 and Ascend 910B. The CPU evaluator uses InsightFace buffalo_l.
+[C500 inference](../../tianyi/platforms/MUXI_C500/storymaker/README.md) · [910B inference](../../tianyi/platforms/Ascend_910B/storymaker/)
 
 ```sh
 python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model storymaker
+python3 -m evaluation.coco_face_identity.evaluate_ascend910b --model storymaker
 ```
 
 ## IP-Adapter FaceID on MetaX C500

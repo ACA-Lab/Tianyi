@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.coco_face_identity.evaluate import ROOT, generate_shards
 
 MODEL_OPTIONS = {
+    "storymaker": ("storymaker", "1686"),
     "instantid": ("instantid", "899"),
     "ip_adapter_faceid": ("faceid", "2042"),
     "kolors_faceid_plus": ("kolors_faceid_plus", "2049"),

@@ -1715,3 +1715,11 @@ RUN root=/opt/tianyi/openvid && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/openvid.patch \
     && ln -s /opt/flux/sentencepiece /opt/flux/sentencepiece-0.2.1.dist-info "$root/" \
     && rm /tmp/openvid.tgz /tmp/openvid.patch
+
+ARG STORYMAKER_REVISION=a7ce766dc30753c126c14247989f8664daca0369
+RUN root=/opt/tianyi/storymaker \
+    && source="StoryMaker-$STORYMAKER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RedAIGC/StoryMaker/tar.gz/$STORYMAKER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/pipeline_sdxl_storymaker.py" "$source/ip_adapter" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
