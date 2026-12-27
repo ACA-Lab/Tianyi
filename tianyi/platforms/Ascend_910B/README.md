@@ -454,6 +454,10 @@
 - [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
 - [Pony Diffusion V6 XL](pony_diffusion_v6_xl/)
 
+## ECG generation
+
+- [DeepFake ECG](deepfake_ecg/)
+
 ## Molecular graph generation
 
 - [Keras WGAN Molecular Graphs](wgan_molecular_graphs/)
