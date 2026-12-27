@@ -414,6 +414,7 @@
 - [FLUX.2 Klein 4B FP8](flux2_klein_4b_fp8_edit/)
 - [FLUX.2 Klein 9B Consistency LoRA](klein_9b_consistency_lora/)
 - [FLUX.2 Klein 9B Migration LoRA](klein_9b_migration_lora/)
+- [Texture2Albedo v2](texture2albedo_v2/)
 - [FLUX.2 Klein Base 4B FP8](flux2_klein_base_4b_fp8_edit/)
 - [FLUX.2 Klein Base 9B FP8](flux2_klein_base_9b_fp8_edit/)
 - [FLUX.2 Klein Base 9B Enhanced Details LoRA](klein_base_9b_enhanced_details_lora/)
