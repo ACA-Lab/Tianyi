@@ -116,6 +116,7 @@ def render_frames(
         if name in {
             "CheckpointLoaderSimple",
             "CompleteLTX19BDistill",
+            "LTX2GGUFWithConnectors",
             "LTXICLoRALoaderModelOnly",
             "LTXAVTextEncoderLoader",
             "LTXVAudioVAELoader",
