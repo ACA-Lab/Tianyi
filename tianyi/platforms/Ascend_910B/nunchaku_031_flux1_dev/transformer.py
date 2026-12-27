@@ -59,7 +59,7 @@ class QuantizedFluxTransformer(FluxTransformer2DModel):
         return Transformer2DModelOutput(sample=sample) if return_dict else (sample,)
 
 
-def load_transformer(source, *, device, torch_dtype):
+def load_transformer(source, *, device, torch_dtype, block_ops=ops):
     root = Path(source)
     if root.is_file():
         with safe_open(root, framework="pt") as checkpoint:
@@ -72,7 +72,7 @@ def load_transformer(source, *, device, torch_dtype):
     model.register_to_config(
         num_layers=config["num_layers"], num_single_layers=config["num_single_layers"]
     )
-    # Fill packs the dense layers and the INT4 blocks into one file.
+    # Fill and Kontext pack the dense layers and the INT4 blocks into one file.
     if root.is_file():
         state = load_file(root)
         dense = {name: state.pop(name) for name in model.state_dict()}
@@ -81,5 +81,5 @@ def load_transformer(source, *, device, torch_dtype):
         state = load_file(root / "transformer_blocks.safetensors")
     model.load_state_dict(dense, assign=True)
     model.to(device=device, dtype=torch_dtype)
-    model.blocks = FluxBlocks(state, device, ops)
+    model.blocks = FluxBlocks(state, device, block_ops)
     return model.eval()

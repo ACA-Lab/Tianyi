@@ -23,6 +23,7 @@ JUDGE_451 = {
     "alimama_flux_controlnet_inpainting",
     "flux1_fill_dev",
     "nunchaku_flux_fill",
+    "nunchaku_flux_kontext",
     "qwen_edit_anything_to_real",
     "qwen_image_edit",
     "qwen_image_edit_2509",

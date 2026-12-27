@@ -1060,6 +1060,7 @@
 - [Alimama FLUX ControlNet Inpainting](alimama_flux_controlnet_inpainting/)
 - [FLUX.1 Fill Dev](flux1_fill_dev/)
 - [Nunchaku FLUX.1 Fill](nunchaku_flux_fill/)
+- [Nunchaku FLUX.1 Kontext](nunchaku_flux_kontext/)
 
 ## Image restoration
 
