@@ -248,6 +248,7 @@
 - [Apple SD 1.4](apple_sd14_cuda/)
 - [AOM3 HLL4 Final](aom3_hll4_final/)
 - [Clarity v3](clarity_v3/)
+- [Robo Diffusion](robo_diffusion/)
 
 ## SDXS
 
