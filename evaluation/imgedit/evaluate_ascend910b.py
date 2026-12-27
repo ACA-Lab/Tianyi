@@ -60,6 +60,7 @@ JUDGE_451 = {
     "qwen_image_edit_2511_sdnq",
     "calcuis_qwen_image_edit_gguf",
     "quantstack_qwen_image_edit_gguf",
+    "quantstack_qwen_image_edit_2509_gguf",
     "qwen_light_migration",
     "qwen_image_edit_2509_fusion",
     "qwen_image_edit_causal",
