@@ -736,6 +736,10 @@
 - [joyfox Qwen-Image-Edit-MeiTu](joyfox_qwen_meitu/)
 - [Kokoboyaw PanelPainter V3](panelpainter/)
 
+## Nucleus-Image
+
+- [Nucleus-Image](nucleus_image/)
+
 ## Qwen-Image text to image
 
 - [Qwen 360 Diffusion](qwen_360_diffusion/)
