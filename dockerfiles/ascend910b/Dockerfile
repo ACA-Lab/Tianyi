@@ -1347,3 +1347,13 @@ RUN root=/opt/tianyi/nunchaku && mkdir -p "$root" \
     && rm /tmp/nunchaku-int4.patch
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/maxim rdkit==2024.3.2
+
+ARG PUFFIN_REVISION=c6d9ae5e63bc79d5d01554235b7c1d3772c327c8
+COPY puffin-understanding.patch /tmp/
+RUN root=/opt/tianyi/puffin && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KangLiao929/Puffin/tar.gz/$PUFFIN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "Puffin-$PUFFIN_REVISION/Puffin/src" "Puffin-$PUFFIN_REVISION/LICENSE" \
+    && mv "$root/Puffin/src" "$root/" && rmdir "$root/Puffin" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/puffin-understanding.patch \
+    && ln -s /opt/tianyi/wam/six.py /opt/tianyi/make-it-animatable/timm /opt/tianyi/make-it-animatable/timm-*.dist-info "$root/" \
+    && rm /tmp/puffin-understanding.patch

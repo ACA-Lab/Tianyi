@@ -2,6 +2,10 @@
 
 [Docker setup](../../../dockerfiles/README.md#ascend-910b)
 
+## Camera calibration
+
+- [Puffin Base](puffin/)
+
 ## Camera motion planning
 
 - [LAMP Qwen2.5-VL](lamp_qwen25_vl/)
