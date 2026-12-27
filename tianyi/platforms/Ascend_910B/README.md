@@ -830,6 +830,7 @@
 - [LTX-2.3 Transition LoRA](ltx23_transition_lora/)
 - [Sulphur 2 Q4_K_M (aman5g)](sulphur_2_q4_k_m/)
 - [Sulphur 2 Q4_K_M (Abiray)](abiray_sulphur_2_q4_k_m/)
+- [Sulphur 2 Base GGUF I2V](sulphur_2_base_gguf_i2v/)
 - [LTX 2.3 Distilled Q6_K](ltx_distilled_gguf/)
 - [LTX-2.3 Distilled INT4](ltx23_mlx_q4_cuda/)
 - [LTX 2.3 FP8 Quants](ltx23_quants/)

@@ -63,6 +63,9 @@ def evaluate(*, image_conditioned=False):
             for node in graph.values()
             if node["class_type"] in frame_keys
         )
+        if isinstance(frames, list):
+            node, _ = frames
+            frames = graph[node]["inputs"]["value"]
     options = [
         "--device",
         "cpu",
