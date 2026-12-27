@@ -994,3 +994,22 @@ RUN root=/opt/tianyi/infiniteyou && mkdir -p "$root" \
         accelerate==1.6.0 diffusers==0.31.0 huggingface-hub==0.28.1 facexlib==0.3.0 filterpy==1.4.5 \
         peft==0.14.0 tokenizers==0.21.0 transformers==4.48.0 \
     && rm /tmp/infiniteyou-a100.patch /tmp/infiniteyou.patch
+
+ARG XVERSE_REVISION=65e2581aac0faffe4607881a10cc486186f6499d
+COPY ascend910b/xverse.patch /tmp/
+RUN root=/opt/tianyi/xverse \
+    && mkdir -p "$root" \
+    && source="XVerse-$XVERSE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/bytedance/XVerse/tar.gz/$XVERSE_REVISION" -o /tmp/xverse.tgz \
+    && tar -xzf /tmp/xverse.tgz -C "$root" --strip-components=1 \
+        "$source/src" "$source/LICENCE" "$source/inference_single_sample.py" \
+        "$source/train/config/XVerse_config_demo.yaml" \
+    && cd "$root" \
+    && sed -i -e '/^import gradio as gr$/d' -e '/^from eval.tools.face_id import FaceID$/d' \
+        -e '/^from eval.tools.florence_sam import ObjectDetector$/d' inference_single_sample.py \
+    && sed -i 's/\bcuda\b/npu/g' inference_single_sample.py src/flux/condition.py src/flux/generate.py \
+        src/flux/pipeline_tools.py src/flux/transformer.py src/utils/gpu_momory_utils.py \
+    && patch -l --fuzz=0 -p1 < /tmp/xverse.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 peft==0.14.0 webdataset==0.2.111 braceexpand==0.1.7 \
+    && rm /tmp/xverse.tgz /tmp/xverse.patch
