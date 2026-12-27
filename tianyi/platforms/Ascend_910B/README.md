@@ -862,3 +862,4 @@
 - [LTX Best Face ID](ltx_best_face_id/)
 - [InstantID](instantid/)
 - [StableSR Turbo](stablesr_turbo/)
+- [NAI Anime v1 Full](nai_anime_v1_full/)
