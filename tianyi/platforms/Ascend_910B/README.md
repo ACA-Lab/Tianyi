@@ -1063,6 +1063,7 @@
 
 ## Image and video models
 
+- [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 - [HimawariMix v8](himawari_mix_v8/)
 - [Elden Ring Diffusion](elden_ring_diffusion/)
 - [Redshift Diffusion 768](redshift_diffusion_768/)

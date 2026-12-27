@@ -1,0 +1,164 @@
+--- a/inference/model/dit/dit_module.py
++++ b/inference/model/dit/dit_module.py
+@@ -400,12 +400,12 @@
+ @magi_register_custom_op(name="infra::flash_attn_func", is_subgraph_boundary=True)
+ def flash_attn_func(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
+-    if HAS_FA3 and is_hopper_arch():
+-        from flash_attn_interface import flash_attn_func as fa3_flash_attn_func
+-
+-        return fa3_flash_attn_func(query, key, value)
+-    else:
+-        from flash_attn.flash_attn_interface import flash_attn_func as fa2_flash_attn_func
+-
+-        return fa2_flash_attn_func(query, key, value)
++    import torch_npu
++
++    return torch_npu.npu_fusion_attention(
++        query.contiguous(), key.contiguous(), value.contiguous(),
++        query.size(2), "BSND", scale=query.size(-1) ** -0.5,
++        keep_prob=1.0, pre_tockens=2147483647, next_tockens=2147483647,
++        sparse_mode=0, inner_precise=0,
++    )[0]
+
+
+--- a/inference/model/turbo_vaed/turbo_vaed_model.py
++++ b/inference/model/turbo_vaed/turbo_vaed_model.py
+@@ -22,9 +22,10 @@
+     state_dict = new_state_dict
+
+-    missing, _ = student.load_state_dict(state_dict, strict=False)
+-    if len(missing) > 0:
+-        sample_key = next(iter(state_dict.keys()))
+-        if not sample_key.startswith("decoder.") and not sample_key.startswith("encoder."):
+-            student.decoder.load_state_dict(state_dict, strict=False)
++    # The EMA checkpoint includes projection heads used only in training.
++    for i in range(2):
++        for j in range(2):
++            for key in ("weight", "bias"):
++                state_dict.pop(f"aligned_feature_projection_heads.{i}.{j}.conv.{key}")
++    student.load_state_dict(state_dict, strict=True)
+
+     student = student.to(device, dtype=weight_dtype)
+--- a/inference/model/turbo_vaed/turbo_vaed_module.py
++++ b/inference/model/turbo_vaed/turbo_vaed_module.py
+@@ -143,5 +143,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         hidden_states = self.conv(hidden_states)
+@@ -188,5 +187,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         time_kernel_size = self.kernel_size[0]
+@@ -241,5 +239,4 @@
+         self.pointwise_conv = nn.Conv3d(in_channels, out_channels, kernel_size=1)  # 1x1x1 convolution to mix channels
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         time_kernel_size = self.kernel_size[0]
+@@ -323,5 +320,4 @@
+             )
+
+-    @torch.compile
+     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+         hidden_states = inputs
+@@ -470,5 +466,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+         r"""Forward method of the `LTXMidBlock3D` class."""
+@@ -569,5 +564,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor, is_first_chunk: bool) -> torch.Tensor:
+         if self.conv_in is not None:
+@@ -701,5 +695,4 @@
+         self.gradient_checkpointing = False
+
+-    @torch.compile
+     def forward(self, hidden_states: torch.Tensor, is_first_chunk: bool) -> torch.Tensor:
+         hidden_states = self.conv_in(hidden_states)
+@@ -854,5 +847,5 @@
+             ],
+             dtype=torch.float32,
+-            device="cuda",
++            device="cpu",
+         )
+         self.std = torch.tensor(
+@@ -908,5 +901,5 @@
+             ],
+             dtype=torch.float32,
+-            device="cuda",
++            device="cpu",
+         )
+         self.scale = [self.mean, 1.0 / self.std]
+--- a/inference/pipeline/data_proxy.py
++++ b/inference/pipeline/data_proxy.py
+@@ -56,6 +56,6 @@
+     at_k_ranges = torch.tensor([[0, total_tokens]])
+
+-    q_ranges = torch.cat([local_q_range, video_q_range, at_q_ranges], dim=0).to(torch.int32).to("cuda", non_blocking=True)
+-    k_ranges = torch.cat([local_k_range, video_k_range, at_k_ranges], dim=0).to(torch.int32).to("cuda", non_blocking=True)
++    q_ranges = torch.cat([local_q_range, video_q_range, at_q_ranges], dim=0).to(torch.int32).to("cpu", non_blocking=True)
++    k_ranges = torch.cat([local_k_range, video_k_range, at_k_ranges], dim=0).to(torch.int32).to("cpu", non_blocking=True)
+
+     return (q_ranges, k_ranges)
+@@ -66,5 +66,5 @@
+     max_seqlen_q = num_video_tokens + num_audio_and_txt_tokens
+     max_seqlen_k = num_video_tokens + num_audio_and_txt_tokens
+-    attn_type_map = torch.zeros([q_ranges.shape[0]], device="cuda", dtype=torch.int32)
++    attn_type_map = torch.zeros([q_ranges.shape[0]], device="cpu", dtype=torch.int32)
+     softmax_scale = None
+
+@@ -368,8 +368,8 @@
+
+         varlen_handler = VarlenHandler(
+-            cu_seqlens_q=simple_packed_data.cu_seqlen.to(torch.int32).cuda(),
+-            cu_seqlens_k=simple_packed_data.cu_seqlen.to(torch.int32).cuda(),
+-            max_seqlen_q=simple_packed_data.max_seqlen.to(torch.int32).cuda(),
+-            max_seqlen_k=simple_packed_data.max_seqlen.to(torch.int32).cuda(),
++            cu_seqlens_q=simple_packed_data.cu_seqlen.to(torch.int32).cpu(),
++            cu_seqlens_k=simple_packed_data.cu_seqlen.to(torch.int32).cpu(),
++            max_seqlen_q=simple_packed_data.max_seqlen.to(torch.int32).cpu(),
++            max_seqlen_k=simple_packed_data.max_seqlen.to(torch.int32).cpu(),
+         )
+
+--- a/inference/pipeline/video_process.py
++++ b/inference/pipeline/video_process.py
+@@ -18,7 +18,7 @@
+ from typing import Optional
+
++import imageio_ffmpeg
+ import numpy as np
+ import torch
+-import whisper
+ from einops import rearrange
+ from PIL import Image
+@@ -32,5 +32,5 @@
+     # Merge video with audio and keep the shortest stream.
+     cmd = [
+-        "ffmpeg",
++        imageio_ffmpeg.get_ffmpeg_exe(),
+         "-i",
+         video_path,
+@@ -172,4 +172,6 @@
+     overlap_ratio = 0.5
+
++    import whisper
++
+     audio_full = whisper.load_audio(audio_path, sr=sample_rate)
+     if seconds is not None:
+--- a/inference/pipeline/pipeline.py
++++ b/inference/pipeline/pipeline.py
+@@ -76,5 +76,5 @@
+             save_path = f"{save_path_prefix}_{seconds}s_{br_width}x{br_height}.mp4"
+
+-        with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
++        with torch.random.fork_rng(devices=[]):
+             torch.random.manual_seed(seed)
+             video_np, audio_np = self.evaluator.evaluate(

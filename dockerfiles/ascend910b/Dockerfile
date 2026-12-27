@@ -1935,3 +1935,16 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/video-as-prompt && mkdir -p "$r
     && tar xzf /tmp/vap.tgz -C "$root" --strip-components=1 "$src/diffusers/src" "$src/diffusers/LICENSE" "$src/LICENSE" \
     && patch --fuzz=0 -l -d "$root" -p1 < /tmp/video-as-prompt.patch \
     && rm /tmp/vap.tgz /tmp/video-as-prompt.patch /tmp/video-sources.env
+
+ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
+COPY magihuman-fp8-a100.patch ascend910b/magihuman-fp8.patch /tmp/
+RUN root=/opt/tianyi/magihuman-fp8 \
+    && src="daVinci-MagiHuman-$MAGIHUMAN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/daVinci-MagiHuman/tar.gz/$MAGIHUMAN_REVISION" -o /tmp/magi.tgz \
+    && echo "ff9dc40ba91f03cd6947636ad1f5f30893f00981c8fde9e0ddfc9fcebeedb648  /tmp/magi.tgz" | sha256sum -c - \
+    && tar xzf /tmp/magi.tgz -C "$root" --strip-components=1 "$src/inference" "$src/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magihuman-fp8-a100.patch \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/magihuman-fp8.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" unfoldNd==0.2.3 \
+    && rm /tmp/magi.tgz /tmp/magihuman-fp8*.patch

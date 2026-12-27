@@ -43,12 +43,19 @@ def prepare_pipeline_config(config, work):
     }
 
 
-def generate(requests):
+def load_pipeline():
     from inference.common import parse_config
     from inference.infra import initialize_infra
     from inference.model.dit import get_dit
     from inference.pipeline import MagiPipeline
 
+    initialize_infra()
+    cfg = parse_config()
+    model = get_dit(cfg.arch_config, cfg.engine_config)
+    return MagiPipeline(model, cfg.evaluation_config)
+
+
+def generate(requests, *, loader=load_pipeline):
     for request in requests:
         request["output"] = Path(request["output"]).resolve()
     config = json.loads(CONFIG.read_text())
@@ -63,10 +70,7 @@ def generate(requests):
         cwd = Path.cwd()
         os.chdir(work)
         try:
-            initialize_infra()
-            cfg = parse_config()
-            model = get_dit(cfg.arch_config, cfg.engine_config)
-            pipe = MagiPipeline(model, cfg.evaluation_config)
+            pipe = loader()
             for index, request in enumerate(requests):
                 clip = pipe.run_offline(
                     prompt=request["prompt"],
@@ -87,7 +91,7 @@ def generate(requests):
             os.chdir(cwd)
 
 
-def main():
+def main(*, loader=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--requests", type=Path, help="Read prompt, seed and output from JSON Lines"
@@ -107,7 +111,7 @@ def main():
         requests = [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
     else:
         parser.error("Pass --prompt or --requests.")
-    generate(requests)
+    generate(requests, loader=loader)
 
 
 if __name__ == "__main__":
