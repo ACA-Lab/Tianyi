@@ -108,6 +108,10 @@
 
 - [LaikaDream v1](laikadream_v1/)
 
+## Texture generation
+
+- [Mineskin Diffusion](mineskin_diffusion/)
+
 ## Karlo and Kandinsky
 
 - [Karlo v1 Alpha](karlo_v1_alpha/)

@@ -11,7 +11,7 @@ from PIL import Image
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda", initial_noise=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -23,7 +23,7 @@ def main():
         UNet2DModel.from_pretrained(
             repo_id, revision=revision, subfolder="unet", use_safetensors=True
         )
-        .cuda()
+        .to(device)
         .eval()
     )
     scheduler = DDIMScheduler.from_pretrained(
@@ -35,8 +35,12 @@ def main():
     for index in range(args.count):
         seed = args.seed + index
         torch.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-        output = torch.randn(1, unet.config.in_channels, size, size, device="cuda")
+        shape = (1, unet.config.in_channels, size, size)
+        if initial_noise is None:
+            torch.cuda.manual_seed_all(seed)
+            output = torch.randn(*shape, device=device)
+        else:
+            output = initial_noise(seed, shape, device)
         scheduler.set_timesteps(config["num_inference_steps"])
         for timestep in scheduler.timesteps:
             prediction = unet(output, timestep).sample

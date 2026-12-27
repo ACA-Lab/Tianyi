@@ -2322,3 +2322,6 @@ RUN root=/opt/tianyi/instantmesh && mkdir -p "$root" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/instantmesh-inference.patch \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/instantmesh.patch \
     && rm /tmp/instantmesh.tgz /tmp/instantmesh-inference.patch /tmp/instantmesh.patch
+
+RUN mkdir -p /opt/tianyi/mineskin \
+    && ln -s /opt/sdxl030/diffusers* /opt/sdxl030/transformers* /opt/sdxl030/tokenizers* /opt/tianyi/mineskin/
