@@ -630,6 +630,7 @@
 - [Qwen Image Edit 2509 Light Restoration](qwen_edit_light_restoration/)
 - [Qwen White Film to Material](qwen_white_film_to_material/)
 - [FlyMyAI Qwen Edit InScene](qwen_edit_inscene/)
+- [Qwen Image Edit InStyle](qwen_edit_instyle/)
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
 - [Qwen Edit 2511 Anything2Real](qwen_edit_anything2real/)
