@@ -250,6 +250,7 @@
 - [Clarity v3](clarity_v3/)
 - [Robo Diffusion](robo_diffusion/)
 - [AniFlatMix v2](aniflatmix_v2/)
+- [Stable Diffusion Pokémon](sd_pokemon/)
 
 ## SDXS
 
