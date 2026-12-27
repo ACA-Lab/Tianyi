@@ -1,0 +1,204 @@
+--- a/one_to_all_author.py
++++ b/one_to_all_author.py
+@@ -86,9 +86,9 @@
+     # load ckpt
+     checkpoint = {}
+     shard_files = [f for f in os.listdir(ckpt_path) if f.endswith(".safetensors")]
+     for shard_file in shard_files:
+-        sd = safe_load(os.path.join(ckpt_path, shard_file), device='cpu')
++        sd = safe_load(os.path.join(ckpt_path, shard_file), device="cpu")
+         checkpoint.update(sd)
+     model.load_state_dict(checkpoint, strict=True)
+
+     pipe = WanPipeline(
+@@ -160,10 +160,10 @@
+     return matches[0],job_name
+
+
+ def unified_worker(rank, world_size, task_list, ckpt_path):
+-    torch.cuda.set_device(rank)
+-    device = f"cuda:{rank}"
++    torch.npu.set_device(rank)
++    device = f"npu:{rank}"
+     pipe = build_pipe(device, ckpt_path)
+     current_date = datetime.now().strftime("%Y-%m-%d")
+
+
+@@ -171,18 +171,18 @@
+
+     for idx, (job_name, cache_dir, new_h, new_w, ref_cfg, pose_cfg,prompt) in enumerate(task_list):
+         if idx % world_size != rank:
+             continue
+-        print(f"[GPU {rank}] 开始任务: {cache_dir}")
++        print(f"[NPU {rank}] 开始任务: {cache_dir}")
+         output_root = os.path.join(output_base_dir, f"{current_date}_ref_{ref_cfg}_pose_{pose_cfg}")
+         frames_output_dir = os.path.join(output_root, f"{job_name}_ref_{ref_cfg}_pose_{pose_cfg}")
+         os.makedirs(frames_output_dir, exist_ok=True)
+         final_video_path = os.path.join(output_root, f"{job_name}_ref_{ref_cfg}_pose_{pose_cfg}.mp4")
+         if os.path.exists(final_video_path):
+-            print(f"[GPU {rank}] {final_video_path} 已存在，跳过")
++            print(f"[NPU {rank}] {final_video_path} 已存在，跳过")
+             continue
+
+-        print(f"[GPU {rank}] 处理: {cache_dir}")
++        print(f"[NPU {rank}] 处理: {cache_dir}")
+         # 读取输入
+         image_input = Image.open(os.path.join(cache_dir, "image_input.png")).convert("RGB")
+         if new_h and new_w:
+             new_h = float(new_h)
+@@ -242,9 +242,9 @@
+                 num_frames=end - start,
+                 image_guidance_scale=ref_cfg,
+                 pose_guidance_scale=pose_cfg,
+                 num_inference_steps=30,
+-                generator=torch.Generator(device=device).manual_seed(42),
++                generator=torch.Generator(device="cpu").manual_seed(42),
+                 black_image_cfg=black_image_cfg,
+                 black_pose_cfg=black_pose_cfg,
+                 controlnet_conditioning_scale=controlnet_conditioning_scale,
+                 return_tensor=True,
+@@ -286,11 +286,11 @@
+             fps=pose_fps,
+             quality=5
+         )
+
+-        print(f"[GPU {rank}] 完成视频: {final_video_path}")
++        print(f"[NPU {rank}] 完成视频: {final_video_path}")
+     del pipe
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+
+
+ def run_all_tasks(ckpt_path, img_g, pose_g, cache_dir_root="input_cache2"):
+     """扫描 cache 目录，跑全部任务"""
+@@ -322,9 +322,9 @@
+
+         task_list_resolved.append((job_name,cache_dir,new_h,new_w,ref_cfg,pose_cfg,prompt))
+
+
+-    world_size = torch.cuda.device_count()
++    world_size = torch.npu.device_count()
+     mp.spawn(
+         unified_worker,
+         args=(world_size, task_list_resolved, ckpt_path),
+         nprocs=world_size,
+--- a/opensora/model_variants/wanx_diffusers_src/refextractor_2d.py
++++ b/opensora/model_variants/wanx_diffusers_src/refextractor_2d.py
+@@ -43,14 +43,20 @@
+         return tuple(map(int, match.groups()))
+     return (0, 0)
+
+
++def rotate(x, table):
++    # Keep complex values on the host. The NPU receives real and imaginary parts.
++    real, imag = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    cos, sin = table.unbind(-1)
++    return torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(-2)
++
++
+ def apply_rotary_emb_split(hidden_states, freqs, t_dim):
+     t_part, hw_part = torch.split(hidden_states, [t_dim, hidden_states.shape[-1] - t_dim], dim=-1)
+-    hw_freqs = freqs[..., t_dim//2:]
+-
+-    x_hw = torch.view_as_complex(hw_part.to(torch.float64).unflatten(-1, (-1, 2)))
+-    out_hw = torch.view_as_real(x_hw * hw_freqs).flatten(-2, -1)
++    hw_freqs = freqs[..., t_dim // 2 :, :]
++
++    out_hw = rotate(hw_part, hw_freqs)
+     return torch.cat([t_part, out_hw.type_as(hidden_states)], dim=-1)
+
+ class WanAttnProcessor2_0:
+     def __init__(self):
+@@ -71,9 +77,10 @@
+                 if not hasattr(F, "scaled_dot_product_attention"):
+                     raise ImportError("Requires PyTorch 2.0 or FlashAttention.")
+                 self.attn_backend = "torch"
+                 self.attn_fn = lambda q, k, v, mask: F.scaled_dot_product_attention(
+-                    q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False
++                    q.contiguous(), k.contiguous(), v.contiguous(),
++                    attn_mask=mask, dropout_p=0.0, is_causal=False
+                 )
+                 print("[INFO] Using PyTorch scaled_dot_product_attention")
+
+     def _flash_attn_wrapper(self, q, k, v, flash_func):
+@@ -237,9 +244,9 @@
+         batch_size, num_channels, num_frames, height, width = hidden_states.shape
+         p_t, p_h, p_w = self.patch_size
+         ppf, pph, ppw = num_frames // p_t, height // p_h, width // p_w
+
+-        self.freqs = self.freqs.to(hidden_states.device)
++
+         freqs = self.freqs.split_with_sizes(
+             [
+                 self.attention_head_dim // 2 - 2 * (self.attention_head_dim // 6),
+                 self.attention_head_dim // 6,
+@@ -251,9 +258,9 @@
+         freqs_f = freqs[0][:ppf].view(ppf, 1, 1, -1).expand(ppf, pph, ppw, -1)
+         freqs_h = freqs[1][:pph].view(1, pph, 1, -1).expand(ppf, pph, ppw, -1)
+         freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+         freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1).reshape(1, 1, ppf * pph * ppw, -1)
+-        return freqs
++        return torch.view_as_real(freqs).float().to(hidden_states.device)
+ # Text Free
+ class WanTransformerBlock(nn.Module):
+     def __init__(
+         self,
+--- a/opensora/model_variants/wanx_diffusers_src/transformer_wan_refextractor_2d_controlnet_last_prefix.py
++++ b/opensora/model_variants/wanx_diffusers_src/transformer_wan_refextractor_2d_controlnet_last_prefix.py
+@@ -30,9 +30,9 @@
+ from .normalization import FP32LayerNorm
+ from .attention import FeedForward
+ from .embeddings import PixArtAlphaTextProjection, TimestepEmbedding, Timesteps, get_1d_rotary_pos_embed
+ from einops import rearrange
+-from .refextractor_2d import WanRefextractor, apply_rotary_emb_split
++from .refextractor_2d import WanRefextractor, apply_rotary_emb_split, rotate
+ from opensora.controlnet_modules.controlnet import zero_module, MiniHunyuanEncoder, MiniEncoder2D
+ from .utils import ckpt_kwargs
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+
+@@ -61,9 +61,10 @@
+                 if not hasattr(F, "scaled_dot_product_attention"):
+                     raise ImportError("Requires PyTorch 2.0 or FlashAttention.")
+                 self.attn_backend = "torch"
+                 self.attn_fn = lambda q, k, v, mask: F.scaled_dot_product_attention(
+-                    q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False
++                    q.contiguous(), k.contiguous(), v.contiguous(),
++                    attn_mask=mask, dropout_p=0.0, is_causal=False
+                 )
+                 print("[INFO] Using PyTorch scaled_dot_product_attention")
+
+     def _flash_attn_wrapper(self, q, k, v, flash_func):
+@@ -109,10 +110,9 @@
+         value = value.unflatten(2, (attn.heads, -1)).transpose(1, 2)
+
+         if rotary_emb is not None:
+             def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-                x_rotated = torch.view_as_complex(hidden_states.to(torch.float64).unflatten(3, (-1, 2)))
+-                x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
++                x_out = rotate(hidden_states, freqs)
+                 return x_out.type_as(hidden_states)
+
+             query_3d = apply_rotary_emb(query, rotary_emb)
+             key = apply_rotary_emb(key, rotary_emb)
+@@ -255,9 +255,9 @@
+         batch_size, num_channels, num_frames, height, width = hidden_states.shape
+         p_t, p_h, p_w = self.patch_size
+         ppf, pph, ppw = num_frames // p_t, height // p_h, width // p_w
+
+-        self.freqs = self.freqs.to(hidden_states.device)
++
+         freqs = self.freqs.split_with_sizes(
+             [
+                 self.attention_head_dim // 2 - 2 * (self.attention_head_dim // 6),
+                 self.attention_head_dim // 6,
+@@ -269,9 +269,9 @@
+         freqs_f = freqs[0][:ppf].view(ppf, 1, 1, -1).expand(ppf, pph, ppw, -1)
+         freqs_h = freqs[1][:pph].view(1, pph, 1, -1).expand(ppf, pph, ppw, -1)
+         freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+         freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1).reshape(1, 1, ppf * pph * ppw, -1)
+-        return freqs
++        return torch.view_as_real(freqs).float().to(hidden_states.device)
+
+
+ class WanTransformerBlock(nn.Module):
+     def __init__(

@@ -1967,3 +1967,18 @@ RUN root=/opt/tianyi/pmrf && mkdir -p "$root" \
     && : > "$root/basicsr/__init__.py" && : > "$root/basicsr/data/__init__.py" \
     && echo 'from .img_util import img2tensor' > "$root/basicsr/utils/__init__.py" \
     && rm /tmp/pmrf.tgz /tmp/pmrf.patch /tmp/basicsr.tgz
+
+ARG ONE_TO_ALL_REVISION=b3c9d886c93c43e767b995e93968708ee2d410cb
+COPY one-to-all-a100.patch ascend910b/one-to-all.patch /tmp/
+RUN root=/opt/tianyi/one-to-all && mkdir -p "$root" \
+    && source="One-to-All-Animation-$ONE_TO_ALL_REVISION" \
+    && curl -fsSL "https://codeload.github.com/ssj9596/One-to-All-Animation/tar.gz/$ONE_TO_ALL_REVISION" -o /tmp/one-to-all.tar.gz \
+    && tar -xzf /tmp/one-to-all.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/video-generation" \
+    && patch --fuzz=0 -d "$root/video-generation" -p1 < /tmp/one-to-all-a100.patch \
+    && mv "$root/video-generation/inference_1.3b.py" "$root/video-generation/one_to_all_author.py" \
+    && patch --fuzz=0 -l -d "$root/video-generation" -p1 < /tmp/one-to-all.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.33.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 \
+        accelerate==0.29.3 imageio==2.37.0 timm==1.0.12 \
+    && ln -s /opt/tianyi/liveportrait/onnxruntime /opt/tianyi/liveportrait/onnxruntime-*.dist-info "$root/deps/" \
+    && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch /tmp/one-to-all.patch
