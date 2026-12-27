@@ -68,6 +68,7 @@ JUDGE_451 = {
     "qwen_edit_anything2real",
     "qwen_face_to_portrait",
     "qwen_edit_inscene",
+    "peteromallet_qwen_edit_inscene",
     "qwen_edit_instyle",
     "qwen_white_film_to_material",
     "qwen_edit_light_restoration",
