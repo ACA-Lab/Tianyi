@@ -11,11 +11,12 @@ from diffusers import DiffusionPipeline
 from huggingface_hub import snapshot_download
 from PIL import Image
 from torch.nn.functional import interpolate
-from torchvision.io import read_video
+
+from tianyi.models.kiwi_edit_5b.video import decode_video
 
 
 def source_frames(path, frame_limit, max_pixels):
-    video, _, info = read_video(path, pts_unit="sec")
+    video, fps = decode_video(path)
     count = min(len(video), frame_limit)
     if count < 1:
         raise ValueError(f"No source frames available in {path}")
@@ -34,10 +35,10 @@ def source_frames(path, frame_limit, max_pixels):
             .byte()
             .permute(0, 2, 3, 1)
         )
-    return [Image.fromarray(frame.numpy()) for frame in video], info["video_fps"]
+    return [Image.fromarray(frame.numpy()) for frame in video], fps
 
 
-def save_video(frames, output, fps):
+def save_video(frames, output, fps, ffmpeg="ffmpeg"):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as work:
         directory = Path(work)
@@ -45,7 +46,7 @@ def save_video(frames, output, fps):
             frame.convert("RGB").save(directory / f"{index:05d}.png")
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-hide_banner",
                 "-loglevel",
                 "error",
@@ -68,7 +69,17 @@ def save_video(frames, output, fps):
         )
 
 
-def main():
+def load_cuda(model):
+    torch.backends.cuda.matmul.allow_tf32 = False
+    return DiffusionPipeline.from_pretrained(
+        model,
+        trust_remote_code=True,
+        local_files_only=True,
+        torch_dtype=torch.bfloat16,
+    ).to("cuda:0", dtype=torch.bfloat16)
+
+
+def main(load_pipeline=load_cuda, ffmpeg="ffmpeg"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video")
@@ -86,13 +97,7 @@ def main():
         requests = [vars(args)]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    torch.backends.cuda.matmul.allow_tf32 = False
-    pipe = DiffusionPipeline.from_pretrained(
-        snapshot_download(**config["checkpoint"]),
-        trust_remote_code=True,
-        local_files_only=True,
-        torch_dtype=torch.bfloat16,
-    ).to("cuda:0", dtype=torch.bfloat16)
+    pipe = load_pipeline(snapshot_download(**config["checkpoint"]))
     for row in requests:
         frames, fps = source_frames(
             row["video"], row["frame_limit"], config["max_pixels"]
@@ -108,7 +113,7 @@ def main():
             seed=row["seed"],
             **config["sampling"],
         )
-        save_video(edited, Path(row["output"]), fps)
+        save_video(edited, Path(row["output"]), fps, ffmpeg)
 
 
 if __name__ == "__main__":

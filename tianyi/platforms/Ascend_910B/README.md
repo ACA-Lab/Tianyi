@@ -831,6 +831,7 @@
 - [NAVA](nava/)
 - [I2VGen-XL](i2vgen_xl/)
 - [JoyVASA](joyvasa/)
+- [Kiwi-Edit 5B](kiwi_edit_5b/)
 - [LivePortrait](liveportrait/)
 - [Lumen](lumen/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)

@@ -9,10 +9,10 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.nn.functional import normalize
-from torchvision.io import read_video
 from transformers import AutoModel, AutoProcessor, CLIPModel
 
 from evaluation.loveu_tgve import _benchmark as loveu
+from tianyi.models.kiwi_edit_5b.video import decode_video
 
 
 def prepare(config, fixtures):
@@ -24,7 +24,7 @@ def prepare(config, fixtures):
 def videos(fixtures):
     for row in fixtures["samples"]:
         path = loveu.OUTPUT / "videos" / f"{row['sample_id']}.mp4"
-        frames, _, _ = read_video(str(path), pts_unit="sec")
+        frames, _ = decode_video(path)
         yield row, [Image.fromarray(frame.numpy()) for frame in frames]
 
 
