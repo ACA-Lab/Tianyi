@@ -78,10 +78,11 @@ def normal_block(seed, shape, counter, *, fused_angle=False):
     return np.concatenate(values)[:size].reshape(shape)
 
 
-def klein_latents(seed):
+def klein_latents(seed, *, width=1024, height=1024):
     import torch
 
-    return torch.from_numpy(normal_block(seed, (1, 128, 64, 64), 0)).bfloat16()
+    shape = (1, 128, height // 16, width // 16)
+    return torch.from_numpy(normal_block(seed, shape, 0)).bfloat16()
 
 
 def draw_noise(shape, *, generator, device, dtype):
