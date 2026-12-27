@@ -34,27 +34,28 @@ def build_clip(weights):
     return clip.model.build_model(clip_weights).float().eval()
 
 
-def load_model(config):
+def load_model(config, *, device=DEVICE):
     weights = read_checkpoint(config)
     with patch.object(clip, "load", return_value=(build_clip(weights), None)):
         model = instantiate_from_config(OmegaConf.load(ARCHITECTURE).model)
     model.load_state_dict(weights, strict=False)
-    return model.to(DEVICE).eval()
+    return model.to(device).eval()
 
 
-def image_tensor(path):
+def image_tensor(path, *, device=DEVICE):
     with Image.open(path) as image:
-        return to_tensor(image.convert("RGB")).unsqueeze(0).to(DEVICE) * 2 - 1
+        return to_tensor(image.convert("RGB")).unsqueeze(0).to(device) * 2 - 1
 
 
 @torch.no_grad()
-def generate(model, image, seed, steps, guidance, height, width):
+def generate(model, image, seed, steps, guidance, height, width, *, noise=None):
     """Sample a variation using the conditioning and decoding in Lambda's Gradio example."""
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
     sampler = PLMSSampler(model)
     with model.ema_scope():
-        conditioning = model.get_learned_conditioning(image_tensor(image))
+        conditioning = model.get_learned_conditioning(
+            image_tensor(image, device=model.device)
+        )
         unconditional = torch.zeros_like(conditioning) if guidance != 1 else None
         latent, _ = sampler.sample(
             S=steps,
@@ -65,14 +66,14 @@ def generate(model, image, seed, steps, guidance, height, width):
             unconditional_guidance_scale=guidance,
             unconditional_conditioning=unconditional,
             eta=0,
-            x_T=None,
+            x_T=noise(seed, height, width) if noise else None,
         )
         decoded = model.decode_first_stage(latent)
     pixels = ((decoded[0] + 1) / 2).clamp(0, 1).cpu().permute(1, 2, 0).numpy()
     return Image.fromarray((255 * pixels).astype("uint8"))
 
 
-def main():
+def main(*, device=DEVICE, noise=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--requests", type=Path)
@@ -88,13 +89,13 @@ def main():
         if args.requests
         else [{"image": args.image, "seed": args.seed, "output": args.output}]
     )
-    model = load_model(config)
+    model = load_model(config, device=device)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        generate(model, request["image"], request["seed"], **config["sampling"]).save(
-            output
-        )
+        generate(
+            model, request["image"], request["seed"], noise=noise, **config["sampling"]
+        ).save(output)
 
 
 if __name__ == "__main__":

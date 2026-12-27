@@ -620,3 +620,16 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flax \
 
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/face-mesh \
         mediapipe==0.10.18 protobuf==4.25.8 attrs==26.1.0 absl-py==2.5.0 flatbuffers==24.3.25
+
+ARG SD_IMAGE_CONDITIONED_REVISION=c63ca47a9229ff4e43be391500a0e36c472044bf
+ARG OPENAI_CLIP_REVISION=d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+RUN mkdir -p /opt/tianyi/sd-image-conditioned && cd /opt/tianyi/sd-image-conditioned \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/justinpinkney/stable-diffusion/tar.gz/$SD_IMAGE_CONDITIONED_REVISION', 'sd.tar.gz'); urlretrieve('https://codeload.github.com/openai/CLIP/tar.gz/$OPENAI_CLIP_REVISION', 'clip.tar.gz')" \
+    && tar -xzf clip.tar.gz --strip-components=1 "CLIP-$OPENAI_CLIP_REVISION/clip" "CLIP-$OPENAI_CLIP_REVISION/LICENSE" \
+    && mv LICENSE clip/ \
+    && tar -xzf sd.tar.gz --strip-components=1 "stable-diffusion-$SD_IMAGE_CONDITIONED_REVISION"/LICENSE "stable-diffusion-$SD_IMAGE_CONDITIONED_REVISION"/ldm "stable-diffusion-$SD_IMAGE_CONDITIONED_REVISION"/configs/stable-diffusion/sd-image-condition-finetune.yaml \
+    && rm sd.tar.gz clip.tar.gz \
+    && sed -i '/^import pytorch_lightning/d; /^from pytorch_lightning/d; /^from taming.modules.vqvae/d; /@rank_zero_only/d; s/pl.LightningModule/torch.nn.Module/g' ldm/models/autoencoder.py ldm/models/diffusion/ddpm.py \
+    && sed -i '/^class DDPM(/a\    @property\n    def device(self):\n        return self.betas.device' ldm/models/diffusion/ddpm.py \
+    && sed -i 's/torch.device("cuda")/self.model.device/g' ldm/models/diffusion/plms.py \
+    && sed -i '/^from ldm.modules.x_transformer/d; /^class IdentityEncoder/,/^class FrozenCLIPImageEmbedder/{ /^class FrozenCLIPImageEmbedder/!d; }; /^from torchvision import transforms/,$d' ldm/modules/encoders/modules.py

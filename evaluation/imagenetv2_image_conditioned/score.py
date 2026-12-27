@@ -20,12 +20,12 @@ from tianyi.models.sd_image_conditioned.infer import (
 
 
 @torch.no_grad()
-def score(output):
+def score(output, *, device=DEVICE):
     config = json.loads(CONFIG.read_text())
     with patch.object(
         clip, "load", return_value=(build_clip(read_checkpoint(config)), None)
     ):
-        encoder = FrozenCLIPImageEmbedder().to(DEVICE).eval()
+        encoder = FrozenCLIPImageEmbedder().to(device).eval()
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
@@ -33,7 +33,11 @@ def score(output):
     reference, generated = (
         np.stack(
             [
-                encoder.encode(image_tensor(row[key])).flatten().double().cpu().numpy()
+                encoder.encode(image_tensor(row[key], device=device))
+                .flatten()
+                .cpu()
+                .double()
+                .numpy()
                 for row in requests
             ]
         )
