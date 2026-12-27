@@ -70,6 +70,7 @@ JUDGE_451 = {
     "qwen_edit_inscene",
     "peteromallet_qwen_edit_inscene",
     "qwen_edit_instyle",
+    "qwen_edit_insubject",
     "qwen_white_film_to_material",
     "qwen_edit_light_restoration",
     "qwen_edit_next_scene",
