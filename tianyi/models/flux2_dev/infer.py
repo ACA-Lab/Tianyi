@@ -11,7 +11,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, pipeline=Flux2Pipeline, offload=True):
     repo, revision = config["repo_id"], config["revision"]
     tokenizer = AutoTokenizer.from_pretrained(
         repo, subfolder="tokenizer", revision=revision
@@ -24,10 +24,11 @@ def load_pipeline(config):
         chat_template=tokenizer.chat_template,
         **config["pixtral"],
     )
-    pipe = Flux2Pipeline.from_pretrained(
+    pipe = pipeline.from_pretrained(
         repo, revision=revision, tokenizer=processor, torch_dtype=torch.bfloat16
     )
-    pipe.enable_sequential_cpu_offload()
+    if offload:
+        pipe.enable_sequential_cpu_offload()
     return pipe
 
 
