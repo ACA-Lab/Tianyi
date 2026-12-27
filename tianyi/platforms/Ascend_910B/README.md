@@ -1136,6 +1136,7 @@
 - [RAVEN 1.3B](raven/)
 - [HiAR](hiar/)
 - [ShotStream](shotstream/)
+- [Terra v2](terra/)
 - [LightX2V Wan2.1 14B CausVid](lightx2v_wan21_causvid/)
 - [LightX2V Wan2.1 14B StepDistill-CfgDistill](lightx2v_wan21_cfg_distill/)
 - [Wan2.1 I2V LightX2V Distill](wan21_i2v_lightx2v_distill/)

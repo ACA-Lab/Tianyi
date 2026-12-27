@@ -33,7 +33,7 @@ def score(video):
     return (1 - differences.mean(axis=(1, 2, 3)) / 255).tolist()
 
 
-def main():
+def main(*, device="cuda", generate_fn=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--score-only", action="store_true")
@@ -42,10 +42,12 @@ def main():
     videos = [args.work_dir / f"{row['case_id']}.mp4" for row in cases]
     if not args.score_only:
         starting_frames, template = author_inputs()
-        images = load_frames(starting_frames)
+        images = load_frames(starting_frames, device)
         trajectories = json.loads(template.read_text())
         for case, video in zip(cases, videos):
-            frames = generate(images, trajectories, case["cmd"], case["seed"], FRAMES)
+            frames = generate_fn(
+                images, trajectories, case["cmd"], case["seed"], FRAMES
+            )
             write_video(video, frames)
 
     results = []
