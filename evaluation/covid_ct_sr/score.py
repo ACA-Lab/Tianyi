@@ -55,8 +55,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--ascend910b", action="store_true")
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    package = "tianyi.platforms.Ascend_910B" if args.ascend910b else "tianyi.models"
+    infer = import_module(f"{package}.{args.model}.infer")
     model = infer.load_model()
     results = []
     with (args.output_dir / "slices.jsonl").open("w") as rows:
