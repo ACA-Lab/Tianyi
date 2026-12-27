@@ -808,6 +808,7 @@
 - [LTX-2.3 Split Distilled](ltx23_split_distilled/)
 - [LTX-2.3 Bodypositivity](ltx23_bodypositivity/)
 - [LTX 2.3 90s Animation](ltx23_90s_animation/)
+- [LTX 2.3 Fantasy Realism](ltx23_fantasy_realism/)
 - [LTX-2.3 Googly Eyes](ltx23_googlyeyes/)
 
 ## Wan and image-to-video models
