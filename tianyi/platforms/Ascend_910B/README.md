@@ -830,3 +830,4 @@
 - [Elden Ring Diffusion](elden_ring_diffusion/)
 - [Redshift Diffusion 768](redshift_diffusion_768/)
 - [Jovie MJ5 FLUX LoRA](jovie_flux_mj5/)
+- [Relighting Kontext LoRA v3](relighting_kontext_lora_v3/)

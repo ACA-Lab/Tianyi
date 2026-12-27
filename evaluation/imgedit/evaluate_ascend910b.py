@@ -31,6 +31,7 @@ JUDGE_451 = {
     "youtube_thumbnails_kontext_lora",
     "kontext_hires",
     "wojak_kontext_lora",
+    "relighting_kontext_lora_v3",
     "plushie_kontext_lora",
     "glass_prism_kontext_lora",
     "controlnet_seg_room",
