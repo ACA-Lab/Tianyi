@@ -635,3 +635,13 @@ RUN mkdir -p /opt/tianyi/sd-image-conditioned && cd /opt/tianyi/sd-image-conditi
     && sed -i '/^from ldm.modules.x_transformer/d; /^class IdentityEncoder/,/^class FrozenCLIPImageEmbedder/{ /^class FrozenCLIPImageEmbedder/!d; }; /^from torchvision import transforms/,$d' ldm/modules/encoders/modules.py
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/qr-art qrcode==7.4.2 pypng==0.20220715.0
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/sam segment-anything==1.0 numpy==1.26.4
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/nitro-e && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/AMD-AGI/Nitro-E/tar.gz/$NITRO_E_REVISION', '/tmp/nitro-e.tgz')" \
+    && source="Nitro-E-$NITRO_E_REVISION" \
+    && tar -xzf /tmp/nitro-e.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/core/__init__.py" "$source/core/models" \
+    && sed -i "s/'cuda'/'npu:0'/g" "$root/core/models/emmdit_pipeline.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.32.2 soupsieve==2.6 \
+    && rm /tmp/nitro-e.tgz

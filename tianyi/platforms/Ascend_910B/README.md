@@ -560,6 +560,10 @@
 - [TwinFlow Qwen-Image](twinflow_qwen_image/)
 - [City96 Qwen-Image Q4_K_M](city96_qwen_image_q4_k_m/)
 
+## Nitro-E
+
+- [Nitro-E 512](nitro_e/)
+
 ## Ovis Image
 
 - [Ovis-Image-7B](ovis_image_7b/)
