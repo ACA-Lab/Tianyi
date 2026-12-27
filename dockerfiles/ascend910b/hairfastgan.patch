@@ -1,0 +1,189 @@
+--- a/models/CtrlHair/external_code/face_parsing/my_parsing_util.py
++++ b/models/CtrlHair/external_code/face_parsing/my_parsing_util.py
+@@ -81 +81 @@
+-                FaceParsing.bise_net = FaceParsing.bise_net.cuda()
++                FaceParsing.bise_net = FaceParsing.bise_net.to('npu')
+--- a/models/CtrlHair/my_torchlib/utils.py
++++ b/models/CtrlHair/my_torchlib/utils.py
+@@ -18 +18 @@
+-            return xs.cuda()
++            return xs.to('npu')
+@@ -20 +20 @@
+-            return [x.cuda() for x in xs]
++            return [x.to('npu') for x in xs]
+--- a/models/Encoders.py
++++ b/models/Encoders.py
+@@ -78 +78 @@
+-        self.clip_model, _ = clip.load(clip_model, device="cuda")
++        self.clip_model, _ = clip.load(clip_model, device="npu")
+@@ -112 +112 @@
+-        self.latent_avg = torch.load('pretrained_models/PostProcess/latent_avg.pt', map_location=torch.device('cuda'))
++        self.latent_avg = torch.load('pretrained_models/PostProcess/latent_avg.pt', map_location=torch.device('npu'))
+@@ -143 +143 @@
+-        self.clip_model, _ = clip.load("ViT-B/32", device="cuda")
++        self.clip_model, _ = clip.load("ViT-B/32", device="npu")
+@@ -153,2 +153,2 @@
+-        if not image_tensor.is_cuda:
+-            image_tensor = image_tensor.to("cuda")
++        if image_tensor.device.type != "npu":
++            image_tensor = image_tensor.to("npu")
+--- a/models/FeatureStyleEncoder/FSencoder.py
++++ b/models/FeatureStyleEncoder/FSencoder.py
+@@ -29,0 +30 @@
++config['device'] = 'npu:0'
+--- a/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/model.py
++++ b/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B.hairfastgan.noise import noise as feature_noise
+@@ -290 +291 @@
+-            noise = image.new_empty(batch, 1, height, width).normal_()
++            noise = feature_noise.normal(batch, 1, height, width, device=image.device, dtype=image.dtype)
+--- a/models/FeatureStyleEncoder/trainer.py
++++ b/models/FeatureStyleEncoder/trainer.py
+@@ -13,2 +12,0 @@
+-import face_alignment
+-import lpips
+--- a/models/encoder4editing/models/stylegan2/model.py
++++ b/models/encoder4editing/models/stylegan2/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B.hairfastgan.noise import noise as feature_noise
+@@ -285 +286 @@
+-            noise = image.new_empty(batch, 1, height, width).normal_()
++            noise = feature_noise.normal(batch, 1, height, width, device=image.device, dtype=image.dtype)
+--- a/models/face_parsing/model.py
++++ b/models/face_parsing/model.py
+@@ -15,2 +15,2 @@
+-seg_mean = torch.from_numpy(np.array([[0.485, 0.456, 0.406]])).float().cuda().reshape(1,3,1,1)
+-seg_std = torch.from_numpy(np.array([[0.229, 0.224, 0.225]])).float().cuda().reshape(1,3,1,1)
++seg_mean = torch.from_numpy(np.array([[0.485, 0.456, 0.406]])).float().to('npu').reshape(1,3,1,1)
++seg_std = torch.from_numpy(np.array([[0.229, 0.224, 0.225]])).float().to('npu').reshape(1,3,1,1)
+--- a/models/sean_codes/models/networks/__init__.py
++++ b/models/sean_codes/models/networks/__init__.py
+@@ -43,2 +43,2 @@
+-        assert(torch.cuda.is_available())
+-        net.cuda()
++        assert(torch.npu.is_available())
++        net.to('npu')
+--- a/models/sean_codes/models/networks/normalization.py
++++ b/models/sean_codes/models/networks/normalization.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B.hairfastgan.noise import noise as feature_noise
+@@ -111 +112 @@
+-        added_noise = (torch.randn(x.shape[0], x.shape[3], x.shape[2], 1, device='cuda') * self.noise_var).transpose(1, 3)
++        added_noise = (feature_noise.normal(x.shape[0], x.shape[3], x.shape[2], 1, device='npu') * self.noise_var).transpose(1, 3)
+--- a/models/sean_codes/models/pix2pix_model.py
++++ b/models/sean_codes/models/pix2pix_model.py
+@@ -25,4 +25,2 @@
+-        self.FloatTensor = torch.cuda.FloatTensor if self.use_gpu() \
+-            else torch.FloatTensor
+-        self.ByteTensor = torch.cuda.ByteTensor if self.use_gpu() \
+-            else torch.ByteTensor
++        self.FloatTensor = lambda *shape: torch.empty(*shape, dtype=torch.float32, device='npu')
++        self.ByteTensor = lambda *shape: torch.empty(*shape, dtype=torch.uint8, device='npu')
+@@ -130 +128 @@
+-                    data[param] = data[param].cuda(non_blocking=True)
++                    data[param] = data[param].to('npu', non_blocking=True)
+@@ -134 +132 @@
+-                        data['obj_dic'][str(idx)]['ACE'] = data['obj_dic'][str(idx)]['ACE'].cuda(non_blocking=True)
++                        data['obj_dic'][str(idx)]['ACE'] = data['obj_dic'][str(idx)]['ACE'].to('npu', non_blocking=True)
+@@ -289 +287 @@
+-                np.load(os.path.join(average_style_code_folder, str(i), style_code_path + '.npy'))).cuda()
++                np.load(os.path.join(average_style_code_folder, str(i), style_code_path + '.npy'))).to('npu')
+--- a/models/stylegan2/model.py
++++ b/models/stylegan2/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B.hairfastgan.noise import noise as feature_noise
+@@ -291 +292 @@
+-            noise = image.new_empty(batch, 1, height, width).normal_()
++            noise = feature_noise.normal(batch, 1, height, width, device=image.device, dtype=image.dtype)
+--- a/models/stylegan2/op/fused_act.py
++++ b/models/stylegan2/op/fused_act.py
+@@ -10,7 +10 @@
+-fused = load(
+-    "fused",
+-    sources=[
+-        os.path.join(module_path, "fused_bias_act.cpp"),
+-        os.path.join(module_path, "fused_bias_act_kernel.cu"),
+-    ],
+-)
++fused = None
+@@ -86 +80 @@
+-    if input.device.type == "cpu":
++    if input.device.type != "cuda":
+--- a/models/stylegan2/op/upfirdn2d.py
++++ b/models/stylegan2/op/upfirdn2d.py
+@@ -10,7 +10 @@
+-upfirdn2d_op = load(
+-    "upfirdn2d",
+-    sources=[
+-        os.path.join(module_path, "upfirdn2d.cpp"),
+-        os.path.join(module_path, "upfirdn2d_kernel.cu"),
+-    ],
+-)
++upfirdn2d_op = None
+@@ -146 +140 @@
+-    if input.device.type == "cpu":
++    if input.device.type != "cuda":
+@@ -187 +181,7 @@
+-    out = F.conv2d(out, w)
++    # Match the FP32 FIR kernel even when the rest of StyleGAN uses HF32.
++    allow_hf32 = torch.npu.conv.allow_hf32
++    torch.npu.conv.allow_hf32 = False
++    try:
++        out = F.conv2d(out, w)
++    finally:
++        torch.npu.conv.allow_hf32 = allow_hf32
+--- a/utils/bicubic.py
++++ b/utils/bicubic.py
+@@ -45,2 +45,2 @@
+-        filters1 = self.k1.type('torch{}.FloatTensor'.format(self.cuda))
+-        filters2 = self.k2.type('torch{}.FloatTensor'.format(self.cuda))
++        filters1 = self.k1.to(device=x.device, dtype=x.dtype)
++        filters2 = self.k2.to(device=x.device, dtype=x.dtype)
+@@ -73 +73 @@
+-            return x.type('torch.ByteTensor'.format(self.cuda))
++            return x.to(torch.uint8)
+--- a/utils/image_utils.py
++++ b/utils/image_utils.py
+@@ -28 +28 @@
+-    def __init__(self, dilate_erosion=5, device='cuda'):
++    def __init__(self, dilate_erosion=5, device='npu'):
+@@ -38 +38 @@
+-        mask = F.interpolate(mask, size=(256, 256), mode='nearest')
++        mask = F.interpolate(mask.float(), size=(256, 256), mode='nearest')
+@@ -67,2 +67,2 @@
+-    final_mask = get_segmentation(final_image.cuda().unsqueeze(0), resize=False)
+-    face_mask = get_segmentation(face_image.cuda().unsqueeze(0), resize=False)
++    final_mask = get_segmentation(final_image.to('npu').unsqueeze(0), resize=False)
++    face_mask = get_segmentation(face_image.to('npu').unsqueeze(0), resize=False)
+--- a/utils/seed.py
++++ b/utils/seed.py
+@@ -6,0 +7,2 @@
++from tianyi.platforms.Ascend_910B.hairfastgan.noise import noise
++
+@@ -10,4 +12,3 @@
+-    torch.cuda.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
+-    torch.backends.cudnn.benchmark = False
+-    torch.backends.cudnn.deterministic = True
++    torch.npu.manual_seed(seed)
++    torch.npu.manual_seed_all(seed)
++    noise.reset(seed)
+--- a/utils/shape_predictor.py
++++ b/utils/shape_predictor.py
+@@ -149 +149 @@
+-            img = img.resize(rsize, PIL.Image.ANTIALIAS)
++            img = img.resize(rsize, PIL.Image.Resampling.LANCZOS)
+--- a/utils/time.py
++++ b/utils/time.py
+@@ -10 +10 @@
+-    torch.cuda.current_stream().synchronize()
++    torch.npu.synchronize()
+--- a/clip/clip.py
++++ b/clip/clip.py
+@@ -6 +6 @@
+-from pkg_resources import packaging
++import packaging.version
+@@ -120 +120 @@
+-        model_path = _download(_MODELS[name], download_root or os.path.expanduser("~/.cache/clip"))
++        model_path = _download(_MODELS[name], download_root or os.path.join(os.environ["TORCH_HOME"], "clip"))

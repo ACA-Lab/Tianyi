@@ -783,6 +783,7 @@
 
 - [Qwen2VL-Flux](qwen2vl_flux/)
 - [VIBE Image Edit](vibe_image_edit/)
+- [HairFastGAN](hairfastgan/)
 - [TryOffAnyone](tryoffanyone/)
 - [Leffa](leffa/)
 - [MagicQuill](magicquill/)

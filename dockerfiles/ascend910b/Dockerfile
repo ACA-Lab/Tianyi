@@ -909,3 +909,17 @@ RUN root=/opt/tianyi/tryoffanyone && mkdir -p "$root" \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone-local-checkpoints.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch \
     && rm /tmp/tryoffanyone-local-checkpoints.patch /tmp/tryoffanyone.patch
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/hairfastgan addict==2.4.0 dlib-bin==19.24.6 dill==0.3.6
+ARG HAIRFASTGAN_REVISION=49e98019c9243d1991c19d45764fc3340a498de2
+ARG HAIRFAST_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
+COPY ascend910b/hairfastgan.patch ascend910b/hairfastgan_abn.py /tmp/
+RUN root=/opt/tianyi/hairfastgan && src="HairFastGAN-$HAIRFASTGAN_REVISION" \
+    && curl -fsSL "https://codeload.github.com/AIRI-Institute/HairFastGAN/tar.gz/$HAIRFASTGAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$src/LICENSE" "$src/hair_swap.py" "$src/models" "$src/utils" "$src/losses" "$src/datasets" \
+    && curl -fsSL "https://codeload.github.com/openai/CLIP/tar.gz/$HAIRFAST_CLIP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --transform='s,/LICENSE$,/clip/LICENSE,' "CLIP-$HAIRFAST_CLIP_REVISION/clip" "CLIP-$HAIRFAST_CLIP_REVISION/LICENSE" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/hairfastgan.patch \
+    && cp /tmp/hairfastgan_abn.py "$root/models/face_parsing/modules/functions.py" \
+    && cp /tmp/hairfastgan_abn.py "$root/models/CtrlHair/external_code/face_parsing/modules/functions.py" \
+    && rm /tmp/hairfastgan.patch /tmp/hairfastgan_abn.py

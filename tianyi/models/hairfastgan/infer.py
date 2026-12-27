@@ -25,10 +25,15 @@ WEIGHT_FILES = [
     "pretrained_models/ShapeAdaptor/mask_generator.pth",
     "pretrained_models/BiSeNet/face_parsing_79999_iter.pth",
     "pretrained_models/encoder4editing/e4e_ffhq_encode.pt",
+    "pretrained_models/FeatureStyleEncoder/143_enc.pth",
+    "pretrained_models/FeatureStyleEncoder/79999_iter.pth",
+    "pretrained_models/FeatureStyleEncoder/backbone.pth",
+    "pretrained_models/FeatureStyleEncoder/psp_ffhq_encode.pt",
+    "pretrained_models/sean_checkpoints/CelebA-HQ_pretrained/latest_net_G.pth",
 ]
 
 
-def main():
+def main(*, device="cuda"):
     from hair_swap import HairFast, get_parser
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -42,7 +47,7 @@ def main():
         snapshot_download(REPO, revision=REVISION, allow_patterns=WEIGHT_FILES)
     )
     options = get_parser().parse_args([])
-    options.device = "cuda"
+    options.device = device
     previous = Path.cwd()
     with TemporaryDirectory() as name:
         work = Path(name)
@@ -57,6 +62,8 @@ def main():
                 image = model.swap(
                     *row["image"], seed=row["seed"], align=not row.get("aligned", False)
                 )
+                if isinstance(image, tuple):
+                    image = image[0]
                 row["output"].parent.mkdir(parents=True, exist_ok=True)
                 save_image(image, str(row["output"]))
         finally:
