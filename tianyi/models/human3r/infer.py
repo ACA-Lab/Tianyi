@@ -14,14 +14,14 @@ from src.dust3r.inference import inference_recurrent_lighter
 from src.dust3r.model import ARCroco3DStereo
 
 
-def predict(frames):
+def predict(frames, *, device="cuda"):
     # Import after the author model has initialized its pose heads.
     from dust3r.utils.camera import pose_encoding_to_camera
 
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    torch.cuda.manual_seed_all(42)
+    torch.get_device_module(device).manual_seed_all(42)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     torch.set_num_threads(4)
@@ -35,7 +35,7 @@ def predict(frames):
             hash_prefix=config["mean_params"]["sha256"],
         )
     checkpoint = hf_hub_download(**config["checkpoint"])
-    model = ARCroco3DStereo.from_pretrained(checkpoint).to("cuda").eval()
+    model = ARCroco3DStereo.from_pretrained(checkpoint).to(device).eval()
     views = prepare_input(
         [str(frame) for frame in frames],
         [True] * len(frames),
@@ -46,7 +46,7 @@ def predict(frames):
         reset_interval=100,
     )
     with torch.inference_mode():
-        output, _ = inference_recurrent_lighter(views, model, "cuda", use_ttt3r=True)
+        output, _ = inference_recurrent_lighter(views, model, device, use_ttt3r=True)
     return np.stack(
         [
             pose_encoding_to_camera(row["camera_pose"].clone()).squeeze(0).cpu().numpy()
@@ -55,13 +55,13 @@ def predict(frames):
     )
 
 
-def main():
+def main(run=predict):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", required=True, type=Path, nargs="+")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    np.save(args.output, predict(args.frames))
+    np.save(args.output, run(args.frames))
 
 
 if __name__ == "__main__":

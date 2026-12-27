@@ -4,13 +4,12 @@ import argparse
 import hashlib
 import json
 import tarfile
+from importlib import import_module
 from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
 from scipy.spatial.transform import Rotation
-
-from tianyi.models.human3r.infer import predict
 
 SEQUENCE = "rgbd_dataset_freiburg3_walking_xyz"
 URL = f"https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/{SEQUENCE}.tgz"
@@ -79,13 +78,15 @@ def score(predicted, truth):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["human3r"], required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
-    output = parser.parse_args().output_dir
+    args = parser.parse_args()
+    output = args.output_dir
+    inference = import_module(f"{model_package}.{args.model}.infer")
     frames, truth, deltas = prepare(output / "frames")
-    predicted = predict(frames)
+    predicted = inference.predict(frames)
     np.save(output / "predicted.npy", predicted)
     np.save(output / "ground_truth.npy", truth)
     metrics = score(predicted, truth)

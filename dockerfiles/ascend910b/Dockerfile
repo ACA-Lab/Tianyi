@@ -1013,3 +1013,17 @@ RUN root=/opt/tianyi/xverse \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.32.2 peft==0.14.0 webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/xverse.tgz /tmp/xverse.patch
+
+COPY human3r-inference.patch ascend910b/human3r.patch /tmp/
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/human3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/fanegg/Human3R/tar.gz/$HUMAN3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/demo.py' '*/add_ckpt_path.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/human3r-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/human3r.patch \
+    && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
+    && cd "$root/src" \
+    && sed -i 's/device_type="cuda"/device_type="npu"/g' croco/models/blocks.py dust3r/blocks.py \
+    && sed -i 's/torch\.cuda\.amp/torch.npu.amp/g' dust3r/inference.py dust3r/heads/dpt_head.py dust3r/heads/linear_head.py \
+    && python -m pip install --no-cache-dir --no-deps smplx==0.1.28 \
+    && rm /tmp/human3r-inference.patch /tmp/human3r.patch

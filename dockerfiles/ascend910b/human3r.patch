@@ -1,0 +1,32 @@
+--- a/src/croco/models/pos_embed.py
++++ b/src/croco/models/pos_embed.py
+@@ -170,10 +170,13 @@
+             assert positions.ndim == 3 and positions.shape[-1] == 2  # Batch, Seq, 2
+-            cos, sin = self.get_cos_sin(
+-                D, int(positions.max()) + 1, tokens.device, tokens.dtype
+-            )
+-            # split features into two along the feature dimension, and apply rope1d on each half
+-            y, x = tokens.chunk(2, dim=-1)
+-            y = self.apply_rope1d(y, positions[:, :, 0], cos, sin)
+-            x = self.apply_rope1d(x, positions[:, :, 1], cos, sin)
+-            tokens = torch.cat((y, x), dim=-1)
+-            return tokens
++            # CUDA cuRoPE multiplies signed coordinates by frequencies.
++            # The pose token has position (-1,-1), invalid for embedding.
++            quarter = D // 2
++            key = (quarter, tokens.device)
++            if key not in self.cache:
++                inv = self.F0 / (self.base ** (torch.arange(quarter).float() / quarter))
++                self.cache[key] = inv.to(tokens.device)
++            angles = positions.float().unsqueeze(-1) * self.cache[key]
++            cos = angles.cos()[:, None].to(tokens.dtype)
++            sin = angles.sin()[:, None].to(tokens.dtype)
++            u, v = tokens.unflatten(-1, (2, 2, quarter)).unbind(-2)
++            return torch.stack((u * cos - v * sin, v * cos + u * sin), dim=-2).flatten(-3)
+--- a/src/dust3r/model.py
++++ b/src/dust3r/model.py
+@@ -102,3 +102,3 @@
+         print("... loading model from", model_path)
+-    ckpt = torch.load(model_path, map_location="cpu")
++    ckpt = torch.load(model_path, map_location="cpu", weights_only=False)
+     args = ckpt["args"].model.replace(
