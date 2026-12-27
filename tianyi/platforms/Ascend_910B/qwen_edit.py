@@ -3,6 +3,7 @@
 import json
 from collections import deque
 from contextlib import contextmanager
+from functools import partial
 from pathlib import Path
 from types import MethodType
 from unittest.mock import patch
@@ -180,6 +181,22 @@ def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests
                     if isinstance(layer, RMSNorm):
                         layer.forward = MethodType(rms_norm, layer)
         pipe.edit_batch(requests, edit, config["sampling"])
+
+
+def run_checkpoint(name, edit, *, original=False):
+    pipeline = StagedOriginalPipeline if original else StagedEditPipeline
+
+    def load_pipeline(config):
+        torch.set_num_threads(4)
+        return pipeline.from_pretrained(
+            config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
+        )
+
+    with (
+        edit_noise(original=original),
+        patch.dict(qwen.ROPE_PER_DEVICE, npu=partial(rotate, use_real=False)),
+    ):
+        run_staged(name, load_pipeline, edit)
 
 
 def main(

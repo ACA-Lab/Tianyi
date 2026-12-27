@@ -24,6 +24,7 @@ JUDGE_451 = {
     "flux1_fill_dev",
     "nunchaku_flux_fill",
     "qwen_edit_anything_to_real",
+    "qwen_image_edit_2509",
     "qwen_image_edit_pruning",
     "spatialedit_16b",
     "ovedrive_qwen_edit_2509_nf4",

@@ -730,6 +730,7 @@
 - [Ovedrive Qwen Edit NF4](ovedrive_qwen_edit_nf4/)
 - [FASHN VTON 1.5](fashn_vton_15/)
 - [SpatialEdit-16B](spatialedit_16b/)
+- [Qwen-Image-Edit-2509](qwen_image_edit_2509/)
 - [Qwen-Image-Edit-Pruning](qwen_image_edit_pruning/)
 - [Anything2Real Alpha](qwen_edit_anything_to_real/)
 - [InstantX Qwen ControlNet Inpainting](instantx_qwen_controlnet_inpaint/)
