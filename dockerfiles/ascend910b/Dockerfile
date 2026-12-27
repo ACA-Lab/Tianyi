@@ -581,7 +581,10 @@ RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wam \
 ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
 RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION', '/tmp/lightningdit.tgz')" \
-    && tar -xzf /tmp/lightningdit.tgz -C "$root" --strip-components=1 --wildcards '*/tokenizer/autoencoder.py' '*/LICENSE' \
+    && tar -xzf /tmp/lightningdit.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/models/*.py' '*/transport/*.py' '*/tokenizer/__init__.py' '*/tokenizer/autoencoder.py' '*/LICENSE' \
+    && ln -s /opt/wan/timm /opt/vbench/fairscale "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" torchdiffeq==0.2.5 \
     && rm /tmp/lightningdit.tgz
 
 RUN python -m pip install --no-cache-dir --no-deps msgpack==1.1.1

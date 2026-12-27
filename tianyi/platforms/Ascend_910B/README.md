@@ -471,6 +471,10 @@
 - [Shells](fastgan_shells/)
 - [Universe](fastgan_universe/)
 
+## Class-conditional image generation
+
+- [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
+
 ## R3GAN
 
 - [FFHQ 256](r3gan_ffhq256/)
