@@ -1750,3 +1750,13 @@ RUN root=/opt/tianyi/anyflow \
     && sed -i 's/[[:space:]]*$//' "$root/far/models/transformer_far_wan_model.py" "$root/far/pipelines/pipeline_wan_anyflow.py" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow.patch \
     && rm /tmp/anyflow.patch
+
+ARG VBVR_REVISION=14883ca418249c2d36e48c9f7935b93a87df047a
+RUN root=/opt/tianyi/vbvr-ltx23 && mkdir -p "$root" \
+    && source="VBVR-Wan2.2-$VBVR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Video-Reason/VBVR-Wan2.2/tar.gz/$VBVR_REVISION" -o /tmp/vbvr.tgz \
+    && tar xzf /tmp/vbvr.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && sed -i '/^from \.data import /d' "$root/diffsynth/core/__init__.py" \
+    && sed -i '/^from \.flow_match /!d' "$root/diffsynth/diffusion/__init__.py" \
+    && sed -i '/^from modelscope import snapshot_download$/d; /^            snapshot_download(/i\            from modelscope import snapshot_download' "$root/diffsynth/core/loader/config.py" \
+    && rm /tmp/vbvr.tgz
