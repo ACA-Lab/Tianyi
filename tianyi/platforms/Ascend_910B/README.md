@@ -938,6 +938,7 @@
 - [Wan2.1-Fun-14B-InP Q4_K_M](wan21_fun_inp_14b_q4_k_m/)
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
+- [Phantom Wan 14B FusionX Q6_K](phantom_wan14b_fusionx_q6_k/)
 - [MAGREF Wan2.1 I2V Q6_K](magref_wan21_i2v_q6_k/)
 - [Self-Forcing 2.1 I2V F16](self_forcing_21_i2v_f16/)
 - [Wan2.1 FLF2V 720p Q3_K_S](wan21_flf2v_q3_k_s/)
