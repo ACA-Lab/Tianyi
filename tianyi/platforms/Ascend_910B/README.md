@@ -304,6 +304,7 @@
 - [Fantassified Icons](fantassified_icons/)
 - [Kurzgesagt Style Finetune](kurzgesagt_style_finetune/)
 - [Small Stable Diffusion](small_sd/)
+- [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
 
 ## SDXS
 
