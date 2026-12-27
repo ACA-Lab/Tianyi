@@ -139,6 +139,7 @@ for name in (
     "klein_base_9b_distill_lora",
     "klein_real_characters",
     "klein_refcontrol_canny",
+    "quantstack_klein_9b_kv_gguf",
 ):
     JUDGE_PATHS[name] = "/opt/comfy-qwen:/opt/sd15"
 

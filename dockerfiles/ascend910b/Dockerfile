@@ -1160,6 +1160,15 @@ RUN root=/opt/tianyi/kairos-dmd && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/kairos-dmd.patch \
     && rm /tmp/kairos-dmd.patch
 
+COPY comfy-edit-plugins.env /tmp/
+RUN . /tmp/comfy-edit-plugins.env \
+    && src="https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/$FLUX_KV_REVISION" \
+    && curl -fsSL --retry 3 "$src/nodes/Flux/KV%20Cache/flux_kv_cache_gguf.py" -o /opt/comfy/flux_kv_cache_gguf.py \
+    && curl -fsSL --retry 3 "$src/LICENSE" -o /opt/comfy/flux-kv-LICENSE \
+    && echo '37cc5d544e1144c108545c05a44a52997e108af56ba7f7428901a18fea7eeb14  /opt/comfy/flux_kv_cache_gguf.py' | sha256sum -c - \
+    && echo 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  /opt/comfy/flux-kv-LICENSE' | sha256sum -c - \
+    && rm /tmp/comfy-edit-plugins.env
+
 ARG RES4LYF_REV=56e44755d866c87ff9cb4b6608c8e42155db6ecc
 COPY ascend910b/res4lyf.patch /tmp/
 RUN root=/opt/comfy/RES4LYF && mkdir -p "$root" \
