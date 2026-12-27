@@ -301,6 +301,7 @@
 - [Poolsuite Diffusion](poolsuite_diffusion/)
 - [Dark Victorian Artstyle](dark_victorian_artstyle/)
 - [Borderlands](borderlands/)
+- [Fantassified Icons](fantassified_icons/)
 
 ## SDXS
 
