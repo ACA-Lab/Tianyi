@@ -858,3 +858,4 @@
 - [LTX-2.3 3DREAL](ltx23_3dreal/)
 - [LTX-2.3 Colorizer](ltx23_colorizer/)
 - [LTX-2.3 MergeGreen](ltx23_mergegreen/)
+- [LTX-2 Pose Control](ltx2_pose_control/)

@@ -22,13 +22,17 @@ def guide_batch(directory, count, size):
     return np.stack(batch)
 
 
-def main(*, server_args=None):
+def parse_request():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--guide-dir", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+    return parser.parse_args()
+
+
+def main(*, server_args=None):
+    args = parse_request()
 
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())

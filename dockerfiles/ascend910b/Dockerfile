@@ -1114,3 +1114,23 @@ RUN root=/opt/comfy/int8fast && mkdir -p "$root" \
     && sed -i 's/\r$//' "$root/int8_quant.py" \
     && patch -l --fuzz=0 -p1 -d "$root" -i /tmp/int8-fast.patch \
     && rm /tmp/int8-fast.patch
+
+ARG OPENPOSE_REV=ed85cd1e25a5ed592f7d8178495b4483de0331bf
+ARG DWPOSE_AUX_REV=0cd290477128d42cdc3e76a826a402d866e8c684
+RUN root=/opt/tianyi/annotators-openpose && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lllyasviel/ControlNet/tar.gz/$OPENPOSE_REV" -o /tmp/openpose.tgz \
+    && echo '7444581d6ad4dae7a9259836bc030e30a89a0c272668b7d10c927d904c64516f  /tmp/openpose.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/openpose.tgz -C "$root" --strip-components=1 \
+        "ControlNet-$OPENPOSE_REV/LICENSE" "ControlNet-$OPENPOSE_REV/annotator/openpose/LICENSE" \
+        "ControlNet-$OPENPOSE_REV/annotator/openpose/body.py" "ControlNet-$OPENPOSE_REV/annotator/openpose/model.py" \
+        "ControlNet-$OPENPOSE_REV/annotator/openpose/util.py" \
+    && touch "$root/annotator/__init__.py" "$root/annotator/openpose/__init__.py" \
+    && root=/opt/tianyi/davis-pose && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REV" -o /tmp/dwpose.tgz \
+    && echo '7f562506752443486551ba1d2467a9900baa224c6e0de790f665090326fcf1d7  /tmp/dwpose.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/dwpose.tgz -C "$root" --strip-components=2 \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/__init__.py" \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/util.py" \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/dwpose" \
+    && tar -xOf /tmp/dwpose.tgz "comfyui_controlnet_aux-$DWPOSE_AUX_REV/LICENSE.txt" > "$root/LICENSE" \
+    && rm /tmp/dwpose.tgz /tmp/openpose.tgz

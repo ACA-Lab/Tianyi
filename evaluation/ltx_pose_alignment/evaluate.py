@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/ltx2_pose_control")
@@ -19,14 +19,22 @@ def main():
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = ROOT / "scripts/run_a100.sh"
+    if ascend:
+        models = ROOT / "tianyi/platforms/Ascend_910B"
+        env["TIANYI_ASCEND_PYTHONPATH"] = (
+            "/opt/tianyi/davis-pose:/opt/tianyi/annotators-openpose:/opt/tianyi/wam:/opt/vbench"
+        )
+        prepare = score = ["bash", ROOT / "scripts/run_ascend910b.sh"]
+    else:
+        models = ROOT / "tianyi/models"
+        launcher = ROOT / "scripts/run_a100.sh"
+        prepare = [launcher, "a100-cu124-davis-pose", "python"]
+        score = [launcher, "a100-cu117-openpose", "/opt/vbench/bin/python"]
     fixture = json.loads(Path(__file__).with_name("fixture.json").read_text())
     if not args.score_only:
         subprocess.run(
             [
-                launcher,
-                "a100-cu124-davis-pose",
-                "python",
+                *prepare,
                 "-m",
                 "evaluation.ltx_pose_alignment.prepare",
             ],
@@ -35,7 +43,7 @@ def main():
         )
         subprocess.run(
             [
-                ROOT / "tianyi/models/ltx2_pose_control/run.sh",
+                models / "ltx2_pose_control/run.sh",
                 "--guide-dir",
                 "/outputs/guide",
                 "--prompt",
@@ -51,9 +59,7 @@ def main():
 
     subprocess.run(
         [
-            launcher,
-            "a100-cu117-openpose",
-            "/opt/vbench/bin/python",
+            *score,
             "-m",
             "evaluation.ltx_pose_alignment.score",
         ],
