@@ -1503,3 +1503,11 @@ RUN . /tmp/model-sources.env \
     && ln -s /opt/tianyi/lightningdit/torchdiffeq /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" pytorch-lightning==2.6.6 \
     && rm /tmp/hy3d-bench* /tmp/ultrashape* /tmp/model-sources.env
+
+# LTX pose alignment still uses the CPU detector.
+COPY ascend910b/openpose.patch /tmp/openpose.patch
+RUN root=/opt/tianyi/coco-keypoints \
+    && cp -R /opt/tianyi/annotators-openpose "$root" \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/openpose.patch \
+    && rm /tmp/openpose.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" pycocotools==2.0.11

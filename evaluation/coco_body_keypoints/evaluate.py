@@ -8,21 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def evaluate(runner, model, output_name, **environment):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/annotators_openpose")
+        "--output-dir", type=Path, default=Path("outputs") / output_name
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    profile = [ROOT / "scripts/run_a100.sh", "a100-cu124-annotators"]
+    env = {**os.environ, **environment, "TIANYI_OUTPUT_DIR": str(output)}
     subprocess.run(
         [
-            *profile,
-            "python",
+            *runner,
             "-m",
             "evaluation.coco_body_keypoints.prepare",
             *(["--annotations-only"] if args.score_only else []),
@@ -33,7 +31,7 @@ def main():
     if not args.score_only:
         subprocess.run(
             [
-                ROOT / "tianyi/models/annotators_openpose/run.sh",
+                model,
                 "--requests",
                 "/outputs/requests.json",
                 "--output-dir",
@@ -43,9 +41,17 @@ def main():
             env=env,
         )
     subprocess.run(
-        [*profile, "python", "-m", "evaluation.coco_body_keypoints.score"],
+        [*runner, "-m", "evaluation.coco_body_keypoints.score"],
         check=True,
         env=env,
+    )
+
+
+def main():
+    evaluate(
+        [ROOT / "scripts/run_a100.sh", "a100-cu124-annotators", "python"],
+        ROOT / "tianyi/models/annotators_openpose/run.sh",
+        "annotators_openpose",
     )
 
 
