@@ -1335,3 +1335,13 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 https://raw.githubusercontent.com/Lightricks/LTX-2/c1b4675863c07c59c92e502446cccdaedbe5889c/LICENSE -o "$root/LICENSE" \
     && ln -s /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
     && rm /tmp/model-sources.env
+
+# Qwen's Python transformer and weight packer run without Nunchaku's CUDA extension.
+COPY ascend910b/nunchaku-int4.patch /tmp/
+RUN root=/opt/tianyi/nunchaku && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/00ba7eaf404a5995d865f8ee1cff1ef0f3562062 \
+        | tar -xz --strip-components=1 -C "$root" --exclude='*/__init__.py' --wildcards \
+            '*/LICENCE.txt' '*/nunchaku/utils.py' '*/nunchaku/lora/flux/*.py' '*/nunchaku/ops/*.py' \
+            '*/nunchaku/models/*.py' \
+    && patch -l --fuzz=0 -d "$root/nunchaku" -p1 -i /tmp/nunchaku-int4.patch \
+    && rm /tmp/nunchaku-int4.patch

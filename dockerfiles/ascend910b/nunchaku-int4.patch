@@ -1,0 +1,93 @@
+--- a/models/transformers/transformer_qwenimage.py
++++ b/models/transformers/transformer_qwenimage.py
+@@ -22,5 +22,4 @@
+ from huggingface_hub import utils
+
+-from ...utils import get_precision
+ from ..attention import NunchakuBaseAttention, NunchakuFeedForward
+ from ..attention_processors.qwenimage import NunchakuQwenImageNaiveFA2Processor
+@@ -395,8 +394,5 @@
+         transformer = transformer.to(torch_dtype)
+
+-        precision = get_precision()
+-        if precision == "fp4":
+-            precision = "nvfp4"
+-        transformer._patch_model(precision=precision, rank=rank)
++        transformer._patch_model(precision="int4", rank=rank)
+
+         transformer = transformer.to_empty(device=device)
+@@ -460,5 +456,5 @@
+             self.offload_manager = None
+             gc.collect()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+     def forward(
+@@ -528,9 +524,9 @@
+         image_rotary_emb = self.pos_embed(img_shapes, txt_seq_lens, device=hidden_states.device)
+
+-        compute_stream = torch.cuda.current_stream()
++        compute_stream = torch.npu.current_stream()
+         if self.offload:
+             self.offload_manager.initialize(compute_stream)
+         for block_idx, block in enumerate(self.transformer_blocks):
+-            with torch.cuda.stream(compute_stream):
++            with torch.npu.stream(compute_stream):
+                 if self.offload:
+                     block = self.offload_manager.get_block(block_idx)
+@@ -567,5 +563,5 @@
+         output = self.proj_out(hidden_states)
+
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         if not return_dict:
+@@ -625,3 +621,3 @@
+                 warn("Skipping moving the model to GPU as offload is enabled", UserWarning)
+                 return self
+-        return super(type(self), self).to(*args, **kwargs)
++        return super().to(*args, **kwargs)
+--- a/ops/gemm.py
++++ b/ops/gemm.py
+@@ -7,5 +7,4 @@
+ import torch
+
+-from .._C import ops
+
+
+@@ -128,4 +127,6 @@
+     if alpha is None:
+         alpha = 1.0
++    from .._C import ops
++
+     ops.gemm_w4a4(
+         act,
+--- a/ops/gemv.py
++++ b/ops/gemv.py
+@@ -5,5 +5,4 @@
+ import torch
+
+-from .._C import ops
+
+
+@@ -54,3 +53,5 @@
+     - group_size: quantization group size
+     """
++    from .._C import ops
++
+     return ops.gemv_awq(in_feats, kernel, scaling_factors, zeros, m, n, k, group_size)
+--- a/ops/quantize.py
++++ b/ops/quantize.py
+@@ -5,5 +5,4 @@
+ import torch
+
+-from .._C import ops
+ from ..utils import ceil_divide
+
+@@ -78,4 +77,6 @@
+         lora_act_out = torch.empty(batch_size_pad, rank, dtype=torch.float32, device=input.device)
+
++    from .._C import ops
++
+     ops.quantize_w4a4_act_fuse_lora(input, output, oscales, lora_down, lora_act_out, smooth, fuse_glu, fp4)
+     return output, oscales, lora_act_out
