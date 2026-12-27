@@ -791,6 +791,7 @@
 - [NAVA](nava/)
 - [I2VGen-XL](i2vgen_xl/)
 - [JoyVASA](joyvasa/)
+- [LivePortrait](liveportrait/)
 - [Lumen](lumen/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
 - [Wan2.1-Fun-Reward-LoRAs](wan21_fun_reward_loras/)

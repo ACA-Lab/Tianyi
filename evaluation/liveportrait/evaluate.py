@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -88,6 +90,41 @@ def score(work_dir, detector_root):
         "bbox_xyxy": box,
         "per_frame": values,
     }
+
+
+def run_example(runner, scorer, output_dir, description, *, score_env):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--output-dir", type=Path, default=output_dir)
+    args = parser.parse_args()
+    prepare(args.output_dir)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    subprocess.run(
+        [
+            runner,
+            "--source",
+            "/outputs/s9.jpg",
+            "--driving",
+            "/outputs/d5.pkl",
+            "--seed",
+            "42",
+            "--output-dir",
+            "/outputs",
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            *scorer,
+            "-m",
+            "evaluation.liveportrait.evaluate",
+            "score",
+            "--work-dir",
+            "/outputs",
+        ],
+        env={**env, **score_env},
+        check=True,
+    )
 
 
 def main():

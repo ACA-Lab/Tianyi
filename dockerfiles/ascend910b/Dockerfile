@@ -1448,3 +1448,15 @@ RUN root=/opt/tianyi/joyvasa && mkdir -p "$root" \
         tyro==0.9.17 docstring-parser==0.16 shtab==1.7.2 typeguard==4.4.2 \
     && ln -s /opt/wan/cv2 /opt/wan/timm /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
     && rm /tmp/joy.tgz /tmp/joyvasa-checkpoints.patch /tmp/joyvasa.patch
+
+COPY ascend910b/liveportrait.patch /tmp/
+RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/KlingAIResearch/LivePortrait/tar.gz/9b294b3d0536135442ea73cb01e6cb3ca7029dd3 -o /tmp/live.tgz \
+    && echo '14db8304a3eb98461ec5c19f95a1b46b996ea7daa9cbbcf113b9139d60e0f3be  /tmp/live.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/live.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/liveportrait.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        onnxruntime==1.20.1 pykalman==0.9.7 tyro==0.8.5 docstring-parser==0.16 shtab==1.7.1 \
+        rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
+    && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
+    && rm /tmp/live.tgz /tmp/liveportrait.patch

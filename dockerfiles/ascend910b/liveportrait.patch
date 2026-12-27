@@ -1,0 +1,114 @@
+--- a/src/live_portrait_pipeline.py
++++ b/src/live_portrait_pipeline.py
+@@ -37,5 +37,5 @@
+     def __init__(self, inference_cfg: InferenceConfig, crop_cfg: CropConfig):
+         self.live_portrait_wrapper: LivePortraitWrapper = LivePortraitWrapper(inference_cfg=inference_cfg)
+-        self.cropper: Cropper = Cropper(crop_cfg=crop_cfg)
++        self.cropper: Cropper = Cropper(crop_cfg=crop_cfg, flag_force_cpu=True)
+
+     def make_motion_template(self, I_lst, c_eyes_lst, c_lip_lst, **kwargs):
+--- a/src/live_portrait_wrapper.py
++++ b/src/live_portrait_wrapper.py
+@@ -37,7 +37,7 @@
+                     self.device = 'mps'
+                 else:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:' + str(self.device_id)
+             except:
+-                self.device = 'cuda:' + str(self.device_id)
++                self.device = 'npu:' + str(self.device_id)
+
+         model_config = yaml.load(open(inference_cfg.models_config, 'r'), Loader=yaml.SafeLoader)
+@@ -72,5 +72,5 @@
+             ctx = contextlib.nullcontext()
+         else:
+-            ctx = torch.autocast(device_type=self.device[:4], dtype=torch.float16,
++            ctx = torch.autocast(device_type=self.device.split(":")[0], dtype=torch.float16,
+                                  enabled=self.inference_cfg.flag_use_half_precision)
+         return ctx
+@@ -352,7 +352,7 @@
+                     self.device = 'mps'
+                 else:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:' + str(self.device_id)
+             except:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:' + str(self.device_id)
+
+         model_config = yaml.load(open(inference_cfg.models_config, 'r'), Loader=yaml.SafeLoader)
+--- a/src/utils/video.py
++++ b/src/utils/video.py
+@@ -9,7 +9,9 @@
+ import os.path as osp
+ import numpy as np
+ import subprocess
++import av
+ import imageio
++import imageio_ffmpeg
+ import cv2
+ from rich.progress import track
+
+@@ -158,52 +160,20 @@
+     if osp.isdir(video_path):
+         return False
+
+-    cmd = [
+-        'ffprobe',
+-        '-v', 'error',
+-        '-select_streams', 'a',
+-        '-show_entries', 'stream=codec_type',
+-        '-of', 'default=noprint_wrappers=1:nokey=1',
+-        f'"{video_path}"'
+-    ]
+-
+-    try:
+-        # result = subprocess.run(cmd, capture_output=True, text=True)
+-        result = exec_cmd(' '.join(cmd))
+-        if result.returncode != 0:
+-            log(f"Error occurred while probing video: {result.stderr}")
+-            return False
+-
+-        # Check if there is any output from ffprobe command
+-        return bool(result.stdout.strip())
+-    except Exception as e:
+-        log(
+-            f"Error occurred while probing video: {video_path}, "
+-            "you may need to install ffprobe! (https://ffmpeg.org/download.html) "
+-            "Now set audio to false!",
+-            style="bold red"
+-        )
+-    return False
++    with av.open(video_path) as video:
++        return bool(video.streams.audio)
+
+
+ def add_audio_to_video(silent_video_path: str, audio_video_path: str, output_video_path: str):
+-    cmd = [
+-        'ffmpeg',
+-        '-y',
+-        '-i', f'"{silent_video_path}"',
+-        '-i', f'"{audio_video_path}"',
+-        '-map', '0:v',
+-        '-map', '1:a',
+-        '-c:v', 'copy',
+-        '-shortest',
+-        f'"{output_video_path}"'
+-    ]
+-
+-    try:
+-        exec_cmd(' '.join(cmd))
+-        log(f"Video with audio generated successfully: {output_video_path}")
+-    except subprocess.CalledProcessError as e:
+-        log(f"Error occurred: {e}")
++    subprocess.run(
++        [
++            imageio_ffmpeg.get_ffmpeg_exe(), "-y",
++            "-i", silent_video_path, "-i", audio_video_path,
++            "-map", "0:v", "-map", "1:a",
++            "-c:v", "copy", "-shortest", output_video_path,
++        ],
++        check=True,
++    )
+
+
+ def bb_intersection_over_union(boxA, boxB):
