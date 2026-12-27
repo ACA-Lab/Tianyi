@@ -298,6 +298,7 @@
 - [Fantassified Icons v2](fantassified_icons_v2/)
 - [Luna Diffusion](luna_diffusion/)
 - [Openjourney v4](openjourney_v4/)
+- [Poolsuite Diffusion](poolsuite_diffusion/)
 
 ## SDXS
 
