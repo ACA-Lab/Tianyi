@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -112,6 +114,52 @@ def score(work_dir):
         ),
         "frame_results": rows,
     }
+
+
+def run_example(runner, scorer, output_dir, description, *, score_env=None):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=output_dir,
+    )
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
+    prepare(output)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
+    if not args.score_only:
+        subprocess.run(
+            [
+                runner,
+                "--video",
+                "/outputs/source.mp4",
+                "--mask",
+                "/outputs/mask.mp4",
+                "--prompt",
+                "一个人, 在室内, 卧室, 白天, 阳光从窗户照射进来, 洒在屋子里的床上",
+                "--seed",
+                "42",
+                "--output",
+                "/outputs/generated.mp4",
+            ],
+            check=True,
+            env=env,
+        )
+    if score_env:
+        env.update(score_env)
+    subprocess.run(
+        [
+            *scorer,
+            "-m",
+            "evaluation.lumen_relighting.evaluate",
+            "score",
+            "--work-dir",
+            "/outputs",
+        ],
+        check=True,
+        env=env,
+    )
 
 
 def main():

@@ -20,3 +20,11 @@ python3 -m evaluation.lumen_relighting.evaluate_MUXIC500
 ~~~
 
 The C500 run used the same source, mask, prompt and seed. Its mean foreground SSIM was **0.8309199869390942**. Use `--score-only` to score an existing `generated.mp4` in `--output-dir`. [C500 inference](../../tianyi/platforms/MUXI_C500/lumen/README.md)
+
+## Ascend 910B
+
+```sh
+python3 -m evaluation.lumen_relighting.evaluate_ascend910b
+```
+
+The 49-frame mean foreground SSIM was **0.837671873604785**. Use `--score-only` to rescore `generated.mp4`.

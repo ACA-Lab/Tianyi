@@ -24,7 +24,7 @@ WAN_WEIGHTS = (
 )
 
 
-def load_pipeline():
+def load_pipeline(device="cuda:0"):
     checkpoint = hf_hub_download(
         "Kunbyte/Lumen",
         "Lumen-T2V-1.3B-V1.0.ckpt",
@@ -43,7 +43,7 @@ def load_pipeline():
         torch_dtype=torch.bfloat16,
     )
     pipe = WanVideoPipeline.from_model_manager(
-        manager, torch_dtype=torch.bfloat16, device="cuda:0"
+        manager, torch_dtype=torch.bfloat16, device=device
     )
     pipe.enable_vram_management(num_persistent_param_in_dit=None)
     return pipe
@@ -62,7 +62,7 @@ def read_conditions(video_path, mask_path):
     return original, np.where(masks >= 127, original, 0)
 
 
-def main():
+def main(*, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--mask", required=True, type=Path)
@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     original, foreground = read_conditions(args.video, args.mask)
-    pipe = load_pipeline()
+    pipe = load_pipeline(device)
     generated = pipe(
         prompt=args.prompt,
         negative_prompt=NEGATIVE_PROMPT,

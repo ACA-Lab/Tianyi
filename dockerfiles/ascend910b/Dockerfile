@@ -1421,3 +1421,10 @@ RUN root=/opt/tianyi/hdm-xut && mkdir -p "$root" \
     && curl -fsSL --retry 3 https://codeload.github.com/KohakuBlueleaf/HDM/tar.gz/5fef7c4b71fe8386b497176021fe458810fdb7c0 \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/hdm' '*/src/xut' \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hdm.patch && rm /tmp/hdm.patch
+
+COPY ascend910b/lumen.patch /tmp/
+RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/e0334509001d99f8e1ebdf7743640c1627e45c7e -o /tmp/lumen.tgz \
+    && echo '27e26f4c2148b7c837c167095b4841b079bf99c119772c52bd984b9483a14717  /tmp/lumen.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lumen.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/lumen.patch && rm /tmp/lumen.tgz /tmp/lumen.patch

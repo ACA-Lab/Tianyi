@@ -787,6 +787,7 @@
 - [ContentV-8B](contentv_8b/)
 - [NAVA](nava/)
 - [I2VGen-XL](i2vgen_xl/)
+- [Lumen](lumen/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
 - [Wan2.1-Fun-Reward-LoRAs](wan21_fun_reward_loras/)
 - [Wan2.1-Fun-V1.1-1.3B-Control-Camera](wan21_fun_v11_1_3b_control_camera/)
