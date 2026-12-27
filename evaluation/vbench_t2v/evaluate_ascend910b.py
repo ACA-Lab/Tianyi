@@ -67,8 +67,11 @@ def evaluate(*, image_conditioned=False):
     ]
     if image_conditioned and "vbench_i2v_metric" in config:
         options.extend(["--metric-name", config["vbench_i2v_metric"]])
-    if not image_conditioned and "vbench_metric" in config:
-        options.extend(["--metric-name", config["vbench_metric"]])
+    if not image_conditioned:
+        if "vbench_metric" in config:
+            options.extend(["--metric-name", config["vbench_metric"]])
+        if config.get("vbench_background_frame_batch") == 1:
+            options.append("--framewise-background")
     subprocess.run([*launcher, score, *options], env=judge_env, check=True)
 
 

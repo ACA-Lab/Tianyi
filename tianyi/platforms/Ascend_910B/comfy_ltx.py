@@ -9,6 +9,7 @@ import torch
 from PIL import Image
 
 from tianyi.models.comfy_video import (
+    download_weight,
     image_requests,
     prepare_reference_audio,
     prepare_workspace,
@@ -137,6 +138,7 @@ def main(
     name,
     *,
     load_workflow=None,
+    resolve=download_weight,
     image_node=None,
     prompt_node="5",
     format_prompt=str,
@@ -159,7 +161,7 @@ def main(
     use_fp32()
     with TemporaryDirectory() as directory, cpu_generator():
         work = Path(directory)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(work, config["models"], resolve)
         prepare_reference_audio(work, config)
         lookup = video_nodes(work, config, native_noise=native_noise)
         from comfy_api.latest import Types

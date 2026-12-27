@@ -122,6 +122,7 @@ def render_frames(
             "CLIPSetLastLayer",
             "UNETLoader",
             "CLIPLoader",
+            "DualCLIPLoader",
             "VAELoader",
             "LoaderGGUF",
             "UnetLoaderGGUF",
