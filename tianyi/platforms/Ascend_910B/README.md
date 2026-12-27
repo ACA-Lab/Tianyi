@@ -172,6 +172,7 @@
 - [Cyberpunk Anime Diffusion](cyberpunk_anime_diffusion/)
 - [AbsoluteReality v1.8.1](absolute_reality_v1_8_1/)
 - [majicMIX realistic v6](majicmix_realistic_v6/)
+- [Chilled Remix v2](chilled_remix/)
 - [ChilloutMix](chilloutmix/)
 - [Inkpunk Diffusion](inkpunk_diffusion/)
 - [Counterfeit v2.0](counterfeit_v2_0/)
