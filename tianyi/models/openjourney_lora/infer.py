@@ -9,8 +9,10 @@ from tianyi.models.stable_diffusion import load_single_file
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    pipe = load_single_file(config, scheduler_class=PNDMScheduler, upcast_vae=True)
+def load_pipeline(config, device="cuda:0"):
+    pipe = load_single_file(
+        config, device=device, scheduler_class=PNDMScheduler, upcast_vae=True
+    )
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipe.load_lora_weights(adapter.parent, weight_name=adapter.name)
     return pipe
