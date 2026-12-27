@@ -1326,3 +1326,12 @@ RUN root=/opt/tianyi/make-it-animatable \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION/LICENSE" -o "$root/puppeteer/LICENSE" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" timm==1.0.12 \
     && rm /tmp/make-it-animatable-inference.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/prunavaed && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://huggingface.co/PrunaAI/PrunaVAED/resolve/$PRUNAVAED_REVISION/patch_diffusers.py" -o "$root/patch_diffusers.py" \
+    && echo 'dfac5ca02891f3d7061f54b1410db65d1dfb91e558bee93ca571ee1ed066dbf3  /opt/tianyi/prunavaed/patch_diffusers.py' | sha256sum -c - \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/Lightricks/LTX-2/c1b4675863c07c59c92e502446cccdaedbe5889c/LICENSE -o "$root/LICENSE" \
+    && ln -s /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
+    && rm /tmp/model-sources.env

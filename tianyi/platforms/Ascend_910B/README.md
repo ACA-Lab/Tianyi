@@ -683,6 +683,7 @@
 
 - [LightX2V Wan2.1 VAE](lightx2v_wan21_vae/)
 - [Wan 2.1 video VAE](wan21_vae/)
+- [PrunaVAED](prunavaed/)
 
 ## LTX
 
