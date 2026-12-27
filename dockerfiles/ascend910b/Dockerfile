@@ -2214,3 +2214,16 @@ RUN set -eu; root=/opt/tianyi/genfocus; mkdir -p "$root/Genfocus/pipeline"; \
     echo 'be1bf8c7ac831aa84679638172daa6f83ebc8437c627151d2060d98a427b2257  Genfocus/pipeline/flux.py' | sha256sum -c -; \
     echo 'cc01e137d12c8ded88324f5ca1cc43104637ebf07bccccc1ae69bac7b4ce40d9  Inference_deblurNet.py' | sha256sum -c -; \
     echo 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE' | sha256sum -c -
+
+ARG LONGLIVE_RAG_REVISION=973884a3cd3ad4b314c3d4ab42274c52e7a0b22a
+COPY longlive-rag-inference.patch ascend910b/longlive-rag.patch /tmp/
+RUN root=/opt/tianyi/longlive-rag \
+    && source="LongLive-RAG-$LONGLIVE_RAG_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/qixinhu11/LongLive-RAG/tar.gz/$LONGLIVE_RAG_REVISION" -o /tmp/longlive-rag.tgz \
+    && echo '1c56223393e41b5332f900480a2f6b62c2b61a2f7ef29232c39bba64dfa173bc  /tmp/longlive-rag.tgz' | sha256sum -c - \
+    && tar xzf /tmp/longlive-rag.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" \
+        "$source/ae" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag-inference.patch \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag.patch \
+    && rm /tmp/longlive-rag.tgz /tmp/longlive-rag-inference.patch /tmp/longlive-rag.patch
