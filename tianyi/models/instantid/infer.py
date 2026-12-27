@@ -21,7 +21,7 @@ from tianyi.models.insightface_models import extract_pack
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config, *, face_root):
+def load_pipeline(config, *, face_root, device="cuda"):
     extract_pack(face_root, "antelopev2")
     detector = FaceAnalysis(
         name="antelopev2",
@@ -40,7 +40,7 @@ def load_pipeline(config, *, face_root):
         controlnet=controlnet,
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda")
+    ).to(device)
     pipe.load_ip_adapter_instantid(str(source / "ip-adapter.bin"))
     return pipe, detector
 
@@ -57,7 +57,7 @@ def reference_face(detector, path, size):
 
 
 @torch.inference_mode()
-def generate(runtime, request, sampling):
+def generate(runtime, request, sampling, *, latents=None):
     pipe, detector = runtime
     embedding, keypoints = reference_face(
         detector, request["image"], (sampling["width"], sampling["height"])
@@ -66,7 +66,10 @@ def generate(runtime, request, sampling):
         prompt=request["prompt"],
         image_embeds=embedding,
         image=keypoints,
-        generator=torch.Generator("cuda").manual_seed(request["seed"]),
+        generator=torch.Generator("cuda").manual_seed(request["seed"])
+        if latents is None
+        else None,
+        latents=latents,
         **sampling,
     ).images[0]
     output = Path(request["output"])
@@ -74,11 +77,15 @@ def generate(runtime, request, sampling):
     image.convert("RGB").save(output)
 
 
-if __name__ == "__main__":
+def main(*, loader=load_pipeline, generate_image=generate):
     with TemporaryDirectory(prefix="instantid-") as directory:
         run_cli(
-            partial(load_pipeline, face_root=Path(directory)),
-            generate,
+            partial(loader, face_root=Path(directory)),
+            generate_image,
             Path(__file__).with_name("config.json"),
             __doc__,
         )
+
+
+if __name__ == "__main__":
+    main()

@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def generate_shards(runner, output, env):
+def generate_shards(runner, output, env, *, device_key="GPU_ID"):
     rows = (output / "requests.jsonl").read_text().splitlines(keepends=True)
-    devices = env.get("GPU_ID", "0").split(",")
+    devices = env.get(device_key, "0").split(",")
     shards = []
     for index, device in enumerate(devices):
         start, end = (len(rows) * i // len(devices) for i in (index, index + 1))
@@ -25,7 +25,7 @@ def generate_shards(runner, output, env):
         subprocess.run(
             [runner, "--requests", f"/outputs/{shard}"],
             check=True,
-            env={**env, "GPU_ID": device},
+            env={**env, device_key: device},
         )
 
     with ThreadPoolExecutor(max_workers=len(shards)) as pool:

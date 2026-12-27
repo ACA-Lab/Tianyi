@@ -1143,3 +1143,11 @@ RUN source="https://raw.githubusercontent.com/alisson-anjos/ComfyUI-BFSNodes/$BF
     done \
     && echo 'c24906bdd013697832a9f64bd8cf9e4d307da7517dd1f1aeefe82bf9fa5d84e2  ltx_identity_overlap.py' | sha256sum -c - \
     && echo '0a35dcbbe19c697c47a7669aafccff09e7db183934420499114821992f961297  reference_temporal_offset.py' | sha256sum -c -
+
+ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
+RUN root=/opt/tianyi/instantid && src="InstantID-$INSTANTID_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/instantX-research/InstantID/tar.gz/$INSTANTID_REVISION" -o /tmp/instantid.tgz \
+    && echo 'f934f80ad7d792241f0d6e22f83a9a8c1deba2fd47074ceb0d3a4e3ac283c68a  /tmp/instantid.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/instantid.tgz -C "$root" --strip-components=1 \
+        "$src/LICENSE" "$src/pipeline_stable_diffusion_xl_instantid.py" "$src/ip_adapter" \
+    && rm /tmp/instantid.tgz

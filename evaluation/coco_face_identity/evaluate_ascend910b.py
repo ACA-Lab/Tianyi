@@ -6,9 +6,10 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.coco_face_identity.evaluate import ROOT
+from evaluation.coco_face_identity.evaluate import ROOT, generate_shards
 
 MODEL_OPTIONS = {
+    "instantid": ("instantid", "899"),
     "ip_adapter_faceid": ("faceid", "2042"),
     "kolors_faceid_plus": ("kolors_faceid_plus", "2049"),
 }
@@ -28,6 +29,7 @@ def main():
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
         "TIANYI_ASCEND_PYTHONPATH": "/opt/insightface:/opt/wan:/opt/sd15",
     }
+    cpu_env = {**env, "NPU_ID": env.get("NPU_ID", "0").split(",")[0]}
     launcher = ["bash", ROOT / "scripts/run_ascend910b.sh", "-m"]
     subprocess.run(
         [
@@ -36,13 +38,12 @@ def main():
             "--prompt-style",
             prompt_style,
         ],
-        env=env,
+        env=cpu_env,
         check=True,
     )
     runner = ROOT / "tianyi/platforms/Ascend_910B" / args.model / "run.sh"
-    subprocess.run(
-        [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
-    )
+    generate_shards(runner, output, env, device_key="NPU_ID")
+    score_options = ["--native-normalization"] if args.model == "instantid" else []
     subprocess.run(
         [
             *launcher,
@@ -50,8 +51,9 @@ def main():
             pack,
             "--bootstrap-seed",
             bootstrap_seed,
+            *score_options,
         ],
-        env=env,
+        env=cpu_env,
         check=True,
     )
 
