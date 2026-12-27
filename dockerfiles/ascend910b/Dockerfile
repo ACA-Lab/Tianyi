@@ -634,3 +634,4 @@ RUN mkdir -p /opt/tianyi/sd-image-conditioned && cd /opt/tianyi/sd-image-conditi
     && sed -i 's/torch.device("cuda")/self.model.device/g' ldm/models/diffusion/plms.py \
     && sed -i '/^from ldm.modules.x_transformer/d; /^class IdentityEncoder/,/^class FrozenCLIPImageEmbedder/{ /^class FrozenCLIPImageEmbedder/!d; }; /^from torchvision import transforms/,$d' ldm/modules/encoders/modules.py
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/qr-art qrcode==7.4.2 pypng==0.20220715.0
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/sam segment-anything==1.0 numpy==1.26.4

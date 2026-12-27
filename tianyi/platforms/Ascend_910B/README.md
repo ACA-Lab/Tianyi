@@ -33,6 +33,7 @@
 
 ## ControlNet
 
+- [SAM Segmentation ControlNet](sam_segmentation_controlnet/)
 - [QR Code ControlNet SD 1.5](qrcode_controlnet_sd15/)
 - [ControlNet Union SDXL ProMax](controlnet_union_promax/)
 - [MediaPipe Face ControlNet](controlnet_mediapipe_face/)
