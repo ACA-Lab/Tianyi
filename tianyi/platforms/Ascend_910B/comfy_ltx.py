@@ -151,6 +151,7 @@ def main(
     resolve=download_weight,
     prepare_adapter=None,
     image_node=None,
+    prepare_image=None,
     prompt_node="5",
     format_prompt=str,
     copy_input=False,
@@ -196,7 +197,10 @@ def main(
                     shutil.copyfile(source, path)
                 else:
                     with Image.open(source) as image:
-                        image.convert("RGB").save(path)
+                        rgb = image.convert("RGB")
+                        if prepare_image:
+                            rgb = prepare_image(rgb, request)
+                        rgb.save(path)
                 graph[image_node]["inputs"]["image"] = path.name
             if prepare_input:
                 prepare_input(work / "input", graph, request)
