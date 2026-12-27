@@ -1,0 +1,67 @@
+--- a/inference.py
++++ b/inference.py
+@@ -3,9 +3,13 @@
+ import argparse
+ import torch
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
++
++use_fp32()
+ import os
+ from omegaconf import OmegaConf
+ from tqdm import tqdm
+ from torchvision import transforms
+-from torchvision.io import write_video
++from tianyi.platforms.Ascend_910B.wan import write_video
+ from einops import rearrange
+ import torch.distributed as dist
+@@ -36,6 +40,6 @@
+     rank = int(os.environ.get("RANK", str(local_rank)))
+
+-    torch.cuda.set_device(local_rank)
+-    device = torch.device(f"cuda:{local_rank}")
++    torch.npu.set_device(local_rank)
++    device = torch.device(f"npu:{local_rank}")
+
+     if not dist.is_initialized():
+@@ -53,5 +57,5 @@
+     local_rank = 0
+     rank = 0
+-    device = torch.device("cuda")
++    device = torch.device("npu:0")
+     set_seed(config.seed)
+     config.distributed = False  # Mark as non-distributed
+@@ -194,5 +198,7 @@
+
+     set_seed(config.request_seeds[idx])
+-    sampled_noise = torch.randn(
++    draw = PhiloxNoise(config.request_seeds[idx])
++    pipeline.draw_like = draw.like
++    sampled_noise = draw(
+         [config.num_samples, config.num_output_frames, 16, 60, 104], device=device, dtype=torch.bfloat16
+     )
+@@ -245,5 +251,5 @@
+             else:
+                 output_path = os.path.join(config.output_folder, f'rank{rank}-{prompt[:100]}-{seed_idx}.mp4')
+-            write_video(output_path, video[seed_idx], fps=16)
++            write_video(output_path, video[seed_idx].to(torch.uint8), fps=16)
+
+     if config.inference_iter != -1 and i >= config.inference_iter:
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -194,5 +194,5 @@
+                     noisy_input = self.scheduler.add_noise(
+                         denoised_pred.flatten(0, 1),
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.draw_like(denoised_pred.flatten(0, 1)),
+                         next_timestep * torch.ones(
+                             [batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -8,5 +8,5 @@
+ from einops import repeat
+
+-from .attention import flash_attention
++from .attention import attention as flash_attention
+
+ __all__ = ['WanModel']

@@ -1202,3 +1202,16 @@ RUN root=/opt/tianyi/ltx-iced-insight && source="LTX2-ICEdit-Insight-$LTX_ICEDIT
         ltx_vendor/ltx_core/loader/single_gpu_model_builder.py ltx_vendor/ltx_pipelines/utils/blocks.py \
         ltx_vendor/ltx_pipelines/utils/gpu_model.py ltx_vendor/ltx_pipelines/utils/helpers.py \
     && rm /tmp/ltx-iced.tgz
+
+ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
+COPY memflow-inference.patch ascend910b/memflow.patch ascend910b/wan-causal.patch /tmp/
+RUN root=/opt/tianyi/memflow && source="MemFlow-$MEMFLOW_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/MemFlow/tar.gz/$MEMFLOW_REVISION" -o /tmp/memflow.tgz \
+    && echo '44ea00715a82090f2a1f56ecdf2d2bdec335f187a5dd03d34cbc6eb8e0365963  /tmp/memflow.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/memflow.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/memflow-inference.patch \
+    && cd "$root" && sed -i 's/torch\.cuda\./torch.npu./g' pipeline/causal_inference.py utils/memory.py utils/misc.py \
+    && patch -l --fuzz=0 -p1 < /tmp/memflow.patch \
+    && patch -l --fuzz=0 -p1 < /tmp/wan-causal.patch \
+    && rm /tmp/wan-causal.patch /tmp/memflow.tgz /tmp/memflow.patch /tmp/memflow-inference.patch

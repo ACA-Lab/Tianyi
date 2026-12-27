@@ -836,10 +836,17 @@
 ## F-Lite
 
 - [F-Lite](f_lite/)
+
+## Autoregressive video
+
+- [MemFlow](memflow/)
 - [Self-Forcing DMD](self_forcing_dmd/)
 - [PhyMotion Causal Forcing](phymotion_causal_forcing/)
 - [Kairos 4B 480p Pretrained](kairos_pretrained_480p/)
 - [Kairos Robot 4B 480p Distilled](kairos_robot_distilled_480p/)
+
+## Image and video models
+
 - [HimawariMix v8](himawari_mix_v8/)
 - [Elden Ring Diffusion](elden_ring_diffusion/)
 - [Redshift Diffusion 768](redshift_diffusion_768/)
