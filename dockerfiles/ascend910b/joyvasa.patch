@@ -1,0 +1,175 @@
+--- a/src/live_portrait_wmg_wrapper.py
++++ b/src/live_portrait_wmg_wrapper.py
+@@ -44,7 +44,7 @@
+                     self.device = 'mps'
+                 else:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:0'
+             except:
+-                self.device = 'cuda:' + str(self.device_id)
++                self.device = 'npu:0'
+
+
+@@ -95,5 +95,5 @@
+             ctx = contextlib.nullcontext()
+         else:
+-            ctx = torch.autocast(device_type=self.device[:4], dtype=torch.float16,
++            ctx = torch.autocast(device_type=self.device.split(":")[0], dtype=torch.float16,
+                                  enabled=self.inference_cfg.flag_use_half_precision)
+         return ctx
+@@ -465,7 +465,7 @@
+                     self.device = 'mps'
+                 else:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:0'
+             except:
+-                    self.device = 'cuda:' + str(self.device_id)
++                    self.device = 'npu:0'
+
+         model_config = yaml.load(open(inference_cfg.models_config, 'r'), Loader=yaml.SafeLoader)
+--- a/src/modules/dit_talking_head.py
++++ b/src/modules/dit_talking_head.py
+@@ -91,5 +91,7 @@
+                 model_path = '../../pretrained_weights/chinese-hubert-base'
+             from .hubert import HubertModel
+-            self.audio_encoder = HubertModel.from_pretrained(make_abs_path(model_path))
++            self.audio_encoder = HubertModel.from_pretrained(
++                make_abs_path(model_path), local_files_only=True, attn_implementation="eager"
++            )
+             self.audio_encoder.feature_extractor._freeze_parameters()
+         else:
+@@ -278,5 +280,5 @@
+         for t in range(self.diffusion_sched.num_steps, 0, -1):
+             if t > 1:
+-                z = torch.randn_like(motion_at_T)
++                z = self.philox(motion_at_T.shape, device=motion_at_T.device, dtype=motion_at_T.dtype)
+             else:
+                 z = torch.zeros_like(motion_at_T)
+@@ -390,5 +392,5 @@
+             if self.align_mask_width > 0:
+                 motion_len = self.n_prev_motions + self.n_motions
+-                alignment_mask = enc_dec_mask(motion_len, motion_len, frame_width=1, expansion=self.align_mask_width - 1)
++                alignment_mask = enc_dec_mask(motion_len, motion_len, frame_width=1, expansion=self.align_mask_width - 1, device=device)
+                 # print(f"alignment_mask: ", alignment_mask.shape)
+                 # alignment_mask = F.pad(alignment_mask, (0, 0, 1, 0), value=False)
+--- a/src/utils/animal_landmark_runner.py
++++ b/src/utils/animal_landmark_runner.py
+@@ -81,7 +81,7 @@
+         image = image.to(self.device)
+
+         with torch.no_grad():
+-            with torch.autocast(device_type=self.device[:4], dtype=torch.float16, enabled=self.flag_use_half_precision):
++            with torch.autocast(device_type=self.device.split(":")[0], dtype=torch.float16, enabled=self.flag_use_half_precision):
+                 outputs = self.model(image[None], [target])
+
+         logits = outputs["pred_logits"].sigmoid()[0]
+--- a/src/utils/cropper.py
++++ b/src/utils/cropper.py
+@@ -44,5 +44,5 @@
+         self.image_type = kwargs.get("image_type", 'human_face')
+         device_id = kwargs.get("device_id", 0)
+-        flag_force_cpu = kwargs.get("flag_force_cpu", False)
++        flag_force_cpu = True
+         if flag_force_cpu:
+             device = "cpu"
+@@ -79,4 +79,5 @@
+             from .animal_landmark_runner import XPoseRunner as AnimalLandmarkRunner
+             self.animal_landmark_runner = AnimalLandmarkRunner(
++                    cpu_only=True,
+                     model_config_path=self.crop_cfg.xpose_config_file_path,
+                     model_checkpoint_path=self.crop_cfg.xpose_ckpt_path,
+--- a/src/utils/dependencies/XPose/models/UniPose/mask_generate.py
++++ b/src/utils/dependencies/XPose/models/UniPose/mask_generate.py
+@@ -6,5 +6,5 @@
+
+     tgt_size2 = 50 * 69
+-    attn_mask2 = torch.ones(kpt_mask.shape[0], 8, tgt_size2, tgt_size2).to('cuda') < 0
++    attn_mask2 = torch.ones(kpt_mask.shape[0], 8, tgt_size2, tgt_size2).to(kpt_mask.device) < 0
+     group_bbox_kpt = 69
+     num_group=50
+--- a/src/utils/dependencies/XPose/models/UniPose/ops/functions/ms_deform_attn_func.py
++++ b/src/utils/dependencies/XPose/models/UniPose/ops/functions/ms_deform_attn_func.py
+@@ -12,30 +12,12 @@
+
+ import torch
+ import torch.nn.functional as F
+-from torch.autograd import Function
+-from torch.autograd.function import once_differentiable
+-
+-import MultiScaleDeformableAttention as MSDA
+
+
+-class MSDeformAttnFunction(Function):
++class MSDeformAttnFunction:
+     @staticmethod
+-    def forward(ctx, value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, im2col_step):
+-        ctx.im2col_step = im2col_step
+-        output = MSDA.ms_deform_attn_forward(
+-            value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, ctx.im2col_step)
+-        ctx.save_for_backward(value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights)
+-        return output
+-
+-    @staticmethod
+-    @once_differentiable
+-    def backward(ctx, grad_output):
+-        value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights = ctx.saved_tensors
+-        grad_value, grad_sampling_loc, grad_attn_weight = \
+-            MSDA.ms_deform_attn_backward(
+-                value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, grad_output, ctx.im2col_step)
+-
+-        return grad_value, None, None, grad_sampling_loc, grad_attn_weight, None
++    def apply(value, shapes, offsets, locations, weights, step):
++        return ms_deform_attn_core_pytorch(value, shapes, locations, weights)
+
+
+ def ms_deform_attn_core_pytorch(value, value_spatial_shapes, sampling_locations, attention_weights):
+--- a/src/utils/dependencies/XPose/models/UniPose/unipose.py
++++ b/src/utils/dependencies/XPose/models/UniPose/unipose.py
+@@ -107,5 +107,5 @@
+
+
+-        device = "cuda" if torch.cuda.is_available() else "cpu"
++        device = "cpu"
+         # model, _ = clip.load("ViT-B/32", device=device)
+         # self.clip_model = model
+--- a/src/utils/helper.py
++++ b/src/utils/helper.py
+@@ -159,7 +159,7 @@
+         model = MotionExtractor(**model_params).to(device)
+     elif model_type == 'motion_generator':
+-        model_data = torch.load(ckpt_path, map_location=device, weights_only=False)
++        model_data = torch.load(ckpt_path, map_location='cpu', weights_only=False)
+         model_args = NullableArgs(model_data['args'])
+-        model = DitTalkingHead(motion_feat_dim=model_args.motion_feat_dim,
++        model = DitTalkingHead(device=device, motion_feat_dim=model_args.motion_feat_dim,
+                                n_motions=model_args.n_motions,
+                                n_prev_motions=model_args.n_prev_motions,
+--- a/src/utils/video.py
++++ b/src/utils/video.py
+@@ -11,4 +11,5 @@
+ import subprocess
+ import imageio
++import imageio_ffmpeg
+ import cv2
+ from rich.progress import track
+@@ -192,5 +193,5 @@
+     if audio_video_path.endswith("wav"):
+         cmd = [
+-            'ffmpeg',
++            imageio_ffmpeg.get_ffmpeg_exe(),
+             '-y',
+             '-loglevel', 'quiet',
+@@ -204,5 +205,5 @@
+     else:
+         cmd = [
+-            'ffmpeg',
++            imageio_ffmpeg.get_ffmpeg_exe(),
+             '-y',
+             '-i', f'"{silent_video_path}"',
+@@ -215,5 +216,5 @@
+         ]
+     try:
+-        subprocess.run(cmd)
++        subprocess.run(cmd, check=True)
+         log(f"Video with audio generated successfully: {output_video_path}")
+         if remove_temp:

@@ -30,8 +30,11 @@ def evaluate(*, image_conditioned=False):
     else:
         write_requests(output, config)
         score = "evaluation.vbench_t2v._score_ascend910b"
+    inference_args = (
+        config.get("vbench_i2v_inference_args", []) if image_conditioned else []
+    )
     subprocess.run(
-        [model / "run.sh", "--requests", "/outputs/requests.jsonl"],
+        [model / "run.sh", "--requests", "/outputs/requests.jsonl", *inference_args],
         env=env,
         check=True,
     )

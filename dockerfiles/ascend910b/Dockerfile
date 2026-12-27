@@ -1428,3 +1428,23 @@ RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
     && echo '27e26f4c2148b7c837c167095b4841b079bf99c119772c52bd984b9483a14717  /tmp/lumen.tgz' | sha256sum -c - \
     && tar -xzf /tmp/lumen.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/lumen.patch && rm /tmp/lumen.tgz /tmp/lumen.patch
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/audio \
+        librosa==0.11.0 audioread==3.0.1 numba==0.61.2 llvmlite==0.44.0 pooch==1.8.2 \
+        soxr==0.5.0.post1 soundfile==0.13.1 cffi==1.17.1 pycparser==2.22 platformdirs==4.3.8 \
+        decorator==5.2.1 lazy_loader==0.4 msgpack==1.1.0 \
+    && ln -s /opt/tianyi/nava/deps/torchaudio /opt/tianyi/nava/deps/torchaudio-*.dist-info \
+        /opt/tianyi/wam/sklearn /opt/tianyi/wam/joblib /opt/tianyi/wam/threadpoolctl.py /opt/audio/
+
+COPY joyvasa-checkpoints.patch ascend910b/joyvasa.patch /tmp/
+RUN root=/opt/tianyi/joyvasa && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/jdh-algo/JoyVASA/tar.gz/916a90f8de490e8648fee460c1200bd5d9a795af -o /tmp/joy.tgz \
+    && echo 'ba41918bcbe114727d389c7913d03bfcdfe35e9d3f47e5c08a5f50aa3b3ce1b0  /tmp/joy.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/joy.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/joyvasa.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        rich==14.0.0 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 pykalman==0.9.7 \
+        tyro==0.9.17 docstring-parser==0.16 shtab==1.7.2 typeguard==4.4.2 \
+    && ln -s /opt/wan/cv2 /opt/wan/timm /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
+    && rm /tmp/joy.tgz /tmp/joyvasa-checkpoints.patch /tmp/joyvasa.patch

@@ -38,5 +38,6 @@
     "vbench-i2v-15-003",
     "vbench-i2v-15-004"
   ],
+  "vbench_i2v_expected_frames": 321,
   "vbench_i2v_inference_args": ["--author-audio", "--vbench-modes"]
 }
