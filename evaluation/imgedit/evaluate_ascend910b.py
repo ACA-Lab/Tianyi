@@ -3,6 +3,7 @@
 from evaluation.imgedit.evaluate import main
 
 JUDGE_451 = {
+    "lbm_relighting",
     "kolors_inpainting",
     "varedit",
     "lcm_lora_ssd_1b",

@@ -1265,3 +1265,13 @@ RUN root=/opt/tianyi/lakonlab && mkdir -p "$root" \
         boto3==1.38.46 botocore==1.38.46 jmespath==1.0.1 s3transfer==0.13.0 python-dateutil==2.9.0.post0 six==1.17.0 \
         addict==2.4.0 lpips==0.1.4 platformdirs==4.11.11 tomli==2.4.1 yapf==0.43.0 \
     && rm /tmp/lakonlab.tgz
+
+RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/gojasper/LBM/tar.gz/cafebc46a9ac16dcc61691d289cc4676b5c75380', '/tmp/lbm.tgz')" \
+    && echo '9ac818b81c0b99df20aa3464795f11c34d789cab030d76c9eec3a2970fac1bac  /tmp/lbm.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lbm.tgz -C "$root" --strip-components=1 --wildcards '*/src/lbm' '*/LICENCE.txt' \
+    && sed -i 's/img_pasted_tensor.cuda()/img_pasted_tensor.to(next(model.parameters()).device)/' "$root/src/lbm/inference/inference.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/src" \
+        accelerate==1.4.0 diffusers==0.32.2 einops==0.7.0 lpips==0.1.4 \
+        peft==0.9.0 tokenizers==0.19.1 transformers==4.42.3 numpy==1.26.4 \
+    && rm /tmp/lbm.tgz

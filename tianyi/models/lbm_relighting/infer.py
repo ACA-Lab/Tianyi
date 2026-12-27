@@ -13,7 +13,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     repo = config["checkpoint"]
     weights = hf_hub_download(**repo, filename="model.safetensors")
     settings = Path(hf_hub_download(**repo, filename="config.yaml"))
@@ -24,7 +24,7 @@ def load_pipeline(config):
         model_dir = Path(directory)
         (model_dir / "model.safetensors").symlink_to(Path(weights).resolve())
         (model_dir / "config.yaml").write_text(yaml.safe_dump(author_config))
-        return get_model(str(model_dir), torch_dtype=torch.bfloat16, device="cuda:0")
+        return get_model(str(model_dir), torch_dtype=torch.bfloat16, device=device)
 
 
 @torch.inference_mode()
