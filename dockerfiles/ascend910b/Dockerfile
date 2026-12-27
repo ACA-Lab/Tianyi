@@ -773,3 +773,9 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vec2face-inference.patch \
     && sed -i 's/torch.cuda.amp.autocast(enabled=False)/torch.no_grad()/;s/torch.rand(bsz, seq_len/self.mask_uniform(bsz, seq_len/' "$root/pixel_generator/vec2face/model_vec2face.py" \
     && rm /tmp/model-sources.env /tmp/vec2face-inference.patch /tmp/vec2face.tgz
+
+# DSINE fetches its licensed source at runtime. Its checkpoint already includes the encoder.
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/dsine geffnet==1.0.2 \
+    && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' /opt/tianyi/dsine/geffnet/model_factory.py

@@ -681,6 +681,10 @@
 - [Wan2.1 T2V 14B Q3_K_M](wan21_t2v_14b_q3_k_m/)
 - [Wan2.1 LongCat step 1000](wan21_longcat_step1000/)
 
+## Surface normals
+
+- [DSINE](dsine/)
+
 ## Depth estimation
 
 - [Depth Anything 3 Base](da3_base/)

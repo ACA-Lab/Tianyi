@@ -7,6 +7,13 @@ hf=${HF_HOME:-"$HOME/.cache/huggingface"}
 torch=${TORCH_HOME:-"$HOME/.cache/torch"}
 mkdir -p "$outputs" "$hf" "$torch"
 
+if [[ "${1:-}" == --bash ]]; then
+    shift
+    set -- bash "$@"
+else
+    set -- python "$@"
+fi
+
 exec docker run --rm \
     --device "/dev/davinci${NPU_ID:-0}" \
     --device /dev/davinci_manager --device /dev/devmm_svm --device /dev/hisi_hdc \
@@ -17,4 +24,4 @@ exec docker run --rm \
     -v "$hf:/cache/huggingface" -v "$torch:/cache/torch" \
     -e "PYTHONPATH=${TIANYI_ASCEND_PYTHONPATH:-/opt/huggingnft}" \
     "${TIANYI_ASCEND_IMAGE:-tianyi:ascend910b}" \
-    bash -ec 'source /usr/local/Ascend/ascend-toolkit/set_env.sh && exec python "$@"' bash "$@"
+    bash -ec 'source /usr/local/Ascend/ascend-toolkit/set_env.sh && exec "$@"' bash "$@"
