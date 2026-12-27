@@ -20,3 +20,11 @@ atlases on the selected device, and writes `metrics.json` under
 ```sh
 python3 -m evaluation.ref2font_atlas.evaluate_MUXIC500
 ```
+
+## Ascend 910B
+
+Run all three fonts. To rescore existing atlases, add `--score-only`.
+
+```bash
+python3 -m evaluation.ref2font_atlas.evaluate_ascend910b
+```
