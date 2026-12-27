@@ -2096,3 +2096,16 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/lightx-causal && mkdir -p "$roo
     && ln -s /opt/tianyi/lightx-distill/loguru /opt/tianyi/lightx-distill/prometheus_client \
         /opt/tianyi/lightx-distill/zmq /opt/tianyi/lightx-distill/pyzmq.libs "$root/" \
     && rm /tmp/lightx.tgz /tmp/video-sources.env /tmp/lightx2v-causal-optional-imports.patch /tmp/lightx2v-causal.patch
+
+ARG RAVEN_REVISION=927255c3c7f52ff4513a456f1cfe68726f68d919
+COPY ascend910b/raven.patch /tmp/
+RUN root=/opt/tianyi/raven && mkdir -p "$root" \
+    && source="RAVEN-$RAVEN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/YanzuoLu/RAVEN/tar.gz/$RAVEN_REVISION" -o /tmp/raven.tgz \
+    && echo 'de379057dc59c748b9ab269108ee748bd977682d5499a837c7229b1b7cf744f1  /tmp/raven.tgz' | sha256sum -c - \
+    && tar xzf /tmp/raven.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/common" "$source/engines" "$source/utils" "$source/projects/wan_t2v" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/raven.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" tabulate==0.10.0 \
+    && rm /tmp/raven.tgz /tmp/raven.patch
+COPY ascend910b/raven_repeat.py /opt/tianyi/raven/projects/wan_t2v/modeling/pnp_repeat.py

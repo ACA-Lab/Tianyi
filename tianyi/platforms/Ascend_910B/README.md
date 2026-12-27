@@ -1069,6 +1069,7 @@
 
 - [OmniDreams](omnidreams/)
 - [MemFlow](memflow/)
+- [RAVEN 1.3B](raven/)
 - [HiAR](hiar/)
 - [ShotStream](shotstream/)
 - [LightX2V Wan2.1 14B CausVid](lightx2v_wan21_causvid/)

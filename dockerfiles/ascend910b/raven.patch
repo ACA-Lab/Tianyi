@@ -1,0 +1,269 @@
+--- a/common/diffusion/sampler/__init__.py
++++ b/common/diffusion/sampler/__init__.py
+@@ -32,5 +32,5 @@
+         """Autocast context for sampler math, honoring the ``autocast`` config node."""
+         return torch.autocast(
+-            device_type="cuda",
++            device_type="npu" if hasattr(torch, "npu") else "cpu",
+             dtype=getattr(torch, self._autocast.get("dtype", "bfloat16")),
+             enabled=self._autocast.get("enabled", False),
+--- a/common/diffusion/sampler/consistency.py
++++ b/common/diffusion/sampler/consistency.py
+@@ -63,9 +63,9 @@
+                 assert len(rng) == bsz
+                 noises = torch.stack([
+-                    torch.randn(size=pred_x_0.shape[1:], device=pred_x_0.device, generator=rng[i].torch_cuda_generator)
++                    rng[i].normal(pred_x_0.shape[1:], dtype=torch.float32, device=pred_x_0.device)
+                     for i in range(bsz)
+                 ])
+             else:
+-                noises = torch.randn(size=pred_x_0.shape, device=pred_x_0.device, generator=rng.torch_cuda_generator)
++                noises = rng.normal(pred_x_0.shape, dtype=torch.float32, device=pred_x_0.device)
+             pred_x_s = self.schedule.forward(pred_x_0, noises, s).to(x_t.dtype)
+         return pred_x_s
+--- a/common/distributed/ops.py
++++ b/common/distributed/ops.py
+@@ -99,8 +99,6 @@
+
+ def get_device() -> torch.device:
+-    """The current CUDA device when available, else CPU (single-process/tests)."""
+-    if torch.cuda.is_available():
+-        return torch.device("cuda", torch.cuda.current_device())
+-    return torch.device("cpu")
++    """Return the device for local validation."""
++    return torch.device("npu:0" if hasattr(torch, "npu") else "cpu")
+
+
+--- a/common/media.py
++++ b/common/media.py
+@@ -9,4 +9,5 @@
+ from pathlib import Path
+
++import imageio_ffmpeg
+ import torch
+ import torchvision
+@@ -119,5 +120,5 @@
+
+     cmd = [
+-        "ffmpeg",
++        imageio_ffmpeg.get_ffmpeg_exe(),
+         "-y",
+         "-f",
+--- a/common/model/placement.py
++++ b/common/model/placement.py
+@@ -271,5 +271,5 @@
+             state["model"] = self._shard(state["model"], self.config.fsdp, state["name"], trainable, weight_dtype)
+         else:
+-            device = torch.device(self.config.get("device", "cuda"))
++            device = torch.device(self.config.get("device", "npu:0" if hasattr(torch, "npu") else "cpu"))
+             model = state["model"].to(device)
+             cast_count = 0
+--- a/common/plugin/autocast.py
++++ b/common/plugin/autocast.py
+@@ -41,5 +41,5 @@
+                     stack.enter_context(
+                         torch.autocast(
+-                            "cuda",
++                            "npu" if hasattr(torch, "npu") else "cpu",
+                             dtype=getattr(torch, autocast.get("dtype", "bfloat16")),
+                             cache_enabled=autocast.get("cache_enabled", True),
+--- a/common/seed.py
++++ b/common/seed.py
+@@ -26,4 +26,6 @@
+ import numpy as np
+ import torch
++
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+
+ from .logging import get_logger
+@@ -79,4 +81,5 @@
+     def __init__(self, seed: int):
+         self.seed = seed
++        self.normal = PhiloxNoise(seed)
+         self.python_generator = random.Random(seed)
+         self.numpy_generator = np.random.default_rng(seed)
+--- a/projects/wan_t2v/meta_models/causal_wan_t2v.py
++++ b/projects/wan_t2v/meta_models/causal_wan_t2v.py
+@@ -503,15 +503,5 @@
+                 ]
+                 initial_noises = [
+-                    torch.empty(
+-                        spec.latent_shape,
+-                        device=device,
+-                        dtype=torch.float32,
+-                    ).normal_(
+-                        generator=(
+-                            rng.torch_cuda_generator
+-                            if device.type == "cuda"
+-                            else rng.torch_generator
+-                        )
+-                    )
++                    rng.normal(spec.latent_shape, device=device, dtype=torch.float32)
+                     for rng in noise_rngs
+                 ]
+--- a/projects/wan_t2v/modeling/causal_model.py
++++ b/projects/wan_t2v/modeling/causal_model.py
+@@ -6,5 +6,4 @@
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import register_to_config
+@@ -21,5 +20,5 @@
+
+
+-@amp.autocast(enabled=False)
++@torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False)
+ def apply_latent_pos_embed(xs, grid_sizes, freqs, frame_shifts=None, packed=False):
+     # n, c = x.size(2), x.size(3) // 2
+@@ -43,6 +42,5 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x.contiguous().to(torch.float64).reshape(
+-            seq_len, -1, c, 2))  # [seqlen, n_head, head_dim // 2]
++        x_i = x.contiguous().float().reshape(seq_len, -1, c, 2)
+         freqs_i = torch.cat([
+             freqs[0][fs:fs+f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -51,9 +49,11 @@
+         ], dim=-1).reshape(seq_len, 1, -1)  # [seqlen, 1, head_dim // 2]
+
+-        # apply rotary embedding
++        real, imag = x_i.unbind(-1)
++        cos, sin = torch.view_as_real(freqs_i).float().to(x.device).unbind(-1)
++        rot = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1)
+         if packed:
+-            x_i = torch.view_as_real(x_i * freqs_i).flatten(2)  # [seqlen, n_head, head_dim]
++            x_i = rot.flatten(2)  # [seqlen, n_head, head_dim]
+         else:
+-            x_i = torch.view_as_real(x_i * freqs_i).flatten(1)  # [S, D]
++            x_i = rot.flatten(1)  # [S, D]
+         # x_i = torch.cat([x_i, x[i, seq_len:]])
+
+@@ -368,5 +368,5 @@
+         # boundaries stay bf16 while in-block fp32 numerics are unchanged.
+         residual_dtype = x.dtype
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             e = (self.modulation + e).unbind(dim=1)
+
+@@ -381,5 +381,5 @@
+             packed_query_indexes_self_attn, packed_past_key_value_indexes_self_attn)
+
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             x = x + y * e[2]
+
+@@ -395,5 +395,5 @@
+         y = self.ffn(modulated_norm2_x)
+
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             x = x + y * e[5]
+
+@@ -410,5 +410,5 @@
+             modulation: Shape [1, 2, C]
+         """
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             e = (self.modulation + e.unsqueeze(1)).unbind(dim=1)
+             x = self.head(self.norm(x) * (1 + e[1]) + e[0])
+@@ -665,6 +665,5 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++        # Keep complex RoPE frequencies on CPU and transfer the real pairs.
+
+         if y is not None:
+@@ -738,5 +737,5 @@
+                 packed_timesteps[packed_noisy_latent_relative_indexes] = pnp_repeat(
+                     t, repeats=packed_noisy_latent_seqlens)
+-            with amp.autocast(dtype=torch.float32):
++            with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+                 e = self.time_embedding(
+                     wan.sinusoidal_embedding_1d(self.freq_dim, packed_timesteps).float())
+@@ -765,5 +764,5 @@
+                     packed_guidance[packed_noisy_latent_relative_indexes] = pnp_repeat(
+                         guidance, repeats=packed_noisy_latent_seqlens)
+-                with amp.autocast(dtype=torch.float32):
++                with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+                     g = self.guidance_embedding(
+                         wan.sinusoidal_embedding_1d(self.freq_dim, packed_guidance).float())
+--- a/projects/wan_t2v/modeling/model.py
++++ b/projects/wan_t2v/modeling/model.py
+@@ -9,5 +9,4 @@
+
+ import torch
+-import torch.cuda.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+@@ -28,5 +27,6 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+     # calculation
+@@ -34,8 +34,8 @@
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+     assert dim % 2 == 0
+@@ -48,5 +48,5 @@
+
+
+-@amp.autocast(enabled=False)
++@torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
+     n, c = x.size(2), x.size(3) // 2
+@@ -307,5 +307,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+@@ -315,5 +315,5 @@
+             self.norm1(x).float() * (1 + e[1]) + e[0], seq_lens, grid_sizes,
+             freqs)
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             x = x + y * e[2]
+
+@@ -321,5 +321,5 @@
+         x = x + self.cross_attn(self.norm3(x), context, context_lens)
+         y = self.ffn(self.norm2(x).float() * (1 + e[4]) + e[3])
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             x = x + y * e[5]
+
+@@ -351,5 +351,5 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)  # 2 x [B, 1, C]
+             x = (self.head(self.norm(x) * (1 + e[1]) + e[0]))
+@@ -599,5 +599,5 @@
+
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+             e = self.time_embedding(
+                 sinusoidal_embedding_1d(self.freq_dim, t).float())
+@@ -609,5 +609,5 @@
+             assert guidance is not None, f"guidance embeddings required for guidance_embeds=True"
+             guidance = guidance * 1000
+-            with amp.autocast(dtype=torch.float32):
++            with torch.autocast("npu" if hasattr(torch, "npu") else "cpu", enabled=False):
+                 g = self.guidance_embedding(
+                     sinusoidal_embedding_1d(self.freq_dim, guidance).float())
