@@ -1,0 +1,88 @@
+--- diffsynth/__init__.py
++++ diffsynth/__init__.py
+@@ -6 +5,0 @@
+-from .controlnets import *
+--- diffsynth/models/downloader.py
++++ diffsynth/models/downloader.py
+@@ -2 +1,0 @@
+-from modelscope import snapshot_download
+@@ -9,0 +9 @@
++    from modelscope import snapshot_download
+--- diffsynth/models/lora.py
++++ diffsynth/models/lora.py
+@@ -38,2 +38,2 @@
+-            weight_up = state_dict[key].to(device="cuda", dtype=torch.float16)
+-            weight_down = state_dict[key.replace(".lora_up", ".lora_down")].to(device="cuda", dtype=torch.float16)
++            weight_up = state_dict[key].to(device="npu", dtype=torch.float16)
++            weight_down = state_dict[key.replace(".lora_up", ".lora_down")].to(device="npu", dtype=torch.float16)
+@@ -53 +53 @@
+-    def convert_state_dict_AB(self, state_dict, lora_prefix="", alpha=1.0, device="cuda", torch_dtype=torch.float16):
++    def convert_state_dict_AB(self, state_dict, lora_prefix="", alpha=1.0, device="npu", torch_dtype=torch.float16):
+@@ -239,2 +239,2 @@
+-            if torch.cuda.is_available():
+-                computation_device = torch.device("cuda")
++            if torch.npu.is_available():
++                computation_device = torch.device("npu")
+--- diffsynth/models/wan_video_dit.py
++++ diffsynth/models/wan_video_dit.py
+@@ -55 +55 @@
+-        x = F.scaled_dot_product_attention(q, k, v, softmax_scale=attention_scale)
++        x = F.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous(), scale=attention_scale)
+@@ -64,0 +65,2 @@
++    device = position.device
++    position = position.cpu()
+@@ -68 +70 @@
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+@@ -100,4 +102,3 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    re, im = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    cos, sin = freqs.unbind(-1)
++    return torch.stack((re * cos - im * sin, re * sin + im * cos), -1).flatten(2).to(x.dtype)
+--- diffsynth/pipelines/__init__.py
++++ diffsynth/pipelines/__init__.py
+@@ -1,13 +0,0 @@
+-from .sd_image import SDImagePipeline
+-from .sd_video import SDVideoPipeline
+-from .sdxl_image import SDXLImagePipeline
+-from .sdxl_video import SDXLVideoPipeline
+-from .sd3_image import SD3ImagePipeline
+-from .hunyuan_image import HunyuanDiTImagePipeline
+-from .svd_video import SVDVideoPipeline
+-from .flux_image import FluxImagePipeline
+-from .cog_video import CogVideoPipeline
+-from .omnigen_image import OmnigenImagePipeline
+-from .pipeline_runner import SDVideoPipelineRunner
+-from .hunyuan_video import HunyuanVideoPipeline
+-from .step_video import StepVideoPipeline
+@@ -15,2 +1,0 @@
+-from .wan_video_pro import WanVideoPipeline_Pro
+-KolorsImagePipeline = SDXLImagePipeline
+--- diffsynth/pipelines/base.py
++++ diffsynth/pipelines/base.py
+@@ -121 +121 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+--- diffsynth/pipelines/wan_video.py
++++ diffsynth/pipelines/wan_video.py
+@@ -468 +468,2 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
++    freqs = torch.view_as_real(freqs).float().to(x.device)
+--- diffsynth/prompters/__init__.py
++++ diffsynth/prompters/__init__.py
+@@ -1,11 +0,0 @@
+-from .prompt_refiners import Translator, BeautifulPrompt, QwenPrompt
+-from .sd_prompter import SDPrompter
+-from .sdxl_prompter import SDXLPrompter
+-from .sd3_prompter import SD3Prompter
+-from .hunyuan_dit_prompter import HunyuanDiTPrompter
+-from .kolors_prompter import KolorsPrompter
+-from .flux_prompter import FluxPrompter
+-from .omost import OmostPromter
+-from .cog_prompter import CogPrompter
+-from .hunyuan_video_prompter import HunyuanVideoPrompter
+-from .stepvideo_prompter import StepVideoPrompter

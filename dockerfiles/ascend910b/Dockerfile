@@ -703,3 +703,11 @@ RUN . /tmp/model-sources.env \
         -e 's/return out.float()$/return out.float().to(device)/' "$root/src/fashn_vton/tryon_mmdit.py" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" onnxruntime==1.23.2 fashn-human-parser==0.1.1 loguru==0.7.3 \
     && rm /tmp/fashn.tgz /tmp/model-sources.env
+
+COPY cinescale.patch /tmp/
+RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/Eyeline-Labs/CineScale/tar.gz/01d0dcb91c6acc300714878f3d02d3d3cc83485b', '/tmp/cinescale.tgz')" \
+    && echo 'c538d5851b1b9f9a85b211ad264b16b42260c3beffd2229626a15de3b5b3d464  /tmp/cinescale.tgz' | sha256sum -c - \
+    && tar xzf /tmp/cinescale.tgz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && patch -d "$root" -p0 < /tmp/cinescale.patch \
+    && rm /tmp/cinescale.tgz /tmp/cinescale.patch
