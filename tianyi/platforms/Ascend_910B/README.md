@@ -419,6 +419,7 @@
 - [DreamShaper XL 1.0](dreamshaper_xl_1_0/)
 - [DreamShaper XL Lightning](dreamshaper_xl_lightning/)
 - [DreamShaper XL Turbo](dreamshaper_xl_turbo/)
+- [DreamShaper XL v2 Turbo](dreamshaper_xl_v2_turbo/)
 
 ## CryptoGAN
 
