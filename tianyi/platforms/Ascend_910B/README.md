@@ -1194,6 +1194,7 @@
 
 ## Image and video models
 
+- [Open-Sora-Plan v1.3](open_sora_plan_v13/)
 - [NVComposer](nvcomposer/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 - [HimawariMix v8](himawari_mix_v8/)

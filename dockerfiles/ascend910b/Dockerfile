@@ -2651,3 +2651,14 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/ursa \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/ursa.patch \
     && ln -s /opt/wan/imageio* /opt/wan/cv2 /opt/wan/timm* "$root/" \
     && rm /tmp/video-sources.env /tmp/ursa.patch
+
+ARG OPEN_SORA_PLAN_V13_REVISION=c41050ae06ef35dd9da531d29431dbea6e53a9d9
+COPY open-sora-plan-v13.patch ascend910b/open-sora-plan.patch /tmp/
+RUN root=/opt/tianyi/open-sora-plan-v13 && source="Open-Sora-Plan-$OPEN_SORA_PLAN_V13_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/Open-Sora-Plan/tar.gz/$OPEN_SORA_PLAN_V13_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/opensora" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/open-sora-plan-v13.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/open-sora-plan.patch \
+    && ln -s /opt/flux/sentencepiece* "$root/" \
+    && rm /tmp/open-sora-plan-v13.patch /tmp/open-sora-plan.patch
