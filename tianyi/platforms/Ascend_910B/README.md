@@ -682,6 +682,7 @@
 - [Arm Neural Super Sampling](arm_nss/)
 - [DiffBIR v1 general](diffbir_v1_general/)
 - [FlashVSR v1 Tiny](flashvsr_tiny/)
+- [FlashVSR v1.1 Tiny](flashvsr_v11_tiny/)
 - [InvSR](invsr/)
 - [Nomos8k DAT 4×](nomos8k_dat_x4/)
 - [PiD FLUX 2K](pid_flux_2k/)
