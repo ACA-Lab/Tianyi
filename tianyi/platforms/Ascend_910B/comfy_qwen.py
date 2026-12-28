@@ -73,6 +73,7 @@ def main(
     prompt_node="11",
     prompt_field="prompt",
     seed_node="14",
+    prepare_image=None,
     plugin=None,
     extra_args=(),
 ):
@@ -115,9 +116,14 @@ def main(
             for key, source in zip(image_nodes, images, strict=True):
                 filename = f"input-{key}.png"
                 with Image.open(source) as image:
-                    image.convert("RGB").save(work / "input" / filename)
+                    image = image.convert("RGB")
+                    if prepare_image:
+                        image = prepare_image(image, request)
+                    image.save(work / "input" / filename)
                 graph[key]["inputs"]["image"] = filename
-            graph[prompt_node]["inputs"][prompt_field] = request["prompt"]
+            graph[prompt_node]["inputs"][prompt_field] = (
+                config.get("prompt_prefix", "") + request["prompt"]
+            )
             graph[seed_node]["inputs"]["seed"] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)

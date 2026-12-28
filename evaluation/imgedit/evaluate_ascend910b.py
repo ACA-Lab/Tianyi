@@ -78,6 +78,7 @@ JUDGE_451 = {
     "nextstep_1_large_edit",
     "qwen_edit_2509_upscale_lora",
     "qwen_light_migration",
+    "qwen_lighting_remap",
     "qwen_image_edit_2509_fusion",
     "qwen_image_edit_causal",
     "firered_image_edit_1_1",

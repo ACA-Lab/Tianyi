@@ -845,6 +845,7 @@
 - [Qwen Edit 2509 Workflow](qwen_edit_2509_workflow/)
 - [dx8152 Qwen-Image-Edit-2509-Fusion](qwen_image_edit_2509_fusion/)
 - [Qwen Edit 2509 Light Migration](qwen_light_migration/)
+- [Qwen Edit 2511 Lighting Remap](qwen_lighting_remap/)
 - [FoxBaze Qwen Edit virtual try-on](qwen_tryon_alpha/)
 - [Calcuis Qwen-Image-Edit GGUF](calcuis_qwen_image_edit_gguf/)
 - [QuantStack Qwen-Image-Edit Q6_K](quantstack_qwen_image_edit_gguf/)
