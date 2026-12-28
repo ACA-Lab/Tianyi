@@ -1075,6 +1075,7 @@
 - [SpatialGen-1.0](spatialgen_1_0/)
 - [3DVQVAE](shape_3d_vqvae/)
 - [Stable Fast 3D](stable_fast_3d/)
+- [TRELLIS.2 GGUF Q4](trellis2_gguf_q4/)
 - [TriplaneGaussian](triplanegaussian/)
 - [TripoSF VAE](triposf/)
 - [TripoSR](triposr/)

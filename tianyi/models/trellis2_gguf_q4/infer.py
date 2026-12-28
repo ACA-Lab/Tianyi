@@ -8,7 +8,7 @@ from pathlib import Path
 from huggingface_hub import snapshot_download
 
 
-def reconstruct(image, output, seed):
+def reconstruct(image, output, seed, *, backend_args=(), env=None):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     weights = Path(snapshot_download(**config["checkpoint"])) / "q4"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -32,18 +32,20 @@ def reconstruct(image, output, seed):
             "--webp",
             "off",
             "--require-gpu",
+            *backend_args,
         ],
+        env=env,
         check=True,
     )
 
 
-def main():
+def main(run=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    reconstruct(args.image, args.output, args.seed)
+    run(args.image, args.output, args.seed)
 
 
 if __name__ == "__main__":

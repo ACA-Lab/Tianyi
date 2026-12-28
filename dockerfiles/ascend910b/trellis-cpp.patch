@@ -1,0 +1,54 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -349,4 +349,7 @@
+ endif()
+
++if(GGML_CANN)
++ set(TRELLIS_BUILD_BACKEND "cann+cpu")
++endif()
+ target_compile_definitions(trellis_core PRIVATE TRELLIS_BUILD_BACKEND="${TRELLIS_BUILD_BACKEND}")
+
+@@ -459,5 +462,5 @@
+
+ add_executable(trellis-cli src/trellis_cli_main.cpp src/trellis_cli.cpp src/trellis_args.cpp)
+-target_link_libraries(trellis-cli PRIVATE trellis_core)
++target_link_libraries(trellis-cli PRIVATE trellis_core pthread ggml-cann)
+ set_target_properties(trellis-cli PROPERTIES BUILD_RPATH "${GGML_RPATH}")
+
+--- a/src/dit.cpp
++++ b/src/dit.cpp
+@@ -61,9 +61,7 @@
+
+ // x: [head_dim, n_heads, L]; cos/sin: [1, head_dim/2, 1, L]. Interleaved-pair rotation.
+-// The rotated pair [x_even*cos - x_odd*sin, x_odd*cos + x_even*sin] is scattered back into the
+-// output with two ggml_set_rows (single flat-grid dispatch each) rather than ggml_concat: ggml's
+-// concat launches one kernel per ne[3] slice, so the old concat over the [2,half,nh,L] pair tensor
+-// fired L (token-count) dispatches per call -> ~30M concat launches over a flow. q/k are F32 here
+-// (mul_mat output), which ggml_set_rows requires. Even/odd row indices come from ggml_arange.
++// Both ev and od have shape [1, hd/2, n_heads, L] in GGML (innermost first).
++// Joining dim 0 writes adjacent even/odd scalars, like the two disjoint set_rows.
++// aclnnCat processes the full output, avoiding a launch for each head and token.
+ static T* apply_rope(ggml_context* c, T* x, T* cos, T* sin) {
+     const int64_t hd = x->ne[0], nh = x->ne[1], L = x->ne[2];
+@@ -74,9 +72,6 @@
+     T* ev = ggml_sub(c, ggml_mul(c, x0, cos), ggml_mul(c, x1, sin));   // [1,half,nh,L] rotated even
+     T* od = ggml_add(c, ggml_mul(c, x1, cos), ggml_mul(c, x0, sin));   // [1,half,nh,L] rotated odd
+-    T* ce = ggml_cast(c, ggml_arange(c, 0.0f, (float)hd, 2.0f), GGML_TYPE_I32);  // [0,2,..,hd-2]
+-    T* co = ggml_cast(c, ggml_arange(c, 1.0f, (float)hd, 2.0f), GGML_TYPE_I32);  // [1,3,..,hd-1]
+-    T* out = ggml_scale(c, ggml_reshape_4d(c, x, 1, hd, nh, L), 0.0f);  // allocated [1,hd,nh,L] scratch
+-    out = ggml_set_rows(c, out, ev, ce);
+-    out = ggml_set_rows(c, out, od, co);
++    GGML_ASSERT(hd % 2 == 0 && ev->ne[0] == 1 && od->ne[0] == 1);
++    T* out = ggml_concat(c, ev, od, 0);
+     return ggml_reshape_3d(c, out, hd, nh, L);
+ }
+--- a/thirdparty/ggml/src/ggml-cann/ggml-cann.cpp
++++ b/thirdparty/ggml/src/ggml-cann/ggml-cann.cpp
+@@ -154,6 +154,7 @@
+         return info;
+     }
+
++    GGML_ASSERT(info.device_count == 1);
+     GGML_ASSERT(info.device_count <= GGML_CANN_MAX_DEVICES);
+
+     for (int id = 0; id < info.device_count; ++id) {

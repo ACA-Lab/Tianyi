@@ -32,9 +32,11 @@ def score(mesh, reference, transform):
     }
 
 
-def main():
+def main(reconstruct=None):
     from evaluation.gso_registered_data import prepare_registered_rgb
-    from tianyi.models.trellis2_gguf_q4.infer import reconstruct
+
+    if reconstruct is None:
+        from tianyi.models.trellis2_gguf_q4.infer import reconstruct
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

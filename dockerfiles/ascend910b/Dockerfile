@@ -87,6 +87,30 @@ RUN . /usr/local/Ascend/ascend-toolkit/set_env.sh \
     && LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:$LIBRARY_PATH cmake --build /tmp/build --target llama-mtmd-cli -j 6 \
     && cp /tmp/build/bin/llama-mtmd-cli /tmp/llama/LICENSE /opt/tianyi/llama-vision/
 
+FROM swr.cn-south-1.myhuaweicloud.com/ascendhub/cann:9.1.0-910b-ubuntu22.04-py3.10 AS trellis_cann
+ARG TRELLIS_CPP_REVISION=c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f
+ARG TRELLIS_CPP_GGML_REVISION=f8697b33795db2ee6a2569b40853ca6aaa69f9b9
+RUN python3 -m pip install --no-cache-dir cmake==3.31.6 \
+    && mkdir -p /tmp/trellis/thirdparty/ggml \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pwilkin/trellis.cpp/tar.gz/$TRELLIS_CPP_REVISION" -o /tmp/trellis.tgz \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pwilkin/ggml/tar.gz/$TRELLIS_CPP_GGML_REVISION" -o /tmp/ggml.tgz \
+    && echo '84a3654d2b3bbf775e632ce22e482310ff9b050c9b87325bd78802a9d2239bd3  /tmp/trellis.tgz' | sha256sum -c - \
+    && echo '09cbe1f78182715549d23189ea29bc9b5f5bd55e0d4bc1d9fdbde26a67e1f04c  /tmp/ggml.tgz' | sha256sum -c - \
+    && tar xzf /tmp/trellis.tgz -C /tmp/trellis --strip-components=1 \
+    && tar xzf /tmp/ggml.tgz -C /tmp/trellis/thirdparty/ggml --strip-components=1
+COPY ascend910b/trellis-cpp.patch /tmp/
+RUN . /usr/local/Ascend/ascend-toolkit/set_env.sh \
+    && patch --fuzz=0 -d /tmp/trellis -p1 < /tmp/trellis-cpp.patch \
+    && cmake -S /tmp/trellis -B /tmp/build -DCMAKE_BUILD_TYPE=Release \
+        -DSOC_TYPE=Ascend910B -DGGML_CANN=ON -DGGML_CUDA=OFF -DTRELLIS_WEBP=OFF \
+        -DTRELLIS_RETOPO_MATCHING=OFF -DGGML_BUILD_EXAMPLES=OFF -DGGML_BUILD_TESTS=OFF \
+        -DGGML_BUILD_SERVER=OFF -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+    && LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:$LIBRARY_PATH cmake --build /tmp/build --target trellis-cli -j 4 \
+    && dst=/opt/tianyi/trellis-cpp && mkdir -p "$dst" \
+    && cp -a /tmp/build/trellis-cli /tmp/build/libggml*.so* /tmp/trellis/LICENSE "$dst/" \
+    && cp /tmp/trellis/thirdparty/ggml/LICENSE "$dst/LICENSE.ggml"
+
+
 FROM python:3.10.20-slim-bookworm AS ascend_packages
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
@@ -2717,3 +2741,5 @@ RUN . /tmp/deci-v1.env && root=/opt/tianyi/deci-v1 \
 
 # Expose the Philox extension without putting IMM's NumPy 1.26 on the import path.
 RUN ln -s /opt/tianyi/imm/_imm_normal.so /usr/local/lib/python3.10/site-packages/
+
+COPY --from=trellis_cann /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
