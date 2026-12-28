@@ -2955,3 +2955,15 @@ RUN root=/opt/tianyi/stable-avatar && source="StableAvatar-$STABLE_AVATAR_REVISI
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/stable-avatar.patch \
     && ln -s /opt/tianyi/qwen2vl-flux/deps/diffusers* /opt/tianyi/humo/librosa* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/stable-avatar.tgz /tmp/stable-avatar.patch
+
+ARG CONFLUX_SPACE_REVISION=f5efb35ab2a212c3806c45642a0d7c5cafb23e6e
+COPY ascend910b/conflux.patch /tmp/
+RUN root=/opt/tianyi/conflux \
+    && source="https://huggingface.co/spaces/mxvp/conflux-chest-ct-demo/resolve/$CONFLUX_SPACE_REVISION" \
+    && mkdir -p "$root/cflx" \
+    && for file in README.md pipeline.py cflx/__init__.py cflx/vae.py cflx/dit.py cflx/flow.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/conflux.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/prep" SimpleITK==2.5.3 pydicom==3.0.2 \
+    && rm /tmp/conflux.patch

@@ -1,0 +1,91 @@
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -23,7 +23,7 @@
+
+ REPO = os.environ.get("CONFLUX_REPO", "gevaertlab/conflux")
+ MODALITY = "chest-ct"
+-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
++DEVICE = "npu:0"
+
+ # cuDNN autotune allocates multi-GB scratch searching algos on the first large
+ # conv3d — a real problem on the memory-constrained ZeroGPU MIG slice. Off it is.
+@@ -81,12 +81,12 @@
+                                ("config.json", "vae.safetensors", "dit.safetensors"))
+     _cfg = json.load(open(cfg_p))
+     _vae = build_vae({"vae": _cfg["vae"]})
+-    miss, unexp = _vae.load_state_dict(load_file(vae_p), strict=False)
++    miss, unexp = _vae.load_state_dict(load_file(vae_p), strict=True)
+     if miss or unexp:
+         print(f"[warn] VAE load: {len(miss)} missing, {len(unexp)} unexpected keys")
+     _vae.to(DEVICE).eval()
+     _dit = build_dit({"dit": _cfg["dit"]})
+-    miss, unexp = _dit.load_state_dict(load_file(dit_p), strict=False)
++    miss, unexp = _dit.load_state_dict(load_file(dit_p), strict=True)
+     if miss or unexp:
+         print(f"[warn] DiT load: {len(miss)} missing, {len(unexp)} unexpected keys")
+     _dit.to(DEVICE).eval()
+@@ -112,7 +112,7 @@
+     vae, dit = _vae, _dit
+     cond = torch.from_numpy(cond_np)[None].to(dev)
+     sc, sh = _cfg["latent"]["scale"], _cfg["latent"]["shift"]
+-    is_cuda = torch.device(dev).type == "cuda"
++    is_npu = torch.device(dev).type == "npu"
+     torch.manual_seed(int(seed))
+     with torch.no_grad():
+         z = flow_sample(dit, (1, _cfg["dit"]["latent_channels"], *_cfg["latent"]["spatial"]),
+@@ -124,11 +124,9 @@
+         # assert is a masked out-of-memory). Clear the sampling loop's cached/
+         # fragmented blocks and decode in bf16 — halves activation memory, and
+         # bf16 is the standard inference dtype for this project.
+-        if is_cuda:
+-            torch.cuda.empty_cache()
+-            free, total = torch.cuda.mem_get_info()
+-            print(f"[conflux] pre-decode VRAM free={free/1e9:.1f}G / {total/1e9:.1f}G")
+-            with torch.autocast("cuda", dtype=torch.bfloat16):
++        if is_npu:
++            torch.npu.empty_cache()
++            with torch.autocast("npu", dtype=torch.bfloat16):
+                 vol = vae.decode(lat)[0, 0].float().cpu().numpy()   # (X,Y,Z) ~ HU/1000
+         else:
+             vol = vae.decode(lat)[0, 0].float().cpu().numpy()
+--- a/cflx/dit.py
++++ b/cflx/dit.py
+@@ -114,10 +114,13 @@
+         B, L, _ = x.shape
+         q, k, v = qkv.reshape(B, L, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
+         q, k = self.qk_norm(q, k)
+-        q, k = apply_rope(q, k, freqs)
++        # Keep the FP64 position calculation and rotation on CPU.
++        q, k = apply_rope(q.cpu(), k.cpu(), freqs)
++        q, k = q.to(v.device), k.to(v.device)
+         attn = F.scaled_dot_product_attention(q, k, v)
+         attn = attn.transpose(1, 2).reshape(B, L, self.hidden)
+-        out = self.linear2(torch.cat([attn, F.gelu(mlp)], dim=-1))
++        mlp = mlp * 0.5 * (1.0 + torch.erf(mlp * (0.5 ** 0.5)))
++        out = self.linear2(torch.cat([attn, mlp], dim=-1))
+         return x + m.gate * out
+
+ class LastLayer(nn.Module):
+@@ -203,7 +206,7 @@
+                 cond = z.new_zeros(z.shape[0], self.cond_dim)
+             vec = vec + self.c_embed(cond)
+         ids = self._pos_ids(grid, z.device).expand(z.shape[0], -1, -1)
+-        freqs = self.pe(ids)
++        freqs = self.pe(ids.cpu())
+         for blk in self.blocks:
+             x = blk(x, vec, freqs)
+         x = self.final(x, vec)
+--- a/cflx/flow.py
++++ b/cflx/flow.py
+@@ -38,7 +38,10 @@
+ @torch.no_grad()
+ def sample(model, shape, steps: int=50, cond: Optional[torch.Tensor]=None, device=None, dtype=torch.float32) -> torch.Tensor:
+     device = device or next(model.parameters()).device
+-    z = torch.randn(shape, device=device, dtype=dtype)
++    from tianyi.platforms.Ascend_910B.noise import draw_noise
++
++    generator = torch.Generator().manual_seed(torch.initial_seed())
++    z = draw_noise(shape, generator=generator, device=device, dtype=dtype)
+     ts = torch.linspace(1.0, 0.0, steps + 1, device=device)
+     mu = mu_from_seqlen(_seqlen(shape, _patch_size(model)))
+     ts = torch.cat([time_shift(mu, ts[:-1].clamp(1e-05, 1 - 1e-05)), ts.new_zeros(1)])

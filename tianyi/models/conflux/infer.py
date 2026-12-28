@@ -27,7 +27,7 @@ def load_pipeline():
     return tuple(load()["spatial_size"])
 
 
-def main():
+def main(*, device=DEVICE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--finding", action="append", choices=FINDINGS, default=[])
     parser.add_argument("--sex", choices=("F", "M"), required=True)
@@ -48,7 +48,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
         seed = args.seed + index
-        volume = generate_volume(condition, steps=args.steps, seed=seed, device=DEVICE)
+        volume = generate_volume(condition, steps=args.steps, seed=seed, device=device)
         if (
             volume.shape != shape
             or not np.isfinite(volume).all()

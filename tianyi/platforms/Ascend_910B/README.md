@@ -561,6 +561,7 @@
 
 ## Medical imaging
 
+- [ConFlux](conflux/)
 - [GigaTIME](gigatime/)
 - [Merlin](merlin/)
 - [NV-Generate-MR](nv_generate_mr/)
