@@ -2543,3 +2543,11 @@ RUN root=/opt/tianyi/dip \
     && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/DiP/tar.gz/$DIP_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/src' \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/dip.patch
+
+ARG SWIFTVR_REVISION=dbec2f993ab5b0abf9a2ae2eae67117d5cadb8a7
+COPY ascend910b/swiftvr.patch /tmp/
+RUN root=/opt/tianyi/swiftvr \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/H-oliday/SwiftVR/tar.gz/$SWIFTVR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/swiftvr' '*/LICENSE' \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/swiftvr.patch

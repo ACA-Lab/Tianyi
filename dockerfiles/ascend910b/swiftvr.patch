@@ -1,0 +1,148 @@
+--- a/swiftvr/models/transformer.py
++++ b/swiftvr/models/transformer.py
+@@ -174,8 +174,8 @@
+     def get(cls, T, H, W, wh, ww, do_shift, device):
+         key = (T, H, W, wh, ww, do_shift, device.type, device.index)
+         if key not in cls._store:
+-            h_s, w_s = _make_hw_starts(H, W, wh, ww, do_shift, device)
+-            cls._store[key] = _build_hw_lin_indices(T, H, W, h_s, w_s, wh, ww)
++            h_s, w_s = _make_hw_starts(H, W, wh, ww, do_shift, torch.device("cpu"))
++            cls._store[key] = _build_hw_lin_indices(T, H, W, h_s, w_s, wh, ww).to(device)
+         return cls._store[key]
+
+     @classmethod
+--- a/swiftvr/runner.py
++++ b/swiftvr/runner.py
+@@ -110,11 +110,23 @@
+     def record_error(stage_name):
+         stage_errors.append((stage_name, traceback.format_exc()))
+         stop_event.set()
+-        for q in (q_read, q_gpu, q_write):
++
++    # A failed stage may leave the previous worker blocked on a full queue.
++    def send(target, item):
++        while not stop_event.is_set():
+             try:
+-                q.put(_stop_item())
+-            except Exception:
+-                pass
++                target.put(item, timeout=0.5)
++                return
++            except queue.Full:
++                continue
++
++    def receive(source):
++        while not stop_event.is_set():
++            try:
++                return source.get(timeout=0.5)
++            except queue.Empty:
++                continue
++        return _stop_item()
+
+     def reader_worker():
+         try:
+@@ -127,17 +139,18 @@
+                     cpu_rgb = cpu_rgb.pin_memory()
+                 except Exception:
+                     pass
+-                q_read.put(_Item(clip_idx=spec.clip_idx, spec=spec, cpu_rgb=cpu_rgb))
+-            q_read.put(_stop_item())
++                send(q_read, _Item(clip_idx=spec.clip_idx, spec=spec, cpu_rgb=cpu_rgb))
++            send(q_read, _stop_item())
+         except Exception:
+             record_error("reader")
+
+     def h2d_worker():
+         try:
++            torch.npu.set_device(device)
+             while True:
+-                item = q_read.get()
++                item = receive(q_read)
+                 if item.stop:
+-                    q_gpu.put(_stop_item())
++                    send(q_gpu, _stop_item())
+                     break
+                 if stop_event.is_set():
+                     continue
+@@ -153,7 +166,7 @@
+                 else:
+                     item.gpu_rgb = item.cpu_rgb.to(device=device)
+                 item.cpu_rgb = None
+-                q_gpu.put(item)
++                send(q_gpu, item)
+         except Exception:
+             record_error("h2d")
+
+@@ -183,15 +196,17 @@
+         item.rgb_out_cpu = cpu_buf
+         return item
+
++    @torch.inference_mode()
+     def gpu_worker():
+         try:
++            torch.npu.set_device(device)
+             tae_stream.reset()
+             dit_stream.reset()
+             n_lat = clip_len // 4
+             prev_dit_out_cpu = None
+
+             while True:
+-                item = q_gpu.get()
++                item = receive(q_gpu)
+                 if item.stop:
+                     break
+                 if stop_event.is_set():
+@@ -225,6 +240,8 @@
+                 rgb_out = tae_stream.decode_chunk_fixed(z_ntchw, spec)
+                 if rgb_out is not None and rgb_out.shape[1] > 0:
+                     item.rgb_out_gpu = crop_spatial_padding_ntchw(rgb_out, pad_h, pad_w).detach()
++                    if not torch.isfinite(item.rgb_out_gpu).all():
++                        raise ValueError(f"Non-finite restored pixels in clip {item.clip_idx}")
+                 else:
+                     item.rgb_out_gpu = None
+
+@@ -241,10 +258,10 @@
+                           f"out={out_n}f time={item.timings['gpu']:.3f}s gpu_fps={fps:.2f}")
+
+                 item.gpu_rgb = None
+-                q_write.put(_start_d2h(item))
++                send(q_write, _start_d2h(item))
+                 del clip_rgb, z, z_ntchw, rgb_out
+
+-            q_write.put(_stop_item())
++            send(q_write, _stop_item())
+         except Exception:
+             record_error("gpu")
+
+@@ -252,7 +269,7 @@
+         writer = None
+         try:
+             while True:
+-                item = q_write.get()
++                item = receive(q_write)
+                 if item.stop:
+                     break
+                 if stop_event.is_set():
+--- a/swiftvr/streaming/dit.py
++++ b/swiftvr/streaming/dit.py
+@@ -27,16 +27,16 @@
+         raise RuntimeError(f"Cannot extend RoPE cache: length={old_len}")
+     with torch.no_grad():
+         dev, old_dtype = cos.device, cos.dtype
+-        cos64, sin64 = cos.to(torch.float64), sin.to(torch.float64)
++        cos64, sin64 = cos.cpu().double(), sin.cpu().double()
+         cos0, sin0, cos1, sin1 = cos64[0:1], sin64[0:1], cos64[1:2], sin64[1:2]
+         cos_delta = cos1 * cos0 + sin1 * sin0
+         sin_delta = sin1 * cos0 - cos1 * sin0
+         angle0 = torch.atan2(sin0, cos0)
+         step = torch.atan2(sin_delta, cos_delta)
+-        pos = torch.arange(old_len, required_len, device=dev, dtype=torch.float64).view(-1, 1)
++        pos = torch.arange(old_len, required_len, device="cpu", dtype=torch.float64).view(-1, 1)
+         angle = angle0 + pos * step
+-        rope.freqs_cos = torch.cat([cos, torch.cos(angle).to(old_dtype)], 0).contiguous()
+-        rope.freqs_sin = torch.cat([sin, torch.sin(angle).to(old_dtype)], 0).contiguous()
++        rope.freqs_cos = torch.cat([cos, torch.cos(angle).to(device=dev, dtype=old_dtype)], 0).contiguous()
++        rope.freqs_sin = torch.cat([sin, torch.sin(angle).to(device=dev, dtype=old_dtype)], 0).contiguous()
+
+
+ def _rope_with_offset(rope, ppf, pph, ppw, t_off=0, h_off=0, w_off=0):
