@@ -6,7 +6,7 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 from torch.hub import download_url_to_file
 
 SIZE = 1280
@@ -64,6 +64,10 @@ def render(font, folder):
 
 
 def prepare(work_dir, fixtures):
+    if not features.check_feature("raqm"):
+        raise RuntimeError(
+            "Install libfribidi0 for the archived Shalymenov Block glyph layout"
+        )
     requests = []
     for position, fixture in enumerate(fixtures):
         folder = work_dir / fixture["name"]
