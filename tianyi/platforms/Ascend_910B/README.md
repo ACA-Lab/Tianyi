@@ -848,6 +848,7 @@
 - [QuantStack Qwen-Image-Edit Q6_K](quantstack_qwen_image_edit_gguf/)
 - [QuantStack Qwen-Image-Edit-2509 Q6_K](quantstack_qwen_image_edit_2509_gguf/)
 - [Unsloth Qwen-Image-Edit-2511 Q4_K_M](unsloth_qwen_image_edit_2511_gguf/)
+- [Vantage Qwen-Image-Edit-2511 Q4_K_M](vantage_qwen_image_edit_2511_gguf/)
 - [FireRed Image Edit 1.1 Q4_K_M](firered_image_edit_1_1_gguf/)
 - [Qwen-Image-Edit-2511 SDNQ](qwen_image_edit_2511_sdnq/)
 - [joyfox Qwen-Image-Edit-MeiTu](joyfox_qwen_meitu/)
