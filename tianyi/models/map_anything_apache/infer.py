@@ -7,8 +7,8 @@ from tianyi.models.mapanything import infer_scene as infer_scene
 from tianyi.models.mapanything import load, main
 
 
-def load_model():
-    return load(Path(__file__).with_name("config.json"))
+def load_model(*, device="cuda"):
+    return load(Path(__file__).with_name("config.json"), device=device)
 
 
 if __name__ == "__main__":
