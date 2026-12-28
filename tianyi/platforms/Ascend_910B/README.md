@@ -1120,6 +1120,7 @@
 - [Remade Dolly Effect](remade_dolly_effect/)
 - [Remade Electrify](remade_electrify/)
 - [Remade Gun-Shooting](remade_gun_shooting/)
+- [Remade Inflate](remade_inflate/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
