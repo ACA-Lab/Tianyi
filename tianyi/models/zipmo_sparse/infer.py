@@ -6,7 +6,6 @@ from pathlib import Path
 import torch
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
-from torchvision.io import read_video
 from zipmo.planner import ZipMoPlanner_Sparse
 from zipmo.vae import ZipMoVAE
 
@@ -61,6 +60,8 @@ def initial_noise(samples, seed):
 
 
 def first_frame(path):
+    from torchvision.io import read_video
+
     video, _, _ = read_video(str(path), pts_unit="sec")
     return video[0]
 
