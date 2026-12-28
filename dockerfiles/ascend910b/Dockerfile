@@ -2943,3 +2943,15 @@ RUN root=/opt/tianyi/vista4d && source="Vista4D-$VISTA4D_REVISION" \
     && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth \
         /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* "$root/deps/" \
     && rm /tmp/vista4d.tgz /tmp/vista4d-offload.patch /tmp/diffsynth-wan.patch /tmp/vista4d.patch
+
+ARG STABLE_AVATAR_REVISION=38625187dc10913ba4facc32341a841ce0a8f29b
+COPY ascend910b/stable-avatar.patch /tmp/
+RUN root=/opt/tianyi/stable-avatar && source="StableAvatar-$STABLE_AVATAR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Francis-Rings/StableAvatar/tar.gz/$STABLE_AVATAR_REVISION" -o /tmp/stable-avatar.tgz \
+    && echo 'b3cc4029156806abe156077acee16525be46ab77ff3ee01cc0d8a07ae265e02e  /tmp/stable-avatar.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/stable-avatar.tgz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/wan" "$source/deepspeed_config" \
+    && sed -i 's/\r$//' "$root/wan/models/wan_fantasy_transformer3d_1B.py" "$root/wan/pipeline/wan_inference_long_pipeline.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/stable-avatar.patch \
+    && ln -s /opt/tianyi/qwen2vl-flux/deps/diffusers* /opt/tianyi/humo/librosa* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/stable-avatar.tgz /tmp/stable-avatar.patch

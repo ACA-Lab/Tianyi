@@ -1,0 +1,123 @@
+--- a/wan/models/wan_fantasy_transformer3d_1B.py
++++ b/wan/models/wan_fantasy_transformer3d_1B.py
+@@ -198,9 +198,6 @@
+         v = v.transpose(1, 2)
+
+-        if torch.backends.cuda.flash_sdp_enabled() is False or torch.backends.cuda.enable_flash_sdp is False:
+-            print(1/0)
+-
+         out = torch.nn.functional.scaled_dot_product_attention(
+-            q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
++            q.contiguous(), k.contiguous(), v.contiguous(), attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
+
+         out = out.transpose(1, 2).contiguous()
+@@ -212,5 +209,6 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+     # calculation
+@@ -218,8 +216,8 @@
+         position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
+-
+-
+-@amp.autocast('cuda', enabled=False)
++    return x.float().to(device)
++
++
++@amp.autocast('npu' if hasattr(torch, 'npu') else 'cpu', enabled=False)
+ def rope_params(max_seq_len, dim, theta=10000):
+     assert dim % 2 == 0
+@@ -233,5 +231,5 @@
+
+ # modified from https://github.com/thu-ml/RIFLEx/blob/main/riflex_utils.py
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('npu' if hasattr(torch, 'npu') else 'cpu', enabled=False)
+ def get_1d_rotary_pos_embed_riflex(
+         pos: Union[np.ndarray, int],
+@@ -293,5 +291,5 @@
+
+
+-@amp.autocast('cuda', enabled=False)
++@amp.autocast('npu' if hasattr(torch, 'npu') else 'cpu', enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
+     n, c = x.size(2), x.size(3) // 2
+@@ -306,6 +304,6 @@
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        x_i = x[i, :seq_len].to(torch.float32).reshape(
++            seq_len, n, -1, 2)
+         freqs_i = torch.cat([
+             freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -313,8 +311,10 @@
+             freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+         ],
+-            dim=-1).reshape(seq_len, 1, -1)
++            dim=-1).reshape(seq_len, 1, -1, 2)
+
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        real, imag = x_i.unbind(-1)
++        cos, sin = freqs_i.unbind(-1)
++        x_i = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1).flatten(2)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+
+@@ -1001,6 +1001,6 @@
+
+         # time embeddings
+-        with amp.autocast('cuda', dtype=torch.float32):
+-            e = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t).float())
++        with amp.autocast('npu', enabled=False):
++            e = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t).to(self.time_embedding[0].weight.dtype))
+             e0 = self.time_projection(e).unflatten(1, (6, self.dim))
+             e0 = e0.to(dtype)
+--- a/wan/models/wan_image_encoder.py
++++ b/wan/models/wan_image_encoder.py
+@@ -524,5 +524,5 @@
+
+         # forward
+-        with torch.amp.autocast('cuda', dtype=self.dtype):
++        with torch.amp.autocast('npu', dtype=self.dtype):
+             out = self.model.visual(videos, use_31_block=True)
+             return out
+--- a/wan/pipeline/wan_inference_long_pipeline.py
++++ b/wan/pipeline/wan_inference_long_pipeline.py
+@@ -18,5 +18,5 @@
+ from diffusers.schedulers import FlowMatchEulerDiscreteScheduler
+ from diffusers.utils import BaseOutput, logging, replace_example_docstring
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ from diffusers.video_processor import VideoProcessor
+ from einops import rearrange
+@@ -379,5 +379,5 @@
+
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = draw_noise(shape, generator=generator, device=device, dtype=dtype)
+         else:
+             latents = latents.to(device)
+@@ -738,5 +738,5 @@
+                     if text_guide_scale is not None and audio_guide_scale is not None:
+                         sub_vocal_embeddings = torch.cat([torch.zeros_like(sub_vocal_embeddings), sub_vocal_embeddings, sub_vocal_embeddings], dim=0)
+-                    with torch.amp.autocast('cuda', dtype=weight_dtype):
++                    with torch.amp.autocast('npu', dtype=weight_dtype):
+                         legal_compressed_frames_num = latents.size()[2]
+                         noise_pred = self.transformer(
+@@ -755,5 +755,4 @@
+                         noise_pred = noise_pred_uncond + audio_guide_scale * (noise_pred_drop_audio - noise_pred_uncond) + text_guide_scale * (noise_pred_cond - noise_pred_drop_audio)
+                     latents = self.scheduler.step(noise_pred, t, latents, **extra_step_kwargs, return_dict=False)[0]
+-                    torch.cuda.empty_cache()
+                     if index_start != 0 and i != 0:
+                         overlap_window_weight = torch.zeros(1, 1, overlap_window_length, 1, 1).to(device=latents.device, dtype=latents.dtype)
+@@ -794,5 +793,4 @@
+                     progress_bar.update()
+         latents = latents_all.float()[:, :, :infer_length]
+-        torch.cuda.empty_cache()
+         if output_type == "numpy":
+             video = self.decode_latents(latents)

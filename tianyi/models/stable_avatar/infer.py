@@ -25,7 +25,7 @@ from wan.utils.utils import filter_kwargs, get_image_to_video_latent
 from tianyi.models.video_diffusion import parse_video_requests, write_rounded_video
 
 
-def load_pipeline(checkpoint, config):
+def load_pipeline(checkpoint, config, *, low_cpu_mem_usage=True):
     base = checkpoint / "Wan2.1-Fun-V1.1-1.3B-InP"
     text = config["text_encoder_kwargs"]
     vae = config["vae_kwargs"]
@@ -48,7 +48,7 @@ def load_pipeline(checkpoint, config):
         text_encoder=WanT5EncoderModel.from_pretrained(
             str(base / text["text_encoder_subpath"]),
             additional_kwargs=text,
-            low_cpu_mem_usage=True,
+            low_cpu_mem_usage=low_cpu_mem_usage,
             torch_dtype=torch.bfloat16,
         ).eval(),
         vae=AutoencoderKLWan.from_pretrained(
@@ -64,6 +64,12 @@ def load_pipeline(checkpoint, config):
         wav2vec_processor=Wav2Vec2Processor.from_pretrained(wav2vec),
         wav2vec=Wav2Vec2Model.from_pretrained(wav2vec),
     )
+    return pipe
+
+
+def load_cuda_pipeline(checkpoint, config):
+    pipe = load_pipeline(checkpoint, config)
+    transformer = pipe.transformer
     replace_parameters_by_name(transformer, ["modulation"], device="cuda")
     transformer.freqs = transformer.freqs.to("cuda")
     pipe.enable_sequential_cpu_offload(device="cuda")
@@ -108,7 +114,7 @@ def load_audio(args, config, temporal_ratio):
 
 
 @torch.no_grad()
-def generate(pipe, request, samples, sampling, temporal_ratio):
+def generate(pipe, request, samples, sampling, temporal_ratio, device):
     height, width = sampling["height"], sampling["width"]
     num_frames = (sampling["clip_length"] - 1) // temporal_ratio * temporal_ratio + 1
     image = str(request["image"])
@@ -119,7 +125,7 @@ def generate(pipe, request, samples, sampling, temporal_ratio):
     result = pipe(
         request["prompt"],
         num_frames=num_frames,
-        generator=torch.Generator("cuda").manual_seed(seed),
+        generator=torch.Generator(device).manual_seed(seed),
         video=video,
         mask_video=mask,
         clip_image=clip_image,
@@ -134,7 +140,7 @@ def generate(pipe, request, samples, sampling, temporal_ratio):
     write_rounded_video(frames, output, sampling["fps"])
 
 
-def main():
+def main(*, loader=load_cuda_pipeline, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--audio", type=Path)
@@ -147,9 +153,9 @@ def main():
     )
     temporal_ratio = architecture["vae_kwargs"]["temporal_compression_ratio"]
     audio = load_audio(args, config, temporal_ratio)
-    pipe = load_pipeline(Path(snapshot_download(**config["checkpoint"])), architecture)
+    pipe = loader(Path(snapshot_download(**config["checkpoint"])), architecture)
     for request in requests:
-        generate(pipe, request, audio, config["sampling"], temporal_ratio)
+        generate(pipe, request, audio, config["sampling"], temporal_ratio, device)
 
 
 if __name__ == "__main__":
