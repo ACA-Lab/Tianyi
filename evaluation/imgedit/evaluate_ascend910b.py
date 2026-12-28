@@ -93,6 +93,7 @@ JUDGE_451 = {
     "qwen_edit_insubject",
     "qwen_white_film_to_material",
     "qwen_edit_light_restoration",
+    "qwen_edit_apply_texture",
     "qwen_edit_chibi_style",
     "qwen_edit_next_scene",
     "qwen_edit_extract_outfit",
