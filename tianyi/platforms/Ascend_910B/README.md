@@ -1054,6 +1054,7 @@
 - [MuseV ReferenceNet](musev/)
 - [Pyramid-Flow MiniFlux](pyramid_flow_miniflux/)
 - [Pyramid-Flow SD3](pyramid_flow_sd3/)
+- [Ziyaad30 Pyramid-Flow SD3](ziyaad_pyramid_flow_sd3/)
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)
 - [SANA-WM Bidirectional](sana_wm/)

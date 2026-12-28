@@ -20,7 +20,7 @@ def initial_latents(shape, *, generator, device, dtype):
     )
 
 
-def generate(config):
+def generate(config, model_class=ProjectedPyramidFlow):
     use_fp32()
     with patch.object(pipeline, "randn_tensor", initial_latents):
-        run_cli(config, ProjectedPyramidFlow, device="npu")
+        run_cli(config, model_class, device="npu")
