@@ -564,6 +564,7 @@
 - [GigaTIME](gigatime/)
 - [Merlin](merlin/)
 - [NV-Generate-MR](nv_generate_mr/)
+- [NV-Generate-MR-Brain](nv_generate_mr_brain/)
 - [VoxTell v1.1](voxtell/)
 - [WaveDiT Base](wavedit/)
 
