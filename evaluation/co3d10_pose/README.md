@@ -27,6 +27,7 @@ Outputs and per-scene scores are written to `outputs/<model>/co3d10_pose/` by de
 
 ```bash
 python3 -m evaluation.co3d10_pose.evaluate_ascend910b --model pi3
+python3 -m evaluation.co3d10_pose.evaluate_ascend910b --model pi3x
 ```
 
 Per-scene scores and mean AUC at 30° are saved in `outputs/<model>/co3d10_pose_ascend910b/metrics.json`.

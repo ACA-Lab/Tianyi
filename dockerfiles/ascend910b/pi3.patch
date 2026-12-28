@@ -85,3 +85,19 @@
 +        with torch.amp.autocast(device_type='npu', enabled=False):
              # local points
              point_hidden = point_hidden.float()
+--- a/pi3/models/pi3x.py
++++ b/pi3/models/pi3x.py
+@@ -292,5 +292,5 @@
+
+         if self.use_multimodal:
+-            with torch.amp.autocast(device_type='cuda', enabled=False):
++            with torch.amp.autocast(device_type='npu', enabled=False):
+                 if with_prior is True:
+                     p_depth = p_ray = p_pose = 1.0
+@@ -411,5 +411,5 @@
+         ret_conf = self.conf_decoder(hidden, xpos=pos)
+
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type='npu', enabled=False):
+             point_feat = ret_point[:, self.patch_start_idx:].float()
+             xy, z = self._chunked_conv_head(self.point_head, point_feat, patch_h, patch_w)
