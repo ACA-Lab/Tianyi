@@ -1,0 +1,26 @@
+--- a/tuneavideo/models/attention.py
++++ b/tuneavideo/models/attention.py
+@@ -265,5 +265,6 @@
+             self.norm_temp(hidden_states, timestep) if self.use_ada_layer_norm else self.norm_temp(hidden_states)
+         )
+-        hidden_states = self.attn_temp(norm_hidden_states) + hidden_states
++        temporal = [self.attn_temp(part) for part in norm_hidden_states.split(2048)]
++        hidden_states = torch.cat(temporal) + hidden_states
+         hidden_states = rearrange(hidden_states, "(b d) f c -> (b f) d c", d=d)
+
+@@ -311,6 +312,13 @@
+                 attention_mask = attention_mask.repeat_interleave(self.heads, dim=0)
+
+-        scores = self.get_attention_scores(query, key, attention_mask)
+-        hidden_states = self.batch_to_head_dim(torch.bmm(scores, value))
++        # Bound each FP16 score matrix batch to 512 MiB.
++        size = max(1, (1 << 28) // (query.size(1) * key.size(1)))
++        blocks = []
++        for start in range(0, query.size(0), size):
++            heads = slice(start, start + size)
++            mask = None if attention_mask is None else attention_mask[heads]
++            scores = self.get_attention_scores(query[heads], key[heads], mask)
++            blocks.append(torch.bmm(scores, value[heads]))
++        hidden_states = self.batch_to_head_dim(torch.cat(blocks))
+
+         # linear proj

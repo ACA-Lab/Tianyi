@@ -3315,3 +3315,17 @@ RUN root=/opt/tianyi/yume-5b \
     && truncate -s 0 "$root/wan23/modules/__init__.py" "$root/wan23/utils/__init__.py" \
     && python /tmp/yume_sampler.py "$root/fastvideo/sample/sample_5b.py" \
     && rm "$root/fastvideo/utils/fsdp_util.py" /tmp/yume.tgz /tmp/yume-5b-i2v.patch /tmp/yume-5b.patch /tmp/yume_sampler.py
+
+COPY video-sources.env tuneavideo-diffusers018.patch ascend910b/tuneavideo.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/tuneavideo && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/showlab/Tune-A-Video/tar.gz/$TUNEAVIDEO_REVISION" -o /tmp/tuneavideo.tgz \
+    && echo '3bc0702e3e2aa7fb5150377433baff603a9c93b027d813e30ee24639920643b0  /tmp/tuneavideo.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/tuneavideo.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/LICENSE' '*/tuneavideo/models' '*/tuneavideo/pipelines' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tuneavideo-diffusers018.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/tuneavideo.patch \
+    && python -m pip install --no-deps --no-cache-dir --target "$root" diffusers==0.18.2 \
+    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download as cached_download, hf_hub_download/' \
+        "$root/diffusers/utils/dynamic_modules_utils.py" \
+    && rm /tmp/video-sources.env /tmp/tuneavideo.tgz /tmp/tuneavideo-diffusers018.patch /tmp/tuneavideo.patch
