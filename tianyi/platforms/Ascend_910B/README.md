@@ -1085,6 +1085,7 @@
 - [MVSplat](mvsplat/)
 - [pixelSplat](pixelsplat/)
 - [One-2-3-45](one2345/)
+- [Pi3](pi3/)
 - [Pixal3D](pixal3d/)
 - [Sat3DGen](sat3dgen/)
 - [Shap-E](shap_e/)

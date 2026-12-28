@@ -22,3 +22,11 @@ python3 -m evaluation.co3d10_pose.evaluate_MUXIC500 --model pi3x
 ```
 
 Outputs and per-scene scores are written to `outputs/<model>/co3d10_pose/` by default. [Pi3 inference](../../tianyi/platforms/MUXI_C500/pi3/README.md) · [Pi3X inference](../../tianyi/platforms/MUXI_C500/pi3x/README.md)
+
+## Ascend 910B
+
+```bash
+python3 -m evaluation.co3d10_pose.evaluate_ascend910b --model pi3
+```
+
+Per-scene scores and mean AUC at 30° are saved in `outputs/<model>/co3d10_pose_ascend910b/metrics.json`.

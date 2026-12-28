@@ -2864,3 +2864,21 @@ RUN set -eu; . /tmp/model-sources.env; root=/opt/tianyi/trellis2; source="TRELLI
 
 COPY ascend910b/build-pusa.sh ascend910b/pusa.patch /tmp/pusa/
 RUN cd /tmp/pusa && bash build-pusa.sh && cd / && rm -r /tmp/pusa
+
+# Pi3 and the VGGT camera utilities used by CO3D-10.
+COPY model-sources.env ascend910b/pi3.patch /tmp/
+ARG PI3_REVISION=9fa3ddb3f8d53041f8b2738df404f62223bbaa7b
+RUN set -eu; root=/opt/tianyi/pi3; source="Pi3-$PI3_REVISION"; \
+    mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yyfz/Pi3/tar.gz/$PI3_REVISION" -o /tmp/pi3.tgz \
+    && echo '017c226430e69bd3508940f326bce3db6e3eb778d7efe088b7fe6374cd550431  /tmp/pi3.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/pi3.tgz --strip-components=1 -C "$root" "$source/LICENSE" "$source/pi3" \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/pi3.patch \
+    && rm /tmp/pi3.tgz /tmp/pi3.patch
+RUN set -eu; . /tmp/model-sources.env; root=/opt/tianyi/vggt; source="vggt-$VGGT_REVISION"; \
+    mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/vggt/tar.gz/$VGGT_REVISION" -o /tmp/vggt.tgz \
+    && echo 'df4e7de1184bcb28ad6b4a83ead828f34ba42fb18be03c034801ffeb3a058f91  /tmp/vggt.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/vggt.tgz --strip-components=1 -C "$root" "$source/LICENSE.txt" \
+        "$source/vggt/utils/geometry.py" "$source/vggt/utils/rotation.py" "$source/vggt/dependency/distortion.py" \
+    && rm /tmp/vggt.tgz /tmp/model-sources.env

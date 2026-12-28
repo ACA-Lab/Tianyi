@@ -1,0 +1,87 @@
+--- a/pi3/models/layers/attention.py
++++ b/pi3/models/layers/attention.py
+@@ -17,5 +17,4 @@
+
+ from torch.nn.functional import scaled_dot_product_attention
+-from torch.nn.attention import SDPBackend
+
+ XFORMERS_ENABLED = os.environ.get("XFORMERS_DISABLED") is None
+@@ -100,10 +99,5 @@
+         q, k, v = [qkv[:,:,i] for i in range(3)]
+
+-        if q.dtype == torch.bfloat16:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(q, k, v)
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(q, k, v)
++        x = scaled_dot_product_attention(q, k, v)
+
+         x = x.transpose(1, 2).reshape([B, N, C])
+@@ -335,10 +329,5 @@
+             k = self.rope(k, xpos)
+
+-        if q.dtype == torch.bfloat16:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(q, k, v)
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(q, k, v)
++        x = scaled_dot_product_attention(q, k, v)
+
+         x = x.transpose(1, 2).reshape([B, N, C])
+@@ -394,10 +383,5 @@
+         v = apply_fn_kv(v)
+
+-        if q.dtype == torch.bfloat16 and attn_mask is None:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(q, k, v)
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
++        x = scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+
+         x = apply_fn_o(x)
+@@ -434,14 +418,7 @@
+         dropout_p = self.attn_drop.p if self.training else 0.0
+
+-        if q.dtype == torch.bfloat16:
+-            with nn.attention.sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+-                x = scaled_dot_product_attention(
+-                    q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
+-                )
+-        else:
+-            with nn.attention.sdpa_kernel([SDPBackend.MATH, SDPBackend.EFFICIENT_ATTENTION]):
+-                x = scaled_dot_product_attention(
+-                    q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
+-                )
++        x = scaled_dot_product_attention(
++            q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
++        )
+
+         x = x.transpose(1, 2).reshape(B, N, C)
+--- a/pi3/models/layers/camera_head.py
++++ b/pi3/models/layers/camera_head.py
+@@ -57,5 +57,5 @@
+
+         feat = self.more_mlps(feat)  # [B, D_]
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type='npu', enabled=False):
+             out_t = self.fc_t(feat.float())  # [B,3]
+             out_r = self.fc_rot(feat.float())  # [B,9]
+@@ -65,5 +65,5 @@
+
+     def convert_pose_to_4x4(self, B, out_r, out_t, device):
+-        out_r = self.svd_orthogonalize(out_r)  # [N,3,3]
++        out_r = self.svd_orthogonalize(out_r.cpu()).to(device)  # [N,3,3]
+         pose = torch.zeros((B, 4, 4), device=device)
+         pose[:, :3, :3] = out_r
+--- a/pi3/models/pi3.py
++++ b/pi3/models/pi3.py
+@@ -190,5 +190,5 @@
+         camera_hidden = self.camera_decoder(hidden, xpos=pos)
+
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type='npu', enabled=False):
+             # local points
+             point_hidden = point_hidden.float()
