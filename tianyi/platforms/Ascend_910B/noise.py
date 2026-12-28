@@ -96,10 +96,13 @@ def normal_block(seed, shape, counter, *, fused_angle=False):
     return _normal_block(seed, shape, counter, pair)
 
 
-def sfu_noise(shape, *, generator, device, dtype, counter=0):
+def sfu_noise(shape, *, generator, device, dtype, counter=0, host_cosine=False):
     """Match the A100 sine and cosine rounding before the output cast."""
     import torch
     from _imm_normal import normal, normal_cos
+
+    if host_cosine:
+        from _imm_normal import normal_cos_f64 as normal_cos
 
     def pair(x, y):
         x, y = x.astype(np.float32), y.astype(np.float32)

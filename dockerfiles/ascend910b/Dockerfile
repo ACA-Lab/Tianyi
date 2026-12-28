@@ -2526,3 +2526,12 @@ RUN root=/opt/tianyi/triposf \
     && python -m pip install --no-cache-dir --no-deps --target "$root" open3d-cpu==0.19.0 trimesh==4.6.8 \
     && rm "$root/open3d/__init__.py" \
     && ln -s /opt/sam/numpy /opt/sam/numpy.libs /opt/insightface/easydict /opt/tianyi/geoquery/python/remotezip.py "$root/"
+
+ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
+COPY direct3d-s2-inference.patch ascend910b/direct3d-s2.patch /tmp/
+RUN root=/opt/tianyi/direct3d-s2 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DreamTechAI/Direct3D-S2/tar.gz/$DIRECT3D_S2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/direct3d_s2' '*/LICENSE.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/direct3d-s2-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/direct3d-s2.patch

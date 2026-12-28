@@ -1,0 +1,273 @@
+--- a/direct3d_s2/models/autoencoders/decoder.py
++++ b/direct3d_s2/models/autoencoders/decoder.py
+@@ -181,5 +181,5 @@
+
+                     del mask
+-                    torch.cuda.empty_cache()
++                    torch.npu.empty_cache()
+         return out
+
+@@ -345,5 +345,5 @@
+
+                     if not self.training:
+-                        torch.cuda.empty_cache()
++                        torch.npu.empty_cache()
+
+                 final_coords = torch.cat(all_coords)
+--- a/direct3d_s2/models/conditioner.py
++++ b/direct3d_s2/models/conditioner.py
+@@ -1,3 +1,2 @@
+-import os
+
+ import torch
+@@ -17,7 +16,6 @@
+         super().__init__()
+
+-        model = os.environ.get("TIANYI_DINOV2_SOURCE", model)
+-        source = "local" if os.path.isdir(model) else "github"
+-        dino_model = torch.hub.load(model, version, source=source, pretrained=True)
++        from dinov2.hub import backbones
++        dino_model = getattr(backbones, version)(pretrained=True)
+         dino_model = dino_model.eval()
+         self.encoder = dino_model
+--- a/direct3d_s2/modules/attention/full_attn.py
++++ b/direct3d_s2/modules/attention/full_attn.py
+@@ -7,5 +7,5 @@
+     import xformers.ops as xops
+ elif BACKEND == 'flash_attn':
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B.direct3d_s2 import attention as flash_attn
+ elif BACKEND == 'sdpa':
+     from torch.nn.functional import scaled_dot_product_attention as sdpa
+--- a/direct3d_s2/modules/sparse/attention/full_attn.py
++++ b/direct3d_s2/modules/sparse/attention/full_attn.py
+@@ -7,5 +7,5 @@
+     import xformers.ops as xops
+ elif ATTN == 'flash_attn':
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B.direct3d_s2 import attention as flash_attn
+ else:
+     raise ValueError(f"Unknown attention module: {ATTN}")
+--- a/direct3d_s2/modules/sparse/attention/serialized_attn.py
++++ b/direct3d_s2/modules/sparse/attention/serialized_attn.py
+@@ -9,5 +9,5 @@
+     import xformers.ops as xops
+ elif ATTN == 'flash_attn':
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B.direct3d_s2 import attention as flash_attn
+ else:
+     raise ValueError(f"Unknown attention module: {ATTN}")
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/module/spatial_sparse_attention.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/module/spatial_sparse_attention.py
+@@ -2,5 +2,5 @@
+ import torch.nn as nn
+ from einops import rearrange
+-from flash_attn import flash_attn_varlen_func
++from tianyi.platforms.Ascend_910B.direct3d_s2.attention import flash_attn_varlen_func
+ from ..ops import (
+     spatial_selection_attention,
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/__init__.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/__init__.py
+@@ -1,3 +1,2 @@
+-from .compressed_attention import get_block_score
+-from .selection_attention import spatial_selection_attention
++from tianyi.platforms.Ascend_910B.direct3d_s2.selection import get_block_score, spatial_selection_attention
+ from .window_attention import sparse_window_attention
+--- a/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/window_attention.py
++++ b/direct3d_s2/modules/sparse/attention/spatial_sparse_attention/ops/window_attention.py
+@@ -1,5 +1,5 @@
+ from typing import *
+ import torch
+-import flash_attn
++from tianyi.platforms.Ascend_910B.direct3d_s2 import attention as flash_attn
+ from direct3d_s2.modules.sparse import SparseTensor
+ from direct3d_s2.modules.sparse.attention.windowed_attn import calc_window_partition
+--- a/direct3d_s2/modules/sparse/attention/windowed_attn.py
++++ b/direct3d_s2/modules/sparse/attention/windowed_attn.py
+@@ -8,5 +8,5 @@
+     import xformers.ops as xops
+ elif ATTN == 'flash_attn':
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B.direct3d_s2 import attention as flash_attn
+ else:
+     raise ValueError(f"Unknown attention module: {ATTN}")
+@@ -40,6 +40,6 @@
+     shift_window = (shift_window,) * DIM if isinstance(shift_window, int) else shift_window
+     window_size = (window_size,) * DIM if isinstance(window_size, int) else window_size
+-    shifted_coords = tensor.coords.clone().detach()
+-    shifted_coords[:, 1:] += torch.tensor(shift_window, device=tensor.device, dtype=torch.int32).unsqueeze(0)
++    shifted_coords = tensor.coords.clone().detach().cpu()
++    shifted_coords[:, 1:] += torch.tensor(shift_window, device="cpu", dtype=torch.int32).unsqueeze(0)
+
+     MAX_COORDS = shifted_coords[:, 1:].max(dim=0).values.tolist()
+@@ -47,16 +47,16 @@
+     OFFSET = torch.cumprod(torch.tensor([1] + NUM_WINDOWS[::-1]), dim=0).tolist()[::-1]
+
+-    shifted_coords[:, 1:] //= torch.tensor(window_size, device=tensor.device, dtype=torch.int32).unsqueeze(0)
+-    shifted_indices = (shifted_coords * torch.tensor(OFFSET, device=tensor.device, dtype=torch.int32).unsqueeze(0)).sum(dim=1)
+-    fwd_indices = torch.argsort(shifted_indices)
++    shifted_coords[:, 1:] //= torch.tensor(window_size, device="cpu", dtype=torch.int32).unsqueeze(0)
++    shifted_indices = (shifted_coords * torch.tensor(OFFSET, device="cpu", dtype=torch.int32).unsqueeze(0)).sum(dim=1)
++    fwd_indices = torch.argsort(shifted_indices, stable=True)
+     bwd_indices = torch.empty_like(fwd_indices)
+-    bwd_indices[fwd_indices] = torch.arange(fwd_indices.shape[0], device=tensor.device)
++    bwd_indices[fwd_indices] = torch.arange(fwd_indices.shape[0], device="cpu")
+     seq_lens = torch.bincount(shifted_indices)
+-    seq_batch_indices = torch.arange(seq_lens.shape[0], device=tensor.device, dtype=torch.int32) // OFFSET[0]
++    seq_batch_indices = torch.arange(seq_lens.shape[0], device="cpu", dtype=torch.int32) // OFFSET[0]
+     mask = seq_lens != 0
+     seq_lens = seq_lens[mask].tolist()
+     seq_batch_indices = seq_batch_indices[mask].tolist()
+
+-    return fwd_indices, bwd_indices, seq_lens, seq_batch_indices
++    return fwd_indices.to(tensor.device), bwd_indices.to(tensor.device), seq_lens, seq_batch_indices
+
+
+--- a/direct3d_s2/modules/sparse/basic.py
++++ b/direct3d_s2/modules/sparse/basic.py
+@@ -42,5 +42,5 @@
+             import importlib
+             if BACKEND == 'torchsparse':
+-                SparseTensorData = importlib.import_module('torchsparse').SparseTensor
++                from tianyi.platforms.Ascend_910B.direct3d_s2.sparse import SparseGrid as SparseTensorData
+             elif BACKEND == 'spconv':
+                 SparseTensorData = importlib.import_module('spconv.pytorch').SparseConvTensor
+@@ -122,5 +122,5 @@
+
+     def __cal_layout(self, coords, batch_size):
+-        seq_len = torch.bincount(coords[:, 0], minlength=batch_size)
++        seq_len = torch.bincount(coords[:, 0].cpu(), minlength=batch_size)
+         offset = torch.cumsum(seq_len, dim=0)
+         layout = [slice((offset[i] - seq_len[i]).item(), offset[i].item()) for i in range(batch_size)]
+@@ -251,5 +251,4 @@
+                 spatial_range=self.data.spatial_range,
+             )
+-            new_data._caches = self.data._caches
+         elif BACKEND == 'spconv':
+             new_data = SparseTensorData(
+--- a/direct3d_s2/modules/sparse/conv/conv_torchsparse.py
++++ b/direct3d_s2/modules/sparse/conv/conv_torchsparse.py
+@@ -2,10 +2,8 @@
+ import torch.nn as nn
+ from .. import SparseTensor
+-from torchsparse.utils import make_ntuple
++from tianyi.platforms.Ascend_910B.direct3d_s2.sparse import Conv3d, conv3d, make_ntuple
+
+
+ def sparseconv3d_func(input: SparseTensor, weight: torch.Tensor, kernel_size: int, stride: int = 1, dilation: int = 1, padding: int = 0, bias: torch.Tensor = None, training: bool = True):
+-    if 'torchsparse' not in globals():
+-        import torchsparse
+     stride = make_ntuple(stride, ndim=3)
+     kernel_size = make_ntuple(kernel_size, ndim=3)
+@@ -17,5 +15,5 @@
+         else:
+             padding += (_padding[i],)
+-    out = torchsparse.nn.functional.conv3d(input.data, weight, kernel_size=kernel_size, stride=stride, dilation=dilation, padding=padding, bias=bias, training=training)
++    out = conv3d(input.data, weight, kernel_size=kernel_size, stride=stride, dilation=dilation, padding=padding, bias=bias, training=training)
+     spatial_range = out.spatial_range
+     new_shape = [input.shape[0], weight.shape[1]]
+@@ -29,7 +27,5 @@
+     def __init__(self, in_channels, out_channels, kernel_size, stride=1, dilation=1, padding=0, bias=True, indice_key=None):
+         super(SparseConv3d, self).__init__()
+-        if 'torchsparse' not in globals():
+-            import torchsparse
+-        self.conv = torchsparse.nn.Conv3d(in_channels, out_channels, kernel_size, stride, padding, dilation, bias)
++        self.conv = Conv3d(in_channels, out_channels, kernel_size, stride, padding, dilation, bias)
+
+     def forward(self, x: SparseTensor) -> SparseTensor:
+@@ -53,5 +49,5 @@
+         if 'torchsparse' not in globals():
+             import torchsparse
+-        self.conv = torchsparse.nn.Conv3d(in_channels, out_channels, kernel_size, stride, 0, dilation, bias, transposed=True)
++        self.conv = Conv3d(in_channels, out_channels, kernel_size, stride, 0, dilation, bias, transposed=True)
+
+     def forward(self, x: SparseTensor) -> SparseTensor:
+--- a/direct3d_s2/modules/sparse/spatial.py
++++ b/direct3d_s2/modules/sparse/spatial.py
+@@ -26,29 +26,8 @@
+         assert DIM == len(factor), 'Input coordinates must have the same dimension as the downsample factor.'
+
+-        coord = list(input.coords.unbind(dim=-1))
+-        for i, f in enumerate(factor):
+-            coord[i+1] = coord[i+1] // f
+-
+-        MAX = [coord[i+1].max().item() + 1 for i in range(DIM)]
+-        OFFSET = torch.cumprod(torch.tensor(MAX[::-1]), 0).tolist()[::-1] + [1]
+-        code = sum([c * o for c, o in zip(coord, OFFSET)])
+-        code, idx = code.unique(return_inverse=True)
+-
+-        #### using fp16 could cause overflow when factor is large ######
+-        dtype = input.feats.dtype
+-        new_feats = torch.scatter_reduce(
+-            torch.zeros(code.shape[0], input.feats.shape[1], device=input.feats.device, dtype=torch.float64),
+-            dim=0,
+-            index=idx.unsqueeze(1).expand(-1, input.feats.shape[1]),
+-            src=input.feats.double(),
+-            reduce=self.mode,
+-        )
+-        new_feats = new_feats.to(dtype)
+-
+-        new_coords = torch.stack(
+-            [code // OFFSET[0]] +
+-            [(code // OFFSET[i+1]) % MAX[i] for i in range(DIM)],
+-            dim=-1
+-        )
++        from tianyi.platforms.Ascend_910B.direct3d_s2.sparse import downsample
++        if self.mode != "mean":
++            raise ValueError("Direct3D-S2 requires mean pooling")
++        new_feats, new_coords, idx = downsample(input.feats, input.coords, factor)
+         out = SparseTensor(new_feats, new_coords, input.shape,)
+         out._scale = tuple([s // f for s, f in zip(input._scale, factor)])
+--- a/direct3d_s2/pipeline.py
++++ b/direct3d_s2/pipeline.py
+@@ -245,5 +245,9 @@
+         else:
+             latent_shape = (len(latent_index), dit.out_channels)
+-        latents = torch.randn(latent_shape, dtype=self.dtype, device=self.device, generator=generator)
++        from tianyi.platforms.Ascend_910B.noise import sfu_noise
++        latents = sfu_noise(
++            latent_shape, dtype=self.dtype, device=self.device, generator=generator,
++            counter={"dense": 0, "sparse512": 1}[mode], host_cosine=True,
++        )
+
+         scheduler.set_timesteps(num_inference_steps, device=self.device)
+@@ -256,5 +260,5 @@
+         for i, t in enumerate(tqdm(timesteps, desc=f"{mode} Sampling:")):
+             latent_model_input = latents
+-            timestep_tensor = torch.tensor([t], dtype=latent_model_input.dtype, device=self.device)
++            timestep_tensor = t.reshape(1).to(dtype=latent_model_input.dtype, device=self.device)
+
+             if mode == 'dense':
+@@ -304,5 +308,5 @@
+         if remove_interior:
+             del latents, noise_pred, noise_pred_cond, noise_pred_uncond, x_input, cond, uncond
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             if mode == 'sparse512':
+                 outputs = self.refiner.run(*outputs, mc_threshold=mc_threshold*2.0)
+@@ -333,5 +337,5 @@
+         latent_index = sort_block(latent_index, self.sparse_dit_512.selection_block_size)
+
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         mesh = self.inference(image, self.sparse_vae_512, self.sparse_dit_512,
+@@ -343,5 +347,5 @@
+         if sdf_resolution == 1024:
+             del latent_index
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+             mesh = normalize_mesh(mesh)
+             latent_index = mesh2index(mesh, size=1024, factor=8)
+--- a/direct3d_s2/utils/mesh.py
++++ b/direct3d_s2/utils/mesh.py
+@@ -1,8 +1,8 @@
+ import torch
+ import numpy as np
+-import udf_ext
+
+
+ def compute_valid_udf(vertices, faces, dim=512, threshold=8.0):
++    import udf_ext
+     if not faces.is_cuda or not vertices.is_cuda:
+         raise ValueError("Both maze and visited tensors must be CUDA tensors")

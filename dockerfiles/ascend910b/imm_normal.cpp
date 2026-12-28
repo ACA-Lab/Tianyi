@@ -17,17 +17,30 @@ static float log_uniform(float u) {
     return std::fma(static_cast<float>(exponent), 0.69314718f, std::fma(p * y, y, y));
 }
 
+static float radius(float x) {
+    return std::sqrt(-2.f * log_uniform(x * 0x1p-32f + 0x1p-33f));
+}
+
+static float angle(float y) {
+    constexpr float turn = 0x1p-32f * 6.2831855f;
+    return std::fma(y, turn, 0.5f * turn);
+}
+
 template<mufu_model::minimal::Path op>
 static float normal(float x, float y) {
     using namespace mufu_model;
-    constexpr float turn = 0x1p-32f * 6.2831855f;
-    const float angle = std::fma(y, turn, 0.5f * turn);
-    const float value = fp32_value(minimal::f32(op, fp32_bits(angle)));
-    return std::sqrt(-2.f * log_uniform(x * 0x1p-32f + 0x1p-33f)) * value;
+    const float value = fp32_value(minimal::f32(op, fp32_bits(angle(y))));
+    return radius(x) * value;
+}
+
+// Direct3D-S2 pairs the SFU sine with a host cosine rounded to FP32.
+static float normal_cos_f64(float x, float y) {
+    return radius(x) * static_cast<float>(std::cos(static_cast<double>(angle(y))));
 }
 
 PYBIND11_MODULE(_imm_normal, module) {
     using mufu_model::minimal::Path;
     module.def("normal", pybind11::vectorize(normal<Path::SIN>));
+    module.def("normal_cos_f64", pybind11::vectorize(normal_cos_f64));
     module.def("normal_cos", pybind11::vectorize(normal<Path::COS>));
 }
