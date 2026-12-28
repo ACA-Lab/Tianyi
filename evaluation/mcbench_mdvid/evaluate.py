@@ -87,7 +87,8 @@ def score_video(tracker, path, source):
     queries, targets = track_queries(tracks)
     with Image.open(source / "first_frame.png") as image:
         frames = read_frames(path, image.width)
-    predictions, _ = tracker(frames.cuda(), queries=queries[None].cuda())
+    device = next(tracker.parameters()).device
+    predictions, _ = tracker(frames.to(device), queries=queries[None].to(device))
     centers = predictions[0, 1:, 36::64].cpu().transpose(0, 1)
     distances = [
         (target - point).norm()
@@ -111,7 +112,7 @@ def export_augmentation(cases, inputs, output):
         np.save(output / f"{seed}.npy", noise)
 
 
-def main(*, reuse_a100_augmentation=False):
+def main(*, reuse_a100_augmentation=False, device="cuda:0", tracker_device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     action = parser.add_mutually_exclusive_group()
@@ -134,11 +135,11 @@ def main(*, reuse_a100_augmentation=False):
                 f"Export A100 augmentation into {augmentation} before generation"
             )
         # The archive initialized the generator twice, once for each run.
-        model = load_model(cases[0]["seed"])
+        model = load_model(cases[0]["seed"], device=device)
         for position, case in enumerate(cases):
             if position == 1:
                 del model
-                model = load_model(case["seed"])
+                model = load_model(case["seed"], device=device)
             relative = Path(case["category"], case["sample_id"])
             source = inputs / relative
             output = args.output_dir / "predictions" / relative
@@ -164,7 +165,7 @@ def main(*, reuse_a100_augmentation=False):
         REPO, "tools/co-tracker/checkpoints/scaled_offline.pth", revision=REVISION
     )
     set_seed(2025)
-    tracker = CoTrackerPredictor(checkpoint=checkpoint).eval().cuda()
+    tracker = CoTrackerPredictor(checkpoint=checkpoint).eval().to(tracker_device)
     samples = []
     groups = defaultdict(list)
     for case in cases:

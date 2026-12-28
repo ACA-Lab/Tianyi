@@ -25,11 +25,11 @@ def set_seed(seed):
     torch.cuda.manual_seed_all(seed)
 
 
-def load_model(seed):
+def load_model(seed, *, device="cuda:0"):
     checkpoint = hf_hub_download(REPO, "MotionPro-gs_16k.pt", revision=REVISION)
     config = Path("/opt/tianyi/motionpro/vtdm/motionpro_net.py")
     set_seed(seed)
-    return Drag("cuda:0", checkpoint, str(config), FRAMES)
+    return Drag(device, checkpoint, str(config), FRAMES)
 
 
 def generate(
@@ -75,7 +75,7 @@ def encode_clip(frames, output):
     )
 
 
-def main(*, reuse_augmentation=False):
+def main(*, reuse_augmentation=False, device="cuda:0"):
     parser = argparse.ArgumentParser(description="Animate an image with MotionPro.")
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--mask", type=Path, required=True)
@@ -88,7 +88,7 @@ def main(*, reuse_augmentation=False):
         )
     args = parser.parse_args()
 
-    model = load_model(args.seed)
+    model = load_model(args.seed, device=device)
     noise = (
         torch.from_numpy(np.load(args.augmentation_noise))
         if reuse_augmentation and args.augmentation_noise

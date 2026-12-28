@@ -1,0 +1,63 @@
+--- a/eval_mc_bench.py
++++ b/eval_mc_bench.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B.vtdm import VideoNoise
+@@ -56 +57 @@
+-            masked_flow = flow_to_image(batch_masked_flow[i,j].to(torch.float32).unsqueeze(0).permute(0, 3, 1, 2)).permute(0, 2, 3, 1).squeeze().detach().cpu()
++            masked_flow = flow_to_image(batch_masked_flow[i,j].detach().to(device="cpu", dtype=torch.float32).unsqueeze(0).permute(0, 3, 1, 2)).permute(0, 2, 3, 1).squeeze().detach().cpu()
+@@ -131 +132 @@
+-        missing, unexpected = self.motionpro_net.load_state_dict(sd, strict=False)            # todo: change into strict true..
++        missing, unexpected = self.motionpro_net.load_state_dict(sd, strict=True)
+@@ -153 +154 @@
+-        input_conditioner['cond_frames'] = (input_first_frame + 0.02 * torch.randn_like(input_first_frame))
++        input_conditioner['cond_frames'] = (input_first_frame + 0.02 * VideoNoise(torch.initial_seed()).like(input_first_frame))
+@@ -180 +181 @@
+-        randn = torch.randn(shape).to(self.device)
++        randn = torch.randn(shape, generator=torch.default_generator).to(self.device)
+--- a/sgm/modules/attention.py
++++ b/sgm/modules/attention.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B import vtdm as ascend
+@@ -188 +189 @@
+-            x = torch.nn.functional.scaled_dot_product_attention(q, k, v)
++            x = ascend.attention(q, k, v)
+@@ -334 +335 @@
+-            out = F.scaled_dot_product_attention(
++            out = ascend.attention(
+@@ -421 +422 @@
+-            out = F.scaled_dot_product_attention(qh, kh, vh)
++            out = ascend.attention(qh, kh, vh)
+--- a/sgm/modules/diffusionmodules/model.py
++++ b/sgm/modules/diffusionmodules/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B import vtdm as ascend
+@@ -190 +191 @@
+-        h_ = torch.nn.functional.scaled_dot_product_attention(
++        h_ = ascend.attention(
+@@ -255 +256 @@
+-            out = torch.nn.functional.scaled_dot_product_attention(
++            out = ascend.attention(
+--- a/sgm/modules/distributions/distributions.py
++++ b/sgm/modules/distributions/distributions.py
+@@ -38 +38 @@
+-        x = self.mean + self.std * torch.randn(self.mean.shape).to(
++        x = self.mean + self.std * torch.randn(self.mean.shape, generator=torch.default_generator).to(
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -281 +281 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -323 +323 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -1011 +1011 @@
+-        with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++        with torch.autocast("npu", enabled=not self.disable_encoder_autocast):
+--- a/sgm/util.py
++++ b/sgm/util.py
+@@ -54 +54 @@
+-        with torch.cuda.amp.autocast(
++        with torch.autocast("npu",
+@@ -56 +56 @@
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.float16,

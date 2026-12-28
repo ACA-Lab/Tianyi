@@ -3175,3 +3175,19 @@ RUN root=/opt/tianyi/hi3d && mkdir -p "$root" \
         onnxruntime==1.20.1 opencv-python-headless==4.11.0.86 pillow==12.3.0 rembg==2.0.65 pymatting==1.1.14 \
         open-clip-torch==2.24.0 timm==0.6.12 webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/hi3d.tgz /tmp/hi3d-inference.patch /tmp/hi3d.patch
+
+ARG MOTIONPRO_REVISION=347097c0d1e76d299a089b00fcc247e927d9159a
+COPY motionpro-inference.patch ascend910b/motionpro.patch /tmp/
+RUN root=/opt/tianyi/motionpro && mkdir -p "$root" \
+    && source="MotionPro-$MOTIONPRO_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/MotionPro/tar.gz/$MOTIONPRO_REVISION" -o /tmp/motionpro.tgz \
+    && tar -xzf /tmp/motionpro.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/eval_mc_bench.py" "$source/sgm" "$source/vtdm" \
+        "$source/tools/co-tracker/LICENSE.md" "$source/tools/co-tracker/cotracker" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/motionpro-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/motionpro.patch \
+    && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth /opt/wan/timm "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        colorlog==6.12.0 open-clip-torch==3.3.0 kornia==0.7.3 kornia-rs==0.2.0 \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+    && rm /tmp/motionpro.tgz /tmp/motionpro-inference.patch /tmp/motionpro.patch
