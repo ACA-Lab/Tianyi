@@ -1346,6 +1346,7 @@
 - [SpatialEdit-16B](spatialedit_16b/)
 - [NextStep-1-Large-Edit](nextstep_1_large_edit/)
 - [Step1X-Edit i1258](step1x_edit_i1258/)
+- [Step1X-Edit v1.2](step1x_edit_v1p2/)
 - [VAREdit](varedit/)
 - [ChronoEdit 14B](chronoedit_14b/)
 - [ChronoEdit 14B Upscaler](chronoedit_14b_upscaler/)

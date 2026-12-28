@@ -3462,3 +3462,13 @@ RUN root=/opt/tianyi/wan21-wrapper \
     && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/wan21-wrapper.patch \
     && mv /tmp/wan21-wrapper-LICENSE "$wrapper/LICENSE" \
     && rm /tmp/wan21-wrapper*.patch
+
+COPY model-sources.env step1x-cpu-offload.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/step1x-final && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$STEP1X_FINAL_REV" -o /tmp/step1x.tar.gz \
+    && echo '27ab88b675132931c3543bdadbdf6320f1d4246dd9959cb56ad120009add4d41  /tmp/step1x.tar.gz' | sha256sum -c - \
+    && tar -xzf /tmp/step1x.tar.gz --strip-components=1 -C "$root" \
+        "diffusers-$STEP1X_FINAL_REV/src/diffusers" "diffusers-$STEP1X_FINAL_REV/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/step1x-cpu-offload.patch \
+    && rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch /tmp/model-sources.env
