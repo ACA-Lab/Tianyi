@@ -1272,6 +1272,7 @@
 ## Image and video models
 
 - [AMD Hummingbird 0.9B](amd_hummingbird_t2v/)
+- [VideoCrafter2](videocrafter2/)
 - [OOO Anima](ooo_anima/)
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
 - [PRXPixel T2I](prxpixel_t2i/)

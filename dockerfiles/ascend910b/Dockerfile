@@ -3086,3 +3086,16 @@ RUN set -e; . /tmp/model-sources.env; root=/opt/tianyi/ldm3d-sr; mkdir -p "$root
     && curl -fsSL --retry 3 "$url/examples/community/$pipeline" -o "$root/$pipeline" \
     && curl -fsSL --retry 3 "$url/LICENSE" -o "$root/LICENSE" \
     && rm /tmp/model-sources.env
+
+ARG VIDEOCRAFTER2_REVISION=f6c7f7f28f71d3069a9ee0e002d2f4b019eb78f6
+COPY ascend910b/videocrafter2.patch /tmp/
+RUN root=/opt/tianyi/videocrafter2 \
+    && mkdir -p "$root" \
+    && source="VideoCrafter-$VIDEOCRAFTER2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AILab-CVC/VideoCrafter/tar.gz/$VIDEOCRAFTER2_REVISION" -o /tmp/videocrafter2.tgz \
+    && tar -xzf /tmp/videocrafter2.tgz -C "$root" --strip-components=1 \
+        "$source/License" "$source/lvdm" "$source/utils" \
+        "$source/configs/inference_t2v_512_v2.0.yaml" "$source/scripts/evaluation/funcs.py" \
+    && sed -i 's/\r$//' "$root/scripts/evaluation/funcs.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/videocrafter2.patch \
+    && rm /tmp/videocrafter2.tgz /tmp/videocrafter2.patch

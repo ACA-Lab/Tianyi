@@ -1,0 +1,55 @@
+--- a/lvdm/models/samplers/ddim.py
++++ b/lvdm/models/samplers/ddim.py
+@@ -3,5 +3,5 @@
+ import torch
+ from lvdm.models.utils_diffusion import make_ddim_sampling_parameters, make_ddim_timesteps
+-from lvdm.common import noise_like
++from tianyi.platforms.Ascend_910B.noise import sfu_noise
+
+
+@@ -14,8 +14,18 @@
+         self.counter = 0
+
++    def noise_like(self, shape, device, repeat=False):
++        noise = sfu_noise(
++            (1, *shape[1:]) if repeat else shape,
++            generator=torch.default_generator,
++            device=device,
++            dtype=torch.float32,
++            counter=self.counter,
++        )
++        self.counter += 1
++        return noise.expand(shape) if repeat else noise
++
+     def register_buffer(self, name, attr):
+         if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            attr = attr.to(self.model.device)
+         setattr(self, name, attr)
+
+@@ -143,5 +153,5 @@
+         b = shape[0]
+         if x_T is None:
+-            img = torch.randn(shape, device=device)
++            img = self.noise_like(shape, device)
+         else:
+             img = x_T
+@@ -274,5 +284,5 @@
+         dir_xt = (1. - a_prev - sigma_t**2).sqrt() * e_t
+
+-        noise = sigma_t * noise_like(x.shape, device, repeat_noise) * temperature
++        noise = sigma_t * self.noise_like(x.shape, device, repeat_noise) * temperature
+         if noise_dropout > 0.:
+             noise = torch.nn.functional.dropout(noise, p=noise_dropout)
+--- a/scripts/evaluation/funcs.py
++++ b/scripts/evaluation/funcs.py
+@@ -7,4 +7,5 @@
+ import torch
+ import torchvision
++from tianyi.platforms.Ascend_910B.wan import write_video
+ sys.path.insert(1, os.path.join(sys.path[0], '..', '..'))
+ from lvdm.models.samplers.ddim import DDIMSampler
+@@ -193,1 +194,1 @@
+-        torchvision.io.write_video(savepath, grid, fps=fps, video_codec='h264', options={'crf': '10'})
++        write_video(savepath, grid, fps=fps, video_codec='h264', options={'crf': '10'})
