@@ -1,0 +1,193 @@
+--- a/2D_Stage/tuneavideo/pipelines/pipeline_tuneavideo.py
++++ b/2D_Stage/tuneavideo/pipelines/pipeline_tuneavideo.py
+@@ -33,5 +33,4 @@
+ from torchvision.transforms import InterpolationMode
+
+-import ipdb
+
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+@@ -170,7 +169,7 @@
+         clip_image_mean = torch.as_tensor(self.feature_extractor.image_mean)[:,None,None].to(device, dtype=torch.float32)
+         clip_image_std = torch.as_tensor(self.feature_extractor.image_std)[:,None,None].to(device, dtype=torch.float32)
+-        imgs_in_proc = TF.resize(image_pil, (self.feature_extractor.crop_size['height'], self.feature_extractor.crop_size['width']), interpolation=InterpolationMode.BICUBIC)
++        imgs_in_proc = TF.resize(image_pil.cpu(), (self.feature_extractor.crop_size['height'], self.feature_extractor.crop_size['width']), interpolation=InterpolationMode.BICUBIC)
+         # do the normalization in float32 to preserve precision
+-        imgs_in_proc = ((imgs_in_proc.float() - clip_image_mean) / clip_image_std).to(dtype)
++        imgs_in_proc = ((imgs_in_proc.to(device).float() - clip_image_mean) / clip_image_std).to(dtype)
+         if img_proj is None:
+             # (B*Nv, 1, 768)
+@@ -461,6 +460,4 @@
+         )
+         latents_dtype = latents.dtype
+-        # import ipdb
+-        # ipdb.set_trace()
+         # Prepare extra step kwargs.
+         extra_step_kwargs = self.prepare_extra_step_kwargs(generator, eta)
+@@ -477,6 +474,4 @@
+                 pose_embeds = pose_guider(pose_image).unsqueeze(0)
+             pose_embeds = torch.cat([pose_embeds]*2, dim=0)
+-            # import ipdb
+-            # ipdb.set_trace()
+         with self.progress_bar(total=num_inference_steps) as progress_bar:
+             for i, t in enumerate(tqdm.tqdm(timesteps)):
+@@ -563,5 +558,5 @@
+                 # compute the previous noisy sample x_t -> x_t-1
+                 noise_pred = rearrange(noise_pred, "(b f) c h w -> b c f h w", f=video_length)
+-                latents = self.scheduler.step(noise_pred, t, latents, **extra_step_kwargs).prev_sample
++                latents = self.scheduler.step(noise_pred, int(t), latents, **extra_step_kwargs).prev_sample
+                 # noise_pred_cond = rearrange(noise_pred_cond, "(b f) c h w -> b c f h w", f=1)
+                 # cond_latents = self.scheduler.step(noise_pred_cond, t, cond_latents, **extra_step_kwargs).prev_sample
+--- a/2D_Stage/tuneavideo/models/transformer_mv2d.py
++++ b/2D_Stage/tuneavideo/models/transformer_mv2d.py
+@@ -33,4 +33,5 @@
+
+ from einops import rearrange
++from tianyi.platforms.Ascend_910B.character_gen.attention import attend
+ import pdb
+ import random
+@@ -824,5 +825,5 @@
+         value = attn.head_to_batch_dim(value)
+
+-        hidden_states = xformers.ops.memory_efficient_attention(query, key, value, attn_bias=attention_mask)
++        hidden_states = attend(query, key, value, attention_mask, attn.heads)
+         hidden_states = attn.batch_to_head_dim(hidden_states)
+
+@@ -913,5 +914,5 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+
+-        hidden_states = xformers.ops.memory_efficient_attention(query, key, value, attn_bias=attention_mask)
++        hidden_states = attend(query, key, value, attention_mask, attn.heads)
+         hidden_states = attn.batch_to_head_dim(hidden_states)
+
+--- a/3D_Stage/configs/infer.yaml
++++ b/3D_Stage/configs/infer.yaml
+@@ -24,5 +24,5 @@
+     pretrained_model_name_or_path: "./models/base"
+     freeze_backbone_params: false
+-    enable_memory_efficient_attention: true
++    enable_memory_efficient_attention: false
+     enable_gradient_checkpointing: true
+     # camera modulation to the DINO transformer layers
+@@ -51,5 +51,5 @@
+     # if not needed, set norm_type=layer_norm and do not specify cond_dim_ada_norm_continuous
+     norm_type: "layer_norm"
+-    enable_memory_efficient_attention: true
++    enable_memory_efficient_attention: false
+     gradient_checkpointing: true
+
+--- a/3D_Stage/lrm/models/exporters/mesh_exporter.py
++++ b/3D_Stage/lrm/models/exporters/mesh_exporter.py
+@@ -11,5 +11,4 @@
+ from .base import Exporter, ExporterOutput
+ from ..mesh import Mesh
+-from ...utils.rasterize import NVDiffRasterizerContext
+ from ...utils.typing import *
+ from ...utils.misc import time_recorder as tr, time_recorder_enabled
+@@ -79,5 +78,5 @@
+     def configure(self, renderer: BaseRenderer) -> None:
+         super().configure(renderer)
+-        self.ctx = NVDiffRasterizerContext(self.cfg.context_type, self.device)
++        self.ctx = None
+         if self.cfg.fmt == "obj-mtl":
+             lrm.warn(
+--- a/3D_Stage/lrm/models/renderers/triplane_dmtet.py
++++ b/3D_Stage/lrm/models/renderers/triplane_dmtet.py
+@@ -17,5 +17,4 @@
+     chunk_batch
+ )
+-from ...utils.rasterize import NVDiffRasterizerContext
+ from ..mesh import Mesh
+ from ...utils.typing import *
+@@ -44,5 +43,5 @@
+         assert self.cfg.feature_reduction in ["concat", "mean"]
+
+-        self.ctx = NVDiffRasterizerContext(self.cfg.context_type, self.device)
++        self.ctx = None
+         self.isosurface_helper = MarchingTetrahedraHelper(
+             self.cfg.isosurface_resolution,
+@@ -204,8 +203,8 @@
+             sdf = sdf.detach()
+
+-        mesh: Mesh = self.isosurface_helper(sdf, deformation=deformation)
++        mesh: Mesh = self.isosurface_helper.cpu()(sdf.cpu(), deformation=None if deformation is None else deformation.cpu())
+
+         mesh.v_pos = scale_tensor(
+-            mesh.v_pos, self.isosurface_helper.points_range, self.bbox
++            mesh.v_pos, self.isosurface_helper.points_range, self.bbox.cpu()
+         )  # scale to bbox as the grid vertices are in [0, 1]
+         # import ipdb
+@@ -349,8 +348,8 @@
+             deformation = None
+
+-        mesh: Mesh = self.isosurface_helper(sdf, deformation=deformation)
++        mesh: Mesh = self.isosurface_helper.cpu()(sdf.cpu(), deformation=None if deformation is None else deformation.cpu())
+
+         mesh.v_pos = scale_tensor(
+-            mesh.v_pos, self.isosurface_helper.points_range, self.bbox
++            mesh.v_pos, self.isosurface_helper.points_range, self.bbox.cpu()
+         )
+
+--- a/3D_Stage/lrm/models/isosurface.py
++++ b/3D_Stage/lrm/models/isosurface.py
+@@ -265,5 +265,4 @@
+             # extras
+             grid_vertices=grid_vertices,
+-            tet_edges=self.all_edges,
+             grid_level=level,
+             grid_deformation=deformation,
+--- a/3D_Stage/lrm/models/tokenizers/dinov2.py
++++ b/3D_Stage/lrm/models/tokenizers/dinov2.py
+@@ -48,5 +48,4 @@
+ from transformers.utils.backbone_utils import BackboneMixin
+ from transformers.models.dinov2.configuration_dinov2 import Dinov2Config
+-import xformers
+
+ from ..transformers.attention import MemoryEfficientAttentionMixin
+--- a/3D_Stage/lrm/systems/multiview_lrm.py
++++ b/3D_Stage/lrm/systems/multiview_lrm.py
+@@ -9,5 +9,4 @@
+ from lrm.utils.ops import binary_cross_entropy, get_plucker_rays
+ from lrm.utils.typing import *
+-from lrm.models.lpips import LPIPS
+ from lrm.utils.misc import time_recorder as tr
+
+--- a/3D_Stage/lrm/systems/base.py
++++ b/3D_Stage/lrm/systems/base.py
+@@ -74,5 +74,5 @@
+             map_location="cpu",
+         )
+-        self.load_state_dict(state_dict, strict=False)
++        self.load_state_dict(state_dict)
+         # restore step-dependent states
+         self.do_update_step(epoch, global_step, on_load_weights=True)
+--- a/3D_Stage/lrm/utils/typing.py
++++ b/3D_Stage/lrm/utils/typing.py
+@@ -38,3 +38,3 @@
+
+ # Runtime type checking decorator
+-from typeguard import typechecked as typechecker
++
+--- a/3D_Stage/lrm/utils/saving.py
++++ b/3D_Stage/lrm/utils/saving.py
+@@ -9,5 +9,4 @@
+ import numpy as np
+ import torch
+-import wandb
+ from matplotlib import cm
+ from matplotlib.colors import LinearSegmentedColormap
+--- a/3D_Stage/lrm/utils/misc.py
++++ b/3D_Stage/lrm/utils/misc.py
+@@ -30,5 +30,5 @@
+
+ def get_device():
+-    return torch.device(f"cuda:{get_rank()}")
++    return torch.device("cpu")
+
+
+@@ -42,3 +42,5 @@
+
+-    ckpt = torch.load(path, map_location=map_location)
++    from tianyi.platforms.Ascend_910B.character_gen.weights import load_lrm
++
++    ckpt = load_lrm(path)
+     state_dict = ckpt["state_dict"]

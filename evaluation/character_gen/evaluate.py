@@ -157,7 +157,7 @@ def prepare(output):
     return reference, image
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--prediction", type=Path, help="Score an existing OBJ")
@@ -169,7 +169,9 @@ def main():
     if prediction is None:
         from tianyi.models.character_gen.infer import generate
 
-        prediction = generate(image, output / "geometry", seed=SEED, steps=20)
+        prediction = generate(
+            image, output / "geometry", seed=SEED, steps=20, device=device
+        )
     result = json.dumps(score(reference, read_mesh(prediction)), indent=2)
     (output / "metrics.json").write_text(result + "\n")
     print(result)

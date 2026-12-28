@@ -2616,3 +2616,24 @@ RUN root=/opt/tianyi/spatialgen \
         /opt/tianyi/craftsman/typeguard* "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" iopath==0.1.10 portalocker==4.5.0 \
     && rm /tmp/spatialgen*.patch
+
+ARG CHARACTERGEN_REVISION=f329a835dbd5003060a5653eafd83d4d8868b043
+COPY charactergen-diffusers024.patch ascend910b/charactergen.patch /tmp/
+COPY --chmod=755 ascend910b/charactergen-views /usr/local/bin/charactergen-views
+RUN root=/opt/tianyi/character-gen && mkdir -p "$root" \
+    && source="CharacterGen-$CHARACTERGEN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zjp-shadow/CharacterGen/tar.gz/$CHARACTERGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/2D_Stage/tuneavideo" "$source/2D_Stage/configs/infer.yaml" \
+            "$source/2D_Stage/material/pose.json" "$source/2D_Stage/material/pose0.png" "$source/2D_Stage/material/pose1.png" \
+            "$source/2D_Stage/material/pose2.png" "$source/2D_Stage/material/pose3.png" \
+            "$source/3D_Stage/lrm" "$source/3D_Stage/configs/infer.yaml" \
+            "$source/3D_Stage/load/tets/256_tets.npz" "$source/3D_Stage/material/meta.json" \
+    && find "$root" -name '*.py' -exec sed -i 's/\r$//' {} + \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/charactergen.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/diffusers" diffusers==0.24.0 \
+    && patch --fuzz=0 -p1 -d "$root/diffusers" < /tmp/charactergen-diffusers024.patch \
+    && ln -s /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* \
+        /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/ultrashape/pytorch_lightning* \
+        /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
+    && rm /tmp/charactergen*.patch

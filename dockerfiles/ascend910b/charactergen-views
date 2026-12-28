@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+
+root=/opt/tianyi/character-gen
+export PYTHONPATH="$root/2D_Stage:$root/diffusers:$root"
+exec python -m tianyi.platforms.Ascend_910B.character_gen.views "$@"

@@ -27,35 +27,14 @@ from tuneavideo.pipelines.pipeline_tuneavideo import TuneAVideoPipeline
 SOURCE = Path("/opt/tianyi/character-gen/2D_Stage")
 
 
-def set_seed(seed):
+def set_seed(seed, device="cuda"):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    getattr(torch, device).manual_seed_all(seed)
 
 
-def load_models(base, weights, config):
-    tokenizer = CLIPTokenizer.from_pretrained(base, subfolder="tokenizer")
-    text_encoder = CLIPTextModel.from_pretrained(base, subfolder="text_encoder")
-    image_encoder = CLIPVisionModelWithProjection.from_pretrained(
-        weights / "image_encoder"
-    )
-    feature_extractor = CLIPImageProcessor()
-    vae = AutoencoderKL.from_pretrained(base, subfolder="vae")
-    options = OmegaConf.to_container(config.unet_from_pretrained_kwargs, resolve=True)
-    options.update(subfolder="unet", local_crossattn=True)
-    unet = UNetMV2DConditionModel.from_pretrained_2d(base, **options)
-    ref_unet = UNetMV2DRefModel.from_pretrained_2d(base, **options)
-    pose_guider = PoseGuider(noise_latent_channels=4).cuda()
-    checkpoints = weights / "checkpoint"
-    for network, file in (
-        (pose_guider, "pytorch_model_1.bin"),
-        (unet, "pytorch_model.bin"),
-        (ref_unet, "pytorch_model_2.bin"),
-    ):
-        network.load_state_dict(
-            torch.load(checkpoints / file, map_location="cpu", weights_only=True)
-        )
+def enable_reference_attention(unet, ref_unet):
     for network in (unet, ref_unet):
         network.enable_xformers_memory_efficient_attention()
         for name, layer in list(network.named_modules()):
@@ -70,8 +49,36 @@ def load_models(base, weights, config):
                         name=f"{name}.processor",
                     )
                 )
+
+
+def load_models(base, weights, config, device, *, configure=None):
+    tokenizer = CLIPTokenizer.from_pretrained(base, subfolder="tokenizer")
+    text_encoder = CLIPTextModel.from_pretrained(base, subfolder="text_encoder")
+    image_encoder = CLIPVisionModelWithProjection.from_pretrained(
+        weights / "image_encoder"
+    )
+    feature_extractor = CLIPImageProcessor()
+    vae = AutoencoderKL.from_pretrained(base, subfolder="vae")
+    options = OmegaConf.to_container(config.unet_from_pretrained_kwargs, resolve=True)
+    options.update(subfolder="unet", local_crossattn=True)
+    unet = UNetMV2DConditionModel.from_pretrained_2d(base, **options)
+    ref_unet = UNetMV2DRefModel.from_pretrained_2d(base, **options)
+    pose_guider = PoseGuider(noise_latent_channels=4).to(device)
+    checkpoints = weights / "checkpoint"
+    for network, file in (
+        (pose_guider, "pytorch_model_1.bin"),
+        (unet, "pytorch_model.bin"),
+        (ref_unet, "pytorch_model_2.bin"),
+    ):
+        network.load_state_dict(
+            torch.load(checkpoints / file, map_location="cpu", weights_only=True)
+        )
+    if configure is None:
+        enable_reference_attention(unet, ref_unet)
+    else:
+        configure(text_encoder, image_encoder, vae, ref_unet, unet)
     for network in (text_encoder, image_encoder, vae, ref_unet, unet):
-        network.to("cuda", dtype=torch.float16).eval().requires_grad_(False)
+        network.to(device, dtype=torch.float16).eval().requires_grad_(False)
     scheduler = DDIMScheduler.from_pretrained(base, subfolder="scheduler")
     pipeline = TuneAVideoPipeline(
         vae=vae,
@@ -108,7 +115,7 @@ def prepare_image(path):
     return ToTensor()(rgb).unsqueeze(0)
 
 
-def pose_conditions():
+def pose_conditions(device="cuda"):
     material = SOURCE / "material"
     metadata = json.loads((material / "pose.json").read_text())
     poses, cameras = [], []
@@ -118,17 +125,30 @@ def pose_conditions():
         with Image.open(material / file) as image:
             pose = np.asarray(image.crop((128, 0, 640, 768))).astype(np.float32) / 255
             poses.append(ToTensor()(pose))
-    return torch.stack(cameras)[None].cuda(), torch.stack(poses).cuda()
+    return torch.stack(cameras)[None].to(
+        device=device, dtype=torch.bfloat16
+    ), torch.stack(poses).to(device)
 
 
-def generate_views(image, base, weights, output, seed, steps):
-    set_seed(seed)
+def generate_views(
+    image,
+    base,
+    weights,
+    output,
+    seed,
+    steps,
+    *,
+    device="cuda",
+    latents=None,
+    configure=None,
+):
+    set_seed(seed, device)
     config = OmegaConf.load(SOURCE / "configs/infer.yaml")
-    pipeline = load_models(base, weights, config)
-    generator = torch.Generator(device="cuda").manual_seed(seed)
-    set_seed(seed)
-    cameras, poses = pose_conditions()
-    input_image = prepare_image(image).cuda()
+    pipeline = load_models(base, weights, config, device, configure=configure)
+    generator = torch.Generator(device=device).manual_seed(seed)
+    set_seed(seed, device)
+    cameras, poses = pose_conditions(device)
+    input_image = prepare_image(image).to(device)
     prompt = "high quality, best quality"
     tokenizer = pipeline.tokenizer
     prompt_ids = tokenizer(
@@ -138,13 +158,14 @@ def generate_views(image, base, weights, output, seed, steps):
         truncation=True,
         return_tensors="pt",
     ).input_ids[0]
-    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.no_grad(), torch.autocast(device, dtype=torch.bfloat16):
         result = pipeline(
             prompt=prompt,
             image=input_image.to(torch.bfloat16),
             generator=generator,
+            latents=latents(generator) if latents else None,
             num_inference_steps=steps,
-            camera_matrixs=cameras.to(torch.bfloat16),
+            camera_matrixs=cameras,
             prompt_ids=prompt_ids,
             height=768,
             width=512,
@@ -159,7 +180,7 @@ def generate_views(image, base, weights, output, seed, steps):
         save_image(view, output / f"view_{index}.png")
 
 
-def main():
+def main(*, device="cuda", latents=None, configure=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True)
@@ -169,7 +190,15 @@ def main():
     parser.add_argument("--steps", type=int, required=True)
     args = parser.parse_args()
     generate_views(
-        args.image, args.base, args.weights, args.output, args.seed, args.steps
+        args.image,
+        args.base,
+        args.weights,
+        args.output,
+        args.seed,
+        args.steps,
+        device=device,
+        latents=latents,
+        configure=configure,
     )
 
 
