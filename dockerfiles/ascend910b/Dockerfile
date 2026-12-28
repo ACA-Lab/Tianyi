@@ -3206,3 +3206,13 @@ RUN root=/opt/tianyi/opensora-v2 && mkdir -p "$root" \
         termcolor==2.5.0 pygments==2.19.2 platformdirs==4.3.8 tomli==2.2.1 \
     && ln -s /opt/tianyi/wam/six.py /opt/comfy/sentencepiece* "$root/deps/" \
     && rm /tmp/opensora.tgz /tmp/opensora-v2-inference.patch /tmp/opensora-v2.patch
+
+ARG HUNYUANIMAGE21_REVISION=307df8801d176740dafb67b2872c831cb9362cf9
+COPY ascend910b/hunyuanimage21.patch /tmp/
+RUN root=/opt/tianyi/hunyuanimage21 && mkdir -p "$root" \
+    && source="HunyuanImage-2.1-$HUNYUANIMAGE21_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/$HUNYUANIMAGE21_REVISION" -o /tmp/hyimage.tgz \
+    && tar -xzf /tmp/hyimage.tgz -C "$root" --strip-components=1 "$source/hyimage" "$source/LICENSE" "$source/NOTICE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuanimage21.patch \
+    && ln -s /opt/tianyi/vibe/loguru "$root/" \
+    && rm /tmp/hyimage.tgz /tmp/hunyuanimage21.patch

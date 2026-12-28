@@ -12,7 +12,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config, root):
+def prepare_assets(config, root):
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     for component in ("dit", "vae"):
         (root / component).symlink_to(checkpoint / component, target_is_directory=True)
@@ -27,6 +27,10 @@ def load_pipeline(config, root):
         (text_encoders / folder).symlink_to(path, target_is_directory=True)
 
     os.environ["HUNYUANIMAGE_V2_1_MODEL_ROOT"] = str(root)
+
+
+def load_pipeline(config, root):
+    prepare_assets(config, root)
     from hyimage.diffusion.pipelines.hunyuanimage_pipeline import HunyuanImagePipeline
 
     return HunyuanImagePipeline.from_pretrained(

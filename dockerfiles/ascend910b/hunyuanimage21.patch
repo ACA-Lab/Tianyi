@@ -1,0 +1,185 @@
+--- a/hyimage/diffusion/pipelines/hunyuanimage_pipeline.py
++++ b/hyimage/diffusion/pipelines/hunyuanimage_pipeline.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -127 +128 @@
+-        self.execution_device = 'cuda'
++        self.execution_device = 'npu'
+@@ -169 +170,3 @@
+-            self.dit = instantiate(dit_config.model, dtype=self.torch_dtype, device=dit_device)
++            init_device = "meta" if self.config.use_fp8 else dit_device
++            with torch.device(init_device):
++                self.dit = instantiate(dit_config.model, dtype=self.torch_dtype, device=init_device)
+@@ -176 +179,7 @@
+-                    load_hunyuan_dit_state_dict(self.dit, dit_config.fp8_load_from, strict=True)
++                    load_hunyuan_dit_state_dict(self.dit, dit_config.fp8_load_from, strict=True, assign=True)
++                    from hyimage.models.utils.fp8_quantization import FP8_Linear
++
++                    # Move the lossless weight cast ahead of the transfer. Keep each scale separate.
++                    for layer in self.dit.modules():
++                        if isinstance(layer, FP8_Linear):
++                            layer.weight = torch.nn.Parameter(layer.weight.bfloat16(), requires_grad=False)
+@@ -514 +523 @@
+-        with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=True):
++        with torch.no_grad(), torch.autocast(device_type="npu", dtype=torch.bfloat16, enabled=True):
+@@ -648 +657 @@
+-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++        with torch.autocast(device_type="npu", dtype=torch.float16, enabled=True):
+@@ -807,4 +815,0 @@
+-        stats = torch.cuda.memory_stats()
+-        peak_bytes_requirement = stats["allocated_bytes.all.peak"]
+-        print(f"Before refiner Peak memory requirement: {peak_bytes_requirement / 1024 ** 3:.2f} GB")
+-
+--- a/hyimage/diffusion/pipelines/hunyuanimage_refiner_pipeline.py
++++ b/hyimage/diffusion/pipelines/hunyuanimage_refiner_pipeline.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -166 +167 @@
+-            _pil_to_tensor(image).unsqueeze(0).to("cuda", dtype=self.vae.dtype)
++            _pil_to_tensor(image).unsqueeze(0).to("npu", dtype=self.vae.dtype)
+--- a/hyimage/models/hunyuan/modules/flash_attn_no_pad.py
++++ b/hyimage/models/hunyuan/modules/flash_attn_no_pad.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -2 +2,0 @@
+-from einops import rearrange
+@@ -4,10 +4 @@
+-try:
+-    from flash_attn_interface import flash_attn_varlen_func
+-
+-    print("Using FlashAttention v3.")
+-except ImportError:
+-    print("FlashAttention v3 not found, falling back to v2.")
+-    from flash_attn import flash_attn_varlen_func
+-
+-from flash_attn import flash_attn_varlen_qkvpacked_func
+-from flash_attn.bert_padding import pad_input, unpad_input
++from tianyi.platforms.Ascend_910B.hunyuanimage21.attention import flash_attn_no_pad
+@@ -41,85 +31,0 @@
+-
+-
+-def flash_attn_v3(
+-    q: torch.Tensor,
+-    k: torch.Tensor,
+-    v: torch.Tensor,
+-    cu_seqlens: torch.Tensor,
+-    max_s: int,
+-    causal: bool = False,
+-    deterministic: bool = False,
+-):
+-    """
+-    FlashAttention v3 wrapper.
+-
+-    Args:
+-        q, k, v (torch.Tensor): Query, key, value tensors of shape (batch, seq, nheads, head_dim).
+-        cu_seqlens (torch.Tensor): Cumulative sequence lengths.
+-        max_s (int): Maximum sequence length.
+-        causal (bool): Whether to apply causal masking.
+-        deterministic (bool): Deterministic computation.
+-
+-    Returns:
+-        torch.Tensor: Output tensor of shape (batch, seq, nheads, head_dim).
+-    """
+-    batch_size, seqlen = q.shape[:2]
+-    q = q.reshape(-1, *q.shape[2:])
+-    k = k.reshape(-1, *k.shape[2:])
+-    v = v.reshape(-1, *v.shape[2:])
+-    output = flash_attn_varlen_func(
+-        q, k, v, cu_seqlens, cu_seqlens, max_s, max_s, causal=causal, deterministic=deterministic
+-    )
+-    output = output.view(batch_size, seqlen, *output.shape[-2:])
+-    return output
+-
+-
+-def flash_attn_no_pad(
+-    qkv: torch.Tensor,
+-    key_padding_mask: torch.Tensor,
+-    causal: bool = False,
+-    dropout_p: float = 0.0,
+-    softmax_scale=None,
+-    deterministic: bool = False,
+-):
+-    """
+-    FlashAttention for packed QKV input without padding.
+-
+-    Args:
+-        qkv (torch.Tensor): Input tensor of shape (batch, seq, 3, nheads, head_dim).
+-        key_padding_mask (torch.Tensor): Boolean mask of shape (batch, seq).
+-        causal (bool): Whether to apply causal masking.
+-        dropout_p (float): Dropout probability.
+-        softmax_scale (float, optional): Softmax scaling factor.
+-        deterministic (bool): Deterministic computation.
+-
+-    Returns:
+-        torch.Tensor: Output tensor of shape (batch, seq, nheads, head_dim).
+-    """
+-    batch_size, seqlen, _, nheads, head_dim = qkv.shape
+-    x = rearrange(qkv, "b s three h d -> b s (three h d)")
+-
+-    # Unpad input for FlashAttention, drop `used_seqlens_in_batch` for version compatibility
+-    x_unpad, indices, cu_seqlens, max_s = unpad_input(x, key_padding_mask)[:4]
+-    x_unpad = rearrange(x_unpad, "nnz (three h d) -> nnz three h d", three=3, h=nheads)
+-
+-    output_unpad = flash_attn_varlen_qkvpacked_func(
+-        x_unpad,
+-        cu_seqlens,
+-        max_s,
+-        dropout_p,
+-        softmax_scale=softmax_scale,
+-        causal=causal,
+-        deterministic=deterministic,
+-    )
+-    if isinstance(output_unpad, tuple):
+-        output_unpad = output_unpad[0]
+-
+-    # Pad output back to original shape
+-    output = pad_input(
+-        rearrange(output_unpad, "nnz h d -> nnz (h d)"),
+-        indices,
+-        batch_size,
+-        seqlen,
+-    )
+-    output = rearrange(output, "b s (h d) -> b s h d", h=nheads)
+-    return output
+--- a/hyimage/models/hunyuan/modules/hunyuanimage_dit.py
++++ b/hyimage/models/hunyuan/modules/hunyuanimage_dit.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -106,0 +108,4 @@
++    if assign:
++        # Match the dtype conversion performed by the author's copy-based loader.
++        for name, expected in model.state_dict().items():
++            state_dict[name] = state_dict[name].to(dtype=expected.dtype)
+--- a/hyimage/models/model_zoo.py
++++ b/hyimage/models/model_zoo.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -55 +56 @@
+-            device="cuda",
++            device="cpu",
+@@ -109 +110 @@
+-            device="cuda",
++            device="cpu",
+--- a/hyimage/models/reprompt/reprompt_32b.py
++++ b/hyimage/models/reprompt/reprompt_32b.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -7 +7,0 @@
+-from qwen_vl_utils import process_vision_info
+@@ -83,0 +84 @@
++            from qwen_vl_utils import process_vision_info
+--- a/hyimage/models/utils/fp8_quantization.py
++++ b/hyimage/models/utils/fp8_quantization.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -192 +192,0 @@
+-    torch.cuda.empty_cache()
+--- a/hyimage/models/vae/refiner_vae.py
++++ b/hyimage/models/vae/refiner_vae.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -210,0 +212,4 @@
++    # For one frame the author fills every entry with zero.
++    if n_frame == 1:
++        shape = (n_hw, n_hw) if batch_size is None else (batch_size, n_hw, n_hw)
++        return torch.zeros(shape, device=device, dtype=dtype)

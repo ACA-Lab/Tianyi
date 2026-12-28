@@ -900,9 +900,10 @@
 
 - [CogView4 6B](cogview4_6b/)
 
-## HunyuanDiT
+## Hunyuan
 
 - [HunyuanDiT v1.2](hunyuandit_v1_2/)
+- [HunyuanImage 2.1 FP8](hunyuanimage21/)
 
 ## PixArt
 
