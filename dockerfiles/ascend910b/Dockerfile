@@ -3216,3 +3216,14 @@ RUN root=/opt/tianyi/hunyuanimage21 && mkdir -p "$root" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuanimage21.patch \
     && ln -s /opt/tianyi/vibe/loguru "$root/" \
     && rm /tmp/hyimage.tgz /tmp/hunyuanimage21.patch
+
+COPY model-sources.env ascend910b/pyramid-flow.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/pyramid-flow && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jy0205/Pyramid-Flow/tar.gz/$PYRAMID_FLOW_REVISION" -o /tmp/pyramid-flow.tgz \
+    && tar -xzf /tmp/pyramid-flow.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/pyramid_dit' '*/video_vae' '*/trainer_misc' '*/diffusion_schedulers' '*/utils.py' '*/LICENSE' \
+    && sed -i 's/"cuda"/"npu"/g; s/torch\.cuda\.empty_cache()/torch.npu.empty_cache()/g' "$root/pyramid_dit/pyramid_dit_for_video_gen_pipeline.py" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/pyramid-flow.patch \
+    && ln -s /opt/flux/sentencepiece* "$root/" \
+    && rm /tmp/pyramid-flow.tgz /tmp/pyramid-flow.patch /tmp/model-sources.env

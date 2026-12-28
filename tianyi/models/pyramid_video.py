@@ -37,9 +37,11 @@ class ProjectedPyramidFlow(PyramidDiTForVideoGeneration):
         return tile_blocks(blocks, bs, ch, temp, height, width)
 
 
-def run_cli(config_path, model_class):
+def run_cli(config_path, model_class, *, device="cuda", prefix_seed=None):
     requests = read_requests(__doc__)
     config = json.loads(config_path.read_text())
+    if config["sequential_offload"] and prefix_seed is not None:
+        torch.manual_seed(prefix_seed)
     model = model_class(
         snapshot_download(**config["checkpoint"]),
         model_name=config["model_name"],
@@ -50,11 +52,13 @@ def run_cli(config_path, model_class):
     if config["sequential_offload"]:
         model.enable_sequential_cpu_offload()
     else:
-        model.vae.to("cuda")
-        model.dit.to("cuda")
-        model.text_encoder.to("cuda")
+        model.vae.to(device)
+        model.dit.to(device)
+        model.text_encoder.to(device)
+        if prefix_seed is not None:
+            torch.manual_seed(prefix_seed)
 
-    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.no_grad(), torch.autocast(device, dtype=torch.bfloat16):
         for request in requests:
             torch.manual_seed(request["seed"])
             frames = model.generate(prompt=request["prompt"], **config["sampling"])

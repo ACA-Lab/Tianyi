@@ -1009,6 +1009,7 @@
 - [Game Editing](game_editing/)
 - [Hunyuan-GameCraft 1.0](hunyuan_gamecraft/)
 - [MotionPro](motionpro/)
+- [Pyramid-Flow MiniFlux](pyramid_flow_miniflux/)
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)
 - [SANA-WM Bidirectional](sana_wm/)

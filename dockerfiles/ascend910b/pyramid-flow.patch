@@ -1,0 +1,53 @@
+--- a/diffusion_schedulers/scheduling_flow_matching.py
++++ b/diffusion_schedulers/scheduling_flow_matching.py
+@@ -194 +194 @@
+-        self.timesteps = torch.from_numpy(timesteps).to(device=device)
++        self.timesteps = torch.from_numpy(timesteps)
+@@ -203 +203 @@
+-        sigmas = torch.from_numpy(ratios).to(device=device)
++        sigmas = torch.from_numpy(ratios)
+@@ -283 +283 @@
+-        prev_sample = sample + (sigma_next - sigma) * model_output
++        prev_sample = sample + (sigma_next - sigma).to(model_output.dtype).to(model_output.device) * model_output
+--- a/pyramid_dit/flux_modules/modeling_pyramid_flux.py
++++ b/pyramid_dit/flux_modules/modeling_pyramid_flux.py
+@@ -30,0 +31,2 @@
++    original_device = pos.device
++    pos = pos.cpu()
+@@ -41 +43 @@
+-    return out.float()
++    return out.float().to(original_device)
+--- a/pyramid_dit/mmdit_modules/modeling_pyramid_mmdit.py
++++ b/pyramid_dit/mmdit_modules/modeling_pyramid_mmdit.py
+@@ -25 +25 @@
+-from IPython import embed
++
+@@ -30,0 +31,2 @@
++    original_device = pos.device
++    pos = pos.cpu()
+@@ -41 +43 @@
+-    return out.float()
++    return out.float().to(original_device)
+--- a/pyramid_dit/pyramid_dit_for_video_gen_pipeline.py
++++ b/pyramid_dit/pyramid_dit_for_video_gen_pipeline.py
+@@ -750 +750 @@
+-                timestep = t.expand(latent_model_input.shape[0]).to(latent_model_input.dtype)
++                timestep = t.expand(latent_model_input.shape[0]).to(latent_model_input.dtype).to(latent_model_input.device)
+--- a/trainer_misc/__init__.py
++++ b/trainer_misc/__init__.py
+@@ -29,2 +28,0 @@
+-from .fsdp_trainer import train_one_epoch_with_fsdp
+-from .vae_ddp_trainer import train_one_epoch
+\ No newline at end of file
+--- a/trainer_misc/utils.py
++++ b/trainer_misc/utils.py
+@@ -24 +24 @@
+-from tensorboardX import SummaryWriter
++
+--- a/video_vae/__init__.py
++++ b/video_vae/__init__.py
+@@ -1 +0,0 @@
+-from .modeling_loss import LPIPSWithDiscriminator
+@@ -3 +1,0 @@
+-from .causal_video_vae_wrapper import CausalVideoVAELossWrapper
+\ No newline at end of file
