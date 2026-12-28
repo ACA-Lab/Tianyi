@@ -1066,6 +1066,7 @@
 - [DVLT](dvlt/)
 - [VGG-T³](vgg_ttt/)
 - [HunyuanWorld-Mirror](hunyuanworld_mirror/)
+- [MapAnything](map_anything/)
 
 ## Lumina
 

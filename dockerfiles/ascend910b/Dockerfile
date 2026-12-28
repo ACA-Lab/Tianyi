@@ -3005,3 +3005,17 @@ RUN root=/opt/tianyi/livetalk && live=LiveTalk-$LIVETALK_REVISION && omni=OmniAv
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/livetalk.patch \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/flux/sentencepiece* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/livetalk.tgz /tmp/omni.tgz /tmp/livetalk.patch
+
+COPY model-sources.env mapanything-local-dino.patch ascend910b/mapanything.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/mapanything && source="map-anything-$MAPANYTHING_REVISION" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/map-anything/tar.gz/$MAPANYTHING_REVISION" -o /tmp/mapanything.tgz \
+    && echo '22ad290bbbc8b48e5eb0612c0851f7b681a867f498a5dcf0f2fd3d4bf5713d3b  /tmp/mapanything.tgz' | sha256sum -c - \
+    && tar xzf /tmp/mapanything.tgz --strip-components=1 -C "$root" "$source/mapanything" "$source/configs" "$source/LICENSE" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        uniception==0.1.7 hydra-core==1.3.8 omegaconf==2.3.1 jaxtyping==0.3.7 \
+        wadler-lindig==0.1.8 natsort==8.4.0 orjson==3.13.0 python-box==7.4.1 \
+    && ln -s /opt/wan/timm /opt/wan/cv2 "$root/deps/" \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/mapanything-local-dino.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mapanything.patch \
+    && rm /tmp/mapanything.tgz /tmp/mapanything*.patch /tmp/model-sources.env

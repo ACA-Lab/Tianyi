@@ -1,0 +1,10 @@
+--- a/mapanything/utils/device.py
++++ b/mapanything/utils/device.py
+@@ -130,4 +130,6 @@
+-    if device_type == "cuda":
++    if device_type == "npu":
++        capabilities["bf16_supported"] = True
++    elif device_type == "cuda":
+         capabilities["bf16_supported"] = torch.cuda.is_bf16_supported()
+     elif device_type == "mps":
+         capabilities["bf16_supported"] = False

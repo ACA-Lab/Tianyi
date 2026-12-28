@@ -6,20 +6,20 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = {
-    "dvlt": "dvlt/src",
-    "vgg_ttt": "vgg-ttt",
-    "hunyuanworld_mirror": "worldmirror",
+PYTHONPATHS = {
+    "map_anything": "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps",
+    "dvlt": "/opt/eth3d:/opt/tianyi/dvlt/src",
+    "vgg_ttt": "/opt/eth3d:/opt/tianyi/vgg-ttt",
+    "hunyuanworld_mirror": "/opt/eth3d:/opt/tianyi/worldmirror",
 }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=SOURCES)
+    parser.add_argument("--model", required=True, choices=PYTHONPATHS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "eth3d-ascend910b"
-    source = SOURCES[args.model]
     if args.model == "dvlt":
         command = ["-m", "evaluation.eth3d_scene_depth.score"]
     else:
@@ -41,7 +41,7 @@ def main():
         env={
             **os.environ,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_ASCEND_PYTHONPATH": f"/opt/eth3d:/opt/tianyi/{source}",
+            "TIANYI_ASCEND_PYTHONPATH": PYTHONPATHS[args.model],
         },
         check=True,
     )
