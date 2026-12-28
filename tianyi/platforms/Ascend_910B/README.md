@@ -976,6 +976,7 @@
 - [Open-Sora-Plan v1.3](open_sora_plan_v13/)
 - [Open-Sora v2](opensora_v2/)
 - [Linum-v2 720p](linum_v2_720p/)
+- [Motif-Video 2B](motif_video_2b/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 
 ## LTX
