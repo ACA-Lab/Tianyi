@@ -28,7 +28,7 @@ docker build -t tianyi:ascend910b -f dockerfiles/ascend910b/Dockerfile dockerfil
 mkdir -p outputs
 ```
 
-The launcher uses NPU 0 by default. Set `NPU_ID` to select another device. It mounts `outputs/` at `/outputs` and reuses the host's Hugging Face and PyTorch caches. Set `HF_HOME` and `TORCH_HOME` to change their locations.
+The launcher defaults to NPU 0. If another container uses that device, set `NPU_ID` to a free one. The launcher mounts `outputs/` at `/outputs` and reuses the host caches selected by `HF_HOME` and `TORCH_HOME`.
 
 For gated weights, request access on the Hugging Face model page and sign in on the host with the same `HF_HOME`.
 
