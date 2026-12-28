@@ -92,6 +92,7 @@ def run_cli(
     prepare_condition=None,
     request_inputs=None,
     device=None,
+    generator_device=None,
 ):
     requests = read_requests(
         __doc__, image_conditioned=image_conditioned, image_only=image_only
@@ -115,9 +116,10 @@ def run_cli(
         pipe.enable_sequential_cpu_offload(**offload)
     if placement == "cuda":
         pipe.to(device or "cuda:0")
+    generator_device = generator_device or config["generator_device"]
     with torch.inference_mode():
         for row in requests:
-            generator = torch.Generator(device=config["generator_device"]).manual_seed(
+            generator = torch.Generator(device=generator_device).manual_seed(
                 row["seed"]
             )
             inputs = {}

@@ -96,6 +96,18 @@ def normal_block(seed, shape, counter, *, fused_angle=False):
     return _normal_block(seed, shape, counter, pair)
 
 
+def _draw_blocks(seed, shape, counter, pair):
+    size = math.prod(shape)
+    block = 4 * 108 * 2048
+    if size <= block:
+        return _normal_block(seed, shape, counter, pair)
+    values = np.empty(size, dtype=np.float32)
+    for index, start in enumerate(range(0, size, block), start=counter):
+        part = values[start : start + block]
+        part[:] = _normal_block(seed, part.shape, index, pair)
+    return values.reshape(shape)
+
+
 def sfu_noise(shape, *, generator, device, dtype, counter=0, host_cosine=False):
     """Match the A100 sine and cosine rounding before the output cast."""
     import torch
@@ -108,7 +120,7 @@ def sfu_noise(shape, *, generator, device, dtype, counter=0, host_cosine=False):
         x, y = x.astype(np.float32), y.astype(np.float32)
         return normal(x, y), normal_cos(x, y)
 
-    values = _normal_block(generator.initial_seed(), shape, counter, pair)
+    values = _draw_blocks(generator.initial_seed(), shape, counter, pair)
     return torch.from_numpy(values).to(dtype).to(device)
 
 
@@ -123,15 +135,9 @@ def draw_noise(shape, *, generator, device, dtype, counter=0, fused_angle=False)
     """Draw a latent from a Philox block offset, up to four values per A100 thread."""
     import torch
 
-    size = math.prod(shape)
-    block = 4 * 108 * 2048
-    values = np.empty(size, dtype=np.float32)
-    for index, start in enumerate(range(0, size, block), start=counter):
-        part = values[start : start + block]
-        part[:] = normal_block(
-            generator.initial_seed(), part.shape, index, fused_angle=fused_angle
-        )
-    return torch.from_numpy(values.reshape(shape)).to(dtype).to(device)
+    pair = partial(normal_pair, fused_angle=fused_angle)
+    values = _draw_blocks(generator.initial_seed(), shape, counter, pair)
+    return torch.from_numpy(values).to(dtype).to(device)
 
 
 class PhiloxNoise:

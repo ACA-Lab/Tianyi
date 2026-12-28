@@ -2782,3 +2782,7 @@ RUN . /tmp/model-sources.env \
         "$source/denoiser.py" "$source/model_jit.py" "$source/util/model_util.py" "$source/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/spectral-forcing.patch \
     && rm /tmp/spectral-forcing.tgz
+
+RUN mkdir /opt/sana-video \
+    && ln -s /opt/klein039/diffusers* /opt/peft017/peft* /opt/wan/imageio /opt/wan/imageio-*.dist-info \
+        /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* /opt/sana-video/
