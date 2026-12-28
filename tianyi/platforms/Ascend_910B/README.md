@@ -893,6 +893,7 @@
 - [Wan 2.1 video VAE](wan21_vae/)
 - [PrunaVAED](prunavaed/)
 - [MotionCrafter](motioncrafter/)
+- [ROSE](rose/)
 
 ## LTX
 

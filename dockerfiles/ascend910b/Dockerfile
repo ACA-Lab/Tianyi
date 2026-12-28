@@ -2692,3 +2692,14 @@ RUN root=/opt/tianyi/linum-v2 && source="linum-v2-$LINUM_V2_REVISION" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/linum-v2.patch \
     && ln -s /opt/flux/sentencepiece* "$root/" \
     && rm /tmp/linum-v2-decode-offload.patch /tmp/linum-v2.patch
+
+ARG ROSE_REVISION=6be41c5420bf331c6d491277d5a6feaf9b3a779a
+COPY ascend910b/rose.patch /tmp/
+RUN root=/opt/tianyi/rose && source="ROSE-$ROSE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/$ROSE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/rose" "$source/configs/wan2.1/wan_civitai.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/rose.patch \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth /opt/flux/sentencepiece* \
+        /opt/tianyi/lbm/src/lpips "$root/" \
+    && rm /tmp/rose.patch

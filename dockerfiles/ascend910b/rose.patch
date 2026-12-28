@@ -1,0 +1,69 @@
+--- a/rose/models/wan_image_encoder.py
++++ b/rose/models/wan_image_encoder.py
+@@ -525,3 +525,3 @@
+         # forward
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.npu.amp.autocast(dtype=self.dtype):
+             out = self.model.visual(videos, use_31_block=True)
+--- a/rose/models/wan_transformer3d.py
++++ b/rose/models/wan_transformer3d.py
+@@ -13,3 +13,3 @@
+ import torch
+-import torch.cuda.amp as amp
++import torch_npu.npu.amp as amp
+ import torch.nn as nn
+@@ -203,3 +203,4 @@
+     half = dim // 2
+-    position = position.type(torch.float64)
++    target = position.device
++    position = position.cpu().double()
+
+@@ -209,3 +210,3 @@
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
++    return x.float().to(target)
+
+@@ -295,4 +296,3 @@
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        real, imag = x[i, :seq_len].float().reshape(seq_len, n, -1, 2).unbind(-1)
+         freqs_i = torch.cat([
+@@ -305,3 +305,4 @@
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        cos, sin = torch.view_as_real(freqs_i).float().to(x.device).unbind(-1)
++        x_i = torch.stack((real * cos - imag * sin, real * sin + imag * cos), -1).flatten(2)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+@@ -850,3 +851,3 @@
+         if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
++            self.freqs = self.freqs.cpu()
+
+@@ -870,5 +871,5 @@
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             e = self.time_embedding(
+-                sinusoidal_embedding_1d(self.freq_dim, t).float())
++                sinusoidal_embedding_1d(self.freq_dim, t).to(self.time_embedding[0].weight.dtype))
+             e0 = self.time_projection(e).unflatten(1, (6, self.dim))
+--- a/rose/pipeline/pipeline_wan_fun_inpaint.py
++++ b/rose/pipeline/pipeline_wan_fun_inpaint.py
+@@ -16,3 +16,3 @@
+ from diffusers.utils import BaseOutput, logging, replace_example_docstring
+-from diffusers.utils.torch_utils import randn_tensor
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ from diffusers.video_processor import VideoProcessor
+@@ -330,3 +330,5 @@
+         if latents is None:
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = draw_noise(
++                shape, generator=generator or torch.default_generator, device=device, dtype=dtype
++            )
+         else:
+@@ -681,3 +683,3 @@
+                 # predict noise model_output
+-                with torch.cuda.amp.autocast(dtype=weight_dtype):
++                with torch.npu.amp.autocast(dtype=weight_dtype):
+                     noise_pred = self.transformer(
