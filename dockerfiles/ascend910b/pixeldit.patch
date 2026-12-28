@@ -1,0 +1,82 @@
+--- a/c2i/src/diffusion.py
++++ b/c2i/src/diffusion.py
+@@ -11,6 +11,4 @@
+ from torchvision.transforms import Normalize
+ from timm.data.constants import IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD
+-
+-from .utils import no_grad
+
+ logger = logging.getLogger(__name__)
+@@ -105,5 +103,4 @@
+         raise NotImplementedError
+
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
+     def forward(self, net, noise, condition, uncondition, return_x_trajs=False, return_v_trajs=False):
+         x_trajs, v_trajs = self._impl_sampling(net, noise, condition, uncondition)
+@@ -442,4 +439,6 @@
+         self.align_layer = align_layer
+         self.encoder = encoder
++        from .utils import no_grad
++
+         no_grad(self.encoder)
+
+--- a/pixdit_core/modules.py
++++ b/pixdit_core/modules.py
+@@ -143,5 +143,5 @@
+     freqs_cis = torch.cat([x_cis.unsqueeze(dim=-1), y_cis.unsqueeze(dim=-1)], dim=-1)
+     freqs_cis = freqs_cis.reshape(height * width, -1)
+-    return freqs_cis
++    return torch.view_as_real(freqs_cis).contiguous()
+
+ def precompute_freqs_cis_ex2d(dim: int, height: int, width:int, theta: float = 10000.0, scale=1.0):
+@@ -160,5 +160,5 @@
+     freqs_cis = torch.cat([x_cis.unsqueeze(dim=-1), y_cis.unsqueeze(dim=-1)], dim=-1) # N,Hc/4,2
+     freqs_cis = freqs_cis.reshape(height*width, -1)
+-    return freqs_cis
++    return torch.view_as_real(freqs_cis).contiguous()
+
+
+@@ -168,10 +168,12 @@
+     freqs_cis: torch.Tensor,
+ ) -> Tuple[torch.Tensor, torch.Tensor]:
+-    freqs_cis = freqs_cis[None, :, None, :]
+-    xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+-    xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+-    xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+-    xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+-    return xq_out.type_as(xq), xk_out.type_as(xk)
++    cos, sin = freqs_cis[None, :, None].unbind(-1)
++
++    def rotate(x):
++        real, imag = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++        pair = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1)
++        return pair.flatten(-2).to(x.dtype)
++
++    return rotate(xq), rotate(xk)
+
+
+--- a/pixdit_core/pixeldit_c2i.py
++++ b/pixdit_core/pixeldit_c2i.py
+@@ -3,4 +3,5 @@
+ import torch.nn as nn
+ from typing import Optional
++from einops import rearrange
+
+ from pixdit_core.modules import (
+@@ -269,5 +270,6 @@
+         B, _, H, W = x.shape
+         pos = self.fetch_pos(H // self.patch_size, W // self.patch_size, x.device)
+-        x_patches = torch.nn.functional.unfold(x, kernel_size=self.patch_size, stride=self.patch_size).transpose(1, 2)
++        size = self.patch_size
++        x_patches = rearrange(x, "b c (h p) (w q) -> b (h w) (c p q)", p=size, q=size)
+         t_emb = self.t_embedder(t.view(-1)).view(B, -1, self.hidden_size)
+         y_emb = self.y_embedder(y).view(B, 1, self.hidden_size)
+@@ -288,4 +290,6 @@
+         x_pixels = x_pixels.view(B, length, P2, C_out).permute(0, 3, 2, 1).contiguous()
+         x_pixels = x_pixels.view(B, C_out * P2, length)
+-        x_img = torch.nn.functional.fold(x_pixels, (H, W), kernel_size=self.patch_size, stride=self.patch_size)
+-        return x_img
++        return rearrange(
++            x_pixels, "b (c p q) (h w) -> b c (h p) (w q)",
++            h=H // size, w=W // size, p=size, q=size,
++        )

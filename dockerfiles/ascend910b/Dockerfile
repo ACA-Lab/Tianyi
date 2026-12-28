@@ -2837,3 +2837,15 @@ RUN root=/opt/tianyi/sana-video-native && wm=/opt/tianyi/sana-wm && source="Sana
         "$wm"/termcolor* "$wm"/addict* "$wm"/platformdirs* "$wm"/importlib_metadata* "$wm"/zipp* \
         /opt/wan/timm* /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/wan/cv2 "$root/" \
     && rm /tmp/sana-video.tgz /tmp/sana-video-native.patch
+
+COPY model-sources.env ascend910b/pixeldit.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/pixeldit && source="PixelDiT-$PIXELDIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" -o /tmp/pixeldit.tgz \
+    && echo '8093a7538ea00c125c3d6653b561e63505c261d12598905c41810a02e0853b53  /tmp/pixeldit.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/pixeldit.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/README.md" "$source/c2i/configs/pix256_xl.yaml" "$source/c2i/src/diffusion.py" \
+        "$source/pixdit_core/__init__.py" "$source/pixdit_core/modules.py" "$source/pixdit_core/pixeldit_c2i.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit.patch \
+    && ln -s /opt/wan/timm "$root/" \
+    && rm /tmp/pixeldit.tgz /tmp/pixeldit.patch /tmp/model-sources.env
