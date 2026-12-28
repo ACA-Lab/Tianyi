@@ -1,0 +1,115 @@
+--- a/diffsynth/core/device/npu_compatible_device.py
++++ b/diffsynth/core/device/npu_compatible_device.py
+@@ -9,5 +9,5 @@
+
+ IS_CUDA_AVAILABLE = torch.cuda.is_available()
+-IS_NPU_AVAILABLE = is_torch_npu_available() and torch.npu.is_available()
++IS_NPU_AVAILABLE = hasattr(torch, "npu") and torch.npu.is_available()
+
+ if IS_NPU_AVAILABLE:
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -30,5 +30,5 @@
+         k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+         v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
++        x = F.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous())
+         x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+     elif FLASH_ATTN_3_AVAILABLE:
+@@ -56,5 +56,5 @@
+         k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+         v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
++        x = F.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous())
+         x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+     return x
+@@ -92,9 +92,8 @@
+
+ def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    real, imag = x.unflatten(-1, (num_heads, -1, 2)).float().unbind(-1)
++    cos, sin = freqs.unbind(-1)
++    rotated = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1)
++    return rotated.flatten(2).to(x.dtype)
+
+
+--- a/diffsynth/pipelines/wan_video_vista4d.py
++++ b/diffsynth/pipelines/wan_video_vista4d.py
+@@ -824,9 +824,9 @@
+         dit.freqs[1][:h].view(1, h, 1, -1).expand(F, h, w, -1),
+         dit.freqs[2][:w].view(1, 1, w, -1).expand(F, h, w, -1)
+-    ], dim=-1).reshape(F * h * w, 1, -1).to(device)
++    ], dim=-1).reshape(F * h * w, 1, -1)
+
+     #                  Output            point cloud               source
+     freqs = torch.cat((freqs_all[0:fhw], freqs_all[ohw:ohw + fhw], freqs_all[2 * ohw: 2 * ohw + fhw]), dim=0)
+-    return freqs
++    return torch.view_as_real(freqs).float().to(device)
+
+
+--- a/scripts/preprocess/render_eval.py
++++ b/scripts/preprocess/render_eval.py
+@@ -1,4 +1,5 @@
+ from argparse import ArgumentParser
+ import csv
++import os
+ from functools import partial
+ from os import path
+@@ -7,4 +8,5 @@
+ import numpy as np
+ import numpy.typing as npt
++os.environ["TORCH_DEVICE_BACKEND_AUTOLOAD"] = "0"
+ import torch
+ from tqdm.auto import tqdm
+@@ -46,5 +48,6 @@
+ def main(args):
+     dtype = torch.float32
+-    device = "cuda"
++    torch.set_num_threads(4)
++    device = "cpu"
+     # When render_only_necessary is True, we only render (and save) the necessary point cloud renders and masks for
+     # Vista4D inference. When False, we additionally render the point cloud
+--- a/scripts/inference/inference_eval.py
++++ b/scripts/inference/inference_eval.py
+@@ -26,7 +26,7 @@
+             offload_device="cpu", offload_dtype=torch.bfloat16,
+             onload_device="cpu", onload_dtype=torch.bfloat16,
+             preparing_device="cpu", preparing_dtype=torch.bfloat16,
+-            computation_device="cuda", computation_dtype=torch.bfloat16,
++            computation_device="npu", computation_dtype=torch.bfloat16,
+         )
+         for id in model_id_with_origin_paths
+     ]
+@@ -40,7 +40,7 @@
+     )
+     pipe = Vista4DPipeline.from_pretrained(
+         torch_dtype=torch.bfloat16,
+-        device="cuda",
++        device="npu",
+         model_configs=model_configs,
+         tokenizer_config=tokenizer_config,
+         vista4d_config=vista4d_config,
+@@ -123,6 +123,10 @@
+
+ @torch.no_grad()
+ def main(args):
++    torch.npu.set_device(0)
++    torch.npu.matmul.allow_hf32 = False
++    torch.set_num_threads(4)
++
+     with open(args.vista4d_config_path, "r") as file:
+         vista4d_config = yaml.safe_load(file)
+     pipe = get_pipeline(args, vista4d_config)  # Also initializes USP
+@@ -207,7 +211,7 @@
+     parser.add_argument("--cfg_merge", action="store_true", default=False)
+     parser.add_argument("--tile_vae", action="store_true", default=False)
+     parser.add_argument(
+-        "--vram_limit", type=float, default=torch.cuda.mem_get_info("cuda")[1] / (1024 ** 3) - 2,
++        "--vram_limit", type=float, default=20,
+     )  # Can set default to None if VRAM is not a problem
+
+     parser.add_argument("--num_shards", type=int, default=None)

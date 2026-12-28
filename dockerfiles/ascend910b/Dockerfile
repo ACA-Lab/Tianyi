@@ -2928,3 +2928,18 @@ RUN root=/opt/tianyi/game-editing && source="AlayaRenderer-$GAME_EDITING_REVISIO
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/game-editing.patch \
     && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/game-editing.tgz /tmp/game-editing.patch /tmp/diffsynth-wan.patch
+
+ARG VISTA4D_REVISION=0aebdee6384af74868c1ce392719bbe619a405ef
+COPY vista4d-offload.patch ascend910b/diffsynth-wan.patch ascend910b/vista4d.patch /tmp/
+RUN root=/opt/tianyi/vista4d && source="Vista4D-$VISTA4D_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Eyeline-Labs/Vista4D/tar.gz/$VISTA4D_REVISION" -o /tmp/vista4d.tgz \
+    && echo 'e8380abc8a789ab9ffadc22cd3c0ab9acac19e7f67ebb5ae920982953ba0a7fc  /tmp/vista4d.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/vista4d.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" "$source/scripts" "$source/utils" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vista4d-offload.patch \
+    && patch -l --no-backup-if-mismatch --fuzz=0 -p1 -d "$root" < /tmp/diffsynth-wan.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/vista4d.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" openexr==3.3.3 natsort==8.4.0 \
+    && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth \
+        /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* "$root/deps/" \
+    && rm /tmp/vista4d.tgz /tmp/vista4d-offload.patch /tmp/diffsynth-wan.patch /tmp/vista4d.patch

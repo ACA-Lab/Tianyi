@@ -48,7 +48,7 @@ def download_inputs(source, output, videos):
                 archive.extract(member, output, filter="data")
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/vista4d/camera")
@@ -63,11 +63,28 @@ def main():
     source = f"{hub}/datasets/{DATASET}/resolve/{REVISION}"
     videos = select_metadata(source, data)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
+    runner = ROOT / "tianyi/models/vista4d/run.sh"
+    scorer = [
+        ROOT / "scripts/run_a100.sh",
+        "a100-cu124-vista4d",
+        "python",
+        "-m",
+        "evaluation.vista4d_camera.score",
+    ]
+    if ascend:
+        runner = ROOT / "tianyi/platforms/Ascend_910B/vista4d/run.sh"
+        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/tianyi/vista4d/deps:/opt/tianyi/wam"
+        scorer = [
+            ROOT / "scripts/run_ascend910b.sh",
+            "-m",
+            "evaluation.vista4d_camera.score_ascend910b",
+        ]
+
     if not args.score_only:
         download_inputs(source, data, videos)
         subprocess.run(
             [
-                ROOT / "tianyi/models/vista4d/run.sh",
+                runner,
                 "--metadata",
                 "/outputs/dataset/metadata.csv",
                 "--reconstruction-dir",
@@ -80,17 +97,7 @@ def main():
             env=env,
             check=True,
         )
-    subprocess.run(
-        [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-vista4d",
-            "python",
-            "-m",
-            "evaluation.vista4d_camera.score",
-        ],
-        env=env,
-        check=True,
-    )
+    subprocess.run(scorer, env=env, check=True)
 
 
 if __name__ == "__main__":

@@ -989,6 +989,7 @@
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)
 - [SANA-WM Bidirectional](sana_wm/)
+- [Vista4D](vista4d/)
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
 - [I2VGen-XL](i2vgen_xl/)
