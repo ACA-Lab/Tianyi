@@ -1097,6 +1097,7 @@
 - [DVLT](dvlt/)
 - [VGG-T³](vgg_ttt/)
 - [StreamVGGT](streamvggt/)
+- [OmniVGGT](omnivggt/)
 - [HunyuanWorld-Mirror](hunyuanworld_mirror/)
 - [MapAnything](map_anything/)
 - [MapAnything Apache](map_anything_apache/)

@@ -13,6 +13,7 @@ PYTHONPATHS = {
     "dvlt": "/opt/eth3d:/opt/tianyi/dvlt/src",
     "vgg_ttt": "/opt/eth3d:/opt/tianyi/vgg-ttt",
     "hunyuanworld_mirror": "/opt/eth3d:/opt/tianyi/worldmirror",
+    "omnivggt": "/opt/tianyi/omnivggt",
 }
 
 

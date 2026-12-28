@@ -3274,3 +3274,14 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/streamvggt.tgz --strip-components=1 -C "$root" --wildcards '*/src/streamvggt' '*/LICENSE.txt' \
     && sed -i 's/torch\.cuda\.amp\.autocast(enabled=False)/torch.autocast("npu", enabled=False)/g' "$root/src/streamvggt/models/streamvggt.py" \
     && rm /tmp/streamvggt.tgz /tmp/model-sources.env
+
+COPY model-sources.env omnivggt-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/omnivggt \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Livioni/OmniVGGT-official/tar.gz/$OMNIVGGT_REVISION" -o /tmp/omnivggt.tgz \
+    && echo '13b6f6f2c1e26190b9636be6ffae17c89d8cbd25a1744ce9157c78ec8040428d  /tmp/omnivggt.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/omnivggt.tgz --strip-components=1 -C "$root" --wildcards '*/omnivggt' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnivggt-inference.patch \
+    && sed -i "s/torch\.amp\.autocast('cuda', enabled=False)/torch.amp.autocast('npu', enabled=False)/g" "$root/omnivggt/models/omnivggt.py" \
+    && rm /tmp/omnivggt.tgz /tmp/model-sources.env /tmp/omnivggt-inference.patch
