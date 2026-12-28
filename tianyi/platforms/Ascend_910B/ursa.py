@@ -1,8 +1,15 @@
+"""Run URSA with the A100 token sampling order."""
+
 import ctypes
+import json
+from pathlib import Path
 
 import numpy as np
 import torch
 
+from tianyi.models.ursa import load_ursa
+from tianyi.models.video_diffusion import read_requests, write_video
+from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import philox_words
 
 
@@ -77,3 +84,20 @@ class TokenSampler:
             for row, draw in zip(rows.split(2048), noise.split(2048), strict=True)
         ]
         return torch.cat(indices).view(prob.shape[:-1])
+
+
+def run(config_path, description):
+    requests = read_requests(description)
+    config = json.loads(config_path.read_text())
+    use_fp32()
+    pipe = load_ursa(config).to(torch.device("npu:0"))
+    with torch.inference_mode():
+        for row in requests:
+            frames = pipe(
+                prompt=config["prompt_prefix"] + row["prompt"],
+                generator=TokenSampler(row["seed"]),
+                **config["sampling"],
+            ).frames[0]
+            output = Path(row["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            write_video(frames, str(output), config["fps"])

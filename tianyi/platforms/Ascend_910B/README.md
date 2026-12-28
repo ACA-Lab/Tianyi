@@ -1178,6 +1178,7 @@
 ## Autoregressive video
 
 - [URSA-0.6B-FSQ320](ursa_06b_fsq320/)
+- [URSA-1.7B-FSQ320](ursa_17b_fsq320/)
 - [OmniDreams](omnidreams/)
 - [MemFlow](memflow/)
 - [RAVEN 1.3B](raven/)
