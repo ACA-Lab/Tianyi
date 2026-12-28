@@ -9,6 +9,7 @@
 ## Image embeddings
 
 - [DINOv3 ViT-L/16](dinov3_vitl16/)
+- [DINOv3 ViT-S/16+](dinov3_vits16plus/)
 
 ## Image captioning
 
