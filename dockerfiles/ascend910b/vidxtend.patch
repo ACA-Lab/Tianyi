@@ -1,0 +1,84 @@
+--- a/models/processor.py
++++ b/models/processor.py
+@@ -3,15 +3,19 @@
+
+ from typing import Callable, Optional, Union
+ from einops import repeat, rearrange
+-from diffusers.utils.import_utils import is_xformers_available
+
+ from vidxtend.models.attention_processor import Attention
+
+-if is_xformers_available():
+-    import xformers
+-    import xformers.ops
+-else:
+-    xformers = None
++
++def memory_efficient_attention(query, key, value, *, attn_bias, op, scale):
++    # VidXTend has already flattened batch and head into the first dimension.
++    if op is not None:
++        raise ValueError("SDPA cannot select an xFormers operator")
++    mask = None if attn_bias is None else attn_bias.unsqueeze(1)
++    return F.scaled_dot_product_attention(
++        query.unsqueeze(1), key.unsqueeze(1), value.unsqueeze(1),
++        attn_mask=mask, scale=scale,
++    ).squeeze(1)
+
+
+ def set_use_memory_efficient_attention_xformers(
+@@ -156,7 +160,7 @@
+             value_condition = value
+             key_condition = attn.head_to_batch_dim(key_condition).contiguous()
+             value_condition = attn.head_to_batch_dim(value_condition).contiguous()
+-            hidden_states_condition = xformers.ops.memory_efficient_attention(
++            hidden_states_condition = memory_efficient_attention(
+                 query_condition,
+                 key_condition,
+                 value_condition,
+@@ -205,7 +209,7 @@
+             key = attn.head_to_batch_dim(key).contiguous()
+             value = attn.head_to_batch_dim(value).contiguous()
+
+-            hidden_states = xformers.ops.memory_efficient_attention(
++            hidden_states = memory_efficient_attention(
+                 query,
+                 key,
+                 value,
+@@ -242,7 +246,7 @@
+
+             key_condition = attn.head_to_batch_dim(key_condition).contiguous()
+             value_condition = attn.head_to_batch_dim(value_condition).contiguous()
+-            hidden_states_condition = xformers.ops.memory_efficient_attention(
++            hidden_states_condition = memory_efficient_attention(
+                 query_condition,
+                 key_condition,
+                 value_condition,
+@@ -283,7 +287,7 @@
+             query_uncondition = attn.head_to_batch_dim(query_uncondition).contiguous()
+             key_uncondition = attn.head_to_batch_dim(key_uncondition).contiguous()
+             value_uncondition = attn.head_to_batch_dim(value_uncondition).contiguous()
+-            hidden_states_uncondition = xformers.ops.memory_efficient_attention(
++            hidden_states_uncondition = memory_efficient_attention(
+                 query_uncondition,
+                 key_uncondition,
+                 value_uncondition,
+@@ -316,7 +320,7 @@
+             key = attn.head_to_batch_dim(key).contiguous()
+             value = attn.head_to_batch_dim(value).contiguous()
+
+-            hidden_states = xformers.ops.memory_efficient_attention(
++            hidden_states = memory_efficient_attention(
+                 query,
+                 key,
+                 value,
+--- a/utils/image_utils.py
++++ b/utils/image_utils.py
+@@ -9,8 +9,6 @@
+ if TYPE_CHECKING:
+     from PIL.Image import Image
+
+-from pibble.resources.retriever import Retriever
+-from pibble.util.strings import get_uuid
+
+ __all__ = [
+     "fit_image",

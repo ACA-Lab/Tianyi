@@ -2882,3 +2882,13 @@ RUN set -eu; . /tmp/model-sources.env; root=/opt/tianyi/vggt; source="vggt-$VGGT
     && tar -xzf /tmp/vggt.tgz --strip-components=1 -C "$root" "$source/LICENSE.txt" \
         "$source/vggt/utils/geometry.py" "$source/vggt/utils/rotation.py" "$source/vggt/dependency/distortion.py" \
     && rm /tmp/vggt.tgz /tmp/model-sources.env
+
+ARG VIDXTEND_REVISION=76b7dc6622855536baa1d9b049f63aa1b44e53d9
+COPY ascend910b/vidxtend.patch /tmp/
+RUN root=/opt/tianyi/vidxtend && source="vidxtend-$VIDXTEND_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/painebenjamin/vidxtend/tar.gz/$VIDXTEND_REVISION" -o /tmp/vidxtend.tgz \
+    && echo '0d2369965d433ff167643c9a90da4b50c0136b8eb6f041f7b5461d29a7dcb046  /tmp/vidxtend.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/vidxtend.tgz --strip-components=1 -C "$root" "$source/LICENSE" "$source/src" \
+    && patch -l -p1 --fuzz=0 -d "$root/src/vidxtend" < /tmp/vidxtend.patch \
+    && ln -s /opt/wan/timm /opt/comfy/kornia /opt/comfy/kornia_rs /opt/pixart/ftfy /opt/pixart/wcwidth "$root/src/" \
+    && rm /tmp/vidxtend.tgz /tmp/vidxtend.patch
