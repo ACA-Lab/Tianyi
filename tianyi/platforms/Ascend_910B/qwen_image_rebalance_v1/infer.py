@@ -1,9 +1,8 @@
 import sys
 from unittest.mock import patch
 
-from tianyi.platforms.Ascend_910B.comfy_quantization import install
+from tianyi.platforms.Ascend_910B.comfy_quantization import install, install_writeback
 from tianyi.platforms.Ascend_910B.comfy_qwen import configure
-from tianyi.platforms.Ascend_910B.joyfox_qwen_meitu.fp8 import install_writeback
 
 if __name__ == "__main__":
     with patch.object(sys, "argv", [sys.argv[0]]):
