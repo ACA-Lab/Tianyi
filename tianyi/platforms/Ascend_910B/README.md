@@ -160,6 +160,7 @@
 - [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
 - [BigLoveKlein1 FP8](biglove_klein_1_fp8/)
 - [FALAI FLUX.2-dev Turbo Q8_0](falai_flux2_dev_turbo_q8_0/)
+- [FLUX.2-dev IQ4_NL](gguf_org_flux2_dev_iq4_nl/)
 - [Diffusion Fashion](diffusion_fashion/)
 - [Stable Diffusion Naruto](sd_naruto/)
 - [BK-SDM-Tiny](bk_sdm_tiny/)
