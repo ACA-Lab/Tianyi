@@ -10,20 +10,22 @@ from diffusers import TextToVideoZeroPipeline
 from tianyi.models.video_diffusion import read_requests, write_video
 
 
-def generate(config_path, description):
+def generate(
+    config_path, description, *, device="cuda:0", pipeline_class=TextToVideoZeroPipeline
+):
     requests = read_requests(description)
     config = json.loads(config_path.read_text())
-    pipe = TextToVideoZeroPipeline.from_pretrained(
+    pipe = pipeline_class.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
         torch_dtype=torch.float16,
         use_safetensors=False,
         safety_checker=None,
         feature_extractor=None,
-    ).to("cuda:0")
+    ).to(device)
     with torch.inference_mode():
         for row in requests:
-            generator = torch.Generator("cuda:0").manual_seed(row["seed"])
+            generator = torch.Generator(device).manual_seed(row["seed"])
             frames = pipe(
                 prompt=row["prompt"], generator=generator, **config["sampling"]
             ).images
