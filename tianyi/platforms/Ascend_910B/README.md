@@ -146,6 +146,7 @@
 - [AnimaYume v0.2](anima_yume/)
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
 - [PRXPixel T2I](prxpixel_t2i/)
+- [HiDream O1 Image FP8](hidream_o1_fp8/)
 
 ## Stable Diffusion 1.x and 2.x
 

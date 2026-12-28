@@ -3371,3 +3371,13 @@ RUN root=/opt/tianyi/seedvr2-comfy \
     && ln -s /opt/wan/cv2 "$root/deps/" \
     && ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$root/bin/ffmpeg" \
     && rm /tmp/seedvr2.tgz /tmp/seedvr2-comfy.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/hidream-o1-fp8 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/HiDream-O1-Image/tar.gz/$HIDREAM_O1_REV" -o /tmp/hidream.tgz \
+    && echo 'ddbdd9dcbd038f667eaf3ee7bbc6d691cfde472b3aeb86a72a082298adb1d3e0  /tmp/hidream.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hidream.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*.py' \
+    && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$root/models/pipeline.py" \
+    && rm /tmp/hidream.tgz /tmp/model-sources.env

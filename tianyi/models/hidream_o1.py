@@ -14,7 +14,15 @@ from tianyi.models.video_diffusion import read_requests
 
 
 @torch.inference_mode()
-def run(config_path, description, *, editing=False, resize_output=False):
+def run(
+    config_path,
+    description,
+    *,
+    editing=False,
+    resize_output=False,
+    device="cuda",
+    fp8_cast=None,
+):
     requests = read_requests(description, image_conditioned=editing)
     config = json.loads(config_path.read_text())
     if config["fp8_checkpoint"]:
@@ -22,9 +30,11 @@ def run(config_path, description, *, editing=False, resize_output=False):
     checkpoint = download_files(**config["checkpoint"])
     processor = AutoProcessor.from_pretrained(checkpoint, local_files_only=True)
     model = Qwen3VLForConditionalGeneration.from_pretrained(
-        checkpoint, torch_dtype=torch.bfloat16, device_map="cuda", local_files_only=True
+        checkpoint, torch_dtype=torch.bfloat16, device_map=device, local_files_only=True
     ).eval()
     if config["fp8_checkpoint"]:
+        if fp8_cast is not None:
+            fp8_cast(model)
         model.to(dtype=torch.bfloat16)
     tokenizer = getattr(processor, "tokenizer", processor)
     for name in ("boi_token", "bor_token", "eor_token", "bot_token", "tms_token"):
