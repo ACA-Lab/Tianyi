@@ -8,6 +8,7 @@ JUDGE_451 = {
     "instantir",
     "lbm_relighting",
     "kolors_inpainting",
+    "realvisxl_v4_inpainting",
     "varedit",
     "versatile_diffusion_dual_guided",
     "lcm_lora_ssd_1b",
@@ -126,6 +127,7 @@ JUDGE_PATHS = {
     for name in (
         "instantir",
         "kolors_inpainting",
+        "realvisxl_v4_inpainting",
         "lbm_relighting",
         "lcm_lora_ssd_1b",
         "stablesr_turbo",

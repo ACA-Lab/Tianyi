@@ -1098,6 +1098,7 @@
 - [Diffree](diffree/)
 - [InstantIR](instantir/)
 - [SDXL 1.0 Inpainting 0.1](sdxl_inpainting_0_1/)
+- [RealVisXL V4.0 inpainting](realvisxl_v4_inpainting/)
 - [SDXL InstructPix2Pix 768](sdxl_instructpix2pix_768/)
 
 ## FLUX.1 inpainting
