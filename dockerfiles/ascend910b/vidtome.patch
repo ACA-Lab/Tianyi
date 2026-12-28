@@ -1,0 +1,45 @@
+--- a/merge.py
++++ b/merge.py
+@@ -55,6 +55,5 @@
+         # Select the random target frame.
+         target_stride = min(target_stride, F)
+-        randf = torch.randint(0, target_stride, torch.Size(
+-            [1]), generator=generator, device=generator.device)
++        randf = generator.randint(target_stride)
+         dst_select = ((torch.div(idx_buffer, tnum, rounding_mode='floor')) %
+                       target_stride == randf).to(torch.bool)
+--- a/patch.py
++++ b/patch.py
+@@ -60,5 +60,5 @@
+             if hasattr(module, "global_tokens") and module.global_tokens is not None:
+                 # Merge local tokens with global tokens. Randomly determine merging destination.
+-                if torch.rand(1, generator=generator, device=generator.device) > args["global_rand"]:
++                if generator.rand() > args["global_rand"]:
+                     src_len = local_tokens.shape[1]
+                     tokens = torch.cat(
+--- a/utils.py
++++ b/utils.py
+@@ -7,5 +7,6 @@
+
+ import torch
+-from torchvision.io import read_video, write_video
++from tianyi.platforms.Ascend_910B.vidtome.video import MergeDraw, read_frames
++from tianyi.platforms.Ascend_910B.wan import write_video
+ import torchvision.transforms as T
+
+@@ -121,7 +122,5 @@
+
+     if ".mp4" in video_path:
+-        frames, _, _ = read_video(
+-            video_path, output_format="TCHW", pts_unit="sec")
+-        frames = frames / 255
++        frames = read_frames(video_path) / 255
+     elif ".gif" in video_path:
+         frames = Image.open(video_path)
+@@ -364,5 +363,5 @@
+         return torch.Generator(device="cpu").set_state(torch.get_rng_state())
+     elif device.type == "npu":
+-        return torch.Generator(device=device).set_state(torch.npu.get_rng_state())
++        return MergeDraw(device)
+     else:
+         if fallback is None:

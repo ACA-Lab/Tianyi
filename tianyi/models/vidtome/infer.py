@@ -22,7 +22,7 @@ def clip_checkpoint():
     )
 
 
-def load_model():
+def load_model(*, device="cuda"):
     repo = "stable-diffusion-v1-5/stable-diffusion-v1-5"
     revision = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
     weights = hf_hub_download(
@@ -45,14 +45,15 @@ def load_model():
             tokenizer=tokenizer,
             safety_checker=None,
             feature_extractor=None,
-        ).to("cuda")
+        ).to(device)
     return pipe, DDIMScheduler.from_config(pipe.scheduler.config), weights
 
 
 @torch.inference_mode()
-def edit(model, video, source_prompt, edit_prompt, seed, output):
+def edit(model, video, source_prompt, edit_prompt, seed, output, *, device="cuda"):
     pipe, scheduler, weights = model
     config = OmegaConf.load(Path(__file__).with_name("sampling.json"))
+    config.device = device
     config.input_path = str(video.resolve())
     config.model_key = weights
     config.inversion.prompt = source_prompt
@@ -76,7 +77,7 @@ def edit(model, video, source_prompt, edit_prompt, seed, output):
     return output / "edit"
 
 
-def main():
+def main(load=load_model, edit_video=edit):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--source-prompt", required=True)
@@ -84,8 +85,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    edit(
-        load_model(),
+    edit_video(
+        load(),
         args.video,
         args.source_prompt,
         args.edit_prompt,

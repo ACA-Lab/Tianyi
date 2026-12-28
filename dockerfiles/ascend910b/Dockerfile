@@ -3432,3 +3432,15 @@ RUN root=/opt/tianyi/live2diff \
     && rm /tmp/live2diff.tgz /tmp/live2diff-midas.tgz /tmp/live2diff-entry.patch /tmp/live2diff.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==0.6.7 diffusers==0.25.1 \
         accelerate==0.25.0 huggingface-hub==0.24.5 peft==0.10.0 tokenizers==0.19.1 transformers==4.40.2
+
+ARG VIDTOME_REVISION=b87f024a28fdd0ce40251f7ad4b71351d6ab8eeb
+COPY vidtome-outputs.patch ascend910b/vidtome.patch /tmp/
+RUN root=/opt/tianyi/vidtome/vidtome \
+    && mkdir -p "$root" \
+    && for file in README.md config_utils.py controlnet_utils.py generate.py invert.py merge.py patch.py pnp_utils.py utils.py; do \
+        curl -fsSL --retry 3 "https://huggingface.co/jadechoghari/VidToMe/resolve/$VIDTOME_REVISION/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vidtome-outputs.patch \
+    && sed -i 's/torch\.cuda\./torch.npu./g; s/"cuda"/"npu"/g' "$root"/*.py \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vidtome.patch \
+    && rm /tmp/vidtome-outputs.patch /tmp/vidtome.patch
