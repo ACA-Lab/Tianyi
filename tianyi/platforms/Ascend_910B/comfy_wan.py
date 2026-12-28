@@ -30,6 +30,12 @@ def cpu_solver(sample):
     return solve
 
 
+def scalar_expm1(value):
+    if value.numel() == 1 and value.dtype == torch.float32:
+        return torch.expm1(value.cpu()).to(value.device)
+    return torch.expm1(value)
+
+
 class UniPCTorch:
     """Evaluate the small scalar expm1 on CPU to avoid cancellation on NPU."""
 
@@ -99,6 +105,9 @@ def wan_workspace(config, sampler, *, npu_solver=False):
         from comfy.k_diffusion import sampling
 
         solver = patch.object(sampling, "default_noise_sampler", sampler_noise)
+    elif sampler == "dpmpp_sde":
+        # DPM++ SDE calls the tensor method for both scalar steps.
+        solver = patch.object(torch.Tensor, "expm1", scalar_expm1)
     elif sampler == "euler":
         solver = nullcontext()
     elif npu_solver:
@@ -112,6 +121,7 @@ def wan_workspace(config, sampler, *, npu_solver=False):
     ):
         work = Path(directory)
         prepare_workspace(work, config["models"])
+        folder_paths.set_input_directory(str(work / "input"))
         folder_paths.set_output_directory(str(work / "output"))
         for folder in (work / "models").iterdir():
             folder_paths.add_model_folder_path(
@@ -234,11 +244,11 @@ def save_video(webp, target, fps):
     encode_webp([webp], target, fps=fps)
 
 
-def image_to_video(name):
+def image_to_video(name, *, condition=start_image):
     generate(
         name,
         read_requests("Animate a reference image with Wan2.1.", image_conditioned=True),
-        start_image,
+        condition,
         save_video,
         prompt="5",
         negative="6",
