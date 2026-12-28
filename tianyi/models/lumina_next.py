@@ -8,7 +8,7 @@ import torch
 import yaml
 from huggingface_hub import snapshot_download
 from lumina_next_t2i import utils
-from lumina_next_t2i.utils.cli import find_free_port, inference, load_model
+from lumina_next_t2i.utils.cli import inference
 from torchvision.transforms.functional import to_pil_image
 
 
@@ -20,18 +20,26 @@ def download(config):
     )
 
 
-def load_pipeline(config, *, configure=None, sample=inference):
-    checkpoint = download(config["checkpoint"])
-    encoder = download(config["text_encoder"])
-    vae_path = download(config["vae"])
+def load_components(checkpoint, encoder, vae_path):
+    from lumina_next_t2i.utils.cli import find_free_port, load_model
+
     with torch.serialization.safe_globals([argparse.Namespace]):
-        vae, transformer, text_encoder, tokenizer, args = load_model(
+        return load_model(
             checkpoint,
             torch.bfloat16,
             find_free_port(),
             ckpt_lm=encoder,
             ckpt_vae=vae_path,
         )
+
+
+def load_pipeline(config, *, configure=None, sample=inference, loader=load_components):
+    checkpoint = download(config["checkpoint"])
+    encoder = download(config["text_encoder"])
+    vae_path = download(config["vae"])
+    vae, transformer, text_encoder, tokenizer, args = loader(
+        checkpoint, encoder, vae_path
+    )
     for component in (vae, transformer, text_encoder):
         component.eval()
     if configure is not None:

@@ -1,0 +1,320 @@
+--- a/models/model.py
++++ b/models/model.py
+@@ -13,10 +13,10 @@
+ import math
+ from typing import List, Optional, Tuple
+
+-import fairscale.nn.model_parallel.initialize as fs_init
+-from fairscale.nn.model_parallel.layers import ColumnParallelLinear, ParallelEmbedding, RowParallelLinear
+-from flash_attn import flash_attn_varlen_func
+-from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
++from tianyi.platforms.Ascend_910B.lumina_next_t2i.ops import (
++    FP32LayerNorm, attend, rotary,
++    linear as ColumnParallelLinear, linear as RowParallelLinear,
++)
+ import torch
+ import torch.distributed as dist
+ import torch.nn as nn
+@@ -156,7 +156,7 @@
+         """
+         super().__init__()
+         self.n_kv_heads = n_heads if n_kv_heads is None else n_kv_heads
+-        model_parallel_size = fs_init.get_model_parallel_world_size()
++        model_parallel_size = 1
+         self.n_local_heads = n_heads // model_parallel_size
+         self.n_local_kv_heads = self.n_kv_heads // model_parallel_size
+         self.n_rep = self.n_local_heads // self.n_local_kv_heads
+@@ -209,10 +209,10 @@
+         )
+
+         if qk_norm:
+-            self.q_norm = nn.LayerNorm(self.n_local_heads * self.head_dim)
+-            self.k_norm = nn.LayerNorm(self.n_local_kv_heads * self.head_dim)
++            self.q_norm = FP32LayerNorm(self.n_local_heads * self.head_dim)
++            self.k_norm = FP32LayerNorm(self.n_local_kv_heads * self.head_dim)
+             if y_dim > 0:
+-                self.ky_norm = nn.LayerNorm(self.n_local_kv_heads * self.head_dim)
++                self.ky_norm = FP32LayerNorm(self.n_local_kv_heads * self.head_dim)
+             else:
+                 self.ky_norm = nn.Identity()
+         else:
+@@ -275,64 +275,7 @@
+             Tuple[torch.Tensor, torch.Tensor]: Tuple of modified query tensor
+                 and key tensor with rotary embeddings.
+         """
+-        with torch.cuda.amp.autocast(enabled=False):
+-            x = torch.view_as_complex(x_in.float().reshape(*x_in.shape[:-1], -1, 2))
+-            freqs_cis = freqs_cis.unsqueeze(2)
+-            x_out = torch.view_as_real(x * freqs_cis).flatten(3)
+-            return x_out.type_as(x_in)
+-
+-    # copied from huggingface modeling_llama.py
+-    def _upad_input(self, query_layer, key_layer, value_layer, attention_mask, query_length):
+-        def _get_unpad_data(attention_mask):
+-            seqlens_in_batch = attention_mask.sum(dim=-1, dtype=torch.int32)
+-            indices = torch.nonzero(attention_mask.flatten(), as_tuple=False).flatten()
+-            max_seqlen_in_batch = seqlens_in_batch.max().item()
+-            cu_seqlens = F.pad(torch.cumsum(seqlens_in_batch, dim=0, dtype=torch.int32), (1, 0))
+-            return (
+-                indices,
+-                cu_seqlens,
+-                max_seqlen_in_batch,
+-            )
+-
+-        indices_k, cu_seqlens_k, max_seqlen_in_batch_k = _get_unpad_data(attention_mask)
+-        batch_size, kv_seq_len, num_key_value_heads, head_dim = key_layer.shape
+-
+-        key_layer = index_first_axis(
+-            key_layer.reshape(batch_size * kv_seq_len, num_key_value_heads, head_dim),
+-            indices_k,
+-        )
+-        value_layer = index_first_axis(
+-            value_layer.reshape(batch_size * kv_seq_len, num_key_value_heads, head_dim),
+-            indices_k,
+-        )
+-        if query_length == kv_seq_len:
+-            query_layer = index_first_axis(
+-                query_layer.reshape(batch_size * kv_seq_len, self.n_local_heads, head_dim),
+-                indices_k,
+-            )
+-            cu_seqlens_q = cu_seqlens_k
+-            max_seqlen_in_batch_q = max_seqlen_in_batch_k
+-            indices_q = indices_k
+-        elif query_length == 1:
+-            max_seqlen_in_batch_q = 1
+-            cu_seqlens_q = torch.arange(
+-                batch_size + 1, dtype=torch.int32, device=query_layer.device
+-            )  # There is a memcpy here, that is very bad.
+-            indices_q = cu_seqlens_q[:-1]
+-            query_layer = query_layer.squeeze(1)
+-        else:
+-            # The -q_len: slice assumes left padding.
+-            attention_mask = attention_mask[:, -query_length:]
+-            query_layer, indices_q, cu_seqlens_q, max_seqlen_in_batch_q = unpad_input(query_layer, attention_mask)
+-
+-        return (
+-            query_layer,
+-            key_layer,
+-            value_layer,
+-            indices_q,
+-            (cu_seqlens_q, cu_seqlens_k),
+-            (max_seqlen_in_batch_q, max_seqlen_in_batch_k),
+-        )
++        return rotary(x_in, freqs_cis)
+
+     def forward(
+         self,
+@@ -375,47 +318,7 @@
+         else:
+             softmax_scale = math.sqrt(1 / self.head_dim)
+
+-        if dtype in [torch.float16, torch.bfloat16]:
+-            # begin var_len flash attn
+-            (
+-                query_states,
+-                key_states,
+-                value_states,
+-                indices_q,
+-                cu_seq_lens,
+-                max_seq_lens,
+-            ) = self._upad_input(xq, xk, xv, x_mask, seqlen)
+-
+-            cu_seqlens_q, cu_seqlens_k = cu_seq_lens
+-            max_seqlen_in_batch_q, max_seqlen_in_batch_k = max_seq_lens
+-
+-            attn_output_unpad = flash_attn_varlen_func(
+-                query_states,
+-                key_states,
+-                value_states,
+-                cu_seqlens_q=cu_seqlens_q,
+-                cu_seqlens_k=cu_seqlens_k,
+-                max_seqlen_q=max_seqlen_in_batch_q,
+-                max_seqlen_k=max_seqlen_in_batch_k,
+-                dropout_p=0.0,
+-                causal=False,
+-                softmax_scale=softmax_scale,
+-            )
+-            output = pad_input(attn_output_unpad, indices_q, bsz, seqlen)
+-            # end var_len_flash_attn
+-
+-        else:
+-            output = (
+-                F.scaled_dot_product_attention(
+-                    xq.permute(0, 2, 1, 3),
+-                    xk.permute(0, 2, 1, 3),
+-                    xv.permute(0, 2, 1, 3),
+-                    attn_mask=x_mask.bool().view(bsz, 1, 1, seqlen).expand(-1, self.n_local_heads, seqlen, -1),
+-                    scale=softmax_scale,
+-                )
+-                .permute(0, 2, 1, 3)
+-                .to(dtype)
+-            )
++        output = attend(xq, xk, xv, softmax_scale)
+
+         if hasattr(self, "wk_y"):
+             yk = self.ky_norm(self.wk_y(y)).view(bsz, -1, self.n_local_kv_heads, self.head_dim)
+@@ -426,9 +329,9 @@
+                 yv = yv.unsqueeze(3).repeat(1, 1, 1, n_rep, 1).flatten(2, 3)
+             output_y = F.scaled_dot_product_attention(
+                 xq.permute(0, 2, 1, 3),
+-                yk.permute(0, 2, 1, 3),
++                yk.to(dtype).permute(0, 2, 1, 3),
+                 yv.permute(0, 2, 1, 3),
+-                y_mask.view(bsz, 1, 1, -1).expand(bsz, self.n_local_heads, seqlen, -1),
++                y_mask.view(bsz, 1, 1, -1),
+             ).permute(0, 2, 1, 3)
+             output_y = output_y * self.gate.tanh().view(1, 1, -1, 1)
+             output = output + output_y
+@@ -631,7 +534,7 @@
+
+     def __init__(self, hidden_size, patch_size, out_channels):
+         super().__init__()
+-        self.norm_final = nn.LayerNorm(
++        self.norm_final = FP32LayerNorm(
+             hidden_size,
+             elementwise_affine=False,
+             eps=1e-6,
+@@ -700,7 +603,7 @@
+
+         self.t_embedder = ParallelTimestepEmbedder(min(dim, 1024))
+         self.cap_embedder = nn.Sequential(
+-            nn.LayerNorm(cap_feat_dim),
++            FP32LayerNorm(cap_feat_dim),
+             ColumnParallelLinear(
+                 cap_feat_dim,
+                 min(dim, 1024),
+@@ -731,7 +634,7 @@
+         assert (dim // n_heads) % 4 == 0, "2d rope needs head dim to be divisible by 4"
+         self.freqs_cis = NextDiT.precompute_freqs_cis(
+             dim // n_heads,
+-            384,
++            64,
+             scale_factor=scale_factor,
+         )
+         self.dim = dim
+@@ -880,14 +783,8 @@
+         for classifier-free guidance.
+         """
+         # # https://github.com/openai/glide-text2im/blob/main/notebooks/text2im.ipynb
+-        self.freqs_cis = NextDiT.precompute_freqs_cis(
+-            self.dim // self.n_heads,
+-            384,
+-            scale_factor=scale_factor,
+-            scale_watershed=scale_watershed,
+-            timestep=t[0].item(),
+-        )
+-
++        if scale_factor != 1.0 or scale_watershed != 1.0:
++            raise ValueError("Lumina-Next on 910B uses the original 1024-pixel grid.")
+         if proportional_attn:
+             assert base_seqlen is not None
+             for layer in self.layers:
+@@ -949,7 +846,7 @@
+             ntk_factor = scale_factor
+
+         theta = theta * ntk_factor
+-        freqs = 1.0 / (theta ** (torch.arange(0, dim, 4)[: (dim // 4)].float().cuda() / dim)) / linear_factor
++        freqs = 1.0 / (theta ** (torch.arange(0, dim, 4)[: (dim // 4)].float() / dim)) / linear_factor
+
+         timestep = torch.arange(end, device=freqs.device, dtype=torch.float)  # type: ignore
+
+@@ -960,26 +857,10 @@
+         freqs_cis_w = freqs_cis.view(1, end, dim // 4, 1).repeat(end, 1, 1, 1)
+         freqs_cis = torch.cat([freqs_cis_h, freqs_cis_w], dim=-1).flatten(2)
+
+-        return freqs_cis
++        return torch.view_as_real(freqs_cis)
+
+     def parameter_count(self) -> int:
+-        tensor_parallel_module_list = (
+-            ColumnParallelLinear,
+-            RowParallelLinear,
+-            ParallelEmbedding,
+-        )
+-        total_params = 0
+-
+-        def _recursive_count_params(module):
+-            nonlocal total_params
+-            is_tp_module = isinstance(module, tensor_parallel_module_list)
+-            for param in module.parameters(recurse=False):
+-                total_params += param.numel() * (fs_init.get_model_parallel_world_size() if is_tp_module else 1)
+-            for submodule in module.children():
+-                _recursive_count_params(submodule)
+-
+-        _recursive_count_params(self)
+-        return total_params
++        return sum(param.numel() for param in self.parameters())
+
+     def get_fsdp_wrap_module_list(self) -> List[nn.Module]:
+         return list(self.layers)
+--- a/utils/cli.py
++++ b/utils/cli.py
+@@ -7,7 +7,6 @@
+ import traceback
+ import warnings
+
+-import fairscale.nn.model_parallel.initialize as fs_init
+ import numpy as np
+ from safetensors.torch import load_file
+ import torch
+@@ -20,7 +19,7 @@
+
+
+ def rank0_print(*text):
+-    if dist.get_rank() == 0:
++    if not dist.is_initialized() or dist.get_rank() == 0:
+         print(*text)
+
+
+@@ -66,8 +65,8 @@
+         prompt_masks = text_inputs.attention_mask
+
+         prompt_embeds = text_encoder(
+-            input_ids=text_input_ids.cuda(),
+-            attention_mask=prompt_masks.cuda(),
++            input_ids=text_input_ids.to(text_encoder.device),
++            attention_mask=prompt_masks.to(text_encoder.device),
+             output_hidden_states=True,
+         ).hidden_states[-2]
+
+@@ -99,6 +98,7 @@
+
+     dist.init_process_group("nccl")
+
++    import fairscale.nn.model_parallel.initialize as fs_init
+     fs_init.initialize_model_parallel(num_gpus)
+     torch.cuda.set_device(rank)
+
+@@ -192,7 +192,7 @@
+     image_size = model_config["image_size"]
+     vae_type = model_config["vae"]
+
+-    with torch.autocast("cuda", dtype):
++    with torch.autocast(text_encoder.device.type, dtype):
+         while True:
+             try:
+                 # begin sampler
+@@ -219,7 +219,12 @@
+                     torch.random.manual_seed(int(seed))
+
+                 # initialize latent space
+-                z = torch.randn([1, 4, latent_h, latent_w], device="cuda").to(dtype)
++                z = kwargs["noise"](
++                    (1, 4, latent_h, latent_w),
++                    generator=torch.Generator().manual_seed(int(seed)),
++                    device=text_encoder.device,
++                    dtype=dtype,
++                )
+                 z = z.repeat(2, 1, 1, 1)
+
+                 with torch.no_grad():
+@@ -264,8 +269,7 @@
+
+                 return samples[0]
+             except Exception:
+-                print(traceback.format_exc())
+-                return None
++                raise
+
+
+ def main(

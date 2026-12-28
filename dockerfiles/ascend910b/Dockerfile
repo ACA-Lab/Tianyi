@@ -2743,3 +2743,16 @@ RUN . /tmp/deci-v1.env && root=/opt/tianyi/deci-v1 \
 RUN ln -s /opt/tianyi/imm/_imm_normal.so /usr/local/lib/python3.10/site-packages/
 
 COPY --from=trellis_cann /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
+
+COPY lumina-next.env ascend910b/lumina-next.patch /tmp/
+RUN . /tmp/lumina-next.env && root=/opt/tianyi/lumina-next \
+    && source="Lumina-T2X-$LUMINA_NEXT_REVISION" && package="$source/lumina_next_t2i" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alpha-VLLM/Lumina-T2X/tar.gz/$LUMINA_NEXT_REVISION" -o /tmp/lumina.tgz \
+    && echo '9866c5d692c2ef0cff99ab7682373480b978b3a527b2ce5901049de983722508  /tmp/lumina.tgz' | sha256sum -c - \
+    && tar xzf /tmp/lumina.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+        "$package/models" "$package/transport" "$package/configs/infer/settings.yaml" "$package/utils/cli.py" \
+    && touch "$root/lumina_next_t2i/utils/__init__.py" \
+    && patch --fuzz=0 -d "$root/lumina_next_t2i" -p1 < /tmp/lumina-next.patch \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/tianyi/lightningdit/torchdiffeq "$root/" \
+    && rm /tmp/lumina.tgz
