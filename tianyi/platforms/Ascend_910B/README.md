@@ -1010,6 +1010,7 @@
 - [BindWeave 14B](bindweave/)
 
 - [CineScale 1.3B](cinescale_1_3b/)
+- [Allegro T2V 40×720p](allegro_t2v_40x720p/)
 - [ContentV-8B](contentv_8b/)
 - [Game Editing](game_editing/)
 - [Hunyuan-GameCraft 1.0](hunyuan_gamecraft/)

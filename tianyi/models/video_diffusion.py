@@ -92,6 +92,7 @@ def run_cli(
     prepare_condition=None,
     request_inputs=None,
     device=None,
+    placement_override=None,
     generator_device=None,
 ):
     requests = read_requests(
@@ -108,13 +109,13 @@ def run_cli(
             str(lora.parent), weight_name=lora.name, adapter_name=config["adapter_name"]
         )
         pipe.set_adapters([config["adapter_name"]], [config["adapter_scale"]])
-    placement = config.get("placement", "model")
+    placement = placement_override or config.get("placement", "model")
     offload = {} if device is None else {"device": device}
     if placement in ("model", "model_then_sequential"):
         pipe.enable_model_cpu_offload(**offload)
     if placement in ("sequential", "model_then_sequential"):
         pipe.enable_sequential_cpu_offload(**offload)
-    if placement == "cuda":
+    if placement in ("cuda", "resident"):
         pipe.to(device or "cuda:0")
     generator_device = generator_device or config["generator_device"]
     with torch.inference_mode():
