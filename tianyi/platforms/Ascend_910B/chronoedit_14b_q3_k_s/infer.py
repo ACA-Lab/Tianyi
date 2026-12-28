@@ -8,20 +8,13 @@ import imageio_ffmpeg
 import numpy as np
 import torch
 from PIL import Image
-from torch.linalg import solve
 
 from tianyi.models.chronoedit_14b_q3_k_s.infer import encode_clip
 from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B import comfy_quantization
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
 from tianyi.platforms.Ascend_910B.comfy_wan import lookup, start_image, wan_workspace
-
-
-def solve_unipc(matrix, rhs, **kwargs):
-    # UniPC solves systems of at most three equations on each correction step.
-    if matrix.device.type == "npu":
-        return solve(matrix.cpu(), rhs.cpu(), **kwargs).to(matrix.device)
-    return solve(matrix, rhs, **kwargs)
+from tianyi.platforms.Ascend_910B.unipc import solve_unipc
 
 
 def load_transformer(inputs):
