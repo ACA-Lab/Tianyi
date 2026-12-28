@@ -1,0 +1,181 @@
+--- a/configs/inference-v01.yaml
++++ b/configs/inference-v01.yaml
+@@ -43 +43 @@
+-        spatial_transformer_attn_type: softmax-xformers
++        spatial_transformer_attn_type: softmax
+@@ -91 +91 @@
+-                  attn_type: vanilla-xformers
++                  attn_type: vanilla
+@@ -119 +119 @@
+-          attn_type: vanilla-xformers
++          attn_type: vanilla
+--- a/configs/inference-v02.yaml
++++ b/configs/inference-v02.yaml
+@@ -43 +43 @@
+-        spatial_transformer_attn_type: softmax-xformers
++        spatial_transformer_attn_type: softmax
+@@ -93 +93 @@
+-                  attn_type: vanilla-xformers
++                  attn_type: vanilla
+@@ -121 +121 @@
+-          attn_type: vanilla-xformers
++          attn_type: vanilla
+--- a/sgm/models/diffusion.py
++++ b/sgm/models/diffusion.py
+@@ -124 +124 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+@@ -142 +142 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+--- a/sgm/modules/attention.py
++++ b/sgm/modules/attention.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B import vtdm as ascend
+@@ -188 +189 @@
+-            x = torch.nn.functional.scaled_dot_product_attention(q, k, v)
++            x = ascend.attention(q, k, v)
+@@ -334 +335 @@
+-            out = F.scaled_dot_product_attention(
++            out = ascend.attention(
+--- a/sgm/modules/diffusionmodules/model.py
++++ b/sgm/modules/diffusionmodules/model.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B import vtdm as ascend
+@@ -190 +191 @@
+-        h_ = torch.nn.functional.scaled_dot_product_attention(
++        h_ = ascend.attention(
+--- a/sgm/modules/diffusionmodules/sampling.py
++++ b/sgm/modules/diffusionmodules/sampling.py
+@@ -28 +28 @@
+-        device: str = "cuda",
++        device: str = "npu",
+--- a/sgm/modules/distributions/distributions.py
++++ b/sgm/modules/distributions/distributions.py
+@@ -38 +38 @@
+-        x = self.mean + self.std * torch.randn(self.mean.shape).to(
++        x = self.mean + self.std * torch.randn(self.mean.shape, generator=torch.default_generator).to(
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -228 +228 @@
+-    def get_unconditional_conditioning(self, bs, device="cuda"):
++    def get_unconditional_conditioning(self, bs, device="npu"):
+@@ -253 +253 @@
+-        self, version="google/t5-v1_1-xxl", device="cuda", max_length=77, freeze=True
++        self, version="google/t5-v1_1-xxl", device="npu", max_length=77, freeze=True
+@@ -280 +280 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -295 +295 @@
+-        self, version="google/byt5-base", device="cuda", max_length=77, freeze=True
++        self, version="google/byt5-base", device="npu", max_length=77, freeze=True
+@@ -322 +322 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -339 +339 @@
+-        device="cuda",
++        device="npu",
+@@ -407 +407 @@
+-        device="cuda",
++        device="npu",
+@@ -509 +509 @@
+-        device="cuda",
++        device="npu",
+@@ -579 +579 @@
+-        device="cuda",
++        device="npu",
+@@ -736 +736 @@
+-        device="cuda",
++        device="npu",
+@@ -1002 +1002 @@
+-        with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++        with torch.autocast("npu", enabled=not self.disable_encoder_autocast):
+--- a/sgm/util.py
++++ b/sgm/util.py
+@@ -54 +54 @@
+-        with torch.cuda.amp.autocast(
++        with torch.autocast("npu",
+@@ -56 +56 @@
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.float16,
+--- a/vtdm/encoders.py
++++ b/vtdm/encoders.py
+@@ -13 +13 @@
+-from tools.softmax_splatting.softsplat import softsplat
++
+@@ -20 +20 @@
+-        self.model = MiDaSInference(model_type="dpt_hybrid", model_path=str(Path(weights_dir) / "dpt_hybrid_384.pt")).cuda()
++        self.model = MiDaSInference(model_type="dpt_hybrid", model_path=str(Path(weights_dir) / "dpt_hybrid_384.pt"))
+@@ -61 +61 @@
+-        aesthetic_model, _ = clip.load(str(Path(weights_dir) / "ViT-L-14.pt"))
++        aesthetic_model, _ = clip.load(str(Path(weights_dir) / "ViT-L-14.pt"), device="cpu")
+@@ -65 +65 @@
+-        self.aesthetic_mlp.load_state_dict(torch.load(Path(weights_dir) / "metric_models/sac+logos+ava1-l14-linearMSE.pth"))
++        self.aesthetic_mlp.load_state_dict(torch.load(Path(weights_dir) / "metric_models/sac+logos+ava1-l14-linearMSE.pth", map_location="cpu"))
+@@ -91 +91 @@
+-        aesthetic = self.aesthetic_mlp(torch.from_numpy(im_emb_arr).to('cuda').type(torch.cuda.FloatTensor))
++        aesthetic = self.aesthetic_mlp(torch.from_numpy(im_emb_arr).to('npu').float())
+--- a/vtdm/util.py
++++ b/vtdm/util.py
+@@ -0,0 +1 @@
++from tianyi.platforms.Ascend_910B import vtdm as ascend
+@@ -49 +50 @@
+-            torchvision.io.write_video(output_video_path, video_tensor, fps=fps, options={"crf": "17"})
++            ascend.write_video(output_video_path, video_tensor, fps=fps, options={"crf": "17"})
+--- a/vtdm/vtdm_gen_stage2_degradeImage.py
++++ b/vtdm/vtdm_gen_stage2_degradeImage.py
+@@ -23 +23 @@
+-from .degraded_images import DegradedImages
++
+@@ -32 +32 @@
+-        self.warp_model = DegradedImages(freeze=True)
++        self.warp_model = None
+@@ -53,0 +54,2 @@
++        if missing or any(not key.startswith("warp_model.") for key in unexpected):
++            raise RuntimeError(f"Missing weights {missing}, unexpected weights {unexpected}")
+@@ -69 +71 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='npu', dtype=torch.float16):
+@@ -77,3 +79,3 @@
+-            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().cuda().half()
+-        else:
+-            cond_aug = torch.full((N, ), 0.02).cuda().half()
++            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().to('npu:0').half()
++        else:
++            cond_aug = torch.full((N, ), 0.02).to('npu:0').half()
+@@ -81 +83 @@
+-        batch['cond_frames'] = (video_warp + rearrange(repeat(cond_aug, "b -> (b t)", t=self.num_samples), 'b -> b 1 1 1') * torch.randn_like(video_warp)).half()
++        batch['cond_frames'] = (video_warp + rearrange(repeat(cond_aug, "b -> (b t)", t=self.num_samples), 'b -> b 1 1 1') * self.condition_noise(video_warp)).half()
+@@ -85 +87 @@
+-            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).cuda().half()
++            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).to('npu:0').half()
+@@ -96 +98 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='npu', dtype=torch.float16):
+@@ -172 +174 @@
+-                with torch.autocast(device_type='cuda', dtype=torch.float16):
++                with torch.autocast(device_type='npu', dtype=torch.float16):
+--- a/vtdm/vtdm_gen_v01.py
++++ b/vtdm/vtdm_gen_v01.py
+@@ -49,0 +50,2 @@
++        if missing or any(not key.startswith("warp_model.") for key in unexpected):
++            raise RuntimeError(f"Missing weights {missing}, unexpected weights {unexpected}")
+@@ -67,3 +69,3 @@
+-            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().cuda().half()
+-        else:
+-            cond_aug = torch.full((N, ), 0.02).cuda().half()
++            cond_aug = ((-3.0) + (0.5) * torch.randn((N,))).exp().to('npu:0').half()
++        else:
++            cond_aug = torch.full((N, ), 0.02).to('npu:0').half()
+@@ -71 +73 @@
+-        batch['cond_frames'] = (image + rearrange(cond_aug, 'b -> b 1 1 1') * torch.randn_like(image)).half()
++        batch['cond_frames'] = (image + rearrange(cond_aug, 'b -> b 1 1 1') * self.condition_noise(image)).half()
+@@ -75 +77 @@
+-            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).cuda().half()
++            batch['image_only_indicator'] = torch.zeros((N, self.num_samples)).to('npu:0').half()
+@@ -86 +88 @@
+-        with torch.autocast(device_type='cuda', dtype=torch.float16):
++        with torch.autocast(device_type='npu', dtype=torch.float16):
+@@ -160 +162 @@
+-                with torch.autocast(device_type='cuda', dtype=torch.float16):
++                with torch.autocast(device_type='npu', dtype=torch.float16):

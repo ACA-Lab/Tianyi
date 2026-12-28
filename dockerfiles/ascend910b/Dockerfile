@@ -3159,3 +3159,19 @@ RUN . /tmp/model-sources.env \
         /opt/tianyi/diffree/torchmetrics* /opt/comfy/kornia* /opt/pixart/ftfy /opt/pixart/wcwidth \
         /opt/audio/pooch /opt/audio/platformdirs /opt/wan/cv2 "$root/" \
     && rm /tmp/zero123.tgz /tmp/zero123-clip.tgz /tmp/taming.tgz /tmp/model-sources.env /tmp/zero123-inference.patch /tmp/zero123.patch
+
+ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
+COPY hi3d-inference.patch ascend910b/hi3d.patch /tmp/
+RUN root=/opt/tianyi/hi3d && mkdir -p "$root" \
+    && source="Hi3D-Official-$HI3D_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yanghb22-fdu/Hi3D-Official/tar.gz/$HI3D_REVISION" -o /tmp/hi3d.tgz \
+    && tar -xzf /tmp/hi3d.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/annotator" "$source/configs" \
+        "$source/dataset" "$source/sgm" "$source/tools" "$source/vtdm" \
+    && sed -i 's/\r$//' "$root/vtdm/encoders.py" "$root/vtdm/util.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hi3d.patch \
+    && ln -s /opt/tianyi/zero123/clip /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        onnxruntime==1.20.1 opencv-python-headless==4.11.0.86 pillow==12.3.0 rembg==2.0.65 pymatting==1.1.14 \
+        open-clip-torch==2.24.0 timm==0.6.12 webdataset==0.2.111 braceexpand==0.1.7 \
+    && rm /tmp/hi3d.tgz /tmp/hi3d-inference.patch /tmp/hi3d.patch

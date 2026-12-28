@@ -59,7 +59,7 @@ def checkpoint_files():
     return destination / "ckpts", stages
 
 
-def load_stage(config_name, weights, assets):
+def load_stage(config_name, weights, assets, device):
     config = OmegaConf.load(SOURCE / "configs" / config_name)
     for encoder in config.model.params.conditioner_config.params.emb_models:
         target = encoder.target
@@ -72,7 +72,7 @@ def load_stage(config_name, weights, assets):
             encoder.params.weights_dir = str(assets)
     model = instantiate_from_config(config.model).cpu()
     model.init_from_ckpt(weights)
-    return model.cuda().half()
+    return model.to(device).half()
 
 
 def save_white_image(image_path, output, session):
@@ -99,14 +99,14 @@ def read_video(path):
     return frames
 
 
-def video_tensor(frames):
+def video_tensor(frames, device):
     images = [to_tensor(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)) for frame in frames]
-    return torch.stack([(image - 0.5) * 2.0 for image in images], dim=1).cuda()
+    return torch.stack([(image - 0.5) * 2.0 for image in images], dim=1).to(device)
 
 
 def denoiser_args(model, frames, **condition):
     batch = model.add_custom_cond({"video": frames[None], **condition}, infer=True)
-    with torch.autocast("cuda", dtype=torch.float16):
+    with torch.autocast(model.device.type, dtype=torch.float16):
         conditional, unconditional = model.conditioner.get_unconditional_conditioning(
             batch,
             force_uc_zero_embeddings=["cond_frames", "cond_frames_without_noise"],
@@ -134,14 +134,14 @@ def decode_video(model, latents):
 
 
 @torch.no_grad()
-def coarse_video(model, white_path, elevation, output):
+def coarse_video(model, white_path, elevation, output, randn):
     image = cv2.imread(str(white_path))
     height, width = image.shape[:2]
     size = 512
     scale = max(size / height, size / width)
     resized = cv2.resize(image, (math.ceil(width * scale), math.ceil(height * scale)))
     cropped = center_crop(resized, [size, size])
-    frames = video_tensor([cropped] * FRAME_COUNT)
+    frames = video_tensor([cropped] * FRAME_COUNT, model.device)
     model.num_samples = FRAME_COUNT
     model.image_size = [size, size]
     denoise, cond, uncond = denoiser_args(
@@ -151,25 +151,27 @@ def coarse_video(model, white_path, elevation, output):
         fps_id=torch.tensor([7], device=model.device),
         motion_bucket_id=torch.tensor([127], device=model.device),
     )
-    with torch.autocast("cuda", dtype=torch.float16):
-        noise = torch.randn((FRAME_COUNT, 4, size // 8, size // 8), device=model.device)
+    with torch.autocast(model.device.type, dtype=torch.float16):
+        noise = randn((FRAME_COUNT, 4, size // 8, size // 8), device=model.device)
         samples = model.sampler(denoise, noise, cond=cond, uc=uncond)
     export_to_video(decode_video(model, samples), str(output), use_cv2=False, fps=FPS)
 
 
 @torch.no_grad()
-def refine_video(model, white_path, first_video, elevation, output):
+def refine_video(model, white_path, first_video, elevation, output, randn):
     size = 1024
     model.num_samples = FRAME_COUNT
     model.image_size = [size, size]
     inputs = read_video(first_video)
     inputs[0] = cv2.imread(str(white_path))
-    frames = video_tensor([cv2.resize(frame, (size, size)) for frame in inputs])
+    frames = video_tensor(
+        [cv2.resize(frame, (size, size)) for frame in inputs], model.device
+    )
 
     sampler = model.sampler
     sigmas = sampler.discretization(sampler.num_steps, device=sampler.device)
     scale_input = frames.new_ones([FRAME_COUNT])
-    noise = torch.randn((FRAME_COUNT, 4, size // 8, size // 8), device=model.device)
+    noise = randn((FRAME_COUNT, 4, size // 8, size // 8), device=model.device)
     latents = noise.clone()
     references = [
         model.encode_first_stage(frame[None].half()) for frame in frames.unbind(dim=1)
@@ -186,48 +188,55 @@ def refine_video(model, white_path, first_video, elevation, output):
             row = slice(frame_index, frame_index + 1)
             target = noise[row] * append_dims(sigmas[index], reference.ndim) + reference
             latents[row] = latents[row] * (1 - alpha) + target * alpha
-        with torch.autocast("cuda", dtype=torch.float16):
+        with torch.autocast(model.device.type, dtype=torch.float16):
             latents = sampler.step_call(
                 denoise, latents, index, scale_input, sigmas, len(sigmas), cond, uncond
             )
     export_to_video(decode_video(model, latents), str(output), use_cv2=False, fps=FPS)
 
 
-def generate(requests):
+def generate(requests, *, device="cuda", noise_factory=None):
     assets, (first_weights, second_weights) = checkpoint_files()
     seed_everything(0)
-    model = load_stage("inference-v01.yaml", first_weights, assets)
+    model = load_stage("inference-v01.yaml", first_weights, assets, device)
     for image, directory, elevation, seed in requests:
         directory.mkdir(parents=True, exist_ok=True)
         seed_everything(seed)
+        randn = noise_factory(model, seed) if noise_factory else torch.randn
         session = rembg.new_session("u2net", providers=["CPUExecutionProvider"])
         white = directory / "white.png"
         save_white_image(image, white, session)
-        coarse_video(model, white, elevation, directory / "first.mp4")
+        coarse_video(model, white, elevation, directory / "first.mp4", randn)
     del model
-    torch.cuda.empty_cache()
+    torch.get_device_module(device).empty_cache()
 
     seed_everything(0)
-    model = load_stage("inference-v02.yaml", second_weights, assets)
+    model = load_stage("inference-v02.yaml", second_weights, assets, device)
     for _, directory, elevation, seed in requests:
         seed_everything(seed)
+        randn = noise_factory(model, seed) if noise_factory else torch.randn
         refine_video(
             model,
             directory / "white.png",
             directory / "first.mp4",
             elevation,
             directory / "second.mp4",
+            randn,
         )
 
 
-def main():
+def main(*, device="cuda", noise_factory=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--elevation", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    generate([(args.image, args.output_dir, args.elevation, args.seed)])
+    generate(
+        [(args.image, args.output_dir, args.elevation, args.seed)],
+        device=device,
+        noise_factory=noise_factory,
+    )
 
 
 if __name__ == "__main__":
