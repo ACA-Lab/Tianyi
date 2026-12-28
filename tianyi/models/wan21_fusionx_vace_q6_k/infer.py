@@ -9,7 +9,7 @@ from PIL import Image, ImageSequence
 from tianyi.models.comfy_video import run_image_to_video
 
 
-def encode_frames(files, output):
+def encode_frames(files, output, *, ffmpeg="ffmpeg"):
     with TemporaryDirectory() as directory:
         folder = Path(directory)
         with Image.open(files[0]) as animation:
@@ -17,7 +17,7 @@ def encode_frames(files, output):
                 frame.convert("RGB").save(folder / f"{index:04d}.png")
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-y",

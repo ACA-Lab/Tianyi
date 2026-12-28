@@ -983,6 +983,7 @@
 - [Wan2.1 T2V 14B Q3_K_M](wan21_t2v_14b_q3_k_m/)
 - [Wan2.1 T2V FusionX Q6_K](wan21_t2v_fusionx_q6_k/)
 - [Wan2.1 VACE 14B Q6_K](wan21_vace_q6_k/)
+- [Wan2.1 FusionX VACE Q6_K](wan21_fusionx_vace_q6_k/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
