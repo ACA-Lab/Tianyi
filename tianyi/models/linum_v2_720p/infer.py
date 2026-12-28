@@ -6,10 +6,14 @@ from pathlib import Path
 
 from huggingface_hub import snapshot_download
 from linum_v2.models.text2video import Linum_v2_Text2Video
-from torchvision.io import write_video
 
 
-def main():
+def main(device="cuda", *, writer=None):
+    if writer is None:
+        from torchvision.io import write_video
+
+        writer = write_video
+
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt")
@@ -39,20 +43,20 @@ def main():
         checkpoint_path=str(checkpoint / "dit/720p.safetensors"),
     ).eval()
     for request in requests:
-        # The A100 decoder offloads the DiT after each denoising pass.
-        model.to("cuda")
+        # The decoder offloads the DiT after each denoising pass.
+        model.to(device)
         frames = model.generate(
             input_prompt=request["prompt"],
             seeds=[request["seed"]],
             t5_tokenizer_path=str(checkpoint / "t5/tokenizer"),
             t5_model_path=str(checkpoint / "t5/text_encoder"),
             vae_weights_path=str(checkpoint / "vae/vae.safetensors"),
-            device="cuda",
+            device=device,
             **config["sampling"],
         )[0]
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        write_video(
+        writer(
             str(output),
             frames.permute(1, 2, 3, 0).cpu(),
             fps=config["fps"],

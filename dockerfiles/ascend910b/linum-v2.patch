@@ -1,0 +1,131 @@
+--- a/linum_v2/models/attention.py
++++ b/linum_v2/models/attention.py
+@@ -181,2 +181,5 @@
+
++    # RMSNorm can promote Q and K to FP32 while V stays in BF16.
++    q, k, v = (tensor.bfloat16() for tensor in (q, k, v))
++
+     # SDPA expects [B, num_heads, L, head_dim]
+--- a/linum_v2/models/dit.py
++++ b/linum_v2/models/dit.py
+@@ -19,2 +19,3 @@
+ import math
++from functools import lru_cache
+ from typing import List, Tuple, Optional
+@@ -195,7 +196,2 @@
+         """
+-        # params
+-        device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+-
+         # Pad input if H or W are not divisible by patch size
+@@ -922,3 +918,3 @@
+     embedding_dim_half = dim // 2
+-    positions_float = position.to(torch.float64)
++    positions_float = position.cpu().to(torch.float64)
+
+@@ -930,6 +926,6 @@
+     pos_encoding = torch.cat([torch.cos(angle_rads), torch.sin(angle_rads)], dim=1)
+-    return pos_encoding.to(dtype)
+-
+-
+-@amp.autocast(enabled=False, device_type='cuda')
++    return pos_encoding.to(dtype).to(position.device)
++
++
++@amp.autocast(enabled=False, device_type='npu')
+ def compute_rotary_frequencies(max_seq_len: int, dim: int, theta: float = 10000) -> torch.Tensor:
+@@ -966,3 +962,3 @@
+
+-@amp.autocast(enabled=False, device_type='cuda')
++@amp.autocast(enabled=False, device_type='npu')
+ def apply_rope_embeddings(x: torch.Tensor, f_s: int, h_s: int, w_s: int, freqs: torch.Tensor) -> torch.Tensor:
+@@ -999,2 +995,11 @@
+
++    cos, sin = _phase_grid(freqs, f_s, h_s, w_s, head_dim_half, x.device)
++    real, imag = x.float().reshape(b, common_seq_len, n, head_dim_half, 2).unbind(-1)
++    rotated = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1)
++    return rotated.flatten(3).to(x.dtype)
++
++
++@lru_cache(maxsize=1)
++def _phase_grid(freqs, f_s, h_s, w_s, head_dim_half, device):
++    common_seq_len = f_s * h_s * w_s
+     # Split frequencies into temporal, height, and width components
+@@ -1019,22 +1024,5 @@
+
+-    # Prepare input tensor x for complex multiplication
+-    # x original shape: [B, common_seq_len, N, D_head]
+-    # Reshape to [B, common_seq_len, N, D_head_half, 2] for view_as_complex
+-    x_reshaped_for_complex = x.to(torch.float64).reshape(b, common_seq_len, n, head_dim_half, 2)
+-    x_complex = torch.view_as_complex(x_reshaped_for_complex)
+-    # x_complex shape: [B, common_seq_len, N, D_head_half]
+-
+-    # Apply rotary embedding (element-wise multiplication, broadcasting freqs)
+-    # x_complex:        [B, common_seq_len, N, D_head_half]
+-    # freqs_for_broadcast: [1, common_seq_len, 1, D_head_half] (after implicit broadcasting for batch dim)
+-    # Result:           [B, common_seq_len, N, D_head_half]
+-    x_rotated_complex = x_complex * freqs_for_broadcast.unsqueeze(0)  # Add batch dim to freqs
+-
+-    # Convert back to real representation
+-    # Output shape: [B, common_seq_len, N, D_head_half, 2]
+-    x_rotated_real_pairs = torch.view_as_real(x_rotated_complex)
+-
+-    # Flatten the last two dimensions to get back to [B, common_seq_len, N, D_head]
+-    output = x_rotated_real_pairs.flatten(3)
+-
+-    return output.to(x.dtype)
++    return (
++        freqs_for_broadcast.real.float().contiguous().to(device),
++        freqs_for_broadcast.imag.float().contiguous().to(device),
++    )
+--- a/linum_v2/models/t5.py
++++ b/linum_v2/models/t5.py
+@@ -31,3 +31,3 @@
+             dtype=torch.bfloat16,
+-            device=torch.cuda.current_device(),
++            device="npu:0",
+             max_length: int = 256,
+--- a/linum_v2/models/text2video.py
++++ b/linum_v2/models/text2video.py
+@@ -317,3 +317,3 @@
+         # Generate Samples in Parallel
+-        with amp.autocast(device_type='cuda', dtype=torch.bfloat16):
++        with amp.autocast(device_type='npu', dtype=torch.bfloat16):
+             # Set Sampling Schedule and get timesteps (always shift=3.0, velocity prediction)
+@@ -368,3 +368,3 @@
+             text_encoder.model.cpu()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+@@ -386,3 +386,3 @@
+             gc.collect()
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+--- a/linum_v2/utils/guidance.py
++++ b/linum_v2/utils/guidance.py
+@@ -71,3 +71,4 @@
+     dtype = v0.dtype
+-    v0, v1 = v0.double(), v1.double()
++    device = v0.device
++    v0, v1 = v0.cpu().double(), v1.cpu().double()
+     v1 = torch.nn.functional.normalize(v1, dim=list(range(1, v1.ndim)))  # Normalize v1
+@@ -75,3 +76,3 @@
+     v0_orthogonal = v0 - v0_parallel
+-    return v0_parallel.to(dtype), v0_orthogonal.to(dtype)
++    return v0_parallel.to(dtype).to(device), v0_orthogonal.to(dtype).to(device)
+
+--- a/linum_v2/models/vae.py
++++ b/linum_v2/models/vae.py
+@@ -640,3 +640,3 @@
+         """
+-        with amp.autocast(device_type='cuda', dtype=self.dtype):
++        with amp.autocast(device_type='npu', dtype=self.dtype):
+             return [
+@@ -651,3 +651,3 @@
+                             List[torch.Tensor]]) -> Union[torch.Tensor, List[torch.Tensor]]:
+-        with amp.autocast(device_type='cuda', dtype=self.dtype):
++        with amp.autocast(device_type='npu', dtype=self.dtype):
+             results = [

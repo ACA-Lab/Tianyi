@@ -2681,3 +2681,14 @@ RUN root=/opt/tianyi/open-sora-plan-v13 && source="Open-Sora-Plan-$OPEN_SORA_PLA
     && patch --fuzz=0 -p1 -d "$root" < /tmp/open-sora-plan.patch \
     && ln -s /opt/flux/sentencepiece* "$root/" \
     && rm /tmp/open-sora-plan-v13.patch /tmp/open-sora-plan.patch
+
+ARG LINUM_V2_REVISION=298b1bb9186b5b9ff60331ee44de746734a79075
+COPY linum-v2-decode-offload.patch ascend910b/linum-v2.patch /tmp/
+RUN root=/opt/tianyi/linum-v2 && source="linum-v2-$LINUM_V2_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Linum-AI/linum-v2/tar.gz/$LINUM_V2_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/linum_v2" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/linum-v2-decode-offload.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/linum-v2.patch \
+    && ln -s /opt/flux/sentencepiece* "$root/" \
+    && rm /tmp/linum-v2-decode-offload.patch /tmp/linum-v2.patch
