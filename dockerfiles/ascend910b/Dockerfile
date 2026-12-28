@@ -2535,3 +2535,11 @@ RUN root=/opt/tianyi/direct3d-s2 \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/direct3d_s2' '*/LICENSE.txt' \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/direct3d-s2-inference.patch \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/direct3d-s2.patch
+
+ARG DIP_REVISION=949294f290f2380a7767649f343679e24dab4410
+COPY ascend910b/dip.patch /tmp/
+RUN root=/opt/tianyi/dip \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/DiP/tar.gz/$DIP_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/dip.patch

@@ -1,0 +1,89 @@
+--- a/src/diffusion/base/sampling.py
++++ b/src/diffusion/base/sampling.py
+@@ -25,7 +25,7 @@
+         raise NotImplementedError
+
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
+     def forward(self, net, noise, condition, uncondition, return_x_trajs=False, return_v_trajs=False):
+-        x_trajs, v_trajs = self._impl_sampling(net, noise, condition, uncondition)
++        with torch.autocast(noise.device.type, dtype=torch.bfloat16):
++            x_trajs, v_trajs = self._impl_sampling(net, noise, condition, uncondition)
+         if return_x_trajs and return_v_trajs:
+             return x_trajs[-1], x_trajs, v_trajs
+--- a/src/models/autoencoder/base.py
++++ b/src/models/autoencoder/base.py
+@@ -9,5 +9,4 @@
+         self.shift = shift
+
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
+     def encode(self, x):
+         return self._impl_encode(x) #.to(torch.bfloat16)
+--- a/src/models/transformer/dip.py
++++ b/src/models/transformer/dip.py
+@@ -138,10 +138,24 @@
+         freqs_cis: torch.Tensor,
+ ) -> Tuple[torch.Tensor, torch.Tensor]:
+-    freqs_cis = freqs_cis[None, :, None, :]
+-    xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+-    xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+-    xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+-    xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+-    return xq_out.type_as(xq), xk_out.type_as(xk)
++    cosine, sine = freqs_cis[None, :, None, :, :].unbind(-1)
++
++    def rotate(x):
++        real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++        rotated = torch.stack((real * cosine - imag * sine, real * sine + imag * cosine), -1)
++        return rotated.flatten(3).type_as(x)
++
++    return rotate(xq), rotate(xk)
++
++
++def to_patches(x, size):
++    batch, channels, height, width = x.shape
++    tiles = x.reshape(batch, channels, height // size, size, width // size, size)
++    return tiles.permute(0, 2, 4, 1, 3, 5).reshape(batch, -1, channels * size * size)
++
++
++def from_patches(x, height, width, size):
++    batch, _, features = x.shape
++    tiles = x.reshape(batch, height // size, width // size, features // (size * size), size, size)
++    return tiles.permute(0, 3, 1, 4, 2, 5).reshape(batch, -1, height, width)
+
+
+@@ -183,5 +197,5 @@
+         v = v.view(B, -1, self.num_heads, C // self.num_heads).transpose(1, 2).contiguous()
+
+-        x = scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0)
++        x = scaled_dot_product_attention(q.to(v.dtype), k.to(v.dtype), v, attn_mask=mask, dropout_p=0.0)
+
+         x = x.transpose(1, 2).reshape(B, N, C)
+@@ -361,5 +375,6 @@
+         if (height, width) in self.precompute_pos:
+             return self.precompute_pos[(height, width)].to(device)
+-        pos = precompute_freqs_cis_2d(self.hidden_size // self.num_groups, height, width).to(device)
++        freqs = precompute_freqs_cis_2d(self.hidden_size // self.num_groups, height, width)
++        pos = torch.view_as_real(freqs).to(device)
+         self.precompute_pos[(height, width)] = pos
+         return pos
+@@ -381,5 +396,5 @@
+         B, C_orig, H, W = x.shape
+         pos = self.fetch_pos(H // self.patch_size, W // self.patch_size, x.device)
+-        x = torch.nn.functional.unfold(x, kernel_size=self.patch_size, stride=self.patch_size).transpose(1, 2)
++        x = to_patches(x, self.patch_size)
+         t = self.t_embedder(t.view(-1)).view(B, -1, self.hidden_size)
+         y = self.y_embedder(y).view(B, 1, self.hidden_size)
+@@ -398,12 +413,3 @@
+         x_denoised_patches = self.local_decoder(x_raw_local, s_global)
+
+-        x_out_flat = x_denoised_patches.view(
+-            B * T, self.in_channels * self.patch_size * self.patch_size
+-        ).view(B, T, -1).transpose(1, 2)
+-        x_final = torch.nn.functional.fold(
+-            x_out_flat,
+-            (H, W),
+-            kernel_size=self.patch_size,
+-            stride=self.patch_size,
+-        )
+-        return x_final
++        return from_patches(x_denoised_patches.reshape(B, T, -1), H, W, self.patch_size)
