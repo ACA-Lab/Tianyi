@@ -1,0 +1,267 @@
+--- a/examples/WanVSR/infer_flashvsr_tiny.py
++++ b/examples/WanVSR/infer_flashvsr_tiny.py
+@@ -10,5 +10,4 @@
+ from einops import rearrange
+
+-from diffsynth import ModelManager, FlashVSRTinyPipeline
+ from utils.utils import Buffer_LQ4x_Proj
+ from utils.TCDecoder import build_tcdecoder
+@@ -173,4 +172,5 @@
+
+ def init_pipeline():
++    from diffsynth import ModelManager, FlashVSRTinyPipeline
+     print(torch.cuda.current_device(), torch.cuda.get_device_name(torch.cuda.current_device()))
+     mm = ModelManager(torch_dtype=torch.bfloat16, device="cpu")
+--- a/examples/WanVSR/utils/utils.py
++++ b/examples/WanVSR/utils/utils.py
+@@ -6,4 +6,6 @@
+ from tqdm import tqdm
+ import time
++
++from tianyi.platforms.Ascend_910B.flashvsr_tiny.ops import replicate3
+
+
+@@ -47,5 +49,5 @@
+             padding[4] -= cache_x.shape[2]
+             # print('cache!')
+-        x = F.pad(x, padding, mode='replicate') # mode='replicate'
++        x = replicate3(x, padding) # mode='replicate'
+         # print(x[0,0,:,0,0])
+
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -10,23 +10,5 @@
+ from .utils import hash_state_dict_keys
+
+-try:
+-    import flash_attn_interface
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-try:
+-    from sageattention import sageattn
+-    SAGE_ATTN_AVAILABLE = True
+-except ModuleNotFoundError:
+-    SAGE_ATTN_AVAILABLE = False
+-
+-from block_sparse_attn import block_sparse_attn_func
++from tianyi.platforms.Ascend_910B.flashvsr_tiny.ops import flash_attention, rope_apply
+ from PIL import Image
+ import numpy as np
+@@ -169,72 +151,4 @@
+
+
+-# ----------------------------
+-# Attention kernels
+-# ----------------------------
+-def flash_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_heads: int, compatibility_mode=False, attention_mask=None, return_KV=False):
+-    if attention_mask is not None:
+-        seqlen = q.shape[1]
+-        seqlen_kv = k.shape[1]
+-        q = rearrange(q, "b s (n d) -> (b s) n d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> (b s) n d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> (b s) n d", n=num_heads)
+-        cu_seqlens_q = torch.tensor([0, seqlen], device=q.device, dtype=torch.int32)
+-        cu_seqlens_k = torch.tensor([0, seqlen_kv], device=q.device, dtype=torch.int32)
+-        head_mask_type = torch.tensor([1]*num_heads, device=q.device, dtype=torch.int32)
+-        streaming_info = None
+-        base_blockmask = attention_mask
+-        max_seqlen_q_ = seqlen
+-        max_seqlen_k_ = seqlen_kv
+-        p_dropout = 0.0
+-        x = block_sparse_attn_func(
+-            q, k, v,
+-            cu_seqlens_q, cu_seqlens_k,
+-            head_mask_type,
+-            streaming_info,
+-            base_blockmask,
+-            max_seqlen_q_, max_seqlen_k_,
+-            p_dropout,
+-            deterministic=False,
+-            softmax_scale=None,
+-            is_causal=False,
+-            exact_streaming=False,
+-            return_attn_probs=False,
+-        ).unsqueeze(0)
+-        x = rearrange(x, "b s n d -> b s (n d)", n=num_heads)
+-    elif compatibility_mode:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    elif FLASH_ATTN_3_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b s n d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b s n d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b s n d", n=num_heads)
+-        x = flash_attn_interface.flash_attn_func(q, k, v)
+-        if isinstance(x, tuple):
+-            x = x[0]
+-        x = rearrange(x, "b s n d -> b s (n d)", n=num_heads)
+-    elif FLASH_ATTN_2_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b s n d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b s n d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b s n d", n=num_heads)
+-        x = flash_attn.flash_attn_func(q, k, v)
+-        x = rearrange(x, "b s n d -> b s (n d)", n=num_heads)
+-    elif SAGE_ATTN_AVAILABLE:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = sageattn(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    else:
+-        q = rearrange(q, "b s (n d) -> b n s d", n=num_heads)
+-        k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+-        v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
+-        x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+-    return x
+-
+-
+ def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor):
+     return (x * (1 + scale) + shift)
+@@ -242,8 +156,10 @@
+
+ def sinusoidal_embedding_1d(dim, position):
++    device = position.device
++    position = position.cpu()
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+
+
+@@ -261,12 +177,4 @@
+     freqs_cis = torch.polar(torch.ones_like(freqs), freqs)
+     return freqs_cis
+-
+-
+-def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
+
+
+--- a/diffsynth/pipelines/flashvsr_tiny.py
++++ b/diffsynth/pipelines/flashvsr_tiny.py
+@@ -13,7 +13,6 @@
+ # import pyfiglet
+
+-from ..models import ModelManager
+-from ..models.wan_video_dit import WanModel, RMSNorm, sinusoidal_embedding_1d
+-from ..models.wan_video_vae import WanVideoVAE, RMS_norm, CausalConv3d, Upsample
++from tianyi.platforms.Ascend_910B.flashvsr_tiny.ops import split_table
++from ..models.wan_video_dit import WanModel, sinusoidal_embedding_1d
+ from ..schedulers.flow_match import FlowMatchScheduler
+ from .base import BasePipeline
+@@ -157,5 +156,5 @@
+         self.scheduler = FlowMatchScheduler(shift=5, sigma_min=0.0, extra_one_step=True)
+         self.dit: WanModel = None
+-        self.vae: WanVideoVAE = None
++        self.vae = None
+         self.model_names = ['dit', 'vae']
+         self.height_division_factor = 16
+@@ -174,50 +173,4 @@
+                          ⚡FlashVSR
+ """)
+-
+-    def enable_vram_management(self, num_persistent_param_in_dit=None):
+-        # 仅管理 dit / vae
+-        dtype = next(iter(self.dit.parameters())).dtype
+-        from ..vram_management import enable_vram_management, AutoWrappedModule, AutoWrappedLinear
+-        enable_vram_management(
+-            self.dit,
+-            module_map={
+-                torch.nn.Linear: AutoWrappedLinear,
+-                torch.nn.Conv3d: AutoWrappedModule,
+-                torch.nn.LayerNorm: AutoWrappedModule,
+-                RMSNorm: AutoWrappedModule,
+-            },
+-            module_config=dict(
+-                offload_dtype=dtype,
+-                offload_device="cpu",
+-                onload_dtype=dtype,
+-                onload_device=self.device,
+-                computation_dtype=self.torch_dtype,
+-                computation_device=self.device,
+-            ),
+-            max_num_param=num_persistent_param_in_dit,
+-            overflow_module_config=dict(
+-                offload_dtype=dtype,
+-                offload_device="cpu",
+-                onload_dtype=dtype,
+-                onload_device="cpu",
+-                computation_dtype=self.torch_dtype,
+-                computation_device=self.device,
+-            ),
+-        )
+-        self.enable_cpu_offload()
+-
+-    def fetch_models(self, model_manager: ModelManager):
+-        self.dit = model_manager.fetch_model("wan_video_dit")
+-        self.vae = model_manager.fetch_model("wan_video_vae")
+-
+-    @staticmethod
+-    def from_model_manager(model_manager: ModelManager, torch_dtype=None, device=None, use_usp=False):
+-        if device is None: device = model_manager.device
+-        if torch_dtype is None: torch_dtype = model_manager.torch_dtype
+-        pipe = FlashVSRTinyPipeline(device=device, torch_dtype=torch_dtype)
+-        pipe.fetch_models(model_manager)
+-        # 可选：统一序列并行入口（此处默认关闭）
+-        pipe.use_unified_sequence_parallel = False
+-        return pipe
+
+     def denoising_model(self):
+@@ -417,16 +370,13 @@
+             frames = self.TCDecoder.decode_video(latents.transpose(1, 2),parallel=False, show_progress_bar=False, cond=LQ_video[:,:,:LQ_cur_idx,:,:]).transpose(1, 2).mul_(2).sub_(1)
+
+-            # 颜色校正（wavelet）
+-            try:
+-                if color_fix:
+-                    frames = self.ColorCorrector(
+-                        frames.to(device=LQ_video.device),
+-                        LQ_video[:, :, :frames.shape[2], :, :],
+-                        clip_range=(-1, 1),
+-                        chunk_size=16,
+-                        method='adain'
+-                    )
+-            except:
+-                pass
++            if color_fix:
++                frames = self.ColorCorrector(
++                    frames.to(device=LQ_video.device),
++                    LQ_video[:, :, :frames.shape[2], :, :],
++                    clip_range=(-1, 1),
++                    chunk_size=16,
++                    method='adain'
++                )
++
+
+         return frames[0]
+@@ -524,5 +474,6 @@
+             dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
++        freqs = split_table(freqs, x.device)
+     else:
+         freqs = torch.cat([
+@@ -530,5 +481,6 @@
+             dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
++        freqs = split_table(freqs, x.device)
+
+     # TeaCache（默认不启用）

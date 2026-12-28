@@ -2756,3 +2756,18 @@ RUN . /tmp/lumina-next.env && root=/opt/tianyi/lumina-next \
     && patch --fuzz=0 -d "$root/lumina_next_t2i" -p1 < /tmp/lumina-next.patch \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/tianyi/lightningdit/torchdiffeq "$root/" \
     && rm /tmp/lumina.tgz
+
+COPY model-sources.env ascend910b/flashvsr.patch /tmp/
+RUN . /tmp/model-sources.env && root=/opt/tianyi/flashvsr && source="FlashVSR-$FLASHVSR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenImagingLab/FlashVSR/tar.gz/$FLASHVSR_REVISION" -o /tmp/flashvsr.tgz \
+    && echo '4e1f61268a70f7613f68f91ffc26b5d16eb2f009610b0d283ec322e42376ff29  /tmp/flashvsr.tgz' | sha256sum -c - \
+    && tar xzf /tmp/flashvsr.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+        "$source/examples/WanVSR/utils" "$source/examples/WanVSR/prompt_tensor/posi_prompt.pth" \
+        "$source/examples/WanVSR/infer_flashvsr_tiny.py" "$source/diffsynth/models/utils.py" \
+        "$source/diffsynth/models/wan_video_dit.py" "$source/diffsynth/pipelines/base.py" \
+        "$source/diffsynth/pipelines/flashvsr_tiny.py" "$source/diffsynth/schedulers/flow_match.py" \
+    && touch "$root/diffsynth/__init__.py" "$root/examples/WanVSR/utils/__init__.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/flashvsr.patch \
+    && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
+    && rm /tmp/flashvsr.tgz
