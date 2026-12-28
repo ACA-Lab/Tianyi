@@ -295,6 +295,7 @@
 - [MyneFactory Base](mf_base/)
 - [ProtoThing 200](protothing_200/)
 - [Cafe Instagram Unofficial](cafe_instagram_unofficial/)
+- [Xynon Experimental12b](xynon_experimental12b/)
 - [Replicant Test01](replicant_test01/)
 - [Replicant v3.0](replicant_v3_0/)
 - [Waifu Diffusion 1.5 Beta 3](wd_1_5_beta3/)
