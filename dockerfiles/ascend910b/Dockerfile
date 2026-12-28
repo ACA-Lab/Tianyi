@@ -3099,3 +3099,15 @@ RUN root=/opt/tianyi/videocrafter2 \
     && sed -i 's/\r$//' "$root/scripts/evaluation/funcs.py" \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/videocrafter2.patch \
     && rm /tmp/videocrafter2.tgz /tmp/videocrafter2.patch
+
+ARG DREAMCUBE_REVISION=aa04a53c6542581b5b0a6faa575865d2d57b5243
+COPY dreamcube-inference.patch /tmp/
+RUN root=/opt/tianyi/dreamcube \
+    && mkdir -p "$root" \
+    && source="DreamCube-$DREAMCUBE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Yukun-Huang/DreamCube/tar.gz/$DREAMCUBE_REVISION" -o /tmp/dreamcube.tgz \
+    && tar -xzf /tmp/dreamcube.tgz -C "$root" --strip-components=1 \
+        "$source/app.py" "$source/models" "$source/utils" "$source/external" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamcube-inference.patch \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* "$root/" \
+    && rm /tmp/dreamcube.tgz /tmp/dreamcube-inference.patch
