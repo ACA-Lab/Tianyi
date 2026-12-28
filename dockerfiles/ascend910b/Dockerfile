@@ -3372,6 +3372,13 @@ RUN root=/opt/tianyi/seedvr2-comfy \
     && ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$root/bin/ffmpeg" \
     && rm /tmp/seedvr2.tgz /tmp/seedvr2-comfy.patch
 
+COPY seedvr2-still-seeds.patch /tmp/
+RUN root=/opt/tianyi/seedvr2-comfy \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/seedvr2-still-seeds.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/stills" \
+        rotary-embedding-torch==0.5.3 beartype==0.23.1 \
+    && rm /tmp/seedvr2-still-seeds.patch
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/hidream-o1-fp8 \

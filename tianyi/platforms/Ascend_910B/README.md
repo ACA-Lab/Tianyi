@@ -710,6 +710,7 @@
 - [Nomos8k DAT 4×](nomos8k_dat_x4/)
 - [PiD FLUX 2K](pid_flux_2k/)
 - [RealWebPhoto v4 DAT2 4×](realwebphoto_dat2_x4/)
+- [SeedVR2 7B still-image upscaling](seedvr2_comfy_stills/)
 - [SeedVR2 Video Upscaler 7B](seedvr2_comfy/)
 - [ClearRealityV1](clearreality_v1/)
 - [Keras ESPCN](keras_espcn/)
