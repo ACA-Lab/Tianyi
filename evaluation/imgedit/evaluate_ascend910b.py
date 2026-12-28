@@ -75,6 +75,7 @@ JUDGE_451 = {
     "vantage_qwen_image_edit_2511_gguf",
     "firered_image_edit_1_1_gguf",
     "joyai_image_edit",
+    "nextstep_1_large_edit",
     "qwen_edit_2509_upscale_lora",
     "qwen_light_migration",
     "qwen_image_edit_2509_fusion",
@@ -148,6 +149,7 @@ JUDGE_PATHS = {
 }
 for name in (
     "joyai_image_edit",
+    "nextstep_1_large_edit",
     "klein_base_9b_distill_lora",
     "klein_real_characters",
     "klein_refcontrol_canny",

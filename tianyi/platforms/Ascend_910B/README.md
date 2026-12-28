@@ -857,6 +857,7 @@
 ## JoyAI
 
 - [JoyAI Image Edit](joyai_image_edit/)
+- [NextStep-1-Large-Edit](nextstep_1_large_edit/)
 
 ## Nucleus-Image
 

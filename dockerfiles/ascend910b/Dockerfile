@@ -3240,3 +3240,8 @@ RUN root=/opt/tianyi/stable-zero123 \
     && curl -fsSL --retry 3 "https://huggingface.co/stabilityai/stable-zero123/resolve/$STABLE_ZERO123_MODEL_REVISION/LICENSE_stable_zero123.md" -o "$root/LICENSE_MODEL.md" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/stable-zero123.patch && rm /tmp/stable-zero123.patch \
     && printf '%s\n' 'This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.' > "$root/Notice"
+
+RUN root=/opt/tianyi/nextstep \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.55.0 diffusers==0.34.0 accelerate==1.15.0 tabulate==0.9.0 \
+    && ln -s /opt/wan/tokenizers* /opt/tianyi/vibe/loguru* "$root/"
