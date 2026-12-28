@@ -1,6 +1,6 @@
 # PhysX-Omni on Ascend 910B
 
-Reconstruct individual part meshes and a combined mesh from an object image. The first run downloads [PhysX-Omni](https://huggingface.co/ACERobotics/PhysX-Omni), the [Qwen processor](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct), [TRELLIS](https://huggingface.co/microsoft/TRELLIS-image-large) and DINOv2.
+Reconstruct individual part meshes and a combined mesh from an object image. The first run downloads [PhysX-Omni](https://huggingface.co/ACERobotics/PhysX-Omni), the [Qwen processor](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct), [TRELLIS](https://huggingface.co/microsoft/TRELLIS-image-large/tree/25e0d31ffbebe4b5a97464dd851910efc3002d96) and DINOv2.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/physx_omni/run.sh \
