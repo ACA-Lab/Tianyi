@@ -1032,6 +1032,7 @@
 - [Phantom Wan 14B FusionX Q6_K](phantom_wan14b_fusionx_q6_k/)
 - [MAGREF Wan2.1 I2V Q6_K](magref_wan21_i2v_q6_k/)
 - [Self-Forcing 2.1 I2V F16](self_forcing_21_i2v_f16/)
+- [ChronoEdit 14B Q3_K_S](chronoedit_14b_q3_k_s/)
 - [Wan2.1 FLF2V 720p Q3_K_S](wan21_flf2v_q3_k_s/)
 - [Wan2.1 I2V 720p Step and CFG Distill](wan21_lightx2v_720p_step_cfg_distill/)
 - [Wan2.1 Motion LoRA Camera Push-In](wan21_motion_camera_push_in/)

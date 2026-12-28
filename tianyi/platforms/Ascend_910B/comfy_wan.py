@@ -89,7 +89,7 @@ def load_transformer(inputs):
 
 
 @contextmanager
-def wan_workspace(config, sampler, *, npu_solver=False):
+def wan_workspace(config, sampler=None, *, npu_solver=False):
     use_fp32()
     with patch.object(sys, "argv", [sys.argv[0], *config["server_args"]]):
         import comfy.options
@@ -108,7 +108,7 @@ def wan_workspace(config, sampler, *, npu_solver=False):
     elif sampler == "dpmpp_sde":
         # DPM++ SDE calls the tensor method for both scalar steps.
         solver = patch.object(torch.Tensor, "expm1", scalar_expm1)
-    elif sampler == "euler":
+    elif sampler in (None, "euler"):
         solver = nullcontext()
     elif npu_solver:
         solver = patch.object(uni_pc, "torch", UniPCTorch())
