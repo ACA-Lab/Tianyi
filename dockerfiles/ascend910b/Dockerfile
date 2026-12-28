@@ -31,6 +31,15 @@ FROM philox AS lgm_raster
 COPY ascend910b/lgm_blend.cpp /tmp/
 RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/lgm_blend.cpp -o /tmp/blend.so
 
+FROM philox AS spatialgen_raster
+ARG PYTORCH3D_REVISION=ddfc55127fed1a74514cd24db08a7c2e62e76b08
+COPY ascend910b/spatialgen.cpp /tmp/
+RUN cd /tmp \
+    && python -c "from urllib.request import urlretrieve; urlretrieve('https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/$PYTORCH3D_REVISION', 'pytorch3d.tgz')" \
+    && tar xzf pytorch3d.tgz --strip-components=1 "pytorch3d-$PYTORCH3D_REVISION/pytorch3d" "pytorch3d-$PYTORCH3D_REVISION/LICENSE" \
+    && g++ -std=c++17 -O3 -ffp-contract=off -shared -fPIC spatialgen.cpp -o pytorch3d/points.so \
+    && mv LICENSE pytorch3d/ && rm -r pytorch3d/csrc
+
 FROM philox AS asset_harvester_raster
 COPY ascend910b/asset-harvester.cpp /tmp/
 RUN g++ -std=c++17 -O3 -ffp-contract=fast -march=native -fopenmp -shared -fPIC /tmp/asset-harvester.cpp -o /tmp/raster.so
@@ -2583,3 +2592,19 @@ RUN root=/opt/tianyi/asset-harvester \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/wan/timm "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" roma==1.6.1 \
     && rm /tmp/asset-harvester*.patch
+
+ARG SPATIALGEN_REVISION=b941f7883139197d3177ce6d3fc33555bd98da49
+COPY spatialgen-inference.patch ascend910b/spatialgen.patch /tmp/
+COPY --from=spatialgen_raster /tmp/pytorch3d /opt/tianyi/spatialgen/pytorch3d
+RUN root=/opt/tianyi/spatialgen \
+    && source="SpatialGen-$SPATIALGEN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/manycore-research/SpatialGen/tar.gz/$SPATIALGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+            "$source/configs/test_spatialgen_sd21.yaml" "$source/diffusers_spatialgen" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialgen-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/spatialgen.patch \
+    && ln -s /workspace/tianyi/platforms/Ascend_910B/spatialgen_1_0/rasterizer.py "$root/pytorch3d/_C.py" \
+    && ln -s /opt/tianyi/triposf/open3d /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* \
+        /opt/tianyi/craftsman/typeguard* "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" iopath==0.1.10 portalocker==4.5.0 \
+    && rm /tmp/spatialgen*.patch

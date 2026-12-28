@@ -1,0 +1,274 @@
+--- a/diffusers_spatialgen/models/mvmm_attention_processor.py
++++ b/diffusers_spatialgen/models/mvmm_attention_processor.py
+@@ -6,6 +6,7 @@
+
+ from diffusers.models.attention_processor import *
+ from diffusers.utils import logging
++from tianyi.platforms.Ascend_910B.spatialgen_1_0.backend import attention
+
+ logger = logging.get_logger(__name__)
+
+@@ -181,7 +182,7 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+         # logger.info(f"[XFormersMVAttnProcessor]: {attn_type} reshaped query shape: {query.shape}, key shape: {key.shape}, value shape: {value.shape}")
+
+-        hidden_states = xformers.ops.memory_efficient_attention(  # query: (bm) l c -> b (ml) c;  key: b (nl) c
++        hidden_states = attention(  # query: (bm) l c -> b (ml) c;  key: b (nl) c
+             query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale
+         )
+         # logger.info(f"[XFormersMVAttnProcessor]: {attn_type} attented hidden_states shape: {hidden_states.shape}")
+@@ -282,7 +283,7 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+         # logger.info(f"[XFormersJointAttnProcessor]: reshaped query {query.shape}, key {key.shape}, value {value.shape}")
+
+-        hidden_states = xformers.ops.memory_efficient_attention(query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale)
++        hidden_states = attention(query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale)
+         # logger.info(f"[XFormersJointAttnProcessor]: score : {hidden_states.shape}")
+
+         hidden_states = attn.batch_to_head_dim(hidden_states)
+--- a/src/data/__init__.py
++++ b/src/data/__init__.py
+@@ -1,4 +1,3 @@
+ from typing import *
+
+ from src.data.example_loader import ExampleDataset
+-from src.data.mix_loader import MixDataset
+--- a/src/data/example_loader.py
++++ b/src/data/example_loader.py
+@@ -37,7 +37,6 @@
+ from PIL import Image
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+-from icecream import ic
+
+
+ from src.utils.typing import *
+@@ -53,15 +52,6 @@
+ from src.utils.image_utils import crop_image_to_target_ratio
+ from src.utils.colmap_utils import qvec2rotmat
+
+-from src.data.view_sampler import ViewSampler
+-from src.utils.layout_utils import (
+-    parse_obj_bbox_from_meta,
+-    DEFAULT_UNKNOWN_SEM2COLOR,
+-    compute_camera_inside_bbox,
+-    trimesh_to_p3dmesh,
+-    SDCMeshRenderer,
+-    parse_spatiallm_obj_bbox_from_meta,
+-)
+ from pytorch3d.utils.camera_conversions import cameras_from_opencv_projection
+
+
+@@ -173,11 +163,6 @@
+
+         self.use_layout_prior = use_layout_prior
+         self.use_layout_prior_from_p3d = use_layout_prior_from_p3d
+-        ic(
+-            self.use_metric_depth,
+-            self.use_layout_prior,
+-            self.use_scene_coord_map,
+-        )
+
+         self.yaw_increase_angle = 60.0
+         self.is_validation = validation
+@@ -188,11 +173,6 @@
+         elif "spatiallm" == self.load_dataset:
+             self.samples = get_spatiallm_room_ids(data_dir=data_dir)
+
+-        if self.use_layout_prior_from_p3d:
+-            self.cuda_device = torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
+-            self.p3d_renderer = SDCMeshRenderer(
+-                cameras=None, image_size=(self.image_width, self.image_height), device=self.cuda_device
+-            )
+
+     def __len__(self):
+         return len(self.samples)
+--- a/src/inference_sd.py
++++ b/src/inference_sd.py
+@@ -15,10 +15,12 @@
+ import shutil
+
+ import accelerate
++from tianyi.platforms.Ascend_910B.spatialgen_1_0 import backend
++from tianyi.platforms.Ascend_910B.device import use_fp32
+ import torch
+ import torchvision
+ import numpy as np
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+ from einops import rearrange
+ from PIL import Image
+ from transformers import CLIPTextModel, CLIPTokenizer
+@@ -967,7 +969,7 @@
+     else:
+         warpped_target_images = None
+
+-    with torch.autocast("cuda", weight_dtype):
++    with torch.autocast("npu", weight_dtype):
+         pred_results = pipeline(
+             input_imgs=in_view_rgbs,
+             prompt_imgs=in_view_rgbs,
+@@ -1210,7 +1212,7 @@
+         infer_images.append(torchvision.transforms.ToTensor()(image).unsqueeze(0).unsqueeze(0))
+
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+     infer_images = torch.cat(infer_images, dim=0).to(input_layout_semantics)
+     return infer_images * 2.0 - 1.0
+
+@@ -1234,7 +1236,7 @@
+     opt: Options,
+     split="val",
+     num_tasks=2,
+-    device=torch.device("cuda"),
++    device=None,
+     exp_dir: str = "",
+     styled_prompt_idx: int = 0,
+ ) -> Dict:
+@@ -1267,12 +1269,12 @@
+
+     pipeline.to(device)
+     pipeline.set_progress_bar_config(disable=True)
+-    pipeline.enable_xformers_memory_efficient_attention()
++
+
+     if args.seed is None:
+         generator = None
+     else:
+-        generator = torch.Generator(device=device).manual_seed(args.seed)
++        generator = torch.Generator(device="cpu").manual_seed(args.seed)
+
+     output_dir = os.path.join(exp_dir, f"{split}")
+     os.makedirs(output_dir, exist_ok=True)
+@@ -1528,7 +1530,7 @@
+                 pcl.points = o3d.utility.Vector3dVector(global_scene_sem_ply[:, :3].cpu().numpy())
+                 pcl.colors = o3d.utility.Vector3dVector(global_scene_sem_ply[:, 3:].cpu().numpy())
+                 o3d.io.write_point_cloud(ply_path, pcl)
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+                 gc.collect()
+                 break
+
+@@ -1550,7 +1552,7 @@
+                 room_uid=room_uid, room_infer_results=room_infer_results, output_folder=room_output_folder, fps=16
+             )
+
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+     gc.collect()
+     return total_infer_results
+
+@@ -1604,7 +1606,7 @@
+     print(
+         f"Room bbox: x: [{min_position_x}, {max_position_x}], y: [{min_position_y}, {max_position_y}], z: [{min_position_z}, {max_position_z}]"
+     )
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+     gc.collect()
+
+
+@@ -1726,10 +1728,8 @@
+         logger.info(f"You have chosen to seed([{args.seed}]) the experiment [{args.tag}]\n")
+
+     # Enable TF32 for faster training on Ampere GPUs
+-    if args.allow_tf32:
+-        torch.backends.cuda.matmul.allow_tf32 = True
+-
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    use_fp32()
++    device = torch.device("npu:0")
+     weight_dtype = torch.float16
+
+     ray_encoder = RayMapEncoder.from_pretrained_new(opt.pretrained_model_name_or_path, subfolder="ray_encoder")
+@@ -1821,9 +1821,10 @@
+         safety_checker=None,
+         feature_extractor=None,
+     )
+-    pipeline.unet.enable_xformers_memory_efficient_attention()
++
+
+     pipeline.to(device).to(dtype=weight_dtype)
++    backend.configure(pipeline, args.seed)
+     pipeline.set_progress_bar_config(disable=True)
+
+     if args.use_controlnet:
+--- a/src/models/cat3d_adapter.py
++++ b/src/models/cat3d_adapter.py
+@@ -7,7 +7,7 @@
+ import numpy as np
+ from einops import rearrange
+ from icecream import ic
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+ from PIL import Image
+ from accelerate.logging import get_logger
+ import torch.nn.functional as tF
+--- a/src/utils/cam_ops.py
++++ b/src/utils/cam_ops.py
+@@ -308,7 +308,7 @@
+     points = points[:,:,:3] / points[:, :, 3:]
+     return points
+
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+
+ def cvt_to_perspective_pointcloud(rgb_image: torch.Tensor,
+                                   depth_image: torch.Tensor,
+--- a/src/utils/pano_ops.py
++++ b/src/utils/pano_ops.py
+@@ -2,7 +2,7 @@
+ import os
+ import cv2
+ import numpy as np
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+ import torch
+
+ from src.utils.typing import *
+--- a/src/utils/pcl_ops.py
++++ b/src/utils/pcl_ops.py
+@@ -6,7 +6,7 @@
+ from copy import deepcopy
+ import torch
+ import numpy as np
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+ from PIL import Image
+ import torchvision
+ from einops import rearrange
+--- a/src/utils/torch3d_utils.py
++++ b/src/utils/torch3d_utils.py
+@@ -2,7 +2,7 @@
+ import torch
+ import torch.nn as nn
+ import numpy as np
+-import open3d as o3d
++from open3d.cpu import pybind as o3d
+
+ # Data structures and functions for rendering
+ from pytorch3d.structures import Pointclouds
+@@ -94,6 +94,11 @@
+     device: str = "cuda",
+ ) -> Float[Tensor, "B 3 H W"]:
+
++    destination = device
++    device = "cpu"
++    cv_cam_poses_c2w = cv_cam_poses_c2w.cpu()
++    intrinsic = intrinsic.cpu()
++    in_pointcloud = in_pointcloud.cpu()
+     # Initialize a camera.
+     cv_cam_poses_w2c = torch.inverse(cv_cam_poses_c2w)
+     Rs = cv_cam_poses_w2c[:, :3, :3].to(device)
+@@ -143,8 +148,9 @@
+     # axs[1].axis("off")
+     # axs[1].set_title("Rendered Depth")
+     # plt.savefig("rendered_rgb_depth.png")
+-    torch.cuda.empty_cache()
+-    return rendered_rgbs.permute(0, 3, 1, 2), rendered_dpths[:, :, :, 0:1].permute(0, 3, 1, 2)
++    rgb = rendered_rgbs.permute(0, 3, 1, 2)
++    depth = rendered_dpths[..., :1].permute(0, 3, 1, 2)
++    return rgb.to(destination), depth.to(destination)
+
+
+ def render_rgb_and_depth_from_ply(
