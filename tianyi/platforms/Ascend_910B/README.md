@@ -854,6 +854,10 @@
 - [joyfox Qwen-Image-Edit-MeiTu](joyfox_qwen_meitu/)
 - [Kokoboyaw PanelPainter V3](panelpainter/)
 
+## JoyAI
+
+- [JoyAI Image Edit](joyai_image_edit/)
+
 ## Nucleus-Image
 
 - [Nucleus-Image](nucleus_image/)
