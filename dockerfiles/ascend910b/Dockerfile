@@ -2514,3 +2514,15 @@ RUN root=/opt/tianyi/triplanegaussian \
     && rm -rf "$root/point-e/point_e/examples" "$root/tgs/models/snowflake/pointnet2_ops_lib" \
     && ln -s /opt/wan/cv2 /opt/tianyi/zipmo/jaxtyping* /opt/tianyi/zipmo/wadler_lindig* \
         /opt/tianyi/craftsman/typeguard* /opt/tianyi/geoquery/python/plyfile.py "$root/"
+
+ARG TRIPOSF_REVISION=b97b749aa5726fb64ceec359a4ef8e61e79279c7
+COPY triposf-seed.patch ascend910b/triposf.patch /tmp/
+RUN root=/opt/tianyi/triposf \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TripoSF/tar.gz/$TRIPOSF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/triposf/*' '*/configs/TripoSFVAE_1024.yaml' '*/inference.py' '*/misc.py' '*/LICENSE' '*/NOTICE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/triposf-seed.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/triposf.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" open3d-cpu==0.19.0 trimesh==4.6.8 \
+    && rm "$root/open3d/__init__.py" \
+    && ln -s /opt/sam/numpy /opt/sam/numpy.libs /opt/insightface/easydict /opt/tianyi/geoquery/python/remotezip.py "$root/"
