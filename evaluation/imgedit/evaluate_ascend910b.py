@@ -71,6 +71,7 @@ JUDGE_451 = {
     "calcuis_qwen_image_edit_gguf",
     "quantstack_qwen_image_edit_gguf",
     "quantstack_qwen_image_edit_2509_gguf",
+    "unsloth_qwen_image_edit_2511_gguf",
     "qwen_edit_2509_upscale_lora",
     "qwen_light_migration",
     "qwen_image_edit_2509_fusion",
