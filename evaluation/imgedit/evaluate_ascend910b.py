@@ -141,6 +141,7 @@ JUDGE_PATHS = {
     name: "/opt/comfy-qwen:/opt/wan"
     for name in (
         "chronoedit_14b",
+        "chronoedit_14b_upscaler",
         "instantir",
         "kolors_inpainting",
         "realvisxl_v4_inpainting",
