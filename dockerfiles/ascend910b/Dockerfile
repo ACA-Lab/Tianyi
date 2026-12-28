@@ -3329,3 +3329,31 @@ RUN . /tmp/video-sources.env \
     && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download as cached_download, hf_hub_download/' \
         "$root/diffusers/utils/dynamic_modules_utils.py" \
     && rm /tmp/video-sources.env /tmp/tuneavideo.tgz /tmp/tuneavideo-diffusers018.patch /tmp/tuneavideo.patch
+
+COPY joyai-echo-gguf.env /tmp/
+ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
+RUN . /tmp/joyai-echo-gguf.env \
+    && root=/opt/tianyi/joyai-echo && mkdir -p "$root/joyecho" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" -o /tmp/echo-base.tgz \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jlucasmcrell/joyai-echo-multishot-patch/tar.gz/$JOYAI_ECHO_MULTISHOT_REVISION" -o /tmp/echo-nodes.tgz \
+    && echo '8cb6b190d22453b26b1255243578c681b840f3245137778f09936283aa8c32c5  /tmp/echo-base.tgz' | sha256sum -c - \
+    && echo 'cd3d9322c98f11577c9b8097246c6d1d1b86db57e18b96293e22457085e9dba3  /tmp/echo-nodes.tgz' | sha256sum -c - \
+    && cd "$root/joyecho" \
+    && tar -xzf /tmp/echo-base.tgz --strip-components=1 --wildcards \
+        '*/libs' '*/configs' '*/gemma_assets/*.json' '*/rebels_gguf_dit.py' '*/README.md' \
+    && mv README.md README-base.md \
+    && tar -xzf /tmp/echo-nodes.tgz --strip-components=1 --wildcards \
+        '*/libs' '*/gemma_assets/*.json' '*/nodes.py' '*/rebels_loaders.py' '*/joyecho_*.py' '*/README.md' \
+    && ln -s /opt/tianyi/nava/deps/torchaudio* "$root/" \
+    && sed -i -e 's/torch\.cuda/torch.npu/g; s/"cuda"/"npu"/g' \
+        -e 's/fork_rng(devices=/fork_rng(device_type="npu", devices=/' nodes.py rebels_loaders.py \
+    && sed -i -e '/^import torch$/a from folder_paths import get_output_directory' \
+        -e 's@os.path.dirname(os.path.abspath(__file__)), "cond_cache"@get_output_directory(), "cond_cache"@' nodes.py \
+    && sed -i -e '/^import torch$/a from tianyi.platforms.Ascend_910B.joyai_echo_surgical.ops import EchoNoise' \
+        -e 's/# Initialize with noise/noise = EchoNoise(seed)/' \
+        -e '/^class BidirectionalAVInferencePipeline:/,$s/torch.randn_like(/noise.like(/g' \
+        -e 's/torch.randn(/noise(/g' libs/ltx_distillation/inference/bidirectional_pipeline.py \
+    && sed -i -e '/^import torch$/a from tianyi.platforms.Ascend_910B.joyai_echo_surgical.ops import attention' \
+        -e 's/torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False)/attention(q, k, v, mask)/' \
+        libs/ltx_core/model/transformer/attention.py \
+    && rm /tmp/echo-base.tgz /tmp/echo-nodes.tgz /tmp/joyai-echo-gguf.env

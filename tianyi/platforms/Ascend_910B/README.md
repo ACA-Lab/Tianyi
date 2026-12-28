@@ -867,6 +867,7 @@
 ## JoyAI
 
 - [JoyAI Image Edit](joyai_image_edit/)
+- [JoyAI-Echo Surgical](joyai_echo_surgical/)
 
 ## LongCat-Image
 
