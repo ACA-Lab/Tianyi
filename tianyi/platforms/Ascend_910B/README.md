@@ -19,6 +19,10 @@
 
 - [ThinkSound Light](thinksound/)
 
+## Speech recognition
+
+- [Wav2Vec2 Base 960h](wav2vec2_base_960h/)
+
 ## Camera calibration
 
 - [Puffin Base](puffin/)
@@ -41,6 +45,7 @@
 - [Asset Harvester](asset_harvester/)
 - [Apple SHARP](apple_sharp/)
 - [SHARP CoreML companion](sharp_coreml_cuda/)
+- [NVComposer](nvcomposer/)
 
 ## Image reconstruction
 
@@ -116,6 +121,7 @@
 ## Portrait generation
 
 - [FaceGen v1](facegen_v1/)
+- [Vec2Face](vec2face/)
 
 ## Dog image generation
 
@@ -131,6 +137,16 @@
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [Kandinsky 3](kandinsky_3/)
 
+## Text to image
+
+- [Meissonic](meissonic/)
+- [Monetico](monetico/)
+- [DeciDiffusion v1.0](deci_diffusion_v1/)
+- [OOO Anima](ooo_anima/)
+- [AnimaYume v0.2](anima_yume/)
+- [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
+- [PRXPixel T2I](prxpixel_t2i/)
+
 ## Stable Diffusion 1.x and 2.x
 
 - [360 Diffusion LoRA](panorama_360_diffusion_lora/)
@@ -143,10 +159,7 @@
 - [NAI Anime v1 Curated](nai_anime_v1_curated/)
 - [SD 1.5 IP-Adapter with a text prior](ip_adapter_sd15_text_prior/)
 - [IP-Adapter FaceID](ip_adapter_faceid/)
-- [Kolors FaceID Plus](kolors_faceid_plus/)
-- [StoryMaker](storymaker/)
 - [Arc2Face](arc2face/)
-- [Vec2Face](vec2face/)
 - [Modern Disney Diffusion](mo_di_diffusion/)
 - [Redshift Diffusion](redshift_diffusion/)
 - [Classic Animation Diffusion](classic_anim_diffusion/)
@@ -159,12 +172,6 @@
 - [Archer Diffusion](archer_diffusion/)
 - [TrinArt CUDA Successor](trinart_cuda_successor/)
 - [Arcane Diffusion](arcane_diffusion/)
-- [Meissonic](meissonic/)
-- [Monetico](monetico/)
-- [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
-- [BigLoveKlein1 FP8](biglove_klein_1_fp8/)
-- [FALAI FLUX.2-dev Turbo Q8_0](falai_flux2_dev_turbo_q8_0/)
-- [FLUX.2-dev IQ4_NL](gguf_org_flux2_dev_iq4_nl/)
 - [Diffusion Fashion](diffusion_fashion/)
 - [Stable Diffusion Naruto](sd_naruto/)
 - [BK-SDM-Tiny](bk_sdm_tiny/)
@@ -342,7 +349,6 @@
 - [Small Stable Diffusion](small_sd/)
 - [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
 - [All-In-One Pixel Model](all_in_one_pixel_model/)
-- [DeciDiffusion v1.0](deci_diffusion_v1/)
 - [Kenshi 01](kenshi_01_clipfix/)
 - [7th Test](seventh_test/)
 - [Paragon v1.0](paragon_v1_0/)
@@ -359,6 +365,13 @@
 - [Disco Diffusion Style](disco_diffusion_style/)
 - [Hergé Style](herge_style/)
 - [Segmind Tiny-SD](tiny_sd/)
+- [HimawariMix v8](himawari_mix_v8/)
+- [Elden Ring Diffusion](elden_ring_diffusion/)
+- [Redshift Diffusion 768](redshift_diffusion_768/)
+- [SakuraMix v4](sakura_mix_v4/)
+- [Basil Mix](basil_mix/)
+- [Comic Diffusion](comic_diffusion/)
+- [NAI Anime v1 Full](nai_anime_v1_full/)
 
 ## SDXS
 
@@ -401,30 +414,14 @@
 - [Boreal FLUX Dev v2](boreal_flux_dev_v2/)
 - [FLUX Isometric Skeumorphic 3D](flux_isometric_skeumorphic/)
 - [FLUX Dark Fantasy Illustration v2 LoRA](nerijs_flux_dark_fantasy/)
+- [Jovie MJ5 FLUX LoRA](jovie_flux_mj5/)
+- [FLUX Yarn Art](flux_yarn_art/)
 
 ## FLUX.1 checkpoints
 
 - [FLUX.1 Depth [dev]](flux_1_depth_dev/)
 - [Jasper FLUX Depth ControlNet](jasper_flux_controlnet_depth/)
 - [FLUX.1 Layout ControlNet](flux_1_layout_controlnet/)
-- [LoGeR](loger/)
-- [Wav2Vec2 Base 960h](wav2vec2_base_960h/)
-- [AnySplat](anysplat/)
-- [SAIL-Recon](sail_recon/)
-- [UltraShape](ultrashape/)
-- [MeshGPT-preview](meshgpt_preview/)
-- [Michelangelo](michelangelo/)
-- [PartCrafter](partcrafter/)
-- [TripoSG](triposg/)
-- [Reloc3r-512](reloc3r_512/)
-- [Fast3R ViT-Large 512](fast3r/)
-- [VGGSfM](vggsfm/)
-- [MonST3R](monst3r/)
-- [Human3R](human3r/)
-- [MASt3R](mast3r/)
-- [Align3R Depth Pro](align3r_depthpro/)
-- [MV-DUSt3R](mv_dust3r/)
-- [STream3R](stream3r/)
 - [Jasper FLUX Upscaler](jasper_flux_upscaler/)
 - [Jasper FLUX Surface Normals](flux_surface_normals_controlnet/)
 - [FLUX.1 Canny [dev]](flux_1_canny_dev/)
@@ -440,6 +437,8 @@
 - [FHDR FLUX](fhdr_flux/)
 - [FLUX.1 Schnell](flux_1_schnell/)
 - [FLUX.1 Lite 8B Alpha](flux_lite_8b_alpha/)
+- [Boreal FLUX Dev v0.4](boreal_flux_dev/)
+- [LibreFLUX](libreflux/)
 
 ## FLUX.2
 
@@ -495,6 +494,11 @@
 - [FLUX.2 Klein 9B NVFP4](flux2_klein_9b_nvfp4_edit/)
 - [FLUX.2 Klein Base 4B NVFP4](flux2_klein_base_4b_nvfp4_edit/)
 - [FLUX.2 Klein Base 9B NVFP4](flux2_klein_base_9b_nvfp4_edit/)
+- [Diroverflo FLUX.2 Klein 9B LoRA](diroverflo_flux_klein_9b/)
+- [BigLoveKlein1 FP8](biglove_klein_1_fp8/)
+- [FALAI FLUX.2-dev Turbo Q8_0](falai_flux2_dev_turbo_q8_0/)
+- [FLUX.2-dev IQ4_NL](gguf_org_flux2_dev_iq4_nl/)
+- [Pixel Art LoRA for FLUX.2 Klein 4B](klein_pixel_art/)
 
 ## Stable Diffusion XL
 
@@ -549,11 +553,9 @@
 - [Illustrious EyeSize Slider](illustrious_eye_size/)
 - [Tempest v0.1](tempest_v0_1/)
 - [Hotshot SDXL-512](hotshot_sdxl_512/)
-- [Hotshot-XL](hotshot_xl/)
 - [Waifu Diffusion XL Aesthetic 0.9](waifu_diffusion_xl/)
 - [Illustrious XL v1.0](illustrious_xl_v1_0/)
 - [NitroSD-Realism](nitrofusion_realism/)
-- [Boreal FLUX Dev v0.4](boreal_flux_dev/)
 - [Juggernaut XI v11](juggernaut_xi_v11/)
 - [Juggernaut XL v9](juggernaut_xl_v9/)
 - [Evo-Ukiyoe v1](evo_ukiyoe/)
@@ -567,6 +569,9 @@
 - [Pony Diffusion V6 XL](pony_diffusion_v6_xl/)
 - [SDXL Wrong LoRA](sdxl_wrong_lora/)
 - [SDXL Perturbed Attention Guidance](sdxl_perturbed_attention_guidance/)
+- [Nunchaku SDXL INT4](nunchaku_sdxl/)
+- [Taiyi Stable Diffusion XL 3.5B](taiyi_sd_xl_3_5b/)
+- [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)
 
 ## Medical imaging
 
@@ -718,6 +723,7 @@
 - [Swin2SR Classical 2×](swin2sr_classical_x2/)
 - [Swin2SR Lightweight 2×](swin2sr_lightweight_x2/)
 - [Swin2SR Realworld 4× BSRGAN-PSNR](swin2sr_realworld_x4/)
+- [StableSR Turbo](stablesr_turbo/)
 
 ## AiM
 
@@ -749,6 +755,9 @@
 - [Room Segmentation ControlNet](controlnet_seg_room/)
 - [Stable Diffusion 2 inpainting](sd2_inpainting/)
 - [SD-Turbo image-to-image](sd_turbo_img2img/)
+- [Kolors FaceID Plus](kolors_faceid_plus/)
+- [StoryMaker](storymaker/)
+- [InstantID](instantid/)
 
 ## InstructPix2Pix
 
@@ -792,8 +801,6 @@
 - [Ovedrive Qwen Edit 2509 NF4](ovedrive_qwen_edit_2509_nf4/)
 - [Ovedrive Qwen Edit 2511 NF4](ovedrive_qwen_edit_2511_nf4/)
 - [Ovedrive Qwen Edit NF4](ovedrive_qwen_edit_nf4/)
-- [FASHN VTON 1.5](fashn_vton_15/)
-- [SpatialEdit-16B](spatialedit_16b/)
 - [Qwen-Image-Edit](qwen_image_edit/)
 - [Qwen-Image-Edit-2509](qwen_image_edit_2509/)
 - [Qwen-Image-Edit-2511](qwen_image_edit_2511/)
@@ -860,7 +867,6 @@
 ## JoyAI
 
 - [JoyAI Image Edit](joyai_image_edit/)
-- [NextStep-1-Large-Edit](nextstep_1_large_edit/)
 
 ## LongCat-Image
 
@@ -874,7 +880,6 @@
 
 - [Qwen-Image](qwen_image/)
 - [Nunchaku Qwen-Image INT4](nunchaku_qwen_image/)
-- [Nunchaku SDXL INT4](nunchaku_sdxl/)
 - [Qwen-Image-2512](qwen_image_2512/)
 - [Qwen 360 Diffusion](qwen_360_diffusion/)
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
@@ -943,6 +948,8 @@
 - [Fuse It Kontext LoRA](fuse_it_kontext_lora/)
 - [Light Fix Kontext LoRA](light_fix_kontext_lora/)
 - [Sketch to Image Kontext LoRA](sketch_to_image_kontext_lora/)
+- [Relighting Kontext LoRA v3](relighting_kontext_lora_v3/)
+- [Ghibli Kontext LoRA](ghibli_kontext_lora/)
 
 ## Video reconstruction
 
@@ -951,6 +958,16 @@
 - [PrunaVAED](prunavaed/)
 - [MotionCrafter](motioncrafter/)
 - [ROSE](rose/)
+
+## Video generation
+
+- [Hotshot-XL](hotshot_xl/)
+- [AMD Hummingbird 0.9B](amd_hummingbird_t2v/)
+- [VideoCrafter2](videocrafter2/)
+- [Open-Sora-Plan v1.3](open_sora_plan_v13/)
+- [Open-Sora v2](opensora_v2/)
+- [Linum-v2 720p](linum_v2_720p/)
+- [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 
 ## LTX
 
@@ -967,7 +984,6 @@
 - [LTX-2 Camera Control Jib Down](ltx2_camera_jib_down/)
 - [LTX-2 Camera Control Static](ltx2_camera_static/)
 - [LTX 2.3 CRT Animation](ltx23_crt_animation/)
-
 - [Lora-Daddy LTX 2.3 Transition](ltx23_lora_daddy_transition/)
 - [LTX-2.3 Transition LoRA](ltx23_transition_lora/)
 - [Sulphur 2 Q4_K_M (aman5g)](sulphur_2_q4_k_m/)
@@ -977,11 +993,9 @@
 - [LTX-2.3 Distilled INT4](ltx23_mlx_q4_cuda/)
 - [LTX 2.3 FP8 Quants](ltx23_quants/)
 - [LTX-2.3 22B Distilled NVFP4](ltx23_distilled_nvfp4/)
-
 - [Scrappy-Doo LTX-2.3 Pixar Toon](scrappy_pixar_toon/)
 - [LTX 2.3 VR-Outpaint IC-LoRA](ltx23_vr_outpaint/)
 - [LTX-2 IC-LoRA Detailer](ltx2_ic_lora_detailer/)
-
 - [Drbaph LTX-2.3 FP8](drbaph_ltx23_fp8/)
 - [LTX-2 LoRA TEAR](ltx2_lora_tear/)
 - [LTX-2 Squish](ltx2_squish/)
@@ -1009,11 +1023,21 @@
 - [Singularity LTX-2.3 OmniCine V1](singularity_ltx23_omnicine/)
 - [VBVR-LTX 2.3](vbvr_ltx23/)
 - [LTX-2.3 Googly Eyes](ltx23_googlyeyes/)
+- [LTX 2.3 Dev GGUF](ltx23_dev_gguf/)
+- [LTX-2.3 Chinese Drama Canny](ltx23_chinese_drama_canny/)
+- [LTX-2.3 Ingredients](ltx23_ingredients/)
+- [LTX-2.3 Ingredients Multishot](ltx23_ingredients_multishot/)
+- [LTX-2.3 Relight](ltx23_relight/)
+- [LTX-2.3 3DREAL](ltx23_3dreal/)
+- [LTX-2.3 Colorizer](ltx23_colorizer/)
+- [LTX-2.3 MergeGreen](ltx23_mergegreen/)
+- [LTX-2 Pose Control](ltx2_pose_control/)
+- [LTX Best Face ID](ltx_best_face_id/)
+- [LTX-2.3 ICEdit Insight](ltx23_iced_insight/)
 
 ## Wan and image-to-video models
 
 - [BindWeave 14B](bindweave/)
-
 - [CineScale 1.3B](cinescale_1_3b/)
 - [Allegro T2V 40×720p](allegro_t2v_40x720p/)
 - [ContentV-8B](contentv_8b/)
@@ -1169,6 +1193,23 @@
 - [TripoSR](triposr/)
 - [TripoSR-iOS](triposr_ios/)
 - [WaLa-SV-1B](wala_sv_1b/)
+- [LoGeR](loger/)
+- [AnySplat](anysplat/)
+- [SAIL-Recon](sail_recon/)
+- [UltraShape](ultrashape/)
+- [MeshGPT-preview](meshgpt_preview/)
+- [Michelangelo](michelangelo/)
+- [PartCrafter](partcrafter/)
+- [TripoSG](triposg/)
+- [Reloc3r-512](reloc3r_512/)
+- [Fast3R ViT-Large 512](fast3r/)
+- [VGGSfM](vggsfm/)
+- [MonST3R](monst3r/)
+- [Human3R](human3r/)
+- [MASt3R](mast3r/)
+- [Align3R Depth Pro](align3r_depthpro/)
+- [MV-DUSt3R](mv_dust3r/)
+- [STream3R](stream3r/)
 
 ## PixelDiT
 
@@ -1224,6 +1265,7 @@
 - [SDXL 1.0 Inpainting 0.1](sdxl_inpainting_0_1/)
 - [RealVisXL V4.0 inpainting](realvisxl_v4_inpainting/)
 - [SDXL InstructPix2Pix 768](sdxl_instructpix2pix_768/)
+- [Kolors Inpainting](kolors_inpainting/)
 
 ## FLUX.1 inpainting
 
@@ -1274,6 +1316,10 @@
 - [UMO OmniGen2](umo_omnigen2/)
 - [VINCIE-3B](vincie_3b/)
 - [Kandinsky 2.1 image editing](kandinsky_2_1_img2img/)
+- [FASHN VTON 1.5](fashn_vton_15/)
+- [SpatialEdit-16B](spatialedit_16b/)
+- [NextStep-1-Large-Edit](nextstep_1_large_edit/)
+- [VAREdit](varedit/)
 
 ## Image watermarking
 
@@ -1309,47 +1355,3 @@
 - [PhyMotion Causal Forcing](phymotion_causal_forcing/)
 - [Kairos 4B 480p Pretrained](kairos_pretrained_480p/)
 - [Kairos Robot 4B 480p Distilled](kairos_robot_distilled_480p/)
-
-## Image and video models
-
-- [AMD Hummingbird 0.9B](amd_hummingbird_t2v/)
-- [VideoCrafter2](videocrafter2/)
-- [OOO Anima](ooo_anima/)
-- [AnimaYume v0.2](anima_yume/)
-- [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
-- [PRXPixel T2I](prxpixel_t2i/)
-- [Open-Sora-Plan v1.3](open_sora_plan_v13/)
-- [Open-Sora v2](opensora_v2/)
-- [Linum-v2 720p](linum_v2_720p/)
-- [NVComposer](nvcomposer/)
-- [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
-- [HimawariMix v8](himawari_mix_v8/)
-- [Elden Ring Diffusion](elden_ring_diffusion/)
-- [Redshift Diffusion 768](redshift_diffusion_768/)
-- [Jovie MJ5 FLUX LoRA](jovie_flux_mj5/)
-- [Relighting Kontext LoRA v3](relighting_kontext_lora_v3/)
-- [SakuraMix v4](sakura_mix_v4/)
-- [Basil Mix](basil_mix/)
-- [Comic Diffusion](comic_diffusion/)
-- [Ghibli Kontext LoRA](ghibli_kontext_lora/)
-- [LTX 2.3 Dev GGUF](ltx23_dev_gguf/)
-- [Pixel Art LoRA for FLUX.2 Klein 4B](klein_pixel_art/)
-- [LTX-2.3 Chinese Drama Canny](ltx23_chinese_drama_canny/)
-- [LTX-2.3 Ingredients](ltx23_ingredients/)
-- [LTX-2.3 Ingredients Multishot](ltx23_ingredients_multishot/)
-- [LTX-2.3 Relight](ltx23_relight/)
-- [LTX-2.3 3DREAL](ltx23_3dreal/)
-- [LTX-2.3 Colorizer](ltx23_colorizer/)
-- [LTX-2.3 MergeGreen](ltx23_mergegreen/)
-- [LTX-2 Pose Control](ltx2_pose_control/)
-- [LTX Best Face ID](ltx_best_face_id/)
-- [InstantID](instantid/)
-- [StableSR Turbo](stablesr_turbo/)
-- [NAI Anime v1 Full](nai_anime_v1_full/)
-- [Taiyi Stable Diffusion XL 3.5B](taiyi_sd_xl_3_5b/)
-- [FLUX Yarn Art](flux_yarn_art/)
-- [LibreFLUX](libreflux/)
-- [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)
-- [VAREdit](varedit/)
-- [LTX-2.3 ICEdit Insight](ltx23_iced_insight/)
-- [Kolors Inpainting](kolors_inpainting/)
