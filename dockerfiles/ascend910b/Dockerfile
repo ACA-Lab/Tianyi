@@ -2703,3 +2703,14 @@ RUN root=/opt/tianyi/rose && source="ROSE-$ROSE_REVISION" \
     && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth /opt/flux/sentencepiece* \
         /opt/tianyi/lbm/src/lpips "$root/" \
     && rm /tmp/rose.patch
+
+COPY deci-v1.env /tmp/
+RUN . /tmp/deci-v1.env && root=/opt/tianyi/deci-v1 \
+    && release="https://huggingface.co/Deci/DeciDiffusion-v1-0/resolve/$DECI_V1_REVISION" \
+    && mkdir -p "$root" && cd "$root" \
+    && curl -fsSL "$release/pipeline.py" -o deci_v1.py \
+    && echo "827c6d289d444c3f04cac9b7800c914ce69de61ac0a4c82dd32d7b807a305037  deci_v1.py" | sha256sum -c - \
+    && sed -i '1i# Modified by Tianyi: update the Transformer2DModelOutput import for Diffusers 0.36.' deci_v1.py \
+    && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' deci_v1.py \
+    && curl -fsSL "$release/LICENSE-MODEL.md" -o LICENSE-MODEL.md \
+    && cp /usr/share/common-licenses/Apache-2.0 LICENSE

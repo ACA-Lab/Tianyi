@@ -332,6 +332,7 @@
 - [Small Stable Diffusion](small_sd/)
 - [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
 - [All-In-One Pixel Model](all_in_one_pixel_model/)
+- [DeciDiffusion v1.0](deci_diffusion_v1/)
 - [Kenshi 01](kenshi_01_clipfix/)
 - [7th Test](seventh_test/)
 - [Paragon v1.0](paragon_v1_0/)
