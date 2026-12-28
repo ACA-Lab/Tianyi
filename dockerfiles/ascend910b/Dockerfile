@@ -2714,3 +2714,6 @@ RUN . /tmp/deci-v1.env && root=/opt/tianyi/deci-v1 \
     && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' deci_v1.py \
     && curl -fsSL "$release/LICENSE-MODEL.md" -o LICENSE-MODEL.md \
     && cp /usr/share/common-licenses/Apache-2.0 LICENSE
+
+# Expose the Philox extension without putting IMM's NumPy 1.26 on the import path.
+RUN ln -s /opt/tianyi/imm/_imm_normal.so /usr/local/lib/python3.10/site-packages/

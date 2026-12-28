@@ -10,21 +10,27 @@ from diffusers import ShapEPipeline
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, device="cuda"):
     torch.set_num_threads(4)
     return ShapEPipeline.from_pretrained(
         checkpoint["repo_id"],
         revision=checkpoint["revision"],
         torch_dtype=torch.float16,
         use_safetensors=False,
-    ).to("cuda")
+    ).to(device)
 
 
 @torch.inference_mode()
-def generate(pipe, condition, seed, output, sampling):
+def generate(
+    pipe, condition, seed, output, sampling, device="cuda", *, initial_noise=None
+):
+    if initial_noise is None:
+        noise = {"generator": torch.Generator(device).manual_seed(seed)}
+    else:
+        noise = {"latents": initial_noise(seed, device)}
     frames = pipe(
         condition,
-        generator=torch.Generator("cuda").manual_seed(seed),
+        **noise,
         output_type="pil",
         **sampling,
     ).images[0]
@@ -33,7 +39,7 @@ def generate(pipe, condition, seed, output, sampling):
         frame.save(output / f"frame_{index:02d}.png")
 
 
-def main():
+def main(device="cuda", *, initial_noise=None):
     config = json.loads(CONFIG.read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -47,7 +53,7 @@ def main():
         if args.requests
         else [{"prompt": args.prompt, "seed": args.seed, "output": str(args.output)}]
     )
-    pipe = load_pipeline(config["checkpoint"])
+    pipe = load_pipeline(config["checkpoint"], device)
     for request in requests:
         generate(
             pipe,
@@ -55,6 +61,8 @@ def main():
             request["seed"],
             Path(request["output"]),
             config["sampling"],
+            device=device,
+            initial_noise=initial_noise,
         )
 
 

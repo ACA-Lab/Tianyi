@@ -40,6 +40,7 @@ static float normal_cos_f64(float x, float y) {
 
 PYBIND11_MODULE(_imm_normal, module) {
     using mufu_model::minimal::Path;
+    module.def("radius", pybind11::vectorize(radius));
     module.def("normal", pybind11::vectorize(normal<Path::SIN>));
     module.def("normal_cos_f64", pybind11::vectorize(normal_cos_f64));
     module.def("normal_cos", pybind11::vectorize(normal<Path::COS>));
