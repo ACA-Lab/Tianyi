@@ -1119,6 +1119,7 @@
 - [Remade Deflate](remade_deflate/)
 - [Remade Dolly Effect](remade_dolly_effect/)
 - [Remade Electrify](remade_electrify/)
+- [Remade Explode](remade_explode/)
 - [Remade Gun-Shooting](remade_gun_shooting/)
 - [Remade Inflate](remade_inflate/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
