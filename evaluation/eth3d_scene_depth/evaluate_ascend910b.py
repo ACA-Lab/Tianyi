@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
     "map_anything": "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps",
     "map_anything_apache": "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps",
+    "map_anything_v1": "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps",
     "dvlt": "/opt/eth3d:/opt/tianyi/dvlt/src",
     "vgg_ttt": "/opt/eth3d:/opt/tianyi/vgg-ttt",
     "hunyuanworld_mirror": "/opt/eth3d:/opt/tianyi/worldmirror",

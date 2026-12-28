@@ -1069,6 +1069,7 @@
 - [HunyuanWorld-Mirror](hunyuanworld_mirror/)
 - [MapAnything](map_anything/)
 - [MapAnything Apache](map_anything_apache/)
+- [MapAnything v1](map_anything_v1/)
 
 ## Lumina
 
