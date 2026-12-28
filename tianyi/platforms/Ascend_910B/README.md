@@ -1120,6 +1120,7 @@
 - [Pixal3D](pixal3d/)
 - [Sat3DGen](sat3dgen/)
 - [Shap-E](shap_e/)
+- [SLAM3R Image-to-Points](slam3r_i2p/)
 - [SpatialGen-1.0](spatialgen_1_0/)
 - [3DVQVAE](shape_3d_vqvae/)
 - [Stable Fast 3D](stable_fast_3d/)

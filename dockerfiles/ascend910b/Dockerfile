@@ -3072,3 +3072,9 @@ RUN root=/opt/tianyi/wbench && mega="$root/third_party/mega-sam" \
     && patch -l --fuzz=0 -p1 -d "$mega" < /tmp/gamecraft-megasam.patch \
     && patch -l --fuzz=0 -p1 -d "$mega" < /tmp/wbench.patch \
     && rm /tmp/wbench.tgz /tmp/mega*.tgz /tmp/gamecraft-*.patch /tmp/wbench.patch
+
+COPY model-sources.env /tmp/model-sources.env
+RUN set -e; . /tmp/model-sources.env; root=/opt/tianyi/slam3r; mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/$SLAM3R_REVISION" -o /tmp/slam3r.tgz \
+    && tar -xzf /tmp/slam3r.tgz --strip-components=1 -C "$root" --wildcards '*/slam3r' '*/LICENSE' \
+    && rm /tmp/slam3r.tgz /tmp/model-sources.env
