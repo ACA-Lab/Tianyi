@@ -1126,6 +1126,7 @@
 - [Remade Fantasy Landscapes](remade_fantasy_landscapes/)
 - [Remade Gun-Shooting](remade_gun_shooting/)
 - [Remade Inflate](remade_inflate/)
+- [Remade Jungle](remade_jungle/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
