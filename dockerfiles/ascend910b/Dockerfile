@@ -3123,3 +3123,17 @@ RUN root=/opt/tianyi/physx-anything \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-trellis.patch \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/insightface/easydict "$root/" \
     && rm /tmp/physx.tgz /tmp/physx-anything-inference.patch /tmp/physx-trellis.patch
+
+ARG PHYSX_OMNI_REVISION=46fa1cd0b6883d4d14431d51c3326ef80a85ef64
+COPY physx-omni-inference.patch ascend910b/physx-trellis.patch ascend910b/physx-omni.patch /tmp/
+RUN root=/opt/tianyi/physx-omni \
+    && mkdir -p "$root" \
+    && source="PhysX-Omni-$PHYSX_OMNI_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ziangcao0312/PhysX-Omni/tar.gz/$PHYSX_OMNI_REVISION" -o /tmp/physx.tgz \
+    && tar -xzf /tmp/physx.tgz -C "$root" --strip-components=1 "$source/trellis" "$source/dataset/example_64_finetune_rle.txt" "$source/1vlm_demo.py" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-omni-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-trellis.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-omni.patch \
+    && mv "$root/1vlm_demo.py" "$root/physx_omni_voxels.py" \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/insightface/easydict "$root/" \
+    && rm /tmp/physx.tgz /tmp/physx-omni-inference.patch /tmp/physx-trellis.patch /tmp/physx-omni.patch

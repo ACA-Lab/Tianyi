@@ -1,0 +1,9 @@
+--- a/1vlm_demo.py
++++ b/1vlm_demo.py
+@@ -9 +8,0 @@
+-from rembg import remove
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -390 +390 @@
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()

@@ -6,7 +6,7 @@ import subprocess
 
 from evaluation.ascend910b import ROOT
 
-MODELS = ("physx_anything",)
+MODELS = ("physx_anything", "physx_omni")
 
 
 def main():
