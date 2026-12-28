@@ -29,6 +29,7 @@
 ## Novel view synthesis
 
 - [GeoQuery](geoquery/)
+- [Asset Harvester](asset_harvester/)
 - [SHARP CoreML companion](sharp_coreml_cuda/)
 
 ## Image reconstruction

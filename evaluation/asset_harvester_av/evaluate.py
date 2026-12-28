@@ -35,11 +35,25 @@ def main():
     )
     args = parser.parse_args()
     output = args.output_dir.resolve()
+    evaluate(
+        output,
+        ROOT / "tianyi/models/asset_harvester/run.sh",
+        [
+            ROOT / "scripts/run_a100.sh",
+            "a100-cu124-asset-harvester",
+            "python",
+            "-m",
+            "evaluation.asset_harvester_av.score",
+        ],
+    )
+
+
+def evaluate(output, launcher, scorer, *, env=None):
     download_views(output / "data")
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
+    env = {**os.environ, **(env or {}), "TIANYI_OUTPUT_DIR": str(output)}
     subprocess.run(
         [
-            ROOT / "tianyi/models/asset_harvester/run.sh",
+            launcher,
             "--data-root",
             "/outputs/data",
             "--output-dir",
@@ -54,11 +68,7 @@ def main():
     )
     subprocess.run(
         [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-asset-harvester",
-            "python",
-            "-m",
-            "evaluation.asset_harvester_av.score",
+            *scorer,
             "--ply",
             f"/outputs/generated/{SAMPLE}/gaussians.ply",
             "--reference",

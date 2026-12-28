@@ -31,6 +31,10 @@ FROM philox AS lgm_raster
 COPY ascend910b/lgm_blend.cpp /tmp/
 RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/lgm_blend.cpp -o /tmp/blend.so
 
+FROM philox AS asset_harvester_raster
+COPY ascend910b/asset-harvester.cpp /tmp/
+RUN g++ -std=c++17 -O3 -ffp-contract=fast -march=native -fopenmp -shared -fPIC /tmp/asset-harvester.cpp -o /tmp/raster.so
+
 FROM philox AS sharp_raster
 COPY ascend910b/sharp.cpp /tmp/
 RUN g++ -std=c++17 -O3 -fopenmp -shared -fPIC /tmp/sharp.cpp -o /tmp/composite.so
@@ -2565,3 +2569,17 @@ RUN root=/opt/tianyi/sharp && mkdir -p "$root" \
     && sed -i 's/\.repeat(target_shape)/.expand(-1, 3, -1, -1, -1)/g' "$root/src/sharp/models/composer.py" \
     && ln -s /opt/wan/timm "$root/" \
     && python -m pip install --no-cache-dir --no-deps --target "$root" plyfile==1.1.5
+
+ARG ASSET_HARVESTER_REVISION=fc581868172b284ca50a1fa70825e73769791713
+COPY asset-harvester-inference.patch ascend910b/asset-harvester.patch /tmp/
+COPY --from=asset_harvester_raster /tmp/raster.so /opt/tianyi/asset-harvester/
+RUN root=/opt/tianyi/asset-harvester \
+    && source="asset-harvester-$ASSET_HARVESTER_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/asset-harvester/tar.gz/$ASSET_HARVESTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/THIRD_PARTY_LICENSE.txt" \
+            "$source/asset_harvester" "$source/run_inference.py" "$source/benchmark/utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/asset-harvester-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/asset-harvester.patch \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/wan/timm "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" roma==1.6.1 \
+    && rm /tmp/asset-harvester*.patch
