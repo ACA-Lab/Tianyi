@@ -1,0 +1,29 @@
+--- a/ldm/models/diffusion/ddim.py
++++ b/ldm/models/diffusion/ddim.py
+@@ -18,0 +19 @@
++        self.noise_like = noise_like
+@@ -31,2 +32,2 @@
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            if attr.device != self.model.device:
++                attr = attr.to(self.model.device)
+@@ -138 +139 @@
+-            img = torch.randn(shape, device=device)
++            img = self.noise_like(shape, device)
+@@ -237 +238 @@
+-        noise = sigma_t * noise_like(x.shape, device, repeat_noise) * temperature
++        noise = sigma_t * self.noise_like(x.shape, device, repeat_noise) * temperature
+--- a/ldm/models/diffusion/ddpm.py
++++ b/ldm/models/diffusion/ddpm.py
+@@ -20 +20 @@
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+--- a/clip/clip.py
++++ b/clip/clip.py
+@@ -6 +6 @@
+-from pkg_resources import packaging
++import packaging.version
+--- a/ldm/util.py
++++ b/ldm/util.py
+@@ -13 +12,0 @@
+-import matplotlib.pyplot as plt

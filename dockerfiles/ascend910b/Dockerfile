@@ -3137,3 +3137,25 @@ RUN root=/opt/tianyi/physx-omni \
     && mv "$root/1vlm_demo.py" "$root/physx_omni_voxels.py" \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/insightface/easydict "$root/" \
     && rm /tmp/physx.tgz /tmp/physx-omni-inference.patch /tmp/physx-trellis.patch /tmp/physx-omni.patch
+
+ARG ZERO123_REVISION=f426883b1a7353d91ddc34a551dd91b6223e4ce8
+ARG ZERO123_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
+COPY model-sources.env zero123-inference.patch ascend910b/zero123.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/zero123 && mkdir -p "$root" \
+    && source="zero123-$ZERO123_REVISION" && clip="CLIP-$ZERO123_CLIP_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/cvlab-columbia/zero123/tar.gz/$ZERO123_REVISION" -o /tmp/zero123.tgz \
+    && tar -xzf /tmp/zero123.tgz -C "$root" --strip-components=2 "$source/zero123/ldm" "$source/zero123/configs" \
+    && tar -xOzf /tmp/zero123.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/CLIP/tar.gz/$ZERO123_CLIP_REVISION" -o /tmp/zero123-clip.tgz \
+    && tar -xzf /tmp/zero123-clip.tgz -C "$root" --strip-components=1 "$clip/clip" \
+    && tar -xOzf /tmp/zero123-clip.tgz "$clip/LICENSE" > "$root/clip/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/CompVis/taming-transformers/tar.gz/$DIFFREE_TAMING_REVISION" -o /tmp/taming.tgz \
+    && tar -xzf /tmp/taming.tgz -C "$root" --strip-components=1 "taming-transformers-$DIFFREE_TAMING_REVISION/taming" \
+    && tar -xOzf /tmp/taming.tgz "taming-transformers-$DIFFREE_TAMING_REVISION/License.txt" > "$root/taming/License.txt" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zero123-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zero123.patch \
+    && ln -s /opt/tianyi/ultrashape/pytorch_lightning* /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/arm-nss/lightning_utilities* \
+        /opt/tianyi/diffree/torchmetrics* /opt/comfy/kornia* /opt/pixart/ftfy /opt/pixart/wcwidth \
+        /opt/audio/pooch /opt/audio/platformdirs /opt/wan/cv2 "$root/" \
+    && rm /tmp/zero123.tgz /tmp/zero123-clip.tgz /tmp/taming.tgz /tmp/model-sources.env /tmp/zero123-inference.patch /tmp/zero123.patch
