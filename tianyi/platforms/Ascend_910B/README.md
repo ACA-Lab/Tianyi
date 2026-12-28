@@ -1021,6 +1021,7 @@
 - [SANA-WM Bidirectional](sana_wm/)
 - [StereoPilot](stereopilot/)
 - [Text2Video-Zero Arcane](text2video_zero_arcane/)
+- [Text2Video-Zero Avatar](text2video_zero_avatar/)
 - [Vista4D](vista4d/)
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
