@@ -14,7 +14,7 @@ else
     set -- python "$@"
 fi
 
-exec docker run --rm \
+exec docker run --rm --shm-size=2g \
     --device "/dev/davinci${NPU_ID:-0}" \
     --device /dev/davinci_manager --device /dev/devmm_svm --device /dev/hisi_hdc \
     -v /usr/local/Ascend:/usr/local/Ascend:ro \
