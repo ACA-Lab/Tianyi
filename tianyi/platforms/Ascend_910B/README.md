@@ -445,6 +445,7 @@
 
 - [FLUX.2-dev Turbo](fal_flux2_dev_turbo/)
 - [AsymFLUX.2 Klein 9B](asymflux2_klein_9b/)
+- [Bonsai Image Binary 4B](bonsai_image_binary_4b_gemlite/)
 - [Klein 9B 360° outpainting](klein_9b_360_erp_outpaint/)
 - [Klein 9B Face Swap](klein_9b_synvis_face_swap/)
 - [ExpressionControl](expression_control/)

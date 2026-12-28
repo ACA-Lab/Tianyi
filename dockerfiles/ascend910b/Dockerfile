@@ -3404,3 +3404,13 @@ RUN . /tmp/model-sources.env \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0 \
     && rm /tmp/step1x.tgz /tmp/step1x-i1258.patch /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/bonsai && mkdir -p "$root" \
+    && url="https://raw.githubusercontent.com/PrismML-Eng/image-studio/$BONSAI_STUDIO_REVISION" \
+    && curl -fsSL --retry 3 "$url/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL --retry 3 "$url/backend_gpu/diffusion_klein.py" -o "$root/diffusion_klein.py" \
+    && echo "724164611ef03949d2c2c4ed37ee7834c2e54941a8654691bb18a03a5ea38775  $root/diffusion_klein.py" | sha256sum -c - \
+    && sed -i 's/Flux2Pipeline\._unpack_latents_with_ids(latents, latent_ids)/latents.transpose(1, 2).reshape(1, 128, h_lat \/\/ 2, w_lat \/\/ 2)/' "$root/diffusion_klein.py" \
+    && rm /tmp/model-sources.env
