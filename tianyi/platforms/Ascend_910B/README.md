@@ -1308,6 +1308,7 @@
 - [AMD Hummingbird 0.9B](amd_hummingbird_t2v/)
 - [VideoCrafter2](videocrafter2/)
 - [OOO Anima](ooo_anima/)
+- [AnimaYume v0.2](anima_yume/)
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
 - [PRXPixel T2I](prxpixel_t2i/)
 - [Open-Sora-Plan v1.3](open_sora_plan_v13/)
