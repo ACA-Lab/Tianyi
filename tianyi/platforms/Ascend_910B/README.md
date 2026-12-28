@@ -332,6 +332,7 @@
 - [Small Stable Diffusion](small_sd/)
 - [Qualcomm Stable Diffusion 1.5](qai_sd15_cuda/)
 - [All-In-One Pixel Model](all_in_one_pixel_model/)
+- [Paragon v1.0](paragon_v1_0/)
 - [Realistic Vision v2.0](realistic_vision_v2_0/)
 - [Realistic Vision V3.0 VAE](realistic_vision_v3_0_vae/)
 - [Realistic Vision V4.0 noVAE](realistic_vision_v4_0_novae/)

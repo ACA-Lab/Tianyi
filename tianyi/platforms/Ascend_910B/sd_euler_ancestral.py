@@ -1,4 +1,4 @@
-"""Generate images with Realistic Vision and Euler ancestral sampling on Ascend 910B."""
+"""Run Stable Diffusion with the Euler ancestral sampler on Ascend 910B."""
 
 from functools import partial
 from pathlib import Path
@@ -7,7 +7,6 @@ from unittest.mock import patch
 import torch
 from diffusers.schedulers import scheduling_euler_ancestral_discrete as euler
 
-from tianyi.models.realistic_vision import load_pipeline
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
@@ -26,7 +25,7 @@ def generate(pipe, prompt, *, seed, generator_device, **sampling):
         return pipe(prompt=prompt, latents=latents, **sampling).images[0]
 
 
-def main(name):
+def main(name, load_pipeline):
     use_fp32()
     torch.set_num_threads(4)
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
