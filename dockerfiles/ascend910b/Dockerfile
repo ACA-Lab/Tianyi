@@ -2771,3 +2771,14 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/flashvsr && source="FlashVSR-$F
     && patch --fuzz=0 -d "$root" -p1 < /tmp/flashvsr.patch \
     && ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/" \
     && rm /tmp/flashvsr.tgz
+
+COPY model-sources.env ascend910b/spectral-forcing.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/spectral-forcing && source="Spectral_Forcing-$SPECTRAL_FORCING_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/WeichenFan/Spectral_Forcing/tar.gz/$SPECTRAL_FORCING_REVISION" -o /tmp/spectral-forcing.tgz \
+    && echo '440d7ad87babe1800cab02e43450c625f0122933b7e941feff79e0c8137284b8  /tmp/spectral-forcing.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/denoiser.py" "$source/model_jit.py" "$source/util/model_util.py" "$source/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/spectral-forcing.patch \
+    && rm /tmp/spectral-forcing.tgz

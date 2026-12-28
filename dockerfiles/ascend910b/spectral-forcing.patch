@@ -1,0 +1,65 @@
+--- a/denoiser.py
++++ b/denoiser.py
+@@ -2,4 +2,5 @@
+ import torch.nn as nn
+ from model_jit import JiT_models
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+
+
+@@ -124,6 +125,13 @@
+         device = labels.device
+         bsz = labels.size(0)
+-        z = self.noise_scale * torch.randn(bsz, 3, self.img_size, self.img_size, device=device)
+-        timesteps = torch.linspace(0.0, 1.0, self.steps+1, device=device).view(-1, *([1] * z.ndim)).expand(-1, bsz, -1, -1, -1)
++        noise = draw_noise(
++            (bsz, 3, self.img_size, self.img_size),
++            generator=torch.default_generator,
++            device=device,
++            dtype=torch.float32,
++            fused_angle=True,
++        )
++        z = self.noise_scale * noise
++        timesteps = torch.linspace(0.0, 1.0, self.steps+1).to(device).view(-1, *([1] * z.ndim)).expand(-1, bsz, -1, -1, -1)
+
+         if self.method == "euler":
+--- a/model_jit.py
++++ b/model_jit.py
+@@ -301,7 +301,7 @@
+     L, S = query.size(-2), key.size(-2)
+     scale_factor = 1 / math.sqrt(query.size(-1))
+-    attn_bias = torch.zeros(query.size(0), 1, L, S, dtype=query.dtype).cuda()
+-
+-    with torch.cuda.amp.autocast(enabled=False):
++    attn_bias = torch.zeros(query.size(0), 1, L, S, dtype=query.dtype, device=query.device)
++
++    with torch.autocast(query.device.type,enabled=False):
+         attn_weight = query.float() @ key.float().transpose(-2, -1) * scale_factor
+     attn_weight += attn_bias
+@@ -384,5 +384,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, x, c):
+         shift, scale = self.adaLN_modulation(c).chunk(2, dim=1)
+@@ -406,5 +405,4 @@
+         )
+
+-    @torch.compile
+     def forward(self, x,  c, feat_rope=None):
+         shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self.adaLN_modulation(c).chunk(6, dim=-1)
+--- a/util/model_util.py
++++ b/util/model_util.py
+@@ -126,9 +126,9 @@
+             sin_pad = torch.zeros(num_cls_token, D, dtype=sin_img.dtype, device=sin_img.device)
+
+-            self.freqs_cos = torch.cat([cos_pad, cos_img], dim=0).cuda()  # [N_cls+N_img, D]
+-            self.freqs_sin = torch.cat([sin_pad, sin_img], dim=0).cuda()
++            self.register_buffer("freqs_cos", torch.cat([cos_pad, cos_img], dim=0), persistent=False)
++            self.register_buffer("freqs_sin", torch.cat([sin_pad, sin_img], dim=0), persistent=False)
+         else:
+-            self.freqs_cos = freqs.cos().view(-1, freqs.shape[-1]).cuda()
+-            self.freqs_sin = freqs.sin().view(-1, freqs.shape[-1]).cuda()
++            self.register_buffer("freqs_cos", freqs.cos().view(-1, freqs.shape[-1]), persistent=False)
++            self.register_buffer("freqs_sin", freqs.sin().view(-1, freqs.shape[-1]), persistent=False)
+
+     def forward(self, t): return  t * self.freqs_cos + rotate_half(t) * self.freqs_sin

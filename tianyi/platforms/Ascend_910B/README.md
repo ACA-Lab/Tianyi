@@ -652,6 +652,7 @@
 
 - [DiP ImageNet](dip_imagenet/)
 - [JiT-H/32](jit_h_32/)
+- [Spectral Forcing JiT-700M](spectral_forcing_700m/)
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
 - [MAR-Base](mar_base/)
 - [Luma IMM](luma_imm/)
