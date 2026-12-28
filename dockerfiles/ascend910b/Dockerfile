@@ -3191,3 +3191,18 @@ RUN root=/opt/tianyi/motionpro && mkdir -p "$root" \
         colorlog==6.12.0 open-clip-torch==3.3.0 kornia==0.7.3 kornia-rs==0.2.0 \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
     && rm /tmp/motionpro.tgz /tmp/motionpro-inference.patch /tmp/motionpro.patch
+
+ARG OPENSORA_V2_REVISION=7ad6a96a135feb81f755c84fb391818718f6beb2
+COPY opensora-v2-inference.patch ascend910b/opensora-v2.patch /tmp/
+RUN root=/opt/tianyi/opensora-v2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hpcaitech/Open-Sora/tar.gz/$OPENSORA_V2_REVISION" -o /tmp/opensora.tgz \
+    && tar -xzf /tmp/opensora.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/opensora' '*/configs/diffusion/inference' '*/scripts/diffusion/inference.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/opensora-v2-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/opensora-v2.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.6.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2025.2 tzdata==2025.2 \
+        mmengine==0.10.7 addict==2.4.0 yapf==0.43.0 rich==14.0.0 markdown-it-py==3.0.0 mdurl==0.1.2 \
+        termcolor==2.5.0 pygments==2.19.2 platformdirs==4.3.8 tomli==2.2.1 \
+    && ln -s /opt/tianyi/wam/six.py /opt/comfy/sentencepiece* "$root/deps/" \
+    && rm /tmp/opensora.tgz /tmp/opensora-v2-inference.patch /tmp/opensora-v2.patch

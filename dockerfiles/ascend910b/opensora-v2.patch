@@ -1,0 +1,254 @@
+--- a/opensora/models/__init__.py
++++ b/opensora/models/__init__.py
+@@ -1 +0,0 @@
+-from .dc_ae import *
+--- a/opensora/models/vae/__init__.py
++++ b/opensora/models/vae/__init__.py
+@@ -2 +1,0 @@
+-from .discriminator import N_LAYER_DISCRIMINATOR_3D
+--- a/opensora/utils/ckpt.py
++++ b/opensora/utils/ckpt.py
+@@ -0,0 +1,3 @@
++from __future__ import annotations
++
++from typing import TYPE_CHECKING
+@@ -13,3 +16,4 @@
+-from colossalai.booster import Booster
+-from colossalai.checkpoint_io import GeneralCheckpointIO
+-from colossalai.zero.low_level import LowLevelZeroOptimizer
++
++if TYPE_CHECKING:
++    from colossalai.booster import Booster
++    from colossalai.zero.low_level import LowLevelZeroOptimizer
+@@ -57,0 +62,2 @@
++    from colossalai.checkpoint_io import GeneralCheckpointIO
++
+@@ -129,2 +135 @@
+-        missing, unexpected = model.load_state_dict(ckpt, strict=strict)
+-        print_load_warning(missing, unexpected)
++        model.load_state_dict(ckpt, strict=True)
+--- a/opensora/utils/misc.py
++++ b/opensora/utils/misc.py
+@@ -0,0 +1,3 @@
++from __future__ import annotations
++
++from typing import TYPE_CHECKING
+@@ -12 +15,3 @@
+-from colossalai.cluster.dist_coordinator import DistCoordinator
++
++if TYPE_CHECKING:
++    from colossalai.cluster.dist_coordinator import DistCoordinator
+@@ -54 +59 @@
+-    log_message(text + ": %.1f GB", torch.cuda.memory_allocated() / GIGABYTE)
++    log_message(text + ": %.1f GB", torch.npu.memory_allocated() / GIGABYTE)
+@@ -64,3 +69,3 @@
+-    torch.cuda.synchronize()
+-    max_memory_allocated = torch.cuda.max_memory_allocated()
+-    max_memory_reserved = torch.cuda.max_memory_reserved()
++    torch.npu.synchronize()
++    max_memory_allocated = torch.npu.max_memory_allocated()
++    max_memory_reserved = torch.npu.max_memory_reserved()
+@@ -274 +279 @@
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+@@ -283 +288 @@
+-        torch.cuda.synchronize()
++        torch.npu.synchronize()
+@@ -331 +336 @@
+-        torch.cuda.nvtx.range_push(self.range_name)
++        torch.npu.nvtx.range_push(self.range_name)
+@@ -335 +340 @@
+-        torch.cuda.nvtx.range_pop()
++        torch.npu.nvtx.range_pop()
+@@ -371 +376 @@
+-            torch.cuda.cudart().cudaProfilerStart()
++            torch.npu.cudart().cudaProfilerStart()
+@@ -373 +378 @@
+-            torch.cuda.cudart().cudaProfilerStop()
++            torch.npu.cudart().cudaProfilerStop()
+--- a/opensora/models/text/conditioner.py
++++ b/opensora/models/text/conditioner.py
+@@ -1 +0,0 @@
+-from colossalai.shardformer import ShardConfig, ShardFormer
+@@ -5 +3,0 @@
+-from opensora.acceleration.shardformer.policy.t5_encoder import T5EncoderPolicy
+@@ -65,0 +64,3 @@
++    from colossalai.shardformer import ShardConfig, ShardFormer
++    from opensora.acceleration.shardformer.policy.t5_encoder import T5EncoderPolicy
++
+--- a/opensora/acceleration/checkpoint.py
++++ b/opensora/acceleration/checkpoint.py
+@@ -7 +6,0 @@
+-from colossalai.utils import get_current_device
+@@ -50 +49 @@
+-        x.data = x.data.to(get_current_device(), non_blocking=True)
++        x.data = x.data.to("npu:0", non_blocking=True)
+--- a/opensora/datasets/datasets.py
++++ b/opensora/datasets/datasets.py
+@@ -12 +11,0 @@
+-from .read_video import read_video
+@@ -202,0 +202,2 @@
++        from .read_video import read_video
++
+--- a/opensora/datasets/utils.py
++++ b/opensora/datasets/utils.py
+@@ -16 +16 @@
+-from torchvision.io import write_video
++from tianyi.platforms.Ascend_910B.wan import write_video
+@@ -20 +19,0 @@
+-from .read_video import read_video
+@@ -231 +230 @@
+-        write_video(save_path, x, fps=fps, video_codec="h264", options={"crf": str(crf)})
++        write_video(save_path, x, fps=fps, video_codec="libx264", options={"crf": str(crf)})
+@@ -379,0 +379,2 @@
++        from .read_video import read_video
++
+@@ -392 +393 @@
+-        write_video(path, resized_video, fps=int(info["video_fps"]), video_codec="h264")
++        write_video(path, resized_video, fps=int(info["video_fps"]), video_codec="libx264")
+--- a/opensora/models/vae/utils.py
++++ b/opensora/models/vae/utils.py
+@@ -193 +192,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -253 +251,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+--- a/opensora/models/mmdit/layers.py
++++ b/opensora/models/mmdit/layers.py
+@@ -25 +24,0 @@
+-from liger_kernel.ops.rms_norm import LigerRMSNormFunction
+@@ -68 +66,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -114,12 +111,0 @@
+-class FusedRMSNorm(RMSNorm):
+-    def forward(self, x: Tensor):
+-        return LigerRMSNormFunction.apply(
+-            x,
+-            self.scale,
+-            1e-6,
+-            0.0,
+-            "llama",
+-            False,
+-        )
+-
+-
+@@ -129,2 +115,2 @@
+-        self.query_norm = FusedRMSNorm(dim)
+-        self.key_norm = FusedRMSNorm(dim)
++        self.query_norm = RMSNorm(dim)
++        self.key_norm = RMSNorm(dim)
+--- a/opensora/models/mmdit/math.py
++++ b/opensora/models/mmdit/math.py
+@@ -3,2 +3 @@
+-from flash_attn import flash_attn_func as flash_attn_func_v2
+-from liger_kernel.ops.rope import LigerRopeFunction
++from tianyi.platforms.Ascend_910B.opensora_v2.ops import flash_attn_func, rotary
+@@ -7,14 +5,0 @@
+-
+-try:
+-    from flash_attn_interface import flash_attn_func as flash_attn_func_v3
+-
+-    SUPPORT_FA3 = True
+-except:
+-    SUPPORT_FA3 = False
+-
+-
+-def flash_attn_func(q: Tensor, k: Tensor, v: Tensor) -> Tensor:
+-    if SUPPORT_FA3:
+-        return flash_attn_func_v3(q, k, v)[0]
+-    return flash_attn_func_v2(q, k, v)
+-
+@@ -27 +12 @@
+-        q, k = LigerRopeFunction.apply(q, k, cos, sin)
++        q, k = rotary(q, k, cos, sin)
+@@ -51,0 +37,2 @@
++    target = pos.device
++    pos = pos.cpu()
+@@ -57 +44 @@
+-    return out.float()
++    return out.float().to(target)
+--- a/opensora/utils/sampling.py
++++ b/opensora/utils/sampling.py
+@@ -7,0 +8 @@
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+@@ -10 +10,0 @@
+-from peft import PeftModel
+@@ -362 +362 @@
+-    return torch.randn(
++    shape = (
+@@ -369,3 +368,0 @@
+-        device=device,
+-        dtype=dtype,
+-        generator=torch.Generator(device=device).manual_seed(seed),
+@@ -372,0 +370 @@
++    return PhiloxNoise(seed)(shape, device=device, dtype=dtype)
+@@ -543,0 +542,2 @@
++        from peft import PeftModel
++
+@@ -712 +712 @@
+-        if opt.num_frames > 1 and next(model.parameters()).device.type == "cuda":
++        if opt.num_frames > 1 and next(model.parameters()).device.type == "npu":
+@@ -714 +714 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+--- a/scripts/diffusion/inference.py
++++ b/scripts/diffusion/inference.py
+@@ -11 +11,2 @@
+-from colossalai.utils import set_seed
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.opensora_v2.ops import set_seed
+@@ -14,2 +14,0 @@
+-from opensora.acceleration.parallel_states import get_data_parallel_group
+-from opensora.datasets.dataloader import prepare_dataloader
+@@ -17,5 +15,0 @@
+-from opensora.utils.cai import (
+-    get_booster,
+-    get_is_saving_process,
+-    init_inference_environment,
+-)
+@@ -31 +25 @@
+-from opensora.utils.misc import log_cuda_max_memory, to_torch_dtype
++from opensora.utils.misc import to_torch_dtype
+@@ -53 +47,2 @@
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    use_fp32()
++    device = "npu:0"
+@@ -55,6 +50,2 @@
+-    seed = cfg.get("seed", 1024)
+-    if seed is not None:
+-        set_seed(seed)
+-
+-    # == init distributed env ==
+-    init_inference_environment()
++    dist.init_process_group(backend="gloo")
++    set_seed(1024)
+@@ -63,3 +54 @@
+-    is_saving_process = get_is_saving_process(cfg)
+-    booster = get_booster(cfg)
+-    booster_ae = get_booster(cfg, ae=True)
++    is_saving_process = is_main_process()
+@@ -91,12 +80 @@
+-    dataloader_args = dict(
+-        dataset=dataset,
+-        batch_size=cfg.get("batch_size", 1),
+-        num_workers=cfg.get("num_workers", 4),
+-        seed=cfg.get("seed", 1024),
+-        shuffle=False,
+-        drop_last=False,
+-        pin_memory=True,
+-        process_group=get_data_parallel_group(),
+-        prefetch_factor=cfg.get("prefetch_factor", None),
+-    )
+-    dataloader, _ = prepare_dataloader(**dataloader_args)
++    dataloader = torch.utils.data.DataLoader(dataset, batch_size=cfg.get("batch_size", 1))
+@@ -130,9 +107,0 @@
+-    log_cuda_max_memory("build model")
+-
+-    if booster:
+-        model, _, _, _, _ = booster.boost(model=model)
+-        model = model.unwrap()
+-    if booster_ae:
+-        model_ae, _, _, _, _ = booster_ae.boost(model=model_ae)
+-        model_ae = model_ae.unwrap()
+-
+@@ -241 +209,0 @@
+-    log_cuda_max_memory("inference")

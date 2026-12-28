@@ -1287,6 +1287,7 @@
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
 - [PRXPixel T2I](prxpixel_t2i/)
 - [Open-Sora-Plan v1.3](open_sora_plan_v13/)
+- [Open-Sora v2](opensora_v2/)
 - [Linum-v2 720p](linum_v2_720p/)
 - [NVComposer](nvcomposer/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
