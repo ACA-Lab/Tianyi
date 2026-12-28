@@ -460,6 +460,7 @@
 - [Klein 4B Zoom LoRA](klein_zoom_lora/)
 - [Klein Base 4B Spritesheet LoRA](klein_spritesheet_lora/)
 - [QuantStack FLUX.2 Klein 9B KV GGUF](quantstack_klein_9b_kv_gguf/)
+- [Unsloth FLUX.2 Klein 9B GGUF](unsloth_flux2_klein_9b_gguf/)
 - [FLUX.2 Klein 4B NVFP4](flux2_klein_4b_nvfp4_edit/)
 - [FLUX.2 Klein 9B FP8](flux2_klein_9b_fp8_edit/)
 - [FLUX.2 Klein KV 9B FP8](flux2_klein_kv_9b_fp8_edit/)
