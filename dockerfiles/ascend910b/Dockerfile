@@ -3285,3 +3285,15 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/omnivggt-inference.patch \
     && sed -i "s/torch\.amp\.autocast('cuda', enabled=False)/torch.amp.autocast('npu', enabled=False)/g" "$root/omnivggt/models/omnivggt.py" \
     && rm /tmp/omnivggt.tgz /tmp/model-sources.env /tmp/omnivggt-inference.patch
+
+# Load only the MMCM modules used by the text-to-video pipeline.
+COPY install-musev.sh ascend910b/musev.patch /tmp/
+RUN root=/opt/tianyi/musev \
+    && bash /tmp/install-musev.sh \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/musev.patch \
+    && cd "$root/MMCM/mmcm" \
+    && truncate -s 0 __init__.py data/__init__.py data/emb/__init__.py utils/__init__.py \
+        vision/__init__.py vision/data/__init__.py vision/feature_extractor/__init__.py \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.26.1 tokenizers==0.13.3 huggingface-hub==0.23.5 accelerate==0.25.0 peft==0.8.2 \
+    && rm /tmp/install-musev.sh /tmp/musev.patch

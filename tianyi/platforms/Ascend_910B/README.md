@@ -1047,6 +1047,7 @@
 - [Helios-Mid](helios_mid/)
 - [Hunyuan-GameCraft 1.0](hunyuan_gamecraft/)
 - [MotionPro](motionpro/)
+- [MuseV ReferenceNet](musev/)
 - [Pyramid-Flow MiniFlux](pyramid_flow_miniflux/)
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)

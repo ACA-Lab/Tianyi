@@ -1,0 +1,226 @@
+--- a/MMCM/mmcm/data/emb/h5py_emb.py
++++ b/MMCM/mmcm/data/emb/h5py_emb.py
+@@ -3,3 +3,2 @@
+
+-import h5py
+ import numpy as np
+--- a/MMCM/mmcm/data/extract_feature/base_extract_feature.py
++++ b/MMCM/mmcm/data/extract_feature/base_extract_feature.py
+@@ -1,1 +1,3 @@
++from __future__ import annotations
++
+ from typing import List, Union, Any
+@@ -5,3 +7,2 @@
+ import numpy as np
+-import h5py
+
+--- a/MMCM/mmcm/utils/seed_util.py
++++ b/MMCM/mmcm/utils/seed_util.py
+@@ -12,3 +12,3 @@
+     cpu_generator = torch.Generator("cpu").manual_seed(seed)
+-    gpu_generator = torch.Generator("cuda").manual_seed(seed)
++    gpu_generator = torch.Generator("npu").manual_seed(seed)
+     torch.backends.cudnn.deterministic = True
+--- a/MMCM/mmcm/utils/task_util.py
++++ b/MMCM/mmcm/utils/task_util.py
+@@ -6,3 +6,2 @@
+
+-import pandas as pd
+
+--- a/MMCM/mmcm/utils/util.py
++++ b/MMCM/mmcm/utils/util.py
+@@ -13,6 +13,4 @@
+ from collections import Counter
+-import pandas as pd
+
+ import yaml
+-import pandas as pd
+
+--- a/MMCM/mmcm/vision/data/video_dataset.py
++++ b/MMCM/mmcm/vision/data/video_dataset.py
+@@ -7,3 +7,2 @@
+
+-from moviepy.editor import VideoFileClip
+ import torchvision
+--- a/MMCM/mmcm/vision/feature_extractor/clip_vision_extractor.py
++++ b/MMCM/mmcm/vision/feature_extractor/clip_vision_extractor.py
+@@ -1,1 +1,3 @@
++from __future__ import annotations
++
+ import json
+@@ -14,3 +16,2 @@
+
+-import h5py
+ import torch
+--- a/diffusers/src/diffusers/models/attention_processor.py
++++ b/diffusers/src/diffusers/models/attention_processor.py
+@@ -17,2 +17,3 @@
+ import torch
++from tianyi.platforms.Ascend_910B.musev.ops import sdpa
+ import torch.nn.functional as F
+@@ -245,26 +246,2 @@
+                 )
+-            if not is_xformers_available():
+-                raise ModuleNotFoundError(
+-                    (
+-                        "Refer to https://github.com/facebookresearch/xformers for more information on how to install"
+-                        " xformers"
+-                    ),
+-                    name="xformers",
+-                )
+-            elif not torch.cuda.is_available():
+-                raise ValueError(
+-                    "torch.cuda.is_available() should be True but is False. xformers' memory efficient attention is"
+-                    " only available for GPU "
+-                )
+-            else:
+-                try:
+-                    # Make sure we can run the memory efficient attention
+-                    _ = xformers.ops.memory_efficient_attention(
+-                        torch.randn((1, 2, 40), device="cuda"),
+-                        torch.randn((1, 2, 40), device="cuda"),
+-                        torch.randn((1, 2, 40), device="cuda"),
+-                    )
+-                except Exception as e:
+-                    raise e
+-
+             if is_lora:
+@@ -1057,3 +1034,3 @@
+
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale
+@@ -1143,3 +1120,3 @@
+
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale
+@@ -1349,3 +1326,3 @@
+
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query, key, value, attn_bias=attention_mask, op=self.attention_op, scale=attn.scale
+--- a/diffusers/src/diffusers/utils/torch_utils.py
++++ b/diffusers/src/diffusers/utils/torch_utils.py
+@@ -78,2 +78,6 @@
+         latents = torch.cat(latents, dim=0).to(device)
++    elif device.type == "npu" and rand_device == device:
++        from tianyi.platforms.Ascend_910B.musev.ops import draw_noise
++
++        latents = draw_noise(shape, generator, device, dtype)
+     else:
+--- a/musev/models/attention_processor.py
++++ b/musev/models/attention_processor.py
+@@ -31,3 +31,3 @@
+ import torch.nn.functional as F
+-import xformers
++from tianyi.platforms.Ascend_910B.musev.ops import sdpa
+ from diffusers.models.lora import LoRACompatibleLinear
+@@ -257,3 +257,3 @@
+         value = attn.head_to_batch_dim(value).contiguous()
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query,
+@@ -291,3 +291,3 @@
+             # the output of sdp = (batch, num_heads, seq_len, head_dim)
+-            hidden_states_from_ip = xformers.ops.memory_efficient_attention(
++            hidden_states_from_ip = sdpa(
+                 query,
+@@ -327,3 +327,3 @@
+             # the output of sdp = (batch, num_heads, seq_len, head_dim)
+-            hidden_states_from_ip = xformers.ops.memory_efficient_attention(
++            hidden_states_from_ip = sdpa(
+                 query,
+@@ -518,3 +518,3 @@
+
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query,
+@@ -723,3 +723,3 @@
+         # key/value: bt (t1+1)hw d
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = sdpa(
+             query,
+--- a/musev/models/ip_adapter_loader.py
++++ b/musev/models/ip_adapter_loader.py
+@@ -27,4 +27,2 @@
+ from einops import rearrange, repeat
+-import pandas as pd
+-import h5py
+ from diffusers.models.modeling_utils import load_state_dict
+--- a/musev/models/referencenet.py
++++ b/musev/models/referencenet.py
+@@ -24,3 +24,2 @@
+ import torch.nn.functional as F
+-import xformers
+ from diffusers.models.lora import LoRACompatibleLinear
+--- a/musev/models/referencenet_loader.py
++++ b/musev/models/referencenet_loader.py
+@@ -27,4 +27,2 @@
+ from einops import rearrange, repeat
+-import pandas as pd
+-import h5py
+ from diffusers.models.modeling_utils import load_state_dict
+--- a/musev/models/temporal_transformer.py
++++ b/musev/models/temporal_transformer.py
+@@ -34,3 +34,2 @@
+
+-from mmcm.utils.gpu_util import get_gpu_status
+ from ..data.data_util import (
+--- a/musev/models/unet_loader.py
++++ b/musev/models/unet_loader.py
+@@ -27,4 +27,2 @@
+ from einops import rearrange, repeat
+-import pandas as pd
+-import h5py
+ from diffusers.models.modeling_utils import load_state_dict
+--- a/musev/pipelines/pipeline_controlnet_predictor.py
++++ b/musev/pipelines/pipeline_controlnet_predictor.py
+@@ -27,4 +27,2 @@
+ from einops import rearrange, repeat
+-import pandas as pd
+-import h5py
+ from diffusers.models.autoencoder_kl import AutoencoderKL
+@@ -48,3 +46,2 @@
+ from mmcm.vision.utils.data_type_util import is_video
+-from mmcm.vision.feature_extractor.controlnet import load_controlnet_model
+
+@@ -288,8 +285,3 @@
+         if enable_xformers_memory_efficient_attention:
+-            if is_xformers_available():
+-                pipeline.enable_xformers_memory_efficient_attention()
+-            else:
+-                raise ValueError(
+-                    "xformers is not available. Make sure it is installed correctly"
+-                )
++            pipeline.enable_xformers_memory_efficient_attention()
+         self.pipeline = pipeline
+--- a/musev/utils/util.py
++++ b/musev/utils/util.py
+@@ -12,3 +12,2 @@
+ from einops import rearrange
+-import webp
+ import subprocess
+--- a/scripts/inference/text2video.py
++++ b/scripts/inference/text2video.py
+@@ -27,3 +27,3 @@
+
+-from musev.models.facein_loader import load_facein_extractor_and_proj_by_name
++from tianyi.platforms.Ascend_910B.device import use_fp32
+ from musev.models.referencenet_loader import load_referencenet_by_name
+@@ -33,5 +33,2 @@
+     load_ip_adapter_image_proj_by_name,
+-)
+-from musev.models.ip_adapter_face_loader import (
+-    load_ip_adapter_face_extractor_and_proj_by_name,
+ )
+@@ -588,3 +585,4 @@
+ )
+-device = "cuda" if torch.cuda.is_available() else "cpu"
++use_fp32()
++device = "npu"
+ torch_dtype = torch.float16
+@@ -879,2 +877,3 @@
+         ip_image_encoder=vision_clip_model_path,
++        device=device,
+         vision_clip_extractor_class_name=vision_clip_extractor_class_name,
