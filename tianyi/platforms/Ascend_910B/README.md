@@ -648,6 +648,7 @@
 ## Class-conditional image generation
 
 - [DiP ImageNet](dip_imagenet/)
+- [JiT-H/32](jit_h_32/)
 - [LightningDiT XL/1 64ep](lightningdit_xl_64ep/)
 - [MAR-Base](mar_base/)
 - [Luma IMM](luma_imm/)
