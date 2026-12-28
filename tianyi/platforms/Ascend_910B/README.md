@@ -571,6 +571,7 @@
 ## Medical imaging
 
 - [ConFlux](conflux/)
+- [WSI Generator](wsi_generator/)
 - [GigaTIME](gigatime/)
 - [Merlin](merlin/)
 - [NV-Generate-MR](nv_generate_mr/)
