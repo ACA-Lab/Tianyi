@@ -2986,3 +2986,22 @@ RUN root=/opt/tianyi/thinksound && source="ThinkSound-$THINKSOUND_REVISION" \
         /opt/tianyi/nava/deps/torchaudio* /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/deps/" \
     && rm "$root/deps/dac/__init__.py" "$root/deps/dac/nn/__init__.py" \
         /tmp/thinksound.tgz /tmp/thinksound-inference.patch /tmp/thinksound.patch
+
+ARG LIVETALK_REVISION=e0d555fc5edf8516fbed2c955f1c0f4b32476abb
+ARG LIVETALK_OMNIAVATAR_REVISION=1536bf31abaec74364fb7d5883470d5b23ffa7f8
+COPY ascend910b/livetalk.patch /tmp/
+RUN root=/opt/tianyi/livetalk && live=LiveTalk-$LIVETALK_REVISION && omni=OmniAvatar-$LIVETALK_OMNIAVATAR_REVISION \
+    && mkdir -p "$root/OmniAvatar" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/LiveTalk/tar.gz/$LIVETALK_REVISION" -o /tmp/livetalk.tgz \
+    && echo '39c0784a78ad68ffbc7b192892ecfd067f391c8bb528313e847ab579cc57d30b  /tmp/livetalk.tgz' | sha256sum -c - \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Omni-Avatar/OmniAvatar/tar.gz/$LIVETALK_OMNIAVATAR_REVISION" -o /tmp/omni.tgz \
+    && echo '1cc0174223aeb3ba3ef15a91cf46ce6425fed4bdf97307b439324aa9492981b3  /tmp/omni.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/livetalk.tgz -C "$root" --strip-components=1 "$live/configs" "$live/demo_utils" "$live/model" \
+        "$live/pipeline" "$live/scripts" "$live/utils" "$live/wan" \
+    && tar -xzf /tmp/omni.tgz -C "$root/OmniAvatar" --strip-components=1 "$omni/OmniAvatar" "$omni/scripts" \
+    && (cd "$root" && bash -e scripts/add_patch.sh) \
+    && sed -n '/^import torchvision.transforms as transforms/p; /^import torch.nn.functional as F/p; /^def match_size(/,/^    return image$/p' \
+        "$root/OmniAvatar/scripts/inference.py" > "$root/resize.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/livetalk.patch \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/flux/sentencepiece* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/livetalk.tgz /tmp/omni.tgz /tmp/livetalk.patch

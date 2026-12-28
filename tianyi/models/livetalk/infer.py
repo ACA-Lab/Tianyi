@@ -24,7 +24,7 @@ def author_audio(source):
     return audio
 
 
-def load_pipeline(config):
+def load_pipeline(config, device):
     source = Path(os.environ["LIVETALK_SOURCE"])
     model = Path(snapshot_download(**config["checkpoint"]))
     wan = Path(snapshot_download(**config["wan"]))
@@ -43,8 +43,8 @@ def load_pipeline(config):
     args.vae_path = str(wan / "Wan2.1_VAE.pth")
     args.wav2vec_path = wav2vec
     pipe = CausalInferencePipeline(args, torch.device("cpu"))
-    pipe.to("cuda:0")
-    pipe.device = torch.device("cuda:0")
+    pipe.to(device)
+    pipe.device = torch.device(device)
     pipe.denoising_step_list = pipe.denoising_step_list.to(
         device=pipe.device, dtype=pipe.dtype
     )
@@ -52,18 +52,19 @@ def load_pipeline(config):
 
 
 @torch.no_grad()
-def generate(pipe, request, audio):
+def generate(pipe, request, audio, *, noise_source=None):
     args = pipe.args
     latents = (int(args.video_duration) * int(args.fps) + 4) // 4
     height, width = args.image_sizes_720[0]
     seed = request["seed"]
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    noise = torch.randn(
-        (1, latents, 16, height // 8, width // 8),
-        device=pipe.device,
-        dtype=pipe.dtype,
-    )
+    torch.get_device_module(pipe.device).manual_seed_all(seed)
+    shape = (1, latents, 16, height // 8, width // 8)
+    if noise_source is None:
+        noise = torch.randn(shape, device=pipe.device, dtype=pipe.dtype)
+    else:
+        pipe.draw_noise = noise_source(seed, device=pipe.device, dtype=pipe.dtype)
+        noise = pipe.draw_noise(shape)
     video = pipe(
         noise=noise,
         text_prompts=request["prompt"],
@@ -87,7 +88,7 @@ def generate(pipe, request, audio):
     )
 
 
-def main():
+def main(*, device="cuda:0", noise_source=None):
     parser = argparse.ArgumentParser(description=__doc__)
     audio_group = parser.add_mutually_exclusive_group(required=True)
     audio_group.add_argument("--audio", type=Path)
@@ -95,9 +96,9 @@ def main():
     args, requests = parse_video_requests(parser, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     audio = author_audio(config["author_audio"]) if args.author_audio else args.audio
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device)
     for request in requests:
-        generate(pipe, request, audio)
+        generate(pipe, request, audio, noise_source=noise_source)
 
 
 if __name__ == "__main__":

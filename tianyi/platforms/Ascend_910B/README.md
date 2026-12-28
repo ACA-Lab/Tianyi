@@ -999,6 +999,7 @@
 - [OpenVid STDiT](openvid_stdit/)
 - [I2VGen-XL](i2vgen_xl/)
 - [JoyVASA](joyvasa/)
+- [LiveTalk 1.3B](livetalk/)
 - [StableAvatar](stable_avatar/)
 - [Kiwi-Edit 5B](kiwi_edit_5b/)
 - [LivePortrait](liveportrait/)

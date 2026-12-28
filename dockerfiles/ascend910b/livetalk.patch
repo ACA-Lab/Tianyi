@@ -1,0 +1,178 @@
+--- a/OmniAvatar/OmniAvatar/utils/args_config.py
++++ b/OmniAvatar/OmniAvatar/utils/args_config.py
+@@ -66,5 +66,5 @@
+     args.world_size = int(os.getenv("WORLD_SIZE", "1"))
+     args.local_rank = int(os.getenv("LOCAL_RANK", "0"))  # torchrun
+-    args.device = f'cuda:{args.local_rank}'
++    args.device = 'npu:0'
+     args.num_nodes = int(os.getenv("NNODES", "1"))
+     debug = args.debug
+--- a/model/__init__.py
++++ b/model/__init__.py
+@@ -1,10 +1,1 @@
+-from .diffusion import CausalDiffusion
+-from .causvid import CausVid
+-from .dmd import DMD
+-from .ode_regression import ODERegression
+-__all__ = [
+-    "CausalDiffusion",
+-    "CausVid",
+-    "DMD",
+-    "ODERegression",
+-]
++"""LiveTalk model components."""
+--- a/model/causal_wan_video_dit_omniavatar.py
++++ b/model/causal_wan_video_dit_omniavatar.py
+@@ -27,10 +27,8 @@
+
+ # change to default for other models
+-flex_attention = torch.compile(
+-    flex_attention, dynamic=False, mode="max-autotune-no-cudagraphs")
+-
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++
++
++if torch.distributed.is_initialized():
++    from xfuser.core.distributed import get_sequence_parallel_rank, get_sp_group
+
+
+@@ -488,5 +486,6 @@
+             self.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             self.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
++        freqs = torch.view_as_real(freqs).float().to(x.device)
+
+         def create_custom_forward(module):
+@@ -626,5 +625,6 @@
+             self.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             self.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
++        freqs = torch.view_as_real(freqs).float().to(x.device)
+
+
+--- a/model/wan_video_dit_omniavatar.py
++++ b/model/wan_video_dit_omniavatar.py
+@@ -11,7 +11,6 @@
+ )
+ from safetensors.torch import load_file
+-from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                     get_sequence_parallel_world_size,
+-                                     get_sp_group)
++if torch.distributed.is_initialized():
++    from xfuser.core.distributed import get_sequence_parallel_rank, get_sp_group
+
+
+--- a/model/wan_video_dit_omniavatar_helper.py
++++ b/model/wan_video_dit_omniavatar_helper.py
+@@ -28,5 +28,5 @@
+         k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+         v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
++        x = F.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous())
+         x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+     elif FLASH_ATTN_3_AVAILABLE:
+@@ -52,5 +52,5 @@
+         k = rearrange(k, "b s (n d) -> b n s d", n=num_heads)
+         v = rearrange(v, "b s (n d) -> b n s d", n=num_heads)
+-        x = F.scaled_dot_product_attention(q, k, v)
++        x = F.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous())
+         x = rearrange(x, "b n s d -> b s (n d)", n=num_heads)
+     return x
+@@ -62,8 +62,10 @@
+
+ def sinusoidal_embedding_1d(dim, position):
++    target = position.device
++    position = position.cpu()
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
++    return x.to(target, position.dtype)
+
+
+@@ -87,7 +89,7 @@
+ def rope_apply(x, freqs, num_heads):
+     x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
++    a, b = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    c, d = freqs.unbind(-1)
++    x_out = torch.stack((a * c - b * d, b * c + a * d), dim=-1).flatten(2)
+     return x_out.to(x.dtype)
+
+--- a/scripts/inference_example.py
++++ b/scripts/inference_example.py
+@@ -10,7 +10,7 @@
+ import math
+ import numpy as np
+-import librosa
++from scipy.io import wavfile
+ import torchvision.transforms as TT
+-from scripts.inference import match_size,resize_pad
++from resize import match_size, resize_pad
+ from OmniAvatar.schedulers.flow_match import FlowMatchScheduler
+ from transformers import Wav2Vec2FeatureExtractor
+@@ -160,5 +160,8 @@
+         #prepare audio_condition
+         if audio_path is not None:
+-            audio, sr = librosa.load(audio_path, sr=self.args.sample_rate)
++            sr, audio = wavfile.read(audio_path)
++            if sr != self.args.sample_rate or audio.ndim != 1 or audio.dtype != np.int16:
++                raise ValueError("LiveTalk expects a 16 kHz mono PCM16 WAV file")
++            audio = audio.astype(np.float32) / 32768.0
+
+             # Trim audio to video_duration seconds
+@@ -311,5 +314,5 @@
+                         noisy_input = self.scheduler.add_noise(
+                             denoised_pred.flatten(0, 1),
+-                            torch.randn_like(denoised_pred.flatten(0, 1)),
++                            self.draw_noise(denoised_pred.flatten(0, 1).shape),
+                             next_timestep * torch.ones([batch_size * current_num_frames], device=noise.device, dtype=torch.long)
+                         ).unflatten(0, denoised_pred.shape[:2])
+@@ -359,6 +362,8 @@
+         # use higher precision for calculations
+         original_dtype = flow_pred.dtype
++        output_device = flow_pred.device
++        timestep = timestep.cpu()
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.cpu().double(), [flow_pred, xt,
+                                                         self.scheduler.sigmas,
+                                                         self.scheduler.timesteps]
+@@ -369,5 +374,5 @@
+         sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+         x0_pred = xt - sigma_t * flow_pred
+-        return x0_pred.to(original_dtype)
++        return x0_pred.to(output_device, original_dtype)
+
+     def _generator_forward(
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -37,5 +37,5 @@
+     def device(self):
+         # Assume we are always on GPU
+-        return torch.cuda.current_device()
++        return torch.device("npu:0")
+
+     def forward(self, text_prompts: List[str]) -> dict:
+@@ -71,5 +71,5 @@
+     @property
+     def device(self):
+-        return torch.cuda.current_device()
++        return torch.device("npu:0")
+
+     def forward(self, audio_features: torch.Tensor) -> torch.Tensor:
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -476,5 +476,5 @@
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device="cpu",
+         checkpoint_path=None,
+         tokenizer_path=None,
