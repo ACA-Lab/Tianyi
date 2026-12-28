@@ -13,6 +13,8 @@ def evaluate(*, image_conditioned=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
+    if image_conditioned:
+        parser.add_argument("--expected-frames", type=int)
     args = parser.parse_args()
     model_dir = ROOT / "tianyi/models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
@@ -38,7 +40,9 @@ def evaluate(*, image_conditioned=False):
         env=env,
         check=True,
     )
-    if "vbench_i2v_expected_frames" in config:
+    if image_conditioned and args.expected_frames is not None:
+        frames = args.expected_frames
+    elif "vbench_i2v_expected_frames" in config:
         frames = config["vbench_i2v_expected_frames"]
     elif "vbench_decoded_frames" in config:
         frames = config["vbench_decoded_frames"]

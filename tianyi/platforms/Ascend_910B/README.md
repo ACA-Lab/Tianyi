@@ -978,6 +978,7 @@
 - [CineScale 1.3B](cinescale_1_3b/)
 - [ContentV-8B](contentv_8b/)
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
+- [SANA-WM Bidirectional](sana_wm/)
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
 - [I2VGen-XL](i2vgen_xl/)

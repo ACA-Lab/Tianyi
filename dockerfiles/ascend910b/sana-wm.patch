@@ -1,0 +1,167 @@
+--- a/diffusion/model/builder.py
++++ b/diffusion/model/builder.py
+@@ -40,5 +40,4 @@
+ from diffusion.data.datasets.video.sana_video_data import SanaZipDataset
+ from diffusion.model.dc_ae.efficientvit.ae_model_zoo import DCAE_HF, DCAEWithTemporal_HF
+-from diffusion.model.qwen.qwen_vl import QwenVLEmbedder
+ from diffusion.model.utils import set_fp32_attention, set_grad_checkpoint
+ from diffusion.model.wan2_2.vae import Wan2_2_VAE
+@@ -148,4 +147,6 @@
+         )
+     elif "Qwen" in name:
++        from diffusion.model.qwen.qwen_vl import QwenVLEmbedder
++
+         text_handler = QwenVLEmbedder(model_id=text_encoder_dict[name], device=device)
+         return None, text_handler
+--- a/diffusion/model/nets/sana_blocks.py
++++ b/diffusion/model/nets/sana_blocks.py
+@@ -1408,5 +1408,5 @@
+         ppf, pph, ppw = fhw
+
+-        self.freqs = self.freqs.to(device)
++        self.freqs = self.freqs.cpu()
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -1434,5 +1434,5 @@
+         (f_start, f_end), pph, ppw = fhw
+
+-        self.freqs = self.freqs.to(device)
++        self.freqs = self.freqs.cpu()
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -1482,5 +1482,5 @@
+         ppf, pph, ppw = fhw
+
+-        self.freqs = self.freqs.to(device)
++        self.freqs = self.freqs.cpu()
+         freqs = self.freqs.split_with_sizes(
+             [
+--- a/diffusion/model/nets/sana_gdn_blocks.py
++++ b/diffusion/model/nets/sana_gdn_blocks.py
+@@ -26,5 +26,5 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from fla.modules import ShortConvolution
++from tianyi.platforms.Ascend_910B.sana_wm.gdn import ShortConvolution
+ from timm.models.vision_transformer import Attention as Attention_
+ from torch.distributed.nn import functional as dist_nn
+--- a/diffusion/model/nets/sana_gdn_camctrl_blocks.py
++++ b/diffusion/model/nets/sana_gdn_camctrl_blocks.py
+@@ -43,5 +43,5 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from fla.modules import ShortConvolution
++from tianyi.platforms.Ascend_910B.sana_wm.gdn import ShortConvolution
+ from torch.distributed.nn import functional as dist_nn
+
+--- a/diffusion/model/ops/fused_cam_gdn.py
++++ b/diffusion/model/ops/fused_cam_gdn.py
+@@ -167,5 +167,5 @@
+         sin_exp[2i] = -sin[i], sin_exp[2i+1] = +sin[i].
+     """
+-    del device  # all outputs inherit device from freqs
++
+     freqs = rotary_emb_cam.squeeze(0).squeeze(0)  # (N, D_half//2) complex
+     cos_half = freqs.real.float()
+@@ -173,5 +173,5 @@
+     rope_cos = cos_half.repeat_interleave(2, dim=-1).contiguous()
+     rope_sin = torch.stack([-sin_half, sin_half], dim=-1).reshape(N, D_half).contiguous()
+-    return rope_cos, rope_sin
++    return rope_cos.to(device), rope_sin.to(device)
+
+
+--- a/diffusion/model/ops/fused_gdn.py
++++ b/diffusion/model/ops/fused_gdn.py
+@@ -405,5 +405,5 @@
+     rope_cos = cos_half.repeat_interleave(2, dim=-1)
+     rope_sin = torch.stack([-sin_half, sin_half], dim=-1).reshape(N, D)
+-    return rope_cos.contiguous(), rope_sin.contiguous()
++    return rope_cos.contiguous().to(device), rope_sin.contiguous().to(device)
+
+
+--- a/diffusion/model/ops/fused_streaming.py
++++ b/diffusion/model/ops/fused_streaming.py
+@@ -75,5 +75,5 @@
+ import torch.nn.functional as F
+ import triton
+-from fla.modules import ShortConvolution
++from tianyi.platforms.Ascend_910B.sana_wm.gdn import ShortConvolution
+
+ from diffusion.model.nets.sana_camctrl_blocks import _prepare_ray_apply_fns
+--- a/diffusion/refiner/diffusers_ltx2_refiner.py
++++ b/diffusion/refiner/diffusers_ltx2_refiner.py
+@@ -42,4 +42,5 @@
+
+ import torch
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ import torch.nn.functional as F
+ from torch import nn
+@@ -358,6 +359,6 @@
+         sink = z[:, :, :sink_size].contiguous()
+         current = z[:, :, sink_size:].contiguous()
+-        generator = torch.Generator(device=self.device).manual_seed(int(seed))
+-        eps = torch.randn(current.shape, generator=generator, device=self.device, dtype=self.dtype)
++        generator = torch.Generator(device="cpu").manual_seed(int(seed))
++        eps = draw_noise(current.shape, generator=generator, device=self.device, dtype=self.dtype)
+         noisy = (1.0 - start_sigma) * current + start_sigma * eps
+
+--- a/diffusion/utils/import_utils.py
++++ b/diffusion/utils/import_utils.py
+@@ -59,5 +59,5 @@
+
+ def is_triton_module_available():
+-    return _triton_modules_available
++    return False
+
+
+--- a/inference_video_scripts/wm/inference_sana_wm.py
++++ b/inference_video_scripts/wm/inference_sana_wm.py
+@@ -56,4 +56,5 @@
+ import pyrallis
+ import torch
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+ import torch.nn as nn
+ from PIL import Image
+@@ -770,10 +771,10 @@
+
+     dtype = (
+-        torch.bfloat16 if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else torch.float16
++        torch.bfloat16 if torch.cuda.is_available() else torch.float16
+     )
+     model = Pi3X.from_pretrained("yyfz233/Pi3X").to(device).eval()
+     model.disable_multimodal()
+     model.requires_grad_(False)
+-    with torch.no_grad(), torch.amp.autocast("cuda", dtype=dtype):
++    with torch.no_grad(), torch.amp.autocast("npu", dtype=dtype):
+         out = model(imgs=tensor)
+     rays_d = torch.nn.functional.normalize(out["local_points"], dim=-1)
+@@ -1510,11 +1511,7 @@
+
+         latent_channels = first_latent.shape[1]
+-        generator = torch.Generator(device=self.device).manual_seed(params.seed)
+-        z = torch.randn(
+-            1,
+-            latent_channels,
+-            latent_T,
+-            latent_h,
+-            latent_w,
++        generator = torch.Generator(device="cpu").manual_seed(params.seed)
++        z = draw_noise(
++            (1, latent_channels, latent_T, latent_h, latent_w),
+             dtype=self.weight_dtype,
+             device=self.device,
+@@ -1863,11 +1860,7 @@
+
+         latent_channels = first_latent.shape[1]
+-        generator = torch.Generator(device=self.device).manual_seed(params.seed)
+-        z = torch.randn(
+-            1,
+-            latent_channels,
+-            latent_T,
+-            latent_h,
+-            latent_w,
++        generator = torch.Generator(device="cpu").manual_seed(params.seed)
++        z = draw_noise(
++            (1, latent_channels, latent_T, latent_h, latent_w),
+             dtype=self.weight_dtype,
+             device=self.device,

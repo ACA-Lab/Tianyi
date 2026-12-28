@@ -2786,3 +2786,26 @@ RUN . /tmp/model-sources.env \
 RUN mkdir /opt/sana-video \
     && ln -s /opt/klein039/diffusers* /opt/peft017/peft* /opt/wan/imageio /opt/wan/imageio-*.dist-info \
         /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* /opt/sana-video/
+
+ARG SANA_WM_REVISION=f9178744c096dcf2a2ea773da183e341bcbeb044
+COPY sana-wm-a100.patch ascend910b/sana-wm.patch ascend910b/sana-wm-diffusers.patch /tmp/
+RUN root=/opt/tianyi/sana-wm && source="Sana-$SANA_WM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_WM_REVISION" -o /tmp/sana-wm.tgz \
+    && echo '9b148c6b8bb15cdf3bde347cda4986cdd3decd5a0fd3a282fda0cd6f029c86f2  /tmp/sana-wm.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/sana-wm.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/diffusion" "$source/sana/tools" "$source/tools/download.py" \
+        "$source/inference_video_scripts/wm" "$source/asset/sana_wm/demo_0_pose.npy" "$source/asset/sana_wm/demo_0_intrinsics.npy" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-wm-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-wm.patch \
+    && sed -i -E 's/torch\.cuda\.(empty_cache|is_available|synchronize)\(\)/torch.npu.\1()/g' \
+        "$root/inference_video_scripts/wm/inference_sana_wm.py" "$root/diffusion/refiner/diffusers_ltx2_refiner.py" \
+    && echo 'from .sana_multi_scale_video_camctrl import SanaMSVideoCamCtrl, SanaMSVideoCamCtrl_1600M_P1_D20' > "$root/diffusion/model/nets/__init__.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.38.0 termcolor==3.1.0 addict==2.4.0 platformdirs==4.11.11 importlib-metadata==9.0.1 zipp==3.23.1 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-wm-diffusers.patch \
+    && ln -s /opt/tianyi/sana/mmcv /opt/tianyi/sana/pyrallis* /opt/tianyi/sana/typing_inspect* /opt/tianyi/sana/mypy_extensions* \
+        /opt/tianyi/sana/yapf* /opt/tianyi/sana/tomli* /opt/tianyi/sana/pytz* /opt/tianyi/flashdreams/triton* \
+        /opt/wan/timm* /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/sana-video/tokenizers* \
+        /opt/sana-video/huggingface_hub* /opt/pixart/ftfy* /opt/pixart/wcwidth* "$root/" \
+    && rm /tmp/sana-wm.tgz /tmp/sana-wm*.patch

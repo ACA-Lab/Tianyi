@@ -28,7 +28,7 @@ from tianyi.models.video_diffusion import read_requests
 CAMERA = Path("/opt/tianyi/sana-wm/asset/sana_wm")
 
 
-def load_pipeline(recipe, logger):
+def load_pipeline(recipe, logger, *, device="cuda:0"):
     root = Path(snapshot_download(**recipe["checkpoint"]))
     os.environ["SANA_GEMMA_PATH"] = str(download_files(**recipe["gemma"]))
     config = pyrallis.parse(
@@ -38,7 +38,7 @@ def load_pipeline(recipe, logger):
     return SanaWMPipeline(
         config=config,
         model_path=str(root / "dit/sana_wm_1600m_720p.safetensors"),
-        device=torch.device("cuda:0"),
+        device=torch.device(device),
         refiner=RefinerSettings(
             root=root / "refiner", gemma_root=root / "refiner/text_encoder"
         ),
@@ -48,15 +48,15 @@ def load_pipeline(recipe, logger):
     )
 
 
-def main():
+def run(*, device="cuda:0", camera=CAMERA):
     requests = read_requests(__doc__, image_conditioned=True)
     recipe = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = recipe["sampling"]
     length = sampling["num_frames"]
-    poses = np.load(CAMERA / "demo_0_pose.npy")[:length].astype(np.float32)
-    intrinsics = load_intrinsics(CAMERA / "demo_0_intrinsics.npy", length)
+    poses = np.load(camera / "demo_0_pose.npy")[:length].astype(np.float32)
+    intrinsics = load_intrinsics(camera / "demo_0_intrinsics.npy", length)
     logger = get_root_logger()
-    pipe = load_pipeline(recipe, logger)
+    pipe = load_pipeline(recipe, logger, device=device)
 
     for request in requests:
         # The refiner releases Stage 1. Restore it with the author loaders for the next clip.
@@ -85,4 +85,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()
