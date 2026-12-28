@@ -1069,6 +1069,7 @@
 - [Remade Crash Zoom In](remade_crash_zoom_in/)
 - [Remade Crush](remade_crush/)
 - [Remade Deflate](remade_deflate/)
+- [Remade Dolly Effect](remade_dolly_effect/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
