@@ -790,6 +790,7 @@
 - [Peter Omallet Qwen Image Edit InScene](peteromallet_qwen_edit_inscene/)
 - [Qwen Image Edit InStyle](qwen_edit_instyle/)
 - [Qwen Image Edit InSubject](qwen_edit_insubject/)
+- [Qwen Edit General Remover](qwen_edit_general_remover/)
 - [Qwen Image Edit Face-to-Portrait](qwen_face_to_portrait/)
 - [Qwen Edit 2511 Hyper-Realistic Portrait](qwen_edit_2511_hyper_realistic_portrait/)
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
