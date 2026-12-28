@@ -835,6 +835,7 @@
 - [Qwen Gaussian Splash](qwen_gaussian_splash/)
 - [QIE-2511 Color Grade Transfer](qwen_2511_color_grade_transfer/)
 - [Qwen-Image-Edit-2511 Style Transfer](qwen_2511_style_transfer/)
+- [Qwen Edit 2511 Anything to Real Characters](qwen_edit_2511_real_characters/)
 - [FireRed Image Edit 1.0](firered_image_edit_1/)
 - [FireRed Image Edit 1.1](firered_image_edit_1_1/)
 - [LightX2V Qwen Image Edit Causal](qwen_image_edit_causal/)

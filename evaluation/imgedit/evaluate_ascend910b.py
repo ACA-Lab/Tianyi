@@ -86,6 +86,7 @@ JUDGE_451 = {
     "nunchaku_qwen_image_edit_2509",
     "qwen_2511_color_grade_transfer",
     "qwen_2511_style_transfer",
+    "qwen_edit_2511_real_characters",
     "qwen_edit_2511_lightning_4step",
     "qwen_edit_2511_hyper_realistic_portrait",
     "qwen_edit_2511_multiple_angles",
