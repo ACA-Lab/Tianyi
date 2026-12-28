@@ -38,7 +38,7 @@ def evaluate(benchmark, models, output_name, *, python_paths=None):
     )
 
 
-def evaluate_kid(model, benchmark):
+def evaluate_kid(model, benchmark, *, python_path=None, device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
@@ -59,16 +59,17 @@ def evaluate_kid(model, benchmark):
             check=True,
             env=env,
         )
-    subprocess.run(
-        [
-            "bash",
-            ROOT / "scripts/run_ascend910b.sh",
-            "-m",
-            f"evaluation.{benchmark}.score",
-        ],
-        check=True,
-        env=env,
-    )
+    command = [
+        "bash",
+        ROOT / "scripts/run_ascend910b.sh",
+        "-m",
+        f"evaluation.{benchmark}.score",
+    ]
+    if python_path:
+        env["TIANYI_ASCEND_PYTHONPATH"] = python_path
+    if device:
+        command.extend(["--device", device])
+    subprocess.run(command, check=True, env=env)
 
 
 def evaluate_directory(benchmark, python_path, *command):

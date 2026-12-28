@@ -3245,3 +3245,8 @@ RUN root=/opt/tianyi/nextstep \
     && python -m pip install --no-cache-dir --no-deps --target "$root" \
         transformers==4.55.0 diffusers==0.34.0 accelerate==1.15.0 tabulate==0.9.0 \
     && ln -s /opt/wan/tokenizers* /opt/tianyi/vibe/loguru* "$root/"
+
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/terra \
+        orbax-checkpoint==0.11.16 tensorstore==0.1.76 etils==1.12.2 simplejson==3.20.2 \
+        nest-asyncio==1.6.0 humanize==4.12.3 importlib-resources==6.5.2 \
+        rasterio==1.4.4 affine==2.4.0 cligj==0.7.2 click==8.2.1 click-plugins==1.1.1.2 attrs==25.3.0 pyparsing==3.2.3

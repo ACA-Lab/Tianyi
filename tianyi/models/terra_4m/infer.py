@@ -21,7 +21,7 @@ REVISION = "c432ea63b7274e117c86a7ead8aa6a9e167840af"
 CHECKPOINT = "terra_4m_flax_orbax"
 
 
-def load_generator():
+def load_parameters():
     config_path = hf_hub_download(REPO, "config.json", revision=REVISION)
     cfg = json.loads(Path(config_path).read_text())
     archive = hf_hub_download(REPO, f"{CHECKPOINT}.zip", revision=REVISION)
@@ -32,6 +32,11 @@ def load_generator():
             "params"
         ]
 
+    return params, cfg
+
+
+def load_generator():
+    params, cfg = load_parameters()
     model = Terra(
         embedding_dim=cfg["embedding_dim"],
         embedding_max_frequency=cfg["embedding_max_frequency"],
@@ -52,29 +57,38 @@ def load_generator():
     return predict, cfg
 
 
-def sample(predict, config, seed, steps):
+def initial_noise(config, seed):
     size = config["image_size"]
     noisy = jax.random.normal(
         jax.random.PRNGKey(seed), (1, size, size, config["output_channels"])
     )
     clip = config["noise_clip"]
-    noisy = jnp.clip(noisy, -clip, clip)
+    return jnp.clip(noisy, -clip, clip)
+
+
+def sampling_rates(config, steps):
     step_size = 1.0 / steps
     low, high = config["min_signal_rate"], config["max_signal_rate"]
     for step in range(steps):
         times = jnp.ones((1, 1, 1, 1)) - step * step_size
         noise, signal = diffusion_schedule(times, low, high)
-        residual = predict(noisy, noise**2)
-        image = (noisy - noise * residual) / signal
         next_noise, next_signal = diffusion_schedule(times - step_size, low, high)
+        yield noise**2, noise, signal, next_noise, next_signal
+
+
+def sample(predict, config, seed, steps):
+    noisy = initial_noise(config, seed)
+    for time, noise, signal, next_noise, next_signal in sampling_rates(config, steps):
+        residual = predict(noisy, time)
+        image = (noisy - noise * residual) / signal
         noisy = next_signal * image + next_noise * residual
 
     pixels = jnp.clip((image[0, :, :, 0] + 1.0) * 127.5, 0, 255)
     return Image.fromarray(np.asarray(pixels, dtype=np.uint8))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def read_args(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--steps", type=int, default=200)
@@ -83,6 +97,11 @@ def main():
     if min(args.steps, args.count) < 1:
         parser.error("--steps and --count must be positive")
 
+    return args
+
+
+def main():
+    args = read_args(__doc__)
     predict, config = load_generator()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for position in range(args.count):

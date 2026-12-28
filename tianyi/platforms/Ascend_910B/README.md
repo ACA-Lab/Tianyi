@@ -1233,6 +1233,10 @@
 
 - [White-box Cartoonizer](whitebox_cartoonizer/)
 
+## Terrain generation
+
+- [Terra-4M](terra_4m/)
+
 ## Weather downscaling
 
 - [Granite WxC](granite_wxc/)

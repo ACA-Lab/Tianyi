@@ -36,9 +36,15 @@ def score(output, device="cuda"):
 
     prepare_inception()
     device = torch.device(device)
+    if device.type == "cpu":
+        torch.set_num_threads(4)
     model = build_feature_extractor("clean", device, use_dataparallel=False)
     kwargs = dict(
-        model=model, batch_size=16, num_workers=2, device=device, mode="clean"
+        model=model,
+        batch_size=16,
+        num_workers=0 if device.type == "cpu" else 2,
+        device=device,
+        mode="clean",
     )
     ref = get_files_features(list(map(str, reference)), **kwargs)
     gen = get_files_features(list(map(str, generated)), **kwargs)
