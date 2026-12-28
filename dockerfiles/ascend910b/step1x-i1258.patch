@@ -1,0 +1,111 @@
+--- a/inference.py
++++ b/inference.py
+@@ -23 +23 @@
+-from modules.multigpu import parallel_transformer, teacache_transformer, parallel_teacache_transformer
++from tianyi.platforms.Ascend_910B.noise import normal_block
+@@ -27,21 +26,0 @@
+-from xfuser.core.distributed import (
+-    get_world_group,
+-    initialize_model_parallel,
+-)
+-
+-def cfg_usp_level_setting(ring_degree: int = 1, ulysses_degree: int = 1, cfg_degree: int = 1):
+-    # restriction: dist.get_world_size() == <cfg_degree> x <ring_degree> x <ulysses_degree>
+-    initialize_model_parallel(
+-        ring_degree=ring_degree,
+-        ulysses_degree=ulysses_degree,
+-        classifier_free_guidance_degree=cfg_degree,
+-    )
+-
+-def teacache_init(pipe, args):
+-    pipe.dit.__class__.enable_teacache = True
+-    pipe.dit.__class__.cnt = 0
+-    pipe.dit.__class__.num_steps = args.num_steps
+-    pipe.dit.__class__.rel_l1_thresh = args.teacache_threshold
+-    pipe.dit.__class__.accumulated_rel_l1_distance = 0
+-    pipe.dit.__class__.previous_modulated_input = None
+-    pipe.dit.__class__.previous_residual = None
+@@ -51,2 +30 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.ipc_collect()
++    torch.npu.empty_cache()
+@@ -159,6 +137 @@
+-        if os.getenv("TORCHELASTIC_RUN_ID") is not None:
+-            local_rank = get_world_group().local_rank
+-            torch.cuda.set_device(local_rank)
+-            self.device = torch.device(f"cuda:{local_rank}")
+-        else:
+-            self.device = torch.device(device)
++        self.device = torch.device(device)
+@@ -510 +483 @@
+-            with torch.no_grad(), torch.cuda.amp.autocast(dtype=torch.bfloat16):
++            with torch.no_grad(), torch.autocast("npu", dtype=torch.bfloat16):
+@@ -537,9 +510,3 @@
+-        x = torch.randn(
+-            num_samples,
+-            16,
+-            height // 8,
+-            width // 8,
+-            device=self.device,
+-            dtype=torch.bfloat16,
+-            generator=torch.Generator(device=self.device).manual_seed(seed),
+-        )
++        shape = (num_samples, 16, height // 8, width // 8)
++        x = torch.from_numpy(normal_block(seed, shape, 0)).bfloat16().to(self.device)
++
+--- a/modules/attention.py
++++ b/modules/attention.py
+@@ -5 +5 @@
+-from xfuser.model_executor.layers.usp import USP
++import torch_npu
+@@ -7,12 +7,8 @@
+-try:
+-    import flash_attn
+-    from flash_attn.flash_attn_interface import (
+-        _flash_attn_forward,
+-        flash_attn_func,
+-        flash_attn_varlen_func,
+-    )
+-except ImportError:
+-    flash_attn = None
+-    flash_attn_varlen_func = None
+-    _flash_attn_forward = None
+-    flash_attn_func = None
++
++def flash_attn_func(q, k, v, dropout_p, causal, softmax_scale):
++    assert dropout_p == 0 and not causal and softmax_scale is None
++    return torch_npu.npu_fusion_attention(
++        q.contiguous(), k.contiguous(), v.contiguous(), q.size(2), "BSND",
++        scale=1 / math.sqrt(q.size(-1)), keep_prob=1.0, sparse_mode=0,
++    )[0]
++
+@@ -129 +125 @@
+-        x: torch.Tensor = USP(q, k, v, dropout_p=drop_rate, is_causal=causal)
++        raise ValueError("xDiT requires CUDA")
+--- a/modules/layers.py
++++ b/modules/layers.py
+@@ -27 +26,0 @@
+-from liger_kernel.ops.rms_norm import LigerRMSNormFunction
+@@ -387,0 +387,2 @@
++    original_device = pos.device
++    pos = pos.cpu()
+@@ -395 +396 @@
+-    return out.float()
++    return out.float().to(original_device)
+@@ -407 +407,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -428 +427,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -435 +433,0 @@
+-@torch.compile(mode="max-autotune-no-cudagraphs", dynamic=True)
+@@ -475,8 +473,2 @@
+-        return LigerRMSNormFunction.apply(
+-            x,
+-            weight,
+-            eps,
+-            0.0,
+-            "gemma",
+-            True,
+-        )
++        y = x.float()
++        return (y * torch.rsqrt(y.square().mean(-1, keepdim=True) + eps) * weight.float()).to(x.dtype)

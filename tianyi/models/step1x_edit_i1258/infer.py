@@ -10,7 +10,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     weights = Path(
         snapshot_download(
             **config["model"],
@@ -24,6 +24,7 @@ def load_pipeline(config):
         ae_path=str(weights / "vae.safetensors"),
         dit_path=str(weights / "step1x-edit-i1258.safetensors"),
         qwen2vl_model_path=encoder,
+        device=device,
         **config["pipeline"],
     )
 

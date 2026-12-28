@@ -1335,6 +1335,7 @@
 - [FASHN VTON 1.5](fashn_vton_15/)
 - [SpatialEdit-16B](spatialedit_16b/)
 - [NextStep-1-Large-Edit](nextstep_1_large_edit/)
+- [Step1X-Edit i1258](step1x_edit_i1258/)
 - [VAREdit](varedit/)
 - [ChronoEdit 14B](chronoedit_14b/)
 - [ChronoEdit 14B Upscaler](chronoedit_14b_upscaler/)

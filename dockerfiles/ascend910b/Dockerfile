@@ -3381,3 +3381,19 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/hidream.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*.py' \
     && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$root/models/pipeline.py" \
     && rm /tmp/hidream.tgz /tmp/model-sources.env
+
+# The i1258 generator uses Qwen2.5-VL with Transformers 4.51 from /opt/wan.
+COPY model-sources.env ascend910b/step1x-i1258.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/step1x-i1258 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stepfun-ai/Step1X-Edit/tar.gz/$STEP1X_I1258_REVISION" -o /tmp/step1x.tgz \
+    && echo 'a692313c666d8bb875ed020117ead7b89c32b27dc68338663218cd197449e4ce  /tmp/step1x.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/step1x.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/inference.py' '*/sampling.py' '*/modules/*.py' \
+        '*/library/custom_offloading_utils.py' '*/library/device_utils.py' \
+    && sed -i '/^def main()/,$d' "$root/inference.py" \
+    && sed -i '/^class Qwen25VL_7b_Embedder_backup(/,$d; s/torch.cuda.current_device()/self.device/g; s/\.to("cuda")/.to(self.device)/g; s/cuda/npu/g' "$root/modules/conditioner.py" \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/step1x-i1258.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0 \
+    && rm /tmp/step1x.tgz /tmp/step1x-i1258.patch /tmp/model-sources.env
