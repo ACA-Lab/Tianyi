@@ -10,7 +10,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = Path(snapshot_download(**config["base"]))
     options = {
@@ -29,7 +29,7 @@ def load_pipeline(config):
         feature_extractor=None,
         requires_safety_checker=False,
         **options,
-    ).to("cuda:0")
+    ).to(device)
     pipe.vae.float()
     return pipe
 
