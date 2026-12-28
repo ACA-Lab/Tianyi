@@ -1051,6 +1051,7 @@
 - [Remade Crane Up](remade_crane_up/)
 - [Remade Crash Zoom In](remade_crash_zoom_in/)
 - [Remade Crush](remade_crush/)
+- [Remade Deflate](remade_deflate/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
