@@ -349,6 +349,7 @@
 - [FLUX Boris Yeltsin LoRA](openfree_flux_boris_yeltsin/)
 - [FLUX ChatGPT Ghibli LoRA](openfree_flux_ghibli/)
 - [FLUX Korea Palace LoRA](openfree_flux_korea_palace/)
+- [FLUX President Yoon LoRA](openfree_flux_president_yoon/)
 - [FLUX CineStill](flux_cinestill/)
 - [FLUX Ghibsky Illustration LoRA](flux_ghibsky_illustration/)
 - [In-Context LoRA for Couple Profiles](in_context_lora_couple_profile/)
