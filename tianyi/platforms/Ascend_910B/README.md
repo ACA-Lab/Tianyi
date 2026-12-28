@@ -872,6 +872,7 @@
 
 - [LongCat-Image](longcat_image/)
 - [LongCat-Image-Dev](longcat_image_dev/)
+- [LongCat-Image-Edit-Turbo](longcat_image_edit_turbo/)
 
 ## Nucleus-Image
 

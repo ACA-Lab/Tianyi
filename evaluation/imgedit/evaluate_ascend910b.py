@@ -23,6 +23,7 @@ JUDGE_451 = {
     "kandinsky_2_1_img2img",
     "alimama_flux_controlnet_inpainting",
     "flux1_fill_dev",
+    "longcat_image_edit_turbo",
     "mit_svdq_int4_flux_fill",
     "nunchaku_flux_fill",
     "nunchaku_flux_kontext",
