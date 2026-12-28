@@ -1121,6 +1121,7 @@
 
 - [PhysX-Anything](physx_anything/)
 - [PhysX-Omni](physx_omni/)
+- [Stable Zero123](stable_zero123/)
 - [Zero-1-to-3](zero123/)
 - [Hi3D](hi3d/)
 - [CharacterGen](character_gen/)

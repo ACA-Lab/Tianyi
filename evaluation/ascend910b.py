@@ -77,6 +77,10 @@ def evaluate_directory(benchmark, python_path, *command):
     )
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / benchmark)
     args = parser.parse_args()
+    run_directory(args.output_dir, python_path, *command)
+
+
+def run_directory(output_dir, python_path, *command):
     subprocess.run(
         [
             "bash",
@@ -87,7 +91,7 @@ def evaluate_directory(benchmark, python_path, *command):
         ],
         env={
             **os.environ,
-            "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve()),
+            "TIANYI_OUTPUT_DIR": str(output_dir.resolve()),
             "TIANYI_ASCEND_PYTHONPATH": python_path,
         },
         check=True,

@@ -3227,3 +3227,16 @@ RUN . /tmp/model-sources.env \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/pyramid-flow.patch \
     && ln -s /opt/flux/sentencepiece* "$root/" \
     && rm /tmp/pyramid-flow.tgz /tmp/pyramid-flow.patch /tmp/model-sources.env
+
+ARG STABLE_ZERO123_REVISION=28d9d80d9d00f308244adfcf3be8b17ca0cb6465
+ARG STABLE_ZERO123_MODEL_REVISION=cf432fdb51b0fdf05644d2408e898dc40b0fb21a
+COPY ascend910b/stable-zero123.patch /tmp/
+RUN root=/opt/tianyi/stable-zero123 \
+    && source="threestudio-$STABLE_ZERO123_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/threestudio-project/threestudio/tar.gz/$STABLE_ZERO123_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/extern/ldm_zero123" \
+            "$source/extern/__init__.py" "$source/load/zero123/sd-objaverse-finetune-c_concat-256.yaml" "$source/LICENSE" \
+    && curl -fsSL --retry 3 "https://huggingface.co/stabilityai/stable-zero123/resolve/$STABLE_ZERO123_MODEL_REVISION/LICENSE_stable_zero123.md" -o "$root/LICENSE_MODEL.md" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stable-zero123.patch && rm /tmp/stable-zero123.patch \
+    && printf '%s\n' 'This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.' > "$root/Notice"
