@@ -31,6 +31,10 @@ FROM philox AS lgm_raster
 COPY ascend910b/lgm_blend.cpp /tmp/
 RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/lgm_blend.cpp -o /tmp/blend.so
 
+FROM philox AS sharp_raster
+COPY ascend910b/sharp.cpp /tmp/
+RUN g++ -std=c++17 -O3 -fopenmp -shared -fPIC /tmp/sharp.cpp -o /tmp/composite.so
+
 FROM philox AS imm_noise
 ARG SFU_SIM_REVISION=42926e7c95e210e21b2a5a624368d60b24cbabfa
 COPY ascend910b/imm_normal.cpp /tmp/imm_normal.cpp
@@ -2551,3 +2555,13 @@ RUN root=/opt/tianyi/swiftvr \
     && curl -fsSL --retry 3 "https://codeload.github.com/H-oliday/SwiftVR/tar.gz/$SWIFTVR_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/swiftvr' '*/LICENSE' \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/swiftvr.patch
+
+# SHARP CoreML uses broadcast views for the three NDC coordinates.
+ARG SHARP_REVISION=aed6527499ef91cba3b54c18d49a870f25947190
+COPY --from=sharp_raster /tmp/composite.so /opt/tianyi/sharp/
+RUN root=/opt/tianyi/sharp && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/apple/ml-sharp/tar.gz/$SHARP_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src/sharp' '*/LICENSE' \
+    && sed -i 's/\.repeat(target_shape)/.expand(-1, 3, -1, -1, -1)/g' "$root/src/sharp/models/composer.py" \
+    && ln -s /opt/wan/timm "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" plyfile==1.1.5

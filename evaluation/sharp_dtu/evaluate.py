@@ -10,6 +10,20 @@ ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = Path(__file__).with_name("protocol.json")
 
 
+def source_args(output):
+    source = json.loads(PROTOCOL.read_text())["source"]
+    camera = (output / "dataset" / source["camera"]).read_text().splitlines()
+    focal = 4 * float(camera[camera.index("intrinsic") + 1].split()[0])
+    return [
+        "--image",
+        f"/outputs/dataset/{source['image']}",
+        "--focal-pixels",
+        str(focal),
+        "--output",
+        "/outputs/source.ply",
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -34,19 +48,8 @@ def main():
         env=env,
     )
     if not args.score_only:
-        source = json.loads(PROTOCOL.read_text())["source"]
-        camera = (output / "dataset" / source["camera"]).read_text().splitlines()
-        focal = 4 * float(camera[camera.index("intrinsic") + 1].split()[0])
         subprocess.run(
-            [
-                ROOT / "tianyi/models/sharp_coreml_cuda/run.sh",
-                "--image",
-                f"/outputs/dataset/{source['image']}",
-                "--focal-pixels",
-                str(focal),
-                "--output",
-                "/outputs/source.ply",
-            ],
+            [ROOT / "tianyi/models/sharp_coreml_cuda/run.sh", *source_args(output)],
             check=True,
             env=env,
         )

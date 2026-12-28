@@ -9,10 +9,10 @@ import torch
 from PIL import Image
 from sharp.utils.gaussians import save_ply
 
-from tianyi.models.apple_sharp.infer import load_model, predict
+from tianyi.models.apple_sharp.infer import DEVICE, load_model, predict
 
 
-def main():
+def main(*, device=DEVICE, predict_image=predict):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--focal-pixels", type=float, required=True)
@@ -25,7 +25,7 @@ def main():
     torch.manual_seed(args.seed)
     with Image.open(args.image) as image:
         pixels = np.array(image.convert("RGB"))
-    gaussians = predict(load_model(), pixels, args.focal_pixels)
+    gaussians = predict_image(load_model(device), pixels, args.focal_pixels)
     height, width = pixels.shape[:2]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     save_ply(gaussians, args.focal_pixels, (width, height), args.output)

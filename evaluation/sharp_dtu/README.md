@@ -14,3 +14,7 @@ python3 -m evaluation.sharp_dtu.evaluate_MUXIC500
 ```
 
 For A100, run `python3 -m evaluation.sharp_dtu.evaluate` with the SHARP A100 image.
+
+On [Ascend 910B](../../tianyi/platforms/Ascend_910B/sharp_coreml_cuda/), run
+`python3 -m evaluation.sharp_dtu.evaluate_ascend910b`. CPU rendering of the
+predicted scene gave 14.8515 dB.

@@ -8,7 +8,6 @@ import torch
 from PIL import Image
 from sharp.utils.color_space import linearRGB2sRGB
 from sharp.utils.gaussians import load_ply
-from sharp.utils.gsplat import GSplatRenderer
 
 DEVICE = torch.device("cuda:0")
 PROTOCOL = Path(__file__).with_name("protocol.json")
@@ -39,6 +38,8 @@ def read_depth(path):
 
 
 def render(gaussians, extrinsics, intrinsics, size, color_space):
+    from sharp.utils.gsplat import GSplatRenderer
+
     renderer = GSplatRenderer(color_space=color_space)
     return renderer(
         gaussians,
@@ -49,7 +50,7 @@ def render(gaussians, extrinsics, intrinsics, size, color_space):
 
 
 @torch.inference_mode()
-def score(root):
+def score(root, *, device=DEVICE, render_view=render):
     data = root / "dataset"
     config = json.loads(PROTOCOL.read_text())
     source, target = config["source"], config["target"]
@@ -58,8 +59,8 @@ def score(root):
     depth = read_depth(data / source["depth"])
 
     gaussians, _ = load_ply(root / "source.ply")
-    gaussians = gaussians.to(DEVICE)
-    source_render = render(
+    gaussians = gaussians.to(device)
+    source_render = render_view(
         gaussians,
         np.eye(4, dtype=np.float32),
         source_intrinsics,
@@ -79,7 +80,7 @@ def score(root):
     with Image.open(data / target["image"]) as image:
         reference = np.array(image.convert("RGB"), dtype=np.float32)
     height, width = reference.shape[:2]
-    prediction = render(
+    prediction = render_view(
         gaussians, relative_pose, target_intrinsics, (width, height), "sRGB"
     )
     rgb = linearRGB2sRGB(prediction.color[0]).clamp(0, 1)
