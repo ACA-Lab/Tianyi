@@ -812,6 +812,7 @@
 - [Qwen Edit 2511 Multiple Angles](qwen_edit_2511_multiple_angles/)
 - [Qwen Edit 2511 Object Adder](qwen_edit_2511_object_adder/)
 - [Qwen Edit 2511 Object Remover](qwen_edit_2511_object_remover/)
+- [Qwen Edit 2511 3D Style](qwen_edit_2511_3d_style/)
 - [Qwen Edit 2511 Anything2Real](qwen_edit_anything2real/)
 - [Qwen Image Edit 2511 Lightning 4-step BF16](qwen_edit_2511_lightning_4step/)
 - [Qwen Edit 2511 Extract Outfit](qwen_edit_extract_outfit/)

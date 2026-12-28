@@ -85,6 +85,7 @@ JUDGE_451 = {
     "qwen_edit_2511_multiple_angles",
     "qwen_edit_2511_object_adder",
     "qwen_edit_2511_object_remover",
+    "qwen_edit_2511_3d_style",
     "qwen_edit_anything2real",
     "qwen_face_to_portrait",
     "qwen_edit_inscene",
