@@ -2809,3 +2809,13 @@ RUN root=/opt/tianyi/sana-wm && source="Sana-$SANA_WM_REVISION" \
         /opt/wan/timm* /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/sana-video/tokenizers* \
         /opt/sana-video/huggingface_hub* /opt/pixart/ftfy* /opt/pixart/wcwidth* "$root/" \
     && rm /tmp/sana-wm.tgz /tmp/sana-wm*.patch
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/hotshot \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.22.0 transformers==4.29.1 accelerate==0.18.0 huggingface-hub==0.25.2 tokenizers==0.13.3 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hotshotco/Hotshot-XL/tar.gz/$HOTSHOT_REVISION" -o /tmp/hotshot.tgz \
+    && echo 'ecae5a41bff9f092003007475fe218261978391299ab6e0adb1de263e961e1c4  /tmp/hotshot.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hotshot.tgz --strip-components=1 -C "$root" --wildcards '*/hotshot_xl' '*/LICENSE' \
+    && rm /tmp/hotshot.tgz /tmp/video-sources.env \
+    && ln -s /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/"

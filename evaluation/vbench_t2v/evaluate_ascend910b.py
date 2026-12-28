@@ -46,6 +46,8 @@ def evaluate(*, image_conditioned=False):
         frames = config["vbench_i2v_expected_frames"]
     elif "vbench_decoded_frames" in config:
         frames = config["vbench_decoded_frames"]
+    elif "video_length" in config.get("sampling", {}):
+        frames = config["sampling"]["video_length"]
     elif "sampling" in config:
         frames = config["sampling"]["num_frames"]
     elif (model_dir / "sampling.json").is_file():
