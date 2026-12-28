@@ -3302,3 +3302,16 @@ RUN root=/opt/tianyi/musev \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.26.1 tokenizers==0.13.3 huggingface-hub==0.23.5 accelerate==0.25.0 peft==0.8.2 \
     && rm /tmp/musev.patch
+
+COPY yume-5b-i2v.patch ascend910b/yume-5b.patch ascend910b/yume_sampler.py /tmp/
+RUN root=/opt/tianyi/yume-5b \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 5 https://codeload.github.com/stdstu12/YUME/tar.gz/111c3fab7fb020d1e261a68be6ec78a3fecc8d5b -o /tmp/yume.tgz \
+    && echo '1d8fd12bc13de6fe70127d12151dadb087b387d32e18e27a4a78c4005ec23da0  /tmp/yume.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/yume.tgz --strip-components=1 -C "$root" --exclude=__pycache__ --exclude=.ipynb_checkpoints \
+        --wildcards '*/LICENSE' '*/fastvideo/sample/sample_5b.py' '*/fastvideo/utils/fsdp_util.py' '*/wan23' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-i2v.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/yume-5b.patch \
+    && truncate -s 0 "$root/wan23/modules/__init__.py" "$root/wan23/utils/__init__.py" \
+    && python /tmp/yume_sampler.py "$root/fastvideo/sample/sample_5b.py" \
+    && rm "$root/fastvideo/utils/fsdp_util.py" /tmp/yume.tgz /tmp/yume-5b-i2v.patch /tmp/yume-5b.patch /tmp/yume_sampler.py

@@ -1059,6 +1059,7 @@
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
 - [I2VGen-XL](i2vgen_xl/)
+- [Yume-5B-720P](yume_5b_720p/)
 - [JoyVASA](joyvasa/)
 - [LiveTalk 1.3B](livetalk/)
 - [StableAvatar](stable_avatar/)
