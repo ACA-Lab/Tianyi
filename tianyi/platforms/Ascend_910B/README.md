@@ -879,6 +879,7 @@
 - [Boreal Qwen-Image](boreal_qwen_image/)
 - [Raena Qwen-Image](raena_qwen_image/)
 - [Qwen-Image-2512 Lightning 4-step](qwen_image_2512_lightning_4step/)
+- [Wuli Qwen-Image-2512 Turbo 4-step](wuli_qwen_image_2512_turbo_4step/)
 - [Qwen Image Realism LoRA](qwen_image_realism/)
 - [TwinFlow Qwen-Image](twinflow_qwen_image/)
 - [City96 Qwen-Image Q4_K_M](city96_qwen_image_q4_k_m/)
