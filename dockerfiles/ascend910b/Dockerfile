@@ -3357,3 +3357,17 @@ RUN . /tmp/joyai-echo-gguf.env \
         -e 's/torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False)/attention(q, k, v, mask)/' \
         libs/ltx_core/model/transformer/attention.py \
     && rm /tmp/echo-base.tgz /tmp/echo-nodes.tgz /tmp/joyai-echo-gguf.env
+
+ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
+COPY ascend910b/seedvr2-comfy.patch /tmp/
+RUN root=/opt/tianyi/seedvr2-comfy \
+    && mkdir -p "$root/bin" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/tar.gz/$SEEDVR2_COMFY_REVISION" -o /tmp/seedvr2.tgz \
+    && echo '73ebee9da0bfa6876613e23a5f898ebd72ea938eb1d26d9322063172bfb788be  /tmp/seedvr2.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/seedvr2.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/inference_cli.py' '*/configs_7b/*' '*/src/*' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/seedvr2-comfy.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" rotary-embedding-torch==0.8.8 \
+    && ln -s /opt/wan/cv2 "$root/deps/" \
+    && ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$root/bin/ffmpeg" \
+    && rm /tmp/seedvr2.tgz /tmp/seedvr2-comfy.patch

@@ -1,0 +1,186 @@
+--- a/inference_cli.py
++++ b/inference_cli.py
+@@ -67,43 +67,4 @@
+     mp.set_start_method('spawn', force=True)
+
+-# Configure platform-specific memory management before heavy imports
+-# Must be set BEFORE import torch
+-if platform.system() == "Darwin":
+-    # MPS allocator requires: low_watermark <= high_watermark
+-    # Setting both to 0.0 disables PyTorch memory limits, letting macOS manage memory
+-    os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.0")
+-    os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.0")
+-else:
+-    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "backend:cudaMallocAsync")
+-
+-    # Pre-parse arguments that must be handled before torch import
+-    _pre_parser = argparse.ArgumentParser(add_help=False)
+-    _pre_parser.add_argument("--cuda_device", type=str, default=None)
+-    _pre_args, _ = _pre_parser.parse_known_args()
+-
+-    if _pre_args.cuda_device is not None:
+-        device_list_env = [x.strip() for x in _pre_args.cuda_device.split(',') if x.strip()!='']
+-
+-        # Skip validation if CUDA_VISIBLE_DEVICES is already set (worker process)
+-        if os.environ.get("CUDA_VISIBLE_DEVICES") is None:
+-            # Temporary torch import for CUDA device validation only
+-            # Must happen before setting CUDA_VISIBLE_DEVICES and before main torch import
+-            import torch as _torch_check
+-            if _torch_check.cuda.is_available():
+-                available_count = _torch_check.cuda.device_count()
+-                invalid_devices = [d for d in device_list_env if not d.isdigit() or int(d) >= available_count]
+-                if invalid_devices:
+-                    print(f"❌ [ERROR] Invalid CUDA device ID(s): {', '.join(invalid_devices)}. "
+-                        f"Available devices: 0-{available_count-1} (total: {available_count})")
+-                    sys.exit(1)
+-            else:
+-                print("❌ [ERROR] CUDA is not available on this system. Cannot use --cuda_device argument.")
+-                sys.exit(1)
+-
+-            # Set CUDA_VISIBLE_DEVICES for single GPU after validation
+-            if len(device_list_env) == 1:
+-                os.environ["CUDA_VISIBLE_DEVICES"] = device_list_env[0]
+-
+-# Heavy dependency imports after environment configuration
+ import torch
+ import cv2
+@@ -1005,5 +966,5 @@
+
+     # Convert to CPU and compatible dtype
+-    if result_tensor.is_cuda or result_tensor.is_mps:
++    if result_tensor.device.type == "npu" or result_tensor.is_mps:
+         result_tensor = result_tensor.cpu()
+     if result_tensor.dtype in (torch.bfloat16, torch.float8_e4m3fn, torch.float8_e5m2):
+@@ -1710,3 +1671,7 @@
+
+ if __name__ == "__main__":
++    if "--help" not in sys.argv:
++        import torch_npu
++
++        torch.npu.set_device(0)
+     main()
+--- a/src/common/seed.py
++++ b/src/common/seed.py
+@@ -17,4 +17,5 @@
+ import numpy as np
+ import torch
++from tianyi.platforms.Ascend_910B.seedvr2_comfy import noise as seed_noise
+
+ from .distributed import get_global_rank
+@@ -28,3 +29,4 @@
+         np.random.seed(seed)
+         torch.manual_seed(seed)
++        seed_noise.reset(seed)
+
+--- a/src/core/generation_phases.py
++++ b/src/core/generation_phases.py
+@@ -26,4 +26,5 @@
+ import os
+ import torch
++from tianyi.platforms.Ascend_910B.seedvr2_comfy import noise as seed_noise
+ from typing import Dict, List, Optional, Tuple, Any, Callable
+
+@@ -418,5 +419,5 @@
+
+                 # Generate noise matching the video shape
+-                noise = torch.randn_like(transformed_video)
++                noise = seed_noise.randn_like(transformed_video)
+
+                 # Subtle noise amplitude
+@@ -493,5 +494,5 @@
+
+             # Convert from VAE dtype to compute dtype and offload to avoid VRAM accumulation
+-            if ctx['tensor_offload_device'] is not None and (cond_latents[0].is_cuda or cond_latents[0].is_mps):
++            if ctx['tensor_offload_device'] is not None and (cond_latents[0].device.type == "npu" or cond_latents[0].is_mps):
+                 ctx['all_latents'][encode_idx] = manage_tensor(
+                     tensor=cond_latents[0],
+@@ -678,8 +679,8 @@
+
+             # Generate noise (randn_like automatically uses latent's device)
+-            base_noise = torch.randn_like(latent, dtype=ctx['compute_dtype'])
++            base_noise = seed_noise.randn_like(latent, dtype=ctx['compute_dtype'])
+
+             noises = [base_noise]
+-            aug_noises = [base_noise * 0.1 + torch.randn_like(base_noise) * 0.05]
++            aug_noises = [base_noise * 0.1 + seed_noise.randn_like(base_noise) * 0.05]
+
+             # Log latent noise application if enabled
+@@ -732,5 +733,5 @@
+
+             # Offload upscaled latents to avoid VRAM accumulation
+-            if ctx['tensor_offload_device'] is not None and (upscaled_latents[0].is_cuda or upscaled_latents[0].is_mps):
++            if ctx['tensor_offload_device'] is not None and (upscaled_latents[0].device.type == "npu" or upscaled_latents[0].is_mps):
+                 ctx['all_upscaled_latents'][upscale_idx] = manage_tensor(
+                     tensor=upscaled_latents[0],
+--- a/src/models/video_vae_v3/modules/types.py
++++ b/src/models/video_vae_v3/modules/types.py
+@@ -16,4 +16,5 @@
+ from typing import Dict, Literal, NamedTuple, Optional
+ import torch
++from tianyi.platforms.Ascend_910B.seedvr2_comfy import noise as seed_noise
+
+ _receptive_field_t = Literal["half", "full"]
+@@ -34,5 +35,5 @@
+
+     def sample(self) -> torch.FloatTensor:
+-        return self.mean + self.std * torch.randn_like(self.mean)
++        return self.mean + self.std * seed_noise.randn_like(self.mean)
+
+     def kl(self) -> torch.Tensor:
+--- a/src/optimization/compatibility.py
++++ b/src/optimization/compatibility.py
+@@ -709,8 +709,6 @@
+         method.cache_clear()
+
+-    # Only use CUDA autocast context on CUDA devices
+-    # MPS has no CUDA autocast to disable
+-    if torch.cuda.is_available():
+-        with torch.cuda.amp.autocast(enabled=False):
++    if hasattr(torch, "npu"):
++        with torch.autocast("npu", enabled=False):
+             return method(*args, **kwargs)
+     else:
+--- a/src/optimization/memory_manager.py
++++ b/src/optimization/memory_manager.py
+@@ -35,10 +35,10 @@
+
+     Returns:
+-        'cuda': NVIDIA CUDA
++        'npu': Ascend 910B
+         'mps': Apple Metal Performance Shaders
+         'cpu': No GPU backend available
+     """
+-    if is_cuda_available():
+-        return 'cuda'
++    if hasattr(torch, 'npu'):
++        return 'npu'
+     if is_mps_available():
+         return 'mps'
+@@ -562,5 +562,5 @@
+
+         for param in model.parameters():
+-            if param.is_cuda or param.is_mps:
++            if param.device.type == "npu" or param.is_mps:
+                 if param.numel() > 0:
+                     param.data.set_()
+@@ -569,5 +569,5 @@
+
+         for buffer in model.buffers():
+-            if buffer.is_cuda or buffer.is_mps:
++            if buffer.device.type == "npu" or buffer.is_mps:
+                 if buffer.numel() > 0:
+                     buffer.data.set_()
+@@ -767,5 +767,5 @@
+         actual_source_device = None
+         for param in model.parameters():
+-            if param.device.type in ['cuda', 'mps']:
++            if param.device.type in ['cuda', 'mps', 'npu']:
+                 actual_source_device = param.device
+                 break
+@@ -917,5 +917,5 @@
+         for module in model.modules():
+             if hasattr(module, 'memory') and module.memory is not None:
+-                if torch.is_tensor(module.memory) and (module.memory.is_cuda or module.memory.is_mps):
++                if torch.is_tensor(module.memory) and (module.memory.device.type == "npu" or module.memory.is_mps):
+                     module.memory = None
+                     cleared_count += 1
