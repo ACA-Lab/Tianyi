@@ -87,7 +87,7 @@ RUN . /usr/local/Ascend/ascend-toolkit/set_env.sh \
     && LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:$LIBRARY_PATH cmake --build /tmp/build --target llama-mtmd-cli -j 6 \
     && cp /tmp/build/bin/llama-mtmd-cli /tmp/llama/LICENSE /opt/tianyi/llama-vision/
 
-FROM python:3.10.20-slim-bookworm AS ascend_runtime
+FROM python:3.10.20-slim-bookworm AS ascend_packages
 
 ENV HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch \
     PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4
@@ -566,6 +566,16 @@ RUN root=/opt/tianyi/loger && mkdir -p "$root" \
     && tar -xzf /tmp/loger.tgz -C "$root" --strip-components=1 --wildcards '*/loger' '*/README.md' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/loger.patch \
     && rm /tmp/loger.tgz /tmp/loger.patch
+
+# Start fresh layer stacks so the shared image fits overlay2 on Docker hosts.
+FROM scratch AS ascend_env
+ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 \
+    HF_HOME=/cache/huggingface TORCH_HOME=/cache/torch PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 \
+    PYTHONPATH=/opt/huggingnft OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+CMD ["python3"]
+
+FROM ascend_env AS ascend_pipelines
+COPY --from=ascend_packages / /
 
 COPY model-sources.env /opt/tianyi/
 COPY mv-dust3r-inference.patch /tmp/mv-dust3r-inference.patch
@@ -1246,6 +1256,9 @@ RUN root=/opt/tianyi/instantid && src="InstantID-$INSTANTID_REVISION" && mkdir -
     && tar -xzf /tmp/instantid.tgz -C "$root" --strip-components=1 \
         "$src/LICENSE" "$src/pipeline_stable_diffusion_xl_instantid.py" "$src/ip_adapter" \
     && rm /tmp/instantid.tgz
+
+FROM ascend_env AS ascend_extensions
+COPY --from=ascend_pipelines / /
 
 ARG STABLESR_REVISION=398ee9383777e255540ea027a704c8ce1f32145b
 COPY stablesr-turbo.patch /tmp/
@@ -1934,6 +1947,9 @@ RUN root=/opt/tianyi/lgm && src="LGM-$LGM_REVISION" \
     && ln -s /opt/tianyi/geoquery/python/plyfile.py "$root/" \
     && rm /tmp/lgm.tgz /tmp/lgm.patch
 
+FROM ascend_env AS ascend_runtime
+COPY --from=ascend_extensions / /
+
 COPY video-sources.env ascend910b/vace-preview.patch /tmp/
 RUN . /tmp/video-sources.env && root=/opt/tianyi/vace-preview && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/$WAN21_REVISION" -o /tmp/wan21.tgz \
@@ -2145,7 +2161,7 @@ COPY model-sources.env pixal3d-inference.patch pixal3d-muxic500/build_bvh.py asc
 RUN --mount=type=bind,from=ascend_runtime,source=/usr/local/lib/python3.10/site-packages,target=/opt/torch \
     cd /tmp/pixal3d && PYTHONPATH=/opt/torch bash build-pixal3d.sh
 
-FROM ascend_runtime
+FROM ascend_runtime AS ascend_geometry
 COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
 RUN root=/opt/tianyi/stable-fast-3d \
     && python -m pip install --no-cache-dir --no-deps --target "$root" open-clip-torch==2.24.0 \
@@ -2469,6 +2485,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libarchive-tool
     && ln -s /opt/tianyi/vggsfm/deps/pycolmap* "$root/deps/" \
     && cd /opt/tianyi/geoquery/python \
     && ln -s "$PWD"/rich "$PWD"/markdown_it "$PWD"/mdurl "$PWD"/pygments "$PWD"/remotezip.py "$root/deps/"
+
+FROM ascend_env AS ascend_inference
+COPY --from=ascend_geometry / /
 
 ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
 COPY mvsplat-inference.patch ascend910b/mvsplat.patch /tmp/
