@@ -834,6 +834,7 @@
 
 - [Qwen-Image](qwen_image/)
 - [Nunchaku Qwen-Image INT4](nunchaku_qwen_image/)
+- [Nunchaku SDXL INT4](nunchaku_sdxl/)
 - [Qwen-Image-2512](qwen_image_2512/)
 - [Qwen 360 Diffusion](qwen_360_diffusion/)
 - [Qwen-Image Anime IRL LoRA](qwen_image_anime_irl_lora/)
