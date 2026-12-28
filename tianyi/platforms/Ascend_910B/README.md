@@ -1127,6 +1127,7 @@
 - [PhysX-Omni](physx_omni/)
 - [Stable Zero123](stable_zero123/)
 - [Zero-1-to-3](zero123/)
+- [Zero123++ v1.1](zero123plus_v11/)
 - [Hi3D](hi3d/)
 - [CharacterGen](character_gen/)
 - [CraftsMan v1.5](craftsman/)
