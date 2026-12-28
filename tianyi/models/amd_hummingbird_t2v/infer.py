@@ -2,15 +2,12 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import torch
 from huggingface_hub import hf_hub_download
 from omegaconf import OmegaConf
-from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline
-from pytorch_lightning import seed_everything
-from scheduler.t2v_turbo_scheduler import T2VTurboScheduler
-from torchvision.io import write_video
 
 CONFIG = Path(__file__).with_name("config.json")
 ARCHITECTURE = Path(
@@ -20,7 +17,19 @@ FPS = 8
 FRAMES = 26
 
 
-def load_model(revision):
+def load_model(revision, device="cuda:0"):
+    device = torch.device(device)
+    if device.type == "cuda":
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = True
+
+    for module in ("deepspeed", "xformers", "flash_attn", "transformer_engine"):
+        sys.modules[module] = None
+
+    from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline
+    from scheduler.t2v_turbo_scheduler import T2VTurboScheduler
+
     checkpoint = hf_hub_download(
         "amd/AMD-Hummingbird-T2V",
         filename="09B_merged_all_noflash.pt",
@@ -33,15 +42,26 @@ def load_model(revision):
         linear_start=config.params.linear_start, linear_end=config.params.linear_end
     )
     return T2VTurboVC2Pipeline(model, scheduler, config).to(
-        device="cuda", dtype=torch.float16
+        device=device, dtype=torch.float16
     )
 
 
-def save_video(pipeline, prompt, seed, output):
+def write_video(filename, frames, **options):
+    from torchvision import io
+
+    io.write_video(filename, frames, **options)
+
+
+def save_video(pipeline, prompt, seed, output, *, draw=None, writer=None):
+    from pytorch_lightning import seed_everything
+
+    device = pipeline._execution_device
     seed_everything(seed)
-    with torch.autocast("cuda", dtype=torch.float16):
+    getattr(torch, device.type).manual_seed_all(seed)
+    with torch.autocast(device.type, dtype=torch.float16):
         video = pipeline(
             prompt=prompt,
+            latents=draw(seed) if draw else None,
             frames=FRAMES,
             fps=FPS,
             guidance_scale=7.5,
@@ -52,10 +72,11 @@ def save_video(pipeline, prompt, seed, output):
     frames = video.detach().cpu().float().clamp(-1.0, 1.0).permute(1, 0, 2, 3)
     frames = (((frames + 1.0) / 2.0) * 255).to(torch.uint8).permute(0, 2, 3, 1)
     output.parent.mkdir(parents=True, exist_ok=True)
-    write_video(str(output), frames, fps=FPS, video_codec="h264", options={"crf": "10"})
+    encode = writer or write_video
+    encode(str(output), frames, fps=FPS, video_codec="h264", options={"crf": "10"})
 
 
-def main():
+def main(*, loader=None, draw=None, writer=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -74,10 +95,16 @@ def main():
         else [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
     )
     torch.set_num_threads(8)
-    pipeline = load_model(json.loads(CONFIG.read_text())["revision"])
+    load = loader or load_model
+    pipeline = load(json.loads(CONFIG.read_text())["revision"])
     for request in requests:
         save_video(
-            pipeline, request["prompt"], request["seed"], Path(request["output"])
+            pipeline,
+            request["prompt"],
+            request["seed"],
+            Path(request["output"]),
+            draw=draw,
+            writer=writer,
         )
 
 

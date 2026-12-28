@@ -3019,3 +3019,16 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/mapanything-local-dino.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mapanything.patch \
     && rm /tmp/mapanything.tgz /tmp/mapanything*.patch /tmp/model-sources.env
+
+ARG HUMMINGBIRD_REVISION=cef62066c1d4ddc7475518d5d10a5abb48ddefc2
+RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
+    && source="Hummingbird-$HUMMINGBIRD_REVISION" && turbo="$source/t2v/acceleration/t2v-turbo" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMD-AGI/Hummingbird/tar.gz/$HUMMINGBIRD_REVISION" -o /tmp/hummingbird.tgz \
+    && echo 'ea5511f9539cc6f81dbb146266e715bea6bf1bb0f5de520b8358ba744aafc2bc  /tmp/hummingbird.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hummingbird.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICES" "$source/t2v/configs/inference_t2v_512_v2.0_distil_09B.yaml" \
+        "$turbo/lvdm" "$turbo/pipeline" "$turbo/scheduler" "$turbo/utils" \
+    && ln -s /opt/tianyi/ultrashape/pytorch_lightning* /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/arm-nss/lightning_utilities* \
+        /opt/tianyi/diffree/torchmetrics* /opt/tianyi/stable-fast-3d/open_clip* /opt/comfy/kornia* \
+        /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/hummingbird.tgz
