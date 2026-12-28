@@ -1,0 +1,69 @@
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -93,10 +93,8 @@
+
+ def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    freqs = freqs.to(torch.complex64) if freqs.device.type == "npu" else freqs
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    real, imag = x.unflatten(-1, (num_heads, -1, 2)).float().unbind(-1)
++    cos, sin = torch.view_as_real(freqs).float().to(x.device).unbind(-1)
++    rotated = torch.stack((real * cos - imag * sin, imag * cos + real * sin), dim=-1)
++    return rotated.flatten(2).to(x.dtype)
+
+
+--- a/diffsynth/pipelines/wan_video.py
++++ b/diffsynth/pipelines/wan_video.py
+@@ -1278,5 +1278,5 @@
+         dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+         dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+
+     # VAP
+--- a/examples/wanvideo/model_inference/inference_gbuffer_caption.py
++++ b/examples/wanvideo/model_inference/inference_gbuffer_caption.py
+@@ -125,6 +125,13 @@
+
+
+ def run_single(args):
++    from tianyi.platforms.Ascend_910B.device import use_fp32
++
++    use_fp32()
++    torch.set_num_threads(4)
++    os.environ["DIFFSYNTH_SKIP_DOWNLOAD"] = "true"
++    os.environ["DIFFSYNTH_ATTENTION_IMPLEMENTATION"] = "torch"
++
+     from tqdm import tqdm
+     from PIL import Image
+     from diffsynth.utils.data import save_video, VideoData
+@@ -143,7 +150,7 @@
+     print(f'Loading models from: "{model_path}"')
+
+     pipe = WanVideoPipeline.from_pretrained(
+-        torch_dtype=torch.bfloat16, device="cuda",
++        torch_dtype=torch.bfloat16, device="npu",
+         model_configs=[
+             ModelConfig(model_path),
+             ModelConfig(os.path.join(args.base, "models/Wan-AI/Wan2.1-T2V-1.3B/models_t5_umt5-xxl-enc-bf16.pth")),
+@@ -201,7 +208,7 @@
+     models = {name: getattr(pipe, name) for name in pipe.in_iteration_models}
+     with torch.no_grad():
+         for progress_id, timestep in enumerate(tqdm(pipe.scheduler.timesteps, desc=f"[GPU {args.gpu}] {args.style}")):
+-            timestep = timestep.unsqueeze(0).to(dtype=pipe.torch_dtype, device="cuda")
++            timestep = timestep.unsqueeze(0).to(dtype=pipe.torch_dtype, device="npu")
+             noise_pred_posi = pipe.model_fn(**models, **inputs_shared, **inputs_posi, timestep=timestep)
+             if args.cfg_scale != 1.0:
+                 noise_pred_nega = pipe.model_fn(**models, **inputs_shared, **inputs_nega, timestep=timestep)
+@@ -212,7 +219,7 @@
+
+     pipe.load_models_to_device(['vae'])
+     with torch.no_grad():
+-        video = pipe.vae.decode(inputs_shared["latents"], device="cuda", tiled=tiled, tile_size=tile_size, tile_stride=tile_stride)
++        video = pipe.vae.decode(inputs_shared["latents"], device="npu", tiled=tiled, tile_size=tile_size, tile_stride=tile_stride)
+     video = pipe.vae_output_to_video(video)
+
+     save_dir = args.save_dir if args.save_dir else os.path.join(args.base, "examples/wanvideo/model_inference/validate_results")

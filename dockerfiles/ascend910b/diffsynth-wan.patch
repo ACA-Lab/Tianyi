@@ -1,0 +1,45 @@
+--- a/diffsynth/core/__init__.py
++++ b/diffsynth/core/__init__.py
+@@ -1,4 +1,3 @@
+ from .attention import *
+-from .data import *
+ from .gradient import *
+ from .loader import *
+--- a/diffsynth/core/loader/config.py
++++ b/diffsynth/core/loader/config.py
+@@ -3,3 +3,2 @@
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
+ from huggingface_hub import snapshot_download as hf_snapshot_download
+@@ -64,4 +63,6 @@
+         download_source = self.parse_download_source()
+         if download_source.lower() == "modelscope":
++            from modelscope import snapshot_download
++
+             snapshot_download(
+                 self.model_id,
+--- a/diffsynth/diffusion/__init__.py
++++ b/diffsynth/diffusion/__init__.py
+@@ -1,6 +1 @@
+ from .flow_match import FlowMatchScheduler
+-from .training_module import DiffusionTrainingModule
+-from .logger import ModelLogger
+-from .runner import launch_training_task, launch_data_process_task
+-from .parsers import *
+-from .loss import *
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -66,10 +66,12 @@
+
+
+ def sinusoidal_embedding_1d(dim, position):
++    device = position.device
++    position = position.cpu()
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+
+
+ def precompute_freqs_cis_3d(dim: int, end: int = 1024, theta: float = 10000.0):

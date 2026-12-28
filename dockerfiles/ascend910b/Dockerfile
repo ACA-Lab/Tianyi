@@ -2915,3 +2915,16 @@ RUN root=/opt/tianyi/nv-generate && source="NV-Generate-CTMR-$NV_GENERATE_REVISI
     && sed -i 's/torch\.cuda/torch.npu/g;s/"cuda"/"npu"/g' "$root"/monai/apps/generation/maisi/networks/autoencoderkl_maisi.py \
         "$root"/monai/apps/generation/maisi/networks/diffusion_model_unet_maisi.py \
     && rm /tmp/maisi.tgz /tmp/rad.tgz /tmp/nv-generate-ixi-fid.patch /tmp/nv-generate.patch
+
+ARG GAME_EDITING_REVISION=38351f63180a6f89bd51918859aa8a4d7580347f
+COPY ascend910b/diffsynth-wan.patch ascend910b/game-editing.patch /tmp/
+RUN root=/opt/tianyi/game-editing && source="AlayaRenderer-$GAME_EDITING_REVISION/game_editing" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AlayaLab/AlayaRenderer/tar.gz/$GAME_EDITING_REVISION" -o /tmp/game-editing.tgz \
+    && echo '56de51a727d3003f246f1cc6c0ed74e81a7b47417735863715c738a73b5b818b  /tmp/game-editing.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/game-editing.tgz -C "$root" --strip-components=2 \
+        "$source/LICENSE" "$source/diffsynth" "$source/examples/wanvideo/model_inference" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/diffsynth-wan.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/game-editing.patch \
+    && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/game-editing.tgz /tmp/game-editing.patch /tmp/diffsynth-wan.patch

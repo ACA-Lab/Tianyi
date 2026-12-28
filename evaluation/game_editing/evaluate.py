@@ -47,7 +47,7 @@ def prepare(directory):
         )
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "outputs/game_editing"
@@ -55,20 +55,48 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
     if args.prepare_only:
+        if ascend:
+            os.environ["PATH"] = "/opt/ffmpeg44/bin:" + os.environ["PATH"]
         prepare(args.output_dir / "gbuffers")
         return
 
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launch = ROOT / "scripts/run_a100.sh"
-    subprocess.run(
-        [
-            launch,
+    if ascend:
+        runner = ROOT / "scripts/run_ascend910b.sh"
+        prepare_cmd = [runner, "-m", "evaluation.game_editing.evaluate_ascend910b"]
+        infer = ROOT / "tianyi/platforms/Ascend_910B/game_editing/run.sh"
+        judge = [
+            runner,
+            "-m",
+            "evaluation.vbench_t2v.score_clip_ascend910b",
+            "--device",
+            "cpu",
+        ]
+        judge_env = {**env, "TIANYI_ASCEND_PYTHONPATH": "/opt/vbench:/opt/pixart"}
+    else:
+        runner = ROOT / "scripts/run_a100.sh"
+        prepare_cmd = [
+            runner,
             "a100-cu124-py310-ffmpeg44-cpu",
             "python",
             "-m",
             "evaluation.game_editing.evaluate",
+        ]
+        infer = ROOT / "tianyi/models/game_editing/run.sh"
+        judge = [
+            runner,
+            "a100-cu117-vbench",
+            "python",
+            "-m",
+            "evaluation.vbench_t2v.score_clip",
+        ]
+        judge_env = env
+
+    subprocess.run(
+        [
+            *prepare_cmd,
             "--prepare-only",
             "--output-dir",
             "/outputs",
@@ -78,7 +106,7 @@ def main():
     )
     subprocess.run(
         [
-            ROOT / "tianyi/models/game_editing/run.sh",
+            infer,
             "--condition",
             "/outputs/gbuffers",
             "--prompt",
@@ -93,11 +121,7 @@ def main():
     )
     subprocess.run(
         [
-            launch,
-            "a100-cu117-vbench",
-            "python",
-            "-m",
-            "evaluation.vbench_t2v.score_clip",
+            *judge,
             "--video",
             "/outputs/generated.mp4",
             "--prompt",
@@ -108,7 +132,7 @@ def main():
             "--output",
             "/outputs/vbench_metrics.json",
         ],
-        env=env,
+        env=judge_env,
         check=True,
     )
 
