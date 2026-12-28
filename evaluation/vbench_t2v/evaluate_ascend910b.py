@@ -9,12 +9,48 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 
+def expected_frames(model_dir, config):
+    for key in ("vbench_i2v_expected_frames", "vbench_decoded_frames"):
+        if key in config:
+            return config[key]
+    sampling = config.get("sampling", {})
+    for key in ("video_length", "num_frames", "frames"):
+        if key in sampling:
+            return sampling[key]
+
+    sampling_file = model_dir / "sampling.json"
+    if sampling_file.is_file():
+        return json.loads(sampling_file.read_text())["target_video_length"]
+
+    workflow = model_dir / "workflow.json"
+    if not workflow.is_file():
+        return None
+    graph = json.loads(workflow.read_text())
+    frame_keys = {
+        "EmptyHunyuanLatentVideo": "length",
+        "WanImageToVideo": "length",
+        "WanVideoImageToVideoEncode": "num_frames",
+        "WanFunInpaintToVideo": "length",
+        "WanVaceToVideo": "length",
+        "WanPhantomSubjectToVideo": "length",
+        "LTXVImgToVideo": "length",
+        "EmptyLTXVLatentVideo": "length",
+    }
+    for node in graph.values():
+        key = frame_keys.get(node["class_type"])
+        if key:
+            frames = node["inputs"][key]
+            if isinstance(frames, list):
+                return graph[frames[0]]["inputs"]["value"]
+            return frames
+    return None
+
+
 def evaluate(*, image_conditioned=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
-    if image_conditioned:
-        parser.add_argument("--expected-frames", type=int)
+    parser.add_argument("--expected-frames", type=int)
     args = parser.parse_args()
     model_dir = ROOT / "tianyi/models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
@@ -40,44 +76,12 @@ def evaluate(*, image_conditioned=False):
         env=env,
         check=True,
     )
-    if image_conditioned and args.expected_frames is not None:
-        frames = args.expected_frames
-    elif "vbench_i2v_expected_frames" in config:
-        frames = config["vbench_i2v_expected_frames"]
-    elif "vbench_decoded_frames" in config:
-        frames = config["vbench_decoded_frames"]
-    elif "video_length" in config.get("sampling", {}):
-        frames = config["sampling"]["video_length"]
-    elif "sampling" in config:
-        frames = config["sampling"]["num_frames"]
-    elif (model_dir / "sampling.json").is_file():
-        sampling = json.loads((model_dir / "sampling.json").read_text())
-        frames = sampling["target_video_length"]
-    else:
-        graph = json.loads((model_dir / "workflow.json").read_text())
-        frame_keys = {
-            "EmptyHunyuanLatentVideo": "length",
-            "WanImageToVideo": "length",
-            "WanVideoImageToVideoEncode": "num_frames",
-            "WanFunInpaintToVideo": "length",
-            "WanVaceToVideo": "length",
-            "LTXVImgToVideo": "length",
-            "EmptyLTXVLatentVideo": "length",
-        }
-        frames = next(
-            node["inputs"][frame_keys[node["class_type"]]]
-            for node in graph.values()
-            if node["class_type"] in frame_keys
-        )
-        if isinstance(frames, list):
-            node, _ = frames
-            frames = graph[node]["inputs"]["value"]
-    options = [
-        "--device",
-        "cpu",
-        "--expected-frames",
-        str(frames),
-    ]
+    options = ["--device", "cpu"]
+    frames = args.expected_frames
+    if frames is None:
+        frames = expected_frames(model_dir, config)
+    if frames is not None:
+        options.extend(["--expected-frames", str(frames)])
     if image_conditioned and config.get("vbench_i2v_disable_tf32"):
         options.append("--disable-tf32")
     if image_conditioned and "vbench_i2v_metric" in config:

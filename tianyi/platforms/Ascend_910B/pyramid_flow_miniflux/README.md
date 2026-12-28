@@ -4,7 +4,7 @@ The runner downloads [MiniFlux](https://huggingface.co/rain1011/pyramid-flow-min
 
 ```sh
 tianyi/platforms/Ascend_910B/pyramid_flow_miniflux/run.sh --prompt "a person swimming in ocean" --seed 42 --output /outputs/miniflux.mp4
-python3 -m evaluation.vbench_t2v.evaluate_ascend910b --model pyramid_flow_miniflux
+python3 -m evaluation.vbench_t2v.evaluate_ascend910b --model pyramid_flow_miniflux --expected-frames 121
 ```
 
 On the 15 [VBench](https://github.com/Vchitect/VBench) prompts, the mean across 16 dimensions was **0.737932** (A100 **0.746644**).
