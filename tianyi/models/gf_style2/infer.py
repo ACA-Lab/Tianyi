@@ -8,8 +8,10 @@ from tianyi.models.stable_diffusion import load_sd15_single_file
 from tianyi.models.text_to_image import run_cli
 
 
-def main():
-    load = partial(load_sd15_single_file, scheduler_class=RealVisScheduler)
+def main(device="cuda:0"):
+    load = partial(
+        load_sd15_single_file, scheduler_class=RealVisScheduler, device=device
+    )
     run_cli(load, Path(__file__).with_name("config.json"), __doc__, generate=generate)
 
 
