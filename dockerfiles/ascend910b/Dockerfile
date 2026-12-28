@@ -2967,3 +2967,22 @@ RUN root=/opt/tianyi/conflux \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/conflux.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root/prep" SimpleITK==2.5.3 pydicom==3.0.2 \
     && rm /tmp/conflux.patch
+
+ARG THINKSOUND_REVISION=4e2cfd57efaaf40c90460d8111b6a3c1e7dfb2f0
+COPY thinksound-inference.patch ascend910b/thinksound.patch /tmp/
+RUN root=/opt/tianyi/thinksound && source="ThinkSound-$THINKSOUND_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/QwenAudio/ThinkSound/tar.gz/$THINKSOUND_REVISION" -o /tmp/thinksound.tgz \
+    && echo '6e40067b84041c28aeb72bb2086b0b4bec4a4e05ac2140851655936ff96be05d  /tmp/thinksound.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/thinksound.tgz -C "$root" --strip-components=1 "$source/README.md" "$source/third_party" \
+        "$source/ThinkSound" "$source/data_utils" "$source/extract_latents.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/thinksound-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/thinksound.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        alias-free-torch==0.0.6 descript-audio-codec==1.0.0 open-clip-torch==2.32.0 vector-quantize-pytorch==1.9.14 \
+        rich==14.0.0 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && ln -s /opt/tianyi/wavedit/deps/pandas* /opt/tianyi/wavedit/deps/tzdata* /opt/tianyi/wavedit/deps/pytz* \
+        /opt/tianyi/wam/dateutil /opt/tianyi/wam/six.py /opt/flux/sentencepiece* \
+        /opt/tianyi/nava/deps/torchaudio* /opt/wan/timm /opt/pixart/ftfy /opt/pixart/wcwidth "$root/deps/" \
+    && rm "$root/deps/dac/__init__.py" "$root/deps/dac/nn/__init__.py" \
+        /tmp/thinksound.tgz /tmp/thinksound-inference.patch /tmp/thinksound.patch

@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -71,13 +72,19 @@ def download_clip(sample, output):
         clip.replace(output)
 
 
-def main(inference_module="tianyi.models.thinksound.infer", score_device="cuda:0"):
+def main(
+    inference_module="tianyi.models.thinksound.infer",
+    score_device="cuda:0",
+    *,
+    verify_clips=False,
+):
     parser = argparse.ArgumentParser(
         description="Generate and score the frozen ThinkSound VGGSound subset."
     )
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument(
         "--input-dir",
+        required=verify_clips,
         type=Path,
         help="Directory containing prepared videos named by fixture ID.",
     )
@@ -94,6 +101,11 @@ def main(inference_module="tianyi.models.thinksound.infer", score_device="cuda:0
         video = inputs / f"{sample_id}.mp4"
         if args.input_dir is None and not video.is_file():
             download_clip(sample, video)
+        if (
+            verify_clips
+            and hashlib.sha256(video.read_bytes()).hexdigest() != sample["clip_sha256"]
+        ):
+            raise ValueError(f"Video differs from the VGGSound fixture: {video}")
         requests.append(
             {
                 "video": str(video),

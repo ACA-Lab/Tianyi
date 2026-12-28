@@ -15,6 +15,10 @@
 
 - [Qwen3-VL 8B Thinking MAX GGUF](qwen3_vl_8b_thinking_max_gguf/)
 
+## Video to audio
+
+- [ThinkSound Light](thinksound/)
+
 ## Camera calibration
 
 - [Puffin Base](puffin/)

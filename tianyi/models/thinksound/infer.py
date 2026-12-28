@@ -65,7 +65,7 @@ def extract_features(requests, checkpoint, directory):
     return features
 
 
-def load_model(checkpoints):
+def load_model(checkpoints, device=DEVICE):
     config_path = UPSTREAM / "ThinkSound/configs/model_configs/thinksound.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
     sample_rate = config["sample_rate"]
@@ -83,27 +83,30 @@ def load_model(checkpoints):
     model.pretransform.load_state_dict(
         load_ckpt_state_dict(str(checkpoints / "vae.ckpt"), prefix="autoencoder.")
     )
-    return model.to(DEVICE).eval(), sample_rate, diffusion["latent_seq_len"]
+    return model.to(device).eval(), sample_rate, diffusion["latent_seq_len"]
 
 
-def generate(model, feature_path, seed, latent_length, steps, cfg_scale):
+def generate(
+    model, feature_path, seed, latent_length, steps, cfg_scale, *, randn=torch.randn
+):
+    device = next(model.parameters()).device
     with np.load(feature_path) as features:
         metadata = {
-            name: torch.from_numpy(features[name]).to(DEVICE)
+            name: torch.from_numpy(features[name]).to(device)
             for name in features.files
             if np.issubdtype(features[name].dtype, np.number)
         }
-    metadata["video_exist"] = torch.tensor(True, device=DEVICE)
+    metadata["video_exist"] = torch.tensor(True, device=device)
 
     os.environ["PL_GLOBAL_SEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    with torch.inference_mode(), torch.amp.autocast("cuda"):
+    with torch.inference_mode(), torch.amp.autocast(device.type, dtype=torch.float16):
         conditioning = model.get_conditioning_inputs(
-            model.conditioner([metadata], DEVICE)
+            model.conditioner([metadata], device)
         )
-        noise = torch.randn((1, model.io_channels, latent_length), device=DEVICE)
+        noise = randn((1, model.io_channels, latent_length), device=device)
         latents = sample_discrete_euler(
             model.model,
             noise,
@@ -120,7 +123,7 @@ def generate(model, feature_path, seed, latent_length, steps, cfg_scale):
     return audio.float().div(peak).clamp(-1, 1).mul(32767).to(torch.int16)[0].cpu()
 
 
-def main():
+def main(*, device=DEVICE, randn=torch.randn, save=torchaudio.save):
     parser = argparse.ArgumentParser(
         description="Generate stereo audio for video with ThinkSound."
     )
@@ -170,7 +173,7 @@ def main():
         features = extract_features(
             requests, checkpoints / "synchformer_state_dict.pth", Path(temporary)
         )
-        model, sample_rate, latent_length = load_model(checkpoints)
+        model, sample_rate, latent_length = load_model(checkpoints, device)
         for index, request in enumerate(requests):
             audio = generate(
                 model,
@@ -179,10 +182,11 @@ def main():
                 latent_length,
                 args.steps,
                 args.cfg_scale,
+                randn=randn,
             )
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            torchaudio.save(str(output), audio, sample_rate)
+            save(str(output), audio, sample_rate)
 
 
 if __name__ == "__main__":
