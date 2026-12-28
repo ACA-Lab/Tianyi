@@ -1,0 +1,89 @@
+--- a/diffsynth/models/wan_video_pusa.py
++++ b/diffsynth/models/wan_video_pusa.py
+@@ -160,4 +160,6 @@
+ def sinusoidal_embedding_1d(dim, position):
+     # Handle both 1D and 2D position inputs
++    device = position.device
++    position = position.cpu()
+     original_shape = position.shape
+
+@@ -174,5 +176,5 @@
+         x = x.reshape(original_shape[0], original_shape[1], dim)
+
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+
+
+@@ -195,9 +197,9 @@
+
+ def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    pairs = x.float().reshape(*x.shape[:2], num_heads, -1, 2)
++    real, imag = pairs.unbind(-1)
++    cos, sin = freqs.unbind(-1)
++    rotated = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
++    return rotated.reshape_as(x).to(x.dtype)
+
+
+@@ -484,5 +486,6 @@
+             self.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             self.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
++        freqs = torch.view_as_real(freqs).float().to(x.device)
+
+         def create_custom_forward(module):
+--- a/diffsynth/pipelines/wan_video_pusa_multi_frames.py
++++ b/diffsynth/pipelines/wan_video_pusa_multi_frames.py
+@@ -668,5 +668,6 @@
+         dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+         dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
++    freqs = torch.view_as_real(freqs).float().to(x.device)
+
+     # TeaCache
+--- a/diffsynth/models/model_manager.py
++++ b/diffsynth/models/model_manager.py
+@@ -320,6 +320,4 @@
+         torch_dtype=torch.float16,
+         device="cuda",
+-        model_id_list: List[Preset_model_id] = [],
+-        downloading_priority: List[Preset_model_website] = ["ModelScope", "HuggingFace"],
+         file_path_list: List[str] = [],
+     ):
+@@ -329,5 +327,4 @@
+         self.model_path = []
+         self.model_name = []
+-        downloaded_files = download_models(model_id_list, downloading_priority) if len(model_id_list) > 0 else []
+         self.model_detector = [
+             ModelDetectorFromSingleFile(model_loader_configs),
+@@ -336,5 +333,5 @@
+             ModelDetectorFromPatchedSingleFile(patch_model_loader_configs),
+         ]
+-        self.load_models(downloaded_files + file_path_list)
++        self.load_models(file_path_list)
+         self.lora_alpha = 0
+
+--- a/diffsynth/models/lora.py
++++ b/diffsynth/models/lora.py
+@@ -200,5 +200,5 @@
+ class GeneralLoRAFromPeft:
+     def __init__(self):
+-        self.supported_model_classes = [SDUNet, SDXLUNet, SD3DiT, HunyuanDiT, FluxDiT, CogDiT, WanModel, WanModelPusa]
++        self.supported_model_classes = [WanModel, WanModelPusa]
+
+
+@@ -251,6 +251,6 @@
+         computation_dtype = dtype
+         if computation_device == torch.device("cpu"):
+-            if torch.cuda.is_available():
+-                computation_device = torch.device("cuda")
++            if torch.npu.is_available():
++                computation_device = torch.device("npu")
+         if computation_dtype == torch.float8_e4m3fn:
+             computation_dtype = torch.float32

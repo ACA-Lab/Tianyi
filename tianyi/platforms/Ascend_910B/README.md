@@ -996,6 +996,7 @@
 - [HuMo 1.7B](humo_1_7b/)
 - [Phantom-Wan 1.3B](phantom_wan_1_3b/)
 - [One-to-All 1.3B](one_to_all_13b/)
+- [Pusa V1](pusa_v1/)
 - [Video-As-Prompt Wan2.1-14B](video_as_prompt_wan21_14b/)
 - [VACE-Wan2.1-1.3B-Preview](vace_wan21_1_3b_preview/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)

@@ -2861,3 +2861,6 @@ RUN set -eu; . /tmp/model-sources.env; root=/opt/tianyi/trellis2; source="TRELLI
     && ln -s /opt/tianyi/pixal3d/pixal3d/modules/sparse/conv/conv_puretorch.py "$root/trellis2/modules/sparse/conv/" \
     && ln -s /opt/insightface/easydict "$root/" \
     && rm /tmp/trellis2.tgz /tmp/trellis2*.patch /tmp/model-sources.env
+
+COPY ascend910b/build-pusa.sh ascend910b/pusa.patch /tmp/pusa/
+RUN cd /tmp/pusa && bash build-pusa.sh && cd / && rm -r /tmp/pusa
