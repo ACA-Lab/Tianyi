@@ -1,0 +1,139 @@
+--- a/nodes.py
++++ b/nodes.py
+@@ -370,3 +370,8 @@
+
+-                comfy.model_management.load_models_gpu([patcher])
++                # This LoRA stays merged. Release each backup before moving the next weight.
++                for key in patcher.patches:
++                    patcher.patch_weight_to_device(key, device_to=device)
++                    param = comfy.utils.get_attr(patcher.model, key)
++                    param.data = param.data.to(offload_device)
++                    patcher.backup.pop(key)
+
+@@ -1026,3 +1031,3 @@
+         try:
+-            torch.cuda.reset_peak_memory_stats(device)
++            torch.npu.reset_peak_memory_stats(device)
+         except:
+@@ -1089,3 +1094,3 @@
+         try:
+-            torch.cuda.reset_peak_memory_stats(device)
++            torch.npu.reset_peak_memory_stats(device)
+         except:
+--- a/utils.py
++++ b/utils.py
+@@ -16,5 +16,5 @@
+ def print_memory(device):
+-    memory = torch.cuda.memory_allocated(device) / 1024**3
+-    max_memory = torch.cuda.max_memory_allocated(device) / 1024**3
+-    max_reserved = torch.cuda.max_memory_reserved(device) / 1024**3
++    memory = torch.npu.memory_allocated(device) / 1024**3
++    max_memory = torch.npu.max_memory_allocated(device) / 1024**3
++    max_reserved = torch.npu.max_memory_reserved(device) / 1024**3
+     log.info(f"Allocated memory: {memory=:.3f} GB")
+--- a/wanvideo/modules/t5.py
++++ b/wanvideo/modules/t5.py
+@@ -479,3 +479,3 @@
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=torch.device("cpu"),
+         state_dict=None,
+--- a/wanvideo/modules/clip.py
++++ b/wanvideo/modules/clip.py
+@@ -526,6 +526,3 @@
+         # init tokenizer
+-        self.tokenizer = HuggingfaceTokenizer(
+-            name=tokenizer_path,
+-            seq_len=self.model.max_text_len - 2,
+-            clean='whitespace')
++        self.tokenizer = None
+
+--- a/wanvideo/modules/model.py
++++ b/wanvideo/modules/model.py
+@@ -4,4 +4,5 @@
+ import torch
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ import torch.nn as nn
++from tianyi.platforms.Ascend_910B.wan21_wrapper import image_projection, rope_apply
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+@@ -22,3 +23,4 @@
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+@@ -28,3 +30,3 @@
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
++    return x.float().to(device)
+
+@@ -44,34 +46,2 @@
+
+-@amp.autocast(enabled=False)
+-@torch.compiler.disable()
+-def rope_apply(x, grid_sizes, freqs):
+-    n, c = x.size(2), x.size(3) // 2
+-
+-    # split freqs
+-    freqs = freqs.split([c - 2 * (c // 3), c // 3, c // 3], dim=1)
+-
+-    # loop over samples
+-    output = []
+-    for i, (f, h, w) in enumerate(grid_sizes.tolist()):
+-        seq_len = f * h * w
+-
+-        # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
+-        freqs_i = torch.cat([
+-            freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-            freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-            freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ],
+-                            dim=-1).reshape(seq_len, 1, -1)
+-
+-        # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
+-
+-        # append to collection
+-        output.append(x_i)
+-    return torch.stack(output).float()
+-
+-
+ class WanRMSNorm(nn.Module):
+@@ -105,3 +75,5 @@
+         """
+-        return super().forward(x.float()).type_as(x)
++        weight = self.weight.float() if self.weight is not None else None
++        bias = self.bias.float() if self.bias is not None else None
++        return nn.functional.layer_norm(x.float(), self.normalized_shape, weight, bias, self.eps).type_as(x)
+
+@@ -405,4 +377,3 @@
+     def forward(self, image_embeds):
+-        clip_extra_context_tokens = self.proj(image_embeds)
+-        return clip_extra_context_tokens
++        return image_projection(self.proj, image_embeds)
+
+@@ -437,3 +408,3 @@
+                  attention_mode='sdpa',
+-                 main_device=torch.device('cuda'),
++                 main_device=torch.device('npu'),
+                  offload_device=torch.device('cpu')):
+@@ -551,3 +522,3 @@
+         y=None,
+-        device=torch.device('cuda'),
++        device=torch.device('npu'),
+         freqs=None,
+@@ -580,2 +550,0 @@
+-        if freqs.device != device:
+-            freqs = freqs.to(device)
+@@ -598,3 +567,3 @@
+         # time embeddings
+-        with torch.autocast(device_type='cuda', dtype=torch.float32):
++        with torch.autocast(device_type='npu', enabled=False):
+             e = self.time_embedding(
+@@ -633 +602 @@
+-                block.to(self.offload_device, non_blocking=True)
++                block.to(self.offload_device, non_blocking=False)

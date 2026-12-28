@@ -3444,3 +3444,21 @@ RUN root=/opt/tianyi/vidtome/vidtome \
     && sed -i 's/torch\.cuda\./torch.npu./g; s/"cuda"/"npu"/g' "$root"/*.py \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/vidtome.patch \
     && rm /tmp/vidtome-outputs.patch /tmp/vidtome.patch
+
+ARG WAN21_COMFY_VERSION=v0.3.18
+ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a
+ARG WAN21_VHS_REVISION=565208bfe0a8050193ae3c8e61c96b6200dd9506
+COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper-LICENSE ascend910b/wan21-wrapper.patch /tmp/
+RUN root=/opt/tianyi/wan21-wrapper \
+    && wrapper="$root/wan21_nodes" \
+    && mkdir -p "$root/ComfyUI" "$wrapper" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$WAN21_COMFY_VERSION" \
+        | tar -xz --strip-components=1 -C "$root/ComfyUI" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$WAN21_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$wrapper" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$WAN21_VHS_REVISION" \
+        | tar -xz --strip-components=1 -C "$wrapper" "ComfyUI-VideoHelperSuite-$WAN21_VHS_REVISION/video_formats/h264-mp4.json" \
+    && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/wan21-wrapper-scaled-fp8.patch \
+    && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/wan21-wrapper.patch \
+    && mv /tmp/wan21-wrapper-LICENSE "$wrapper/LICENSE" \
+    && rm /tmp/wan21-wrapper*.patch

@@ -5,6 +5,9 @@ import math
 import torch
 import torch_npu
 
+from tianyi.platforms.Ascend_910B.split_rope import rotate
+from tianyi.platforms.Ascend_910B.split_rope import split_table as split_table
+
 
 def replicate3(x, padding):
     for dim in range(3):
@@ -17,30 +20,9 @@ def replicate3(x, padding):
     return x
 
 
-def _parts(value):
-    # A BF16 input times the upper 16 significant bits fits exactly in FP32.
-    high = ((value.float().view(torch.int32) + 128) & -256).view(torch.float32)
-    return high, (value - high.double()).float()
-
-
-def split_table(freqs, device):
-    cos, sin = torch.view_as_real(freqs).unbind(-1)
-    return tuple(part.contiguous().to(device) for part in (*_parts(cos), *_parts(sin)))
-
-
-def _combine(a, b, cos, cos_tail, sin, sin_tail):
-    x, y = a * cos, b * sin
-    total = x + y
-    delta = total - x
-    error = (x - (total - delta)) + (y - delta)
-    return total + (error + (a * cos_tail + b * sin_tail))
-
-
 def rope_apply(x, freqs, num_heads):
-    a, b = x.float().reshape(*x.shape[:2], num_heads, -1, 2).unbind(-1)
-    real = _combine(a, -b, *freqs)
-    imag = _combine(b, a, *freqs)
-    return torch.stack((real, imag), -1).flatten(2).to(x.dtype)
+    heads = x.reshape(*x.shape[:2], num_heads, -1)
+    return rotate(heads, freqs).flatten(2).to(x.dtype)
 
 
 def attention_tile(blocks, start, length):

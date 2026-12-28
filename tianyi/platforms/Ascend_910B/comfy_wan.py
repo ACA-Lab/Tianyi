@@ -116,7 +116,7 @@ def wan_workspace(config, sampler=None, *, npu_solver=False):
         solver = patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc))
     with (
         TemporaryDirectory() as directory,
-        patch.object(mm, "supports_fp64", return_value=False),
+        patch.object(mm, "supports_fp64", return_value=False, create=True),
         solver,
     ):
         work = Path(directory)

@@ -29,6 +29,7 @@ def expected_frames(model_dir, config):
     frame_keys = {
         "EmptyHunyuanLatentVideo": "length",
         "WanImageToVideo": "length",
+        "WanVideoImageClipEncode": "num_frames",
         "WanVideoImageToVideoEncode": "num_frames",
         "WanFunInpaintToVideo": "length",
         "WanVaceToVideo": "length",
