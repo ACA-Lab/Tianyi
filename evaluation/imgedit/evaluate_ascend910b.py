@@ -105,6 +105,7 @@ JUDGE_451 = {
     "qwen_edit_flat_log_color",
     "qwen_edit_chibi_style",
     "qwen_edit_next_scene",
+    "qwen_edit_multiple_characters",
     "qwen_edit_extract_outfit",
     "qwen_edit_object_remover_v2",
     "qwen_edit_2509_photous",
