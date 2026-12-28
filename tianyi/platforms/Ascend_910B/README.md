@@ -1058,6 +1058,7 @@
 - [Text2Video-Zero Arcane](text2video_zero_arcane/)
 - [Text2Video-Zero Avatar](text2video_zero_avatar/)
 - [Tune-A-VideKO Disney](tuneavideko_disney/)
+- [Tune-A-Video Bear Guitar](tuneavideo_bear_guitar/)
 - [Vista4D](vista4d/)
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
