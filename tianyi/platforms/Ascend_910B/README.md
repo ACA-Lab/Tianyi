@@ -1029,6 +1029,7 @@
 - [Wan2.1 FusionX VACE Q6_K](wan21_fusionx_vace_q6_k/)
 - [Remade 360 Orbit](remade_360_orbit/)
 - [Remade Arc Shot](remade_arc_shot/)
+- [Remade Car Chase](remade_car_chase/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)

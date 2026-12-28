@@ -1,10 +1,12 @@
 """Run Remade Wan2.1 image-to-video workflows on Ascend."""
 
+import json
 import shutil
 from pathlib import Path
 
 import torch
 
+from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B import comfy_quantization
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
 from tianyi.platforms.Ascend_910B.comfy_wan import lookup, wan_workspace
@@ -29,3 +31,22 @@ def generate(config, graph, requests, save):
             target = Path(row["output"])
             target.parent.mkdir(parents=True, exist_ok=True)
             save(frames, graph, work / "output", target)
+
+
+def save_video(frames, graph, folder, target):
+    from comfy_api.latest._io import HiddenHolder
+    from comfy_extras.nodes_video import CreateVideo, SaveVideo
+
+    video = CreateVideo.execute(images=frames, fps=graph["14"]["inputs"]["fps"])[0]
+    SaveVideo.hidden = HiddenHolder("15", graph, None, None, None, None)
+    SaveVideo.execute(**{**graph["15"]["inputs"], "video": video})
+    (clip,) = folder.glob("*.mp4")
+    shutil.move(clip, target)
+
+
+def generate_video(model, description):
+    requests = read_requests(description, image_conditioned=True)
+    root = Path(__file__).resolve().parents[2] / "models" / model
+    config = json.loads((root / "config.json").read_text())
+    graph = json.loads((root / "workflow.json").read_text())
+    generate(config, graph, requests, save_video)
