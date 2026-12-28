@@ -6,6 +6,10 @@
 
 - [Wan UMT5-XXL Q4_K_M](wan_umt5_q4_k_m/)
 
+## Image embeddings
+
+- [DINOv3 ViT-L/16](dinov3_vitl16/)
+
 ## Image captioning
 
 - [Qwen3-VL 8B Thinking MAX GGUF](qwen3_vl_8b_thinking_max_gguf/)
