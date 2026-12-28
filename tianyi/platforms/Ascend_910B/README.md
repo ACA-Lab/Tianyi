@@ -1101,6 +1101,10 @@
 - [TripoSR-iOS](triposr_ios/)
 - [WaLa-SV-1B](wala_sv_1b/)
 
+## PixelDiT
+
+- [PixelDiT-1300M-1024px](pixeldit_1300m_1024/)
+
 ## SANA
 
 - [SANA-1600M 1024px](sana_1600m_1024/)

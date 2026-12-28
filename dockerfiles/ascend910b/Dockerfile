@@ -2846,6 +2846,10 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/pixeldit && source="PixelDiT-$P
     && tar -xzf /tmp/pixeldit.tgz --strip-components=1 -C "$root" \
         "$source/LICENSE" "$source/README.md" "$source/c2i/configs/pix256_xl.yaml" "$source/c2i/src/diffusion.py" \
         "$source/pixdit_core/__init__.py" "$source/pixdit_core/modules.py" "$source/pixdit_core/pixeldit_c2i.py" \
+        "$source/pixdit_core/pixeldit_t2i.py" "$source/t2i/inference.py" "$source/t2i/diffusion" \
+        "$source/t2i/configs/PixelDiT_1024px_pixel_diffusion_stage3.yaml" \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/tianyi/sana/pyrallis* /opt/tianyi/sana/typing_inspect* \
+        /opt/tianyi/sana/mypy_extensions* /opt/tianyi/sana/termcolor* /opt/tianyi/sana/pytz* "$root/t2i/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit.patch \
     && ln -s /opt/wan/timm "$root/" \
     && rm /tmp/pixeldit.tgz /tmp/pixeldit.patch /tmp/model-sources.env

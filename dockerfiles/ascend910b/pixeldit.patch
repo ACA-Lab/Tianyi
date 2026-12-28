@@ -80,3 +80,81 @@
 +            x_pixels, "b (c p q) (h w) -> b c (h p) (w q)",
 +            h=H // size, w=W // size, p=size, q=size,
 +        )
+--- a/pixdit_core/pixeldit_t2i.py
++++ b/pixdit_core/pixeldit_t2i.py
+@@ -4,4 +4,6 @@
+
+ from typing import Tuple
++from einops import rearrange
++from . import modules
+
+ from .pixeldit_c2i import PatchTokenEmbedder, PixelTokenEmbedder, PiTBlock
+@@ -84,5 +86,5 @@
+         v_joint = torch.cat([vy, vx], dim=2)
+
+-        out_joint = F.scaled_dot_product_attention(q_joint, k_joint, v_joint, dropout_p=0.0, attn_mask=attn_mask)
++        out_joint = modules.scaled_dot_product_attention(q_joint, k_joint, v_joint, dropout_p=0.0, attn_mask=attn_mask)
+         out_y = out_joint[:, :, :Ny, :]
+         out_x = out_joint[:, :, Ny:, :]
+@@ -237,5 +239,5 @@
+         positions = torch.arange(0, length, device=device).float().unsqueeze(1)
+         angles = positions * freqs.unsqueeze(0)
+-        freqs_cis = torch.polar(torch.ones_like(angles), angles)
++        freqs_cis = torch.stack((angles.cos(), angles.sin()), dim=-1)
+         self.precompute_pos_txt[length] = freqs_cis
+         return freqs_cis
+@@ -257,5 +259,6 @@
+
+         pos = self.fetch_pos(Hs, Ws, x.device)
+-        x_patches = torch.nn.functional.unfold(x, kernel_size=self.patch_size, stride=self.patch_size).transpose(1, 2)
++        size = self.patch_size
++        x_patches = rearrange(x, "b c (h p) (w q) -> b (h w) (c p q)", p=size, q=size)
+
+         t_emb = self.t_embedder(t.view(-1)).view(B, -1, self.hidden_size)
+@@ -313,4 +316,6 @@
+         x_pixels = x_pixels.view(B, L, P2, C_out).permute(0, 3, 2, 1).contiguous()
+         x_pixels = x_pixels.view(B, C_out * P2, L)
+-        x_img = torch.nn.functional.fold(x_pixels, (H, W), kernel_size=self.patch_size, stride=self.patch_size)
+-        return x_img
++        return rearrange(
++            x_pixels, "b (c p q) (h w) -> b c (h p) (w q)",
++            h=H // size, w=W // size, p=size, q=size,
++        )
+--- a/t2i/inference.py
++++ b/t2i/inference.py
+@@ -18,4 +18,6 @@
+ from tqdm import tqdm
+
++from tianyi.platforms.Ascend_910B.noise import draw_noise
++
+ _PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ if str(_PROJECT_ROOT) not in sys.path:
+@@ -76,5 +78,5 @@
+     tqdm_desc = f"{save_root.split('/')[-1]} Using GPU: {args.gpu_id}: {args.start_index}-{args.end_index}"
+     for chunk in tqdm(list(get_chunks(items, bs)), desc=tqdm_desc, unit="batch", position=args.gpu_id, leave=True):
+-        generator = torch.Generator(device=device).manual_seed(args.seed)
++        generator = torch.Generator().manual_seed(args.seed)
+         # data prepare
+         prompts, hw, ar = (
+@@ -140,11 +142,7 @@
+         with torch.no_grad():
+             n = len(prompts)
+-            z = torch.randn(
+-                n,
+-                3,
+-                latent_size_h,
+-                latent_size_w,
+-                device=device,
+-                generator=generator,
++            z = draw_noise(
++                (n, 3, latent_size_h, latent_size_w),
++                generator=generator, device=device, dtype=torch.float32, fused_angle=True,
+             )
+             model_kwargs = dict(data_info={"img_hw": hw, "aspect_ratio": ar}, mask=emb_masks)
+@@ -174,5 +172,5 @@
+             )
+
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+         os.umask(0o000)
