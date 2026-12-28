@@ -10,14 +10,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from huggingface_hub import hf_hub_download, snapshot_download
 
 SOURCE = Path("/opt/tianyi/sana")
 GEMMA_REPO = "Efficient-Large-Model/gemma-2-2b-it"
 GEMMA_REVISION = "569d9809d0c8b6722d4d31b5a77a2ec7a400650a"
 
 
-def generate(prompt, seed, output, config, gemma):
+def generate(prompt, seed, output, config, gemma, source_dir, launcher):
     with TemporaryDirectory(prefix="sana-video-") as directory:
         work = Path(directory)
         prompt_path = work / "prompt.txt"
@@ -32,11 +31,12 @@ def generate(prompt, seed, output, config, gemma):
         subprocess.run(
             [
                 sys.executable,
-                SOURCE / "inference_video_scripts/inference_sana_video.py",
+                *launcher,
+                source_dir / "inference_video_scripts/inference_sana_video.py",
                 "--config",
                 config_path,
             ],
-            cwd=SOURCE,
+            cwd=source_dir,
             env={**os.environ, "SANA_GEMMA_PATH": gemma},
             check=True,
         )
@@ -45,7 +45,9 @@ def generate(prompt, seed, output, config, gemma):
         shutil.move(video, output)
 
 
-def run_cli(config_path, description):
+def run_cli(config_path, description, *, source_dir=SOURCE, launcher=()):
+    from huggingface_hub import hf_hub_download, snapshot_download
+
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -58,7 +60,7 @@ def run_cli(config_path, description):
 
     recipe = json.loads(config_path.read_text(encoding="utf-8"))
     config = yaml.safe_load(
-        (SOURCE / recipe["author_config"]).read_text(encoding="utf-8")
+        (source_dir / recipe["author_config"]).read_text(encoding="utf-8")
     )
     model = hf_hub_download(**recipe["checkpoint"])
     config["model"]["load_from"] = model
@@ -73,7 +75,7 @@ def run_cli(config_path, description):
     gemma = snapshot_download(
         GEMMA_REPO,
         revision=GEMMA_REVISION,
-        allow_patterns=["*.json", "*.model", "*.safetensors"],
+        allow_patterns=["*.json", "*.model", "model-*.safetensors"],
     )
     if args.requests:
         with args.requests.open(encoding="utf-8") as requests:
@@ -85,6 +87,10 @@ def run_cli(config_path, description):
                     Path(request["output"]),
                     config,
                     gemma,
+                    source_dir,
+                    launcher,
                 )
     else:
-        generate(args.prompt, args.seed, args.output, config, gemma)
+        generate(
+            args.prompt, args.seed, args.output, config, gemma, source_dir, launcher
+        )

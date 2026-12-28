@@ -1,0 +1,125 @@
+--- a/diffusion/model/builder.py
++++ b/diffusion/model/builder.py
+@@ -38,10 +38,5 @@
+ from transformers import logging as transformers_logging
+
+-from diffusion.data.datasets.video.sana_video_data import SanaZipDataset
+-from diffusion.model.dc_ae.efficientvit.ae_model_zoo import DCAE_HF, DCAEWithTemporal_HF
+-from diffusion.model.qwen.qwen_vl import QwenVLEmbedder
+ from diffusion.model.utils import set_fp32_attention, set_grad_checkpoint
+-from diffusion.model.wan2_2.vae import Wan2_2_VAE
+-from diffusion.model.wan.clip import CLIPModel
+ from diffusion.model.wan.vae import WanVAE
+
+@@ -129,5 +124,5 @@
+         "gemma-2b-it": "google/gemma-2b-it",
+         "gemma-2-2b": "google/gemma-2-2b",
+-        "gemma-2-2b-it": "Efficient-Large-Model/gemma-2-2b-it",
++        "gemma-2-2b-it": os.environ["SANA_GEMMA_PATH"],
+         "gemma-2-9b": "google/gemma-2-9b",
+         "gemma-2-9b-it": "google/gemma-2-9b-it",
+--- a/diffusion/model/nets/sana_blocks.py
++++ b/diffusion/model/nets/sana_blocks.py
+@@ -372,6 +372,8 @@
+
+         def apply_rotary_emb(hidden_states: torch.Tensor, freqs: torch.Tensor):
+-            x_rotated = torch.view_as_complex(hidden_states.permute(0, 1, 3, 2).to(torch.float64).unflatten(3, (-1, 2)))
+-            x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4).permute(0, 1, 3, 2)
++            # 910B uses the real and imaginary parts of the CPU FP64 phase table.
++            x, y = hidden_states.transpose(-1, -2).float().unflatten(-1, (-1, 2)).unbind(-1)
++            c, s = freqs.unbind(-1)
++            x_out = torch.stack((x * c - y * s, y * c + x * s), dim=-1).flatten(-2).transpose(-1, -2)
+             return x_out.type_as(hidden_states)
+
+@@ -1408,5 +1410,4 @@
+         ppf, pph, ppw = fhw
+
+-        self.freqs = self.freqs.to(device)
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -1422,5 +1423,5 @@
+         freqs_w = freqs[2][:ppw].view(1, 1, ppw, -1).expand(ppf, pph, ppw, -1)
+         freqs = torch.cat([freqs_f, freqs_h, freqs_w], dim=-1).reshape(1, 1, ppf * pph * ppw, -1)
+-        return freqs
++        return torch.view_as_real(freqs).float().to(device)
+
+
+--- a/diffusion/utils/import_utils.py
++++ b/diffusion/utils/import_utils.py
+@@ -8,5 +8,5 @@
+ logger = logging.getLogger(__name__)
+
+-_xformers_available = importlib.util.find_spec("xformers") is not None
++_xformers_available = False
+ try:
+     if _xformers_available:
+@@ -19,5 +19,5 @@
+     _xformers_available = False
+
+-_triton_modules_available = importlib.util.find_spec("triton") is not None
++_triton_modules_available = False
+ try:
+     if _triton_modules_available:
+--- a/inference_video_scripts/inference_sana_video.py
++++ b/inference_video_scripts/inference_sana_video.py
+@@ -35,5 +35,5 @@
+ os.environ["DISABLE_XFORMERS"] = "1"
+
+-from diffusion import DPMS, FastVideoDMD4Step, FlowEuler, LongLiveFlowEuler, LTXFlowEuler
++from diffusion import DPMS
+ from diffusion.data.datasets.utils import *
+ from diffusion.data.transforms import read_image_from_path
+@@ -48,8 +48,10 @@
+ )
+ from diffusion.model.utils import get_weight_dtype, prepare_prompt_ar
+-from diffusion.scheduler.fastvideo_dmd_sampler import resolve_fastvideo_dmd_generator_sigmas
++from diffusion.model.nets import SanaMSVideo_2000M_P2_D20
+ from diffusion.utils.config import SanaVideoConfig, model_video_init_config
+ from diffusion.utils.logger import get_root_logger
+ from tools.download import find_model
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.noise import sfu_noise
+
+ os.environ["TOKENIZERS_PARALLELISM"] = "false"
+@@ -249,14 +251,9 @@
+         with torch.no_grad():
+             n = bs
+-            noise_kwargs = {"dtype": weight_dtype} if args.sampling_algo == "fastvideo_dmd_4step" else {}
+-            z = torch.randn(
+-                n,
+-                config.vae.vae_latent_dim,
+-                latent_size_t,
+-                latent_size_h,
+-                latent_size_w,
++            z = sfu_noise(
++                (n, config.vae.vae_latent_dim, latent_size_t, latent_size_h, latent_size_w),
+                 device=device,
+                 generator=generator,
+-                **noise_kwargs,
++                dtype=torch.float32,
+             )
+             model_kwargs = dict(data_info={"img_hw": hw}, mask=emb_masks)
+@@ -386,7 +383,7 @@
+             torch.clamp(127.5 * samples + 127.5, 0, 255).permute(0, 2, 3, 4, 1).to("cpu", dtype=torch.uint8)
+         )  # B,C,T,H,W -> B,T,H,W,C
+-        torch.cuda.empty_cache()
+-
+-        os.umask(0o000)
++        torch.npu.empty_cache()
++
++        os.umask(0o077)
+         for i, video in enumerate(videos):
+             save_file_name = f"{chunk['global_idx'][i]:03d}. {chunk['key'][i]}.mp4"
+@@ -459,4 +456,5 @@
+     set_env(args.seed, args.image_size // config.vae.vae_downsample_rate)
+
++    use_fp32()
+     accelerator = Accelerator(mixed_precision=config.model.mixed_precision)
+     device = accelerator.device
+@@ -633,5 +631,5 @@
+     epoch_name, step_name = match.groups() if match else ("unknown", "unknown")
+
+-    os.umask(0o000)
++    os.umask(0o077)
+     os.makedirs(img_save_dir, exist_ok=True)
+     logger.info(f"Sampler {args.sampling_algo}, t_type: {args.skip_type}")

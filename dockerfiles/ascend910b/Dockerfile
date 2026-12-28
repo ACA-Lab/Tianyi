@@ -2819,3 +2819,21 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/hotshot \
     && tar -xzf /tmp/hotshot.tgz --strip-components=1 -C "$root" --wildcards '*/hotshot_xl' '*/LICENSE' \
     && rm /tmp/hotshot.tgz /tmp/video-sources.env \
     && ln -s /opt/wan/imageio /opt/wan/imageio-*.dist-info "$root/"
+
+COPY ascend910b/sana-video-native.patch /tmp/
+RUN root=/opt/tianyi/sana-video-native && wm=/opt/tianyi/sana-wm && source="Sana-$SANA_WM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_WM_REVISION" -o /tmp/sana-video.tgz \
+    && echo '9b148c6b8bb15cdf3bde347cda4986cdd3decd5a0fd3a282fda0cd6f029c86f2  /tmp/sana-video.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/sana-video.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/diffusion" "$source/sana/tools" "$source/tools/download.py" \
+        "$source/inference_video_scripts/inference_sana_video.py" \
+        "$source/configs/sana_video_config/Sana_2000M_480px_AdamW_fsdp.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-video-native.patch \
+    && echo 'from diffusion.scheduler.dpm_solver import DPMS' > "$root/diffusion/__init__.py" \
+    && echo 'from .sana_multi_scale_video import SanaMSVideo_2000M_P2_D20' > "$root/diffusion/model/nets/__init__.py" \
+    && truncate -s 0 "$root/diffusion/data/datasets/__init__.py" "$root/diffusion/model/wan/__init__.py" \
+    && ln -s /opt/klein037/diffusers* /opt/kleinkv/transformers* /opt/kleinkv/peft* /opt/kleinkv/tokenizers* \
+        "$wm"/termcolor* "$wm"/addict* "$wm"/platformdirs* "$wm"/importlib_metadata* "$wm"/zipp* \
+        /opt/wan/timm* /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/wan/cv2 "$root/" \
+    && rm /tmp/sana-video.tgz /tmp/sana-video-native.patch
