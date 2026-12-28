@@ -1043,6 +1043,7 @@
 - [Allegro T2V 40×720p](allegro_t2v_40x720p/)
 - [ContentV-8B](contentv_8b/)
 - [Game Editing](game_editing/)
+- [Helios-Mid](helios_mid/)
 - [Hunyuan-GameCraft 1.0](hunyuan_gamecraft/)
 - [MotionPro](motionpro/)
 - [Pyramid-Flow MiniFlux](pyramid_flow_miniflux/)
