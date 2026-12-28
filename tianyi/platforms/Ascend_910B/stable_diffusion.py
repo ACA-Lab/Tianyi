@@ -5,12 +5,29 @@ from functools import partial
 from pathlib import Path
 
 import torch
+from diffusers.schedulers.scheduling_utils import SchedulerOutput
 
 from tianyi.models.stable_diffusion import load_pipeline
 from tianyi.models.text_to_image import generate_image, run_cli
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import initial_noise
+
+
+def cpu_pndm(pipe):
+    """Keep the multistep history and FP16 updates on the CPU."""
+    advance = pipe.scheduler.step
+
+    def step(model_output, timestep, sample, return_dict=True):
+        previous = advance(
+            model_output.cpu(), int(timestep), sample.cpu(), return_dict=False
+        )[0].to(sample.device)
+        if return_dict:
+            return SchedulerOutput(prev_sample=previous)
+        return (previous,)
+
+    pipe.scheduler.step = step
+    return pipe
 
 
 def main(name, loader=load_pipeline, *, native_cpu=False, draw=initial_noise):

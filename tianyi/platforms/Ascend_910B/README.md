@@ -206,6 +206,7 @@
 - [Anything Midjourney v4.1](anything_midjourney_v4_1/)
 - [Epic Diffusion](epic_diffusion/)
 - [Epic Diffusion v1.1](epic_diffusion_v1_1/)
+- [SRKay Man](srkay_man/)
 - [Kohbanye Pixel Art Style](kohbanye_pixel_art_style/)
 - [DreamShaper 7](dreamshaper_7/)
 - [DreamShaper 8](dreamshaper_8/)
