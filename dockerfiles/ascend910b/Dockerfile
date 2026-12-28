@@ -2514,14 +2514,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends libarchive-tool
     && cd /opt/tianyi/geoquery/python \
     && ln -s "$PWD"/rich "$PWD"/markdown_it "$PWD"/mdurl "$PWD"/pygments "$PWD"/remotezip.py "$root/deps/"
 
-FROM python:3.10.20-slim-bookworm AS musev_source
-RUN apt-get update && apt-get install -y --no-install-recommends git curl
-COPY install-musev.sh /tmp/
-RUN bash /tmp/install-musev.sh
-
-FROM ascend_env AS ascend_inference
-COPY --from=ascend_geometry / /
-
 ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
 COPY mvsplat-inference.patch ascend910b/mvsplat.patch /tmp/
 RUN root=/opt/tianyi/mvsplat \
@@ -2736,6 +2728,14 @@ RUN root=/opt/tianyi/rose && source="ROSE-$ROSE_REVISION" \
     && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth /opt/flux/sentencepiece* \
         /opt/tianyi/lbm/src/lpips "$root/" \
     && rm /tmp/rose.patch
+
+FROM python:3.10.20-slim-bookworm AS musev_source
+RUN apt-get update && apt-get install -y --no-install-recommends git curl
+COPY install-musev.sh /tmp/
+RUN bash /tmp/install-musev.sh
+
+FROM ascend_env AS ascend_inference
+COPY --from=ascend_geometry / /
 
 COPY deci-v1.env /tmp/
 RUN . /tmp/deci-v1.env && root=/opt/tianyi/deci-v1 \
