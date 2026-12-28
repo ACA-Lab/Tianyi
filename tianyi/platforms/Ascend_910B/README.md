@@ -1107,6 +1107,7 @@
 
 ## 3D reconstruction
 
+- [PhysX-Anything](physx_anything/)
 - [CharacterGen](character_gen/)
 - [CraftsMan v1.5](craftsman/)
 - [Direct3D-S2 v1.1](direct3d_s2/)

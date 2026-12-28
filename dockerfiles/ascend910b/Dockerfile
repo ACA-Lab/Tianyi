@@ -3111,3 +3111,15 @@ RUN root=/opt/tianyi/dreamcube \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamcube-inference.patch \
     && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* "$root/" \
     && rm /tmp/dreamcube.tgz /tmp/dreamcube-inference.patch
+
+ARG PHYSX_ANYTHING_REVISION=e221826e6176d940905126d1894f9c1c933b70a8
+COPY physx-anything-inference.patch ascend910b/physx-trellis.patch /tmp/
+RUN root=/opt/tianyi/physx-anything \
+    && mkdir -p "$root" \
+    && source="PhysX-Anything-$PHYSX_ANYTHING_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ziangcao0312/PhysX-Anything/tar.gz/$PHYSX_ANYTHING_REVISION" -o /tmp/physx.tgz \
+    && tar -xzf /tmp/physx.tgz -C "$root" --strip-components=1 "$source/trellis" "$source/dataset/overall_prompt.txt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-trellis.patch \
+    && ln -s /opt/sd15/transformers* /opt/sd15/tokenizers* /opt/insightface/easydict "$root/" \
+    && rm /tmp/physx.tgz /tmp/physx-anything-inference.patch /tmp/physx-trellis.patch
