@@ -3472,3 +3472,17 @@ RUN . /tmp/model-sources.env \
         "diffusers-$STEP1X_FINAL_REV/src/diffusers" "diffusers-$STEP1X_FINAL_REV/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/step1x-cpu-offload.patch \
     && rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch /tmp/model-sources.env
+
+ARG SEINE_REVISION=bd8d519ef4e7ce761f0b1064f906bb96f4cd3ebe
+COPY seine-output-path.patch ascend910b/seine.patch /tmp/
+RUN root=/opt/tianyi/seine && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Vchitect/SEINE/tar.gz/$SEINE_REVISION" -o /tmp/seine.tgz \
+    && echo '42fcf43375a0987ac1fb32acb8df836b65d4bd4e05bdbe808f434c7ecda78cf2  /tmp/seine.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/seine.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/utils.py' '*/models' '*/diffusion' '*/sample_scripts' '*/datasets' \
+    && cd "$root" && touch datasets/__init__.py \
+    && sed -i 's/\r$//' models/clip.py models/attention.py diffusion/gaussian_diffusion.py sample_scripts/with_mask_sample.py \
+    && patch -l --fuzz=0 -p1 < /tmp/seine-output-path.patch \
+    && patch -l --fuzz=0 -p1 < /tmp/seine.patch \
+    && rm /tmp/seine.tgz /tmp/seine-output-path.patch /tmp/seine.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" natsort==8.4.0 rotary-embedding-torch==0.3.5
