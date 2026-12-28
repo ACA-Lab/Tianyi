@@ -334,6 +334,7 @@
 - [ReV Animated v1.2.2](rev_animated_v122/)
 - [MidJourney PaperCut](midjourney_papercut/)
 - [LittleStepMix v1](little_step_mix_v1/)
+- [Disco Diffusion Style](disco_diffusion_style/)
 
 ## SDXS
 
