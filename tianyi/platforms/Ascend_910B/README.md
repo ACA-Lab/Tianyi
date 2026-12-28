@@ -797,6 +797,7 @@
 - [Qwen Edit 2509 Photous](qwen_edit_2509_photous/)
 - [Qwen Edit 2509 Next Scene](qwen_edit_next_scene/)
 - [Qwen Image Edit 2509 Apply Texture](qwen_edit_apply_texture/)
+- [Qwen Edit 2509 Flat Log Color](qwen_edit_flat_log_color/)
 - [Qwen Image Edit 2509 Chibi Style](qwen_edit_chibi_style/)
 - [Qwen Image Edit 2509 Light Restoration](qwen_edit_light_restoration/)
 - [Qwen White Film to Material](qwen_white_film_to_material/)
