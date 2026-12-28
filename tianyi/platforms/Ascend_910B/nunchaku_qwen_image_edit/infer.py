@@ -1,11 +1,12 @@
 """Edit an image with Nunchaku Qwen-Image-Edit on Ascend 910B."""
 
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
 import torch
-from diffusers import QwenImageEditPipeline
+from diffusers import QwenImageEditPipeline, QwenImageEditPlusPipeline
 from diffusers.models.normalization import RMSNorm
 from nunchaku.models import attention
 from nunchaku.models.attention_processors import qwenimage
@@ -29,26 +30,33 @@ from tianyi.platforms.Ascend_910B.qwen_edit import (
 )
 
 
-@torch.inference_mode()
-def main(name, pipeline_class):
+@contextmanager
+def nunchaku_pipeline(pipeline_class):
     use_fp32()
     torch.set_num_threads(8)
-    original = pipeline_class is QwenImageEditPipeline
     loader = partial(
         load_pipeline,
         pipeline_class=pipeline_class,
         prepare_transformer=prepare_transformer,
         device="npu:0",
     )
-    if original:
+    if pipeline_class is not QwenImageEditPlusPipeline:
         loader = partial(loader, transformer_class=QwenTransformerWithTextLengths)
-    config = Path(__file__).resolve().parents[3] / "models" / name / "config.json"
     with (
-        edit_noise(original=original),
+        torch.inference_mode(),
         real_rope(),
         patch.object(qwenimage, "apply_rotary_emb_qwen", rotate),
         patch.object(RMSNorm, "forward", rms_norm),
         patch.object(attention, "fused_gelu_mlp", gelu_mlp),
+    ):
+        yield loader
+
+
+def main(name, pipeline_class):
+    config = Path(__file__).resolve().parents[3] / "models" / name / "config.json"
+    with (
+        nunchaku_pipeline(pipeline_class) as loader,
+        edit_noise(original=pipeline_class is QwenImageEditPipeline),
     ):
         run_cli(loader, edit, config, __doc__)
 
