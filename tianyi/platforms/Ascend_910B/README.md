@@ -838,6 +838,10 @@
 
 - [Ovis-Image-7B](ovis_image_7b/)
 
+## CogView4
+
+- [CogView4 6B](cogview4_6b/)
+
 ## HunyuanDiT
 
 - [HunyuanDiT v1.2](hunyuandit_v1_2/)

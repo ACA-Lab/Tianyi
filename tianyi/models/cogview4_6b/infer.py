@@ -9,14 +9,17 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     pipe = CogView4Pipeline.from_pretrained(
-        snapshot, torch_dtype=torch.bfloat16, local_files_only=True
+        snapshot,
+        torch_dtype=torch.bfloat16,
+        local_files_only=True,
+        use_safetensors=True,
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
     return pipe
