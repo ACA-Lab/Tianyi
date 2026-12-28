@@ -1059,6 +1059,7 @@
 - [Text2Video-Zero Avatar](text2video_zero_avatar/)
 - [Tune-A-VideKO Disney](tuneavideko_disney/)
 - [Tune-A-Video Bear Guitar](tuneavideo_bear_guitar/)
+- [Tune-A-Video Redshift Man Skiing](tuneavideo_redshift_man_skiing/)
 - [Vista4D](vista4d/)
 - [NAVA](nava/)
 - [OpenVid STDiT](openvid_stdit/)
