@@ -25,8 +25,14 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     prompts = load_prompts(100)
     config = ROOT / "tianyi/models" / args.model / "config.json"
-    fixture = json.loads(config.read_text()).get("geneval_references")
-    write_requests(output, prompts, with_references=bool(fixture))
+    settings = json.loads(config.read_text())
+    fixture = settings.get("geneval_references")
+    write_requests(
+        output,
+        prompts,
+        with_references=bool(fixture),
+        prompt_suffix=settings.get("geneval_prompt_suffix", ""),
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prepare_references(fixture, env)
     subprocess.run(
