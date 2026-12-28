@@ -20,7 +20,7 @@ def main():
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve()),
-        "TIANYI_ASCEND_PYTHONPATH": f"{wavedit}/deps:{wavedit}/medicalnet",
+        "TIANYI_ASCEND_PYTHONPATH": f"{wavedit}/deps:{wavedit}/medicalnet:/opt/vbench",
     }
     if not args.score_only:
         subprocess.run(
