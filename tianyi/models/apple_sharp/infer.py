@@ -30,7 +30,7 @@ def predict(model, pixels, focal):
     return predict_image(model, pixels, focal, next(model.parameters()).device)
 
 
-def main(device=DEVICE):
+def main(device=DEVICE, *, predict_image=predict):
     from sharp.utils.io import load_rgb
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -38,7 +38,7 @@ def main(device=DEVICE):
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     pixels, _, focal = load_rgb(args.image)
-    gaussians = predict(load_model(device), pixels, focal)
+    gaussians = predict_image(load_model(device), pixels, focal)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     save_ply(gaussians, focal, pixels.shape[:2], args.output)
 

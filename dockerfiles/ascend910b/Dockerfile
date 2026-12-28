@@ -2570,14 +2570,22 @@ RUN root=/opt/tianyi/swiftvr \
     && patch -l -p1 --fuzz=0 -d "$root" < /tmp/swiftvr.patch
 
 # SHARP CoreML uses broadcast views for the three NDC coordinates.
+ARG DISTS_REVISION=1267d8cb626c98706db3697422701c56a85ebf2e
 ARG SHARP_REVISION=aed6527499ef91cba3b54c18d49a870f25947190
 COPY --from=sharp_raster /tmp/composite.so /opt/tianyi/sharp/
 RUN root=/opt/tianyi/sharp && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/apple/ml-sharp/tar.gz/$SHARP_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/src/sharp' '*/LICENSE' \
+    && cp -al "$root/src" "$root/apple" \
     && sed -i 's/\.repeat(target_shape)/.expand(-1, 3, -1, -1, -1)/g' "$root/src/sharp/models/composer.py" \
     && ln -s /opt/wan/timm "$root/" \
-    && python -m pip install --no-cache-dir --no-deps --target "$root" plyfile==1.1.5
+    && mkdir -p "$root/DISTS_pytorch" \
+    && release="https://raw.githubusercontent.com/dingkeyan93/DISTS/$DISTS_REVISION" \
+    && curl -fsSL --retry 3 "$release/LICENSE" -o "$root/DISTS_LICENSE" \
+    && curl -fsSL --retry 3 "$release/DISTS_pytorch/__init__.py" -o "$root/DISTS_pytorch/__init__.py" \
+    && curl -fsSL --retry 3 "$release/DISTS_pytorch/DISTS_pt.py" -o "$root/DISTS_pytorch/DISTS_pt.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        plyfile==1.1.5 pillow-heif==1.8.0 lpips==0.1.4
 
 ARG ASSET_HARVESTER_REVISION=fc581868172b284ca50a1fa70825e73769791713
 COPY asset-harvester-inference.patch ascend910b/asset-harvester.patch /tmp/

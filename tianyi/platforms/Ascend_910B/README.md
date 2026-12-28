@@ -30,6 +30,7 @@
 
 - [GeoQuery](geoquery/)
 - [Asset Harvester](asset_harvester/)
+- [Apple SHARP](apple_sharp/)
 - [SHARP CoreML companion](sharp_coreml_cuda/)
 
 ## Image reconstruction

@@ -9,7 +9,6 @@ import numpy as np
 import torch
 from DISTS_pytorch import DISTS
 from PIL import Image
-from sharp.utils.gsplat import GSplatRenderer
 
 from evaluation.eth3d_scene_depth.data import source_file
 from tianyi.models.apple_sharp.infer import DEVICE, load_model, predict
@@ -33,7 +32,7 @@ def rotation(q):
     )
 
 
-def read_camera():
+def read_camera(device):
     camera_path = Path(source_file(f"{SCENE}/cameras.txt"))
     fields = next(
         line.split()
@@ -44,7 +43,7 @@ def read_camera():
     fx, fy, cx, cy = map(float, fields[4:8])
     intrinsics = torch.tensor(
         [[[fx, 0, cx, 0], [0, fy, cy, 0], [0, 0, 1, 0], [0, 0, 0, 1]]],
-        device=DEVICE,
+        device=device,
         dtype=torch.float32,
     )
     return width, height, cx, cy, intrinsics
@@ -64,24 +63,37 @@ def read_poses():
     return poses
 
 
-def camera_transform(source, target):
+def camera_transform(source, target, device):
     r_source, t_source = source
     r_target, t_target = target
     relative = r_target @ r_source.T
     pose = np.eye(4, dtype=np.float32)
     pose[:3, :3] = relative
     pose[:3, 3] = t_target - relative @ t_source
-    return torch.from_numpy(pose[None]).to(DEVICE)
+    return torch.from_numpy(pose[None]).to(device)
 
 
 @torch.inference_mode()
-def render_pairs(pairs, images, output):
-    width, height, cx, cy, intrinsics = read_camera()
+def render_pairs(
+    pairs,
+    images,
+    output,
+    device,
+    *,
+    predict_image=predict,
+    renderer=None,
+    render_device=None,
+):
+    render_device = render_device or device
+    width, height, cx, cy, intrinsics = read_camera(render_device)
     poses = read_poses()
-    model = load_model()
-    renderer = GSplatRenderer(color_space="linearRGB", background_color="black").to(
-        DEVICE
-    )
+    model = load_model(device)
+    if renderer is None:
+        from sharp.utils.gsplat import GSplatRenderer
+
+        renderer = GSplatRenderer(color_space="linearRGB", background_color="black").to(
+            render_device
+        )
     paths = {}
     for _, names in pairs:
         for source, target in (names, names[::-1]):
@@ -93,10 +105,10 @@ def render_pairs(pairs, images, output):
                     resample=Image.Resampling.BILINEAR,
                     fillcolor=(0, 0, 0),
                 )
-            scene = predict(model, np.asarray(pixels), 3415.02)
+            scene = predict_image(model, np.asarray(pixels), 3415.02)
             rendered = renderer(
                 scene,
-                camera_transform(poses[source], poses[target]),
+                camera_transform(poses[source], poses[target], render_device),
                 intrinsics,
                 image_width=width,
                 image_height=height,
@@ -109,14 +121,14 @@ def render_pairs(pairs, images, output):
     return paths
 
 
-def image_tensor(path):
+def image_tensor(path, device):
     with Image.open(path) as image:
         pixels = np.array(image.convert("RGB"))
-    return torch.from_numpy(pixels).to(DEVICE).permute(2, 0, 1)[None].float() / 255.0
+    return torch.from_numpy(pixels).to(device).permute(2, 0, 1)[None].float() / 255.0
 
 
 @torch.inference_mode()
-def score_pairs(pairs, images, predicted):
+def score_pairs(pairs, images, predicted, device):
     weights = torch.hub.load_state_dict_from_url(
         DISTS_WEIGHTS,
         map_location="cpu",
@@ -124,16 +136,16 @@ def score_pairs(pairs, images, predicted):
         check_hash=True,
         weights_only=True,
     )
-    dists = DISTS(load_weights=False).to(DEVICE).eval()
+    dists = DISTS(load_weights=False).to(device).eval()
     dists.alpha.copy_(weights["alpha"])
     dists.beta.copy_(weights["beta"])
-    alex = lpips.LPIPS(net="alex", version="0.1", pretrained=True).to(DEVICE).eval()
+    alex = lpips.LPIPS(net="alex", version="0.1", pretrained=True).to(device).eval()
     scores = []
     for pair_id, names in pairs:
         directions = []
         for source, target in (names, names[::-1]):
-            pred = image_tensor(predicted[source, target])
-            reference = image_tensor(images[target])
+            pred = image_tensor(predicted[source, target], device)
+            reference = image_tensor(images[target], device)
             directions.append(
                 {
                     "source": source,
@@ -153,7 +165,7 @@ def score_pairs(pairs, images, predicted):
     return scores
 
 
-def main():
+def main(device=DEVICE, *, render=render_pairs):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/eth3d_sharp"))
     output = parser.parse_args().output_dir
@@ -161,9 +173,9 @@ def main():
     pairs = json.loads(FIXTURES.read_text())
     names = dict.fromkeys(name for _, pair in pairs for name in pair)
     images = {name: Path(source_file(f"{SCENE}/images/{name}")) for name in names}
-    predicted = render_pairs(pairs, images, output)
-    torch.cuda.empty_cache()
-    scores = score_pairs(pairs, images, predicted)
+    predicted = render(pairs, images, output, device)
+    torch.get_device_module(device).empty_cache()
+    scores = score_pairs(pairs, images, predicted, device)
     metrics = {
         "metric": "DISTS",
         "value": float(np.mean([row["dists"] for row in scores])),
