@@ -149,7 +149,7 @@ def decode_weights(loader, plugin, filename):
     return load
 
 
-def gguf_nodes(filename):
+def gguf_nodes(filename=None):
     import comfy.model_management as mm
     from comfy.supported_models import QwenImage
     from comfy_extras.nodes_sd3 import EmptySD3LatentImage
@@ -161,5 +161,6 @@ def gguf_nodes(filename):
         != torch.bfloat16
     ):
         raise RuntimeError("Qwen-Image GGUF requires a BF16 denoiser")
-    nodes.gguf_sd_loader = decode_weights(nodes.gguf_sd_loader, loader, filename)
+    if filename is not None:
+        nodes.gguf_sd_loader = decode_weights(nodes.gguf_sd_loader, loader, filename)
     return {**NODE_CLASS_MAPPINGS, "EmptySD3LatentImage": EmptySD3LatentImage}
