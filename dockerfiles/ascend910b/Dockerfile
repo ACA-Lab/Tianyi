@@ -3265,3 +3265,12 @@ RUN root=/opt/tianyi/stereopilot && mkdir -p "$root" \
             "$source/submodules/Wan2_1/wan" "$source/submodules/Wan2_1/LICENSE.txt" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/stereopilot.patch && rm /tmp/stereopilot.patch
 RUN ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth /opt/tianyi/stereopilot/
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/streamvggt && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/wzzheng/StreamVGGT/tar.gz/$STREAMVGGT_REVISION" -o /tmp/streamvggt.tgz \
+    && echo '6fd696b5cb8ebb5a777a340d5fd8e853e8df543f76668b7015041ba8ff446482  /tmp/streamvggt.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/streamvggt.tgz --strip-components=1 -C "$root" --wildcards '*/src/streamvggt' '*/LICENSE.txt' \
+    && sed -i 's/torch\.cuda\.amp\.autocast(enabled=False)/torch.autocast("npu", enabled=False)/g' "$root/src/streamvggt/models/streamvggt.py" \
+    && rm /tmp/streamvggt.tgz /tmp/model-sources.env

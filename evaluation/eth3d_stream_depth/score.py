@@ -27,14 +27,14 @@ def score_sequence(depths, groups):
     return rows
 
 
-def main():
+def main(load=load_model, predict=predict_depth):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["streamvggt"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     groups = list(scenes(args.output_dir / "inputs"))
     paths = [path for _, views in groups for path, _ in views]
-    depth = predict_depth(load_model(), paths)
+    depth = predict(load(), paths)
     np.savez_compressed(args.output_dir / "predictions.npz", depth=depth)
     rows = score_sequence(depth[0, ..., 0], groups)
     metrics = {

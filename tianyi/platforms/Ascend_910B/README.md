@@ -1096,6 +1096,7 @@
 - [Depth Anything 3 Nested Giant-Large 1.1](da3_nested_giant_large/)
 - [DVLT](dvlt/)
 - [VGG-T³](vgg_ttt/)
+- [StreamVGGT](streamvggt/)
 - [HunyuanWorld-Mirror](hunyuanworld_mirror/)
 - [MapAnything](map_anything/)
 - [MapAnything Apache](map_anything_apache/)
