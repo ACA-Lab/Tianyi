@@ -1009,6 +1009,7 @@
 - [Wan2.1 T2V FusionX Q6_K](wan21_t2v_fusionx_q6_k/)
 - [Wan2.1 VACE 14B Q6_K](wan21_vace_q6_k/)
 - [Wan2.1 FusionX VACE Q6_K](wan21_fusionx_vace_q6_k/)
+- [Remade 360 Orbit](remade_360_orbit/)
 - [Wan-Alpha ComfyUI](wan_alpha_comfy/)
 - [Wan-Alpha](wan_alpha_native/)
 - [FakeVace2.2](fakevace_22/)
