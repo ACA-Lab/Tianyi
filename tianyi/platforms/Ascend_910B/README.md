@@ -871,6 +871,7 @@
 ## LongCat-Image
 
 - [LongCat-Image](longcat_image/)
+- [LongCat-Image-Dev](longcat_image_dev/)
 
 ## Nucleus-Image
 
