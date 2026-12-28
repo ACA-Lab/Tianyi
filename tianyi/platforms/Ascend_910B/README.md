@@ -1073,6 +1073,7 @@
 - [I2VGen-XL](i2vgen_xl/)
 - [Yume-5B-720P](yume_5b_720p/)
 - [JoyVASA](joyvasa/)
+- [Live2Diff](live2diff/)
 - [LiveTalk 1.3B](livetalk/)
 - [StableAvatar](stable_avatar/)
 - [Kiwi-Edit 5B](kiwi_edit_5b/)

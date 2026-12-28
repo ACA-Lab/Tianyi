@@ -3414,3 +3414,21 @@ RUN . /tmp/model-sources.env \
     && echo "724164611ef03949d2c2c4ed37ee7834c2e54941a8654691bb18a03a5ea38775  $root/diffusion_klein.py" | sha256sum -c - \
     && sed -i 's/Flux2Pipeline\._unpack_latents_with_ids(latents, latent_ids)/latents.transpose(1, 2).reshape(1, 128, h_lat \/\/ 2, w_lat \/\/ 2)/' "$root/diffusion_klein.py" \
     && rm /tmp/model-sources.env
+
+ARG LIVE2DIFF_REVISION=e40aa03a9a9d17f1232fd7a4566b3ee793e6893f
+ARG LIVE2DIFF_MIDAS_REVISION=2ae1545ad6941cc854c30675b2053fb8b7426aa7
+COPY live2diff-entry.patch ascend910b/live2diff.patch /tmp/
+RUN root=/opt/tianyi/live2diff \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/open-mmlab/Live2Diff/tar.gz/$LIVE2DIFF_REVISION" -o /tmp/live2diff.tgz \
+    && echo "8d94eae6bb1770c482dde53c1d53b1600b95e76b5f830307c62dbf981adc42e4  /tmp/live2diff.tgz" | sha256sum -c - \
+    && tar xzf /tmp/live2diff.tgz -C "$root" --strip-components=1 --wildcards '*/live2diff' '*/configs/base_config.yaml' '*/test.py' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lewiji/MiDaS/tar.gz/$LIVE2DIFF_MIDAS_REVISION" -o /tmp/live2diff-midas.tgz \
+    && echo "a521b8398b2698a3a8f77e029cd135673462c83c0f133c931392f4d8705f860e  /tmp/live2diff-midas.tgz" | sha256sum -c - \
+    && tar xzf /tmp/live2diff-midas.tgz -C "$root/live2diff/MiDaS" --strip-components=1 --wildcards '*/midas' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/live2diff-entry.patch \
+    && mv "$root/test.py" "$root/live2diff_runner.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/live2diff.patch \
+    && rm /tmp/live2diff.tgz /tmp/live2diff-midas.tgz /tmp/live2diff-entry.patch /tmp/live2diff.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==0.6.7 diffusers==0.25.1 \
+        accelerate==0.25.0 huggingface-hub==0.24.5 peft==0.10.0 tokenizers==0.19.1 transformers==4.40.2
