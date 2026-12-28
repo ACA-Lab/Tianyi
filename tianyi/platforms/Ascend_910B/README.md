@@ -1017,6 +1017,7 @@
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)
 - [SANA-WM Bidirectional](sana_wm/)
+- [StereoPilot](stereopilot/)
 - [Text2Video-Zero Arcane](text2video_zero_arcane/)
 - [Vista4D](vista4d/)
 - [NAVA](nava/)

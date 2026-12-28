@@ -36,7 +36,7 @@ def prepare_source(work, revision):
     sys.path[:0] = [str(work), str(work / "submodules/Wan2_1")]
 
 
-def generate(config, requests):
+def generate(config, requests, *, device="cuda:0"):
     from models.StereoPilot import StereoPilotPipeline
     from utils.common import cache_video
 
@@ -55,9 +55,9 @@ def generate(config, requests):
     )
     pipeline.load_diffusion_model()
     pipeline.register_custom_op()
-    pipeline.transformer.eval().to("cuda:0")
-    pipeline.vae.model.to("cuda:0")
-    pipeline.text_encoder.model.to("cuda:0")
+    pipeline.transformer.eval().to(device)
+    pipeline.vae.model.to(device)
+    pipeline.text_encoder.model.to(device)
 
     with torch.no_grad():
         for request in requests:
@@ -83,7 +83,7 @@ def generate(config, requests):
                 raise RuntimeError(f"StereoPilot could not save {output}")
 
 
-def main():
+def read_requests():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -100,6 +100,11 @@ def main():
         parser.error("--video requires --prompt and --output")
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
+    return config, requests
+
+
+def main():
+    config, requests = read_requests()
     with TemporaryDirectory(prefix="stereopilot-") as directory:
         prepare_source(Path(directory), config["source_revision"])
         generate(config, requests)

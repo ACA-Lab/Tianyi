@@ -3255,3 +3255,13 @@ COPY diffusers019-hub.patch /tmp/
 RUN python -m pip install --no-deps --no-cache-dir --target /opt/tianyi/diffusers019 diffusers==0.19.3 \
     && patch -p1 --fuzz=0 -d /opt/tianyi/diffusers019 < /tmp/diffusers019-hub.patch \
     && rm /tmp/diffusers019-hub.patch
+
+ARG STEREOPILOT_REVISION=ec87563542eafda33f667da3215e1f4d8b078f49
+COPY ascend910b/stereopilot.patch /tmp/
+RUN root=/opt/tianyi/stereopilot && mkdir -p "$root" \
+    && source="StereoPilot-$STEREOPILOT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/StereoPilot/tar.gz/$STEREOPILOT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/models" "$source/utils" "$source/LICENSE" \
+            "$source/submodules/Wan2_1/wan" "$source/submodules/Wan2_1/LICENSE.txt" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stereopilot.patch && rm /tmp/stereopilot.patch
+RUN ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth /opt/tianyi/stereopilot/
