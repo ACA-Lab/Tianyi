@@ -44,23 +44,28 @@ def score_images(cases, output, device="cuda"):
     return {"samples": len(scores), "mean_rgb_clip_cosine": sum(scores) / len(scores)}
 
 
+def evaluate(infer, output_dir, score_device):
+    output_dir.mkdir(parents=True, exist_ok=True)
+    cases = captions()
+    pipe = infer.load_model()
+    for index, row in enumerate(cases):
+        rgb, depth = infer.generate(pipe, row["caption"], 42 + index)
+        rgb.save(output_dir / f"{index:03d}_rgb.png")
+        depth.save(output_dir / f"{index:03d}_depth.png")
+    del pipe
+    summary = score_images(cases, output_dir, score_device)
+    (output_dir / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--score-device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
-    cases = captions()
     infer = import_module(f"tianyi.models.{args.model}.infer")
-    pipe = infer.load_model()
-    for index, row in enumerate(cases):
-        rgb, depth = infer.generate(pipe, row["caption"], 42 + index)
-        rgb.save(args.output_dir / f"{index:03d}_rgb.png")
-        depth.save(args.output_dir / f"{index:03d}_depth.png")
-    del pipe
-    summary = score_images(cases, args.output_dir, args.score_device)
-    (args.output_dir / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps(summary))
+    evaluate(infer, args.output_dir, args.score_device)
 
 
 if __name__ == "__main__":

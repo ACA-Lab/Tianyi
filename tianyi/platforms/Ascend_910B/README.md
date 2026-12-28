@@ -1071,6 +1071,10 @@
 - [MapAnything Apache](map_anything_apache/)
 - [MapAnything v1](map_anything_v1/)
 
+## RGB-D generation
+
+- [Intel LDM3D-4C](ldm3d_4c/)
+
 ## Lumina
 
 - [Lumina-Next T2I](lumina_next_t2i/)
