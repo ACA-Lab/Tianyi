@@ -1,0 +1,93 @@
+--- a/scripts/diff_model_infer.py
++++ b/scripts/diff_model_infer.py
+@@ -27,4 +27,6 @@
+ from tqdm import tqdm
+
++from tianyi.platforms.Ascend_910B.noise import sfu_numpy_noise
++
+ from .diff_model_setting import initialize_distributed, load_config, setup_logging
+ from .sample import ReconModel, check_input_ct
+@@ -60,5 +62,5 @@
+     """
+     autoencoder = define_instance(args, "autoencoder_def").to(device)
+-    checkpoint_autoencoder = torch.load(args.trained_autoencoder_path)
++    checkpoint_autoencoder = torch.load(args.trained_autoencoder_path, map_location="cpu", weights_only=True)
+     if "unet_state_dict" in checkpoint_autoencoder.keys():
+         checkpoint_autoencoder = checkpoint_autoencoder["unet_state_dict"]
+@@ -67,9 +69,13 @@
+
+     unet = define_instance(args, "diffusion_unet_def").to(device)
+-    checkpoint = torch.load(f"{args.model_dir}/{args.model_filename}", map_location=device, weights_only=False)
+-    unet.load_state_dict(checkpoint["unet_state_dict"], strict=False)
++    checkpoint = torch.load(f"{args.model_dir}/{args.model_filename}", map_location="cpu", weights_only=True)
++    unet.load_state_dict(checkpoint["unet_state_dict"])
+     logger.info(f"checkpoints {args.model_dir}/{args.model_filename} loaded.")
+
+     scale_factor = checkpoint["scale_factor"]
++    if hasattr(scale_factor, "as_tensor"):
++        scale_factor = scale_factor.as_tensor()
++    if torch.is_tensor(scale_factor):
++        scale_factor = scale_factor.to(device)
+     logger.info(f"scale_factor -> {scale_factor}.")
+
+@@ -137,5 +143,6 @@
+     include_modality = unet.num_class_embeds is not None
+
+-    noise = torch.randn(
++    noise = sfu_numpy_noise(
++        args.diffusion_unet_inference["random_seed"],
+         (
+             1,
+@@ -145,6 +152,5 @@
+             output_size[2] // divisor,
+         ),
+-        device=device,
+-    )
++    ).to(device)
+     logger.info(f"noise: {noise.device}, {noise.dtype}, {type(noise)}")
+
+@@ -170,5 +176,5 @@
+     )
+     cfg_guidance_scale = args.cfg_guidance_scale
+-    with torch.amp.autocast("cuda", enabled=True):
++    with torch.amp.autocast("npu", dtype=torch.float16):
+         for t, next_t in progress_bar:
+             # Create a dictionary to store the inputs
+--- a/scripts/diff_model_setting.py
++++ b/scripts/diff_model_setting.py
+@@ -91,6 +91,6 @@
+         local_rank = 0
+         world_size = 1
+-    device = torch.device("cuda", local_rank)
+-    torch.cuda.set_device(device)
++    device = torch.device("npu", local_rank)
++    torch.npu.set_device(device)
+     return local_rank, world_size, device
+
+--- a/scripts/compute_fid_2-5d_ct.py
++++ b/scripts/compute_fid_2-5d_ct.py
+@@ -462,10 +462,10 @@
+     # Initialize Process Group (Distributed)
+     # -------------------------------------------------------------------------
+-    dist.init_process_group(backend="nccl", init_method="env://", timeout=timedelta(seconds=7200))
++    dist.init_process_group(backend="gloo", init_method="env://", timeout=timedelta(seconds=7200))
+
+     local_rank = int(os.environ["LOCAL_RANK"])
+     world_size = int(dist.get_world_size())
+-    device = torch.device("cuda", local_rank)
+-    torch.cuda.set_device(device)
++    device = torch.device("cpu")
++    torch.set_num_threads(8)
+     logger.info(f"[INFO] Running process on {device} of total {world_size} ranks.")
+
+@@ -582,8 +581,8 @@
+     # -------------------------------------------------------------------------
+     real_ds = monai.data.Dataset(data=real_filenames, transform=transforms)
+-    real_loader = monai.data.DataLoader(real_ds, num_workers=6, batch_size=1, shuffle=False)
++    real_loader = monai.data.DataLoader(real_ds, num_workers=0, batch_size=1, shuffle=False)
+
+     synth_ds = monai.data.Dataset(data=synth_filenames, transform=transforms)
+-    synth_loader = monai.data.DataLoader(synth_ds, num_workers=6, batch_size=1, shuffle=False)
++    synth_loader = monai.data.DataLoader(synth_ds, num_workers=0, batch_size=1, shuffle=False)
+
+     # -------------------------------------------------------------------------

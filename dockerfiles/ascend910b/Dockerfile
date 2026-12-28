@@ -2896,3 +2896,22 @@ RUN root=/opt/tianyi/vidxtend && source="vidxtend-$VIDXTEND_REVISION" && mkdir -
     && patch -l -p1 --fuzz=0 -d "$root/src/vidxtend" < /tmp/vidxtend.patch \
     && ln -s /opt/wan/timm /opt/comfy/kornia /opt/comfy/kornia_rs /opt/pixart/ftfy /opt/pixart/wcwidth "$root/src/" \
     && rm /tmp/vidxtend.tgz /tmp/vidxtend.patch
+
+ARG NV_GENERATE_REVISION=da438fec6484cdb6f421f8c7051d954ebefff730
+ARG RADIMAGENET_REVISION=0639bcaa1d7ac6a92a2ba1629603cb58da61d6c5
+COPY nv-generate-ixi-fid.patch ascend910b/nv-generate.patch /tmp/
+RUN root=/opt/tianyi/nv-generate && source="NV-Generate-CTMR-$NV_GENERATE_REVISION" && rad="radimagenet-models-$RADIMAGENET_REVISION" \
+    && mkdir -p "$root/radimagenet" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA-Medtech/NV-Generate-CTMR/tar.gz/$NV_GENERATE_REVISION" -o /tmp/maisi.tgz \
+    && echo '085b2a4649e314fd51edb608d9dd02435b1ecd4b0137ef9f79c04b4cd06fd8a2  /tmp/maisi.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/maisi.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/configs" "$source/scripts" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Warvito/radimagenet-models/tar.gz/$RADIMAGENET_REVISION" -o /tmp/rad.tgz \
+    && echo '1ed9139ba13e0fe44f0466626985e721cc9894d7b5c774e171da6e1c98440703  /tmp/rad.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/rad.tgz -C "$root/radimagenet" --strip-components=1 "$rad/LICENSE" "$rad/radimagenet_models" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nv-generate-ixi-fid.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/nv-generate.patch \
+    && ln -s /opt/tianyi/zipmo/fire /opt/tianyi/zipmo/termcolor /opt/tianyi/wavedit/deps/nibabel "$root/" \
+    && cp -r /opt/tianyi/wavedit/deps/monai "$root/" \
+    && sed -i 's/torch\.cuda/torch.npu/g;s/"cuda"/"npu"/g' "$root"/monai/apps/generation/maisi/networks/autoencoderkl_maisi.py \
+        "$root"/monai/apps/generation/maisi/networks/diffusion_model_unet_maisi.py \
+    && rm /tmp/maisi.tgz /tmp/rad.tgz /tmp/nv-generate-ixi-fid.patch /tmp/nv-generate.patch
