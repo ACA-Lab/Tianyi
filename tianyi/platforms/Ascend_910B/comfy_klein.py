@@ -171,6 +171,7 @@ def main(
     *,
     image_node=(),
     prompt_node,
+    prompt_key="text",
     seed_node,
     seed_field="noise_seed",
     save_node="9",
@@ -210,7 +211,7 @@ def main(
                     with Image.open(source) as image:
                         image.convert("RGB").save(work / "input" / filename)
                 graph[key]["inputs"]["image"] = filename
-            graph[prompt_node]["inputs"]["text"] = request["prompt"]
+            graph[prompt_node]["inputs"][prompt_key] = request["prompt"]
             graph[seed_node]["inputs"][seed_field] = request["seed"]
             output = Path(request["output"])
             output.parent.mkdir(parents=True, exist_ok=True)

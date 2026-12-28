@@ -147,6 +147,7 @@
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
 - [PRXPixel T2I](prxpixel_t2i/)
 - [HiDream O1 Image FP8](hidream_o1_fp8/)
+- [ERNIE-Image Turbo Q4_K_M](ernie_image_turbo_q4_k_m/)
 
 ## Stable Diffusion 1.x and 2.x
 
