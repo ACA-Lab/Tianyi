@@ -10,14 +10,14 @@ from tianyi.models.sdxl_base import download_base
 from tianyi.models.sdxl_t2i_adapter import load_pipeline
 
 
-def load_adapter(config):
+def load_adapter(config, *, device="cuda:0"):
     base = {"pretrained_model_name_or_path": download_base(), "local_files_only": True}
-    return load_pipeline({"base": base, "adapter": config["adapter"]})
+    return load_pipeline({"base": base, "adapter": config["adapter"]}, device=device)
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, sample=sample_image):
     with Image.open(request["image"]) as depth:
-        sample_image(pipe, request, sampling, depth.convert("RGB"))
+        sample(pipe, request, sampling, depth.convert("RGB"))
 
 
 if __name__ == "__main__":
