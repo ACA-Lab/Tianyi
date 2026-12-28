@@ -8,9 +8,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from evaluation.gso_tableware.data import prepare
 from evaluation.gso_tableware.score import normalize, sampled_surface
-from tianyi.models.trellis2_4b.infer import generate, load_model
 
 
 def score(vertices, reference, transform):
@@ -36,14 +34,17 @@ def score(vertices, reference, transform):
     }
 
 
-def main():
+def main(device=None):
+    from evaluation.gso_tableware.data import prepare
+    from tianyi.models.trellis2_4b.infer import generate, load_model
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["trellis2_4b"])
     parser.add_argument("--output-dir", required=True, type=Path)
     output = parser.parse_args().output_dir
     image, reference, transform = prepare(output / "inputs")
     geometry = output / "geometry.npz"
-    generate(load_model(), image, geometry)
+    generate(load_model(device), image, geometry)
     with np.load(geometry) as data:
         metrics = score(data["vertices"], reference, np.asarray(transform))
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")

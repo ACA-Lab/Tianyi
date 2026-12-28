@@ -34,6 +34,8 @@ def flexible_dual_grid_to_mesh(
     voxel_size=None,
     grid_size=None,
     train=False,
+    *,
+    check_bounds=False,
 ):
     if train:
         raise NotImplementedError("Mesh extraction only supports inference")
@@ -75,6 +77,9 @@ def flexible_dual_grid_to_mesh(
     positions = torch.searchsorted(sorted_keys, query_keys)
     safe_positions = positions.clamp_max(n_vertices - 1)
     valid = (positions < n_vertices) & (sorted_keys[safe_positions] == query_keys)
+    if check_bounds:
+        # Flattened keys can wrap to a valid voxel in the next row.
+        valid &= ((connected >= 0) & (connected < grid_cpu)).all(dim=-1)
     valid = valid.all(dim=1)
     quad_indices = order[safe_positions][valid]
     if quad_indices.shape[0] == 0:

@@ -2849,3 +2849,15 @@ RUN . /tmp/model-sources.env && root=/opt/tianyi/pixeldit && source="PixelDiT-$P
     && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit.patch \
     && ln -s /opt/wan/timm "$root/" \
     && rm /tmp/pixeldit.tgz /tmp/pixeldit.patch /tmp/model-sources.env
+
+COPY model-sources.env trellis2-inference.patch ascend910b/trellis2.patch /tmp/
+COPY trellis2-muxic500/boundary_faces.py /opt/tianyi/trellis2/
+RUN set -eu; . /tmp/model-sources.env; root=/opt/tianyi/trellis2; source="TRELLIS.2-$TRELLIS2_REVISION"; \
+    curl -fsSL --retry 3 "https://codeload.github.com/microsoft/TRELLIS.2/tar.gz/$TRELLIS2_REVISION" -o /tmp/trellis2.tgz \
+    && echo '65729b2e0d6a96b429379e4cf04c67be38880fcca57e4673e94f300854e75389  /tmp/trellis2.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/trellis2.tgz --strip-components=1 -C "$root" "$source/LICENSE" "$source/trellis2" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis2-inference.patch \
+    && patch -l -p1 --fuzz=0 -d "$root" < /tmp/trellis2.patch \
+    && ln -s /opt/tianyi/pixal3d/pixal3d/modules/sparse/conv/conv_puretorch.py "$root/trellis2/modules/sparse/conv/" \
+    && ln -s /opt/insightface/easydict "$root/" \
+    && rm /tmp/trellis2.tgz /tmp/trellis2*.patch /tmp/model-sources.env

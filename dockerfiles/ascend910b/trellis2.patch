@@ -1,0 +1,312 @@
+--- a/trellis2/__init__.py
++++ b/trellis2/__init__.py
+@@ -2,5 +2,3 @@
+ from . import modules
+ from . import pipelines
+-from . import renderers
+ from . import representations
+-from . import utils
+--- a/trellis2/models/__init__.py
++++ b/trellis2/models/__init__.py
+@@ -64,5 +64,13 @@
+         config = json.load(f)
+     model = __getattr__(config['name'])(**config['args'], **kwargs)
+-    model.load_state_dict(load_file(model_file), strict=False)
++    import torch
++
++    state = load_file(model_file)
++    phases = getattr(model, "rope_phases", None)
++    if phases is not None:
++        state.setdefault("rope_phases", phases.clone())
++    model.load_state_dict(state)
++    if phases is not None:
++        model.rope_phases = torch.view_as_real(model.rope_phases).clone()
+
+     return model
+--- a/trellis2/models/sc_vaes/fdg_vae.py
++++ b/trellis2/models/sc_vaes/fdg_vae.py
+@@ -18,5 +18,5 @@
+ )
+ from ...representations import Mesh
+-from o_voxel.convert import flexible_dual_grid_to_mesh
++from tianyi.models.pixal3d.grid import flexible_dual_grid_to_mesh
+
+
+@@ -105,5 +105,6 @@
+                 aabb=[[-0.5, -0.5, -0.5], [0.5, 0.5, 0.5]],
+                 grid_size=self.resolution,
+-                train=False
++                train=False,
++                check_bounds=True,
+             )) for v, i, q in zip(vertices, intersected, quad_lerp)]
+             out_list[0] = mesh
+--- a/trellis2/modules/attention/full_attn.py
++++ b/trellis2/modules/attention/full_attn.py
+@@ -132,5 +132,5 @@
+         k = k.permute(0, 2, 1, 3)   # [N, H, L, C]
+         v = v.permute(0, 2, 1, 3)   # [N, H, L, C]
+-        out = sdpa(q, k, v)         # [N, H, L, C]
++        out = sdpa(q.contiguous(), k.contiguous(), v.contiguous())
+         out = out.permute(0, 2, 1, 3)   # [N, L, H, C]
+     elif config.BACKEND == 'naive':
+--- a/trellis2/modules/attention/rope.py
++++ b/trellis2/modules/attention/rope.py
+@@ -28,8 +28,7 @@
+     @staticmethod
+     def apply_rotary_embedding(x: torch.Tensor, phases: torch.Tensor) -> torch.Tensor:
+-        x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        x_rotated = x_complex * phases.unsqueeze(-2)
+-        x_embed = torch.view_as_real(x_rotated).reshape(*x_rotated.shape[:-1], -1).to(x.dtype)
+-        return x_embed
++        real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++        cos, sin = phases.unsqueeze(-3).unbind(-1)
++        return torch.stack((real * cos - imag * sin, real * sin + imag * cos), -1).flatten(-2).to(x.dtype)
+
+     def forward(self, indices: torch.Tensor) -> torch.Tensor:
+--- a/trellis2/modules/image_feature_extractor.py
++++ b/trellis2/modules/image_feature_extractor.py
+@@ -63,5 +63,5 @@
+     def __init__(self, model_name: str, image_size=512):
+         self.model_name = model_name
+-        self.model = DINOv3ViTModel.from_pretrained(model_name)
++        self.model = DINOv3ViTModel.from_pretrained(model_name, attn_implementation="sdpa")
+         self.model.eval()
+         self.image_size = image_size
+@@ -84,5 +84,5 @@
+         position_embeddings = self.model.rope_embeddings(image)
+
+-        for i, layer_module in enumerate(self.model.model.layer):
++        for layer_module in self.model.layer:
+             hidden_states = layer_module(
+                 hidden_states,
+@@ -110,9 +110,9 @@
+             image = [np.array(i.convert('RGB')).astype(np.float32) / 255 for i in image]
+             image = [torch.from_numpy(i).permute(2, 0, 1).float() for i in image]
+-            image = torch.stack(image).cuda()
++            image = torch.stack(image).to(self.model.device)
+         else:
+             raise ValueError(f"Unsupported type of image: {type(image)}")
+
+-        image = self.transform(image).cuda()
++        image = self.transform(image)
+         features = self.extract_features(image)
+         return features
+--- a/trellis2/modules/sparse/attention/full_attn.py
++++ b/trellis2/modules/sparse/attention/full_attn.py
+@@ -170,5 +170,21 @@
+             v = v.reshape(N * L, H, CO)     # [T_KV, H, Co]
+
+-    if config.ATTN == 'xformers':
++    if config.ATTN == 'sdpa':
++        from torch.nn.functional import scaled_dot_product_attention
++
++        if num_all_args == 1:
++            q, k, v = qkv.unbind(dim=1)
++        elif num_all_args == 2:
++            k, v = kv.unbind(dim=1)
++        outputs = []
++        for query, key, value in zip(q.split(q_seqlen), k.split(kv_seqlen), v.split(kv_seqlen)):
++            key = key.transpose(0, 1).unsqueeze(0).contiguous()
++            value = value.transpose(0, 1).unsqueeze(0).contiguous()
++            for block in query.split(2048):
++                block = block.transpose(0, 1).unsqueeze(0).contiguous()
++                result = scaled_dot_product_attention(block, key, value)
++                outputs.append(result.squeeze(0).transpose(0, 1))
++        out = torch.cat(outputs)
++    elif config.ATTN == 'xformers':
+         if 'xops' not in globals():
+             import xformers.ops as xops
+--- a/trellis2/modules/sparse/attention/rope.py
++++ b/trellis2/modules/sparse/attention/rope.py
+@@ -24,13 +24,11 @@
+         self.freqs = self.freqs.to(indices.device)
+         phases = torch.outer(indices, self.freqs)
+-        phases = torch.polar(torch.ones_like(phases), phases)
+         return phases
+-
++
+     def _rotary_embedding(self, x: torch.Tensor, phases: torch.Tensor) -> torch.Tensor:
+-        x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        x_rotated = x_complex * phases.unsqueeze(-2)
+-        x_embed = torch.view_as_real(x_rotated).reshape(*x_rotated.shape[:-1], -1).to(x.dtype)
+-        return x_embed
+-
++        from ...attention.rope import RotaryPositionEmbedder
++
++        return RotaryPositionEmbedder.apply_rotary_embedding(x, phases)
++
+     def forward(self, q: SparseTensor, k: Optional[SparseTensor] = None) -> Tuple[torch.Tensor, torch.Tensor]:
+         """
+@@ -47,8 +45,6 @@
+             if phases.shape[-1] < self.head_dim // 2:
+                 padn = self.head_dim // 2 - phases.shape[-1]
+-                phases = torch.cat([phases, torch.polar(
+-                    torch.ones(*phases.shape[:-1], padn, device=phases.device),
+-                    torch.zeros(*phases.shape[:-1], padn, device=phases.device)
+-                )], dim=-1)
++                phases = torch.nn.functional.pad(phases, (0, padn))
++            phases = torch.stack((phases.cos(), phases.sin()), -1)
+             q.register_spatial_cache(phases_cache_name, phases)
+         q_embed = q.replace(self._rotary_embedding(q.feats, phases))
+--- a/trellis2/modules/sparse/basic.py
++++ b/trellis2/modules/sparse/basic.py
+@@ -472,5 +472,5 @@
+
+     def __cal_spatial_shape(self, coords):
+-        return torch.Size((coords[:, 1:].max(0)[0] + 1).tolist())
++        return torch.Size((coords[:, 1:].long().max(0)[0] + 1).tolist())
+
+     @property
+--- a/trellis2/modules/sparse/spatial/basic.py
++++ b/trellis2/modules/sparse/spatial/basic.py
+@@ -88,13 +88,14 @@
+                 raise ValueError('Cache not found. Provide subdivision tensor or pair SparseUpsample with SparseDownsample.')
+             else:
+-                sub = subdivision.feats
++                sub = subdivision.feats.cpu()
+                 N_leaf = sub.sum(dim=-1)
+                 subidx = sub.nonzero()[:, -1]
+-                new_coords = x.coords.clone().detach()
++                new_coords = x.coords.detach().cpu().clone()
+                 new_coords[:, 1:] *= self.factor
+                 new_coords = torch.repeat_interleave(new_coords, N_leaf, dim=0, output_size=subidx.shape[0])
+                 for i in range(DIM):
+                     new_coords[:, i+1] += subidx // self.factor ** i % self.factor
+-                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device=x.device), N_leaf, dim=0, output_size=subidx.shape[0])
++                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0]), N_leaf, dim=0, output_size=subidx.shape[0])
++                new_coords, idx, subidx = (t.to(x.device) for t in (new_coords, idx, subidx))
+         else:
+             new_coords, idx = cache
+--- a/trellis2/modules/sparse/spatial/spatial2channel.py
++++ b/trellis2/modules/sparse/spatial/spatial2channel.py
+@@ -73,13 +73,14 @@
+                 raise ValueError('Cache not found. Provide subdivision tensor or pair SparseChannel2Spatial with SparseSpatial2Channel.')
+             else:
+-                sub = subdivision.feats         # [N, self.factor ** DIM]
++                sub = subdivision.feats.cpu()         # [N, self.factor ** DIM]
+                 N_leaf = sub.sum(dim=-1)        # [N]
+                 subidx = sub.nonzero()[:, -1]
+-                new_coords = x.coords.clone().detach()
++                new_coords = x.coords.detach().cpu().clone()
+                 new_coords[:, 1:] *= self.factor
+                 new_coords = torch.repeat_interleave(new_coords, N_leaf, dim=0, output_size=subidx.shape[0])
+                 for i in range(DIM):
+                     new_coords[:, i+1] += subidx // self.factor ** i % self.factor
+-                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device=x.device), N_leaf, dim=0, output_size=subidx.shape[0])
++                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0]), N_leaf, dim=0, output_size=subidx.shape[0])
++                new_coords, idx, subidx = (t.to(x.device) for t in (new_coords, idx, subidx))
+         else:
+             new_coords, idx, subidx = cache
+--- a/trellis2/pipelines/trellis2_image_to_3d.py
++++ b/trellis2/pipelines/trellis2_image_to_3d.py
+@@ -207,5 +207,5 @@
+         reso = flow_model.resolution
+         in_channels = flow_model.in_channels
+-        noise = torch.randn(num_samples, in_channels, reso, reso, reso).to(self.device)
++        noise = torch.randn(num_samples, in_channels, reso, reso, reso, generator=torch.default_generator).to(self.device)
+         sampler_params = {**self.sparse_structure_sampler_params, **sampler_params}
+         if self.low_vram:
+@@ -232,5 +232,5 @@
+             ratio = decoded.shape[2] // resolution
+             decoded = torch.nn.functional.max_pool3d(decoded.float(), ratio, ratio, 0) > 0.5
+-        coords = torch.argwhere(decoded)[:, [0, 2, 3, 4]].int()
++        coords = torch.argwhere(decoded.cpu())[:, [0, 2, 3, 4]].int().to(decoded.device)
+
+         return coords
+@@ -253,5 +253,5 @@
+         # Sample structured latent
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model.in_channels).to(self.device),
++            feats=torch.randn(coords.shape[0], flow_model.in_channels, generator=torch.default_generator).to(self.device),
+             coords=coords,
+         )
+@@ -298,5 +298,5 @@
+         # LR
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model_lr.in_channels).to(self.device),
++            feats=torch.randn(coords.shape[0], flow_model_lr.in_channels, generator=torch.default_generator).to(self.device),
+             coords=coords,
+         )
+@@ -342,5 +342,5 @@
+         # Sample structured latent
+         noise = SparseTensor(
+-            feats=torch.randn(coords.shape[0], flow_model.in_channels).to(self.device),
++            feats=torch.randn(coords.shape[0], flow_model.in_channels, generator=torch.default_generator).to(self.device),
+             coords=coords,
+         )
+@@ -411,5 +411,5 @@
+
+         in_channels = flow_model.in_channels if isinstance(flow_model, nn.Module) else flow_model[0].in_channels
+-        noise = shape_slat.replace(feats=torch.randn(shape_slat.coords.shape[0], in_channels - shape_slat.feats.shape[1]).to(self.device))
++        noise = shape_slat.replace(feats=torch.randn(shape_slat.coords.shape[0], in_channels - shape_slat.feats.shape[1], generator=torch.default_generator).to(self.device))
+         sampler_params = {**self.tex_slat_sampler_params, **sampler_params}
+         if self.low_vram:
+@@ -589,5 +589,5 @@
+                 shape_slat, tex_slat_sampler_params
+             )
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+         out_mesh = self.decode_latent(shape_slat, tex_slat, res)
+         if return_latent:
+--- a/trellis2/representations/mesh/base.py
++++ b/trellis2/representations/mesh/base.py
+@@ -2,6 +2,5 @@
+ import torch
+ from ..voxel import Voxel
+-import cumesh
+-from flex_gemm.ops.grid_sample import grid_sample_3d
++from boundary_faces import cap_boundaries
+
+
+@@ -34,31 +33,14 @@
+
+     def fill_holes(self, max_hole_perimeter=3e-2):
+-        vertices = self.vertices.cuda()
+-        faces = self.faces.cuda()
+-
+-        mesh = cumesh.CuMesh()
+-        mesh.init(vertices, faces)
+-        mesh.get_edges()
+-        mesh.get_boundary_info()
+-        if mesh.num_boundaries == 0:
+-            return
+-        mesh.get_vertex_edge_adjacency()
+-        mesh.get_vertex_boundary_adjacency()
+-        mesh.get_manifold_boundary_adjacency()
+-        mesh.read_manifold_boundary_adjacency()
+-        mesh.get_boundary_connected_components()
+-        mesh.get_boundary_loops()
+-        if mesh.num_boundary_loops == 0:
+-            return
+-        mesh.fill_holes(max_hole_perimeter=max_hole_perimeter)
+-        new_vertices, new_faces = mesh.read()
+-
+-        self.vertices = new_vertices.to(self.device)
+-        self.faces = new_faces.to(self.device)
+-
++        vertices, faces = cap_boundaries(self.vertices.numpy(), self.faces.numpy(), max_hole_perimeter)
++        self.vertices = torch.cat((self.vertices, torch.from_numpy(vertices)))
++        self.faces = torch.cat((self.faces, torch.from_numpy(faces)))
++
+     def remove_faces(self, face_mask: torch.Tensor):
+         vertices = self.vertices.cuda()
+         faces = self.faces.cuda()
+
++        import cumesh
++
+         mesh = cumesh.CuMesh()
+         mesh.init(vertices, faces)
+@@ -73,4 +55,6 @@
+         faces = self.faces.cuda()
+
++        import cumesh
++
+         mesh = cumesh.CuMesh()
+         mesh.init(vertices, faces)
+@@ -222,4 +206,6 @@
+     def query_attrs(self, xyz):
+         grid = ((xyz - self.origin) / self.voxel_size).reshape(1, -1, 3)
++        from flex_gemm.ops.grid_sample import grid_sample_3d
++
+         vertex_attrs = grid_sample_3d(
+             self.attrs,
