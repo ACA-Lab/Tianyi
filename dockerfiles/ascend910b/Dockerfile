@@ -2514,6 +2514,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libarchive-tool
     && cd /opt/tianyi/geoquery/python \
     && ln -s "$PWD"/rich "$PWD"/markdown_it "$PWD"/mdurl "$PWD"/pygments "$PWD"/remotezip.py "$root/deps/"
 
+FROM python:3.10.20-slim-bookworm AS musev_source
+RUN apt-get update && apt-get install -y --no-install-recommends git curl
+COPY install-musev.sh /tmp/
+RUN bash /tmp/install-musev.sh
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
@@ -3287,13 +3292,13 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/omnivggt.tgz /tmp/model-sources.env /tmp/omnivggt-inference.patch
 
 # Load only the MMCM modules used by the text-to-video pipeline.
-COPY install-musev.sh ascend910b/musev.patch /tmp/
+COPY --from=musev_source /opt/tianyi/musev /opt/tianyi/musev
+COPY ascend910b/musev.patch /tmp/
 RUN root=/opt/tianyi/musev \
-    && bash /tmp/install-musev.sh \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/musev.patch \
     && cd "$root/MMCM/mmcm" \
     && truncate -s 0 __init__.py data/__init__.py data/emb/__init__.py utils/__init__.py \
         vision/__init__.py vision/data/__init__.py vision/feature_extractor/__init__.py \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.26.1 tokenizers==0.13.3 huggingface-hub==0.23.5 accelerate==0.25.0 peft==0.8.2 \
-    && rm /tmp/install-musev.sh /tmp/musev.patch
+    && rm /tmp/musev.patch
