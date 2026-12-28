@@ -3486,3 +3486,13 @@ RUN root=/opt/tianyi/seine && mkdir -p "$root" \
     && patch -l --fuzz=0 -p1 < /tmp/seine.patch \
     && rm /tmp/seine.tgz /tmp/seine-output-path.patch /tmp/seine.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" natsort==8.4.0 rotary-embedding-torch==0.3.5
+
+COPY model-sources.env step1x-cpu-offload.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/step1x-preview && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$STEP1X_PREVIEW_REV" -o /tmp/step1x.tar.gz \
+    && echo 'ccfedc1272965d927fbdaf8929368c8b6a17eee22ac059065123bad254fdabbe  /tmp/step1x.tar.gz' | sha256sum -c - \
+    && tar -xzf /tmp/step1x.tar.gz --strip-components=1 -C "$root" \
+        "diffusers-$STEP1X_PREVIEW_REV/src/diffusers" "diffusers-$STEP1X_PREVIEW_REV/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/step1x-cpu-offload.patch \
+    && rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch /tmp/model-sources.env
