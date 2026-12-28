@@ -1259,6 +1259,7 @@
 - [AMD Hummingbird 0.9B](amd_hummingbird_t2v/)
 - [OOO Anima](ooo_anima/)
 - [PRX 1024 T2I Beta](prx_1024_t2i_beta/)
+- [PRXPixel T2I](prxpixel_t2i/)
 - [Open-Sora-Plan v1.3](open_sora_plan_v13/)
 - [Linum-v2 720p](linum_v2_720p/)
 - [NVComposer](nvcomposer/)
