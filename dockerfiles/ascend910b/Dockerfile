@@ -27,6 +27,11 @@ RUN . /tmp/model-sources.env \
     && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
     && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
 
+FROM philox AS ursa_noise
+COPY ascend910b/ursa-exponential.cpp /tmp/
+RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp -mavx512f -mavx512dq \
+    /tmp/ursa-exponential.cpp -o /tmp/ursa-exponential.so
+
 FROM philox AS lgm_raster
 COPY ascend910b/lgm_blend.cpp /tmp/
 RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/lgm_blend.cpp -o /tmp/blend.so
@@ -2637,3 +2642,12 @@ RUN root=/opt/tianyi/character-gen && mkdir -p "$root" \
         /opt/tianyi/ultrashape/lightning_fabric /opt/tianyi/ultrashape/pytorch_lightning* \
         /opt/tianyi/arm-nss/torchmetrics* /opt/tianyi/arm-nss/lightning_utilities* "$root/" \
     && rm /tmp/charactergen*.patch
+
+COPY --from=ursa_noise /tmp/ursa-exponential.so /opt/tianyi/ursa/
+COPY video-sources.env ascend910b/ursa.patch /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/ursa \
+    && curl -fsSL --retry 3 "https://codeload.github.com/baaivision/URSA/tar.gz/$URSA_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "URSA-$URSA_REVISION/diffnext" "URSA-$URSA_REVISION/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ursa.patch \
+    && ln -s /opt/wan/imageio* /opt/wan/cv2 /opt/wan/timm* "$root/" \
+    && rm /tmp/video-sources.env /tmp/ursa.patch

@@ -1,0 +1,137 @@
+--- a/diffnext/models/autoencoders/wavelets_utils.py
++++ b/diffnext/models/autoencoders/wavelets_utils.py
+@@ -99,14 +99,14 @@
+             for j, w in enumerate((hl, hh)):
+                 x, w = out[i * 2 + j], w[:, :, None, None, :]
+-                out.append(nn.functional.conv_transpose3d(x, w, stride=(1, 1, 2), groups=g))
++                out.append(_inverse_axis(x, w, 4))
+         out = [out[i] + out[i + 1] for i in range(8, 16, 2)]
+         for i in range(2):
+             for j, w in enumerate((hl, hh)):
+                 x, w = out[i * 2 + j], w[:, :, None, :, None]
+-                out.append(nn.functional.conv_transpose3d(x, w, stride=(1, 2, 1), groups=g))
++                out.append(_inverse_axis(x, w, 3))
+         out = [out[i] + out[i + 1] for i in range(4, 8, 2)]
+         for j, w in enumerate((hl, hh)):
+             x, w = out[j], w[:, :, :, None, None]
+-            out.append(nn.functional.conv_transpose3d(x, w, stride=(2, 1, 1), groups=g))
++            out.append(_inverse_axis(x, w, 2))
+         return out[2].add(out[3]).mul_(self.rescale_factor)
+
+@@ -116,2 +116,7 @@
+             x = self.dwt(x)
+         return x
++
++def _inverse_axis(x, w, axis):
++    # Stride equals the two-element kernel. No overlap, no channel mixing.
++    a, b = w.reshape(1, x.shape[1], 1, 1, 1, 2).unbind(-1)
++    return torch.stack([x * a, x * b], dim=axis + 1).flatten(axis, axis + 1)
+--- a/diffnext/models/embeddings.py
++++ b/diffnext/models/embeddings.py
+@@ -34,9 +34,7 @@
+             self.weight = weight
+
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
+         def interleaved_impl(self, x: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
+             return w[..., 0].mul(x[..., 0]).add_(w[..., 1] * x[..., 1]).flatten(3)
+
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
+         def partitioned_impl(self, x: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
+             return w[..., 0].mul(x[:, :, :, 0]).add_(w[..., 1] * x[:, :, :, 1]).flatten(3)
+@@ -86,5 +84,4 @@
+             self.weight = weight
+
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
+         def call_impl(self, x: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
+             return w[..., 0].mul(x[..., 0]).add_(w[..., 1] * x[..., 1]).flatten(3)
+--- a/diffnext/models/flash_attention.py
++++ b/diffnext/models/flash_attention.py
+@@ -44,35 +44,7 @@
+
+
+-# SwiGLU (TorchJIT)
+-swiglu_fwd_codestring = """
+-template <typename T> T swiglu_fwd(T x, T y) {
+-    return float(x) * float(y) / (1.0f + ::exp(-float(x)));
+-}
+-"""
+-swiglu_bwd_codestring = """
+-template <typename T> void swiglu_bwd(T x, T y, T g, T& dx, T& dy) {
+-    float x_sigmoid = 1.0f / (1.0f + ::exp(-float(x)));
+-    dx = x_sigmoid * (1 + float(x) * (1.0f - x_sigmoid)) * float(g) * float(y);
+-    dy = float(x) * x_sigmoid * float(g);
+-}
+-"""
+-swiglu_fwd = torch.cuda.jiterator._create_jit_fn(swiglu_fwd_codestring)
+-swiglu_bwd = torch.cuda.jiterator._create_multi_output_jit_fn(swiglu_bwd_codestring, num_outputs=2)
+-
+-
+-class SwiGLUFunction(torch.autograd.Function):
+-
+-    @staticmethod
+-    def forward(ctx, x, y):
+-        ctx.save_for_backward(x, y)
+-        return swiglu_fwd(x, y)
+-
+-    @staticmethod
+-    def backward(ctx, dout):
+-        x, y = ctx.saved_tensors
+-        return swiglu_bwd(x, y, dout)
+-
+-
+-swiglu = SwiGLUFunction.apply
++def swiglu(x, y):
++    value = x.float()
++    return (value * y.float() / (1.0 + (-value).exp())).to(x.dtype)
+
+ # RMSNorm (Triton)
+--- a/diffnext/models/text_encoders/qwen3.py
++++ b/diffnext/models/text_encoders/qwen3.py
+@@ -130,5 +130,6 @@
+             return self.o_proj(self.flex_attn(q, k, v).transpose(1, 2).flatten(2))
+         is_causal = self.is_causal and self.attn_mask is None and x.size(1) > 1
+-        sdpa_args = {"is_causal": is_causal, "enable_gqa": True}
++        k, v = self.repeat_kv(k), self.repeat_kv(v)
++        sdpa_args = {"is_causal": is_causal}
+         o = nn.functional.scaled_dot_product_attention(q, k, v, self.attn_mask, **sdpa_args)
+         return self.o_proj(o.transpose(1, 2).flatten(2))
+--- a/diffnext/pipelines/__init__.py
++++ b/diffnext/pipelines/__init__.py
+@@ -16,4 +16,4 @@
+ """Pipelines."""
+
+-from diffnext.pipelines.nova import NOVAPipeline
++
+ from diffnext.pipelines.ursa import URSAPipeline
+--- a/diffnext/pipelines/ursa/pipeline_ursa.py
++++ b/diffnext/pipelines/ursa/pipeline_ursa.py
+@@ -242,5 +242,5 @@
+         if latents is None:
+             latents = torch.ones(batch_size, *latents_shape[-3:], dtype=torch.long).to(self._device)
+-            latents.random_(to=self.scheduler.codebook_size, generator=generator)
++            generator.integer(latents, self.scheduler.codebook_size)
+         if image is not None:
+             cond_latents = self.encode_image(image, num_images_per_prompt, generator)
+--- a/diffnext/schedulers/scheduling_dfm.py
++++ b/diffnext/schedulers/scheduling_dfm.py
+@@ -57,5 +57,5 @@
+             torch.Tensor: The sample token index, shape (bsz, ...).
+         """
+-        return prob.flatten(0, -2).multinomial(1, generator=self.generator).view(*prob.shape[:-1])
++        return self.generator.categorical(prob)
+
+
+@@ -249,5 +249,5 @@
+         self.__dict__.update(pretrained_args)
+         model_file = os.path.join(pretrained_path, "scheduler_model.pth")
+-        emb = torch.load(model_file, weights_only=False)["path.emb"]
++        emb = torch.load(model_file, map_location='cpu', weights_only=True)["path.emb"]
+         emb = emb.to(device).to(dtype=dtype or torch.float16)
+         self.path = MetricDiscreteProbPath(emb=emb, alpha=self.alpha, c=self.c, eps=self.eps)
+@@ -350,5 +350,5 @@
+                 dt = self.timestep_to_t(timestep + 1) - t
+                 v = self.path.get_velocity(model_output, sample, t, prev_sample)
+-                u_dist = torch.empty_like(sample, dtype=v.dtype).uniform_(generator=generator)
++                u_dist = generator.uniform(sample, v.dtype)
+                 jump_thresh = 1 - v.scatter_(-1, sample[..., None], 0).sum(-1).mul_(-dt).exp_()
+                 prev_sample, jump_index = sample.clone(), u_dist < jump_thresh
