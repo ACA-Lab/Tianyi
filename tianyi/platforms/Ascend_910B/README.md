@@ -874,6 +874,7 @@
 - [Qwen Image Realism LoRA](qwen_image_realism/)
 - [TwinFlow Qwen-Image](twinflow_qwen_image/)
 - [City96 Qwen-Image Q4_K_M](city96_qwen_image_q4_k_m/)
+- [Unsloth Qwen-Image-2512 Q4_K_M](unsloth_qwen_image_2512_q4_k_m/)
 - [QuantStack Qwen-Image Q6_K](quantstack_qwen_image_q6_k/)
 - [QuantStack Qwen-Image-Distill Q6_K](quantstack_qwen_image_distill_q6_k/)
 
