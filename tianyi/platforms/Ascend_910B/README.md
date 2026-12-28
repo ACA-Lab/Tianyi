@@ -1083,6 +1083,7 @@
 ## RGB-D generation
 
 - [Intel LDM3D-4C](ldm3d_4c/)
+- [Intel LDM3D-SR](ldm3d_sr/)
 
 ## Lumina
 

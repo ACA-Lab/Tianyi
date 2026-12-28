@@ -3078,3 +3078,11 @@ RUN set -e; . /tmp/model-sources.env; root=/opt/tianyi/slam3r; mkdir -p "$root" 
     && curl -fsSL --retry 3 "https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/$SLAM3R_REVISION" -o /tmp/slam3r.tgz \
     && tar -xzf /tmp/slam3r.tgz --strip-components=1 -C "$root" --wildcards '*/slam3r' '*/LICENSE' \
     && rm /tmp/slam3r.tgz /tmp/model-sources.env
+
+COPY model-sources.env /tmp/model-sources.env
+RUN set -e; . /tmp/model-sources.env; root=/opt/tianyi/ldm3d-sr; mkdir -p "$root" \
+    && url="https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION" \
+    && pipeline=pipeline_stable_diffusion_upscale_ldm3d.py \
+    && curl -fsSL --retry 3 "$url/examples/community/$pipeline" -o "$root/$pipeline" \
+    && curl -fsSL --retry 3 "$url/LICENSE" -o "$root/LICENSE" \
+    && rm /tmp/model-sources.env
