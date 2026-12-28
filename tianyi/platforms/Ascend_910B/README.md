@@ -992,6 +992,7 @@
 - [CineScale 1.3B](cinescale_1_3b/)
 - [ContentV-8B](contentv_8b/)
 - [Game Editing](game_editing/)
+- [Hunyuan-GameCraft 1.0](hunyuan_gamecraft/)
 - [SANA-Video 2B 480p](sana_video_2b_480p/)
 - [SANA-Video 2B 480p Native](sana_video_2b_480p_native/)
 - [SANA-WM Bidirectional](sana_wm/)

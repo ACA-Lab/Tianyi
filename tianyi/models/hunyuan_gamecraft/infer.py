@@ -24,7 +24,10 @@ ACTIONS = {
 NEGATIVE_PROMPT = "overexposed, low quality, deformation, distortion, blurring, text, subtitles, static, black border."
 
 
-def generate(requests, seed):
+DISTRIBUTED = ("-m", "torch.distributed.run", "--standalone", "--nproc-per-node=1")
+
+
+def generate(requests, seed, *, launcher=DISTRIBUTED):
     from huggingface_hub import snapshot_download
 
     checkpoint = Path(
@@ -58,10 +61,7 @@ def generate(requests, seed):
         subprocess.run(
             [
                 sys.executable,
-                "-m",
-                "torch.distributed.run",
-                "--standalone",
-                "--nproc-per-node=1",
+                *launcher,
                 SOURCE / "hymm_sp/sample_batch.py",
                 "--image-path",
                 rows[0]["image"],
@@ -101,7 +101,7 @@ def generate(requests, seed):
         )
 
 
-def main():
+def main(*, launcher=DISTRIBUTED):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=Path)
     parser.add_argument("--image")
@@ -123,7 +123,7 @@ def main():
         parser.error(
             "Provide --requests or a complete --image, --prompt, --action and --output request."
         )
-    generate(requests, args.seed)
+    generate(requests, args.seed, launcher=launcher)
 
 
 if __name__ == "__main__":

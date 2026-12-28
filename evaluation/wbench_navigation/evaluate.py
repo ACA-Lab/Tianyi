@@ -35,12 +35,26 @@ def prepare_weights(directory):
     link.symlink_to(snapshot / "megasam", target_is_directory=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+def track_video(video, pose, weights):
+    subprocess.run(
+        [
+            sys.executable,
+            WBENCH / "tools/run_megasam.py",
+            "--video",
+            video,
+            "--output",
+            pose,
+            "--gpus",
+            "0",
+            "--target_fps",
+            "15",
+        ],
+        env={**os.environ, "WBENCH_WEIGHTS_DIR": str(weights)},
+        check=True,
+    )
 
-    output = args.output.resolve()
+
+def evaluate(output, *, track=track_video):
     fixture = json.loads(FIXTURES.read_text())
     poses = output / "poses"
     weights = output / "weights"
@@ -53,22 +67,7 @@ def main():
         video = output / "videos" / f"{name}_combined.mp4"
         pose = poses / f"{name}_combined.npz"
         pose.unlink(missing_ok=True)
-        subprocess.run(
-            [
-                sys.executable,
-                WBENCH / "tools/run_megasam.py",
-                "--video",
-                video,
-                "--output",
-                pose,
-                "--gpus",
-                "0",
-                "--target_fps",
-                "15",
-            ],
-            env={**os.environ, "WBENCH_WEIGHTS_DIR": str(weights)},
-            check=True,
-        )
+        track(video, pose, weights)
         case = json.loads((output / "cases" / f"{name}.json").read_text())
         accuracy = evaluate_navigation(str(pose), case)["accuracy"]
         if accuracy is None or not math.isfinite(accuracy):
@@ -86,6 +85,14 @@ def main():
     }
     (output / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"accuracy": summary["accuracy"], "cases": len(rows)}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    evaluate(args.output.resolve())
 
 
 if __name__ == "__main__":

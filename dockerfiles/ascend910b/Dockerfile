@@ -27,6 +27,10 @@ RUN . /tmp/model-sources.env \
     && echo 'PYBIND11_MODULE(_spmc, m) { m.def("mc", &sparse_marching_cubes_cpu); }' >> spmc.cpp \
     && g++ -O3 -std=c++17 -shared -fPIC $(python -m pybind11 --includes) -Iinclude/cpu spmc.cpp -o /tmp/_spmc.so
 
+FROM philox AS wbench_corr
+COPY ascend910b/wbench-correlation.cpp /tmp/
+RUN g++ -O3 -march=native -std=c++17 -fPIC -shared -fopenmp /tmp/wbench-correlation.cpp -o /tmp/correlation.so
+
 FROM philox AS ursa_noise
 COPY ascend910b/ursa-exponential.cpp /tmp/
 RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp -mavx512f -mavx512dq \
@@ -3032,3 +3036,39 @@ RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
         /opt/tianyi/diffree/torchmetrics* /opt/tianyi/stable-fast-3d/open_clip* /opt/comfy/kornia* \
         /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/hummingbird.tgz
+
+ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
+COPY gamecraft-requests.patch ascend910b/gamecraft.patch /tmp/
+RUN root=/opt/tianyi/gamecraft && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan-GameCraft-1.0/tar.gz/$GAMECRAFT_REVISION" -o /tmp/gamecraft.tgz \
+    && echo '84c12eff9604333536766051cff73af181425f60a75c52a872ba0240e15ef833  /tmp/gamecraft.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/gamecraft.tgz -C "$root" --strip-components=1 --wildcards '*/hymm_sp' '*/LICENSE' '*/Notice.txt' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/gamecraft-requests.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/gamecraft.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" loguru==0.7.3 \
+    && ln -s /opt/wan/imageio* /opt/wan/cv2 /opt/wan/timm /opt/tianyi/mapanything/deps/jaxtyping /opt/tianyi/mapanything/deps/wadler_lindig \
+        /opt/vbench/matplotlib /opt/vbench/mpl_toolkits /opt/vbench/contourpy /opt/vbench/cycler /opt/vbench/fontTools \
+        /opt/vbench/kiwisolver /opt/vbench/pyparsing /opt/vbench/dateutil /opt/vbench/six.py "$root/deps/" \
+    && rm /tmp/gamecraft.tgz /tmp/gamecraft*.patch
+
+ARG WBENCH_NAVIGATION_REVISION=22d92e689761ba8fbf41d43c60dac6fac4e6e25c
+ARG MEGASAM_REVISION=a27b4e633c5cc0828a62ed943ef9f6505705fd3f
+ARG MEGASAM_BASE_REVISION=ee9ac6af512c09ed48264c6933eeeb66d31a0dc9
+COPY --from=wbench_corr /tmp/correlation.so /opt/tianyi/wbench/
+COPY gamecraft-wbench.patch gamecraft-megasam.patch ascend910b/wbench.patch /tmp/
+RUN root=/opt/tianyi/wbench && mega="$root/third_party/mega-sam" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/meituan-longcat/WBench/tar.gz/$WBENCH_NAVIGATION_REVISION" -o /tmp/wbench.tgz \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mega-sam/mega-sam/tar.gz/$MEGASAM_REVISION" -o /tmp/mega.tgz \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mega-sam/base/tar.gz/$MEGASAM_BASE_REVISION" -o /tmp/mega-base.tgz \
+    && echo '78a897d3d3497847525a870038ee967aa5172baac84ab84d569529daa491f128  /tmp/wbench.tgz' | sha256sum -c - \
+    && echo 'c3eb4925b96d707227cceefa6ce9a3e547a183bba71453dda535e36d10e61226  /tmp/mega.tgz' | sha256sum -c - \
+    && echo 'e57ab7fd25aa2837165cb0d612955d3f75a0cb9e3e1c530eb0120f6f0031319f  /tmp/mega-base.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/wbench.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/tools/run_megasam.py' '*/LICENSE' \
+    && mkdir -p "$mega/base" \
+    && tar -xzf /tmp/mega.tgz -C "$mega" --strip-components=1 --wildcards '*/Depth-Anything' '*/UniDepth/unidepth' \
+        '*/UniDepth/scripts/demo_mega-sam.py' '*/camera_tracking_scripts' '*/LICENSE' \
+    && tar -xzf /tmp/mega-base.tgz -C "$mega/base" --strip-components=1 --wildcards '*/droid_slam' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/gamecraft-wbench.patch \
+    && patch -l --fuzz=0 -p1 -d "$mega" < /tmp/gamecraft-megasam.patch \
+    && patch -l --fuzz=0 -p1 -d "$mega" < /tmp/wbench.patch \
+    && rm /tmp/wbench.tgz /tmp/mega*.tgz /tmp/gamecraft-*.patch /tmp/wbench.patch

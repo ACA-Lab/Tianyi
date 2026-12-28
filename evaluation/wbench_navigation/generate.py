@@ -12,18 +12,14 @@ from tianyi.models.hunyuan_gamecraft.infer import generate
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-
+def generate_cases(output, *, generate=generate):
     fixture = json.loads(FIXTURES.read_text())
     hub = {
         "repo_id": fixture["repo_id"],
         "revision": fixture["revision"],
         "repo_type": "dataset",
     }
-    cases_dir = args.output / "cases"
+    cases_dir = output / "cases"
     cases_dir.mkdir(parents=True, exist_ok=True)
     requests = []
     for position, entry in enumerate(fixture["cases"]):
@@ -44,7 +40,7 @@ def main():
             {
                 "action": case["interactions"][0]["action"],
                 "image": str(image),
-                "output": str(args.output / "videos" / f"{name}_combined.mp4"),
+                "output": str(output / "videos" / f"{name}_combined.mp4"),
                 "prompt": " ".join(
                     case[field]
                     for field in (
@@ -60,6 +56,14 @@ def main():
     # The reference run initialized the sampler separately for the first clip.
     generate(requests[:1], 42)
     generate(requests[1:], 42)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    generate_cases(args.output)
 
 
 if __name__ == "__main__":
