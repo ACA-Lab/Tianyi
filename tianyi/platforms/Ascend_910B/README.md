@@ -113,6 +113,7 @@
 - [lllyasviel/control_v11p_sd15_openpose](controlnet_sd15_openpose_coco25/)
 - [lllyasviel/sd-controlnet-openpose](sd_controlnet_openpose_coco25/)
 - [lllyasviel/control_v11p_sd15s2_lineart_anime](controlnet_sd15_lineart_anime_toonout25/)
+- [Anime Painter](xinsir_anime_painter/)
 
 ## Butterfly generation
 
@@ -137,6 +138,22 @@
 - [Kandinsky 2.2 Prior](kandinsky_2_2_prior/)
 - [Kandinsky 3](kandinsky_3/)
 
+## Z-Image
+
+- [Juggernaut Z-Image V1](juggernaut_z_image/)
+- [Pixel Art Style](pixel_art_z_image_turbo/)
+- [Qinglong Detailed Eyes](qinglong_detailed_eyes/)
+- [Shakker AWPortrait-Z](shakker_awportrait_z/)
+- [Technically Color Z-Image-Turbo](z_image_turbo_technically_color/)
+- [TwinFlow Z-Image-Turbo](twinflow_z_image_turbo/)
+- [Z-Anime](z_anime/)
+- [Z-Image De-Turbo](z_image_de_turbo/)
+- [Z-Image Fun Distill 4-Step 2603](z_image_fun_distill_4step/)
+- [Z-Image Turbo FP8 AIO](z_image_turbo_aio/)
+- [Z-Image-Turbo DeJPEG Detailed](z_image_turbo_dejpeg/)
+- [Z-Image-Turbo SDNQ uint4](z_image_turbo_sdnq_uint4/)
+- [Z-Image-Turbo training adapter v2](z_image_turbo_training_adapter/)
+
 ## Text to image
 
 - [Meissonic](meissonic/)
@@ -148,6 +165,7 @@
 - [PRXPixel T2I](prxpixel_t2i/)
 - [HiDream O1 Image FP8](hidream_o1_fp8/)
 - [ERNIE-Image Turbo Q4_K_M](ernie_image_turbo_q4_k_m/)
+- [Illustrij v17](illustrij_v17/)
 
 ## Stable Diffusion 1.x and 2.x
 
@@ -374,6 +392,25 @@
 - [Basil Mix](basil_mix/)
 - [Comic Diffusion](comic_diffusion/)
 - [NAI Anime v1 Full](nai_anime_v1_full/)
+- [AbyssOrangeMix2](abyss_orange_mix_2/)
+- [Anime Kawai Diffusion](anime_kawai_diffusion/)
+- [Anime Pencil Diffusion](anime_pencil_diffusion/)
+- [BG Visual Novel v0.3](bg_visualnovel_v03/)
+- [ChilloutMix (windwhinny)](chilloutmix_windwhinny/)
+- [Cornflower v7](cornflower_v7/)
+- [EasyFluff V11.1](easyfluff_v11_1/)
+- [Emoji Diffusion](emoji_diffusion/)
+- [Fantasy Card Diffusion](fantasy_card_diffusion/)
+- [FantasyMix](fantasy_mix/)
+- [OpenNiji-V2](open_niji_v2/)
+- [Portrait+](portrait_plus/)
+- [Ranma Diffusion](ranma_diffusion/)
+- [Realistic Skin Style](realistic_skin_style/)
+- [Realistic Vision V6.0 B1](realistic_vision_v6_0_b1_novae/)
+- [SD WikiArt v2](sd_wikiart_v2/)
+- [ShiratakiMix](shirataki_mix/)
+- [Timeless Diffusion](timeless_diffusion/)
+- [WavyFusion](wavyfusion/)
 
 ## SDXS
 
@@ -441,6 +478,7 @@
 - [FLUX.1 Lite 8B Alpha](flux_lite_8b_alpha/)
 - [Boreal FLUX Dev v0.4](boreal_flux_dev/)
 - [LibreFLUX](libreflux/)
+- [Flex.1-alpha](flex_1_alpha/)
 
 ## FLUX.2
 
@@ -502,6 +540,7 @@
 - [FALAI FLUX.2-dev Turbo Q8_0](falai_flux2_dev_turbo_q8_0/)
 - [FLUX.2-dev IQ4_NL](gguf_org_flux2_dev_iq4_nl/)
 - [Pixel Art LoRA for FLUX.2 Klein 4B](klein_pixel_art/)
+- [Bonsai Image Ternary 4B](bonsai_image_ternary_4b_gemlite/)
 
 ## Stable Diffusion XL
 
@@ -575,6 +614,12 @@
 - [Nunchaku SDXL INT4](nunchaku_sdxl/)
 - [Taiyi Stable Diffusion XL 3.5B](taiyi_sd_xl_3_5b/)
 - [LCM-LoRA for SSD-1B](lcm_lora_ssd_1b/)
+- [Clandestine XL 1.0](clandestine_xl_1_0/)
+- [EveryJourney SDXL 0.9](everyjourney_sdxl_0_9/)
+- [PCM SDXL Normal CFG 4-Step](pcm_sdxl_normalcfg_4step/)
+- [SeaArt Furry XL](seaart_furry_xl/)
+- [Segmind Vega](segmind_vega/)
+- [SPO SDXL 4k-p 10ep](spo_sdxl_4k_10ep/)
 
 ## Medical imaging
 
@@ -764,6 +809,7 @@
 - [Kolors FaceID Plus](kolors_faceid_plus/)
 - [StoryMaker](storymaker/)
 - [InstantID](instantid/)
+- [Stable Diffusion 1.5 Inpainting](sd15_inpainting/)
 
 ## InstructPix2Pix
 
@@ -969,6 +1015,30 @@
 - [MotionCrafter](motioncrafter/)
 - [ROSE](rose/)
 
+## AnimateDiff
+
+- [AnimateDiff Motion Adapter v1.4](animatediff_motion_v14/)
+- [AnimateDiff Motion Adapter v1.5](animatediff_motion_v15/)
+- [AnimateDiff Motion Adapter v1.5-2](animatediff_motion_v15_2/)
+- [AnimateDiff Motion Adapter v1.5-3](animatediff_motion_v15_3/)
+- [AnimateDiff Motion LoRA Pan Left](animatediff_lora_pan_left/)
+- [AnimateDiff Motion LoRA Pan Right](animatediff_lora_pan_right/)
+- [AnimateDiff Motion LoRA Tilt Down](animatediff_lora_tilt_down/)
+- [AnimateDiff Motion LoRA v1.5.3](animatediff_lora_v1_5_3/)
+- [AnimateDiff Motion LoRA Zoom In](animatediff_lora_zoom_in/)
+- [AnimateDiff Motion LoRA Zoom Out](animatediff_lora_zoom_out/)
+- [AnimateDiff-Lightning 8-Step](animatediff_lightning_8step/)
+- [AnimateLCM](animate_lcm/)
+
+## CogVideoX
+
+- [CogVideoX Disney 4000](cogvideox_disney_4000/)
+- [CogVideoX-2B](zai_cogvideox_2b/)
+- [CogVideoX-Fun 2B InP](cogvideox_fun_2b_inp/)
+- [CogVideoX-Fun V1.1 Reward LoRAs](cogvideox_fun_v11_reward_loras/)
+- [CogVideoX-Fun V1.5 5B InP](cogvideox_fun_v15_5b_inp/)
+- [CogVideoX-Fun V1.5 HPS2.1](cogvideox_fun_v15_hps21/)
+
 ## Video generation
 
 - [Hotshot-XL](hotshot_xl/)
@@ -980,6 +1050,12 @@
 - [Mochi 1 Transformer 42](mochi_1_transformer_42/)
 - [Motif-Video 2B](motif_video_2b/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
+- [AnimeGen T2V](animegen_t2v/)
+- [Bernini-R 1.3B](bernini_r_1_3b_diffusers/)
+- [Bernini-R MLX INT4](bernini_r_mlx_int4/)
+- [FastMochi NF4](fastmochi_nf4/)
+- [MagicTime](magictime/)
+- [TemporalDiff](temporal_diff/)
 
 ## LTX
 
@@ -1139,6 +1215,22 @@
 - [Wan2.1 LongCat step 1000](wan21_longcat_step1000/)
 - [Wan2.1 LongCat step 500](wan21_longcat_step500/)
 - [Wan2.1 LongCat step 1500](wan21_longcat_step1500/)
+- [CausVid](causvid/)
+- [Cosmos 7B Video2World FP8](cosmos_7b_video2world_fp8/)
+- [LongVie2](longvie2/)
+- [Model Hub SVD XT](model_hub_svd_xt/)
+- [OnlyFlow](onlyflow/)
+- [Remade Kissing](remade_kissing/)
+- [Remade Laughing](remade_laughing/)
+- [Remade Matrix Shot](remade_matrix_shot/)
+- [Remade Muscle](remade_muscle/)
+- [Remade Painting](remade_painting/)
+- [Stable Video Diffusion Img2Vid](stable_video_diffusion_img2vid/)
+- [Stable Video Diffusion XT](stable_video_diffusion_xt/)
+- [VDO Stable Video Diffusion XT 1.1](vdo_svd_xt_1_1/)
+- [VOID](void_video_edit/)
+- [Wan14B T2V FusioniX FP16](wan14b_t2v_fusionix_fp16/)
+- [Wan2.2 UnifiedReward-Flex](wan22_unifiedreward_flex/)
 
 ## Body keypoints
 
@@ -1246,6 +1338,10 @@
 - [Align3R Depth Pro](align3r_depthpro/)
 - [MV-DUSt3R](mv_dust3r/)
 - [STream3R](stream3r/)
+- [Hunyuan3D-2 Shape](hunyuan3d_2_shape/)
+- [Hunyuan3D-2.1 Shape](hunyuan3d_21_shape/)
+- [Hunyuan3D-2mini Turbo](hunyuan3d_2mini_turbo/)
+- [Hunyuan3D-2mv](hunyuan3d_2mv/)
 
 ## PixelDiT
 
@@ -1361,6 +1457,7 @@
 - [VAREdit](varedit/)
 - [ChronoEdit 14B](chronoedit_14b/)
 - [ChronoEdit 14B Upscaler](chronoedit_14b_upscaler/)
+- [IDM-VTON](idm_vton/)
 
 ## Image watermarking
 
