@@ -13,8 +13,8 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import sfu_noise
 
 
-def load_on_ascend(config):
-    pipe = load_pipeline(config, pipeline_class=CogVideoXPipeline)
+def load_on_ascend(config, *, pipeline_class=CogVideoXPipeline):
+    pipe = load_pipeline(config, pipeline_class=pipeline_class)
     rotary = pipe._prepare_rotary_positional_embeddings
 
     def position(height, width, num_frames, device):

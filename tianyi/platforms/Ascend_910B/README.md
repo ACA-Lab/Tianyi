@@ -1058,6 +1058,7 @@
 - [CogVideoX-Fun V1.5 HPS2.1](cogvideox_fun_v15_hps21/)
 - [CogVideoX 2B Canny ControlNet](cogvideox_canny_controlnet/)
 - [CogVideoX-5B](zai_cogvideox_5b/)
+- [CogVideoX-5B I2V](zai_cogvideox_5b_i2v/)
 - [Video-As-Prompt CogVideoX-5B](video_as_prompt_cogvideox_5b/)
 
 ## Video generation
