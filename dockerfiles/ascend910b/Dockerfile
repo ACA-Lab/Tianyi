@@ -3504,3 +3504,18 @@ RUN . /tmp/video-sources.env && root=/opt/tianyi/allegro && mkdir -p "$root" \
     && tar -xzf /tmp/allegro.tgz --strip-components=1 -C "$root" --wildcards \
         '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
     && rm /tmp/allegro.tgz /tmp/video-sources.env
+
+COPY model-sources.env seedvr2-a100.patch seedvr2_attention.py ascend910b/seedvr2.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/seedvr2 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/SeedVR/tar.gz/$SEEDVR2_REVISION" -o /tmp/seedvr2.tgz \
+    && echo 'aeaed7c661f4c3804c71542bbf7ce6c45c103e5f62caf917c2d2ab6e8a29dc98  /tmp/seedvr2.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/seedvr2.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/common/*' '*/configs_7b/*' '*/data/*' '*/models/*' '*/projects/*' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/seedvr2-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/seedvr2.patch \
+    && mv /tmp/seedvr2_attention.py "$root/" \
+    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_7b/main.yaml" \
+    && rm /tmp/seedvr2.tgz /tmp/seedvr2-a100.patch /tmp/seedvr2.patch /tmp/model-sources.env \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" rotary-embedding-torch==0.5.3 beartype==0.18.5
