@@ -200,7 +200,10 @@ def generate(
         from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
         clip = load_text_encoder(graph["2"])
-        model = load_transformer(graph["1"]["inputs"])
+        if graph["1"]["class_type"] == "UNETLoader":
+            model = nodes.UNETLoader().load_unet(**graph["1"]["inputs"])
+        else:
+            model = load_transformer(graph["1"]["inputs"])
         if graph["3"]["class_type"] == "WanPrefixedVAELoader":
             from tianyi.models.calcuis_wan21_t2v_q4_k_m.custom_nodes.wan_vae import (
                 WanPrefixedVAELoader,
