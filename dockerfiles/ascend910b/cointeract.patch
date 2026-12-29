@@ -1,0 +1,53 @@
+--- a/batch_infer.py
++++ b/batch_infer.py
+@@ -163 +163 @@
+-def load_moe_weights(model, state_dict, device="cuda", dtype=torch.bfloat16):
++def load_moe_weights(model, state_dict, device="npu:0", dtype=torch.bfloat16):
+@@ -187 +187 @@
+-        device="cuda",
++        device="npu:0",
+@@ -323 +323 @@
+-            continue
++            raise
+@@ -328,0 +329,3 @@
++    from tianyi.platforms.Ascend_910B.device import use_fp32
++
++    use_fp32()
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -104,0 +105,2 @@
++    target = position
++    position = position.cpu()
+@@ -108 +110 @@
+-    return x.to(position.dtype)
++    return x.to(target)
+@@ -130 +132 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -133 +135 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x)
+--- a/diffsynth/models/wan_video_dit_s2v.py
++++ b/diffsynth/models/wan_video_dit_s2v.py
+@@ -104 +104 @@
+-    output = torch.view_as_complex(x.detach().reshape(b, s, n, -1, 2).to(torch.float64))
++    output = torch.view_as_complex(x.detach().cpu().reshape(b, s, n, -1, 2).to(torch.float64))
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -7 +6,0 @@
+-from modelscope import snapshot_download
+@@ -34 +33 @@
+-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16, tokenizer_path=None):
++    def __init__(self, device="npu:0", torch_dtype=torch.bfloat16, tokenizer_path=None):
+@@ -100 +99 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -1800 +1799 @@
+-    def get_i2v_mask(self, lat_t, lat_h, lat_w, mask_len=1, mask_pixel_values=None, device="cuda"):
++    def get_i2v_mask(self, lat_t, lat_h, lat_w, mask_len=1, mask_pixel_values=None, device="npu:0"):
+--- a/diffsynth/vram_management/layers.py
++++ b/diffsynth/vram_management/layers.py
+@@ -16,2 +16 @@
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
+-        used_memory = (gpu_mem_state[1] - gpu_mem_state[0]) / (1024 ** 3)
++        used_memory = torch.npu.memory_allocated(self.computation_device) / (1024 ** 3)

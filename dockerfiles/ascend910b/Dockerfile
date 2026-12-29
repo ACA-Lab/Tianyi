@@ -2928,6 +2928,18 @@ RUN --mount=type=bind,source=stable-animator-model-paths.patch,target=/tmp/model
 
 RUN ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/wan/timm /opt/adapters/stable-animator/
 
+ARG COINTERACT_REVISION=8858e65e93d68f59c1bbb384720e4ff250b1b978
+RUN --mount=type=bind,source=cointeract-cpu-offload.patch,target=/tmp/cointeract-cpu-offload.patch \
+    --mount=type=bind,source=ascend910b/cointeract.patch,target=/tmp/cointeract.patch \
+    root=/opt/adapters/cointeract/source && mkdir -p "$root" \
+    && source="CoInteract-$COINTERACT_REVISION" \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "https://codeload.github.com/luoxyhappy/CoInteract/tar.gz/$COINTERACT_REVISION" -o /tmp/cointeract.tgz \
+    && echo "33fedd610eb9e937276ef39d6c5587d9b17be46759893d4211d4f02c5db4960f  /tmp/cointeract.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/cointeract.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" "$source/batch_infer.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cointeract-cpu-offload.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cointeract.patch \
+    && rm /tmp/cointeract.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
