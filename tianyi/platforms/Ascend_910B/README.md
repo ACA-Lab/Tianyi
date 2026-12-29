@@ -906,6 +906,7 @@
 - [Qwen Edit 2509 Light Migration](qwen_light_migration/)
 - [Qwen Edit 2511 Lighting Remap](qwen_lighting_remap/)
 - [FoxBaze Qwen Edit virtual try-on](qwen_tryon_alpha/)
+- [Calcuis Mochi FP8](calcuis_mochi_fp8/)
 - [Calcuis Qwen-Image-Edit GGUF](calcuis_qwen_image_edit_gguf/)
 - [QuantStack Qwen-Image-Edit Q6_K](quantstack_qwen_image_edit_gguf/)
 - [QuantStack Qwen-Image-Edit-2509 Q6_K](quantstack_qwen_image_edit_2509_gguf/)
