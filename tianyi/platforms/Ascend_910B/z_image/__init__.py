@@ -17,7 +17,7 @@ def generate(pipe, prompt, *, seed, generator_device, **sampling):
 
 def main(name, loader):
     use_fp32()
-    config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    config = Path(__file__).resolve().parents[3] / "models" / name / "config.json"
 
     def load_pipeline(settings):
         return loader(settings, offload=False).to("npu:0")
