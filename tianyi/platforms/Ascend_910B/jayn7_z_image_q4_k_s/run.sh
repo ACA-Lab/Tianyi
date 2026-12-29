@@ -2,5 +2,5 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
-export TIANYI_ASCEND_PYTHONPATH=/opt/ComfyUI:/opt/comfy:/opt/sd15
+export TIANYI_ASCEND_PYTHONPATH=/opt/ComfyUI:/opt/comfy-qwen:/opt/comfy:/opt/sd1:/opt/wan:/opt/flux
 exec bash "$root/scripts/run_ascend910b.sh" -m tianyi.platforms.Ascend_910B.jayn7_z_image_q4_k_s.infer "$@"
