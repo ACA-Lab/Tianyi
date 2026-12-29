@@ -14,7 +14,7 @@ from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import initial_noise
 
 
-def cpu_pndm(pipe):
+def cpu_multistep(pipe):
     """Keep the multistep history and FP16 updates on the CPU."""
     advance = pipe.scheduler.step
 

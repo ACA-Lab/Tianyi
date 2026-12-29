@@ -37,12 +37,18 @@ def quick_gelu(x):
     return x * torch.sigmoid(product.float()).to(x.dtype)
 
 
-def use_clip_activations(pipe):
-    from transformers.activations import GELUActivation, QuickGELUActivation
+def use_quick_gelu(text_encoder):
+    from transformers.activations import QuickGELUActivation
 
-    for layer in pipe.text_encoder.modules():
+    for layer in text_encoder.modules():
         if isinstance(layer, QuickGELUActivation):
             layer.forward = quick_gelu
+
+
+def use_clip_activations(pipe):
+    from transformers.activations import GELUActivation
+
+    use_quick_gelu(pipe.text_encoder)
     for layer in pipe.text_encoder_2.modules():
         if isinstance(layer, GELUActivation):
             layer.forward = gelu
