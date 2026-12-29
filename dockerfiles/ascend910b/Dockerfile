@@ -2764,6 +2764,19 @@ RUN root=/opt/adapters/idm-vton \
         -e '/^        available_versions = get_diffusers_versions()/,/^    else:$/c\        raise ValueError("IDM-VTON requires its local pipeline")\n    else:' \
         "$root/diffusers/utils/dynamic_modules_utils.py"
 
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    . /tmp/model-sources.env \
+    && root=/opt/adapters/twinflow && mkdir -p "$root" \
+    && source="TwinFlow-$TWINFLOW_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION" -o /tmp/twinflow.tgz \
+    && echo 'fe2e83a1f0230d3f70e80b62793f4bd78f36cd3e02cf03d9f8c72734ce628611  /tmp/twinflow.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/twinflow.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/src/services/tools.py" \
+        "$source/diffusers_patch/z_image/modeling_z_image.py" \
+        "$source/diffusers_patch/z_image/transformer_z_image.py" \
+    && sed -i 's/\.cuda()/.to(self.device)/g' "$root/diffusers_patch/z_image/modeling_z_image.py" \
+    && rm /tmp/twinflow.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
