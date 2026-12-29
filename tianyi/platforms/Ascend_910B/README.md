@@ -287,6 +287,7 @@
 - [Dreamlike Anime 1.0](dreamlike_anime_1_0/)
 - [Dreamlike Diffusion 1.0](dreamlike_diffusion_1_0/)
 - [Dreamlike Photoreal 2.0](dreamlike_photoreal_2_0/)
+- [epiCPhotoGasm](epic_photogasm/)
 - [epiCRealism](epic_realism/)
 - [MosaicArt](mosaic_art/)
 - [A Certain Model](a_certain_model/)
