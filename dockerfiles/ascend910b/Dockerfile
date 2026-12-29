@@ -2777,6 +2777,18 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && sed -i 's/\.cuda()/.to(self.device)/g' "$root/diffusers_patch/z_image/modeling_z_image.py" \
     && rm /tmp/twinflow.tgz
 
+ARG ONLYFLOW_REVISION=d7f323e37b68be078eb744ee9dd427d3c10e9af4
+RUN --mount=type=bind,source=onlyflow-freenoise.patch,target=/tmp/onlyflow-freenoise.patch \
+    root=/opt/adapters/onlyflow && mkdir -p "$root" \
+    && source="OnlyFlow-$ONLYFLOW_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/obvious-research/OnlyFlow/tar.gz/$ONLYFLOW_REVISION" -o /tmp/onlyflow.tgz \
+    && echo '91a0e83a7870df7b7b2593d8e5f4d02af2a9d7daebb5d3b46ef0b3080579fae1  /tmp/onlyflow.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/onlyflow.tgz --strip-components=1 -C "$root" \
+        "$source/onlyflow" "$source/tools/optical_flow.py" "$source/LICENSE.txt" \
+    && cp -a /opt/sd1/diffusers "$root/diffusers" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
+    && rm /tmp/onlyflow.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

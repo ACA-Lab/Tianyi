@@ -2,7 +2,6 @@
 
 import torch
 from tools.optical_flow import get_optical_flow
-from torchvision.io import read_video
 from torchvision.models.optical_flow import Raft_Large_Weights, raft_large
 from torchvision.transforms import CenterCrop, ConvertImageDtype, Resize
 from torchvision.transforms.functional import to_pil_image
@@ -12,6 +11,8 @@ FRAMES = 40
 
 
 def read_source(path):
+    from torchvision.io import read_video
+
     video = read_video(str(path), pts_unit="sec", output_format="TCHW")[0]
     if len(video) < FRAMES + 1:
         raise ValueError(f"{path} needs at least {FRAMES + 1} frames")
@@ -30,7 +31,8 @@ def load_raft():
 
 @torch.inference_mode()
 def extract_flow(raft, frames):
-    pixels = ConvertImageDtype(torch.float32)(frames).unsqueeze(0).cuda()
+    device = next(raft.parameters()).device
+    pixels = ConvertImageDtype(torch.float32)(frames).unsqueeze(0).to(device)
     return get_optical_flow(
         raft,
         pixel_values=pixels * 2 - 1,
