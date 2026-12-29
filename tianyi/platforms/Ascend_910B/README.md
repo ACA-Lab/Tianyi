@@ -1258,6 +1258,7 @@
 - [Wan2.2 UnifiedReward-Flex](wan22_unifiedreward_flex/)
 - [CoInteract](cointeract/)
 - [FastWan2.2 TI2V-5B FullAttn](fastwan22_ti2v_5b_fullattn/)
+- [NVIDIA Wan2.2 T2V A14B NVFP4](nvidia_wan22_t2v_a14b_nvfp4/)
 - [Pusa Wan2.2 V1](pusa_wan22_v1/)
 - [Remade Rotate](remade_rotate/)
 - [SAMA-14B](sama_14b/)
