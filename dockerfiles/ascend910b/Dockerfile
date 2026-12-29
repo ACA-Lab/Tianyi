@@ -2992,6 +2992,30 @@ RUN root=/opt/adapters/unipic && mkdir -p "$root/unipicv2" \
     && curl -fsSL --http1.1 --retry 3 --retry-all-errors "$raw/UniPic-2/NOTICE" -o "$root/unipicv2/NOTICE" \
     && ln -s /opt/tianyi/nextstep/transformers /opt/tianyi/nextstep/transformers-4.55.0.dist-info "$root/"
 
+ARG DIFFUSION_AS_SHADER_REVISION=81890a7594976b5cba6da525dfacc014243486a6
+ARG MOGE_V1_REVISION=a8c37341bc0325ca99b9d57981cc3bb2bd3e255b
+ARG MOGE_UTILS3D_REVISION=3913c65d81e05e47b9f367250cf8c0f7462a0900
+RUN --mount=type=bind,source=diffusion-as-shader-i2v.patch,target=/tmp/a100.patch \
+    --mount=type=bind,source=ascend910b/diffusion-as-shader.patch,target=/tmp/ascend.patch \
+    root=/opt/adapters/diffusion-as-shader \
+    && mkdir -p "$root/models" "$root/licenses" \
+    && raw="https://raw.githubusercontent.com/IGL-HKUST/DiffusionAsShader/$DIFFUSION_AS_SHADER_REVISION" \
+    && for name in pipelines cogvideox_tracking; do \
+        curl -fsSL --http1.1 --retry 4 --retry-all-errors "$raw/models/$name.py" -o "$root/models/$name.py" || exit 1; \
+    done \
+    && curl -fsSL --http1.1 --retry 4 --retry-all-errors "$raw/LICENSE" -o "$root/licenses/DiffusionAsShader.txt" \
+    && curl -fsSL --http1.1 --retry 4 --retry-all-errors "https://codeload.github.com/microsoft/MoGe/tar.gz/$MOGE_V1_REVISION" -o /tmp/moge.tgz \
+    && echo '406f4a26a6ec9996da92fcd0856db8f92d237de46ca20f0ff55a40d7e51649ae  /tmp/moge.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/moge.tgz -C "$root" --strip-components=1 --wildcards '*/moge' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/MoGe.txt" \
+    && curl -fsSL --http1.1 --retry 4 --retry-all-errors "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$MOGE_UTILS3D_REVISION" -o /tmp/utils3d.tgz \
+    && echo 'ac388ef63ecd424a1a870099a985bd14f3d5ab4fab9b22609060c52ceb05d900  /tmp/utils3d.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/utils3d.tgz -C "$root" --strip-components=1 --wildcards '*/utils3d' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/utils3d.txt" \
+    && rm /tmp/moge.tgz /tmp/utils3d.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/a100.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ascend.patch
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

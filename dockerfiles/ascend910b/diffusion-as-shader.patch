@@ -1,0 +1,40 @@
+--- a/models/pipelines.py
++++ b/models/pipelines.py
+@@ -31,4 +31,4 @@
+         # device
+-        self.device = f"cuda:{gpu_id}"
+-        torch.cuda.set_device(gpu_id)
++        self.device = f"npu:{gpu_id}"
++        torch.npu.set_device(gpu_id)
+         self.dtype = torch.bfloat16
+@@ -214,3 +214,3 @@
+             del tracker, self.depth_preprocessor
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+@@ -471,3 +471,3 @@
+             del self.depth_preprocessor
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+@@ -623,3 +623,3 @@
+         """
+-        self.device = f"cuda:{gpu_id}"
++        self.device = f"npu:{gpu_id}"
+         self.output_dir = output_dir
+@@ -702,3 +702,3 @@
+                 del self.depth_preprocessor
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+
+--- a/models/cogvideox_tracking.py
++++ b/models/cogvideox_tracking.py
+@@ -578,3 +578,8 @@
+         print(f"Number of tracking transformer blocks: {len(self.transformer.transformer_blocks_copy)}")
+-        self.transformer = torch.compile(self.transformer)
++
++    def _prepare_rotary_positional_embeddings(self, height, width, num_frames, device, **kwargs):
++        cos, sin = super()._prepare_rotary_positional_embeddings(
++            height, width, num_frames, torch.device("cpu"), **kwargs
++        )
++        return cos.to(device), sin.to(device)
