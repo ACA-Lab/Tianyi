@@ -116,6 +116,7 @@
 - [lllyasviel/control_v11p_sd15s2_lineart_anime](controlnet_sd15_lineart_anime_toonout25/)
 - [Anime Painter](xinsir_anime_painter/)
 - [TencentARC T2I Adapter OpenPose SDXL](t2i_adapter_openpose_sdxl/)
+- [TencentARC T2I Adapter PiDiNet SDXL](t2i_adapter_pidinet_sdxl/)
 
 ## Butterfly generation
 

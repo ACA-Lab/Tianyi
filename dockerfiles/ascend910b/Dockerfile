@@ -3120,6 +3120,15 @@ RUN root=/opt/adapters/show-1 \
     && tar -xzf /tmp/show-1.tgz --strip-components=1 -C "$root" --wildcards '*/showone' '*/LICENSE' \
     && rm /tmp/show-1.tgz
 
+RUN root=/opt/adapters/pidinet \
+    && mkdir -p "$root/tianyi_pidinet" \
+    && printf '%s\n' 'controlnet-aux==0.0.9 --hash=sha256:c0401e0f1992562889f15865ede34c0e9b7fbc432aed2d19f7de461a524cc9d8' > /tmp/pidinet.txt \
+    && python -m pip install --no-cache-dir --no-compile --no-deps --require-hashes --target /tmp/pidinet -r /tmp/pidinet.txt \
+    && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py "$root/tianyi_pidinet/" \
+    && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt "$root/" \
+    && sed -i 's/torch.load(model_path)/torch.load(model_path, map_location="cpu", weights_only=True)/' "$root/tianyi_pidinet/pidi/__init__.py" \
+    && rm -rf /tmp/pidinet /tmp/pidinet.txt
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
