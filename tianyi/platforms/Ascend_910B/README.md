@@ -491,6 +491,7 @@
 - [FLUX.1 Krea Dev](flux_1_krea_dev/)
 - [FLUX Krea BLAZE](flux_krea_blaze/)
 - [FHDR FLUX](fhdr_flux/)
+- [Shuttle 3 Diffusion](shuttle_3_diffusion/)
 - [FLUX.1 Schnell](flux_1_schnell/)
 - [FLUX.1 Lite 8B Alpha](flux_lite_8b_alpha/)
 - [Boreal FLUX Dev v0.4](boreal_flux_dev/)
