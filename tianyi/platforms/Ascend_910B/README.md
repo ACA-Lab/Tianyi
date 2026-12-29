@@ -1262,6 +1262,7 @@
 - [Pusa Wan2.2 V1](pusa_wan22_v1/)
 - [Remade Rotate](remade_rotate/)
 - [SAMA-14B](sama_14b/)
+- [Wan2.1 Native VACE 1.3B](wan21_native_vace_1_3b/)
 - [Wan2.1 VACE 1.3B](wan21_vace_1_3b/)
 - [Wan2.2 Attack Sprite Animation](wan22_sprite_animation/)
 - [Wan2.2 I2V MoE Distill](wan22_i2v_moe_distill_lightx2v/)

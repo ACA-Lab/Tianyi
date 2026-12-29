@@ -1,0 +1,116 @@
+--- a/generate.py
++++ b/generate.py
+@@ -17,5 +17,6 @@
+ import wan
+ from wan.configs import MAX_AREA_CONFIGS, SIZE_CONFIGS, SUPPORTED_SIZES, WAN_CONFIGS
+-from wan.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander
++from wan.vace import WanVace
++from tianyi.platforms.Ascend_910B.device import use_fp32
+ from wan.utils.utils import cache_image, cache_video, str2bool
+
+@@ -268,4 +269,5 @@
+     world_size = int(os.getenv("WORLD_SIZE", 1))
+     local_rank = int(os.getenv("LOCAL_RANK", 0))
++    use_fp32()
+     device = local_rank
+     _init_logging(rank)
+@@ -306,4 +308,6 @@
+
+     if args.use_prompt_extend:
++        from wan.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander
++
+         if args.prompt_extend_method == "dashscope":
+             prompt_expander = DashScopePromptExpander(
+@@ -521,5 +525,5 @@
+
+         logging.info("Creating VACE pipeline.")
+-        wan_vace = wan.WanVace(
++        wan_vace = WanVace(
+             config=cfg,
+             checkpoint_dir=args.ckpt_dir,
+@@ -536,5 +540,5 @@
+                 None if args.src_ref_images is None else
+                 args.src_ref_images.split(',')
+-            ], args.frame_num, SIZE_CONFIGS[args.size], device)
++            ], args.frame_num, SIZE_CONFIGS[args.size], wan_vace.device)
+
+         logging.info(f"Generating video...")
+--- a/wan/vace.py
++++ b/wan/vace.py
+@@ -13,5 +13,5 @@
+
+ import torch
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ import torch.distributed as dist
+ import torch.multiprocessing as mp
+@@ -20,4 +20,6 @@
+ from PIL import Image
+ from tqdm import tqdm
++
++from tianyi.platforms.Ascend_910B.noise import draw_noise
+
+ from .modules.vace_model import VaceWanModel
+@@ -69,5 +71,5 @@
+                 Whether to place T5 model on CPU. Only works without t5_fsdp.
+         """
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device(f"npu:{device_id}")
+         self.config = config
+         self.rank = rank
+@@ -354,5 +356,5 @@
+             n_prompt = self.sample_neg_prompt
+         seed = seed if seed >= 0 else random.randint(0, sys.maxsize)
+-        seed_g = torch.Generator(device=self.device)
++        seed_g = torch.Generator(device="cpu")
+         seed_g.manual_seed(seed)
+
+@@ -378,9 +380,6 @@
+         target_shape[0] = int(target_shape[0] / 2)
+         noise = [
+-            torch.randn(
+-                target_shape[0],
+-                target_shape[1],
+-                target_shape[2],
+-                target_shape[3],
++            draw_noise(
++                target_shape,
+                 dtype=torch.float32,
+                 device=self.device,
+@@ -461,5 +460,5 @@
+             if offload_model:
+                 self.model.cpu()
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+             if self.rank == 0:
+                 videos = self.decode_latent(x0, input_ref_images)
+@@ -469,5 +468,5 @@
+         if offload_model:
+             gc.collect()
+-            torch.cuda.synchronize()
++            torch.npu.synchronize()
+         if dist.is_initialized():
+             dist.barrier()
+--- a/wan/modules/vace_model.py
++++ b/wan/modules/vace_model.py
+@@ -1,5 +1,5 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import torch
+-import torch.cuda.amp as amp
++from torch_npu.npu import amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import register_to_config
+@@ -189,6 +189,4 @@
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+
+         # if y is not None:
+@@ -208,5 +206,5 @@
+
+         # time embeddings
+-        with amp.autocast(dtype=torch.float32):
++        with amp.autocast(enabled=False):
+             e = self.time_embedding(
+                 sinusoidal_embedding_1d(self.freq_dim, t).float())

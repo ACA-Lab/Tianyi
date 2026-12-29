@@ -3101,6 +3101,17 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && patch --fuzz=0 -l -p1 -d "$root" < /tmp/ideogram4-fp8.patch \
     && rm /tmp/ideogram4.tgz
 
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
+    --mount=type=bind,source=ascend910b/wan21-vace.patch,target=/tmp/wan21-vace.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/adapters/wan21-vace \
+    && mkdir -p "$root" \
+    && cp -a /opt/tianyi/vace-preview/wan "$root/" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Wan-Video/Wan2.1/$WAN21_REVISION/generate.py" -o "$root/generate.py" \
+    && echo "0b12bde63bb316a91ad1462a3db073db4388ec96c818f7548f4e6487939427a4  $root/generate.py" | sha256sum -c - \
+    && sed -i '/^class WanVaceMP/,$d' "$root/wan/vace.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/wan21-vace.patch
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
