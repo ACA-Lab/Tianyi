@@ -10,7 +10,7 @@ from unittest.mock import patch
 import imageio_ffmpeg
 import torch
 
-from tianyi.models.comfy_video import encode_ffv1, prepare_workspace
+from tianyi.models.comfy_video import download_weight, encode_ffv1, prepare_workspace
 from tianyi.models.ltxv_webp import encode_webp
 from tianyi.models.video_diffusion import read_requests
 from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
@@ -89,7 +89,7 @@ def load_transformer(inputs):
 
 
 @contextmanager
-def wan_workspace(config, sampler=None, *, npu_solver=False):
+def wan_workspace(config, sampler=None, *, npu_solver=False, resolve=download_weight):
     use_fp32()
     with patch.object(sys, "argv", [sys.argv[0], *config["server_args"]]):
         import comfy.options
@@ -120,7 +120,7 @@ def wan_workspace(config, sampler=None, *, npu_solver=False):
         solver,
     ):
         work = Path(directory)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(work, config["models"], resolve=resolve)
         folder_paths.set_input_directory(str(work / "input"))
         folder_paths.set_output_directory(str(work / "output"))
         for folder in (work / "models").iterdir():
