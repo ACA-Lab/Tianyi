@@ -3529,4 +3529,11 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && tar -xzf /tmp/hunyuan3d2.tgz --strip-components=1 -C "$root" --wildcards \
         '*/hy3dgen/__init__.py' '*/hy3dgen/shapegen' '*/LICENSE' '*/NOTICE' \
     && sed -i '/^from \.postprocessors import /d' "$root/hy3dgen/shapegen/__init__.py" \
-    && rm /tmp/hunyuan3d2.tgz
+    && rm /tmp/hunyuan3d2.tgz \
+    && root=/opt/tianyi/hunyuan3d21 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tar.gz/$HUNYUAN3D_21_REVISION" -o /tmp/hunyuan3d21.tgz \
+    && echo 'c26df8019841e8715095e680ba72907a515c101a95ad0d4c6ba0553e8b5732b6  /tmp/hunyuan3d21.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hunyuan3d21.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/hy3dshape/hy3dshape' '*/hy3dshape/LICENSE' '*/LICENSE' '*/Notice.txt' \
+    && sed -i '/^from \.postprocessors import /d' "$root/hy3dshape/hy3dshape/__init__.py" \
+    && rm /tmp/hunyuan3d21.tgz

@@ -6,6 +6,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+HUNYUAN_PATHS = {
+    "hunyuan3d_2_shape": "/opt/tianyi/hunyuan3d2:/opt/sd1",
+    "hunyuan3d_21_shape": "/opt/tianyi/hunyuan3d21/hy3dshape:/opt/sd1:/opt/sd15:/opt/vbench",
+}
 
 
 def main():
@@ -14,7 +18,7 @@ def main():
         "--model",
         required=True,
         choices=(
-            "hunyuan3d_2_shape",
+            *HUNYUAN_PATHS,
             "openlrm_obj_small",
             "openlrm_mix_large",
             "openlrm_obj_large",
@@ -30,11 +34,7 @@ def main():
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_ASCEND_PYTHONPATH": (
-            "/opt/tianyi/hunyuan3d2:/opt/sd1"
-            if args.model == "hunyuan3d_2_shape"
-            else "/opt/OpenLRM"
-        ),
+        "TIANYI_ASCEND_PYTHONPATH": HUNYUAN_PATHS.get(args.model, "/opt/OpenLRM"),
     }
     subprocess.run(
         [
