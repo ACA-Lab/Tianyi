@@ -1233,6 +1233,7 @@
 - [VDO Stable Video Diffusion XT 1.1](vdo_svd_xt_1_1/)
 - [VOID](void_video_edit/)
 - [Wan14B T2V FusioniX FP16](wan14b_t2v_fusionix_fp16/)
+- [Wan2.2 Scat I2V](wan22_scat_i2v/)
 - [Wan2.2 UnifiedReward-Flex](wan22_unifiedreward_flex/)
 
 ## Body keypoints
