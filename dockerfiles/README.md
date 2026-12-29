@@ -32,4 +32,4 @@ The launcher defaults to NPU 0. If another container uses that device, set `NPU_
 
 For gated weights, request access on the Hugging Face model page and sign in on the host with the same `HF_HOME`.
 
-GenEval uses the existing [a100-cu117](Dockerfile_a100_cu117) image for prompts and CPU scoring. The evaluator pulls it on first use.
+GenEval uses [a100-cu117](Dockerfile_a100_cu117) for prompts and scoring. Models that need COCO reference images also use [a100-cu124](Dockerfile_a100_cu124). Both run on CPU and are pulled on first use.
