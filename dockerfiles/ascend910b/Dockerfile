@@ -2982,6 +2982,16 @@ RUN root=/opt/adapters/cogvideox-canny && mkdir -p "$root" \
     && sed -i "s/device='cuda'/device='npu:0'/" "$root/controlnet_pipeline.py" \
     && rm /tmp/cogvideox-canny.tgz
 
+ARG UNIPIC_REV=bcc165499b8fab6a87b97d7c9ba36276bab44564
+RUN root=/opt/adapters/unipic && mkdir -p "$root/unipicv2" \
+    && raw="https://raw.githubusercontent.com/SkyworkAI/UniPic/$UNIPIC_REV" \
+    && for module in pipeline_stable_diffusion_3_kontext transformer_sd3_kontext; do \
+        curl -fsSL --http1.1 --retry 3 --retry-all-errors "$raw/UniPic-2/unipicv2/$module.py" -o "$root/unipicv2/$module.py" || exit 1; \
+    done \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "$raw/LICENSE" -o "$root/unipicv2/LICENSE" \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "$raw/UniPic-2/NOTICE" -o "$root/unipicv2/NOTICE" \
+    && ln -s /opt/tianyi/nextstep/transformers /opt/tianyi/nextstep/transformers-4.55.0.dist-info "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

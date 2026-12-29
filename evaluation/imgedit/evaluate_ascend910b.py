@@ -170,6 +170,7 @@ for name in (
     "klein_real_characters",
     "klein_refcontrol_canny",
     "quantstack_klein_9b_kv_gguf",
+    "unipic2_kontext",
 ):
     JUDGE_PATHS[name] = "/opt/comfy-qwen:/opt/sd15"
 
