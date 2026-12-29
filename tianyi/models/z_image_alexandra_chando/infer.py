@@ -9,10 +9,10 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     source = snapshot_download(**config["base"])
     pipe = ZImagePipeline.from_pretrained(
-        source, torch_dtype=torch.bfloat16, local_files_only=True
+        source, torch_dtype=torch.bfloat16, local_files_only=True, use_safetensors=True
     )
     weight = Path(hf_hub_download(**config["adapter"]))
     pipe.load_lora_weights(
@@ -22,7 +22,10 @@ def load_pipeline(config):
         local_files_only=True,
     )
     pipe.set_adapters(["alexandra_chando"], adapter_weights=[1.0])
-    pipe.enable_model_cpu_offload()
+    if offload_device is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.enable_model_cpu_offload(gpu_id=0, device=offload_device)
     return pipe
 
 
