@@ -3088,6 +3088,19 @@ RUN . /tmp/video-sources.env \
         "$deps/pydantic_core" "$deps/pydantic_core-2.50.1.dist-info" "$root/" \
     && rm /tmp/fastwan.tgz /tmp/video-sources.env /tmp/fastwan-full.patch
 
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    --mount=type=bind,source=ideogram4-checkpoints.patch,target=/tmp/ideogram4-checkpoints.patch \
+    --mount=type=bind,source=ascend910b/ideogram4-fp8.patch,target=/tmp/ideogram4-fp8.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/adapters/ideogram4 && mkdir -p "$root" \
+    && src="ideogram4-$IDEOGRAM4_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ideogram-oss/ideogram4/tar.gz/$IDEOGRAM4_REVISION" -o /tmp/ideogram4.tgz \
+    && echo 'c2be5a5b5218e0863d5776f1dfce70c96942a3ccca676bde97d729e7e0ddaad7  /tmp/ideogram4.tgz' | sha256sum -c - \
+    && tar xzf /tmp/ideogram4.tgz -C "$root" --strip-components=1 "$src/src" "$src/LICENSE.md" "$src/model_licenses" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ideogram4-checkpoints.patch \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/ideogram4-fp8.patch \
+    && rm /tmp/ideogram4.tgz
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 

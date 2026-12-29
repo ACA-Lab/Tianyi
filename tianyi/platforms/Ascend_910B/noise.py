@@ -108,8 +108,8 @@ def _draw_blocks(seed, shape, counter, pair):
     return values.reshape(shape)
 
 
-def sfu_numpy_noise(seed, shape):
-    """Use the A100 sine and NumPy FP32 cosine for paired normal draws."""
+def sfu_numpy_noise(seed, shape, *, numpy_sine=False):
+    """Use the A100 radius with NumPy cosine and the requested sine."""
     import torch
     from _imm_normal import normal, radius
 
@@ -118,7 +118,9 @@ def sfu_numpy_noise(seed, shape):
         angle = ((y.astype(np.float32).astype(np.float64) + 0.5) * float(turn)).astype(
             np.float32
         )
-        return normal(x, y), radius(x) * np.cos(angle)
+        r = radius(x)
+        sine = r * np.sin(angle) if numpy_sine else normal(x, y)
+        return sine, r * np.cos(angle)
 
     return torch.from_numpy(_draw_blocks(seed, shape, 0, pair))
 

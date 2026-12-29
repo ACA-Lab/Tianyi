@@ -1,0 +1,95 @@
+--- a/src/ideogram4/quantized_loading.py
++++ b/src/ideogram4/quantized_loading.py
+@@ -2,6 +2,6 @@
+
+ import warnings
+-
+-import bitsandbytes as bnb
++from functools import lru_cache
++
+ import torch
+ import torch.nn as nn
+@@ -38,4 +38,6 @@
+   compress_statistics: bool = False,
+ ) -> None:
++  import bitsandbytes as bnb
++
+   for name, child in list(module.named_children()):
+     if isinstance(child, nn.Linear):
+@@ -64,4 +66,6 @@
+   dtype: torch.dtype,
+ ) -> None:
++  import bitsandbytes as bnb
++
+   consumed: set[str] = set()
+   for full_name, tensor in state_dict.items():
+@@ -162,4 +166,11 @@
+
+
++@lru_cache(maxsize=4)
++def _fp8_values(device, dtype):
++  # The 910B stores E4M3 weights as bytes. Decode all 256 values once on the host.
++  codes = torch.arange(256, device="cpu", dtype=torch.uint8)
++  return codes.view(FP8_WEIGHT_DTYPE).to(dtype).to(device)
++
++
+ class Fp8Linear(nn.Module):
+   """Linear layer holding an e4m3 float8 weight + per-row float32 scale.
+@@ -187,5 +198,5 @@
+     self.register_buffer(
+       "weight",
+-      torch.empty(out_features, in_features, dtype=FP8_WEIGHT_DTYPE),
++      torch.empty(out_features, in_features, dtype=torch.uint8),
+     )
+     self.register_buffer("weight_scale", torch.empty(out_features, dtype=torch.float32))
+@@ -196,5 +207,7 @@
+
+   def forward(self, x: torch.Tensor) -> torch.Tensor:
+-    w = self.weight.to(x.dtype) * self.weight_scale.to(x.dtype).unsqueeze(1)
++    values = _fp8_values(x.device, x.dtype)
++    w = values.index_select(0, self.weight.flatten().int()).view_as(self.weight)
++    w = w * self.weight_scale.to(x.dtype).unsqueeze(1)
+     bias = self.bias.to(x.dtype) if self.bias is not None else None
+     return F.linear(x, w, bias)
+@@ -260,5 +273,5 @@
+   for k, v in state_dict.items():
+     if v.dtype == FP8_WEIGHT_DTYPE:
+-      prepared[k] = v.to(device=device)
++      prepared[k] = v.view(torch.uint8).to(device=device)
+     elif k.endswith(FP8_SCALE_SUFFIX):
+       prepared[k] = v.to(device=device, dtype=torch.float32)
+--- a/src/ideogram4/pipeline_ideogram4.py
++++ b/src/ideogram4/pipeline_ideogram4.py
+@@ -537,5 +537,5 @@
+       (height, width), known_mean=mu, std=std
+     )
+-    step_intervals = make_step_intervals(num_steps).to(self.device)
++    step_intervals = make_step_intervals(num_steps)
+
+     if guidance_schedule is not None:
+@@ -576,15 +576,14 @@
+     )
+
+-    generator = torch.Generator(device=generator_device or self.device)
+-    if seed is not None:
+-      generator.manual_seed(seed)
+-    z = torch.randn(  # type: ignore[call-overload]
+-      batch_size,
+-      num_image_tokens,
+-      latent_dim,
+-      dtype=torch.float32,
+-      device=generator.device,
+-      generator=generator,
+-    ).to(self.device)
++    shape = (batch_size, num_image_tokens, latent_dim)
++    if generator_device is None and seed is not None:
++      from tianyi.platforms.Ascend_910B.noise import sfu_numpy_noise
++
++      z = sfu_numpy_noise(seed, shape, numpy_sine=True).to(self.device)
++    else:
++      generator = torch.Generator(device=generator_device or self.device)
++      if seed is not None:
++        generator.manual_seed(seed)
++      z = torch.randn(shape, dtype=torch.float32, device=generator.device, generator=generator).to(self.device)
+
+     text_z_padding = torch.zeros(  # type: ignore[call-overload]
