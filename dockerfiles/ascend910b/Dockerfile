@@ -2940,6 +2940,20 @@ RUN --mount=type=bind,source=cointeract-cpu-offload.patch,target=/tmp/cointeract
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cointeract.patch \
     && rm /tmp/cointeract.tgz
 
+ARG HUNYUAN3D1_REVISION=454284503670312d4e06f6251c9be2f9f6d0fae7
+RUN --mount=type=bind,source=hunyuan3d1-inference.patch,target=/tmp/hunyuan3d1-inference.patch \
+    --mount=type=bind,source=ascend910b/hunyuan3d1.patch,target=/tmp/hunyuan3d1.patch \
+    root=/opt/adapters/hunyuan3d1 && mkdir -p "$root" \
+    && source="Hunyuan3D-1-$HUNYUAN3D1_REVISION" \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "https://codeload.github.com/Tencent/Hunyuan3D-1/tar.gz/$HUNYUAN3D1_REVISION" -o /tmp/hunyuan3d1.tgz \
+    && echo "b1035f8408cccc107ca90c4a09ae9be0cb3997ee2fc01a18c5099d564fff84f4  /tmp/hunyuan3d1.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/hunyuan3d1.tgz -C "$root" --strip-components=1 \
+        "$source/infer" "$source/mvd" "$source/svrm" "$source/LICENSE.txt" "$source/Notice" \
+    && printf '\n%s\n' 'Tencent Hunyuan is licensed under the Tencent Hunyuan Non-Commercial License Agreement, Copyright © 2024 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.' >> "$root/Notice" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan3d1-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hunyuan3d1.patch \
+    && rm /tmp/hunyuan3d1.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

@@ -12,13 +12,13 @@ from PIL import Image
 UPSTREAM = Path(image_to_views.__file__).resolve().parents[1]
 
 
-def load_model():
+def load_model(device="cuda:0"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = Path(snapshot_download(**config))
     torch.set_num_threads(4)
     remove_background = Removebg()
     generate_views = Image2Views(
-        device="cuda:0",
+        device=device,
         use_lite=False,
         save_memory=False,
         std_pretrain=str(checkpoint / "mvd_std"),
@@ -26,7 +26,7 @@ def load_model():
     generate_mesh = Views2Mesh(
         str(UPSTREAM / "svrm/configs/svrm.yaml"),
         str(checkpoint / "svrm/svrm.safetensors"),
-        device="cuda:0",
+        device=device,
         use_lite=False,
         save_memory=False,
     )
@@ -55,14 +55,14 @@ def reconstruct(model, image_path, output, seed=42, steps=50):
     return output / "mesh_vertex_colors.obj"
 
 
-def main():
+def main(*, device="cuda:0", generate=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int, default=50)
     args = parser.parse_args()
-    reconstruct(load_model(), args.image, args.output_dir, args.seed, args.steps)
+    generate(load_model(device), args.image, args.output_dir, args.seed, args.steps)
 
 
 if __name__ == "__main__":

@@ -11,20 +11,18 @@ from evaluation.gso_tableware.score import chamfer
 from tianyi.models.hunyuan3d_1.infer import load_model, reconstruct
 
 
-def main():
+def main(*, device="cuda:0", generate=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_hunyuan3d_1")
     )
     output = parser.parse_args().output_dir
     fixtures = list(prepare_registered_rgb(output, count=10))
-    model = load_model()
+    model = load_model(device)
     scores = []
     for position, row, directory in fixtures:
         seed = 42 + position
-        mesh = reconstruct(
-            model, directory / "input.png", directory, seed=seed, steps=50
-        )
+        mesh = generate(model, directory / "input.png", directory, seed=seed, steps=50)
         result = chamfer(
             mesh, directory / "reference.obj", np.asarray(row["gt_transform"])
         )

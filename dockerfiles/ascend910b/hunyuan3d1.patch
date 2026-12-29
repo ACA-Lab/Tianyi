@@ -1,0 +1,113 @@
+--- a/infer/image_to_views.py
++++ b/infer/image_to_views.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -52 +53 @@
+-            device="cuda:0", use_lite=False, save_memory=False,
++            device="npu:0", use_lite=False, save_memory=False,
+@@ -82 +83 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -87 +88 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -99 +100 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -113 +114 @@
+-        parser.add_argument("--device", default="cuda:0", type=str)
++        parser.add_argument("--device", default="npu:0", type=str)
+--- a/infer/utils.py
++++ b/infer/utils.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -31 +31,0 @@
+-from torch.cuda.amp import autocast, GradScaler
+@@ -69 +69 @@
+-        with torch.cuda.amp.autocast()"
++        with torch.npu.amp.autocast()"
+@@ -74 +74 @@
+-        with autocast():
++        with torch.npu.amp.autocast():
+--- a/infer/views_to_mesh.py
++++ b/infer/views_to_mesh.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -43 +44 @@
+-                 device="cuda:0", use_lite=False, save_memory=False):
++                 device="npu:0", use_lite=False, save_memory=False):
+@@ -68 +69 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -73 +74 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -115 +116 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -131 +132 @@
+-        parser.add_argument("--device", default="cuda:0", type=str)
++        parser.add_argument("--device", default="npu:0", type=str)
+--- a/mvd/hunyuan3d_mvd_std_pipeline.py
++++ b/mvd/hunyuan3d_mvd_std_pipeline.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -149 +150 @@
+-        noise = torch.randn_like(cond_lat)
++        noise = randn_tensor(cond_lat.shape, generator=None, device=cond_lat.device, dtype=cond_lat.dtype)
+@@ -471,2 +472,2 @@
+-        pipeline.uc_text_emb = torch.load(os.path.join(pretrained_model_name_or_path, "uc_text_emb.pt"))
+-        pipeline.uc_text_emb_2 = torch.load(os.path.join(pretrained_model_name_or_path, "uc_text_emb_2.pt"))
++        pipeline.uc_text_emb = torch.load(os.path.join(pretrained_model_name_or_path, "uc_text_emb.pt"), map_location="cpu", weights_only=True)
++        pipeline.uc_text_emb_2 = torch.load(os.path.join(pretrained_model_name_or_path, "uc_text_emb_2.pt"), map_location="cpu", weights_only=True)
+--- a/svrm/ldm/models/svrm.py
++++ b/svrm/ldm/models/svrm.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -41,2 +42 @@
+-    import xatlas
+-    import open3d as o3d
++    from open3d.cpu import pybind as o3d
+@@ -70 +69,0 @@
+-from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
+@@ -76,0 +76,2 @@
++    import xatlas
++
+@@ -115 +116 @@
+-        device = "cuda:0",
++        device = "npu:0",
+@@ -165 +166 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -168 +169 @@
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+@@ -202,3 +203,3 @@
+-                v_pos = torch.from_numpy(np.asarray(mesh.vertices)).to(self.device),
+-                t_pos_idx = torch.from_numpy(np.asarray(mesh.triangles)).to(self.device),
+-                v_rgb = torch.from_numpy(np.asarray(mesh.vertex_colors)).to(self.device)
++                v_pos = torch.from_numpy(np.asarray(mesh.vertices)),
++                t_pos_idx = torch.from_numpy(np.asarray(mesh.triangles)),
++                v_rgb = torch.from_numpy(np.asarray(mesh.vertex_colors))
+@@ -242,0 +244 @@
++        from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
+--- a/svrm/ldm/modules/rendering_neus/utils/renderer.py
++++ b/svrm/ldm/modules/rendering_neus/utils/renderer.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -58 +59 @@
+-    inv_planes = torch.linalg.inv(planes).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
++    inv_planes = torch.linalg.inv(planes.cpu().float()).to(planes.device).unsqueeze(0).expand(N, -1, -1, -1).reshape(N*n_planes, 3, 3)
+--- a/svrm/predictor.py
++++ b/svrm/predictor.py
+@@ -0,0 +1 @@
++# Modified by Tianyi for Ascend 910B inference.
+@@ -40 +41 @@
+-                render_size=256, device="cuda:0") -> None:
++                render_size=256, device="npu:0") -> None:
+@@ -61 +62 @@
+-        weights = load_file("./weights/svrm/svrm.safetensors")
++        weights = load_file(ckpt_path)
+@@ -144 +145 @@
+-        with torch.cuda.amp.autocast():
++        with torch.npu.amp.autocast():
