@@ -3045,6 +3045,18 @@ RUN --mount=type=bind,source=ascend910b/cosmos-h-surgical.patch,target=/tmp/asce
         pydantic==2.14.1 pydantic-core==2.50.1 \
     && sed -i '/^import IPython.display$/d' "$root/deps/mediapy/__init__.py"
 
+# The OpenPose scorer uses the VBench CPU build of Detectron2 with the COCO keypoint configs.
+RUN root=/opt/adapters/coco-openpose \
+    && mkdir -p "$root" \
+    && cp -r /opt/vbench/detectron2 "$root/" \
+    && curl -fsSL --http1.1 --retry 4 --retry-all-errors https://codeload.github.com/facebookresearch/detectron2/tar.gz/v0.6 -o /tmp/detectron.tgz \
+    && echo '9757fed05fa32acc2116ea038185f08409d5e854573e70f41909a358b70d1004  /tmp/detectron.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/detectron.tgz --strip-components=1 -C "$root/detectron2/model_zoo" \
+        detectron2-0.6/configs/Base-RCNN-FPN.yaml \
+        detectron2-0.6/configs/COCO-Keypoints/Base-Keypoint-RCNN-FPN.yaml \
+        detectron2-0.6/configs/COCO-Keypoints/keypoint_rcnn_R_50_FPN_3x.yaml \
+    && rm /tmp/detectron.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
