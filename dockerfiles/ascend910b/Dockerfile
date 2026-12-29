@@ -3537,3 +3537,7 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         '*/hy3dshape/hy3dshape' '*/hy3dshape/LICENSE' '*/LICENSE' '*/Notice.txt' \
     && sed -i '/^from \.postprocessors import /d' "$root/hy3dshape/hy3dshape/__init__.py" \
     && rm /tmp/hunyuan3d21.tgz
+
+RUN --mount=type=bind,source=ascend910b/z-image-rope.patch,target=/tmp/z-image-rope.patch \
+    patch -d /opt/sd1 -p1 --fuzz=0 < /tmp/z-image-rope.patch \
+    && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6

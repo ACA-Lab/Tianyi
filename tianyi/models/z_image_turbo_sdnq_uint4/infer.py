@@ -10,14 +10,14 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     pipe = ZImagePipeline.from_pretrained(
         download_files(**config["checkpoint"]),
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
