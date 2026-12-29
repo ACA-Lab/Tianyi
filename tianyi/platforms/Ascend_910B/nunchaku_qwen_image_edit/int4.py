@@ -53,8 +53,9 @@ def _project(layer, x):
         output = torch.addcmul(output, dot.bfloat16(), factor)
     if layer.offset is not None:
         output = output + layer.offset
-    low = torch.mm(flat.float(), layer.down.T).bfloat16()
-    result = torch.addmm(output.float(), low.float(), layer.up.T).bfloat16()
+    dtype = layer.down.dtype
+    low = torch.mm(flat.to(dtype), layer.down.T).bfloat16()
+    result = torch.addmm(output.to(dtype), low.to(dtype), layer.up.T).bfloat16()
     return result.reshape(*x.shape[:-1], layer.out_features)
 
 
@@ -75,7 +76,7 @@ def gelu_mlp(x, fc1, fc2):
 
 
 @torch.no_grad()
-def prepare_transformer(transformer):
+def prepare_transformer(transformer, *, low_rank_dtype=torch.float32):
     packer = NunchakuWeightPacker(bits=4)
     for layer in transformer.modules():
         if isinstance(layer, AWQW4A16Linear):
@@ -101,10 +102,12 @@ def prepare_transformer(transformer):
                 "scales": unpack_scale(layer.wscales, rows, packer).T.contiguous().T,
                 "offset": bias,
                 "smooth": unpack_scale(layer.smooth_factor, width, packer).flatten(),
-                "down": packer.unpack_lowrank_weight(
-                    layer.proj_down, down=True
-                ).float(),
-                "up": packer.unpack_lowrank_weight(layer.proj_up, down=False).float(),
+                "down": packer.unpack_lowrank_weight(layer.proj_down, down=True).to(
+                    low_rank_dtype
+                ),
+                "up": packer.unpack_lowrank_weight(layer.proj_up, down=False).to(
+                    low_rank_dtype
+                ),
             }
             for name, value in buffers.items():
                 layer.register_buffer(name, value, persistent=False)

@@ -162,6 +162,7 @@
 - [Z-Image-Turbo DeJPEG Detailed](z_image_turbo_dejpeg/)
 - [Z-Image-Turbo SDNQ uint4](z_image_turbo_sdnq_uint4/)
 - [Z-Image-Turbo training adapter v2](z_image_turbo_training_adapter/)
+- [Nunchaku Z-Image-Turbo INT4](nunchaku_z_image_turbo/)
 - [Leejet Z-Image-Turbo Q3_K](leejet_z_image_turbo_q3_k/)
 - [Z-Image](z_image/)
 - [Z-Image Alexandra Chando](z_image_alexandra_chando/)

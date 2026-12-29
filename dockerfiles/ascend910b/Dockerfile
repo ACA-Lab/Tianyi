@@ -3141,6 +3141,18 @@ RUN --mount=type=bind,source=ascend910b/flexiact.patch,target=/tmp/flexiact.patc
     && patch --fuzz=0 -p1 -d "$root" < /tmp/flexiact.patch \
     && rm /tmp/flexiact.tgz
 
+# Z-Image uses a later Nunchaku revision. The packer and CUDA op wrappers are unchanged.
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    . /tmp/model-sources.env \
+    && root=/opt/adapters/nunchaku-z && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_Z_REV" -o /tmp/nunchaku-z.tgz \
+    && echo 'a1b36bb65d35133e8cf401a47c15e4be766b22befa4f32dd8dada2413a4dc14a  /tmp/nunchaku-z.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/nunchaku-z.tgz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+        '*/LICENCE.txt' '*/nunchaku/utils.py' '*/nunchaku/ops/fused.py' '*/nunchaku/models/linear.py' \
+        '*/nunchaku/models/attention_processors/zimage.py' '*/nunchaku/models/unets/unet_sdxl.py' \
+        '*/nunchaku/models/transformers/transformer_zimage.py' '*/nunchaku/models/transformers/utils.py' \
+    && rm /tmp/nunchaku-z.tgz
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
