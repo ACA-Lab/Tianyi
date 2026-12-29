@@ -49,12 +49,16 @@ def render(graph, requests):
     )
 
 
-def sample_images(requests, model, clip, vae, *, negative_prompt, latent, sampler):
+def sample_images(
+    requests, model, clip, vae, *, negative_prompt, latent, sampler, make_latent=None
+):
     import nodes
 
     encoder = nodes.CLIPTextEncode()
     negative = encoder.encode(clip, negative_prompt)[0]
-    latent = nodes.EmptyLatentImage().generate(**latent)[0]
+    if make_latent is None:
+        make_latent = nodes.EmptyLatentImage().generate
+    latent = make_latent(**latent)[0]
     options = {
         key: value
         for key, value in sampler.items()
@@ -70,16 +74,19 @@ def sample_images(requests, model, clip, vae, *, negative_prompt, latent, sample
             seed=request["seed"],
             **options,
         )[0]
-        pixels = nodes.VAEDecode().decode(vae, samples)[0][0].cpu().numpy()
+        pixels = nodes.VAEDecode().decode(vae, samples)[0][0].float().cpu().numpy()
         image = Image.fromarray(np.clip(255 * pixels, 0, 255).astype(np.uint8))
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output, compress_level=4)
 
 
-def main(name, renderer=render, *, extra_args=()):
+def main(name, renderer=render, *, extra_args=(), fp32=True):
     requests = text_requests(__doc__)
-    use_fp32()
+    if fp32:
+        use_fp32()
+    else:
+        torch.npu.set_device(0)
     torch.set_num_threads(4)
     model = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((model / "config.json").read_text())
