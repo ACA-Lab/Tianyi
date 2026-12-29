@@ -15,8 +15,8 @@ from safetensors.torch import load_file
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    torch.set_num_threads(8)
+def load_pipeline(config, *, device="cuda", threads=8):
+    torch.set_num_threads(threads)
     base = Path(snapshot_download(**config["base"]))
     source = hf_hub_download(**config["transformer"])
     state = convert_z_image_transformer_checkpoint_to_diffusers(load_file(source))
@@ -29,7 +29,7 @@ def load_pipeline(config):
     pipe = ZImagePipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
