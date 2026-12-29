@@ -10,7 +10,7 @@ from tianyi.models.text_to_image import run_cli
 from tianyi.models.z_image_lora import load_rank_scaled_lora
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload=True):
     torch.set_num_threads(4)
     pipe = ZImagePipeline.from_pretrained(
         snapshot_download(**config["base"]),
@@ -19,7 +19,8 @@ def load_pipeline(config):
     )
     adapter = hf_hub_download(**config["adapter"])
     load_rank_scaled_lora(pipe, adapter, "technically_color")
-    pipe.enable_model_cpu_offload()
+    if offload:
+        pipe.enable_model_cpu_offload()
     return pipe
 
 
