@@ -1,0 +1,34 @@
+--- a/utils/util.py
++++ b/utils/util.py
+@@ -93,22 +93,18 @@
+     unet_state_dict = {}
+     if motion_module_path != "":
+         print(f"load motion module from {motion_module_path}")
+-        try:
+-            motion_module_state_dict = torch.load(motion_module_path, map_location="cpu")
+-            if "state_dict" in motion_module_state_dict:
+-                motion_module_state_dict = motion_module_state_dict["state_dict"]
+-            for name, param in motion_module_state_dict.items():
+-                if "motion_modules." in name:
+-                    modified_name = name.removeprefix('module.') if name.startswith('module.') else name
+-                    unet_state_dict[modified_name] = param
+-        except Exception as e:
+-            print(f"Error loading motion module: {e}")
+-    try:
++        motion_module_state_dict = torch.load(motion_module_path, map_location="cpu")
++        if "state_dict" in motion_module_state_dict:
++            motion_module_state_dict = motion_module_state_dict["state_dict"]
++        for name, param in motion_module_state_dict.items():
++            if "motion_modules." in name:
++                modified_name = name.removeprefix('module.') if name.startswith('module.') else name
++                unet_state_dict[modified_name] = param
++        if not unet_state_dict:
++            raise ValueError(f"No motion module in {motion_module_path}")
+         missing, unexpected = magictime_pipeline.unet.load_state_dict(unet_state_dict, strict=False)
+         assert len(unexpected) == 0, f"Unexpected keys in state_dict: {unexpected}"
+         del unet_state_dict
+-    except Exception as e:
+-        print(f"Error loading state dict into UNet: {e}")
+
+     # base model
+     if dreambooth_model_path != "":

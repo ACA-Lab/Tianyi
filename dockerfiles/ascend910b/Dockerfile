@@ -2734,6 +2734,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl
 COPY install-musev.sh /tmp/
 RUN bash /tmp/install-musev.sh
 
+FROM philox AS magictime_dropout
+COPY ascend910b/magictime-dropout.cpp /tmp/dropout.cpp
+RUN g++ -O3 -std=c++17 -fPIC -shared -fopenmp /tmp/dropout.cpp -o /tmp/dropout.so
+
 FROM ascend_runtime AS ascend_adapters
 ARG CAUSVID_REVISION=adb6a5ecd07666b4d0290042915c8406e6d5ce22
 RUN --mount=type=bind,source=ascend910b/causvid.patch,target=/tmp/causvid.patch \
@@ -2847,6 +2851,26 @@ RUN --mount=type=bind,source=longvie2-a100.patch,target=/tmp/longvie2-a100.patch
     && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2-a100.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2.patch \
     && ln -s /opt/insightface/easydict /opt/comfy/sentencepiece* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/"
+
+ARG MAGICTIME_REVISION=3b8f6bdad9b02a96da828cde9d242267538faa8b
+COPY --from=magictime_dropout /tmp/dropout.so /opt/adapters/magictime/
+RUN --mount=type=bind,source=magictime/text-encoder.patch,target=/tmp/text-encoder.patch \
+    --mount=type=bind,source=ascend910b/magictime-motion.patch,target=/tmp/magictime-motion.patch \
+    root=/opt/adapters/magictime && source="MagicTime-$MAGICTIME_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/PKU-YuanGroup/MagicTime/tar.gz/$MAGICTIME_REVISION" -o /tmp/magictime.tgz \
+    && echo '3108d65fcb267ba49f16ee00bfc52d3cc22828caa9c2bff8eded4ce1678fba60  /tmp/magictime.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/magictime.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/utils" "$source/sample_configs/RcnzCartoon.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/text-encoder.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magictime-motion.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ms-swift==2.0.0 diffusers==0.11.1 transformers==4.38.2 tokenizers==0.15.2 \
+        huggingface-hub==0.25.2 peft==0.9.0 accelerate==0.28.0 \
+        nltk==3.9.2 rouge==1.0.1 joblib==1.5.3 tensorboard==2.21.0 absl-py==2.3.1 \
+    && cd "$root/deps" \
+    && sed -i 's/from modelscope import AutoTokenizer/from transformers import AutoTokenizer/' \
+        swift/tuners/rome/compute_u.py swift/tuners/rome/compute_v.py swift/tuners/rome/repr_tools.py \
+    && for name in pandas pytz tzdata dateutil six.py; do ln -s "/opt/tianyi/digit/deps/$name" .; done
 
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
