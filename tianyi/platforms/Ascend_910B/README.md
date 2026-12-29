@@ -1021,6 +1021,7 @@
 - [AnimateDiff Motion Adapter v1.5](animatediff_motion_v15/)
 - [AnimateDiff Motion Adapter v1.5-2](animatediff_motion_v15_2/)
 - [AnimateDiff Motion Adapter v1.5-3](animatediff_motion_v15_3/)
+- [AnimateDiff SparseCtrl Scribble](animatediff_sparsectrl_scribble/)
 - [AnimateDiff Motion LoRA Pan Left](animatediff_lora_pan_left/)
 - [AnimateDiff Motion LoRA Pan Right](animatediff_lora_pan_right/)
 - [AnimateDiff Motion LoRA Tilt Down](animatediff_lora_tilt_down/)

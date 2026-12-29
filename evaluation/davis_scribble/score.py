@@ -76,7 +76,7 @@ def score_clip(path, refs, *, ffmpeg="ffmpeg"):
     }
 
 
-def main():
+def main(device="cuda", *, generator_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model", choices=["animatediff_sparsectrl_scribble"], required=True
@@ -91,12 +91,20 @@ def main():
             load_pipeline,
         )
 
-        pipe, config = load_pipeline()
+        pipe, config = load_pipeline(device)
     rows = []
     for i, (seq, prompt, refs, scribbles) in enumerate(cases()):
         output = args.output_dir / f"{i:02d}-{seq}.mp4"
         if not args.score_only:
-            animate(pipe, config, scribbles, prompt, 42 + i, output)
+            animate(
+                pipe,
+                config,
+                scribbles,
+                prompt,
+                42 + i,
+                output,
+                generator_device or device,
+            )
         rows.append(
             {
                 "sequence": seq,

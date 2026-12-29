@@ -2889,6 +2889,9 @@ RUN --mount=type=bind,source=trellis-text-inference.patch,target=/tmp/trellis-te
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis.patch \
     && ln -s /opt/insightface/easydict "$root/"
 
+RUN python -m pip install --no-cache-dir --no-deps --target /opt/adapters/sparsectrl \
+        imageio==2.35.1 imageio-ffmpeg==0.5.1 pillow==10.4.0
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
