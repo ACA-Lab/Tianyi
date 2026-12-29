@@ -14,7 +14,7 @@ from scripts.sampling.simple_video_sample import sample
 AUTHOR_ROOT = Path("/opt/tianyi/sv3d")
 
 
-def generate(requests):
+def generate(requests, *, device="cuda"):
     checkpoint = hf_hub_download(
         "stabilityai/sv3d",
         "sv3d_p.safetensors",
@@ -44,14 +44,14 @@ def generate(requests):
                 seed=request["seed"],
                 decoding_t=1,
                 output_folder=directory,
-                device="cuda",
+                device=device,
                 azimuths_deg=azimuths,
                 elevations_deg=elevations,
             )
             (Path(directory) / "000000.mp4").replace(output_dir / "generated.mp4")
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--requests",
@@ -81,7 +81,7 @@ def main():
     for request in requests:
         request["image"] = Path(request["image"]).resolve()
         request["output_dir"] = Path(request["output_dir"]).resolve()
-    generate(requests)
+    generate(requests, device=device)
 
 
 if __name__ == "__main__":

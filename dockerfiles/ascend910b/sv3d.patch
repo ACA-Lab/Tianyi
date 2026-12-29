@@ -1,0 +1,133 @@
+--- a/scripts/sampling/simple_video_sample.py
++++ b/scripts/sampling/simple_video_sample.py
+@@ -34 +34 @@
+-    device: str = "cuda",
++    device: str = "npu",
+@@ -106,0 +107,2 @@
++    from tianyi.platforms.Ascend_910B.sv3d_p.sampling import noise
++
+@@ -214 +216 @@
+-        value_dict["cond_frames"] = image + cond_aug * torch.randn_like(image)
++        value_dict["cond_frames"] = image + cond_aug * noise(image.shape, device, seed, 0)
+@@ -220 +222 @@
+-            with torch.autocast(device):
++            with torch.autocast(device, dtype=torch.float16):
+@@ -243 +245,2 @@
+-                randn = torch.randn(shape, device=device)
++                # The 576 x 576 RGB conditioning draw uses two Philox blocks.
++                randn = noise(shape, device, seed, 2)
+@@ -271,0 +275,2 @@
++                if not torch.isfinite(samples).all():
++                    raise ValueError("Non-finite SV3D frames")
+@@ -341,0 +347 @@
++    config.model.params.sampler_config.params.device = device
+--- a/sgm/models/diffusion.py
++++ b/sgm/models/diffusion.py
+@@ -124 +124 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+@@ -142 +142 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+--- a/sgm/modules/attention.py
++++ b/sgm/modules/attention.py
+@@ -49,8 +49,3 @@
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    logpy.warn("no module 'xformers'. Processing without...")
++from tianyi.platforms.Ascend_910B.sv3d_p.sampling import attention
++
++SDPA_AVAILABLE = hasattr(torch.nn.functional, "scaled_dot_product_attention")
+@@ -193 +188 @@
+-            x = xformers.ops.memory_efficient_attention(q, k, v)
++            x = attention(q, k, v)
+@@ -416,26 +411,2 @@
+-        # actually compute the attention, what we cannot get enough of
+-        if version.parse(xformers.__version__) >= version.parse("0.0.21"):
+-            # NOTE: workaround for
+-            # https://github.com/facebookresearch/xformers/issues/845
+-            max_bs = 32768
+-            N = q.shape[0]
+-            n_batches = math.ceil(N / max_bs)
+-            out = list()
+-            for i_batch in range(n_batches):
+-                batch = slice(i_batch * max_bs, (i_batch + 1) * max_bs)
+-                out.append(
+-                    xformers.ops.memory_efficient_attention(
+-                        q[batch],
+-                        k[batch],
+-                        v[batch],
+-                        attn_bias=None,
+-                        op=self.attention_op,
+-                    )
+-                )
+-            out = torch.cat(out, 0)
+-        else:
+-            out = xformers.ops.memory_efficient_attention(
+-                q, k, v, attn_bias=None, op=self.attention_op
+-            )
+-
+-        # TODO: Use this directly in the attention operation, as a bias
++        batches = zip(q.split(32768), k.split(32768), v.split(32768))
++        out = torch.cat([attention(*batch) for batch in batches])
+@@ -477 +448 @@
+-        if attn_mode != "softmax" and not XFORMERS_IS_AVAILABLE:
++        if attn_mode != "softmax" and not SDPA_AVAILABLE:
+@@ -490 +461 @@
+-            if not XFORMERS_IS_AVAILABLE:
++            if not SDPA_AVAILABLE:
+--- a/sgm/modules/autoencoding/temporal_ae.py
++++ b/sgm/modules/autoencoding/temporal_ae.py
+@@ -6 +6 @@
+-from sgm.modules.diffusionmodules.model import (XFORMERS_IS_AVAILABLE,
++from sgm.modules.diffusionmodules.model import (SDPA_AVAILABLE,
+@@ -262 +262 @@
+-    if not XFORMERS_IS_AVAILABLE and attn_type == "vanilla-xformers":
++    if not SDPA_AVAILABLE and attn_type == "vanilla-xformers":
+--- a/sgm/modules/diffusionmodules/model.py
++++ b/sgm/modules/diffusionmodules/model.py
+@@ -14,8 +14,3 @@
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILABLE = True
+-except:
+-    XFORMERS_IS_AVAILABLE = False
+-    logpy.warning("no module 'xformers'. Processing without...")
++from tianyi.platforms.Ascend_910B.sv3d_p.sampling import attention
++
++SDPA_AVAILABLE = hasattr(torch.nn.functional, "scaled_dot_product_attention")
+@@ -249,3 +244 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        out = attention(q, k, v)
+@@ -289 +282 @@
+-        assert XFORMERS_IS_AVAILABLE, (
++        assert SDPA_AVAILABLE, (
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -284 +284 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -326 +326 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+@@ -1009 +1009 @@
+-        with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++        with torch.autocast("npu", enabled=not self.disable_encoder_autocast):
+--- a/sgm/util.py
++++ b/sgm/util.py
+@@ -54 +54,2 @@
+-        with torch.cuda.amp.autocast(
++        with torch.autocast(
++            "npu",
+@@ -56 +57 @@
+-            dtype=torch.get_autocast_gpu_dtype(),
++            dtype=torch.get_autocast_dtype("npu"),

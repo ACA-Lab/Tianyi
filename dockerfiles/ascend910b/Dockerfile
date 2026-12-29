@@ -2954,6 +2954,24 @@ RUN --mount=type=bind,source=hunyuan3d1-inference.patch,target=/tmp/hunyuan3d1-i
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hunyuan3d1.patch \
     && rm /tmp/hunyuan3d1.tgz
 
+ARG SV3D_REVISION=e8cd657656fa5d61688191730d0e03242bf4ed44
+RUN --mount=type=bind,source=sv3d-a100.patch,target=/tmp/sv3d-a100.patch \
+    --mount=type=bind,source=ascend910b/sv3d.patch,target=/tmp/sv3d.patch \
+    root=/opt/adapters/sv3d && mkdir -p "$root" \
+    && source="generative-models-$SV3D_REVISION" \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "https://codeload.github.com/Stability-AI/generative-models/tar.gz/$SV3D_REVISION" -o /tmp/sv3d.tgz \
+    && echo "a6a35a8e217871c67132705fecf8b90bfed5ca438ff9bcb13abca11a15376d28  /tmp/sv3d.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/sv3d.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE-CODE" "$source/model_licenses" "$source/sgm" \
+        "$source/scripts/sampling/simple_video_sample.py" "$source/scripts/sampling/configs" "$source/scripts/util/detection" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sv3d-a100.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/sv3d.patch \
+    && rm /tmp/sv3d.tgz \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.0.1 lightning-fabric==2.0.1 lightning-utilities==0.8.0 \
+        torchmetrics==1.4.3 fire==0.5.0 termcolor==2.5.0 \
+    && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/tianyi/stablesr-turbo/open_clip_torch-2.20.0.dist-info "$root/deps/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
