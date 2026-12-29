@@ -46,6 +46,7 @@
 - [Apple SHARP](apple_sharp/)
 - [SHARP CoreML companion](sharp_coreml_cuda/)
 - [NVComposer](nvcomposer/)
+- [SV3D_p](sv3d_p/)
 
 ## Image reconstruction
 
@@ -114,6 +115,7 @@
 - [lllyasviel/sd-controlnet-openpose](sd_controlnet_openpose_coco25/)
 - [lllyasviel/control_v11p_sd15s2_lineart_anime](controlnet_sd15_lineart_anime_toonout25/)
 - [Anime Painter](xinsir_anime_painter/)
+- [TencentARC T2I Adapter OpenPose SDXL](t2i_adapter_openpose_sdxl/)
 
 ## Butterfly generation
 
@@ -157,6 +159,10 @@
 - [Z-Image-Turbo DeJPEG Detailed](z_image_turbo_dejpeg/)
 - [Z-Image-Turbo SDNQ uint4](z_image_turbo_sdnq_uint4/)
 - [Z-Image-Turbo training adapter v2](z_image_turbo_training_adapter/)
+- [Leejet Z-Image-Turbo Q3_K](leejet_z_image_turbo_q3_k/)
+- [Z-Image](z_image/)
+- [Z-Image Alexandra Chando](z_image_alexandra_chando/)
+- [Z-Image-Turbo (mrfakename)](mrfakename_z_image_turbo/)
 
 ## Text to image
 
@@ -170,6 +176,7 @@
 - [HiDream O1 Image FP8](hidream_o1_fp8/)
 - [ERNIE-Image Turbo Q4_K_M](ernie_image_turbo_q4_k_m/)
 - [Illustrij v17](illustrij_v17/)
+- [Ideogram 4 Arcane Style LoRA](ideogram_4_arcane_lora/)
 
 ## Stable Diffusion 1.x and 2.x
 
@@ -1047,6 +1054,9 @@
 - [CogVideoX-Fun V1.1 Reward LoRAs](cogvideox_fun_v11_reward_loras/)
 - [CogVideoX-Fun V1.5 5B InP](cogvideox_fun_v15_5b_inp/)
 - [CogVideoX-Fun V1.5 HPS2.1](cogvideox_fun_v15_hps21/)
+- [CogVideoX 2B Canny ControlNet](cogvideox_canny_controlnet/)
+- [CogVideoX-5B](zai_cogvideox_5b/)
+- [Video-As-Prompt CogVideoX-5B](video_as_prompt_cogvideox_5b/)
 
 ## Video generation
 
@@ -1065,6 +1075,9 @@
 - [FastMochi NF4](fastmochi_nf4/)
 - [MagicTime](magictime/)
 - [TemporalDiff](temporal_diff/)
+- [Cosmos-H Surgical Simulator](cosmos_h_surgical_simulator/)
+- [Diffusion-As-Shader](diffusion_as_shader/)
+- [StableAnimator](stable_animator/)
 
 ## LTX
 
@@ -1131,6 +1144,7 @@
 - [LTX-2 Pose Control](ltx2_pose_control/)
 - [LTX Best Face ID](ltx_best_face_id/)
 - [LTX-2.3 ICEdit Insight](ltx23_iced_insight/)
+- [LTX-Video 0.9.1](ltx_video_0_9_1/)
 
 ## Wan and image-to-video models
 
@@ -1242,6 +1256,16 @@
 - [Wan14B T2V FusioniX FP16](wan14b_t2v_fusionix_fp16/)
 - [Wan2.2 Scat I2V](wan22_scat_i2v/)
 - [Wan2.2 UnifiedReward-Flex](wan22_unifiedreward_flex/)
+- [CoInteract](cointeract/)
+- [FastWan2.2 TI2V-5B FullAttn](fastwan22_ti2v_5b_fullattn/)
+- [Pusa Wan2.2 V1](pusa_wan22_v1/)
+- [Remade Rotate](remade_rotate/)
+- [SAMA-14B](sama_14b/)
+- [Wan2.1 VACE 1.3B](wan21_vace_1_3b/)
+- [Wan2.2 Attack Sprite Animation](wan22_sprite_animation/)
+- [Wan2.2 I2V MoE Distill](wan22_i2v_moe_distill_lightx2v/)
+- [Wan2.2 I2V Seko V1](wan22_i2v_seko_v1/)
+- [Wan2.2 Kinestasis LoRA](wan22_kinestasis_lora/)
 
 ## Body keypoints
 
@@ -1355,6 +1379,8 @@
 - [Hunyuan3D-2mini Turbo](hunyuan3d_2mini_turbo/)
 - [Hunyuan3D-2mv](hunyuan3d_2mv/)
 - [Hunyuan3D-Omni](hunyuan3d_omni/)
+- [Hunyuan3D-1 Standard](hunyuan3d_1/)
+- [ManiFold](manifold/)
 
 ## PixelDiT
 
@@ -1472,6 +1498,7 @@
 - [ChronoEdit 14B](chronoedit_14b/)
 - [ChronoEdit 14B Upscaler](chronoedit_14b_upscaler/)
 - [IDM-VTON](idm_vton/)
+- [UniPic-2 Kontext](unipic2_kontext/)
 
 ## Image watermarking
 
