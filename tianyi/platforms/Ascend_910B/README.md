@@ -166,6 +166,7 @@
 
 ## Text to image
 
+- [Magic Wan Image V2](magic_wan_image_v2/)
 - [Meissonic](meissonic/)
 - [Monetico](monetico/)
 - [DeciDiffusion v1.0](deci_diffusion_v1/)
