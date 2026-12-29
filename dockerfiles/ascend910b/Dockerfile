@@ -2813,6 +2813,27 @@ RUN root=/opt/adapters/bernini-mlx \
     && python -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.57.3 diffusers==0.35.2 \
     && ln -s /opt/libreflux/accelerate* "$root/"
 
+ARG VOID_REVISION=e3914f8f551dd4b880661991fd6b28cd1699a97a
+RUN --mount=type=bind,source=void-pass1.patch,target=/tmp/void-pass1.patch \
+    root=/opt/adapters/void && mkdir -p "$root" \
+    && source="void-model-$VOID_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/netflix/void-model/tar.gz/$VOID_REVISION" -o /tmp/void.tgz \
+    && echo '24db7a20408fc990474c338975730b5f1d84e66509c447518632c88635b331ed  /tmp/void.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/void.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$source/config/quadmask_cogvideox.py" "$source/inference/cogvideox_fun/predict_v2v.py" "$source/videox_fun" \
+    && rm /tmp/void.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/void-pass1.patch \
+    && sed -i '/^from videox_fun.dist import set_multi_gpus_devices/d; s/device = set_multi_gpus_devices(.*)/device = "npu:0"/' \
+        "$root/inference/cogvideox_fun/predict_v2v.py" \
+    && sed -i '/^from videox_fun.data.dataset_image_video import get_random_mask/d; /input_mask = get_random_mask/i\    from videox_fun.data.dataset_image_video import get_random_mask' \
+        "$root/videox_fun/utils/utils.py" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" \
+        ml-collections==1.1.0 absl-py==2.3.1 loguru==0.7.3 mediapy==1.2.6 beautifulsoup4==4.12.3 soupsieve==2.6 \
+    && sed -i '/^import IPython.display$/d; /^def _display_html(/a\  import IPython.display' "$root/mediapy/__init__.py" \
+    && mkdir -p "$root/bin" \
+    && ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$root/bin/ffmpeg" \
+    && ln -s /opt/wan/cv2 /opt/wan/timm /opt/wan/imageio /opt/tianyi/spatialedit/tokenizers* "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
