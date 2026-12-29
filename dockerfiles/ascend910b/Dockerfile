@@ -3711,7 +3711,8 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
     && rm /tmp/hunyuan3d21.tgz
 
 RUN --mount=type=bind,source=ascend910b/z-image-rope.patch,target=/tmp/z-image-rope.patch \
-    patch -d /opt/sd1 -p1 --fuzz=0 < /tmp/z-image-rope.patch \
+    patch -d /usr/local/lib/python3.10/site-packages -p1 --no-backup-if-mismatch --fuzz=0 < /tmp/z-image-rope.patch \
+    && patch -d /opt/sd1 -p1 --fuzz=0 < /tmp/z-image-rope.patch \
     && patch -d /opt/klein039 -p1 --no-backup-if-mismatch --fuzz=0 < /tmp/z-image-rope.patch \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
