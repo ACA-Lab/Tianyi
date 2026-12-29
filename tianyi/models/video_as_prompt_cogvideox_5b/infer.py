@@ -5,7 +5,7 @@ from pathlib import Path
 from tianyi.models.video_as_prompt import run_cli
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, *, device="cuda"):
     import torch
     from diffusers import (
         AutoencoderKLCogVideoX,
@@ -22,7 +22,7 @@ def load_pipeline(checkpoint):
     pipe = CogVideoXImageToVideoMOTPipeline.from_pretrained(
         checkpoint, vae=vae, transformer=transformer, torch_dtype=torch.bfloat16
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
