@@ -1090,6 +1090,7 @@
 - [StableAnimator](stable_animator/)
 - [Show-1 Base](show_1_base/)
 - [Show-1 SR1](show_1_sr1/)
+- [Show-1 SR2](show_1_sr2/)
 
 ## LTX
 
