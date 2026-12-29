@@ -3072,6 +3072,22 @@ RUN root=/opt/adapters/sama \
         /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-2.38.0.dist-info "$root/" \
     && rm /tmp/sama.tgz /tmp/sama-inference.patch /tmp/sama.patch
 
+COPY video-sources.env ascend910b/fastwan-full.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/adapters/fastwan-full \
+    && mkdir -p "$root" \
+    && curl --http1.1 -fsSL --retry 5 --retry-all-errors "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" -o /tmp/fastwan.tgz \
+    && echo 'aeb476af54c4c42fa2ed7d44988fca2c9fb1b5a9e60104ebc17889b3de07d94c  /tmp/fastwan.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/fastwan.tgz --strip-components=1 -C "$root" \
+        --exclude='*/fastvideo/tests' --exclude='*/fastvideo/benchmarks' \
+        --exclude='*/fastvideo/train' --exclude='*/fastvideo/training' \
+        --wildcards --no-wildcards-match-slash '*/fastvideo' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fastwan-full.patch \
+    && deps=/opt/tianyi/cosmos-h-surgical/deps \
+    && ln -s "$deps/tqdm" "$deps/tqdm-4.70.1.dist-info" "$deps/pydantic" "$deps/pydantic-2.14.1.dist-info" \
+        "$deps/pydantic_core" "$deps/pydantic_core-2.50.1.dist-info" "$root/" \
+    && rm /tmp/fastwan.tgz /tmp/video-sources.env /tmp/fastwan-full.patch
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
