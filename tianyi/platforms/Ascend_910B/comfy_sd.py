@@ -74,11 +74,17 @@ def sample_images(
             seed=request["seed"],
             **options,
         )[0]
-        pixels = nodes.VAEDecode().decode(vae, samples)[0][0].float().cpu().numpy()
-        image = Image.fromarray(np.clip(255 * pixels, 0, 255).astype(np.uint8))
-        output = Path(request["output"])
-        output.parent.mkdir(parents=True, exist_ok=True)
-        image.save(output, compress_level=4)
+        save_image(vae, samples, request["output"])
+
+
+def save_image(vae, samples, output):
+    import nodes
+
+    pixels = nodes.VAEDecode().decode(vae, samples)[0][0].float().cpu().numpy()
+    image = Image.fromarray(np.clip(255 * pixels, 0, 255).astype(np.uint8))
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image.save(output, compress_level=4)
 
 
 def main(name, renderer=render, *, extra_args=(), fp32=True):
