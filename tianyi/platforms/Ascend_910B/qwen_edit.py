@@ -32,6 +32,7 @@ from tianyi.models.qwen_edit_lora import (
 )
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.normalization import rms_norm
 
 
 def edit_noise(*, original=False):
@@ -147,18 +148,6 @@ class StagedEditPipeline(StagedConditioning, QwenImageEditPlusPipeline):
 
 class StagedOriginalPipeline(StagedConditioning, QwenImageEditPipeline):
     pass
-
-
-def rms_norm(layer, hidden_states):
-    # Preserve the eager BF16 rounding point before the learned scale.
-    variance = hidden_states.float().square().mean(-1, keepdim=True)
-    output = hidden_states * torch.rsqrt(variance + layer.eps)
-    if layer.weight is None:
-        return output.to(hidden_states.dtype)
-    if layer.weight.dtype in (torch.float16, torch.bfloat16):
-        output = output.to(layer.weight.dtype)
-    output = output * layer.weight
-    return output if layer.bias is None else output + layer.bias
 
 
 def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests=None):
