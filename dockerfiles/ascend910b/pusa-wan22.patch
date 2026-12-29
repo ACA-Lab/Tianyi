@@ -1,0 +1,70 @@
+--- a/diffsynth/models/lora.py
++++ b/diffsynth/models/lora.py
+@@ -54,7 +54,4 @@
+         computation_device = device
+         computation_dtype = dtype
+-        if computation_device == torch.device("cpu"):
+-            if torch.npu.is_available():
+-                computation_device = torch.device("npu")
+         if computation_dtype == torch.float8_e4m3fn:
+             computation_dtype = torch.float32
+--- a/diffsynth/models/model_manager_wan22.py
++++ b/diffsynth/models/model_manager_wan22.py
+@@ -273,6 +273,4 @@
+         torch_dtype=torch.float16,
+         device="cuda",
+-        model_id_list: List[Preset_model_id] = [],
+-        downloading_priority: List[Preset_model_website] = ["ModelScope", "HuggingFace"],
+         file_path_list: List[str] = [],
+     ):
+@@ -282,5 +280,4 @@
+         self.model_path = []
+         self.model_name = []
+-        downloaded_files = download_models(model_id_list, downloading_priority) if len(model_id_list) > 0 else []
+         self.model_detector = [
+             ModelDetectorFromSingleFile(model_loader_configs),
+@@ -289,5 +286,5 @@
+             ModelDetectorFromPatchedSingleFile(patch_model_loader_configs),
+         ]
+-        self.load_models(downloaded_files + file_path_list)
++        self.load_models(file_path_list)
+
+
+@@ -368,5 +365,5 @@
+
+         if not is_loaded:
+-            print(f"    Cannot load LoRA for {model_type} model: {file_path}")
++            raise RuntimeError(f"Cannot load LoRA for {model_type} model: {file_path}")
+
+     def load_loras_wan22_lightx2v(self, file_path="", state_dict={}, lora_alpha=1.0, model_type="high", lora_down_key=".lora_down.weight", lora_up_key=".lora_up.weight"):
+--- a/diffsynth/models/wan_video_pusa.py
++++ b/diffsynth/models/wan_video_pusa.py
+@@ -197,9 +197,8 @@
+
+ def rope_apply(x, freqs, num_heads):
+-    pairs = x.float().reshape(*x.shape[:2], num_heads, -1, 2)
+-    real, imag = pairs.unbind(-1)
+-    cos, sin = freqs.unbind(-1)
+-    rotated = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
+-    return rotated.reshape_as(x).to(x.dtype)
++    # NPU lacks the complex128 path used by Wan2.2 for rotary embeddings.
++    pairs = x.cpu().double().reshape(*x.shape[:2], num_heads, -1, 2)
++    rotated = torch.view_as_complex(pairs) * freqs
++    return torch.view_as_real(rotated).flatten(2).to(device=x.device, dtype=x.dtype)
+
+
+@@ -487,5 +486,4 @@
+             self.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+         ], dim=-1).reshape(f * h * w, 1, -1)
+-        freqs = torch.view_as_real(freqs).float().to(x.device)
+
+         def create_custom_forward(module):
+--- a/diffsynth/pipelines/wan22_video_pusa_multi_frames.py
++++ b/diffsynth/pipelines/wan22_video_pusa_multi_frames.py
+@@ -725,5 +725,5 @@
+         dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+         dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+
+     # TeaCache

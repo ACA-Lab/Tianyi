@@ -3088,7 +3088,7 @@ RUN . /tmp/video-sources.env \
         "$deps/pydantic_core" "$deps/pydantic_core-2.50.1.dist-info" "$root/" \
     && rm /tmp/fastwan.tgz /tmp/video-sources.env /tmp/fastwan-full.patch
 
-FROM ascend_env AS ascend_inference
+FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
 COPY deci-v1.env /tmp/
@@ -3898,4 +3898,25 @@ RUN --mount=type=bind,source=ascend910b/z-image-rope.patch,target=/tmp/z-image-r
     && patch -d /opt/klein039 -p1 --no-backup-if-mismatch --fuzz=0 < /tmp/z-image-rope.patch \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
-COPY --from=ascend_adapters /opt/adapters/ /opt/tianyi/
+# Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
+FROM ascend_adapters AS ascend_video_adapters
+RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
+    --mount=type=bind,source=ascend910b/pusa-wan22.patch,target=/tmp/pusa-wan22.patch \
+    root=/opt/adapters/pusa-wan22 \
+    && mkdir -p "$root/diffsynth" \
+    && cd /tmp/pusa/diffsynth \
+    && cp ../LICENSE "$root/" \
+    && cp --parents configs/__init__.py configs/model_config.py data/__init__.py data/video.py \
+        models/__init__.py models/model_manager.py models/model_manager_wan22.py models/lora.py models/utils.py models/wan_video_*.py \
+        pipelines/__init__.py pipelines/base.py pipelines/wan22_video_pusa_multi_frames.py \
+        prompters/__init__.py prompters/base_prompter.py prompters/wan_prompter.py \
+        schedulers/__init__.py schedulers/flow_match_pusa_v2v.py vram_management/*.py "$root/diffsynth/" \
+    && cd "$root/diffsynth" \
+    && printf '%s\n' 'from .models.model_manager_wan22 import ModelManagerWan22' \
+        'from .pipelines.wan22_video_pusa_multi_frames import Wan22VideoPusaMultiFramesPipeline' \
+        'from .data.video import save_video' > __init__.py \
+    && sed -i '/^from \.downloader/,/^from \.\.configs\.model_config/ { /^from \.lora\|^from \.\.configs/!d; }' models/model_manager_wan22.py \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22.patch
+
+FROM ascend_base AS ascend_inference
+COPY --from=ascend_video_adapters /opt/adapters/ /opt/tianyi/
