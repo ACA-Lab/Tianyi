@@ -1080,6 +1080,7 @@
 - [Cosmos-H Surgical Simulator](cosmos_h_surgical_simulator/)
 - [Diffusion-As-Shader](diffusion_as_shader/)
 - [StableAnimator](stable_animator/)
+- [Show-1 Base](show_1_base/)
 
 ## LTX
 

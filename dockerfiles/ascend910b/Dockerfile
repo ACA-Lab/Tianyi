@@ -3112,6 +3112,14 @@ RUN --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
     && sed -i '/^class WanVaceMP/,$d' "$root/wan/vace.py" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/wan21-vace.patch
 
+ARG SHOW_1_REVISION=35a71b6b107d7b73b730d26eeaacf64aa0e58d39
+RUN root=/opt/adapters/show-1 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/showlab/Show-1/tar.gz/$SHOW_1_REVISION" -o /tmp/show-1.tgz \
+    && echo "8a2a767a6cb1a68319fb7b04953b8e5f3f1ee4f4fc8ca59e0a3783628d2c5e8c  /tmp/show-1.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/show-1.tgz --strip-components=1 -C "$root" --wildcards '*/showone' '*/LICENSE' \
+    && rm /tmp/show-1.tgz
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
