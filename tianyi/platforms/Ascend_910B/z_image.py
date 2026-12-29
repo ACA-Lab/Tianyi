@@ -1,0 +1,16 @@
+from pathlib import Path
+
+from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
+from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+def main(name, loader):
+    use_fp32()
+    config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+
+    def load_pipeline(settings):
+        return loader(settings, offload=False).to("npu:0")
+
+    with cpu_generator():
+        run_cli(load_pipeline, config, "Generate images with Z-Image on Ascend 910B.")
