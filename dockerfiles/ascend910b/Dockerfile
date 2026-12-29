@@ -2809,6 +2809,10 @@ RUN --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
     && sed -i 's/torch\.cuda\.empty_cache()/torch.npu.empty_cache()/g' pipeline.py models/renderer.py models/wan_diffusion.py \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/bernini.patch
 
+RUN root=/opt/adapters/bernini-mlx \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.57.3 diffusers==0.35.2 \
+    && ln -s /opt/libreflux/accelerate* "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
