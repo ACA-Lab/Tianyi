@@ -1218,6 +1218,7 @@
 - [Stable Fast 3D](stable_fast_3d/)
 - [TRELLIS Text Base](trellis_text_base/)
 - [TRELLIS Text Large](trellis_text_large/)
+- [TRELLIS Text XLarge](trellis_text_xlarge/)
 - [TRELLIS.2-4B](trellis2_4b/)
 - [TRELLIS.2 GGUF Q4](trellis2_gguf_q4/)
 - [TriplaneGaussian](triplanegaussian/)
