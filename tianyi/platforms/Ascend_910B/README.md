@@ -144,6 +144,7 @@
 
 - [Jayn7 Z-Image Q4_K_S](jayn7_z_image_q4_k_s/)
 - [Jayn7 Z-Image-Turbo Q4_K_S](jayn7_z_image_turbo_q4_k_s/)
+- [Unsloth Z-Image Q8_0](unsloth_z_image_q8/)
 - [Juggernaut Z-Image V1](juggernaut_z_image/)
 - [Pixel Art Style](pixel_art_z_image_turbo/)
 - [Qinglong Detailed Eyes](qinglong_detailed_eyes/)
