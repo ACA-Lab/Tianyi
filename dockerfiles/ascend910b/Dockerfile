@@ -3519,3 +3519,14 @@ RUN . /tmp/model-sources.env \
     && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_7b/main.yaml" \
     && rm /tmp/seedvr2.tgz /tmp/seedvr2-a100.patch /tmp/seedvr2.patch /tmp/model-sources.env \
     && python -m pip install --no-cache-dir --no-deps --target "$root/deps" rotary-embedding-torch==0.5.3 beartype==0.18.5
+
+# The shape pipeline exports meshes directly and skips the optional PyMeshLab reducers.
+RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/hunyuan3d2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-2/tar.gz/$HUNYUAN3D_2_REVISION" -o /tmp/hunyuan3d2.tgz \
+    && echo '52b7c9647e457f9b4055e3488e06e675117eae01d6c48b28d8ec1b869a697b2c  /tmp/hunyuan3d2.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/hunyuan3d2.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/hy3dgen/__init__.py' '*/hy3dgen/shapegen' '*/LICENSE' '*/NOTICE' \
+    && sed -i '/^from \.postprocessors import /d' "$root/hy3dgen/shapegen/__init__.py" \
+    && rm /tmp/hunyuan3d2.tgz
