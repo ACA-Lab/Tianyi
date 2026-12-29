@@ -97,6 +97,17 @@ def evaluate_variant(
     )
 
 
+def summarize_variants(dest, options):
+    scores = {}
+    for variant in options["vbench_variants"]:
+        metrics = json.loads((dest / variant / "vbench_metrics.json").read_text())
+        scores[variant] = metrics["vbench_macro_mean_16"]
+    result = {"variant_macro_means": scores}
+    if options.get("vbench_merge_variants", True):
+        result["mean_of_variant_macros"] = sum(scores.values()) / len(scores)
+    (dest / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Directory under tianyi/models")
@@ -122,20 +133,10 @@ def main():
         evaluate_variant(args.model, dest, options, **stage)
         return
 
-    scores = {}
     for variant in variants:
-        folder = dest / variant
-        evaluate_variant(args.model, folder, options, variant=variant, **stage)
-        if args.generate_only:
-            continue
-        metrics = json.loads((folder / "vbench_metrics.json").read_text())
-        scores[variant] = metrics["vbench_macro_mean_16"]
-    if args.generate_only:
-        return
-    result = {"variant_macro_means": scores}
-    if options.get("vbench_merge_variants", True):
-        result["mean_of_variant_macros"] = sum(scores.values()) / len(scores)
-    (dest / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+        evaluate_variant(args.model, dest / variant, options, variant=variant, **stage)
+    if not args.generate_only:
+        summarize_variants(dest, options)
 
 
 if __name__ == "__main__":

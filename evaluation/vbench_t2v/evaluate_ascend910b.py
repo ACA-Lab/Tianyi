@@ -6,7 +6,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.vbench_t2v.evaluate import ROOT, write_requests
+from evaluation.vbench_t2v.evaluate import ROOT, summarize_variants, write_requests
 
 
 def expected_frames(model_dir, config):
@@ -55,8 +55,17 @@ def evaluate(*, image_conditioned=False):
     args = parser.parse_args()
     model_dir = ROOT / "tianyi/models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
-    model = ROOT / "tianyi/platforms/Ascend_910B" / args.model
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-ascend910b"
+    if variants := config.get("vbench_variants"):
+        for variant in variants:
+            evaluate_variant(args, config, output / variant, variant=variant)
+        summarize_variants(output, config)
+    else:
+        evaluate_variant(args, config, output, image_conditioned=image_conditioned)
+
+
+def evaluate_variant(args, config, output, *, image_conditioned=False, variant=None):
+    model = ROOT / "tianyi/platforms/Ascend_910B" / args.model
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     judge_env = {**env, "TIANYI_ASCEND_PYTHONPATH": "/opt/vbench:/opt/pixart"}
@@ -72,6 +81,8 @@ def evaluate(*, image_conditioned=False):
     inference_args = (
         config.get("vbench_i2v_inference_args", []) if image_conditioned else []
     )
+    if variant:
+        inference_args = ["--variant", variant]
     subprocess.run(
         [model / "run.sh", "--requests", "/outputs/requests.jsonl", *inference_args],
         env=env,
@@ -80,7 +91,7 @@ def evaluate(*, image_conditioned=False):
     options = ["--device", "cpu"]
     frames = args.expected_frames
     if frames is None:
-        frames = expected_frames(model_dir, config)
+        frames = expected_frames(ROOT / "tianyi/models" / args.model, config)
     if frames is not None:
         options.extend(["--expected-frames", str(frames)])
     if image_conditioned and config.get("vbench_i2v_disable_tf32"):
