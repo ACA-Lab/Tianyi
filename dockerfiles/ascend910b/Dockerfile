@@ -2834,6 +2834,20 @@ RUN --mount=type=bind,source=void-pass1.patch,target=/tmp/void-pass1.patch \
     && ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$root/bin/ffmpeg" \
     && ln -s /opt/wan/cv2 /opt/wan/timm /opt/wan/imageio /opt/tianyi/spatialedit/tokenizers* "$root/"
 
+ARG LONGVIE2_REVISION=8740d2ee07245556750735193e0149dcd4d989f0
+RUN --mount=type=bind,source=longvie2-a100.patch,target=/tmp/longvie2-a100.patch \
+    --mount=type=bind,source=ascend910b/longvie2.patch,target=/tmp/longvie2.patch \
+    root=/opt/adapters/longvie2 && mkdir -p "$root" \
+    && source="LongVie-$LONGVIE2_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/Vchitect/LongVie/tar.gz/$LONGVIE2_REVISION" -o /tmp/longvie.tgz \
+    && echo '5984fb090b16d843c817d1c99fc300207cc23537d26905b675258e67ba4ccde1  /tmp/longvie.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/longvie.tgz --strip-components=1 -C "$root" \
+        "$source/diffsynth" "$source/utils/models/vda" "$source/README.md" \
+    && rm /tmp/longvie.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2.patch \
+    && ln -s /opt/insightface/easydict /opt/comfy/sentencepiece* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

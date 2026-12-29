@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -15,7 +16,13 @@ SIZE = (640, 352)
 FRAME_COUNT = 81
 
 
-def decode(path):
+def video_size(path):
+    if shutil.which("ffprobe") is None:
+        import av
+
+        with av.open(str(path)) as container:
+            video = container.streams.video[0]
+            return video.width, video.height
     probe = subprocess.check_output(
         [
             "ffprobe",
@@ -32,6 +39,11 @@ def decode(path):
         text=True,
     )
     stream = json.loads(probe)["streams"][0]
+    return stream["width"], stream["height"]
+
+
+def decode(path):
+    width, height = video_size(path)
     raw = subprocess.check_output(
         [
             "ffmpeg",
@@ -48,9 +60,7 @@ def decode(path):
             "pipe:1",
         ]
     )
-    return np.frombuffer(raw, dtype=np.uint8).reshape(
-        -1, stream["height"], stream["width"], 3
-    )
+    return np.frombuffer(raw, dtype=np.uint8).reshape(-1, height, width, 3)
 
 
 def score_scene(scene, reference_path, generated_path):

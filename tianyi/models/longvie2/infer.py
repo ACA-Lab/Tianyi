@@ -14,9 +14,10 @@ FRAMES = 81
 FPS = 16
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda", vram_limit=None, persistent_params=None):
     # Query the CUDA budget before loading the checkpoints into host memory.
-    free_bytes, _ = torch.cuda.mem_get_info()
+    if vram_limit is None and persistent_params is None:
+        vram_limit = torch.cuda.mem_get_info()[0] / 1024**3
     from diffsynth.pipelines.wan_video_new_longvie import LongViePipeline, ModelConfig
 
     base = Path(snapshot_download(**config["base"]))
@@ -33,7 +34,7 @@ def load_pipeline(config):
     )
     pipe = LongViePipeline.from_pretrained(
         torch_dtype=torch.bfloat16,
-        device="cuda",
+        device=device,
         use_usp=False,
         model_configs=[
             ModelConfig(path=shards, offload_device="cpu"),
@@ -49,7 +50,10 @@ def load_pipeline(config):
         ring_degree=1,
         ulysses_degree=1,
     )
-    pipe.enable_vram_management(vram_limit=free_bytes / 1024**3, vram_buffer=4)
+    if persistent_params is None:
+        pipe.enable_vram_management(vram_limit=vram_limit, vram_buffer=4)
+    else:
+        pipe.enable_vram_management(num_persistent_param_in_dit=persistent_params)
     return pipe
 
 
@@ -62,9 +66,11 @@ def control_frames(path):
     return [Image.fromarray(frame.asnumpy()).resize(SIZE) for frame in reader]
 
 
-def generate(requests, steps):
+def generate(
+    requests, steps, *, device="cuda", vram_limit=None, persistent_params=None
+):
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device, vram_limit, persistent_params)
     from diffsynth import save_video
 
     for request in requests:
@@ -90,12 +96,17 @@ def generate(requests, steps):
         save_video(video, str(destination), fps=FPS, quality=10)
 
 
-def main():
+def main(*, device="cuda", persistent_params=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=50)
     args = parser.parse_args()
-    generate(json.loads(args.requests.read_text()), args.steps)
+    generate(
+        json.loads(args.requests.read_text()),
+        args.steps,
+        device=device,
+        persistent_params=persistent_params,
+    )
 
 
 if __name__ == "__main__":

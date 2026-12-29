@@ -1,0 +1,97 @@
+--- a/diffsynth/__init__.py
++++ b/diffsynth/__init__.py
+@@ -1,6 +1 @@
+-from .data import *
+-from .models import *
+-from .prompters import *
+-from .schedulers import *
+-from .pipelines import *
+-from .controlnets import *
++from .data import save_video
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -2 +1,0 @@
+-from modelscope import snapshot_download
+@@ -15,0 +15 @@
++        from modelscope import snapshot_download
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -68,0 +69,2 @@
++    device = position.device
++    position = position.cpu()
+@@ -72 +74 @@
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+@@ -94,3 +96,3 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
++    real, imag = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    cos, sin = freqs.unbind(-1)
++    x_out = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(2)
+--- a/diffsynth/models/wan_video_dit_dual_control.py
++++ b/diffsynth/models/wan_video_dit_dual_control.py
+@@ -8,0 +9 @@
++from .wan_video_dit import rope_apply, sinusoidal_embedding_1d
+@@ -68,7 +68,0 @@
+-def sinusoidal_embedding_1d(dim, position):
+-    sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+-        10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+-    x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
+-
+-
+@@ -90,8 +83,0 @@
+-
+-
+-def rope_apply(x, freqs, num_heads):
+-    x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
+--- a/diffsynth/pipelines/__init__.py
++++ b/diffsynth/pipelines/__init__.py
+@@ -1,15 +0,0 @@
+-from .sd_image import SDImagePipeline
+-from .sd_video import SDVideoPipeline
+-from .sdxl_image import SDXLImagePipeline
+-from .sdxl_video import SDXLVideoPipeline
+-from .sd3_image import SD3ImagePipeline
+-from .hunyuan_image import HunyuanDiTImagePipeline
+-from .svd_video import SVDVideoPipeline
+-from .flux_image import FluxImagePipeline
+-from .cog_video import CogVideoPipeline
+-from .omnigen_image import OmnigenImagePipeline
+-from .pipeline_runner import SDVideoPipelineRunner
+-from .hunyuan_video import HunyuanVideoPipeline
+-from .step_video import StepVideoPipeline
+-from .wan_video import WanVideoPipeline
+-KolorsImagePipeline = SDXLImagePipeline
+--- a/diffsynth/pipelines/wan_video_new_longvie.py
++++ b/diffsynth/pipelines/wan_video_new_longvie.py
+@@ -7 +6,0 @@
+-from modelscope import snapshot_download
+@@ -1156 +1155 @@
+-    freqs = torch.cat([
++    freqs = torch.view_as_real(torch.cat([
+@@ -1160 +1159 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)).float().to(x.device)
+@@ -1182 +1181 @@
+-    freqs_history = torch.cat([
++    freqs_history = torch.view_as_real(torch.cat([
+@@ -1186 +1185 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)).float().to(x.device)
+@@ -1319 +1317,0 @@
+-
+--- a/diffsynth/utils/__init__.py
++++ b/diffsynth/utils/__init__.py
+@@ -7 +6,0 @@
+-from modelscope import snapshot_download
+@@ -105 +104 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -198,0 +198 @@
++                from modelscope import snapshot_download
