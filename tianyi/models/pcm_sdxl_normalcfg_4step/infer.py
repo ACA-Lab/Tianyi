@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(4)
     source = snapshot_download(**config["base"])
     pipe = StableDiffusionXLPipeline.from_pretrained(
@@ -26,7 +26,7 @@ def load_pipeline(config):
         str(adapter.parent), weight_name=adapter.name, adapter_name="pcm4"
     )
     pipe.set_adapters(["pcm4"], adapter_weights=[1.0])
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
