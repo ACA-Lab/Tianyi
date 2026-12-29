@@ -25,7 +25,7 @@ CLIP_FILES = [
 ]
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, *, device="cuda"):
     torch.set_num_threads(4)
     model = Path(
         snapshot_download(**checkpoint, allow_patterns=["pipeline.json", "ckpts/*"])
@@ -61,7 +61,7 @@ def load_pipeline(checkpoint):
         settings["text_cond_model"] = str(clip_stage)
         (stage / "pipeline.json").write_text(json.dumps(config))
         pipe = TrellisTextTo3DPipeline.from_pretrained(str(stage))
-    pipe.cuda()
+    pipe.to(torch.device(device))
     return pipe
 
 
@@ -84,12 +84,12 @@ def generate(pipe, condition, seed, output, steps=None):
     ).export(output)
 
 
-def main(config):
+def main(config, *, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    pipe = load_pipeline(json.loads(config.read_text()))
+    pipe = load_pipeline(json.loads(config.read_text()), device=device)
     generate(pipe, args.prompt, args.seed, args.output, args.steps)

@@ -2872,6 +2872,23 @@ RUN --mount=type=bind,source=magictime/text-encoder.patch,target=/tmp/text-encod
         swift/tuners/rome/compute_u.py swift/tuners/rome/compute_v.py swift/tuners/rome/repr_tools.py \
     && for name in pandas pytz tzdata dateutil six.py; do ln -s "/opt/tianyi/digit/deps/$name" .; done
 
+ARG TRELLIS_TEXT_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
+ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
+RUN --mount=type=bind,source=trellis-text-inference.patch,target=/tmp/trellis-text-inference.patch \
+    --mount=type=bind,source=ascend910b/trellis.patch,target=/tmp/trellis.patch \
+    root=/opt/adapters/trellis-text && mesh="$root/trellis/representations/mesh/flexicubes" \
+    && src="TRELLIS-$TRELLIS_TEXT_REVISION" && flex="FlexiCubes-$TRELLIS_FLEXICUBES_REVISION" \
+    && mkdir -p "$mesh" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/microsoft/TRELLIS/tar.gz/$TRELLIS_TEXT_REVISION" -o /tmp/trellis.tgz \
+    && echo '63bb28b6eee2e47c1ffb40c563646a0be3331c7c435014571a37b02f4bc2d86d  /tmp/trellis.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/trellis.tgz -C "$root" --strip-components=1 "$src/trellis" "$src/LICENSE" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/MaxtirError/FlexiCubes/tar.gz/$TRELLIS_FLEXICUBES_REVISION" -o /tmp/flex.tgz \
+    && echo 'a42d0f391e5df12062686b8807b3f315d39ee6c087f90f382236657a664e1dbd  /tmp/flex.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/flex.tgz -C "$mesh" --strip-components=1 "$flex/flexicubes.py" "$flex/tables.py" "$flex/LICENSE.txt" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-text-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis.patch \
+    && ln -s /opt/insightface/easydict "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

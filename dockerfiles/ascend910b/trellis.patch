@@ -1,0 +1,203 @@
+--- a/trellis/__init__.py
++++ b/trellis/__init__.py
+@@ -4 +3,0 @@
+-from . import renderers
+--- a/trellis/models/__init__.py
++++ b/trellis/models/__init__.py
+@@ -58,7 +58 @@
+-        from huggingface_hub import hf_hub_download
+-        path_parts = path.split('/')
+-        repo_id = f'{path_parts[0]}/{path_parts[1]}'
+-        model_name = '/'.join(path_parts[2:])
+-        config_file = hf_hub_download(repo_id, f"{model_name}.json")
+-        model_file = hf_hub_download(repo_id, f"{model_name}.safetensors")
+-
++        raise FileNotFoundError(path)
+--- a/trellis/models/structured_latent_vae/decoder_gs.py
++++ b/trellis/models/structured_latent_vae/decoder_gs.py
+@@ -0,0 +1 @@
++from __future__ import annotations
+@@ -8 +9 @@
+-from ...representations import Gaussian
++
+@@ -92,0 +94 @@
++            from ...representations.gaussian import Gaussian
+--- a/trellis/models/structured_latent_vae/decoder_rf.py
++++ b/trellis/models/structured_latent_vae/decoder_rf.py
+@@ -0,0 +1 @@
++from __future__ import annotations
+@@ -8 +9 @@
+-from ...representations import Strivec
++
+@@ -82,0 +84 @@
++            from ...representations.radiance_field import Strivec
+--- a/trellis/modules/attention/full_attn.py
++++ b/trellis/modules/attention/full_attn.py
+@@ -9 +9 @@
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B import trellis_attention as flash_attn
+--- a/trellis/modules/sparse/__init__.py
++++ b/trellis/modules/sparse/__init__.py
+@@ -69 +68,0 @@
+-    'SparseInverseConv3d': 'conv',
+--- a/trellis/modules/sparse/attention/full_attn.py
++++ b/trellis/modules/sparse/attention/full_attn.py
+@@ -9 +9 @@
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B import trellis_attention as flash_attn
+--- a/trellis/modules/sparse/attention/serialized_attn.py
++++ b/trellis/modules/sparse/attention/serialized_attn.py
+@@ -11 +11 @@
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B import trellis_attention as flash_attn
+--- a/trellis/modules/sparse/attention/windowed_attn.py
++++ b/trellis/modules/sparse/attention/windowed_attn.py
+@@ -10 +10 @@
+-    import flash_attn
++    from tianyi.platforms.Ascend_910B import trellis_attention as flash_attn
+@@ -42,2 +42,2 @@
+-    shifted_coords = tensor.coords.clone().detach()
+-    shifted_coords[:, 1:] += torch.tensor(shift_window, device=tensor.device, dtype=torch.int32).unsqueeze(0)
++    shifted_coords = tensor.coords.detach().cpu().clone()
++    shifted_coords[:, 1:] += torch.tensor(shift_window, device='cpu', dtype=torch.int32).unsqueeze(0)
+@@ -49,2 +49,2 @@
+-    shifted_coords[:, 1:] //= torch.tensor(window_size, device=tensor.device, dtype=torch.int32).unsqueeze(0)
+-    shifted_indices = (shifted_coords * torch.tensor(OFFSET, device=tensor.device, dtype=torch.int32).unsqueeze(0)).sum(dim=1)
++    shifted_coords[:, 1:] //= torch.tensor(window_size, device='cpu', dtype=torch.int32).unsqueeze(0)
++    shifted_indices = (shifted_coords * torch.tensor(OFFSET, device='cpu', dtype=torch.int32).unsqueeze(0)).sum(dim=1)
+@@ -53 +53 @@
+-    bwd_indices[fwd_indices] = torch.arange(fwd_indices.shape[0], device=tensor.device)
++    bwd_indices[fwd_indices] = torch.arange(fwd_indices.shape[0], device='cpu')
+@@ -55 +55 @@
+-    seq_batch_indices = torch.arange(seq_lens.shape[0], device=tensor.device, dtype=torch.int32) // OFFSET[0]
++    seq_batch_indices = torch.arange(seq_lens.shape[0], device='cpu', dtype=torch.int32) // OFFSET[0]
+@@ -60 +60 @@
+-    return fwd_indices, bwd_indices, seq_lens, seq_batch_indices
++    return fwd_indices.to(tensor.device), bwd_indices.to(tensor.device), seq_lens, seq_batch_indices
+--- a/trellis/modules/sparse/basic.py
++++ b/trellis/modules/sparse/basic.py
+@@ -46 +46 @@
+-                SparseTensorData = importlib.import_module('spconv.pytorch').SparseConvTensor
++                from tianyi.platforms.Ascend_910B.physx_sparse import NativeSparseTensorData as SparseTensorData
+@@ -76 +76 @@
+-                spatial_shape = list(coords.max(0)[0] + 1)[1:]
++                spatial_shape = list(coords.cpu().max(0)[0] + 1)[1:]
+@@ -78 +78 @@
+-                self.data._features = feats
++                self.data.features = feats
+@@ -119 +119 @@
+-        shape.append(coords[:, 0].max().item() + 1)
++        shape.append(coords[:, 0].cpu().max().item() + 1)
+@@ -124 +124 @@
+-        seq_len = torch.bincount(coords[:, 0], minlength=batch_size)
++        seq_len = torch.bincount(coords[:, 0].cpu().long(), minlength=batch_size)
+@@ -255,18 +255 @@
+-            new_data = SparseTensorData(
+-                self.data.features.reshape(self.data.features.shape[0], -1),
+-                self.data.indices,
+-                self.data.spatial_shape,
+-                self.data.batch_size,
+-                self.data.grid,
+-                self.data.voxel_num,
+-                self.data.indice_dict
+-            )
+-            new_data._features = feats
+-            new_data.benchmark = self.data.benchmark
+-            new_data.benchmark_record = self.data.benchmark_record
+-            new_data.thrust_allocator = self.data.thrust_allocator
+-            new_data._timer = self.data._timer
+-            new_data.force_algo = self.data.force_algo
+-            new_data.int8_scale = self.data.int8_scale
+-            if coords is not None:
+-                new_data.indices = coords
++            new_data = SparseTensorData(feats, self.data.indices if coords is None else coords, self.data.spatial_shape, self.data.batch_size)
+--- a/trellis/modules/sparse/conv/__init__.py
++++ b/trellis/modules/sparse/conv/__init__.py
+@@ -21 +21 @@
+-    from .conv_spconv import *
++    from tianyi.platforms.Ascend_910B.trellis_sparse import SparseConv3d
+--- a/trellis/modules/sparse/spatial.py
++++ b/trellis/modules/sparse/spatial.py
+@@ -27 +27 @@
+-        coord = list(input.coords.unbind(dim=-1))
++        coord = list(input.coords.cpu().unbind(dim=-1))
+@@ -37 +37 @@
+-            torch.zeros(code.shape[0], input.feats.shape[1], device=input.feats.device, dtype=input.feats.dtype),
++            torch.zeros(code.shape[0], input.feats.shape[1], device='cpu', dtype=input.feats.dtype),
+@@ -40 +40 @@
+-            src=input.feats,
++            src=input.feats.cpu(),
+@@ -48 +48 @@
+-        out = SparseTensor(new_feats, new_coords, input.shape,)
++        out = SparseTensor(new_feats.to(input.device), new_coords.to(input.device), input.shape,)
+@@ -54 +54 @@
+-        out.register_spatial_cache(f'upsample_{factor}_idx', idx)
++        out.register_spatial_cache(f'upsample_{factor}_idx', idx.to(input.device))
+--- a/trellis/modules/utils.py
++++ b/trellis/modules/utils.py
+@@ -13 +12,0 @@
+-    sp.SparseInverseConv3d,
+--- a/trellis/pipelines/__init__.py
++++ b/trellis/pipelines/__init__.py
+@@ -20,3 +20 @@
+-        from huggingface_hub import hf_hub_download
+-        config_file = hf_hub_download(path, "pipeline.json")
+-
++        raise FileNotFoundError(path)
+--- a/trellis/pipelines/base.py
++++ b/trellis/pipelines/base.py
+@@ -33,3 +33 @@
+-            from huggingface_hub import hf_hub_download
+-            config_file = hf_hub_download(path, "pipeline.json")
+-
++            raise FileNotFoundError(path)
+@@ -41,5 +39 @@
+-            try:
+-                _models[k] = models.from_pretrained(f"{path}/{v}")
+-            except:
+-                _models[k] = models.from_pretrained(v)
+-
++            _models[k] = models.from_pretrained(os.path.join(path, v))
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -194 +194 @@
+-        coords = torch.argwhere(decoder(z_s)>0)[:, [0, 2, 3, 4]].int()
++        coords = torch.argwhere(decoder(z_s).cpu() > 0)[:, [0, 2, 3, 4]].int().to(self.device)
+--- a/trellis/pipelines/trellis_text_to_3d.py
++++ b/trellis/pipelines/trellis_text_to_3d.py
+@@ -71,2 +71,2 @@
+-        model = CLIPTextModel.from_pretrained(name)
+-        tokenizer = AutoTokenizer.from_pretrained(name)
++        model = CLIPTextModel.from_pretrained(name, local_files_only=True)
++        tokenizer = AutoTokenizer.from_pretrained(name, local_files_only=True)
+@@ -74 +74 @@
+-        model = model.cuda()
++        model = model.to("npu")
+@@ -88 +88 @@
+-        tokens = encoding['input_ids'].cuda()
++        tokens = encoding['input_ids'].to(self.text_cond_model['model'].device)
+@@ -139 +139 @@
+-        coords = torch.argwhere(decoder(z_s)>0)[:, [0, 2, 3, 4]].int()
++        coords = torch.argwhere(decoder(z_s).cpu() > 0)[:, [0, 2, 3, 4]].int().to(self.device)
+@@ -248 +248 @@
+-        return torch.tensor(vertices).int().cuda()
++        return torch.tensor(vertices).int().to(self.device)
+@@ -274 +274 @@
+-            torch.arange(num_samples).repeat_interleave(coords.shape[0], 0)[:, None].int().cuda(),
++            torch.arange(num_samples).repeat_interleave(coords.shape[0], 0)[:, None].int().to(self.device),
+--- a/trellis/representations/__init__.py
++++ b/trellis/representations/__init__.py
+@@ -1,3 +0,0 @@
+-from .radiance_field import Strivec
+-from .octree import DfsOctree as Octree
+-from .gaussian import Gaussian
+--- a/trellis/representations/mesh/cube2mesh.py
++++ b/trellis/representations/mesh/cube2mesh.py
+@@ -59 +59 @@
+-    def __init__(self, device="cuda", res=64, use_color=True):
++    def __init__(self, device="cpu", res=64, use_color=True):
+@@ -107,2 +107,2 @@
+-        coords = cubefeats.coords[:, 1:]
+-        feats = cubefeats.feats
++        coords = cubefeats.coords[:, 1:].cpu()
++        feats = cubefeats.feats.cpu()
