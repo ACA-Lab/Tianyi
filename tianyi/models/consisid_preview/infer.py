@@ -16,9 +16,9 @@ REPO = "BestWishYsh/ConsisID-preview"
 REVISION = "950bc3f0902db44799e223a12ad972f9c52b341d"
 
 
-def face_conditions(model, reference):
+def face_conditions(model, reference, device="cuda"):
     helper, recognition, clip, analysis, mean, std = prepare_face_models(
-        model, device="cuda", dtype=torch.bfloat16
+        model, device=device, dtype=torch.bfloat16
     )
     identity, features, image, keypoints = process_face_embeddings_infer(
         helper,
@@ -27,7 +27,7 @@ def face_conditions(model, reference):
         mean,
         std,
         analysis,
-        "cuda",
+        device,
         torch.bfloat16,
         str(reference),
         is_align_face=True,
@@ -38,7 +38,9 @@ def face_conditions(model, reference):
 
 
 @torch.inference_mode()
-def generate(reference, prompt, seed, output):
+def generate(
+    reference, prompt, seed, output, *, device=None, generator_device="cuda:0"
+):
     model = snapshot_download(
         REPO,
         revision=REVISION,
@@ -55,11 +57,11 @@ def generate(reference, prompt, seed, output):
             "vae/*",
         ],
     )
-    conditions = face_conditions(model, reference)
+    conditions = face_conditions(model, reference, device or "cuda")
     pipeline = ConsisIDPipeline.from_pretrained(
         model, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipeline.enable_model_cpu_offload()
+    pipeline.enable_model_cpu_offload(device=device)
     frames = pipeline(
         **conditions,
         prompt=prompt,
@@ -67,13 +69,13 @@ def generate(reference, prompt, seed, output):
         num_inference_steps=50,
         guidance_scale=6.0,
         use_dynamic_cfg=False,
-        generator=torch.Generator("cuda:0").manual_seed(seed),
+        generator=torch.Generator(generator_device).manual_seed(seed),
     ).frames[0]
     output.parent.mkdir(parents=True, exist_ok=True)
     export_to_video(frames, str(output), fps=8)
 
 
-def main():
+def main(*, run=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
@@ -81,7 +83,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    generate(args.reference, args.prompt, args.seed, args.output)
+    run(args.reference, args.prompt, args.seed, args.output)
 
 
 if __name__ == "__main__":

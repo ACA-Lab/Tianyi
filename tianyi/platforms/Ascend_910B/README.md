@@ -1037,6 +1037,7 @@
 
 - [CogVideoX Disney 4000](cogvideox_disney_4000/)
 - [CogVideoX-2B](zai_cogvideox_2b/)
+- [ConsisID-preview](consisid_preview/)
 - [CogVideoX-Fun 2B InP](cogvideox_fun_2b_inp/)
 - [CogVideoX-Fun V1.1 Reward LoRAs](cogvideox_fun_v11_reward_loras/)
 - [CogVideoX-Fun V1.5 5B InP](cogvideox_fun_v15_5b_inp/)

@@ -2892,6 +2892,12 @@ RUN --mount=type=bind,source=trellis-text-inference.patch,target=/tmp/trellis-te
 RUN python -m pip install --no-cache-dir --no-deps --target /opt/adapters/sparsectrl \
         imageio==2.35.1 imageio-ffmpeg==0.5.1 pillow==10.4.0
 
+RUN root=/opt/adapters/consisid \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" consisid-eva-clip==1.0.2 \
+    && ln -s /opt/tianyi/arc2face/facexlib* /opt/tianyi/arc2face/filterpy /opt/flux/peft* \
+        /opt/insightface/insightface /opt/insightface/easydict /opt/insightface/prettytable \
+        /opt/comfy/sentencepiece* "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
