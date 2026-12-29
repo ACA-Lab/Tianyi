@@ -1261,6 +1261,7 @@
 - [Remade Muscle](remade_muscle/)
 - [Remade Painting](remade_painting/)
 - [Remade Robot Face Reveal](remade_robot_face_reveal/)
+- [Remade Squish](remade_squish/)
 - [Stable Video Diffusion Img2Vid](stable_video_diffusion_img2vid/)
 - [Stable Video Diffusion XT](stable_video_diffusion_xt/)
 - [VDO Stable Video Diffusion XT 1.1](vdo_svd_xt_1_1/)
