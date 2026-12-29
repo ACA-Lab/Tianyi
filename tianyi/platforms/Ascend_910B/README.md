@@ -151,6 +151,7 @@
 - [Z-Image De-Turbo](z_image_de_turbo/)
 - [Z-Image Fun Distill 4-Step 2603](z_image_fun_distill_4step/)
 - [Z-Image Turbo FP8 AIO](z_image_turbo_aio/)
+- [Z-Image-Turbo](z_image_turbo/)
 - [Z-Image-Turbo-Art](z_image_turbo_art/)
 - [Z-Image-Turbo DeJPEG Detailed](z_image_turbo_dejpeg/)
 - [Z-Image-Turbo SDNQ uint4](z_image_turbo_sdnq_uint4/)
