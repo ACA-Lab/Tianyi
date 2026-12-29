@@ -2,15 +2,33 @@
 
 import json
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 import torch
 from PIL import Image
 
 from tianyi.models.comfy_video import prepare_workspace, text_requests
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+@contextmanager
+def cpu_sampling():
+    import comfy.model_management as mm
+
+    supports_fp64 = mm.supports_fp64
+
+    def supports_double(device=None):
+        if device is not None and torch.device(device).type == "npu":
+            return False
+        return supports_fp64(device)
+
+    with cpu_generator(), patch.object(mm, "supports_fp64", supports_double):
+        yield
 
 
 @torch.inference_mode()
