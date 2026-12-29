@@ -13,7 +13,7 @@ from tianyi.models.wan_vace import load_pipeline
 
 
 @torch.inference_mode()
-def main():
+def main(device="cuda"):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
@@ -31,7 +31,7 @@ def main():
     pipe.scheduler = UniPCMultistepScheduler.from_config(
         pipe.scheduler.config, flow_shift=config["flow_shift"]
     )
-    pipe.to("cuda")
+    pipe.to(device)
     for row in requests:
         with Image.open(row["image"]) as source:
             first = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
