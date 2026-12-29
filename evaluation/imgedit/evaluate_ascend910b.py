@@ -68,6 +68,7 @@ JUDGE_451 = {
     "controlnet_sd15_inpaint",
     "controlnet_sd15_instructpix2pix",
     "dreamshaper_8_inpainting",
+    "sd15_inpainting",
     "benjamin_paine_sd15_inpainting",
     "benjamin_paine_sd15_img2img",
     "panelpainter",
