@@ -1,0 +1,23 @@
+--- a/models/FlexiAct_processor.py
++++ b/models/FlexiAct_processor.py
+@@ -4,2 +4,3 @@
+ from diffusers.models.attention import Attention
++from tianyi.platforms.Ascend_910B.flexiact.attention import attend
+ from typing import Optional, List
+@@ -181,5 +182,3 @@
+
+-        hidden_states = F.scaled_dot_product_attention(
+-            query, key, value, attn_mask=attention_mask, dropout_p=0.0, is_causal=False
+-        )
++        hidden_states = attend(query, key, value, attention_mask)
+
+@@ -206,2 +205,3 @@
+         encoder_hidden_states = encoder_hidden_states[:, :text_seq_length, :]
++        torch.npu.synchronize()
+         return hidden_states, encoder_hidden_states
+--- a/models/my_pipeline_i2v.py
++++ b/models/my_pipeline_i2v.py
+@@ -823,2 +823,3 @@
+
++                torch.npu.synchronize()
+                 # compute the previous noisy sample x_t -> x_t-1

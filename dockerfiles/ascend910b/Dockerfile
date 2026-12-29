@@ -3129,6 +3129,18 @@ RUN root=/opt/adapters/pidinet \
     && sed -i 's/torch.load(model_path)/torch.load(model_path, map_location="cpu", weights_only=True)/' "$root/tianyi_pidinet/pidi/__init__.py" \
     && rm -rf /tmp/pidinet /tmp/pidinet.txt
 
+ARG FLEXIACT_REVISION=de9fe1d536732c4d1a384577b5ae54f8fc1730d7
+RUN --mount=type=bind,source=ascend910b/flexiact.patch,target=/tmp/flexiact.patch \
+    root=/opt/adapters/flexiact \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/shiyi-zh0408/FlexiAct/tar.gz/$FLEXIACT_REVISION" -o /tmp/flexiact.tgz \
+    && echo '28d58fb3b7f1a3eda3cec99d5cb0ac084fe0ec901bc6d817760127badccf7ea8  /tmp/flexiact.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/flexiact.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/LICENSE' '*/models/FlexiAct_processor.py' '*/models/attention_processor.py' \
+        '*/models/autoencoder_kl_cogvideox.py' '*/models/my_CogVideoI2V.py' '*/models/my_pipeline_i2v.py' '*/scripts/utils.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flexiact.patch \
+    && rm /tmp/flexiact.tgz
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 

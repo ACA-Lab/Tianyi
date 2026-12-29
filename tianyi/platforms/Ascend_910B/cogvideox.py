@@ -15,6 +15,11 @@ from tianyi.platforms.Ascend_910B.noise import sfu_noise
 
 def load_on_ascend(config, *, pipeline_class=CogVideoXPipeline):
     pipe = load_pipeline(config, pipeline_class=pipeline_class)
+    use_cpu_rotary(pipe)
+    return pipe
+
+
+def use_cpu_rotary(pipe):
     rotary = pipe._prepare_rotary_positional_embeddings
 
     def position(height, width, num_frames, device):
@@ -22,7 +27,6 @@ def load_on_ascend(config, *, pipeline_class=CogVideoXPipeline):
         return cos.to(device), sin.to(device)
 
     pipe._prepare_rotary_positional_embeddings = position
-    return pipe
 
 
 def main(name):
