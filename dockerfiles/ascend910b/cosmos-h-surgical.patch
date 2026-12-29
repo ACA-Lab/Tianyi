@@ -1,0 +1,253 @@
+--- a/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
++++ b/cosmos_predict2/_src/predict2/action/datasets/gr00t_dreams/data/dataset.py
+@@ -1850,10 +1850,10 @@
+                 "ai_caption": "",
+                 "text": text,
+-                "t5_text_embeddings": torch.zeros(512, 1024, dtype=torch.bfloat16).cuda(),
+-                "t5_text_mask": torch.ones(512, dtype=torch.int64).cuda(),
++                "t5_text_embeddings": torch.zeros(512, 1024, dtype=torch.bfloat16),
++                "t5_text_mask": torch.ones(512, dtype=torch.int64),
+                 "fps": 4,
+-                "image_size": 256 * torch.ones(4).cuda(),
++                "image_size": 256 * torch.ones(4),
+                 "num_frames": 13,
+-                "padding_mask": torch.zeros(1, 256, 256).cuda(),
++                "padding_mask": torch.zeros(1, 256, 256),
+             }
+             return data
+@@ -1864,6 +1864,5 @@
+                 f"(episode={trajectory_id}, base_idx={base_index}): {e}"
+             )
+-            print("Retrying with a random index...")
+-            return self.__getitem__(randint(0, len(self) - 1))
++            raise
+
+
+--- a/cosmos_predict2/_src/predict2/action/inference/inference_open_h.py
++++ b/cosmos_predict2/_src/predict2/action/inference/inference_open_h.py
+@@ -83,5 +83,5 @@
+     construct_modality_config_and_transforms,
+ )
+-from cosmos_predict2._src.predict2.action.inference.inference_pipeline import (
++from tianyi.platforms.Ascend_910B.cosmos_h_surgical_simulator.pipeline import (
+     ActionVideo2WorldInference,
+ )
+@@ -222,6 +222,6 @@
+     np.random.seed(args.seed)
+     torch.manual_seed(args.seed)
+-    if torch.cuda.is_available():
+-        torch.cuda.manual_seed_all(args.seed)
++    if torch.npu.is_available():
++        torch.npu.manual_seed_all(args.seed)
+
+     embodiment = args.embodiment
+@@ -300,5 +300,5 @@
+     )
+
+-    mem_bytes = torch.cuda.memory_allocated()
++    mem_bytes = torch.npu.memory_allocated()
+     logger.info(f"GPU memory after model load: {mem_bytes / (1024**3):.2f} GB")
+
+@@ -383,5 +383,5 @@
+
+                 # Run inference
+-                torch.cuda.synchronize()
++                torch.npu.synchronize()
+                 chunk_start_time = time.perf_counter()
+
+@@ -394,5 +394,5 @@
+                 )
+
+-                torch.cuda.synchronize()
++                torch.npu.synchronize()
+                 chunk_end_time = time.perf_counter()
+                 chunk_inference_time = chunk_end_time - chunk_start_time
+@@ -459,9 +459,5 @@
+
+         except Exception as e:
+-            logger.error(f"Error processing episode {episode_id}: {e}")
+-            import traceback
+-
+-            traceback.print_exc()
+-            continue
++            raise RuntimeError(f"Failed to generate episode {episode_id}") from e
+
+     # Performance summary
+--- a/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
++++ b/cosmos_predict2/_src/predict2/networks/minimal_v4_dit.py
+@@ -14,5 +14,9 @@
+ # limitations under the License.
+
++from __future__ import annotations
++
+ import collections
++import logging as log
++from contextlib import nullcontext
+ import math
+ from collections import namedtuple
+@@ -24,6 +28,4 @@
+ import numpy as np
+ import torch
+-import torch.amp as amp
+-import transformer_engine as te
+ from einops import rearrange, repeat
+ from einops.layers.torch import Rearrange
+@@ -31,4 +33,22 @@
+ from torch import nn
+ from torch.distributed import ProcessGroup, get_process_group_ranks
++from torchvision import transforms
++
++USE_MEGATRON = False
++
++
++class DataType(str, Enum):
++    IMAGE = "image"
++    VIDEO = "video"
++    MIX = "mix"
++
++
++def apply_rotary_pos_emb(q, phase, tensor_format, fused):
++    if tensor_format != "bshd":
++        raise ValueError(f"Unsupported RoPE layout: {tensor_format}")
++    phase = phase.transpose(0, 1).to(q.dtype)
++    a, b = q.chunk(2, dim=-1)
++    return q * phase.cos() + torch.cat((-b, a), dim=-1) * phase.sin()
++
+ VideoSize = namedtuple("VideoSize", ["T", "H", "W"])
+
+@@ -172,8 +192,8 @@
+
+         self.q_proj = nn.Linear(query_dim, inner_dim, bias=False)
+-        self.q_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.q_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
+
+         self.k_proj = nn.Linear(context_dim, inner_dim, bias=False)
+-        self.k_norm = te.pytorch.RMSNorm(self.head_dim, eps=1e-6)
++        self.k_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
+
+         self.v_proj = nn.Linear(context_dim, inner_dim, bias=False)
+@@ -183,32 +203,7 @@
+         self.output_dropout = nn.Dropout(dropout) if dropout > 1e-4 else nn.Identity()
+
+-        if self.backend == "transformer_engine":
+-            from transformer_engine.pytorch.attention import DotProductAttention
+-
+-            self.attn_op = DotProductAttention(
+-                self.n_heads,
+-                self.head_dim,
+-                num_gqa_groups=self.n_heads,
+-                attention_dropout=0,
+-                qkv_format=qkv_format,
+-                attn_mask_type="no_mask",
+-            )
+-        elif self.backend == "minimal_a2a":
+-            self.attn_op = MinimalA2AAttnOp()
+-        elif self.backend == "torch":
+-            self.attn_op = torch_attention_op
+-        elif self.backend == "torch-flex":
+-            # FlexAttention backend; returns [B, S, H*D]
+-            self.attn_op = flex_attention_op
+-        elif self.backend == "i4":
+-            # I4 spatio-temporal attention; returns [B, S, H*D]
+-            self.attn_op = i4_attention_op
+-
+-        if not hasattr(self.attn_op, "set_context_parallel_group"):
+-
+-            def set_context_parallel_group(*args, **kwargs) -> None:
+-                return None
+-
+-            self.attn_op.set_context_parallel_group = set_context_parallel_group
++        if self.backend != "torch":
++            raise ValueError(f"Unsupported attention backend: {self.backend}")
++        self.attn_op = torch_attention_op
+
+         self._query_dim = query_dim
+@@ -268,11 +263,5 @@
+         kv_cache_cfg: Optional[KVCacheConfig] = None,
+     ):
+-        additional_args = {}
+-        if isinstance(self.attn_op, (NattenA2AAttnOp, NeighborhoodAttention)) or self.backend == "i4":
+-            additional_args["video_size"] = video_size
+-        if isinstance(self.attn_op, AttentionOpWithKVCache):
+-            additional_args["kv_cache_cfg"] = kv_cache_cfg
+-
+-        result = self.attn_op(q, k, v, **additional_args)  # [B, S, H, D]
++        result = self.attn_op(q, k, v)
+         return self.output_dropout(self.output_proj(result))
+
+@@ -780,5 +769,5 @@
+         if self.use_wan_fp32_strategy:
+             assert emb_B_T_D.dtype == torch.float32
+-        with amp.autocast("cuda", enabled=self.use_wan_fp32_strategy, dtype=torch.float32):
++        with nullcontext():
+             if self.use_adaln_lora:
+                 assert adaln_lora_B_T_3D is not None
+@@ -944,5 +933,5 @@
+             x_B_T_H_W_D = x_B_T_H_W_D + extra_per_block_pos_emb
+
+-        with amp.autocast("cuda", enabled=self.use_wan_fp32_strategy, dtype=torch.float32):
++        with nullcontext():
+             if self.use_adaln_lora:
+                 shift_self_attn_B_T_D, scale_self_attn_B_T_D, gate_self_attn_B_T_D = (
+@@ -1059,5 +1048,5 @@
+
+
+-class MiniTrainDIT(WeightTrainingStat):
++class MiniTrainDIT(nn.Module):
+     """
+     A clean impl of DIT that can load and  reproduce the training results of the original DIT model in edify_video/v4~(cosmos 1)
+@@ -1157,5 +1146,4 @@
+         extra_t_extrapolation_ratio: float = 1.0,
+         rope_enable_fps_modulation: bool = True,
+-        sac_config: SACConfig = SACConfig(),
+         n_dense_blocks: int = -1,
+         natten_parameters: Union[dict, list] = None,
+@@ -1230,5 +1218,5 @@
+         )
+
+-        self.t_embedding_norm = te.pytorch.RMSNorm(model_channels, eps=1e-6)
++        self.t_embedding_norm = nn.RMSNorm(model_channels, eps=1e-6)
+         if extra_image_context_dim is not None:
+             self.img_context_proj = nn.Sequential(
+@@ -1246,10 +1234,4 @@
+
+         self.init_weights()
+-        self.enable_selective_checkpoint(sac_config, self.blocks)
+-
+-        # Replace self-attention with sparse attention if specified
+-        if n_dense_blocks != -1:
+-            self = replace_selfattn_op_with_sparse_attn_op(self, n_dense_blocks, natten_parameters=natten_parameters)
+-
+         self._is_context_parallel_enabled = False
+
+@@ -1424,5 +1406,5 @@
+             context_input = crossattn_emb
+
+-        with amp.autocast("cuda", enabled=self.use_wan_fp32_strategy, dtype=torch.float32):
++        with nullcontext():
+             if timesteps_B_T.ndim == 1:
+                 timesteps_B_T = timesteps_B_T.unsqueeze(1)
+--- a/cosmos_predict2/_src/predict2/action/networks/action_conditioned_minimal_v1_lvg_dit.py
++++ b/cosmos_predict2/_src/predict2/action/networks/action_conditioned_minimal_v1_lvg_dit.py
+@@ -17,11 +17,10 @@
+
+ import torch
+-import torch.amp as amp
++import logging as log
++from contextlib import nullcontext
+ import torch.nn as nn
+ from einops import rearrange
+
+-from cosmos_predict2._src.imaginaire.utils import log
+-from cosmos_predict2._src.predict2.conditioner import DataType
+-from cosmos_predict2._src.predict2.networks.minimal_v4_dit import MiniTrainDIT
++from cosmos_predict2._src.predict2.networks.minimal_v4_dit import DataType, MiniTrainDIT
+
+
+@@ -207,5 +206,5 @@
+             context_input = crossattn_emb
+
+-        with amp.autocast("cuda", enabled=self.use_wan_fp32_strategy, dtype=torch.float32):
++        with nullcontext():
+             if timesteps_B_T.ndim == 1:
+                 timesteps_B_T = timesteps_B_T.unsqueeze(1)

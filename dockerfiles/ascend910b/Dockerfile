@@ -3016,6 +3016,35 @@ RUN --mount=type=bind,source=diffusion-as-shader-i2v.patch,target=/tmp/a100.patc
     && patch --fuzz=0 -d "$root" -p1 < /tmp/a100.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/ascend.patch
 
+ARG COSMOS_H_SURGICAL_REVISION=4f1d80a9c41682ee16e7e5361484b7a2deeb6d02
+# Keep the Open-H entry point, transforms and inference layers without Megatron or CUDA training backends.
+RUN --mount=type=bind,source=ascend910b/cosmos-h-surgical.patch,target=/tmp/ascend.patch \
+    root=/opt/adapters/cosmos-h-surgical \
+    && base=cosmos_predict2/_src/predict2 \
+    && mkdir -p "$root" /tmp/cosmos-h \
+    && curl -fsSL --http1.1 --retry 4 --retry-all-errors "https://codeload.github.com/NVIDIA-Medtech/Cosmos-H-Surgical-Simulator/tar.gz/$COSMOS_H_SURGICAL_REVISION" -o /tmp/cosmos-h.tgz \
+    && echo '89e911f419580864fbba913701fed69afc5fdf4785947c14dc239c710ce0486b  /tmp/cosmos-h.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/cosmos-h.tgz -C /tmp/cosmos-h --strip-components=1 \
+    && (cd /tmp/cosmos-h && cp -r --parents LICENSE LICENSE.weights $base/action/datasets/gr00t_dreams \
+        $base/action/inference/inference_open_h.py $base/action/networks/action_conditioned_minimal_v1_lvg_dit.py \
+        $base/networks/minimal_v4_dit.py $base/models/fm_solvers_unipc.py $base/tokenizers/wan2pt1.py "$root") \
+    && rm -rf /tmp/cosmos-h /tmp/cosmos-h.tgz \
+    && src="$root/cosmos_predict2/_src/predict2" \
+    && sed -i 's/\r$//' "$src/action/inference/inference_open_h.py" \
+    && sed -i '/^from megatron.core/,/^CACHE_T =/{ /^CACHE_T =/!d; }; /^def _video_vae(/,$d' "$src/tokenizers/wan2pt1.py" \
+    && sed -i -e '/^from cosmos_predict2.*utils.kv_cache/,/^import numpy/{ /^import numpy/!d; }' \
+        -e '/^from torch.distributed\._composable/,/^VideoSize =/{ /^VideoSize =/!d; }' \
+        -e '/^def flex_attention_op(/,/^class Attention(/{ /^class Attention(/!d; }' \
+        -e '/^class I2VCrossAttention(/,/^class VideoPositionEmb(/{ /^class VideoPositionEmb(/!d; }' \
+        -e '/^    def enable_selective_checkpoint(/,$d' "$src/networks/minimal_v4_dit.py" \
+    && sed -i '/^class ActionConditionedMinimalV1LVGDiT(/,/^class ActionChunkConditionedMinimalV1LVGDiT(/{ /^class ActionChunkConditionedMinimalV1LVGDiT(/!d; }' "$src/action/networks/action_conditioned_minimal_v1_lvg_dit.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ascend.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        mediapy==1.2.4 pyarrow==22.0.0 pandas==2.3.3 loguru==0.7.3 tqdm==4.70.1 \
+        albumentations==2.0.8 albucore==0.0.24 simsimd==6.5.3 stringzilla==3.12.6 \
+        pydantic==2.14.1 pydantic-core==2.50.1 \
+    && sed -i '/^import IPython.display$/d' "$root/deps/mediapy/__init__.py"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
