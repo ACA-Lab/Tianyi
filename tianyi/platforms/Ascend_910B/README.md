@@ -179,6 +179,7 @@
 - [ERNIE-Image Turbo Q4_K_M](ernie_image_turbo_q4_k_m/)
 - [Illustrij v17](illustrij_v17/)
 - [Ideogram 4 Arcane Style LoRA](ideogram_4_arcane_lora/)
+- [Ideogram 4 Unconditional LoRA](ideogram_4_unconditional_lora/)
 
 ## Stable Diffusion 1.x and 2.x
 
