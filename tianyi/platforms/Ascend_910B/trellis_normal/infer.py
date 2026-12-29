@@ -1,18 +1,12 @@
 """Reconstruct a mesh from an RGBA normal map with TRELLIS Normal on Ascend 910B."""
 
-import os
-
-import torch
-
 from tianyi.models.trellis_image_large import infer
 from tianyi.models.trellis_normal.infer import CONFIG, STEPS
+from tianyi.platforms.Ascend_910B import trellis_image
 
 
 def reconstruct(images, output, seed=42, steps=STEPS, *, config=CONFIG):
-    os.environ["TRELLIS_DINO_SOURCE"] = "/opt/tianyi/mapanything/dinov2"
-    os.environ["XFORMERS_DISABLED"] = "1"
-    torch.npu.set_device(0)
-    infer.reconstruct(images, output, seed, steps, config=config, device="npu")
+    trellis_image.reconstruct(images, output, seed, steps, config=config)
 
 
 if __name__ == "__main__":
