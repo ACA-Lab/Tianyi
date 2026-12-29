@@ -53,7 +53,7 @@ def prepare(rows, controls):
                 Image.fromarray(condition).save(output / f"{index:03d}.png")
 
 
-def render(rows, controls, predictions):
+def render(rows, controls, predictions, load):
     from tianyi.models.cogvideox_canny_controlnet.infer import (
         CONFIG,
         generate,
@@ -61,7 +61,7 @@ def render(rows, controls, predictions):
     )
 
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = (load or load_pipeline)(config)
     for row in rows:
         sequence = row["sequence"]
         generate(
@@ -132,7 +132,7 @@ def score(rows, predictions, controls, output):
     }
 
 
-def main():
+def main(load=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
@@ -147,7 +147,7 @@ def main():
     predictions = args.predictions
     if predictions is None:
         predictions = output / "videos"
-        render(rows, controls, predictions)
+        render(rows, controls, predictions, load)
     result = json.dumps(score(rows, predictions, controls, output), indent=2)
     (output / "edge_fidelity_summary.json").write_text(result + "\n")
     print(result)

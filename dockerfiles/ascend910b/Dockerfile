@@ -2972,6 +2972,16 @@ RUN --mount=type=bind,source=sv3d-a100.patch,target=/tmp/sv3d-a100.patch \
         torchmetrics==1.4.3 fire==0.5.0 termcolor==2.5.0 \
     && ln -s /opt/tianyi/stablesr-turbo/open_clip /opt/tianyi/stablesr-turbo/open_clip_torch-2.20.0.dist-info "$root/deps/"
 
+ARG COGVIDEOX_CANNY_REVISION=e21a4a3407eee8f372373fa1593297d7526caeeb
+RUN root=/opt/adapters/cogvideox-canny && mkdir -p "$root" \
+    && source="cogvideox-controlnet-$COGVIDEOX_CANNY_REVISION" \
+    && curl -fsSL --http1.1 --retry 3 --retry-all-errors "https://codeload.github.com/TheDenk/cogvideox-controlnet/tar.gz/$COGVIDEOX_CANNY_REVISION" -o /tmp/cogvideox-canny.tgz \
+    && echo "acaf03a0c60f2e274483fe35da01adee1fae9b45969e04ff986b8f308c09cc3b  /tmp/cogvideox-canny.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/cogvideox-canny.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/cogvideo_controlnet.py" "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py" \
+    && sed -i "s/device='cuda'/device='npu:0'/" "$root/controlnet_pipeline.py" \
+    && rm /tmp/cogvideox-canny.tgz
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
