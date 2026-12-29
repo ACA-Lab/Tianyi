@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload=True):
     torch.set_num_threads(4)
     pipe = ZImagePipeline.from_pretrained(
         snapshot_download(**config["base"]),
@@ -18,7 +18,8 @@ def load_pipeline(config):
     )
     adapter = hf_hub_download(**config["adapter"])
     pipe.load_lora_weights(adapter, adapter_name="dedistill_v2")
-    pipe.enable_model_cpu_offload()
+    if offload:
+        pipe.enable_model_cpu_offload()
     return pipe
 
 
