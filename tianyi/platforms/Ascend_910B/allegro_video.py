@@ -1,6 +1,6 @@
 """Run the Allegro transformer and tiled VAE on one Ascend 910B."""
 
-from functools import wraps
+from functools import lru_cache, wraps
 from unittest.mock import patch
 
 import torch
@@ -9,6 +9,17 @@ import torch_npu
 from diffusers.models.attention_processor import AllegroAttnProcessor2_0
 
 from tianyi.models import allegro_video
+from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+
+
+@lru_cache(maxsize=1)
+def sequence(generator):
+    # Each request gets a fresh generator, even when two prompts use the same seed.
+    return PhiloxNoise(generator.initial_seed())
+
+
+def draw(shape, *, generator, device, dtype):
+    return sequence(generator)(shape, device=device, dtype=dtype)
 
 
 def flash_attention(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False):

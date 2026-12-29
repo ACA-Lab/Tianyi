@@ -3496,3 +3496,11 @@ RUN . /tmp/model-sources.env \
         "diffusers-$STEP1X_PREVIEW_REV/src/diffusers" "diffusers-$STEP1X_PREVIEW_REV/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/step1x-cpu-offload.patch \
     && rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch /tmp/model-sources.env
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env && root=/opt/tianyi/allegro && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/rhymes-ai/Allegro/tar.gz/$ALLEGRO_REVISION" -o /tmp/allegro.tgz \
+    && echo '40aaa2eaa878a7f10e9e615491f175c58a244b221213fe9a32187ad8a166ca54  /tmp/allegro.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/allegro.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
+    && rm /tmp/allegro.tgz /tmp/video-sources.env

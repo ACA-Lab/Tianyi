@@ -1051,6 +1051,7 @@
 - [CineScale 1.3B](cinescale_1_3b/)
 - [Allegro](allegro/)
 - [Allegro T2V 40×720p](allegro_t2v_40x720p/)
+- [Allegro TI2V](allegro_ti2v/)
 - [ContentV-8B](contentv_8b/)
 - [Game Editing](game_editing/)
 - [Helios-Mid](helios_mid/)
