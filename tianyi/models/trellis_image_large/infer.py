@@ -14,7 +14,7 @@ from tianyi.models.trellis_text import generate
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG):
+def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG, device="cuda"):
     with Image.open(images["front"]) as source:
         image = source.convert("RGBA")
     if image.getchannel("A").getextrema() == (255, 255):
@@ -24,18 +24,20 @@ def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG):
     torch.set_num_threads(4)
     model = snapshot_download(**checkpoint, allow_patterns=["pipeline.json", "ckpts/*"])
     pipe = TrellisImageTo3DPipeline.from_pretrained(model)
-    pipe.cuda()
+    pipe.to(torch.device(device))
     generate(pipe, image, seed, output, steps)
 
 
-def main(config=CONFIG, description=__doc__, *, default_steps=8):
+def main(
+    config=CONFIG, description=__doc__, *, default_steps=8, reconstruct_fn=reconstruct
+):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int, default=default_steps)
     args = parser.parse_args()
-    reconstruct(
+    reconstruct_fn(
         {"front": args.image}, args.output, args.seed, args.steps, config=config
     )
 

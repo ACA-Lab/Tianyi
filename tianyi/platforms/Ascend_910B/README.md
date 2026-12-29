@@ -1216,6 +1216,7 @@
 - [SpatialGen-1.0](spatialgen_1_0/)
 - [3DVQVAE](shape_3d_vqvae/)
 - [Stable Fast 3D](stable_fast_3d/)
+- [TRELLIS Normal v0.1](trellis_normal/)
 - [TRELLIS Text Base](trellis_text_base/)
 - [TRELLIS Text Large](trellis_text_large/)
 - [TRELLIS Text XLarge](trellis_text_xlarge/)
