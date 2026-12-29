@@ -2898,6 +2898,14 @@ RUN root=/opt/adapters/consisid \
         /opt/insightface/insightface /opt/insightface/easydict /opt/insightface/prettytable \
         /opt/comfy/sentencepiece* "$root/"
 
+ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
+RUN --mount=type=bind,source=hunyuan3d-omni-checkpoints.patch,target=/tmp/hunyuan3d-omni-checkpoints.patch \
+    root=/opt/adapters/hunyuan3d-omni && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-Omni/tar.gz/$HUNYUAN3D_OMNI_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/hy3dshape/*' '*/License.txt' '*/Notice.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
+    && ln -s /opt/wan/timm "$root/"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

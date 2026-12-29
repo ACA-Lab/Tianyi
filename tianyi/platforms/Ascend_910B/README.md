@@ -1349,6 +1349,7 @@
 - [Hunyuan3D-2.1 Shape](hunyuan3d_21_shape/)
 - [Hunyuan3D-2mini Turbo](hunyuan3d_2mini_turbo/)
 - [Hunyuan3D-2mv](hunyuan3d_2mv/)
+- [Hunyuan3D-Omni](hunyuan3d_omni/)
 
 ## PixelDiT
 
