@@ -1,0 +1,66 @@
+--- a/bernini/models/modeling_qwen2_5_vl.py
++++ b/bernini/models/modeling_qwen2_5_vl.py
+@@ -121,5 +121,5 @@
+     from flash_attn.bert_padding import unpad_input
+ else:
+-    raise ValueError(f"不能在fa2和fa3都不支持的情况下工作！！！！")
++    flash_attn_func = flash_attn_varlen_func = None
+
+ if is_flash_attn_2_available() and IS_CUDA_AVAILABLE:
+--- a/bernini/models/transformer_wan.py
++++ b/bernini/models/transformer_wan.py
+@@ -52,7 +52,7 @@
+
+ def _apply_rotary_emb(x: torch.Tensor, freqs: torch.Tensor) -> torch.Tensor:
+-    x_rotated = torch.view_as_complex(x.to(torch.float64).unflatten(3, (-1, 2)))
+-    x_out = torch.view_as_real(x_rotated * freqs).flatten(3, 4)
+-    return x_out.type_as(x)
++    re, im = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    c, s = freqs.unflatten(-1, (-1, 2)).unbind(-1)
++    return torch.stack((re * c - im * s, re * s + im * c), dim=-1).flatten(-2).to(x.dtype)
+
+
+@@ -257,5 +257,5 @@
+         ppf, pph, ppw = num_frames // p_t, height // p_h, width // p_w
+
+-        self.freqs = self.freqs.to(hidden_states.device)
++        # Build the complex FP64 phases on CPU before transferring their real components.
+         freqs = self.freqs.split_with_sizes(
+             [
+@@ -280,5 +280,5 @@
+             # extrapolating to unseen integer ids. Integer ids reproduce the old
+             # precomputed-table behaviour exactly.
+-            pos = torch.tensor([float(source_id)], dtype=torch.float64, device=hidden_states.device)
++            pos = torch.tensor([float(source_id)], dtype=torch.float64, device="cpu")
+             freqs_visual_id = get_1d_rotary_pos_embed(
+                 self.attention_head_dim, pos, self.theta,
+@@ -289,5 +289,5 @@
+             freqs = freqs * freqs_visual_id
+
+-        return freqs
++        return torch.view_as_real(freqs).flatten(-2).float().to(hidden_states.device)
+
+
+--- a/bernini/models/wan_diffusion.py
++++ b/bernini/models/wan_diffusion.py
+@@ -99,9 +99,9 @@
+         scale_factor = torch.minimum(ones, norm_threshold / diff_norm)
+         diff = diff * scale_factor
+-    v0, v1 = diff.double(), base_pred.double()
++    v0, v1 = diff.cpu().double(), base_pred.cpu().double()
+     v1 = F.normalize(v1, dim=[-1, -2, -4])
+     v0_parallel = (v0 * v1).sum(dim=[-1, -2, -4], keepdim=True) * v1
+     v0_orthogonal = v0 - v0_parallel
+-    diff_parallel, diff_orthogonal = v0_parallel.to(diff.dtype), v0_orthogonal.to(diff.dtype)
++    diff_parallel, diff_orthogonal = v0_parallel.to(diff), v0_orthogonal.to(diff)
+     return diff_orthogonal + eta * diff_parallel
+
+--- a/bernini/pipeline.py
++++ b/bernini/pipeline.py
+@@ -797,5 +797,5 @@
+                 # masks out at least one for the next iteration
+                 mask_len = torch.maximum(
+-                    torch.Tensor([1]).cuda(), torch.minimum(torch.sum(mask, dim=-1, keepdims=True) - 1, mask_len)
++                    torch.Tensor([1]).to(device), torch.minimum(torch.sum(mask, dim=-1, keepdims=True) - 1, mask_len)
+                 )
+                 # get masking for next iteration

@@ -2789,6 +2789,26 @@ RUN --mount=type=bind,source=onlyflow-freenoise.patch,target=/tmp/onlyflow-freen
     && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
     && rm /tmp/onlyflow.tgz
 
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
+    --mount=type=bind,source=ascend910b/bernini.patch,target=/tmp/bernini.patch \
+    . /tmp/video-sources.env && root=/opt/adapters/bernini && mkdir -p "$root" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/bytedance/Bernini/tar.gz/$BERNINI_RENDERER_REVISION" -o /tmp/bernini.tgz \
+    && echo 'fb0aeb262423cae53c754a9da756b53eb2272406073966a4ae916ce94b9db0da  /tmp/bernini.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/bernini.tgz --strip-components=1 -C "$root" \
+        "Bernini-$BERNINI_RENDERER_REVISION/bernini" "Bernini-$BERNINI_RENDERER_REVISION/LICENSE" \
+    && mv "$root/LICENSE" "$root/LICENSE.bernini" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/ByteDance-Seed/VeOmni/tar.gz/$BERNINI_VEOMNI_REVISION" -o /tmp/veomni.tgz \
+    && echo '5f34104d02e6377ac208465c38a4cc5cafe8fe2fa46a6abf1d6966419d5a9975  /tmp/veomni.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/veomni.tgz --strip-components=1 -C "$root" \
+        "VeOmni-$BERNINI_VEOMNI_REVISION/veomni" "VeOmni-$BERNINI_VEOMNI_REVISION/LICENSE" \
+    && mv "$root/LICENSE" "$root/LICENSE.veomni" \
+    && rm /tmp/bernini.tgz /tmp/veomni.tgz \
+    && ln -s /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* \
+        /opt/flux/peft* /opt/flux/sentencepiece* /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && cd "$root/bernini" \
+    && sed -i 's/torch\.cuda\.empty_cache()/torch.npu.empty_cache()/g' pipeline.py models/renderer.py models/wan_diffusion.py \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bernini.patch
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
