@@ -1,0 +1,90 @@
+--- a/causvid/models/wan/causal_inference.py
++++ b/causvid/models/wan/causal_inference.py
+@@ -30,3 +30,3 @@
+         if args.warp_denoising_step:  # Warp the denoising step according to the scheduler time shift
+-            timesteps = torch.cat((self.scheduler.timesteps.cpu(), torch.tensor([0], dtype=torch.float32))).cuda()
++            timesteps = torch.cat((self.scheduler.timesteps.cpu(), torch.tensor([0], dtype=torch.float32))).to(device)
+             self.denoising_step_list = timesteps[1000 - self.denoising_step_list]
+@@ -165,5 +165,5 @@
+                         denoised_pred.flatten(0, 1),
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.noise_like(denoised_pred.flatten(0, 1)),
+                         next_timestep *
+-                        torch.ones([batch_size], device="cuda",
++                        torch.ones([batch_size], device=noise.device,
+                                    dtype=torch.long)
+--- a/causvid/models/wan/causal_model.py
++++ b/causvid/models/wan/causal_model.py
+@@ -1,2 +1,2 @@
+-from causvid.models.wan.wan_base.modules.attention import attention
++from tianyi.platforms.Ascend_910B.causvid.ops import attention, rotate
+ from causvid.models.wan.wan_base.modules.model import (
+@@ -38,15 +38,3 @@
+
+-        # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
+-        freqs_i = torch.cat([
+-            freqs[0][start_frame:start_frame +
+-                     f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-            freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-            freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ],
+-            dim=-1).reshape(seq_len, 1, -1)
+-
+-        # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        x_i = rotate(x[i, :seq_len], freqs, start_frame, f, h, w)
+         x_i = torch.cat([x_i, x[i, seq_len:]])
+@@ -498,2 +486,4 @@
+         device = self.patch_embedding.weight.device
++        if self.freqs.is_complex():
++            self.freqs = torch.view_as_real(self.freqs).float()
+         if self.freqs.device != device:
+@@ -611,2 +601,4 @@
+         device = self.patch_embedding.weight.device
++        if self.freqs.is_complex():
++            self.freqs = torch.view_as_real(self.freqs).float()
+         if self.freqs.device != device:
+--- a/causvid/models/wan/wan_base/modules/model.py
++++ b/causvid/models/wan/wan_base/modules/model.py
+@@ -9,3 +9,3 @@
+
+-from .attention import flash_attention
++from tianyi.platforms.Ascend_910B.causvid.ops import attention as flash_attention
+
+@@ -18,3 +18,4 @@
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+@@ -24,3 +25,3 @@
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
++    return x.float().to(device)
+
+--- a/causvid/models/wan/wan_base/modules/t5.py
++++ b/causvid/models/wan/wan_base/modules/t5.py
+@@ -477,3 +477,3 @@
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device='cpu',
+         checkpoint_path=None,
+--- a/causvid/models/wan/wan_wrapper.py
++++ b/causvid/models/wan/wan_wrapper.py
+@@ -127,5 +127,7 @@
+         # use higher precision for calculations
++        device = flow_pred.device
++        timestep = timestep.cpu()
+         original_dtype = flow_pred.dtype
+         flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
++            lambda x: x.cpu().double(), [flow_pred, xt,
+                                                         self.scheduler.sigmas,
+@@ -138,4 +140,4 @@
+         x0_pred = xt - sigma_t * flow_pred
+-        return x0_pred.to(original_dtype)
++        return x0_pred.to(original_dtype).to(device)
+
+     @staticmethod

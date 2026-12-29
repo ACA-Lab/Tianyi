@@ -2734,6 +2734,28 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl
 COPY install-musev.sh /tmp/
 RUN bash /tmp/install-musev.sh
 
+FROM ascend_runtime AS ascend_adapters
+ARG CAUSVID_REVISION=adb6a5ecd07666b4d0290042915c8406e6d5ce22
+RUN --mount=type=bind,source=ascend910b/causvid.patch,target=/tmp/causvid.patch \
+    root=/opt/adapters/causvid && mkdir -p "$root" \
+    && source="CausVid-$CAUSVID_REVISION" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/tianweiy/CausVid/tar.gz/$CAUSVID_REVISION" -o /tmp/causvid.tgz \
+    && echo '73b04be21c60bbc5840b387056cae90f12694c92b07ab37c17f262fb4e6b8b12  /tmp/causvid.tgz' | sha256sum -c - \
+    && wan="$source/causvid/models/wan" \
+    && tar -xzf /tmp/causvid.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE.md" "$source/configs/wan_causal_dmd.yaml" \
+        "$source/causvid/scheduler.py" "$source/causvid/models/__init__.py" \
+        "$source/causvid/models/model_interface.py" "$wan/__init__.py" "$wan/causal_inference.py" \
+        "$wan/causal_model.py" "$wan/flow_match.py" "$wan/wan_wrapper.py" \
+        "$wan/wan_base/modules/model.py" "$wan/wan_base/modules/vae.py" \
+        "$wan/wan_base/modules/t5.py" "$wan/wan_base/modules/tokenizers.py" \
+    && rm /tmp/causvid.tgz \
+    && cd "$root/causvid/models" \
+    && sed -i '/^from causvid.bidirectional/d; /sdxl/d; /^from transformers/d; /^PIPELINE_NAME_TO_CLASS/,$d' __init__.py \
+    && touch wan/wan_base/__init__.py wan/wan_base/modules/__init__.py \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/causvid.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" omegaconf==2.3.1
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
@@ -3542,3 +3564,5 @@ RUN --mount=type=bind,source=ascend910b/z-image-rope.patch,target=/tmp/z-image-r
     patch -d /opt/sd1 -p1 --fuzz=0 < /tmp/z-image-rope.patch \
     && patch -d /opt/klein039 -p1 --no-backup-if-mismatch --fuzz=0 < /tmp/z-image-rope.patch \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
+
+COPY --from=ascend_adapters /opt/adapters/ /opt/tianyi/
