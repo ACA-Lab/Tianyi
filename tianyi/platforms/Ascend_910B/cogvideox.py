@@ -1,4 +1,4 @@
-"""Run CogVideoX-2B on Ascend 910B."""
+"""Run CogVideoX on Ascend 910B."""
 
 from pathlib import Path
 from unittest.mock import patch
