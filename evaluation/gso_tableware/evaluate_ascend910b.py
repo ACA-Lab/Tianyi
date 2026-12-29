@@ -14,6 +14,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "hunyuan3d_2_shape",
             "openlrm_obj_small",
             "openlrm_mix_large",
             "openlrm_obj_large",
@@ -29,7 +30,11 @@ def main():
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_ASCEND_PYTHONPATH": "/opt/OpenLRM",
+        "TIANYI_ASCEND_PYTHONPATH": (
+            "/opt/tianyi/hunyuan3d2:/opt/sd1"
+            if args.model == "hunyuan3d_2_shape"
+            else "/opt/OpenLRM"
+        ),
     }
     subprocess.run(
         [
