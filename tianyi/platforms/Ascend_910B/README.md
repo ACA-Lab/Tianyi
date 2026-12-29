@@ -1330,6 +1330,7 @@
 - [LoGeR](loger/)
 - [AnySplat](anysplat/)
 - [SAIL-Recon](sail_recon/)
+- [HY3D-Bench 2048](hy3d_bench_2048/)
 - [UltraShape](ultrashape/)
 - [MeshGPT-preview](meshgpt_preview/)
 - [Michelangelo](michelangelo/)
