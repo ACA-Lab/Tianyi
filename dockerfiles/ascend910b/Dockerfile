@@ -3057,6 +3057,21 @@ RUN root=/opt/adapters/coco-openpose \
         detectron2-0.6/configs/COCO-Keypoints/keypoint_rcnn_R_50_FPN_3x.yaml \
     && rm /tmp/detectron.tgz
 
+ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
+COPY sama-inference.patch ascend910b/sama.patch /tmp/
+RUN root=/opt/adapters/sama \
+    && source="SAMA-$SAMA_REVISION" \
+    && mkdir -p "$root" \
+    && curl --http1.1 -fsSL --retry 3 "https://codeload.github.com/Cynthiazxy123/SAMA/tar.gz/$SAMA_REVISION" -o /tmp/sama.tgz \
+    && echo '6ce82e157dc63303444aac30456227f44625e59aa580e7b7970e3c168dfecbd3  /tmp/sama.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/sama.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+        "$source/infer_sh/inference.py" "$source/examples/wanvideo/model_training/custom_utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sama-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sama.patch \
+    && ln -s /opt/klein/transformers /opt/klein/transformers-4.56.0.dist-info \
+        /opt/wan/timm /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-2.38.0.dist-info "$root/" \
+    && rm /tmp/sama.tgz /tmp/sama-inference.patch /tmp/sama.patch
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

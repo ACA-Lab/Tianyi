@@ -1,6 +1,8 @@
 """Score eight evenly spaced frames per generated clip against its edit prompt."""
 
+import argparse
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,7 +11,15 @@ FIXTURES = Path(__file__).with_name("fixtures.json")
 FRAME_INDICES = (0, 7, 14, 21, 27, 34, 41, 48)
 
 
-def extract_frames(video, directory):
+def video_info(video):
+    if shutil.which("ffprobe") is None:
+        import av
+        import imageio_ffmpeg
+
+        with av.open(str(video)) as container:
+            count = container.streams.video[0].frames
+        return str(count), imageio_ffmpeg.get_ffmpeg_exe()
+
     count = subprocess.check_output(
         [
             "ffprobe",
@@ -25,12 +35,17 @@ def extract_frames(video, directory):
         ],
         text=True,
     ).strip()
+    return count, "ffmpeg"
+
+
+def extract_frames(video, directory):
+    count, ffmpeg = video_info(video)
     if count != "49":
         raise ValueError(f"Expected 49 frames in {video}, got {count}")
     selection = "+".join(f"eq(n\\,{index})" for index in FRAME_INDICES)
     subprocess.run(
         [
-            "ffmpeg",
+            ffmpeg,
             "-nostdin",
             "-v",
             "error",
@@ -53,7 +68,7 @@ def extract_frames(video, directory):
     ]
 
 
-def main():
+def main(device="cuda"):
     import torch
     import torch.nn.functional as F
     from huggingface_hub import snapshot_download
@@ -75,7 +90,7 @@ def main():
         ],
     )
     processor = CLIPProcessor.from_pretrained(snapshot)
-    model = CLIPModel.from_pretrained(snapshot, use_safetensors=True).to("cuda").eval()
+    model = CLIPModel.from_pretrained(snapshot, use_safetensors=True).to(device).eval()
     max_tokens = model.config.text_config.max_position_embeddings
     output = Path("/outputs")
     scores = []
@@ -94,8 +109,8 @@ def main():
                 truncation=True,
                 max_length=max_tokens,
                 return_tensors="pt",
-            ).to("cuda")
-            images = processor(images=frames, return_tensors="pt").to("cuda")
+            ).to(device)
+            images = processor(images=frames, return_tensors="pt").to(device)
             text_features = F.normalize(model.get_text_features(**text), dim=-1)
             image_features = F.normalize(model.get_image_features(**images), dim=-1)
             values = (image_features @ text_features.T).squeeze(-1).float().tolist()
@@ -125,4 +140,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
+    main(parser.parse_args().device)

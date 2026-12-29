@@ -1,0 +1,124 @@
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -1,4 +1,3 @@
+ from huggingface_hub import hf_hub_download
+-from modelscope import snapshot_download
+ import os, shutil
+ from typing_extensions import Literal, TypeAlias
+@@ -14,4 +13,6 @@
+     else:
+         print(f"    Start downloading {os.path.join(local_dir, file_name)}")
++        from modelscope import snapshot_download
++
+         snapshot_download(model_id, allow_file_pattern=origin_file_path, local_dir=local_dir)
+         downloaded_file_path = os.path.join(local_dir, origin_file_path)
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -78,8 +78,10 @@
+
+ def sinusoidal_embedding_1d(dim, position):
++    device = position.device
++    position = position.cpu()
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+
+
+@@ -103,8 +105,8 @@
+ def rope_apply(x, freqs, num_heads):
+     x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    real, imag = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    cos, sin = freqs.unbind(-1)
++    pairs = (real * cos - imag * sin, imag * cos + real * sin)
++    return torch.stack(pairs, dim=-1).flatten(2).to(x.dtype)
+
+
+--- a/diffsynth/pipelines/wan_video_semantic.py
++++ b/diffsynth/pipelines/wan_video_semantic.py
+@@ -1213,5 +1213,5 @@
+     target_f, target_h, target_w = x.shape[2:]
+
+-    def _build_freqs(num_f, num_h, num_w, device, start_f=0, start_h=0, start_w=0):
++    def _build_freqs(num_f, num_h, num_w, start_f=0, start_h=0, start_w=0):
+         f_slice = dit.freqs[0][start_f : start_f + num_f]
+         h_slice = dit.freqs[1][start_h : start_h + num_h]
+@@ -1224,5 +1224,5 @@
+             ],
+             dim=-1,
+-        ).reshape(num_f * num_h * num_w, 1, -1).to(device)
++        ).reshape(num_f * num_h * num_w, 1, -1)
+
+     if pose_latents is not None and face_pixel_values is not None:
+@@ -1230,5 +1230,5 @@
+
+     target_tokens = rearrange(x, "b c f h w -> b (f h w) c").contiguous()
+-    target_freqs_full = _build_freqs(target_f, target_h, target_w, target_tokens.device)
++    target_freqs_full = _build_freqs(target_f, target_h, target_w)
+
+     freqs_segments = []
+@@ -1248,5 +1248,5 @@
+         source_tokens = rearrange(source_patches, "b c f h w -> b (f h w) c").contiguous()
+         x_tokens_segments.append(source_tokens)
+-        freqs_segments.append(_build_freqs(source_f, source_h, source_w, source_tokens.device))
++        freqs_segments.append(_build_freqs(source_f, source_h, source_w))
+         source_token_count = source_tokens.shape[1]
+
+@@ -1260,5 +1260,5 @@
+         ref_f = 1
+         ref_h, ref_w = reference_features.shape[2], reference_features.shape[3]
+-        freqs_segments.insert(0, _build_freqs(ref_f, ref_h, ref_w, reference_tokens.device))
++        freqs_segments.insert(0, _build_freqs(ref_f, ref_h, ref_w))
+         reference_token_count = reference_tokens.shape[1]
+
+@@ -1269,5 +1269,5 @@
+             torch.zeros(
+                 (semantic_token_count, 1, target_freqs_full.shape[-1]),
+-                device=target_tokens.device,
++                device=target_freqs_full.device,
+                 dtype=target_freqs_full.dtype,
+             )
+@@ -1278,5 +1278,5 @@
+
+     x_tokens = torch.cat(x_tokens_segments, dim=1)
+-    freqs = torch.cat(freqs_segments, dim=0)
++    freqs = torch.view_as_real(torch.cat(freqs_segments, dim=0)).float().to(x_tokens.device)
+
+     B, total_tokens, D = x_tokens.shape
+--- a/diffsynth/utils/__init__.py
++++ b/diffsynth/utils/__init__.py
+@@ -5,5 +5,4 @@
+ from typing import Optional, Union
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
+ import numpy as np
+ from PIL import Image
+@@ -103,5 +102,6 @@
+                     else:
+                         model.cpu()
+-            torch.cuda.empty_cache()
++            if self.device != "cpu":
++                torch.npu.empty_cache()
+             # onload models
+             for name, model in self.named_children():
+@@ -197,4 +197,6 @@
+             if not skip_download:
+                 downloaded_files = glob.glob(self.origin_file_pattern, root_dir=os.path.join(self.local_model_path, self.model_id))
++                from modelscope import snapshot_download
++
+                 snapshot_download(
+                     self.model_id,
+--- a/infer_sh/inference.py
++++ b/infer_sh/inference.py
+@@ -92,5 +92,5 @@
+         pipe.dit.load_state_dict(dit_sd, strict=True)
+
+-    pipe.enable_vram_management()
++    pipe.enable_vram_management(num_persistent_param_in_dit=15_000_000_000)
+
+     if lora_path and lora_path.strip():
