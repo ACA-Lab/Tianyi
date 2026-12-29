@@ -1,4 +1,4 @@
-"""Evaluate single-view reconstruction on HY3D-Bench with Ascend 910B."""
+"""Evaluate 3D reconstruction on HY3D-Bench with Ascend 910B."""
 
 from evaluation.ascend910b import evaluate
 
@@ -8,6 +8,7 @@ if __name__ == "__main__":
         (
             "direct3d_s2",
             "hunyuan3d_2mini_turbo",
+            "hunyuan3d_2mv",
             "michelangelo",
             "partcrafter",
             "triposg",
@@ -16,6 +17,7 @@ if __name__ == "__main__":
         python_paths={
             "direct3d_s2": "/opt/tianyi/direct3d-s2:/opt/tianyi/mapanything/dinov2:/opt/tianyi/imm:/opt/tianyi/triposg:/opt/sd1:/opt/sd15",
             "hunyuan3d_2mini_turbo": "/opt/tianyi/hunyuan3d2:/opt/sd1",
+            "hunyuan3d_2mv": "/opt/tianyi/hunyuan3d2:/opt/sd1",
             "michelangelo": "/opt/tianyi/michelangelo:/opt/lightning19",
             "partcrafter": "/opt/tianyi/partcrafter:/opt/sd1:/opt/sd15:/opt/tianyi/imm:/opt/peft017",
             "triposg": "/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/sd1:/opt/sd15:/opt/tianyi/imm:/opt/peft017",
