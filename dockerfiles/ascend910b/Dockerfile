@@ -2756,6 +2756,14 @@ RUN --mount=type=bind,source=ascend910b/causvid.patch,target=/tmp/causvid.patch 
     && patch --fuzz=0 -p1 -d "$root" < /tmp/causvid.patch \
     && python -m pip install --no-cache-dir --no-deps --target "$root" omegaconf==2.3.1
 
+# IDM-VTON ships a local pipeline. Diffusers 0.25.1 imports the removed
+# cached_download helper for GitHub community pipelines.
+RUN root=/opt/adapters/idm-vton \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.25.1 \
+    && sed -i -e 's/import cached_download, hf_hub_download/import hf_hub_download/' \
+        -e '/^        available_versions = get_diffusers_versions()/,/^    else:$/c\        raise ValueError("IDM-VTON requires its local pipeline")\n    else:' \
+        "$root/diffusers/utils/dynamic_modules_utils.py"
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 

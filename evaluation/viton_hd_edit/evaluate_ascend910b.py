@@ -7,5 +7,6 @@ if __name__ == "__main__":
         benchmark="viton_hd_edit",
         settings="viton.json",
         ascend=True,
+        judge_pythonpaths={"idm_vton": "/opt/wan:/opt/comfy-qwen"},
         fast_processor_models={"fashn_vton_15", "leffa"},
     )
