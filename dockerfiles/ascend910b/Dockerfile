@@ -2906,6 +2906,28 @@ RUN --mount=type=bind,source=hunyuan3d-omni-checkpoints.patch,target=/tmp/hunyua
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
     && ln -s /opt/wan/timm "$root/"
 
+ARG STABLE_ANIMATOR_REVISION=020e7f23a768410e0183ce943397d96a609f4ec1
+RUN --mount=type=bind,source=stable-animator-model-paths.patch,target=/tmp/model-paths.patch \
+    --mount=type=bind,source=ascend910b/stable-animator.patch,target=/tmp/animator.patch \
+    root=/opt/adapters/stable-animator \
+    && url="https://raw.githubusercontent.com/Francis-Rings/StableAnimator/$STABLE_ANIMATOR_REVISION" \
+    && mkdir -p "$root/animation/modules" "$root/animation/pipelines" \
+    && cd "$root" \
+    && for file in LICENSE animation/__init__.py animation/pipelines/inference_pipeline_animation.py \
+        animation/modules/__init__.py animation/modules/attention_processor.py animation/modules/attention_processor_normalized.py \
+        animation/modules/face_model.py animation/modules/id_encoder.py animation/modules/pose_net.py \
+        animation/modules/transformer_temporal.py animation/modules/unet.py animation/modules/unet_3d_blocks.py; do \
+        curl -fsSL --retry 4 "$url/$file" -o "$file" || exit 1; \
+    done \
+    && sed -i 's/\r$//' animation/modules/*.py animation/pipelines/*.py \
+    && patch -p1 --fuzz=0 < /tmp/model-paths.patch \
+    && patch -p1 --fuzz=0 < /tmp/animator.patch \
+    && ln -s /opt/tianyi/arc2face/facexlib /opt/tianyi/arc2face/filterpy "$root/" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" onnxruntime-gpu==1.20.2 \
+    && rm onnxruntime/capi/libonnxruntime_providers_cuda.so onnxruntime/capi/libonnxruntime_providers_tensorrt.so
+
+RUN ln -s /opt/wan/cv2 /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/wan/timm /opt/adapters/stable-animator/
+
 FROM ascend_env AS ascend_inference
 COPY --from=ascend_geometry / /
 
