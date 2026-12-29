@@ -1,4 +1,4 @@
-"""Run ComfyUI Z-Image GGUF workflows with native RoPE and CPU dequantization."""
+"""Use native RoPE for Z-Image and dequantize GGUF weights on CPU."""
 
 from contextlib import contextmanager
 from unittest.mock import patch
@@ -36,18 +36,27 @@ def cpu_decoder(ops):
 
 
 @contextmanager
-def gguf_sampling():
+def z_image_sampling():
     import comfy.ldm.flux.math as flux
     import comfy.ldm.lumina.model as lumina
+
+    with (
+        cpu_sampling(),
+        patch.object(lumina, "apply_rope", flux._apply_rope),
+        patch.object(flux, "apply_rope1", flux._apply_rope1),
+    ):
+        yield
+
+
+@contextmanager
+def gguf_sampling():
     import nodes
     from gguf_nodes import ops
     from gguf_nodes.nodes import UnetLoaderGGUF
 
     with (
-        cpu_sampling(),
+        z_image_sampling(),
         patch.dict(nodes.NODE_CLASS_MAPPINGS, UnetLoaderGGUF=UnetLoaderGGUF),
-        patch.object(lumina, "apply_rope", flux._apply_rope),
-        patch.object(flux, "apply_rope1", flux._apply_rope1),
         patch.object(ops, "dequantize_tensor", cpu_decoder(ops)),
     ):
         yield
