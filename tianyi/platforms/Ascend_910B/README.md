@@ -1089,6 +1089,7 @@
 - [Diffusion-As-Shader](diffusion_as_shader/)
 - [StableAnimator](stable_animator/)
 - [Show-1 Base](show_1_base/)
+- [Show-1 SR1](show_1_sr1/)
 
 ## LTX
 
