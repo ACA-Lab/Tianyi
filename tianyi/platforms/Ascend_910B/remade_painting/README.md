@@ -1,8 +1,7 @@
 # Remade Painting on Ascend 910B
 
 The [Painting LoRA](https://huggingface.co/Remade-AI/Painting/tree/816525eec7e1681da436378c04cfa1a44e6b24f7) runs on
-[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1) with the
-[UMT5 encoder](https://huggingface.co/Comfy-Org/Wan-2.2). Each clip has 33 frames at 480 × 320 and 8 fps.
+[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1). Each clip has 33 frames at 480 × 320 and 8 fps.
 
 ```sh
 tianyi/platforms/Ascend_910B/remade_painting/run.sh \

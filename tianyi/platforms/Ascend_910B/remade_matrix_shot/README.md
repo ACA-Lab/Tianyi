@@ -1,8 +1,7 @@
 # Remade Matrix Shot on Ascend 910B
 
 The [Matrix Shot LoRA](https://huggingface.co/Remade-AI/matrix-shot/tree/f27f77c222c79eaf27096612e0b6c2dd336af044) runs on
-[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1) with the
-[UMT5 encoder](https://huggingface.co/Comfy-Org/Wan-2.2). Each clip has 33 frames at 480 × 320 and 8 fps.
+[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1). Each clip has 33 frames at 480 × 320 and 8 fps.
 
 ```sh
 tianyi/platforms/Ascend_910B/remade_matrix_shot/run.sh \

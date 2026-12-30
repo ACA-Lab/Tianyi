@@ -1,6 +1,6 @@
 # Remade Robot Face Reveal on Ascend 910B
 
-The [Robot Face Reveal LoRA](https://huggingface.co/Remade-AI/Robot-Face-Reveal) runs on [Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1) with [UMT5](https://huggingface.co/Comfy-Org/Wan-2.2). Each clip has 33 frames at 480 × 320 and 8 fps.
+The [Robot Face Reveal LoRA](https://huggingface.co/Remade-AI/Robot-Face-Reveal) runs on [Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1). Each clip has 33 frames at 480 × 320 and 8 fps.
 
 ```sh
 tianyi/platforms/Ascend_910B/remade_robot_face_reveal/run.sh \

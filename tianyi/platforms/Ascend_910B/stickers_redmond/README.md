@@ -1,6 +1,6 @@
 # StickersRedmond on Ascend 910B
 
-Use the [SDXL base](https://modelscope.cn/models/stabilityai/stable-diffusion-xl-base-1.0) and [LoRA](https://huggingface.co/artificialguybr/StickersRedmond) with the [A100 settings](../../../models/stickers_redmond/config.json).
+Use the [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0) and [LoRA](https://huggingface.co/artificialguybr/StickersRedmond) with the [A100 settings](../../../models/stickers_redmond/config.json).
 
 ```bash
 bash tianyi/platforms/Ascend_910B/stickers_redmond/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/stickers_redmond/bench.png

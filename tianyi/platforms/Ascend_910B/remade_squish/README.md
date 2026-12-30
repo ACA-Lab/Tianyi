@@ -1,8 +1,7 @@
 # Remade Squish on Ascend 910B
 
 The [Squish LoRA](https://huggingface.co/Remade-AI/Squish/tree/1e0810850eac92c9a43cd7c7332df321f0d5bcc9) runs on
-[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1) with the
-[UMT5 encoder](https://huggingface.co/Comfy-Org/Wan-2.2). Each clip has 33 frames at 480 × 320 and 8 fps.
+[Wan2.1 I2V 14B](https://huggingface.co/Comfy-Org/Wan-2.1). Each clip has 33 frames at 480 × 320 and 8 fps.
 
 ```sh
 tianyi/platforms/Ascend_910B/remade_squish/run.sh \
