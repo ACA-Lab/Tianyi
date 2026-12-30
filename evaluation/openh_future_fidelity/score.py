@@ -3,8 +3,10 @@
 import argparse
 import json
 import math
+import shutil
 import statistics
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 
 FIXTURES = Path(__file__).with_name("fixtures.json")
@@ -14,7 +16,20 @@ GRAPH = (
 )
 
 
-def verify_comparison(video):
+def comparison_format(video):
+    if shutil.which("ffprobe") is None:
+        import av
+
+        with av.open(str(video)) as container:
+            stream = container.streams.video[0]
+            return (
+                stream.width,
+                stream.height,
+                stream.frames,
+                stream.base_rate,
+                stream.pix_fmt,
+            )
+
     info = subprocess.check_output(
         [
             "ffprobe",
@@ -31,11 +46,18 @@ def verify_comparison(video):
         text=True,
     )
     (stream,) = json.loads(info)["streams"]
-    observed = tuple(
-        stream[key]
-        for key in ("width", "height", "nb_frames", "r_frame_rate", "pix_fmt")
+    return (
+        stream["width"],
+        stream["height"],
+        int(stream["nb_frames"]),
+        Fraction(stream["r_frame_rate"]),
+        stream["pix_fmt"],
     )
-    if observed != (1024, 288, "13", "10/1", "yuv420p"):
+
+
+def verify_comparison(video):
+    observed = comparison_format(video)
+    if observed != (1024, 288, 13, 10, "yuv420p"):
         raise ValueError(f"Unexpected Open-H comparison format for {video}: {observed}")
 
 
