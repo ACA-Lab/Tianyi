@@ -3153,6 +3153,17 @@ RUN --mount=type=bind,source=model-sources.env,target=/tmp/model-sources.env \
         '*/nunchaku/models/transformers/transformer_zimage.py' '*/nunchaku/models/transformers/utils.py' \
     && rm /tmp/nunchaku-z.tgz
 
+ARG WAN_MOVE_REVISION=80c58a7d2ad175fa82a4d57f79f2a1415317dcfa
+RUN --mount=type=bind,source=ascend910b/wan-move.patch,target=/tmp/wan-move.patch \
+    root=/opt/adapters/wan-move && source="Wan-Move-$WAN_MOVE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/Wan-Move/tar.gz/$WAN_MOVE_REVISION" -o /tmp/wan-move.tgz \
+    && echo '42887fac2edad39e28a5fe1819cd50ca0a75ff17aff4b318fe10fcbbd03047bb  /tmp/wan-move.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/wan-move.tgz -C "$root" --strip-components=1 --exclude='*/__pycache__' "$source/wan" "$source/LICENSE.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan-move.patch \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/wan-move.tgz
+
 FROM ascend_env AS ascend_base
 COPY --from=ascend_geometry / /
 
