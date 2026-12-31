@@ -14,4 +14,5 @@ if __name__ == "__main__":
         sampler="9",
         output="18",
         npu_solver=True,
+        quantized=True,
     )
