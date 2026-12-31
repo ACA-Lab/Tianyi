@@ -90,10 +90,14 @@ def inpaint_inputs(image, params):
     return {"video": video, "mask_video": mask, "clip_image": clip_image}
 
 
-def generate(config_path, device="cuda", *, placement=None, keep_rotary_on_cpu=False):
+def generate(
+    config_path, device="cuda", *, placement=None, keep_rotary_on_cpu=False, writer=None
+):
     config = json.loads(config_path.read_text())
     if placement is not None:
         config["placement"] = placement
+    if writer is None:
+        writer = config.get("writer")
     image_conditioned = config.get("image_conditioned", False)
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
     pipe = load_pipeline(config, device, keep_rotary_on_cpu=keep_rotary_on_cpu)
@@ -137,7 +141,7 @@ def generate(config_path, device="cuda", *, placement=None, keep_rotary_on_cpu=F
             ).videos
             output = Path(row["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            if config.get("writer") == "videox":
+            if writer == "videox":
                 save_videos_grid(frames, str(output.resolve()), fps=config["fps"])
             else:
                 write_rounded_video(

@@ -13,7 +13,7 @@ bash tianyi/platforms/MLU_590/wan21_fun_reward_loras/run.sh \
 
 ## Evaluation
 
-[VBench](../../../../evaluation/vbench_t2v/README.md) scores 15 clips on the CPU. Each has 17 frames at 576 × 320 and 8 fps. With VideoX-Fun’s native video writer on both platforms, the 16-dimension mean was **0.673483** on MLU590 and **0.685711** on A100.
+[VBench](../../../../evaluation/vbench_t2v/README.md) scores 15 clips on the CPU. Each has 17 frames at 576 × 320 and 8 fps. MLU590 uses the VideoX-Fun writer and scores **0.673483**. The [A100 evaluation](../../../models/wan21_fun_reward_loras/README.md) scored **0.645140** in the rerun across the same 16 dimensions.
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model wan21_fun_reward_loras

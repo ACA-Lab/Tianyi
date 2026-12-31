@@ -5,4 +5,5 @@ from pathlib import Path
 from tianyi.models.wan21_fun import generate
 
 if __name__ == "__main__":
-    generate(Path(__file__).with_name("config.json"))
+    # The A100 evaluation rounded RGB values before encoding with libx264.
+    generate(Path(__file__).with_name("config.json"), writer="rounded")
