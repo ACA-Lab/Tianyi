@@ -42,7 +42,7 @@ def cpu_weights(tensor, dtype=None, dequant_dtype=None):
     return weights.to(tensor.device)
 
 
-def lcm_noise(x, seed=None):
+def sampler_noise(x, seed=None):
     stream = PhiloxNoise(seed, pair=sfu_pair)
 
     def draw(sigma, sigma_next):
@@ -122,7 +122,7 @@ def run(name, *, image_node, dequantize=bf16_weights):
             for node in graph.values()
         )
         noise = (
-            patch.object(sampling, "default_noise_sampler", lcm_noise)
+            patch.object(sampling, "default_noise_sampler", sampler_noise)
             if use_lcm
             else nullcontext()
         )
