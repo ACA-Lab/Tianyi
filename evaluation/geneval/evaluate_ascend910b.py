@@ -34,7 +34,7 @@ def main():
         prompt_suffix=settings.get("geneval_prompt_suffix", ""),
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    prepare_references(fixture, env, device="cpu")
+    prepare_references(fixture, env, runner=[ROOT / "scripts/run_ascend910b.sh"])
     subprocess.run(
         [model / "run.sh", "--requests", "/outputs/requests.jsonl"],
         env=env,

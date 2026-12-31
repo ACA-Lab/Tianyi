@@ -105,22 +105,22 @@ def summarize(results, prompts):
     }
 
 
-def prepare_references(fixture, env, *, device="cuda"):
-    if fixture:
-        profile = "a100-cu124-py310-cpu" if device == "cpu" else "a100-cu124-py310"
-        subprocess.run(
-            [
-                ROOT / "scripts/run_a100.sh",
-                profile,
-                "python",
-                "-m",
-                "evaluation.geneval.coco_references",
-                Path("evaluation/geneval") / fixture,
-                "/outputs/requests.jsonl",
-            ],
-            check=True,
-            env=env,
-        )
+def prepare_references(fixture, env, *, runner=None):
+    if not fixture:
+        return
+    if runner is None:
+        runner = [ROOT / "scripts/run_a100.sh", "a100-cu124-py310", "python"]
+    subprocess.run(
+        [
+            *runner,
+            "-m",
+            "evaluation.geneval.coco_references",
+            Path("evaluation/geneval") / fixture,
+            "/outputs/requests.jsonl",
+        ],
+        check=True,
+        env=env,
+    )
 
 
 def generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix):

@@ -115,6 +115,7 @@
 - [lllyasviel/control_v11p_sd15_openpose](controlnet_sd15_openpose_coco25/)
 - [lllyasviel/sd-controlnet-openpose](sd_controlnet_openpose_coco25/)
 - [lllyasviel/control_v11p_sd15s2_lineart_anime](controlnet_sd15_lineart_anime_toonout25/)
+- [Xinsir Scribble ControlNet SDXL](xinsir_scribble_sdxl/)
 - [Anime Painter](xinsir_anime_painter/)
 - [TencentARC T2I Adapter OpenPose SDXL](t2i_adapter_openpose_sdxl/)
 - [TencentARC T2I Adapter PiDiNet SDXL](t2i_adapter_pidinet_sdxl/)

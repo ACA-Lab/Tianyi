@@ -11,6 +11,7 @@ from diffusers.schedulers import scheduling_euler_ancestral_discrete
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.sdxl_controlnet import generate_from_map, load_dpm_pipeline
 from tianyi.platforms.Ascend_910B.controlnet import sample
+from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
 from tianyi.platforms.Ascend_910B.ddpm_noise import Philox
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.sdxl import use_exact_geglu
@@ -47,3 +48,14 @@ def main(name, loader=load_dpm_pipeline, *, generate_image=generate_from_map):
         config,
         __doc__,
     )
+
+
+def run_with_cpu_noise(model, loader, generate_image):
+    use_fp32()
+    with cpu_generator():
+        run_cli(
+            partial(loader, device="npu:0"),
+            generate_image,
+            Path(model.__file__).with_name("config.json"),
+            model.__doc__,
+        )
