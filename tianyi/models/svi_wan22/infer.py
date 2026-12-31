@@ -13,7 +13,7 @@ from PIL import Image
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     weights = config["base_assets"]
     base = Path(
         snapshot_download(
@@ -26,14 +26,14 @@ def load_pipeline(config):
         "offload_dtype": dtype,
         "onload_device": "cpu",
         "onload_dtype": dtype,
-        "preparing_device": "cuda",
+        "preparing_device": device,
         "preparing_dtype": dtype,
-        "computation_device": "cuda",
+        "computation_device": device,
         "computation_dtype": dtype,
     }
     pipe = WanVideoSviPipeline.from_pretrained(
         torch_dtype=dtype,
-        device="cuda",
+        device=device,
         model_configs=[
             ModelConfig(
                 path=sorted(str(path) for path in base.glob(pattern)), **offload
@@ -50,10 +50,10 @@ def load_pipeline(config):
     return pipe
 
 
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     sampling = config["sampling"]
     for request in requests:
         with Image.open(request["image"]) as reference:

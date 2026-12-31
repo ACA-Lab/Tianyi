@@ -4129,6 +4129,16 @@ RUN . /tmp/video-sources.env \
     && patch -p1 --fuzz=0 --no-backup-if-mismatch -d "$root-i2v-offload" < /tmp/i2v-offload.patch \
     && rm /tmp/skyreels.patch /tmp/load-shards.patch /tmp/i2v-offload.patch /tmp/video-sources.env
 
+ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
+COPY ascend910b/svi-wan22.patch /tmp/
+RUN root=/opt/tianyi/svi-wan22 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/vita-epfl/Stable-Video-Infinity/tar.gz/$SVI_REVISION" -o /tmp/svi.tgz \
+    && echo 'f881855c22ac36df5f6a08762ae9e5a6b543a556f243c12076e14a48dd0e8a24  /tmp/svi.tgz' | sha256sum -c - \
+    && tar xzf /tmp/svi.tgz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/svi-wan22.patch \
+    && rm /tmp/svi.tgz /tmp/svi-wan22.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

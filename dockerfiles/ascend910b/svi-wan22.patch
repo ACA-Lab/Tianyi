@@ -1,0 +1,50 @@
+--- a/diffsynth/core/__init__.py
++++ b/diffsynth/core/__init__.py
+@@ -2 +1,0 @@
+-from .data import *
+--- a/diffsynth/core/loader/config.py
++++ b/diffsynth/core/loader/config.py
+@@ -4 +3,0 @@
+-from modelscope import snapshot_download
+@@ -64,0 +64,2 @@
++            from modelscope import snapshot_download
++
+--- a/diffsynth/core/vram/layers.py
++++ b/diffsynth/core/vram/layers.py
+@@ -64,2 +64 @@
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
+-        used_memory = (gpu_mem_state[1] - gpu_mem_state[0]) / (1024**3)
++        used_memory = torch.npu.memory_allocated(self.computation_device) / (1024**3)
+--- a/diffsynth/diffusion/base_pipeline.py
++++ b/diffsynth/diffusion/base_pipeline.py
+@@ -157 +157 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -179 +179 @@
+-        return torch.cuda.mem_get_info(self.device)[1] / (1024 ** 3)
++        return torch.npu.mem_get_info(self.device)[1] / (1024 ** 3)
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -67,0 +68,2 @@
++    target = position
++    position = position.cpu()
+@@ -71 +73 @@
+-    return x.to(position.dtype)
++    return x.to(target)
+@@ -93 +95 @@
+-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
++    x_out = torch.view_as_complex(x.cpu().to(torch.float64).reshape(
+@@ -96 +98 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(x)
+--- a/diffsynth/pipelines/wan_video_svi.py
++++ b/diffsynth/pipelines/wan_video_svi.py
+@@ -33 +33 @@
+-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
++    def __init__(self, device="npu:0", torch_dtype=torch.bfloat16):
+@@ -969 +969 @@
+-    def get_i2v_mask(self, lat_t, lat_h, lat_w, mask_len=1, mask_pixel_values=None, device="cuda"):
++    def get_i2v_mask(self, lat_t, lat_h, lat_w, mask_len=1, mask_pixel_values=None, device="npu:0"):
+@@ -1281 +1281 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
