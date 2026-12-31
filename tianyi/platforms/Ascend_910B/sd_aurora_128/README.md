@@ -1,6 +1,6 @@
 # SD Aurora 128 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/alkiskoudounas/sd-aurora-128px) and [A100 settings](../../../models/sd_aurora_128/config.json).
+Generate one 128 × 128 image at a time with the [SD Aurora checkpoint](https://huggingface.co/alkiskoudounas/sd-aurora-128px) and 1,000 DDPM steps.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/sd_aurora_128/run.sh --seed 42 --output-dir /outputs/sd_aurora_128
