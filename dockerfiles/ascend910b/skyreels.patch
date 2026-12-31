@@ -1,0 +1,176 @@
+--- a/generate_video.py
++++ b/generate_video.py
+@@ -142 +142 @@
+-        "generator": torch.Generator(device="cuda").manual_seed(args.seed),
++        "generator": torch.Generator(device="cpu").manual_seed(args.seed),
+@@ -153 +153 @@
+-    with torch.cuda.amp.autocast(dtype=pipe.transformer.dtype), torch.no_grad():
++    with torch.autocast("npu", dtype=pipe.transformer.dtype), torch.no_grad():
+--- a/skyreels_v2_infer/modules/__init__.py
++++ b/skyreels_v2_infer/modules/__init__.py
+@@ -26 +26 @@
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+@@ -41 +41 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -42,0 +43,3 @@
++    from tianyi.platforms.Ascend_910B.skyreels import use_fp32_projections
++
++    use_fp32_projections(transformer)
+@@ -46 +49 @@
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+@@ -57 +60 @@
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+@@ -68 +71 @@
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+--- a/skyreels_v2_infer/modules/clip.py
++++ b/skyreels_v2_infer/modules/clip.py
+@@ -12,2 +12 @@
+-from .attention import flash_attention
+-from .tokenizers import HuggingfaceTokenizer
++from tianyi.platforms.Ascend_910B.lingbot_world_base_cam_nf4.ops import flash_attention
+@@ -53 +52,3 @@
+-        return super().forward(x.float()).type_as(x)
++        return F.layer_norm(
++            x.float(), self.normalized_shape, self.weight.float(), self.bias.float(), self.eps
++        ).type_as(x)
+@@ -82 +83,3 @@
+-        x = flash_attention(q, k, v, dropout_p=p, causal=self.causal, version=2)
++        if p or self.causal:
++            raise ValueError("Expected non-causal CLIP attention without dropout")
++        x = flash_attention(q, k, v)
+@@ -190 +193 @@
+-        x = flash_attention(q, k, v, version=2)
++        x = flash_attention(q, k, v)
+@@ -502,5 +504,0 @@
+-        # init tokenizer
+-        self.tokenizer = HuggingfaceTokenizer(
+-            name=tokenizer_path, seq_len=self.model.max_text_len - 2, clean="whitespace"
+-        )
+-
+@@ -514,4 +512,2 @@
+-                video,
+-                size=size,
+-                mode='bicubic',
+-                align_corners=False)
++            video.float().cpu(), size=size, mode="bicubic", align_corners=False
++        ).to(self.device)
+--- a/skyreels_v2_infer/modules/t5.py
++++ b/skyreels_v2_infer/modules/t5.py
+@@ -452 +452 @@
+-        context = context * mask.unsqueeze(-1).cuda()
++        context = context * mask.unsqueeze(-1).to(context.device)
+--- a/skyreels_v2_infer/modules/transformer.py
++++ b/skyreels_v2_infer/modules/transformer.py
+@@ -16,6 +16,4 @@
+-from .attention import flash_attention
+-
+-
+-flex_attention = torch.compile(flex_attention, dynamic=False, mode="max-autotune")
+-
+-DISABLE_COMPILE = False  # get os env
++from tianyi.platforms.Ascend_910B.lingbot_world_base_cam_nf4.ops import flash_attention
++
++
++DISABLE_COMPILE = True
+@@ -30 +28,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+@@ -35,4 +34,4 @@
+-    return x
+-
+-
+-@amp.autocast("cuda", enabled=False)
++    return x.float().to(device)
++
++
++@amp.autocast("npu", enabled=False)
+@@ -45,4 +44,4 @@
+-    return freqs
+-
+-
+-@amp.autocast("cuda", enabled=False)
++    return torch.view_as_real(freqs)
++
++
++@amp.autocast("npu", enabled=False)
+@@ -60,4 +59,2 @@
+-    # precompute multipliers
+-
+-    x = torch.view_as_complex(x.to(torch.float32).reshape(bs, seq_len, n, -1, 2))
+-    freqs_i = torch.cat(
++    time, rows, cols = freqs
++    angles = torch.cat(
+@@ -65,3 +62,3 @@
+-            freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-            freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-            freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1),
++            time[:f, None, None].expand(f, h, w, -1, 2),
++            rows[None, :h, None].expand(f, h, w, -1, 2),
++            cols[None, None, :w].expand(f, h, w, -1, 2),
+@@ -69,7 +66,5 @@
+-        dim=-1,
+-    ).reshape(seq_len, 1, -1)
+-
+-    # apply rotary embedding
+-    x = torch.view_as_real(x * freqs_i).flatten(3)
+-
+-    return x
++        dim=3,
++    ).reshape(seq_len, 1, -1, 2)
++    real, imag = x.float().reshape(bs, seq_len, n, -1, 2).unbind(-1)
++    cos, sin = angles.unbind(-1)
++    return torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(3)
+@@ -320 +315 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("npu", enabled=False):
+@@ -324 +319 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("npu", enabled=False):
+@@ -331 +326 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+@@ -339 +334 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("npu", enabled=False):
+@@ -369 +364 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+@@ -673 +668 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("npu", enabled=False):
+--- a/skyreels_v2_infer/pipelines/image2video_pipeline.py
++++ b/skyreels_v2_infer/pipelines/image2video_pipeline.py
+@@ -40 +40 @@
+-        self, model_path, dit_path, device: str = "cuda", weight_dtype=torch.bfloat16, use_usp=False, offload=False
++        self, model_path, dit_path, device: str = "npu", weight_dtype=torch.bfloat16, use_usp=False, offload=False
+@@ -105 +105 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -113 +113 @@
+-            torch.cuda.empty_cache()
++            torch.npu.empty_cache()
+@@ -115 +115,3 @@
+-        latent = torch.randn(
++        from tianyi.platforms.Ascend_910B.lingbot_world_base_cam_nf4.ops import initial_noise
++
++        latent = initial_noise(
+@@ -120 +122 @@
+-        with torch.cuda.amp.autocast(dtype=self.transformer.dtype), torch.no_grad():
++        with torch.autocast("npu", dtype=self.transformer.dtype), torch.no_grad():
+@@ -150 +152 @@
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+--- a/skyreels_v2_infer/scheduler/fm_solvers_unipc.py
++++ b/skyreels_v2_infer/scheduler/fm_solvers_unipc.py
+@@ -438 +438 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu()).to(device).to(x.dtype)
+@@ -576 +576 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)

@@ -4116,6 +4116,19 @@ RUN mkdir /opt/flux036 \
     && ln -s /opt/sd1/diffusers* /opt/flux/peft* /opt/tianyi/spatialedit/tokenizers* \
         /opt/comfy/sentencepiece* /opt/flux036/
 
+COPY video-sources.env ascend910b/skyreels.patch skyreels/load-shards.patch skyreels/i2v-offload.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/skyreels \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-V2/tar.gz/$SKYREELS_V2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/skyreels_v2_infer' '*/generate_video.py' '*/LICENSE.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/skyreels.patch \
+    && cp -a "$root" "$root-i2v-offload" \
+    && sed 's/torch\.cuda\.empty_cache()/torch.npu.empty_cache()/g' /tmp/load-shards.patch \
+        | patch -p1 --fuzz=0 --no-backup-if-mismatch -d "$root-i2v-offload" \
+    && patch -p1 --fuzz=0 --no-backup-if-mismatch -d "$root-i2v-offload" < /tmp/i2v-offload.patch \
+    && rm /tmp/skyreels.patch /tmp/load-shards.patch /tmp/i2v-offload.patch /tmp/video-sources.env
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

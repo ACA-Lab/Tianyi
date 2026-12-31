@@ -1249,6 +1249,7 @@
 - [Wan2.2-Fun-5B-Control](wan22_fun_5b_control/)
 - [Wan2.2 I2V A14B Lightning](wan22_i2v_lightning_a14b/)
 - [Wan2.1 HuMo 17B Q4_K_S](wan21_humo_17b_q4_k_s/)
+- [SkyReels-V2 I2V 14B 720P](skyreels_v2_i2v_14b_720p_native/)
 - [SkyReels-V2 I2V 540P Q3_K_S](skyreels_v2_i2v_540p_q3_k_s/)
 - [LingBot 1.3B ComfyUI](lingbot_13b_comfy/)
 - [LingBot World V2 14B Q6_K ComfyUI](lingbot_world_v2_comfy/)
