@@ -1,0 +1,198 @@
+"""Record the original Stable Diffusion calls. The CPU mode stops before inference."""
+import contextlib
+import hashlib
+import inspect
+import json
+import os
+import runpy
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import diffusers
+import torch
+import transformers
+from diffusers import StableDiffusionPipeline
+from tianyi.models import stable_diffusion
+
+start = 0
+size = int(os.environ.get("SAMPLE_COUNT","100"))
+assert size in (1,100)
+cpu = os.environ.get("C500_AUDIT_CPU") == "1"
+backend = os.environ["BACKEND"]
+assert __debug__ and backend in ("a100", "c500")
+assert not os.environ.get("PYTORCH_ENABLE_SAME_RAND_A100")
+assert diffusers.__version__ == "0.36.0" and transformers.__version__ == "4.51.3"
+assert torch.cuda.device_count() == (0 if cpu else 1)
+if cpu:
+    assert not Path("/dev/dri").exists() and not Path("/dev/nvidia0").exists()
+elif backend == "c500":
+    assert sorted(p.name for p in Path("/dev/dri").iterdir()) == [os.environ["RENDER"]]
+    assert "C500" in torch.cuda.get_device_name(0)
+else:
+    assert "A100" in torch.cuda.get_device_name(0)
+control = Path("/workspace")
+out = Path("/outputs")
+manifest = json.loads((control / "contract.json").read_bytes())
+requests = [json.loads(s) for s in (control/"requests.jsonl").read_text().splitlines()]
+metadata = [json.loads(s) for s in (control/"geneval.jsonl").read_text().splitlines()]
+assert len(requests) == 100 and len(metadata) == 100
+requests=requests[:size]
+(out/"requests.jsonl").write_text("".join(json.dumps(r)+"\n" for r in requests))
+for i, row in enumerate(metadata[:size]):
+    folder=out/"images"/f"{i:05d}"
+    (folder/"samples").mkdir(exist_ok=True,parents=True)
+    (folder/"metadata.jsonl").write_text(json.dumps(row)+"\n")
+assert not any(out.rglob("*.png")) and not (out/"trace.jsonl").exists()
+original = StableDiffusionPipeline.__call__
+signature = inspect.signature(original)
+load = stable_diffusion.load_pipeline
+calls, env = [], {}
+
+
+def digest(tensor):
+    return hashlib.sha256(tensor.detach().contiguous().cpu().reshape(-1).view(torch.uint8).numpy().tobytes()).hexdigest()
+
+
+def half(tensor):
+    assert tensor.dtype == torch.float16
+    if cpu:
+        assert tensor.device.type == "cpu"
+    else:
+        assert tensor.device.type == "cuda" and tensor.device.index in (0, None)
+        assert torch.cuda.current_device() == 0
+
+
+def describe(pipe):
+    assert pipe.safety_checker is None and type(pipe.scheduler).__name__ == "PNDMScheduler"
+    sched = {k: v for k, v in pipe.scheduler.config.items() if not k.startswith("_")}
+    for k, v in manifest["scheduler"].items():
+        assert sched.get(k) == v, (k, v, sched.get(k))
+    for k, dtype in manifest["components"].items():
+        component = getattr(pipe, k)
+        assert str(component.dtype) == dtype
+        for param in component.parameters():
+            half(param)
+    conv = [m for m in pipe.unet.modules() if isinstance(m, torch.nn.Conv2d) and m.kernel_size == (3, 3) and m.bias is not None and m.groups == 1 and m.dilation == (1,1)]
+    assert len(conv) == 52 and all(m.forward.__func__ is torch.nn.Conv2d.forward and m.groups==1 for m in conv)
+    processor = {k: sorted({type(v).__name__ for v in getattr(pipe, k).attn_processors.values()}) for k in ("vae","unet")}
+    return dict(backend=backend,device="cpu" if cpu else torch.cuda.get_device_name(0),torch=torch.__version__,
+                diffusers=diffusers.__version__,transformers=transformers.__version__,
+                scheduler=sched,components=manifest["components"],native_3x3_count=len(conv),
+                processors=processor,clip=pipe.text_encoder.config._attn_implementation,
+                tf32=[torch.backends.cuda.matmul.allow_tf32,torch.backends.cudnn.allow_tf32],
+                pipeline_sha256=hashlib.sha256(inspect.getsource(original).encode()).hexdigest())
+
+
+@contextlib.contextmanager
+def trace(pipe):
+    actual = dict(timesteps=[],layers={})
+    def keep(key):
+        def observe(layer, args, result):
+            for tensor in (args[0], next(layer.parameters()), result):
+                half(tensor)
+            actual["layers"][key] = str(result.dtype)
+        return observe
+    def unet(layer, args):
+        half(args[0])
+        actual["timesteps"].append(int(args[1].item()))
+    def latents(*args, **kwargs):
+        value = prepare(*args, **kwargs)
+        half(value)
+        assert list(value.shape) == [1,4,64,64]
+        assert "noise_sha256" not in actual
+        actual["noise_sha256"] = digest(value)
+        return value
+    prepare = pipe.prepare_latents
+    clip_hashes=[]
+    with contextlib.ExitStack() as stack:
+        stack.enter_context(pipe.text_encoder.register_forward_hook(lambda l,a,o:clip_hashes.append(digest(o[0]))))
+        stack.enter_context(patch.object(pipe, "prepare_latents", latents))
+        stack.enter_context(pipe.unet.register_forward_pre_hook(unet))
+        for key, layer in {
+            "clip":pipe.text_encoder.text_model.final_layer_norm,
+            "unet":pipe.unet.conv_out,
+            "post_quant":pipe.vae.post_quant_conv,
+            "vae_in":pipe.vae.decoder.conv_in,
+            "vae_mid":pipe.vae.decoder.mid_block,
+            "vae_out":pipe.vae.decoder.conv_out,
+        }.items():
+            stack.enter_context(layer.register_forward_hook(keep(key)))
+        yield actual
+    with (out/'clip.jsonl').open('a') as f: print(json.dumps(clip_hashes),file=f)
+    assert len(actual["layers"]) == 6
+    assert actual["timesteps"] == pipe.scheduler.timesteps.tolist() and len(actual["timesteps"]) == 51
+
+
+def observe(pipe, *args, **kwargs):
+    i = start + len(calls)
+    ref = dict(requests[i-start],prompt="Microscopic "+requests[i-start]["prompt"])
+    assert ref == {"prompt":"Microscopic "+metadata[i]["prompt"],"seed":42+i,"output":f"/outputs/images/{i:05d}/samples/00000.png"}
+    if i==start:
+        env.update(describe(pipe))
+        pipe.set_progress_bar_config(disable=True)
+    gen = kwargs["generator"]
+    assert str(gen.device) == "cpu" and gen.initial_seed() == ref["seed"]
+    assert kwargs["prompt"] == ref["prompt"]
+    bound = signature.bind(pipe,*args,**kwargs)
+    bound.apply_defaults()
+    assert not args and not bound.arguments.get("kwargs")
+    params = {k: v for k,v in bound.arguments.items() if k not in ("self","generator","prompt","kwargs")}
+    assert not bound.arguments.get("callback_on_step_end")
+    assert params == manifest["applied"], (params,manifest["applied"])
+    tok = pipe.tokenizer(ref["prompt"],padding="max_length",max_length=77,truncation=True,return_tensors="pt")
+    item = dict(position=i,**ref,sampling=params,device=str(gen.device),tokens=digest(tok.input_ids))
+    if cpu:
+        pipe.scheduler.set_timesteps(50,device="cpu")
+        noise = torch.randn((1,4,64,64), generator=gen, dtype=torch.float16)
+        assert pipe.scheduler.init_noise_sigma == 1
+        item.update(timesteps=pipe.scheduler.timesteps.tolist(),noise_sha256=digest(noise))
+        def skip(path):
+            assert str(path) == ref["output"]
+        result = SimpleNamespace(images=[SimpleNamespace(save=skip)])
+    else:
+        with trace(pipe) as outcome:
+            result = original(pipe,*args,**kwargs)
+        item.update(outcome)
+        assert result.images[0].size == (512,512)
+        with (out/"trace.jsonl").open("a") as f:
+            print(json.dumps(item),file=f)
+    calls.append(item)
+    print("record",len(calls),"of",size,"seed",item["seed"],flush=True)
+    return result
+
+
+with contextlib.ExitStack() as stack:
+    if cpu:
+        from tianyi.platforms.MUXI_C500.photomaker_v2 import attention
+        assert "quick" in attention.tables()
+        def no_device_call(*args,**kwargs):
+            raise RuntimeError("CPU validation cannot execute a GPU activation")
+        # CPU validates call arguments only. Defer activation table upload to the GPU run.
+        stack.enter_context(patch.object(attention, "activation", lambda name:no_device_call))
+        stack.enter_context(patch.object(stable_diffusion,"load_pipeline",lambda config:load(config, device="cpu")))
+    stack.enter_context(patch.object(StableDiffusionPipeline, "__call__", observe))
+    entry="tianyi.platforms.MUXI_C500.microscopic_diffusion.infer"
+    sys.argv=[entry,"--requests","/outputs/requests.jsonl"]
+    runpy.run_module(entry,run_name="__main__")
+assert len(calls)==size
+report=out/"preflight.json" if cpu else out/"environment.json"
+with report.open("x") as f:
+    json.dump({"environment":env,"calls":calls} if cpu else env,f,indent=2)
+
+a100=list(map(json.loads,Path('/workspace/control-trace.jsonl').read_bytes().splitlines()))
+if cpu:
+    from PIL import Image
+    small=out/'test.png'
+    Image.new("RGB",(8,8)).save(small)
+    Image.open(small).verify()
+    assert calls==[{k:v for k,v in r.items() if k!="layers"} for r in a100[:size]]
+    print("CPU preflight passed", len(calls))
+    sys.exit(0)
+assert calls==a100[:size]
+files=[]
+for item in calls:
+ p=Path(item['output'])
+ files.append(dict(position=item['position'],seed=item['seed'],sha256=hashlib.sha256(p.read_bytes()).hexdigest(),path=item['output']))
+(out/'outputs.json').write_text(json.dumps(files,indent=2))

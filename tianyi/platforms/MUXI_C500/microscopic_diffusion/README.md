@@ -38,3 +38,10 @@ in the original prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model microscopic_diffusion
 ```
+
+### Replaying the M000658 C500 repair
+
+For the 100-request batch from `repair-20261231-microscopic`, follow the
+[offline replay instructions](replay/README.md). This entry pins the FP16
+runtime, checks the A100 call trace and runs the original GenEval CPU
+detector. The controller patch is applied in a separate workspace.

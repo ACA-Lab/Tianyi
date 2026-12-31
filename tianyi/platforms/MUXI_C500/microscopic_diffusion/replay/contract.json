@@ -1,0 +1,59 @@
+{
+  "components": {
+    "vae": "torch.float16",
+    "text_encoder": "torch.float16",
+    "unet": "torch.float16"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
+  },
+  "prefix": "Microscopic ",
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  },
+  "applied": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "timesteps": null,
+    "sigmas": null,
+    "eta": 0.0,
+    "latents": null,
+    "prompt_embeds": null,
+    "negative_prompt_embeds": null,
+    "ip_adapter_image": null,
+    "ip_adapter_image_embeds": null,
+    "output_type": "pil",
+    "return_dict": true,
+    "cross_attention_kwargs": null,
+    "guidance_rescale": 0.0,
+    "clip_skip": null,
+    "callback_on_step_end": null,
+    "callback_on_step_end_tensor_inputs": [
+      "latents"
+    ]
+  },
+  "a100": "M000658-t2i-01",
+  "author_sha256": "5bbf2894fd235e1e8f08a8f4151a61d90d4f354baec034295eb24477635ca6f0"
+}

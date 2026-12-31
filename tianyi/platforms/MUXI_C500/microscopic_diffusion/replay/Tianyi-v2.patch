@@ -1,0 +1,106 @@
+diff --git a/tianyi/platforms/MUXI_C500/microscopic_diffusion/run.sh b/tianyi/platforms/MUXI_C500/microscopic_diffusion/run.sh
+--- a/tianyi/platforms/MUXI_C500/microscopic_diffusion/run.sh
++++ b/tianyi/platforms/MUXI_C500/microscopic_diffusion/run.sh
+@@ -1,7 +1,4 @@
+ #!/usr/bin/env bash
+-set -eu
+-
++set -euo pipefail
+ root=$(cd "$(dirname "$0")/../../../.." && pwd)
+-unset PYTORCH_ENABLE_SAME_RAND_A100
+-export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/diffusers-0.36:/opt/tianyi/transformers-4.51:/opt/tianyi/imgedit-judge
+-exec "$root/scripts/run_muxic500.sh" -m tianyi.platforms.MUXI_C500.microscopic_diffusion.infer "$@"
++exec "$root/scripts/microscopic_c500.sh" "$@"
+diff --git a/resource_check.py b/resource_check.py
+new file mode 100755
+--- /dev/null
++++ b/resource_check.py
+@@ -0,0 +1,50 @@
++#!/usr/bin/env python3
++import json
++import os
++import re
++import subprocess
++from pathlib import Path
++
++def read_gpu():
++    gpu = int(os.environ["MUXI_GPU_IDS"])
++    listing = subprocess.check_output(["mx-smi", "-L"], text=True)
++    match = re.search(rf"^GPU#{gpu}\s+MXC500\s+(\S+)\s+Available \(UUID: ([^)]+)\)$", listing, re.M)
++    if not match:
++        raise RuntimeError(f"GPU {gpu} unavailable")
++    bdf, uuid = match.groups()
++    render = next(str(Path("/dev/dri", path.name)) for path in Path("/sys/class/drm").glob("renderD*") if (path / "device").resolve().name == bdf)
++    return {"gpu": gpu, "bdf": bdf, "uuid": uuid, "render": render}
++
++def processes():
++    rows = subprocess.check_output(["mx-smi", "--show-all-process"], text=True)
++    return [tuple(map(int, m.groups())) for m in re.finditer(r"^\|\s*(\d+)\s+(\d+)\s+\S+\s+(\d+)\s*\|", rows, re.M)]
++
++if __name__ == "__main__":
++    spec = read_gpu()
++    if any(gpu == spec["gpu"] and used > 0 for gpu, _, used in processes()):
++        raise RuntimeError(f"GPU {spec['gpu']} has a live process")
++    containers = subprocess.check_output(["docker", "ps", "-q"], text=True).split()
++    for container in json.loads(subprocess.check_output(["docker", "inspect", *containers], text=True)) if containers else []:
++        cfg = container["HostConfig"]
++        devices = {device["PathOnHost"] for device in cfg.get("Devices") or []}
++        mounts = {mount.get("Source") for mount in container.get("Mounts") or []}
++        selectors = {value.split("=", 1)[0]:value.split("=", 1)[1] for value in container["Config"].get("Env", []) if "=" in value and value.startswith(("MACA_VISIBLE_DEVICES=", "CUDA_VISIBLE_DEVICES="))}
++        other_selected = selectors.get("MACA_VISIBLE_DEVICES")
++        masks_out = bool(other_selected and all(x.isdecimal() for x in other_selected.split(",")) and str(spec["gpu"]) not in other_selected.split(","))
++        if spec["render"] in devices or ("/dev/dri" in devices | mounts and not masks_out) or cfg.get("Privileged") or cfg.get("DeviceRequests"):
++            raise RuntimeError(f"GPU {spec['gpu']} may be exposed to running container {container['Name']}")
++    print(json.dumps(spec))
++
++def healthy_card():
++    info=read_gpu()
++    pool=Path(os.environ["MUXI_HEALTH_DIR"])
++    eligible=set(json.loads((pool/"gpu-healthy-pool.json").read_text())["gpu_ids"])
++    reserved=set(json.loads((pool/"repair-reserved-gpus.json").read_text())["gpu_ids"])
++    health=json.loads(Path(os.environ["V3_RECOVERY"]).read_text())
++    assert health["host"]=="muxi0" and health["phase"]=="healthy" and not health["drain"]
++    assert info["gpu"] in eligible-reserved-set(health["excluded"])
++    assert info["uuid"]==health["ids"][info["gpu"]]
++    return info
++
++if __name__=="__main__":
++    healthy_card()
+diff --git a/scripts/microscopic_c500.sh b/scripts/microscopic_c500.sh
+new file mode 100755
+--- /dev/null
++++ b/scripts/microscopic_c500.sh
+@@ -0,0 +1,9 @@
++#!/bin/bash
++# Invoke from the production controller with its lock held and exact asset roots.
++set -euo pipefail
++cd "$(dirname "$0")/.."
++source scripts/container.sh
++: "${MUXI_GPU_LOCK_CONTROL:?run through the production GPU controller}"
++: "${TIANYI_OUTPUT_DIR:?set the mounted request and output directory}"
++render=$(python3 -B -c 'from resource_check import healthy_card;print(healthy_card()["render"])')
++exec docker run --rm --pull never --read-only --log-driver none --tmpfs /tmp:rw,exec,size=4g --memory 28g --device /dev/mxcd --device "$render" "${opts[@]}" -v "$TIANYI_OUTPUT_DIR:/outputs" -e PYTHONPATH="$inferpath" "${py[@]}" -m tianyi.platforms.MUXI_C500.microscopic_diffusion.infer "$@"
+diff --git a/scripts/container.sh b/scripts/container.sh
+new file mode 100755
+--- /dev/null
++++ b/scripts/container.sh
+@@ -0,0 +1,19 @@
++#!/bin/bash
++set -euo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")/.."
++image=sha256:24632c70ebbbb24bb67fba69f2b03d2cdc33e2f23f98a56139eb2308c96b259f
++test "$(docker image inspect --format '{{.Id}}' "$image")" = "$image"
++test -f "$HF_HOME/hub/models--Fictiverse--Stable_Diffusion_Microscopic_model/snapshots/ce0b13ae475f042b467d0b1e9ddfb2d68f09cafb/model_index.json"
++test -f "$TRITON_ROOT/triton/_C/libtriton.so"
++test "$(sha256sum "$PHOTO_OPS/operators.so"|cut -d' ' -f1)" = 6a5faec5ec8627fc5d68a140a59f5a86574a5ddeacfbb45eaba1d5a6b94eedde
++test "$(sha256sum "$MATH_TABLE"|cut -d' ' -f1)" = 5342d5fae7c8c3ee045232e07303168f2f84d369575b20fead7d82fd4c371dac
++opts=(--network none --cpus 4 --shm-size 2g --entrypoint /usr/bin/env --workdir /workspace
++ -v /opt/maca-3.5.3:/opt/maca:ro -v /opt/mxdriver:/opt/mxdriver:ro -v /opt/muxi-runtime/cu-bridge-3.5.3.18:/opt/muxi-runtime/cu-bridge-3.5.3.18:ro
++ -e MACA_PATH=/opt/maca -e LD_LIBRARY_PATH=/opt/muxi-runtime/cu-bridge-3.5.3.18:/opt/mxdriver/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/ompi/lib
++ -v "$PWD:/workspace:ro" -v "$HF_HOME:/hf:ro" -v "$TRITON_ROOT:/vendor:ro"
++ -v "$PHOTO_OPS:/opt/tianyi/photomaker:ro" -v "$MATH_TABLE:/assets/photomaker.npz:ro"
++ -e HF_HOME=/hf -e TORCH_HOME=/hf/torch -e HOME=/tmp -e HF_HUB_OFFLINE=1 -e OMP_NUM_THREADS=4 -e PYTHONDONTWRITEBYTECODE=1
++ -e BACKEND=c500)
++inferpath=/workspace:/vendor:/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/diffusers-0.36:/opt/tianyi/transformers-4.51:/opt/tianyi/imgedit-judge
++cpu=(docker run --pull never --rm --log-driver none --read-only --tmpfs /tmp:rw,exec,size=4g --memory 24g)
++py=("$image" -u PYTORCH_ENABLE_SAME_RAND_A100 /usr/bin/python3 -Bu)
