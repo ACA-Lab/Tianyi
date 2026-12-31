@@ -62,6 +62,7 @@ def main(*, ascend=False):
             "google_ddpm_bedroom",
             "google_ddpm_celebahq",
             "google_ddpm_cifar10",
+            "google_ddpm_ema_bedroom",
             "google_ddpm_ema_celebahq",
             "pixel_art_jrpg_background",
             "shoe_generator",
