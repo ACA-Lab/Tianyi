@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(*, ascend=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "outputs/ltx23_pixel_upscaler/davis"
@@ -17,19 +17,25 @@ def main():
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launch = [
-        ROOT / "scripts/run_a100.sh",
-        "a100-cu124-davis-restoration",
-        "python",
-        "-m",
-    ]
+    if ascend:
+        env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/comfy:/opt/wan"
+        launch = [ROOT / "scripts/run_ascend910b.sh", "-m"]
+        models = ROOT / "tianyi/platforms/Ascend_910B"
+    else:
+        launch = [
+            ROOT / "scripts/run_a100.sh",
+            "a100-cu124-davis-restoration",
+            "python",
+            "-m",
+        ]
+        models = ROOT / "tianyi/models"
     subprocess.run(
         [*launch, "evaluation.davis_pixel_upscaler.prepare"], check=True, env=env
     )
     for scale in (2, 4):
         subprocess.run(
             [
-                ROOT / "tianyi/models/ltx23_pixel_upscaler/run.sh",
+                models / "ltx23_pixel_upscaler/run.sh",
                 "--scale",
                 str(scale),
                 "--requests",

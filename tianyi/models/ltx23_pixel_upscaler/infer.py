@@ -40,7 +40,7 @@ def upscale(requests, scale):
                 save_output(server, work, graph, request["output"], save_node="21")
 
 
-def main():
+def main(*, upscale_frames=upscale):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--guides", type=Path)
@@ -53,7 +53,7 @@ def main():
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     else:
         requests = [vars(args)]
-    upscale(requests, args.scale)
+    upscale_frames(requests, args.scale)
 
 
 if __name__ == "__main__":

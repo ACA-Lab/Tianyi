@@ -1145,6 +1145,7 @@
 - [LTX-2.3 Bodypositivity](ltx23_bodypositivity/)
 - [LTX 2.3 90s Animation](ltx23_90s_animation/)
 - [LTX 2.3 Fantasy Realism](ltx23_fantasy_realism/)
+- [LTX-2.3 IC-LoRA Pixel Spatial Upscaler](ltx23_pixel_upscaler/)
 - [LTX 2.3 Pixar Toon](ltx23_pixar_toon/)
 - [LTX 2.3 Post-Apocalyptic](ltx23_post_apocalyptic/)
 - [Obscura Remova](obscura_remova/)
