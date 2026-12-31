@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 
 import torch
@@ -67,12 +68,16 @@ def generate(model, dimension, output, count, seed, batch_size, sample=cuda_late
             )
             for i, array in zip(positions, pixels):
                 file = output / f"{i:05d}.png"
-                Image.fromarray(array).save(file)
+                # A shared filesystem can return an empty read just after a write.
+                buffer = BytesIO()
+                Image.fromarray(array).save(buffer, format="PNG")
+                png = buffer.getvalue()
+                file.write_bytes(png)
                 row = {
                     "position": i,
                     "seed": seed + i,
                     "file": file.name,
-                    "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
+                    "sha256": hashlib.sha256(png).hexdigest(),
                 }
                 manifest.write(json.dumps(row) + "\n")
 
