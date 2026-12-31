@@ -1,6 +1,6 @@
 # tenperformer/butterfly_gen_model_diffusion on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/tenperformer/butterfly_gen_model_diffusion) and [A100 settings](../../../models/tenperformer_butterfly_diffusion/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/tenperformer/butterfly_gen_model_diffusion) in 1,000 steps, up to 4 images per batch.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/tenperformer_butterfly_diffusion/run.sh --seed 42 --output-dir /outputs/tenperformer_butterfly_diffusion
