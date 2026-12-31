@@ -59,6 +59,7 @@ def main(*, ascend=False):
             "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpo_aesthetic_celebahq",
+            "google_ddpm_bedroom",
             "google_ddpm_celebahq",
             "google_ddpm_cifar10",
             "google_ddpm_ema_celebahq",
