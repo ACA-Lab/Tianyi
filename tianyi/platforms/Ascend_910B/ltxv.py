@@ -77,32 +77,43 @@ def save_webp(images, options, directory, output):
     animation.unlink()
 
 
-@torch.inference_mode()
-def run(name, *, image_node, dequantize=bf16_weights):
-    requests = image_requests(__doc__)
+def load_workflow(work, name):
     source = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((source / "config.json").read_text())
     graph = json.loads((source / "workflow.json").read_text())
+    prepare_workspace(work, config["models"])
+    config["server_args"].extend(["--disable-dynamic-vram", "--disable-pinned-memory"])
+    lookup = configure_nodes(work, config)
+    import folder_paths
+    from comfy_extras import nodes_lt
+
+    def resolve(node):
+        if hasattr(nodes_lt, node):
+            return getattr(nodes_lt, node)
+        return lookup(node)
+
+    folder_paths.set_output_directory(str(work / "output"))
+    return graph, resolve
+
+
+def input_image(work, row, index):
+    image = work / "input" / f"input-{index:03d}.png"
+    with Image.open(row["image"]) as source:
+        source.convert("RGB").save(image)
+    return image.name
+
+
+@torch.inference_mode()
+def run(name, *, image_node, dequantize=bf16_weights):
+    requests = image_requests(__doc__)
     torch.npu.set_device(0)
     with TemporaryDirectory() as directory, cpu_generator():
         work = Path(directory)
-        prepare_workspace(work, config["models"])
-        config["server_args"].extend(
-            ["--disable-dynamic-vram", "--disable-pinned-memory"]
-        )
-        lookup = configure_nodes(work, config)
+        graph, resolve = load_workflow(work, name)
         import comfy.k_diffusion.sampling as sampling
-        import folder_paths
-        from comfy_extras import nodes_lt
         from gguf_nodes import ops
         from gguf_nodes.nodes import UnetLoaderGGUF
 
-        def resolve(node):
-            if hasattr(nodes_lt, node):
-                return getattr(nodes_lt, node)
-            return lookup(node)
-
-        folder_paths.set_output_directory(str(work / "output"))
         handlers = {"UnetLoaderGGUF": UnetLoaderGGUF().load_unet, "VAEDecode": decode}
         models = {}
         use_lcm = any(
@@ -117,10 +128,7 @@ def run(name, *, image_node, dequantize=bf16_weights):
         )
         with patch.object(ops, "dequantize_tensor", dequantize), noise:
             for index, row in enumerate(requests):
-                image = work / "input" / f"input-{index:03d}.png"
-                with Image.open(row["image"]) as source_image:
-                    source_image.convert("RGB").save(image)
-                graph[image_node]["inputs"]["image"] = image.name
+                graph[image_node]["inputs"]["image"] = input_image(work, row, index)
                 graph["6"]["inputs"]["text"] = row["prompt"]
                 graph["72"]["inputs"]["noise_seed"] = row["seed"]
                 options = graph["41"]["inputs"]

@@ -1164,6 +1164,7 @@
 - [LTX-2.3 ICEdit Insight](ltx23_iced_insight/)
 - [LTX-Video 0.9.1](ltx_video_0_9_1/)
 - [LTXV 0.9 Q4_K_M](ltxv_09_q4_k_m/)
+- [LTXV 0.9.7 Distilled Q4_K_M](ltxv_097_distilled_q4_k_m/)
 - [LTXV 0.9.6 Distilled Q4_K_M](ltxv_096_distilled_q4_k_m/)
 - [LTXV 0.9.5 Q3_K_S](ltxv_095_q3_k_s/)
 - [Calcuis LTX-Video 0.9.7 Distilled BF16](calcuis_ltxv_097_distilled_bf16/)
