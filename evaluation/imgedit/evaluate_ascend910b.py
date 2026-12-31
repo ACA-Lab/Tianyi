@@ -167,6 +167,7 @@ JUDGE_PATHS = {
 for name in (
     "joyai_image_edit",
     "nextstep_1_large_edit",
+    "klein_background_remove_lora",
     "klein_base_9b_distill_lora",
     "klein_real_characters",
     "klein_refcontrol_canny",
