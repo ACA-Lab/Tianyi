@@ -1,23 +1,9 @@
 from unittest.mock import patch
 
-import numpy as np
 import torch
 
 from tianyi.platforms.Ascend_910B.comfy_kontext import main
-from tianyi.platforms.Ascend_910B.noise import philox_words
-
-
-def rounding_bytes(seed, shape):
-    # A100 writes the low byte of each Philox word in four thread-sized blocks.
-    count = shape.numel()
-    threads = min((count + 255) // 256 * 256, 108 * 2048)
-    columns = np.arange(threads, dtype=np.uint64)
-    result = np.empty(count, dtype=np.uint8)
-    for counter, start in enumerate(range(0, count, 4 * threads)):
-        words = philox_words(seed, columns, counter)
-        block = result[start : start + 4 * threads]
-        block[:] = np.concatenate(words)[: block.size]
-    return torch.from_numpy(result.reshape(shape))
+from tianyi.platforms.Ascend_910B.comfy_quantization import rounding_bytes
 
 
 def load(graph):
