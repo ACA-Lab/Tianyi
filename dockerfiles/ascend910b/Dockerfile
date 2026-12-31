@@ -4044,6 +4044,17 @@ RUN root=/opt/tianyi/lingbot-nf4 \
     && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth . \
     && rm /tmp/lingbot-nf4.patch
 
+ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
+COPY ascend910b/lingbot-comfy.patch /tmp/
+RUN root=/opt/tianyi/lingbot-comfy \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/ComfyUI_Rebels_LingBot/tar.gz/$LINGBOT_COMFY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBot' '*/README.md' \
+    && mv "$root/README.md" "$root/ComfyUI_Rebels_LingBot/README.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/ComfyUI_Rebels_LingBot/LICENSE-LINGBOT-VIDEO.txt" \
+    && patch -p1 --fuzz=0 -d "$root/ComfyUI_Rebels_LingBot" < /tmp/lingbot-comfy.patch \
+    && rm /tmp/lingbot-comfy.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

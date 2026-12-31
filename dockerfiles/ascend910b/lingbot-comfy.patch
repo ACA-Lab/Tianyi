@@ -1,0 +1,192 @@
+--- a/lingbot_nodes.py
++++ b/lingbot_nodes.py
+@@ -116,4 +116,4 @@
+     gc.collect()
+-    if torch.cuda.is_available():
+-        torch.cuda.empty_cache()
++    if torch.npu.is_available():
++        torch.npu.empty_cache()
+
+@@ -312,3 +312,3 @@
+                 "vae_name": (_vae_files(),),
+-                "device": (["cuda", "cpu"], {"default": "cuda"}),
++                "device": (["npu", "cpu"], {"default": "npu"}),
+                 "dtype": (["bf16", "fp16"], {"default": "bf16"}),
+@@ -429,4 +429,4 @@
+         gc.collect()
+-        if torch.cuda.is_available():
+-            torch.cuda.empty_cache()
++        if torch.npu.is_available():
++            torch.npu.empty_cache()
+
+@@ -500,4 +500,4 @@
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            if torch.npu.is_available():
++                torch.npu.empty_cache()
+
+@@ -519,3 +519,3 @@
+
+-            attempts = ([("cuda", True)] if tiled else [("cuda", False), ("cuda", True)])
++            attempts = ([("npu", True)] if tiled else [("npu", False), ("npu", True)])
+             attempts += [("cpu", False)]
+@@ -523,3 +523,3 @@
+             for dev, tile in attempts:
+-                if dev == "cuda" and not torch.cuda.is_available():
++                if dev == "npu" and not torch.npu.is_available():
+                     continue
+@@ -534,3 +534,3 @@
+                     gc.collect()
+-                    torch.cuda.empty_cache()
++                    torch.npu.empty_cache()
+             if frames is None:
+@@ -538,4 +538,4 @@
+             vae.to("cpu")
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            if torch.npu.is_available():
++                torch.npu.empty_cache()
+             import numpy as np
+@@ -564,4 +564,4 @@
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            if torch.npu.is_available():
++                torch.npu.empty_cache()
+         _free(pipe)
+@@ -852,3 +852,3 @@
+                 "vae_name": (_vae_files(),),
+-                "device": (["cuda", "cpu"], {"default": "cuda"}),
++                "device": (["npu", "cpu"], {"default": "npu"}),
+             }
+@@ -875,4 +875,4 @@
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            if torch.npu.is_available():
++                torch.npu.empty_cache()
+         try:
+@@ -932,3 +932,3 @@
+         modules = dict(transformer.named_modules())
+-        dev = torch.device(device if torch.cuda.is_available() or device == "cpu" else "cpu")
++        dev = torch.device(device if torch.npu.is_available() or device == "cpu" else "cpu")
+
+--- a/lingbot_video/pipeline_lingbot_video.py
++++ b/lingbot_video/pipeline_lingbot_video.py
+@@ -73,5 +73,5 @@
+ def _transformer_autocast(device: torch.device, transformer_dtype: torch.dtype):
+-    if device.type != "cuda" or transformer_dtype not in {torch.bfloat16, torch.float16}:
++    if device.type != "npu" or transformer_dtype not in {torch.bfloat16, torch.float16}:
+         return nullcontext()
+-    return torch.autocast(device_type="cuda", dtype=transformer_dtype)
++    return torch.autocast(device_type="npu", dtype=transformer_dtype)
+
+@@ -316,5 +316,5 @@
+         with torch.autocast(
+-            "cuda",
++            "npu",
+             dtype=torch.bfloat16,
+-            enabled=vae_device.type == "cuda",
++            enabled=vae_device.type == "npu",
+         ):
+@@ -336,6 +336,6 @@
+         if vae_latents.ndim == 5:
+-            vae_latents = vae_latents.contiguous(memory_format=torch.channels_last_3d)
++            vae_latents = vae_latents.permute(0, 2, 3, 4, 1).contiguous().permute(0, 4, 1, 2, 3)
+         autocast_dtype = (
+             vae_dtype
+-            if vae_device.type == "cuda" and vae_dtype in {torch.bfloat16, torch.float16}
++            if vae_device.type == "npu" and vae_dtype in {torch.bfloat16, torch.float16}
+             else None
+@@ -343,3 +343,3 @@
+         with torch.autocast(
+-            "cuda",
++            "npu",
+             dtype=autocast_dtype or torch.bfloat16,
+@@ -472,5 +472,5 @@
+             vae_device = _module_device(self.vae)
+-            if vae_device.type == "cuda":
++            if vae_device.type == "npu":
+                 self.vae.to("cpu")
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+                 vae_restore_device = vae_device
+@@ -582,3 +582,3 @@
+                 self.vae.to(device=vae_restore_device)
+-                torch.cuda.empty_cache()
++                torch.npu.empty_cache()
+             frames = self._decode_latents(latents)
+--- a/lingbot_video/pipeline_lingbot_video_i2v.py
++++ b/lingbot_video/pipeline_lingbot_video_i2v.py
+@@ -128,3 +128,3 @@
+         norm_pixel = (pixel - 0.5) / 0.5
+-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
++        with torch.autocast("npu", dtype=torch.bfloat16, enabled=device.type == "npu"):
+             latents = self.vae.encode(norm_pixel).latent_dist.sample(generator)
+--- a/lingbot_video/scheduling_flow_unipc.py
++++ b/lingbot_video/scheduling_flow_unipc.py
+@@ -456,4 +456,4 @@
+             else:
+-                rhos_p = torch.linalg.solve(R[:-1, :-1],
+-                                            b[:-1]).to(device).to(x.dtype)
++                rhos_p = torch.linalg.solve(R[:-1, :-1].cpu(),
++                                            b[:-1].cpu()).to(device).to(x.dtype)
+         else:
+@@ -602,3 +602,3 @@
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device).to(x.dtype)
+
+--- a/lingbot_video/transformer_lingbot_video.py
++++ b/lingbot_video/transformer_lingbot_video.py
+@@ -10,3 +10,3 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+-from diffusers.models.attention_dispatch import dispatch_attention_fn
++from tianyi.platforms.Ascend_910B.lingbot_world_base_cam_nf4.ops import flash_attention
+ from diffusers.models._modeling_parallel import ContextParallelInput, ContextParallelOutput
+@@ -116,5 +116,6 @@
+     """Apply complex RoPE to `(B, S, H, D)` attention tensors."""
+-    with torch.amp.autocast("cuda", enabled=False):
+-        x_c = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        out = torch.view_as_real(x_c * freqs_cis.unsqueeze(2)).flatten(3)
++    with torch.amp.autocast("npu", enabled=False):
++        a, b = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
++        c, d = freqs_cis.unsqueeze(2).unbind(-1)
++        out = torch.stack((a * c - b * d, b * c + a * d), dim=-1).flatten(3)
+         return out.type_as(x)
+@@ -141,3 +142,3 @@
+             freqs = torch.outer(timestep, freqs).float()
+-            freqs_cis.append(torch.polar(torch.ones_like(freqs), freqs).to(torch.complex64))
++            freqs_cis.append(torch.view_as_real(torch.polar(torch.ones_like(freqs), freqs).to(torch.complex64)))
+         return freqs_cis
+@@ -147,2 +148,4 @@
+         device = position_ids.device
++        # Ascend MaxDim does not accept int32. Widen exact indices only.
++        position_ids = position_ids.long()
+         max_vals = position_ids.max(dim=0).values.tolist()
+@@ -160,3 +163,3 @@
+
+-        return torch.cat([self.freqs_cis[i][position_ids[:, i]] for i in range(len(self.axes_dims))], dim=-1)
++        return torch.cat([self.freqs_cis[i][position_ids[:, i]] for i in range(len(self.axes_dims))], dim=-2)
+
+@@ -250,11 +253,11 @@
+         k = apply_rotary_emb(self.norm_k(k), rotary_emb)
+-        # dispatch_attention_fn expects (B, S, H, D) in and out (same as the diffusers Wan processor)
+         if packed_indices is None:
+-            out = dispatch_attention_fn(
+-                q,
+-                k,
+-                v,
+-                attn_mask=attention_mask,
+-                parallel_config=parallel_config,
+-            )
++            if parallel_config is not None:
++                raise ValueError("LingBot runs on a single NPU")
++            if attention_mask is not None:
++                if attention_mask.dtype != torch.bool or attention_mask.shape != (1, 1, 1, k.shape[1]):
++                    raise ValueError("Expected a boolean key mask for one video")
++                valid = attention_mask.flatten()
++                k, v = k[:, valid], v[:, valid]
++            out = flash_attention(q, k, v)
+         else:
