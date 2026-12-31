@@ -8,6 +8,17 @@ from evaluation.coco_person_control.score import measure, prepare_cases
 from evaluation.coco_person_rgbd.data import captions
 
 
+def benchmark_device(args, kind):
+    if not args.ascend:
+        return "cuda"
+    if kind == "canny" or (args.stage == "score" and args.model == "xinsir_union_sdxl"):
+        return "cpu"
+    from tianyi.platforms.Ascend_910B.device import use_fp32
+
+    use_fp32()
+    return "npu:0"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["prepare", "requests", "score"])
@@ -20,7 +31,7 @@ def main():
     config = json.loads(Path("tianyi/models", args.model, "config.json").read_text())
     kind = config.get("condition", "canny")
     if args.stage == "prepare":
-        prepare_cases(output, config, kind)
+        prepare_cases(output, config, kind, device=benchmark_device(args, kind))
     elif args.stage == "requests":
         with requests.open("w") as stream:
             for index, row in enumerate(captions()):
@@ -38,19 +49,11 @@ def main():
                 stream.write(json.dumps(request) + "\n")
     else:
         cases = [json.loads(line) for line in requests.read_text().splitlines()]
-        device = "cuda"
-        if args.ascend and kind == "canny":
-            device = "cpu"
-        elif args.ascend:
-            from tianyi.platforms.Ascend_910B.device import use_fp32
-
-            use_fp32()
-            device = "npu:0"
         result = measure(
             cases,
             output,
             score_edges=kind == "canny",
-            device=device,
+            device=benchmark_device(args, kind),
         )
         (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))

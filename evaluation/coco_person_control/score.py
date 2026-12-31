@@ -81,7 +81,7 @@ def canny_map(image):
     return Image.fromarray(edges(image)).convert("RGB")
 
 
-def prepare_cases(directory, config, kind):
+def prepare_cases(directory, config, kind, *, device="cuda"):
     sources = json.loads(Path(__file__).with_name("image_hashes.json").read_text())
     records = captions(include_keypoints=kind == "openpose")
     for row in records:
@@ -92,7 +92,9 @@ def prepare_cases(directory, config, kind):
     if kind == "midas":
         from evaluation.coco_person_control.midas import Midas
 
-        depth_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
+        depth_map = Midas(
+            (config["sampling"]["height"], config["sampling"]["width"]), device=device
+        )
     elif kind == "zoe":
         from evaluation.coco_person_control.zoe import ZoeDepth
 

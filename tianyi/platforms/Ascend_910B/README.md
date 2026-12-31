@@ -91,6 +91,7 @@
 - [Diffusers ZoeDepth ControlNet SDXL](diffusers_zoe_depth_sdxl/)
 - [Diffusers Depth ControlNet SDXL](diffusers_depth_sdxl/)
 - [Xinsir Canny ControlNet SDXL](xinsir_canny_sdxl/)
+- [Xinsir ControlNet Union SDXL](xinsir_union_sdxl/)
 - [Diffusers Canny ControlNet SDXL](diffusers_canny_sdxl/)
 - [SDXL DexiNed ControlNet](sdxl_dexined_controlnet/)
 - [SDXL ZoeDepth ControlNet](sdxl_zoe_depth_controlnet/)

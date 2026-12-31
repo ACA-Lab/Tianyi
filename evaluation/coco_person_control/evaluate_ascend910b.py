@@ -8,8 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK = "evaluation.coco_person_control._benchmark"
-CANNY = ("diffusers_canny_sdxl", "xinsir_canny_sdxl")
-MODELS = [*CANNY, "diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"]
+XINSIR = ("xinsir_canny_sdxl", "xinsir_union_sdxl")
+LOCAL = ("diffusers_canny_sdxl", *XINSIR)
+MODELS = [*LOCAL, "diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"]
 
 
 def main():
@@ -18,7 +19,7 @@ def main():
     parser.add_argument(
         "--prepare-only",
         action="store_true",
-        help="Prepare Canny maps locally or depth maps on A100.",
+        help="Prepare conditions only. Diffusers depth models require A100 for this step.",
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -29,7 +30,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd1:/opt/sd15"
     runner = ["bash", ROOT / "scripts/run_ascend910b.sh", "-m", BENCHMARK]
-    if args.model in CANNY:
+    if args.model in LOCAL:
         subprocess.run(
             [*runner, "prepare", args.model, "--ascend"], env=env, check=True
         )
@@ -63,7 +64,7 @@ def main():
     subprocess.run(
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
-    if args.model == "xinsir_canny_sdxl":
+    if args.model in XINSIR:
         runner = [
             ROOT / "scripts/run_ascend910b.sh",
             "--bash",
