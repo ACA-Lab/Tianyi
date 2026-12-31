@@ -4112,6 +4112,10 @@ RUN root=/opt/tianyi/unianimate \
     && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/unianimate-*.patch
 
+RUN mkdir /opt/flux036 \
+    && ln -s /opt/sd1/diffusers* /opt/flux/peft* /opt/tianyi/spatialedit/tokenizers* \
+        /opt/comfy/sentencepiece* /opt/flux036/
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

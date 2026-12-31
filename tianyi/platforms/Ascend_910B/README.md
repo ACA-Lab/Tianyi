@@ -498,6 +498,7 @@
 - [FLUX.1 Krea Dev](flux_1_krea_dev/)
 - [FLUX Krea BLAZE](flux_krea_blaze/)
 - [FHDR FLUX](fhdr_flux/)
+- [Shuttle 3.1 Aesthetic](shuttle_31_aesthetic/)
 - [Shuttle 3 Diffusion](shuttle_3_diffusion/)
 - [Shuttle 3 Diffusion Q8_0](shuttle_3_diffusion_q8_0/)
 - [FLUX.1 Schnell](flux_1_schnell/)
