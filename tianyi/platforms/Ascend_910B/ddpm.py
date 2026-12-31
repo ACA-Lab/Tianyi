@@ -27,13 +27,22 @@ def capture(unet, image, timestep):
     return buffer, step, graph, prediction
 
 
+def set_attention(unet, processor):
+    for module in unet.modules():
+        if hasattr(module, "set_processor"):
+            module.set_processor(processor)
+
+
 def save_image(image, args, position):
     image.save(args.output_dir / f"{position:04d}.png")
 
 
 @torch.inference_mode()
-def sample(pipe, config, args, *, save=save_image):
+def sample(pipe, config, args, *, save=save_image, processor=None):
     unet = pipe.unet.eval()
+    if processor is not None:
+        torch.set_float32_matmul_precision("highest")
+        set_attention(unet, processor)
     scheduler = pipe.scheduler
     size = unet.config.sample_size
     shape = (size, size) if isinstance(size, int) else tuple(size)
@@ -66,9 +75,7 @@ def sample(pipe, config, args, *, save=save_image):
 @torch.inference_mode()
 def generate(pipe, config, args, *, batch_size, philox, save=save_image):
     unet = pipe.unet.eval()
-    for module in unet.modules():
-        if hasattr(module, "set_processor"):
-            module.set_processor(AttnProcessor())
+    set_attention(unet, AttnProcessor())
     size = unet.config.sample_size
     shape = (size, size) if isinstance(size, int) else tuple(size)
     device = "cpu" if config.get("generator_device") == "cpu" else unet.device
@@ -114,10 +121,10 @@ def generate(pipe, config, args, *, batch_size, philox, save=save_image):
             save(result, args, position)
 
 
-def main(name, batch_size=None, *, philox=False):
+def main(name, batch_size=None, *, philox=False, processor=None):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    sampler = sample
+    sampler = partial(sample, processor=processor)
     if batch_size is not None:
         sampler = partial(generate, batch_size=batch_size, philox=philox)
     run_cli(config, device="npu:0", generate=sampler)

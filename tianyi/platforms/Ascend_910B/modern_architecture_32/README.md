@@ -1,6 +1,6 @@
 # Modern Architecture 32 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/benlehrburger/modern-architecture-32) and [A100 settings](../../../models/modern_architecture_32/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/benlehrburger/modern-architecture-32) in 20 steps per image.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/modern_architecture_32/run.sh --seed 42 --output-dir /outputs/modern_architecture_32
