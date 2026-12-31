@@ -506,6 +506,10 @@
 - [LibreFLUX](libreflux/)
 - [Flex.1-alpha](flex_1_alpha/)
 
+## Chroma
+
+- [Zeta-Chroma Base DINO Distance](zeta_chroma_dino_distance/)
+
 ## FLUX.2
 
 - [FLUX.2-dev Turbo](fal_flux2_dev_turbo/)
