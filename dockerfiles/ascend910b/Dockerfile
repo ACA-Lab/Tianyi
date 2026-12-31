@@ -3975,6 +3975,11 @@ RUN --mount=type=bind,source=ascend910b/z-image-rope.patch,target=/tmp/z-image-r
     && patch -d /opt/klein039 -p1 --no-backup-if-mismatch --fuzz=0 < /tmp/z-image-rope.patch \
     && python -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
+RUN mkdir /opt/cogvideox040 \
+    && ln -s /opt/kleinkv/diffusers* /opt/flux/peft* /opt/comfy/sentencepiece* \
+        /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/tianyi/spatialedit/tokenizers* \
+        /opt/tianyi/spatialedit/huggingface_hub* /opt/cogvideox040/
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
