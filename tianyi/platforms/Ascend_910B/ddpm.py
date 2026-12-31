@@ -91,13 +91,13 @@ def generate(pipe, config, args, *, batch_size, philox, save=save_image):
         ]
         count = len(positions)
         steps = config["num_inference_steps"]
-        noise = (
-            scheduler_noise(
-                args.seed + start, 1 if isinstance(scheduler, DDIMScheduler) else steps
-            )
-            if philox
-            else nullcontext(randn_tensor)
-        )
+        if philox and batch_size == 1:
+            noise = sample_noise()
+        elif philox:
+            draws = 1 if isinstance(scheduler, DDIMScheduler) else steps
+            noise = scheduler_noise(args.seed + start, draws)
+        else:
+            noise = nullcontext(randn_tensor)
         with noise as draw:
             image = draw(
                 (count, unet.config.in_channels, *shape),
