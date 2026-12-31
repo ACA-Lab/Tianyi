@@ -1222,6 +1222,7 @@
 - [Pusa V1](pusa_v1/)
 - [Video-As-Prompt Wan2.1-14B](video_as_prompt_wan21_14b/)
 - [VACE-Wan2.1-1.3B-Preview](vace_wan21_1_3b_preview/)
+- [VideoCoF](videocof/)
 - [Wan2.1-Fun-1.3B-Control](wan21_fun_1_3b_control/)
 - [Wan2.1-Fun-Reward-LoRAs](wan21_fun_reward_loras/)
 - [Wan2.1-Fun-V1.1-1.3B-Control-Camera](wan21_fun_v11_1_3b_control_camera/)

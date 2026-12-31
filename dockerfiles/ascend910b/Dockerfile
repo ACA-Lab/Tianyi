@@ -4086,6 +4086,19 @@ COPY ascend910b/dreamx-world-cam.patch /tmp/
 RUN patch -p1 --fuzz=0 -d /opt/tianyi/dreamx-world < /tmp/dreamx-world-cam.patch \
     && rm /tmp/dreamx-world-cam.patch
 
+ARG VIDEOCOF_REVISION=f45b8009616b3ef8e2024a7da585249b4c74fc2b
+COPY videocof.patch ascend910b/videocof-910b.patch /tmp/
+RUN root=/opt/tianyi/videocof \
+    && source="VideoCoF-$VIDEOCOF_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/knightyxp/VideoCoF/tar.gz/$VIDEOCOF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fast_infer.py" \
+            "$source/config/wan2.1/wan_civitai.yaml" "$source/videox_fun" "$source/metric/compute_clip_score.py" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/videocof.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/videocof-910b.patch \
+    && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/videocof*.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

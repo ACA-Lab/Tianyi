@@ -1,0 +1,98 @@
+--- a/fast_infer.py
++++ b/fast_infer.py
+@@ -9 +9,2 @@
+-import torch.distributed as dist
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.noise import PhiloxNoise
+@@ -237,7 +238,4 @@
+-    # Initialize DDP
+-    dist.init_process_group(backend="nccl")
+-    rank = dist.get_rank()
+-    world_size = dist.get_world_size()
+-    local_rank = int(os.environ.get("LOCAL_RANK", rank % max(1, torch.cuda.device_count())))
+-    torch.cuda.set_device(local_rank)
+-
++    use_fp32()
++    rank = int(os.environ.get("RANK", 0))
++    world_size = int(os.environ.get("WORLD_SIZE", 1))
++    local_rank = 0
+@@ -296 +294 @@
+-    device = torch.device(f"cuda:{local_rank}")
++    device = torch.device("npu:0")
+@@ -370 +367,0 @@
+-        transformer.freqs = transformer.freqs.to(device=device)
+@@ -424 +421 @@
+-        generator = torch.Generator(device=device).manual_seed(sample_seed)
++        generator = PhiloxNoise(sample_seed)
+--- a/videox_fun/models/__init__.py
++++ b/videox_fun/models/__init__.py
+@@ -9 +8,0 @@
+-from .wan_image_encoder import CLIPModel
+--- a/videox_fun/models/wan_transformer3d.py
++++ b/videox_fun/models/wan_transformer3d.py
+@@ -14 +13,0 @@
+-import torch.cuda.amp as amp
+@@ -26 +25 @@
+-from .attention_utils import attention
++from tianyi.platforms.Ascend_910B.videocof.ops import TimeLinear, attention
+@@ -35 +34,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+@@ -41,4 +41,4 @@
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@torch.autocast("npu", enabled=False)
+@@ -56 +56 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("npu", enabled=False)
+@@ -135 +135 @@
+-@amp.autocast(enabled=False)
++@torch.autocast("npu", enabled=False)
+@@ -137,0 +138,2 @@
++    device = x.device
++    x = x.cpu()
+@@ -205 +207 @@
+-    return torch.stack(output).to(x.dtype)
++    return torch.stack(output).to(device=device, dtype=x.dtype)
+@@ -669,2 +671,2 @@
+-            nn.Linear(freq_dim, dim), nn.SiLU(), nn.Linear(dim, dim))
+-        self.time_projection = nn.Sequential(nn.SiLU(), nn.Linear(dim, dim * 6))
++            TimeLinear(freq_dim, dim), nn.SiLU(), TimeLinear(dim, dim))
++        self.time_projection = nn.Sequential(nn.SiLU(), TimeLinear(dim, dim * 6))
+@@ -863,2 +864,0 @@
+-        if self.freqs.device != device and torch.device(type="meta") != device:
+-            self.freqs = self.freqs.to(device)
+@@ -913 +913 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast("npu", enabled=False):
+--- a/videox_fun/pipeline/pipeline_wan.py
++++ b/videox_fun/pipeline/pipeline_wan.py
+@@ -12 +11,0 @@
+-from diffusers.utils.torch_utils import randn_tensor
+@@ -283 +282 @@
+-            latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++            latents = generator(shape, device=device, dtype=dtype)
+@@ -331 +330 @@
+-        noise = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
++        noise = generator(shape, device=device, dtype=dtype)
+@@ -374 +373 @@
+-        noise = randn_tensor(org_latents.shape, generator=generator, device=device, dtype=dtype)
++        noise = generator(org_latents.shape, device=device, dtype=dtype)
+@@ -415 +414 @@
+-        noise = randn_tensor(noise_latents_shape, generator=generator, device=device, dtype=dtype)
++        noise = generator(noise_latents_shape, device=device, dtype=dtype)
+@@ -708 +707 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast("npu", dtype=weight_dtype):
+--- a/metric/compute_clip_score.py
++++ b/metric/compute_clip_score.py
+@@ -59,0 +60,3 @@
++        # clip.load casts the model to FP32 on CPU. Match the mixed-precision scorer.
++        from clip.model import convert_weights
++        convert_weights(model)

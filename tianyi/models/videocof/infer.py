@@ -11,7 +11,7 @@ import torch
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-def main():
+def main(*, workers=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -33,7 +33,7 @@ def main():
         "torch.distributed.run",
         "--standalone",
         "--nproc-per-node",
-        str(torch.cuda.device_count() if args.requests else 1),
+        str(workers or (torch.cuda.device_count() if args.requests else 1)),
         "fast_infer.py",
         "--model_name",
         model,
