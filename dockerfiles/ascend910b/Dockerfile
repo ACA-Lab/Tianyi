@@ -4099,6 +4099,19 @@ RUN root=/opt/tianyi/videocof \
     && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
     && rm /tmp/videocof*.patch
 
+ARG UNIANIMATE_REVISION=61d882c25385042f0cf5bcdaf6853238d9756d68
+COPY unianimate-dwpose.patch ascend910b/unianimate-910b.patch /tmp/
+RUN root=/opt/tianyi/unianimate \
+    && source="UniAnimate-DiT-$UNIANIMATE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/UniAnimate-DiT/tar.gz/$UNIANIMATE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/dwpose" "$source/run_align_pose.py" "$source/setup.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/modelscope/DiffSynth-Studio/d3936694ca81bc7f8bfc6038e4a3eb087447cfac/LICENSE" -o "$root/LICENSE-DiffSynth" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/unianimate-dwpose.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/unianimate-910b.patch \
+    && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/unianimate-*.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
