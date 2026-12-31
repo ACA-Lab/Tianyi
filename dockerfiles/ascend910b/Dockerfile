@@ -4007,6 +4007,18 @@ RUN root=/opt/tianyi/cogvideo-sat \
         /opt/tianyi/flashdreams/triton "$root/deps/" \
     && rm /tmp/cogvideo-sat*.patch /tmp/cogvideo-sat.tar.gz /tmp/sat0412-lazy-training.patch
 
+COPY video-sources.env ltx-distilled-core.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/ltx-distilled-gguf/ltx_distilled \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX_DISTILLED_NODES_REVISION" -o /tmp/ltx-distilled.tgz \
+    && echo "4ea636408b3c0f639800b60b9fcefbc469c77a828938093d32e12ab7d4164e44  /tmp/ltx-distilled.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/ltx-distilled.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/LICENSE' '*/__init__.py' '*/easy_samplers.py' '*/film_grain.py' '*/guide.py' '*/latent_adain.py' \
+        '*/latent_upsampler.py' '*/latents.py' '*/nodes_registry.py' '*/stg.py' '*/tiled_sampler.py' '*/presets/*.json' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx-distilled-core.patch \
+    && rm "$root/__init__.py" /tmp/ltx-distilled.tgz /tmp/ltx-distilled-core.patch /tmp/video-sources.env
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
