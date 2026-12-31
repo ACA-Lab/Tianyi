@@ -1,6 +1,6 @@
 # Diffusion Aurora 256 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/li-yan/diffusion-aurora-256) and [A100 settings](../../../models/diffusion_aurora_256/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/li-yan/diffusion-aurora-256) in 1,000 steps per image.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/diffusion_aurora_256/run.sh --seed 42 --output-dir /outputs/diffusion_aurora_256
