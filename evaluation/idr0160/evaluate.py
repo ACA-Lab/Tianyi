@@ -33,7 +33,14 @@ def main(*, ascend=False):
         check=True,
     )
     if ascend:
-        command = ["bash", ROOT / "scripts/run_ascend910b.sh"]
+        command = [
+            "bash",
+            ROOT / "scripts/run_ascend910b.sh",
+            "--bash",
+            "-c",
+            'OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 exec python "$@"',
+            "bash",
+        ]
     else:
         command = [
             ROOT / "scripts/run_a100.sh",
