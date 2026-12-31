@@ -60,7 +60,7 @@ def main():
             python,
             "-m",
             f"evaluation.{protocol}._score",
-            config,
+            *([] if protocol == "imagenet1000" else [config]),
         ],
         env=env,
         check=True,
