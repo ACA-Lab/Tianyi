@@ -5,7 +5,7 @@ MACA 3.5.3, cu-bridge 3.5.3.18, Torch 2.8.0+metax3.5.3.9, Diffusers 0.36.0
 and Transformers 4.51.3. Its 100 inputs come from GenEval. A CPU generator
 uses seeds 42–141. The model adds the `Microscopic ` prefix once and uses
 512 × 512 FP16 images, 50 PNDM steps and guidance scale 7.5. The detector
-reads the original prompts. Both launchers pass
+reads the original prompts. The archived launchers pass
 `MCDNN_USE_DETERMINISTIC_ALGO=1` to the container before Python starts.
 The preflight checks the flag and the 100 calls against the A100 trace.
 
@@ -30,11 +30,11 @@ bash preflight.sh "$PWD/preflight"
 [The object manifest](aoss.tsv) lists SHA-256, AOSS URI and local path.
 It includes the image archive, operator layer, 13 checkpoint files,
 GenEval prompts, two detector weights and the A100 math table archive.
-The image is loaded by digest. The preparation step verifies the frozen
-source files, applies [the original launcher patch](Tianyi-v2.patch) in the
-The archived observer is kept as `observe.py.orig` and copied byte-for-byte to `observe.py`.
-new workspace and checks the resulting file hashes. The offline CPU check
-validates request arguments before denoising.
+The image is loaded by digest. The preparation step restores the prefixed
+inference entry and its launcher with [the replay patch](Tianyi-v2.patch)
+in a separate workspace. It verifies all restored source hashes and copies
+`observe.py.orig` to `observe.py` byte for byte. The offline CPU check
+validates the request arguments before denoising.
 
 ## Run on an assigned standalone device
 
@@ -66,6 +66,6 @@ python3 -B summary.py "$PWD/full" >full/geneval_metrics.json
 
 The score is the mean of the single-object accuracy over 80 cases and the
 two-object accuracy over 20 cases. The deterministic C500 run yielded 7 and 1 hits
-respectively, giving 0.06875. The paired A100 reference uses the same
-prefix. Compare new results using the unrounded score. Keep the per-image
-hashes, call trace, CLIP digests and detector decisions for every run.
+respectively, giving 0.06875. Keep this prefixed experiment separate from the
+unmodified GenEval prompt set. Archive the per-image hashes, call trace,
+CLIP digests and detector decisions for each run.
