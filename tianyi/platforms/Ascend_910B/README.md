@@ -509,6 +509,7 @@
 ## Chroma
 
 - [Zeta-Chroma Base DINO Distance](zeta_chroma_dino_distance/)
+- [SPARK Chroma Preview](spark_chroma_preview/)
 
 ## FLUX.2
 
