@@ -1,6 +1,6 @@
 # google/ddpm-church-256 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/google/ddpm-church-256) and [A100 settings](../../../models/google_ddpm_church/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/google/ddpm-church-256) in 1,000 steps per image.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/google_ddpm_church/run.sh --seed 42 --output-dir /outputs/google_ddpm_church
