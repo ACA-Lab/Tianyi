@@ -168,11 +168,16 @@ def main(name, *, validate_image=None):
     )
 
 
-def run_custom(name):
+def validate_celeba_image(image):
+    if image.size != (64, 64):
+        raise ValueError("Expected a 64×64 CelebA sample")
+
+
+def run_custom(name, *, validate_image=None):
     args = parse_args()
     use_fp32()
     path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     config = json.loads(path.read_text())
     pipe = load_pipeline(config["repo_id"], config["revision"], "npu:0")
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    generate(pipe, config, args)
+    generate(pipe, config, args, validate_image=validate_image)
