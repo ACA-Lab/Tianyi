@@ -110,6 +110,7 @@ def wan_workspace(
     npu_solver=False,
     resolve=download_weight,
     disable_hf32=True,
+    cpu_rope=True,
 ):
     if disable_hf32:
         use_fp32()
@@ -140,7 +141,9 @@ def wan_workspace(
         solver = patch.object(uni_pc, "sample_unipc", cpu_solver(uni_pc.sample_unipc))
     with (
         TemporaryDirectory() as directory,
-        patch.object(mm, "supports_fp64", return_value=False, create=True),
+        patch.object(mm, "supports_fp64", return_value=False, create=True)
+        if cpu_rope
+        else nullcontext(),
         solver,
     ):
         work = Path(directory)
