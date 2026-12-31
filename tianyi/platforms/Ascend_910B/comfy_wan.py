@@ -13,7 +13,7 @@ import torch
 from tianyi.models.comfy_video import download_weight, encode_ffv1, prepare_workspace
 from tianyi.models.ltxv_webp import encode_webp
 from tianyi.models.video_diffusion import read_requests
-from tianyi.platforms.Ascend_910B.comfy_klein import render_frames
+from tianyi.platforms.Ascend_910B.comfy_klein import execute_graph, render_frames
 from tianyi.platforms.Ascend_910B.device import use_fp32
 from tianyi.platforms.Ascend_910B.noise import sampler_noise
 
@@ -171,7 +171,8 @@ def render_video(graph, models, output, target, *, cache_keys=(), handlers=None)
     from comfy_extras import nodes_video
 
     settings = graph[output]["inputs"]
-    video = render_frames(
+    # The caller selects no_grad when decoded weights need version counters.
+    video = execute_graph(
         graph,
         lookup,
         models,

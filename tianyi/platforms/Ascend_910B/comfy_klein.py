@@ -78,8 +78,7 @@ def configure_nodes(work, config):
     return lookup
 
 
-@torch.inference_mode()
-def render_frames(
+def execute_graph(
     graph,
     lookup,
     models,
@@ -155,6 +154,9 @@ def render_frames(
     )
     cache.clear()
     return frames
+
+
+render_frames = torch.inference_mode()(execute_graph)
 
 
 @torch.inference_mode()
