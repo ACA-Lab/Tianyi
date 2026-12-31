@@ -27,9 +27,9 @@ class RMSNorm(torch.nn.Module):
         return normalized if self.weight is None else normalized * self.weight
 
 
-def apply_rotary_emb(query, key, freqs):
+def apply_rotary_emb(query, key, freqs_cis):
     # The original complex phase table is computed on CPU and stored as real pairs.
-    cos, sin = freqs[None, :, None].unbind(-1)
+    cos, sin = freqs_cis[None, :, None].unbind(-1)
 
     def rotate(value):
         real, imag = value.float().reshape(*value.shape[:-1], -1, 2).unbind(-1)
