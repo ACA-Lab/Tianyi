@@ -104,7 +104,7 @@ def noise(generators, size):
 
 
 @torch.inference_mode()
-def generate(pipe, config, args):
+def generate(pipe, config, args, *, validate_image=None):
     model = pipe.unet.eval()
     scheduler = pipe.scheduler
     if scheduler.config.correct_steps != 1:
@@ -151,16 +151,18 @@ def generate(pipe, config, args):
                 )
             pixels = mean.clamp(0, 1).cpu().permute(0, 2, 3, 1).numpy()
             for i, result in zip(positions, pipe.numpy_to_pil(pixels)):
+                if validate_image is not None:
+                    validate_image(result)
                 result.save(args.output_dir / f"{i:04d}.png")
 
 
-def main(name):
+def main(name, *, validate_image=None):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
     run_cli(
         config,
         device="npu:0",
-        generate=generate,
+        generate=partial(generate, validate_image=validate_image),
         pipeline_class=ScoreSdeVePipeline,
         scheduler_class=ScoreSdeVeScheduler,
     )
