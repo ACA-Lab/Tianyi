@@ -61,6 +61,7 @@ def main(*, ascend=False):
             "ddpo_aesthetic_celebahq",
             "google_ddpm_celebahq",
             "google_ddpm_cifar10",
+            "google_ddpm_ema_celebahq",
             "pixel_art_jrpg_background",
         }
         device = "npu" if npu_features else "cpu"
