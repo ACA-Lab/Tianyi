@@ -1284,6 +1284,7 @@
 - [Remade Matrix Shot](remade_matrix_shot/)
 - [Remade Muscle](remade_muscle/)
 - [Remade Painting](remade_painting/)
+- [Remade Puppy](remade_puppy/)
 - [Remade Robot Face Reveal](remade_robot_face_reveal/)
 - [Remade Squish](remade_squish/)
 - [Remade Super Saiyan](remade_super_saiyan/)

@@ -59,8 +59,11 @@ def save_video(frames, graph, folder, target):
     shutil.move(clip, target)
 
 
-def generate_video(model, description):
+def generate_video(model, description, *, format_prompt=None):
     requests = read_requests(description, image_conditioned=True)
+    if format_prompt is not None:
+        for row in requests:
+            row["prompt"] = format_prompt(row["prompt"])
     root = Path(__file__).resolve().parents[2] / "models" / model
     config = json.loads((root / "config.json").read_text())
     if "adapter" in config:
