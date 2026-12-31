@@ -1,6 +1,7 @@
 """Run the Wan2.2 GGUF workflows with the original FP8 text encoder."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
@@ -29,12 +30,12 @@ def cpu_fp8():
     return patch.object(comfy_kitchen, "dequantize_per_tensor_fp8", decode)
 
 
-def generate(name, *, sampler, output, cache_keys):
+def generate(name, *, sampler, output, cache_keys, weights=nullcontext):
     requests = read_requests(__doc__, image_conditioned=True)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
     graph = json.loads((root / "workflow.json").read_text())
-    with wan_workspace(config), scalar_shifts(), cpu_fp8(), cpu_generator():
+    with wan_workspace(config), scalar_shifts(), cpu_fp8(), cpu_generator(), weights():
         models = {}
         for row in requests:
             rgb_image(row, graph, models, node="7")
