@@ -156,6 +156,10 @@ def lookup(kind):
         return nodes_model_advanced.ModelSamplingSD3
     if kind == "EmptyHunyuanLatentVideo":
         return nodes_hunyuan.EmptyHunyuanLatentVideo
+    if kind in {"BasicScheduler", "KSamplerSelect", "SamplerCustom"}:
+        from comfy_extras import nodes_custom_sampler
+
+        return getattr(nodes_custom_sampler, kind)
     if kind == "CreateVideo":
         return nodes_video.CreateVideo
     return (
@@ -163,7 +167,7 @@ def lookup(kind):
     )
 
 
-def render_video(graph, models, output, target, *, cache_keys=()):
+def render_video(graph, models, output, target, *, cache_keys=(), handlers=None):
     from comfy_extras import nodes_video
 
     settings = graph[output]["inputs"]
@@ -174,6 +178,7 @@ def render_video(graph, models, output, target, *, cache_keys=()):
         save_node=output,
         output_field="video",
         cache_keys=cache_keys,
+        handlers=handlers,
     )
     video.save_to(
         str(target),
