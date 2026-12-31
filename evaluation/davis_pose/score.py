@@ -2,13 +2,13 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 
 import av
 import numpy as np
 
 from evaluation.davis_pose.data import estimate, load_detector, prepare_cases
-from tianyi.models.ltx097_pose_control.infer import generate
 
 SAMPLES = (0, 8, 16, 24, 32)
 
@@ -77,14 +77,15 @@ def score_video(detector, case, output):
     }
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["ltx097_pose_control"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
+    infer = import_module(f"{model_package}.{args.model}.infer")
     detector = load_detector()
     cases = prepare_cases(detector, args.output_dir)
-    generate(cases)
+    infer.generate(cases)
     rows = [score_video(detector, case, args.output_dir) for case in cases]
     score = sum(row["score"] for row in rows) / len(rows)
     (args.output_dir / "metrics.json").write_text(
