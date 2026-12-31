@@ -114,11 +114,10 @@ def generate(pipe, config, args, *, batch_size, philox, save=save_image):
             save(result, args, position)
 
 
-def main(name, batch_size, *, philox=False):
+def main(name, batch_size=None, *, philox=False):
     use_fp32()
     config = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    run_cli(
-        config,
-        device="npu:0",
-        generate=partial(generate, batch_size=batch_size, philox=philox),
-    )
+    sampler = sample
+    if batch_size is not None:
+        sampler = partial(generate, batch_size=batch_size, philox=philox)
+    run_cli(config, device="npu:0", generate=sampler)
