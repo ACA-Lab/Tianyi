@@ -173,13 +173,13 @@ def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests
         pipe.edit_batch(requests, edit, config["sampling"])
 
 
-def run_sequential(name, edit, *, eager_rms=False):
+def run_sequential(name, edit, *, load=load_single, eager_rms=False):
     use_fp32()
     path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
-    load = partial(load_single, offload_device="npu:0")
+    loader = partial(load, offload_device="npu:0")
     norm = patch.object(RMSNorm, "forward", rms_norm) if eager_rms else nullcontext()
     with real_rope(), edit_noise(), norm:
-        run_cli(load, edit, path, __doc__)
+        run_cli(loader, edit, path, __doc__)
 
 
 def run_checkpoint(name, edit, *, original=False):
