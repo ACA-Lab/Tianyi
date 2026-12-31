@@ -4082,6 +4082,10 @@ RUN root=/opt/tianyi/dreamx-world \
     && rm /tmp/dreamx-world.tgz /tmp/dreamx-world.patch
 COPY ascend910b/dreamx_attention.py /opt/tianyi/dreamx-world/wan/modules/attention.py
 
+COPY ascend910b/dreamx-world-cam.patch /tmp/
+RUN patch -p1 --fuzz=0 -d /opt/tianyi/dreamx-world < /tmp/dreamx-world-cam.patch \
+    && rm /tmp/dreamx-world-cam.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
