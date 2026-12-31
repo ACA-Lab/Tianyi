@@ -1320,6 +1320,7 @@
 - [VOID](void_video_edit/)
 - [Wan14B T2V FusioniX FP16](wan14b_t2v_fusionix_fp16/)
 - [Wan2.2 Scat I2V](wan22_scat_i2v/)
+- [VBVR-Wan2.2](vbvr_wan22/)
 - [Wan2.2 UnifiedReward-Flex](wan22_unifiedreward_flex/)
 - [CoInteract](cointeract/)
 - [FastWan2.2 TI2V-5B FullAttn](fastwan22_ti2v_5b_fullattn/)
