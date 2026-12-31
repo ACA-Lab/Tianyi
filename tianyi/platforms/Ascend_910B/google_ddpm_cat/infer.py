@@ -1,4 +1,4 @@
 from tianyi.platforms.Ascend_910B.ddpm import main
 
 if __name__ == "__main__":
-    main("google_ddpm_cat", batch_size=5, philox=True)
+    main("google_ddpm_cat")
