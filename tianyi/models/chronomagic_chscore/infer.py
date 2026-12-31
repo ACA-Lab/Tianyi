@@ -14,7 +14,6 @@ MODEL = "BestWishYsh/ChronoMagic-Bench"
 REVISION = "8ed0746ec6b8a54901e13d103a47ee3fcbcbed13"
 
 
-@torch.inference_mode()
 def main(*, device="cuda", setup=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", nargs="+", type=Path, required=True)
@@ -30,7 +29,8 @@ def main(*, device="cuda", setup=None):
     scores = {}
     for path in args.videos:
         _, video = process_video(str(path), size=None)
-        score = get_score(tracker, video.to(device), grid_size=30, threshold=0.1)
+        with torch.inference_mode():
+            score = get_score(tracker, video.to(device), grid_size=30, threshold=0.1)
         if not all(math.isfinite(value) for value in score.values()):
             raise ValueError(f"Non-finite CHScore for {path}")
         scores[str(path)] = score
