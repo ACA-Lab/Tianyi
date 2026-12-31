@@ -837,6 +837,7 @@
 - [SD 1.5 Brightness ControlNet](sd15_brightness_controlnet/)
 - [Room Segmentation ControlNet](controlnet_seg_room/)
 - [Stable Diffusion 2 inpainting](sd2_inpainting/)
+- [Stable Diffusion 3 Medium image-to-image](sd3_medium_img2img/)
 - [SD-Turbo image-to-image](sd_turbo_img2img/)
 - [Kolors FaceID Plus](kolors_faceid_plus/)
 - [StoryMaker](storymaker/)
