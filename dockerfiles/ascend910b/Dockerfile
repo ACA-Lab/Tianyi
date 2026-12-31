@@ -4029,6 +4029,21 @@ RUN mkdir /opt/wan-i2v \
 RUN echo 'torchao==0.15.0 --hash=sha256:1cbe813201314ba6329a650a76944502f3e8ec4b1b44523f3f48676810d8d1f6' \
     | python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes --target /opt/torchao015 -r /dev/stdin
 
+ARG LINGBOT_NF4_REVISION=12a8e992005c076c14e2387d5ae9bb4cf25c05d5
+COPY ascend910b/lingbot-nf4.patch /tmp/
+RUN root=/opt/tianyi/lingbot-nf4 \
+    && source="https://huggingface.co/cahlen/lingbot-world-base-cam-nf4/resolve/$LINGBOT_NF4_REVISION" \
+    && mkdir -p "$root/wan/configs" "$root/wan/modules" "$root/wan/utils" && cd "$root" \
+    && files="generate_prequant.py wan/configs/wan_i2v_A14B.py wan/configs/shared_config.py \
+        wan/modules/model.py wan/modules/t5.py wan/modules/tokenizers.py wan/modules/vae2_1.py \
+        wan/utils/cam_utils.py wan/utils/fm_solvers_unipc.py" \
+    && for file in $files; do curl -fsSL --retry 3 "$source/$file" -o "$file" || exit 1; done \
+    && test "$(cat $files | sha256sum | cut -d' ' -f1)" = "437175e9deb44d549fc55552c5b7520e24a32fa83ca6915307d65959689201b9" \
+    && touch wan/__init__.py wan/modules/__init__.py wan/configs/__init__.py wan/utils/__init__.py \
+    && patch --fuzz=0 -p1 < /tmp/lingbot-nf4.patch \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth . \
+    && rm /tmp/lingbot-nf4.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
