@@ -1250,6 +1250,7 @@
 - [Wan2.1 I2V 14B 720p](wan21_i2v_14b_720p/)
 - [Wan2.2-Fun-5B-Control](wan22_fun_5b_control/)
 - [Wan2.2 I2V A14B Lightning](wan22_i2v_lightning_a14b/)
+- [Bullerwins Wan2.2 I2V A14B Q3_K_S](bullerwins_wan22_i2v_a14b_q3_k_s/)
 - [Wan2.1 HuMo 17B Q4_K_S](wan21_humo_17b_q4_k_s/)
 - [SkyReels-V2 I2V 14B 720P](skyreels_v2_i2v_14b_720p_native/)
 - [SkyReels-V2 I2V 1.3B 540P](skyreels_v2_i2v_1_3b_540p_native/)
