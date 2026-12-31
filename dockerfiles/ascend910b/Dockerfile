@@ -3881,6 +3881,9 @@ RUN root=/opt/tianyi/vidtome/vidtome \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/vidtome.patch \
     && rm /tmp/vidtome-outputs.patch /tmp/vidtome.patch
 
+FROM ascend_env AS ascend_media
+COPY --from=ascend_base / /
+
 ARG WAN21_COMFY_VERSION=v0.3.18
 ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a
 ARG WAN21_VHS_REVISION=565208bfe0a8050193ae3c8e61c96b6200dd9506
@@ -4165,5 +4168,5 @@ RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa 
     && sed -i '/^from \.downloader/,/^from \.\.configs\.model_config/ { /^from \.lora\|^from \.\.configs/!d; }' models/model_manager_wan22.py \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22.patch
 
-FROM ascend_base AS ascend_inference
+FROM ascend_media AS ascend_inference
 COPY --from=ascend_video_adapters /opt/adapters/ /opt/tianyi/
