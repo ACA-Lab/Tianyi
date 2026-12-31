@@ -1327,6 +1327,7 @@
 - [FastWan2.2 TI2V-5B FullAttn](fastwan22_ti2v_5b_fullattn/)
 - [NVIDIA Wan2.2 T2V A14B NVFP4](nvidia_wan22_t2v_a14b_nvfp4/)
 - [Pusa Wan2.2 V1](pusa_wan22_v1/)
+- [TurboWan 2.2 A14B I2V](turbowan22_a14b_i2v/)
 - [Remade Rotate](remade_rotate/)
 - [SAMA-14B](sama_14b/)
 - [Wan-Move 14B](wan_move_14b/)

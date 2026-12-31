@@ -1,0 +1,896 @@
+--- a/rcm/utils/umt5.py
++++ b/rcm/utils/umt5.py
+@@ -27,6 +27,5 @@
+ from transformers import AutoTokenizer
+
+-from imaginaire.utils import distributed, log, misc
+-from imaginaire.utils.easy_io import easy_io
++import logging as log
+
+
+@@ -467,12 +466,6 @@
+
+ def load_model_torch(model, ckpt_path):
+-    if distributed.is_rank0():
+-        ckpt = easy_io.load(
+-            ckpt_path,
+-            map_location="cuda",
+-        )
+-        model.load_state_dict(ckpt, assign=True)
+-
+-    distributed.sync_model_states(model, src=0)
++    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
++    model.load_state_dict(ckpt, assign=True)
+     return model
+
+@@ -483,5 +476,5 @@
+         text_len=512,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device="npu",
+         checkpoint_path="models_t5_umt5-xxl-enc-bf16.pth",
+         tokenizer_path="google/umt5-xxl",
+@@ -525,5 +518,5 @@
+     checkpoint_path: str,
+     prompts: Union[str, List[str]],
+-    device: str = "cuda",
++    device: str = "npu",
+     max_length: int = 512,
+ ) -> torch.Tensor:
+@@ -543,3 +536,3 @@
+         t5_encoder = None
+     gc.collect()
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+--- a/rcm/tokenizers/wan2pt1.py
++++ b/rcm/tokenizers/wan2pt1.py
+@@ -23,7 +23,4 @@
+ from einops import rearrange
+
+-from imaginaire.utils import log
+-from imaginaire.utils.distributed import get_rank, sync_model_states
+-from imaginaire.utils.easy_io import easy_io
+ from rcm.tokenizers.interface import VideoTokenizerInterface
+
+@@ -582,23 +579,12 @@
+         model.to_empty(device=device)
+     else:
+-        if get_rank() == 0:
+-            ckpt = easy_io.load(
+-                pretrained_path,
+-                backend_key=None,
+-                map_location=device,
+-            )
+-
+-            # load checkpoint
+-            log.info(f"loading {pretrained_path}")
+-            model.load_state_dict(ckpt, assign=True)
+-        else:
+-            model.to_empty(device=device)
+-    sync_model_states(model)
+-
++        ckpt = torch.load(pretrained_path, map_location="cpu", weights_only=True)
++        model.load_state_dict(ckpt, assign=True)
++        model.to(device)
+     return model
+
+
+ class WanVAE:
+-    def __init__(self, z_dim=16, vae_pth="", dtype=torch.float, device="cuda", is_amp=True, temporal_window: int = 4):
++    def __init__(self, z_dim=16, vae_pth="", dtype=torch.float, device="npu", is_amp=True, temporal_window: int = 4):
+         self.dtype = dtype
+         self.device = device
+@@ -653,5 +639,5 @@
+             self.context = nullcontext()
+         else:
+-            self.context = torch.amp.autocast("cuda", dtype=dtype)
++            self.context = torch.amp.autocast("npu", dtype=dtype)
+
+     def count_param(self):
+--- a/rcm/networks/wan2pt2.py
++++ b/rcm/networks/wan2pt2.py
+@@ -20,22 +20,9 @@
+
+ import torch
+-import torch.amp as amp
+ import torch.nn as nn
+ from einops import rearrange, repeat
+
+-try:
+-    from flash_attn.layers.rotary import apply_rotary_emb as flash_apply_rotary_emb
+-except ImportError:
+-    flash_apply_rotary_emb = None
+-    print("flash_attn is not installed.")
+-
+-from torch.distributed import ProcessGroup, get_process_group_ranks
+-from torch.distributed._composable.fsdp import fully_shard
+-from torch.distributed.algorithms._checkpoint.checkpoint_wrapper import checkpoint_wrapper as ptd_checkpoint_wrapper
+-
+-from imaginaire.utils import log
+-from rcm.utils.a2a_cp import MinimalA2AAttnOp
+-from rcm.utils.selective_activation_checkpoint import CheckpointMode, SACConfig
+-from rcm.utils.context_parallel import split_inputs_cp, cat_outputs_cp, cat_outputs_cp_with_grad, broadcast
++
++from tianyi.platforms.Ascend_910B.turbowan22_a14b_i2v.ops import Attention, FP32Linear
+
+ T5_CONTEXT_TOKEN_NUMBER = 512
+@@ -79,7 +66,7 @@
+         dim_t = self._dim_t
+
+-        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().cuda()
+-        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().cuda() / dim_h
+-        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().cuda() / dim_t
++        self.seq = torch.arange(max(self.max_h, self.max_w, self.max_t)).float().to(self.device)
++        self.dim_spatial_range = torch.arange(0, dim_h, 2)[: (dim_h // 2)].float().to(self.device) / dim_h
++        self.dim_temporal_range = torch.arange(0, dim_t, 2)[: (dim_t // 2)].float().to(self.device) / dim_t
+         self._is_initialized = True
+
+@@ -146,27 +133,15 @@
+     assert dim % 2 == 0
+     half = dim // 2
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.cpu().double()
+
+     # calculation
+     sinusoid = torch.outer(position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+-    return x
++    return x.float().to(device)
+
+
+ def rope_apply(x, freqs):
+-    """
+-    Optimized version of rope_apply using flash_attention's rotary embedding implementation.
+-    This version processes the entire batch at once for efficiency.
+-
+-    Args:
+-        x (Tensor): Input tensor with shape [batch_size, seq_len, n_heads, head_dim]
+-        freqs (Tensor): Complex frequencies with shape [max_seq_len, head_dim // 2]
+-
+-    Returns:
+-        Tensor: Rotary-embedded tensor with same shape as input
+-    """
+-    batch_size, seq_len, n_heads, head_dim = x.shape
+-
+-    # freqs is already sharded to local seq_len under flattened CP
++    _, seq_len, _, head_dim = x.shape
+     freqs = freqs.view(seq_len, head_dim // 2)
+     cos = torch.cos(freqs).to(torch.float32)
+@@ -174,6 +149,7 @@
+
+     # Apply the rotation
+-    rotated = flash_apply_rotary_emb(x.to(torch.float32), cos, sin, interleaved=True, inplace=False)
+-
++    u, v = x.float().unflatten(-1, (-1, 2)).unbind(-1)
++    c, s = cos[:, None, :], sin[:, None, :]
++    rotated = torch.stack((u * c - v * s, v * c + u * s), dim=-1).flatten(-2)
+     return rotated.to(x.dtype)
+
+@@ -194,5 +170,5 @@
+             x(Tensor): Shape [B, L, C]
+         """
+-        return self._norm(x.float()).type_as(x) * self.weight
++        return (self._norm(x.float()) * self.weight).type_as(x)
+
+     def _norm(self, x):
+@@ -209,6 +185,5 @@
+             x(Tensor): Shape [B, L, C]
+         """
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            return super().forward(x.float()).type_as(x)
++        return super().forward(x.float()).type_as(x)
+
+
+@@ -231,5 +206,5 @@
+         self.norm_q = WanRMSNorm(dim, eps=eps) if qk_norm else nn.Identity()
+         self.norm_k = WanRMSNorm(dim, eps=eps) if qk_norm else nn.Identity()
+-        self.attn_op = MinimalA2AAttnOp()
++        self.attn_op = Attention()
+
+     def init_weights(self):
+@@ -276,7 +251,4 @@
+         return x
+
+-    def set_context_parallel_group(self, process_group, ranks, stream):
+-        self.attn_op.set_context_parallel_group(process_group, ranks, stream)
+-
+
+ class WanCrossAttention(WanSelfAttention):
+@@ -347,12 +319,10 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e = (self.modulation + e).chunk(6, dim=1)
++        e = (self.modulation + e).chunk(6, dim=1)
+         assert e[0].dtype == torch.float32
+
+         # self-attention
+         y = self.self_attn((self.norm1(x).float() * (1 + e[1]) + e[0]).type_as(x), seq_lens, freqs)
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            x = x + y * e[2].type_as(x)
++        x = x + y * e[2].type_as(x)
+
+         # cross-attention & ffn function
+@@ -360,6 +330,5 @@
+             x = x + self.cross_attn(self.norm3(x), context, context_lens)
+             y = self.ffn((self.norm2(x).float() * (1 + e[4]) + e[3]).type_as(x))
+-            with amp.autocast("cuda", dtype=torch.float32):
+-                x = x + y * e[5].type_as(x)
++            x = x + y * e[5].type_as(x)
+             return x
+
+@@ -379,5 +348,5 @@
+         out_dim = math.prod(patch_size) * out_dim
+         self.norm = WanLayerNorm(dim, eps)
+-        self.head = nn.Linear(dim, out_dim)
++        self.head = FP32Linear(dim, out_dim)
+
+         # modulation
+@@ -399,7 +368,6 @@
+         """
+         assert e.dtype == torch.float32
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
+-            x = self.head(self.norm(x) * (1 + e[1]) + e[0])
++        e = (self.modulation + e.unsqueeze(1)).chunk(2, dim=1)
++        x = self.head(self.norm(x) * (1 + e[1]) + e[0])
+         return x
+
+@@ -456,5 +424,4 @@
+         cross_attn_norm=True,
+         eps=1e-6,
+-        sac_config: SACConfig = SACConfig(),
+     ):
+         r"""
+@@ -517,6 +484,6 @@
+         self.text_embedding = nn.Sequential(nn.Linear(text_dim, dim), nn.GELU(approximate="tanh"), nn.Linear(dim, dim))
+
+-        self.time_embedding = nn.Sequential(nn.Linear(freq_dim, dim), nn.SiLU(), nn.Linear(dim, dim))
+-        self.time_projection = nn.Sequential(nn.SiLU(), nn.Linear(dim, dim * 6))
++        self.time_embedding = nn.Sequential(FP32Linear(freq_dim, dim), nn.SiLU(), FP32Linear(dim, dim))
++        self.time_projection = nn.Sequential(nn.SiLU(), FP32Linear(dim, dim * 6))
+
+         # blocks
+@@ -538,6 +505,4 @@
+         # initialize weights
+         self.init_weights()
+-
+-        self.enable_selective_checkpoint(sac_config)
+
+     def forward(
+@@ -567,13 +532,4 @@
+         """
+
+-        cp_group = getattr(self, "_cp_group", None)
+-        cp_enabled = (cp_group is not None) and (cp_group.size() > 1)
+-        if cp_enabled:
+-            x_B_C_T_H_W = broadcast(x_B_C_T_H_W, cp_group)
+-            timesteps_B_T = broadcast(timesteps_B_T, cp_group)
+-            crossattn_emb = broadcast(crossattn_emb, cp_group)
+-            if y_B_C_T_H_W is not None:
+-                y_B_C_T_H_W = broadcast(y_B_C_T_H_W, cp_group)
+-
+         assert timesteps_B_T.shape[1] == 1
+         t_B = timesteps_B_T[:, 0]
+@@ -600,8 +556,4 @@
+         ).contiguous()
+
+-        if cp_enabled:
+-            assert (L % cp_group.size()) == 0, f"L=T*H*W must be divisible by cp_size. Got L={L}, cp={cp_group.size()}."
+-            x_B_L_Din = split_inputs_cp(x_B_L_Din, seq_dim=1, cp_group=cp_group)
+-
+         # embeddings
+         x_B_L_D = self.patch_embedding(x_B_L_Din)
+@@ -609,8 +561,7 @@
+
+         # time embeddings
+-        with amp.autocast("cuda", dtype=torch.float32):
+-            e_B_D = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t_B).float())
+-            e0_B_6_D = self.time_projection(e_B_D).unflatten(1, (6, self.dim))
+-            assert e_B_D.dtype == torch.float32 and e0_B_6_D.dtype == torch.float32
++        e_B_D = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, t_B).float())
++        e0_B_6_D = self.time_projection(e_B_D).unflatten(1, (6, self.dim))
++        assert e_B_D.dtype == torch.float32 and e0_B_6_D.dtype == torch.float32
+
+         # context
+@@ -618,8 +569,6 @@
+         context_B_L_D = self.text_embedding(crossattn_emb)
+
++        self.rope_position_embedding.device = x_B_L_D.device
+         freqs = self.rope_position_embedding.generate_embeddings(torch.Size([B, T, H, W, self.dim])).contiguous()
+-        if cp_enabled:
+-            freqs = split_inputs_cp(freqs, seq_dim=self.rope_position_embedding.seq_dim, cp_group=cp_group)
+-
+         # arguments
+         kwargs = dict(
+@@ -631,15 +580,9 @@
+         )
+
+-        for block_idx, block in enumerate(self.blocks):
++        for block in self.blocks:
+             x_B_L_D = block(x_B_L_D, **kwargs)
+
+         # head
+         x_B_L_Dout = self.head(x_B_L_D, e_B_D)
+-
+-        if cp_enabled:
+-            if torch.is_grad_enabled():
+-                x_B_L_Dout = cat_outputs_cp_with_grad(x_B_L_Dout, seq_dim=1, cp_group=cp_group)
+-            else:
+-                x_B_L_Dout = cat_outputs_cp(x_B_L_Dout, seq_dim=1, cp_group=cp_group)
+
+         # unpatchify
+@@ -699,48 +642,2 @@
+         if self.head.head.bias is not None:
+             nn.init.zeros_(self.head.head.bias)
+-
+-    def fully_shard(self, mesh, mp_policy):
+-        for i, block in enumerate(self.blocks):
+-            fully_shard(block, mesh=mesh, mp_policy=mp_policy, reshard_after_forward=True)
+-        fully_shard(self.head, mesh=mesh, mp_policy=mp_policy, reshard_after_forward=False)
+-        fully_shard(self.text_embedding, mesh=mesh, mp_policy=mp_policy, reshard_after_forward=True)
+-        fully_shard(self.time_embedding, mesh=mesh, mp_policy=mp_policy, reshard_after_forward=True)
+-        fully_shard(self.patch_embedding, mesh=mesh, mp_policy=mp_policy, reshard_after_forward=True)
+-
+-    def disable_context_parallel(self):
+-        # attention
+-        for block in self.blocks:
+-            block.self_attn.set_context_parallel_group(
+-                process_group=None,
+-                ranks=None,
+-                stream=torch.cuda.Stream(),
+-            )
+-
+-        self._is_context_parallel_enabled = False
+-        self._cp_group = None
+-
+-    def enable_context_parallel(self, process_group: Optional[ProcessGroup] = None):
+-        cp_ranks = get_process_group_ranks(process_group)
+-        for block in self.blocks:
+-            block.self_attn.set_context_parallel_group(process_group=process_group, ranks=cp_ranks, stream=torch.cuda.Stream())
+-
+-        self._is_context_parallel_enabled = True
+-        self._cp_group = process_group
+-
+-    @property
+-    def is_context_parallel_enabled(self):
+-        return self._is_context_parallel_enabled
+-
+-    def enable_selective_checkpoint(self, sac_config: SACConfig):
+-        if sac_config.mode == CheckpointMode.NONE:
+-            return self
+-
+-        log.info(f"Enable selective checkpoint with mm_only, for every {sac_config.every_n_blocks} blocks. Total blocks: {len(self.blocks)}")
+-        _context_fn = sac_config.get_context_fn()
+-        for block_id, block in self.blocks.named_children():
+-            if int(block_id) % sac_config.every_n_blocks == 0:
+-                block = ptd_checkpoint_wrapper(block, context_fn=_context_fn, preserve_rng_state=False)
+-                self.blocks.register_module(block_id, block)
+-        self.register_module("head", ptd_checkpoint_wrapper(self.head, context_fn=_context_fn, preserve_rng_state=False))
+-
+-        return self
+--- a/SLA/core.py
++++ b/SLA/core.py
+@@ -18,20 +18,5 @@
+ import torch.nn.functional as F
+
+-SAGESLA_ENABLED = True
+-try:
+-    import spas_sage_attn._qattn as qattn
+-    import spas_sage_attn._fused as fused
+-    from spas_sage_attn.utils import get_vanilla_qk_quant, block_map_lut_triton
+-except ImportError:
+-    SAGESLA_ENABLED = False
+-
+-SAGE2PP_ENABLED = True
+-try:
+-    from spas_sage_attn._qattn import qk_int8_sv_f8_accum_f16_block_sparse_attn_inst_buf_fuse_v_scale_with_pv_threshold
+-except ImportError:
+-    SAGE2PP_ENABLED = False
+-
+-from .kernel import _attention
+-from .utils import get_block_map, get_cuda_arch
++from tianyi.platforms.Ascend_910B.turbowan22_a14b_i2v.ops import select_blocks, sparse_attention
+
+
+@@ -95,10 +80,10 @@
+         v = v.transpose(1, 2).contiguous()
+
+-        sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=self.BLKQ, BLKK=self.BLKK)
++        lut = select_blocks(q, k, self.topk, self.BLKQ, self.BLKK)
+
+         q = q.to(self.dtype)
+         k = k.to(self.dtype)
+         v = v.to(self.dtype)
+-        o_s = _attention.apply(q, k, v, sparse_map, lut, real_topk, self.BLKQ, self.BLKK)
++        o_s = sparse_attention(q, k, v, lut, self.BLKQ, self.BLKK)
+
+         q = self.feature_map_q(q).contiguous().to(self.dtype) # c_q
+@@ -110,149 +95,9 @@
+         o_l = calc_linear(q, k, v)
+
+-        with torch.amp.autocast('cuda', dtype=self.dtype):
+-            o_l = self.proj_l(o_l)
++        o_l = self.proj_l(o_l)
+         o = (o_s + o_l).to(dtype).transpose(1, 2)
+
+         if return_sparsity:
+-            return o, real_topk / sparse_map.shape[-1]
++            return o, lut.shape[-1] / ((k.shape[-2] + self.BLKK - 1) // self.BLKK)
+         else:
+             return o
+-
+-
+-class SageSparseLinearAttention(nn.Module):
+-    def __init__(self, head_dim, topk, feature_map='softmax', use_bf16=True, tie_feature_map_qk=True):
+-        R'''
+-        Args:
+-            head_dim: dimension of each head.
+-            topk: ratio of keys selected for sparse attention, shared across all queries.
+-            feature_map: feature map for linear attention, one of ['hedgehog', 'elu', 'relu', 'softmax'].
+-            BLKQ: block size for query.
+-            BLKK: block size for key.
+-            use_bf16: whether to use bfloat16 (default) or float16 for computation. The conversion to bf16/fp16 is done inside the module.
+-            tie_feature_map_qk: whether to use the same feature map for query and key.
+-            timestep_adaptive_topk: whether to adaptively adjust topk during diffusion.
+-        '''
+-        assert SAGESLA_ENABLED, "Install SpargeAttn first to enable SageSLA."
+-
+-        super().__init__()
+-        self.dtype = torch.bfloat16 if use_bf16 else torch.float16
+-        self.topk = topk
+-        self.proj_l = nn.Linear(head_dim, head_dim, dtype=torch.float32)
+-
+-        if feature_map == 'elu':
+-            def elu_feature_map(x):
+-                return F.elu(x) + 1
+-            self.feature_map_q = elu_feature_map
+-            self.feature_map_k = elu_feature_map
+-        elif feature_map == 'relu':
+-            self.feature_map_q = nn.ReLU()
+-            self.feature_map_k = nn.ReLU()
+-        elif feature_map == 'softmax':
+-            def softmax_feature_map(x):
+-                return F.softmax(x, dim=-1)
+-            self.feature_map_q = softmax_feature_map
+-            self.feature_map_k = softmax_feature_map
+-        else:
+-            raise NotImplementedError(f'Not supported feature map {feature_map}.')
+-
+-        if tie_feature_map_qk:
+-            self.feature_map_k = self.feature_map_q
+-
+-        self.init_weights_()
+-
+-    def init_weights_(self):
+-        with torch.no_grad():
+-            nn.init.zeros_(self.proj_l.weight)
+-            nn.init.zeros_(self.proj_l.bias)
+-
+-    def forward(self, q, k, v, return_sparsity=False):
+-        R'''
+-        Args:
+-            q: queries of shape (B, H, L, D).
+-            k: keys of shape (B, H, L, D).
+-            v: values of shape (B, H, L, D).
+-            return_sparsity: whether to return the actual sparsity.
+-            timestep: current timestep for diffusion models.
+-            total_timesteps: total timesteps for diffusion models.
+-        '''
+-
+-        dtype = q.dtype
+-
+-        q = q.transpose(1, 2).contiguous()
+-        k = k.transpose(1, 2).contiguous()
+-        v = v.transpose(1, 2).contiguous()
+-
+-        arch = get_cuda_arch(q.device.index)
+-        if arch == "sm90":
+-            sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=64, BLKK=128)
+-        else:
+-            sparse_map, lut, real_topk = get_block_map(q, k, topk_ratio=self.topk, BLKQ=128, BLKK=64)
+-
+-        q = q.to(self.dtype)
+-        k = k.to(self.dtype)
+-        v = v.to(self.dtype)
+-
+-        ########## SPARGE BEGIN ##########
+-
+-        km = k.mean(dim=-2, keepdim=True)
+-        headdim = q.size(-1)
+-
+-        if arch == "sm90":
+-            q_int8, q_scale, k_int8, k_scale = get_vanilla_qk_quant(q, k, km, 64, 128)
+-        else:
+-            q_int8, q_scale, k_int8, k_scale = get_vanilla_qk_quant(q, k, km, 128, 64)
+-        lut, valid_block_num = block_map_lut_triton(sparse_map)
+-        scale = 1.0 / (headdim ** 0.5)
+-
+-        assert headdim in [64, 128], "headdim should be in [64, 128]. For other headdim, you can use padding and specify the softmax scale."
+-
+-        o_s = torch.empty_like(q)
+-
+-        if arch in ("sm80", "sm86", "sm87"):
+-            pvthreshold = torch.full((q.shape[-3],), 1e6, dtype=torch.float32, device=q.device)
+-            v_fp16 = v.to(torch.float16)
+-            qattn.qk_int8_sv_f16_accum_f16_block_sparse_attn_inst_buf_with_pv_threshold(
+-                q_int8, k_int8, v_fp16, o_s, lut, valid_block_num, pvthreshold, q_scale, k_scale, 1, False, 1, scale, 0
+-            )
+-        else:
+-            b, h_kv, kv_len, head_dim = v.shape
+-            padded_len = (kv_len + 127) // 128 * 128
+-            v_transposed_permutted = torch.empty((b, h_kv, head_dim, padded_len), dtype=v.dtype, device=v.device)
+-            fused.transpose_pad_permute_cuda(v, v_transposed_permutted, 1)
+-            v_fp8 = torch.empty(v_transposed_permutted.shape, dtype=torch.float8_e4m3fn, device=v.device)
+-            v_scale = torch.empty((b, h_kv, head_dim), dtype=torch.float32, device=v.device)
+-            fused.scale_fuse_quant_cuda(v_transposed_permutted, v_fp8, v_scale, kv_len, 2.25, 1)
+-
+-            if arch == "sm90":
+-                qattn.qk_int8_sv_f8_accum_f32_block_sparse_attn_inst_buf_fuse_v_scale_sm90(
+-                    q_int8, k_int8, v_fp8, o_s, lut, valid_block_num, q_scale, k_scale, v_scale, 1, False, 1, scale
+-                )
+-            else:
+-                pvthreshold = torch.full((q.shape[-3],), 1e6, dtype=torch.float32, device=q.device)
+-                if SAGE2PP_ENABLED:
+-                    qk_int8_sv_f8_accum_f16_block_sparse_attn_inst_buf_fuse_v_scale_with_pv_threshold(
+-                        q_int8, k_int8, v_fp8, o_s, lut, valid_block_num, pvthreshold, q_scale, k_scale, v_scale, 1, False, 1, scale, 0
+-                    )
+-                else:
+-                    qattn.qk_int8_sv_f8_accum_f32_block_sparse_attn_inst_buf_fuse_v_scale_with_pv_threshold(
+-                        q_int8, k_int8, v_fp8, o_s, lut, valid_block_num, pvthreshold, q_scale, k_scale, v_scale, 1, False, 1, scale, 0
+-                    )
+-
+-        ########## SPARGE END ##########
+-
+-        q = self.feature_map_q(q).contiguous().to(self.dtype) # c_q
+-        k = self.feature_map_k(k).contiguous().to(self.dtype) # c_k
+-        def calc_linear(q, k, v):
+-            kvsum = k.transpose(-1, -2) @ v
+-            ksum = torch.sum(k, dim=-2, keepdim=True)
+-            return (q @ kvsum) / (1e-5 + (q * ksum).sum(dim=-1, keepdim=True))
+-        o_l = calc_linear(q, k, v)
+-
+-        with torch.amp.autocast('cuda', dtype=self.dtype):
+-            o_l = self.proj_l(o_l)
+-        o = (o_s + o_l).to(dtype).transpose(1, 2)
+-
+-        if return_sparsity:
+-            return o, real_topk / sparse_map.shape[-1]
+-        else:
+-            return o
+--- a/inference/modify_model.py
++++ b/inference/modify_model.py
+@@ -17,100 +17,25 @@
+
+ import torch
+-from rcm.utils.model_utils import load_state_dict
+-from rcm.networks.wan2pt1 import (
+-    WanModel as WanModel2pt1,
+-    WanLayerNorm as WanLayerNorm2pt1,
+-    WanRMSNorm as WanRMSNorm2pt1,
+-    WanSelfAttention as WanSelfAttention2pt1
+-)
+-from rcm.networks.wan2pt2 import (
+-    WanModel as WanModel2pt2,
+-    WanLayerNorm as WanLayerNorm2pt2,
+-    WanRMSNorm as WanRMSNorm2pt2,
+-    WanSelfAttention as WanSelfAttention2pt2
+-)
+-
+-from ops import FastLayerNorm, FastRMSNorm, Int8Linear
+-from SLA import (
+-    SparseLinearAttention as SLA,
+-    SageSparseLinearAttention as SageSLA
+-)
++from rcm.networks.wan2pt2 import WanModel
++from SLA.core import SparseLinearAttention
++from tianyi.platforms.Ascend_910B.turbowan22_a14b_i2v.ops import Int8Linear
+
+
+-def replace_attention(
+-    model: torch.nn.Module,
+-    attention_type: str,
+-    sla_topk: float,
+-) -> torch.nn.Module:
+-    assert attention_type in ["sla", "sagesla"], "Invalid attention type."
+-
+-    for module in model.modules():
+-        if type(module) is WanSelfAttention2pt1 or type(module) is WanSelfAttention2pt2:
+-            if attention_type == "sla":
+-                module.attn_op.local_attn = SLA(head_dim=module.dim // module.num_heads, topk=sla_topk, BLKQ=128, BLKK=64)
+-            elif attention_type == "sagesla":
+-                module.attn_op.local_attn = SageSLA(head_dim=module.dim // module.num_heads, topk=sla_topk)
+-    return model
++def prepare_blocks(model, topk):
++    for block in model.blocks:
++        for name, layer in list(block.named_modules()):
++            if isinstance(layer, torch.nn.Linear):
++                block.set_submodule(name, Int8Linear(layer))
++        attn = block.self_attn
++        attn.attn_op.local_attn = SparseLinearAttention(
++            head_dim=attn.dim // attn.num_heads, topk=topk, BLKQ=128, BLKK=64
++        )
+
+
+-def replace_linear_norm(
+-    model: torch.nn.Module,
+-    replace_linear: bool = False,
+-    replace_norm: bool = False,
+-    quantize: bool = True,
+-    skip_layer: str = "proj_l"
+-) -> torch.nn.Module:
+-    replacements = {}
+-    for name, module in model.blocks.named_modules():
+-        if isinstance(module, torch.nn.Linear) and replace_linear:
+-            if skip_layer not in name:
+-                replacements[name] = Int8Linear.from_linear(module, quantize)
+-
+-        if (isinstance(module, WanRMSNorm2pt1) or isinstance(module, WanRMSNorm2pt2)) and replace_norm:
+-            replacements[name] = FastRMSNorm.from_rmsnorm(module)
+-
+-        if (isinstance(module, WanLayerNorm2pt1) or isinstance(module, WanLayerNorm2pt2)) and replace_norm:
+-            replacements[name] = FastLayerNorm.from_layernorm(module)
+-
+-    for name, new_module in replacements.items():
+-        parent_module = model.blocks
+-        name_parts = name.split(".")
+-        for part in name_parts[:-1]:
+-            parent_module = getattr(parent_module, part)
+-        setattr(parent_module, name_parts[-1], new_module)
+-    return model
+-
+-
+-tensor_kwargs = {"device": "cuda", "dtype": torch.bfloat16}
++tensor_kwargs = {"device": "npu", "dtype": torch.bfloat16}
+
+ def select_model(model_name: str) -> torch.nn.Module:
+-    if model_name == "Wan2.1-1.3B":
+-        return WanModel2pt1(
+-            dim=1536,
+-            eps=1e-06,
+-            ffn_dim=8960,
+-            freq_dim=256,
+-            in_dim=16,
+-            model_type="t2v",
+-            num_heads=12,
+-            num_layers=30,
+-            out_dim=16,
+-            text_len=512,
+-        )
+-    elif model_name == "Wan2.1-14B":
+-        return WanModel2pt1(
+-            dim=5120,
+-            eps=1e-06,
+-            ffn_dim=13824,
+-            freq_dim=256,
+-            in_dim=16,
+-            model_type="t2v",
+-            num_heads=40,
+-            num_layers=40,
+-            out_dim=16,
+-            text_len=512,
+-        )
+-    elif model_name == "Wan2.2-A14B":
+-        return WanModel2pt2(
++    if model_name == "Wan2.2-A14B":
++        return WanModel(
+             dim=5120,
+             eps=1e-06,
+@@ -131,53 +56,6 @@
+     with torch.device("meta"):
+         net = select_model(args.model)
+-
+-    state_dict = load_state_dict(dit_path)
+-    if args.attention_type in ['sla', 'sagesla']:
+-        net = replace_attention(net, attention_type=args.attention_type, sla_topk=args.sla_topk)
+-    replace_linear_norm(net, replace_linear=args.quant_linear, replace_norm=not args.default_norm, quantize=False)
++        prepare_blocks(net, args.sla_topk)
++    state_dict = torch.load(dit_path, weights_only=True, mmap=True, map_location="cpu")
+     net.load_state_dict(state_dict, assign=True)
+-    net = net.to(tensor_kwargs["device"]).eval()
+-    del state_dict
+-    return net
+-
+-
+-def parse_arguments() -> argparse.Namespace:
+-    parser = argparse.ArgumentParser(description="TurboDiffusion replace attention module & quantize model")
+-    parser.add_argument("--model", choices=["Wan2.1-1.3B", "Wan2.1-14B", "Wan2.2-A14B"], default="Wan2.1-1.3B", help="Model to use")
+-    parser.add_argument("--input_path", type=str, default="", help="Input path to the DiT model checkpoint for Wan model after rCM-SLA finetuning")
+-    parser.add_argument("--output_path", type=str, default="", help="Custom path to save the modified model checkpoint")
+-    parser.add_argument("--attention_type", choices=["sla", "sagesla", "original"], default="original", help="Type of attention mechanism to use")
+-    parser.add_argument("--sla_topk", type=float, default=0.2, help="Top-k ratio for SLA/SageSLA attention")
+-    parser.add_argument("--quant_linear", action="store_true", help="Whether to replace Linear layers with quantized versions")
+-    parser.add_argument("--default_norm", action="store_true", help="Whether to replace LayerNorm/RMSNorm layers with faster versions")
+-    return parser.parse_args()
+-
+-
+-if __name__ == "__main__":
+-    args = parse_arguments()
+-
+-    with torch.device("meta"):
+-        net = select_model(args.model)
+-
+-    state_dict = load_state_dict(args.input_path)["state_dict"]
+-
+-    # drop net. prefix
+-    prefix_to_load = "net."
+-    state_dict_dit_compatible = dict()
+-    for k, v in state_dict.items():
+-        new_key = k[len(prefix_to_load) :] if k.startswith(prefix_to_load) else k
+-        # reshape patch embedding if needed
+-        if k.endswith("patch_embedding.weight"):
+-            v = v.reshape(net.patch_embedding.weight.shape)
+-        if k.endswith("patch_embedding.bias"):
+-            v = v.reshape(net.patch_embedding.bias.shape)
+-        state_dict_dit_compatible[new_key] = v
+-
+-    if args.attention_type in ['sla', 'sagesla']:
+-        net = replace_attention(net, attention_type=args.attention_type, sla_topk=args.sla_topk)
+-    net.load_state_dict(state_dict_dit_compatible, strict=False, assign=True)
+-    net = net.to(tensor_kwargs["device"]).eval()
+-    del state_dict, state_dict_dit_compatible
+-
+-    net = replace_linear_norm(net, replace_linear=args.quant_linear, replace_norm=not args.default_norm)
+-    torch.save(net.state_dict(), args.output_path)
++    return net.eval()
+--- a/inference/wan2.2_i2v_infer.py
++++ b/inference/wan2.2_i2v_infer.py
+@@ -24,7 +24,9 @@
+ import numpy as np
+
+-from imaginaire.utils.io import save_image_or_video
+-from imaginaire.utils import log
+-
++import imageio.v2 as imageio
++import logging as log
++
++from tianyi.platforms.Ascend_910B.device import use_fp32
++from tianyi.platforms.Ascend_910B.noise import sfu_noise
+ from rcm.datasets.utils import VIDEO_RES_SIZE_INFO
+ from rcm.utils.umt5 import clear_umt5_memory, get_umt5_embedding
+@@ -33,10 +35,17 @@
+ from modify_model import tensor_kwargs, create_model
+
+-torch._dynamo.config.suppress_errors = True
++
++def save_image_or_video(tensor, save_path, fps):
++    frames = rearrange(tensor.clamp(0, 1).float().numpy() * 255, "c t h w -> t h w c")
++    height, width = frames.shape[1:3]
++    imageio.mimsave(
++        save_path, (frames + 0.5).astype(np.uint8), "mp4", fps=fps, quality=5,
++        macro_block_size=1, ffmpeg_params=["-s", f"{width}x{height}"], output_params=["-f", "mp4"]
++    )
+
+
+ def parse_arguments() -> argparse.Namespace:
+     parser = argparse.ArgumentParser(description="TurboDiffusion inference script for Wan2.2 I2V with High/Low Noise models")
+-    parser.add_argument("--image_path", type=str, default=None, help="Path to the input image (required unless --serve)")
++    parser.add_argument("--image_path", type=str, required=True, help="Path to the input image")
+     parser.add_argument("--high_noise_model_path", type=str, required=True, help="Path to the high-noise model")
+     parser.add_argument("--low_noise_model_path", type=str, required=True, help="Path to the low-noise model")
+@@ -49,16 +58,14 @@
+     parser.add_argument("--text_encoder_path", type=str, default="checkpoints/models_t5_umt5-xxl-enc-bf16.pth", help="Path to the umT5 text encoder")
+     parser.add_argument("--num_frames", type=int, default=81, help="Number of frames to generate")
+-    parser.add_argument("--prompt", type=str, default=None, help="Text prompt for video generation (required unless --serve)")
++    parser.add_argument("--prompt", type=str, required=True, help="Text prompt for video generation")
+     parser.add_argument("--resolution", default="720p", type=str, help="Resolution of the generated output")
+     parser.add_argument("--aspect_ratio", default="16:9", type=str, help="Aspect ratio of the generated output (width:height)")
+     parser.add_argument("--adaptive_resolution", action="store_true", help="If set, adapts the output resolution to the input image's aspect ratio, using the area defined by --resolution and --aspect_ratio as a target.")
+-    parser.add_argument("--ode", action="store_true", help="Use ODE for sampling (sharper but less robust than SDE)")
++    parser.add_argument("--ode", required=True, action="store_true", help="Use ODE for sampling (sharper but less robust than SDE)")
+     parser.add_argument("--seed", type=int, default=0, help="Random seed for reproducibility")
+     parser.add_argument("--save_path", type=str, default="output/generated_video.mp4", help="Path to save the generated video (include file extension)")
+-    parser.add_argument("--attention_type", choices=["sla", "sagesla", "original"], default="sagesla", help="Type of attention mechanism to use")
++    parser.add_argument("--attention_type", choices=["sla"], default="sla", help="Type of attention mechanism to use")
+     parser.add_argument("--sla_topk", type=float, default=0.1, help="Top-k ratio for SLA/SageSLA attention")
+-    parser.add_argument("--quant_linear", action="store_true", help="Whether to replace Linear layers with quantized versions")
+-    parser.add_argument("--default_norm", action="store_true", help="Whether to replace LayerNorm/RMSNorm layers with faster versions")
+-    parser.add_argument("--serve", action="store_true", help="Launch interactive TUI server mode (keeps model loaded)")
++    parser.add_argument("--quant_linear", required=True, action="store_true", help="Whether to replace Linear layers with quantized versions")
+     return parser.parse_args()
+
+@@ -66,20 +73,5 @@
+ if __name__ == "__main__":
+     args = parse_arguments()
+-
+-    # Handle serve mode
+-    if args.serve:
+-        # Set mode to i2v for the TUI server
+-        args.mode = "i2v"
+-        from serve.tui import main as serve_main
+-        serve_main(args)
+-        exit(0)
+-
+-    # Validate required args for one-shot mode
+-    if args.prompt is None:
+-        log.error("--prompt is required (unless using --serve mode)")
+-        exit(1)
+-    if args.image_path is None:
+-        log.error("--image_path is required (unless using --serve mode)")
+-        exit(1)
++    use_fp32()
+
+     log.info(f"Computing embedding for prompt: {args.prompt}")
+@@ -90,8 +82,7 @@
+     log.info(f"Loading DiT models.")
+     high_noise_model = create_model(dit_path=args.high_noise_model_path, args=args).cpu()
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+     low_noise_model = create_model(dit_path=args.low_noise_model_path, args=args).cpu()
+-    torch.cuda.empty_cache()
+-    log.success(f"Successfully loaded DiT model.")
++    torch.npu.empty_cache()
+
+     tokenizer = Wan2pt1VAEInterface(vae_pth=args.vae_path)
+@@ -145,5 +136,5 @@
+
+         del frames_to_encode
+-        torch.cuda.empty_cache()
++        torch.npu.empty_cache()
+
+     msk = torch.zeros(1, 4, lat_t, lat_h, lat_w, device=tensor_kwargs["device"], dtype=tensor_kwargs["dtype"])
+@@ -160,14 +151,11 @@
+     state_shape = [tokenizer.latent_ch, lat_t, lat_h, lat_w]
+
+-    generator = torch.Generator(device=tensor_kwargs["device"])
+-    generator.manual_seed(args.seed)
+-
+-    init_noise = torch.randn(
+-        args.num_samples,
+-        *state_shape,
+-        dtype=torch.float32,
+-        device=tensor_kwargs["device"],
+-        generator=generator,
+-    )
++    # Keep the FP64 timestep and ODE calculations on the host.
++    generator = torch.Generator().manual_seed(args.seed)
++    init_noise = sfu_noise(
++        (args.num_samples, *state_shape), generator=generator, device="cpu", dtype=torch.float32
++    )
++    # The normal transform adds a zero mean, including for negative zero.
++    init_noise.add_(0.0)
+
+     mid_t = [1.5, 1.4, 1.0][: args.num_steps - 1]
+@@ -185,5 +173,5 @@
+     ones = torch.ones(x.size(0), 1, device=x.device, dtype=x.dtype)
+     total_steps = t_steps.shape[0] - 1
+-    high_noise_model.cuda()
++    high_noise_model.to("npu")
+     net = high_noise_model
+     switched = False
+@@ -191,28 +179,20 @@
+         if t_cur.item() < args.boundary and not switched:
+             high_noise_model.cpu()
+-            torch.cuda.empty_cache()
+-            low_noise_model.cuda()
++            torch.npu.empty_cache()
++            low_noise_model.to("npu")
+             net = low_noise_model
+             switched = True
+             log.info("Switched to low noise model.")
+         with torch.no_grad():
+-            v_pred = net(x_B_C_T_H_W=x.to(**tensor_kwargs), timesteps_B_T=(t_cur.float() * ones * 1000).to(**tensor_kwargs), **condition).to(
++            v_pred = net(x_B_C_T_H_W=x.to(**tensor_kwargs), timesteps_B_T=(t_cur.float() * ones * 1000).to(**tensor_kwargs), **condition).cpu().to(
+                 torch.float64
+             )
+-            if args.ode:
+-                x = x - (t_cur - t_next) * v_pred
+-            else:
+-                x = (1 - t_next) * (x - t_cur * v_pred) + t_next * torch.randn(
+-                    *x.shape,
+-                    dtype=torch.float32,
+-                    device=tensor_kwargs["device"],
+-                    generator=generator,
+-                )
++            x = x - (t_cur - t_next) * v_pred
+     samples = x.float()
+     low_noise_model.cpu()
+-    torch.cuda.empty_cache()
++    torch.npu.empty_cache()
+
+     with torch.no_grad():
+-        video = tokenizer.decode(samples)
++        video = tokenizer.decode(samples.to(device=tensor_kwargs["device"]))
+
+     to_show.append(video.float().cpu())

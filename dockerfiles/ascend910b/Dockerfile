@@ -4168,5 +4168,19 @@ RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa 
     && sed -i '/^from \.downloader/,/^from \.\.configs\.model_config/ { /^from \.lora\|^from \.\.configs/!d; }' models/model_manager_wan22.py \
     && patch -l --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22.patch
 
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/video-sources.env \
+    --mount=type=bind,source=ascend910b/turbowan.patch,target=/tmp/turbowan.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/adapters/turbodiffusion/src && mkdir -p "$root" \
+    && source="TurboDiffusion-$TURBODIFFUSION_REVISION" && td="$source/turbodiffusion" \
+    && curl -fsSL --retry 4 --retry-all-errors "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" -o /tmp/turbodiffusion.tgz \
+    && echo '828ead93e17d1f30f6a1f2d9d21cad691b5320d764ae76fbe43a8c7da8c76b57  /tmp/turbodiffusion.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/turbodiffusion.tgz --strip-components=1 -C "$root" \
+        "$source/LICENSE" "$td/SLA/core.py" "$td/inference/modify_model.py" "$td/inference/wan2.2_i2v_infer.py" \
+        "$td/rcm/networks/wan2pt2.py" "$td/rcm/tokenizers/interface.py" "$td/rcm/tokenizers/wan2pt1.py" \
+        "$td/rcm/utils/umt5.py" "$td/rcm/datasets/utils.py" \
+    && patch -l --fuzz=0 -p1 -d "$root/turbodiffusion" < /tmp/turbowan.patch \
+    && rm /tmp/turbodiffusion.tgz
+
 FROM ascend_media AS ascend_inference
 COPY --from=ascend_video_adapters /opt/adapters/ /opt/tianyi/
