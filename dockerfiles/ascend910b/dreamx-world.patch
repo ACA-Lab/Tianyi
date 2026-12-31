@@ -1,0 +1,61 @@
+--- a/inference_ar_forcing.py
++++ b/inference_ar_forcing.py
+@@ -35 +34,0 @@
+-from torchvision.io import write_video
+@@ -231,0 +231 @@
++    from torchvision.io import write_video
+--- a/utils/memory.py
++++ b/utils/memory.py
+@@ -9 +9 @@
+-gpu = torch.device(f'cuda:{torch.cuda.current_device()}')
++gpu = torch.device("npu:0")
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -19 +18,0 @@
+-    torch.cuda.manual_seed_all(seed)
+--- a/pipeline/pipeline_causal_camera.py
++++ b/pipeline/pipeline_causal_camera.py
+@@ -199 +199 @@
+-                        torch.randn_like(denoised_pred.flatten(0, 1)),
++                        self.noise_sequence(denoised_pred.flatten(0, 1)),
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -33 +33 @@
+-        return torch.cuda.current_device()
++        return next(self.text_encoder.parameters()).device
+@@ -137 +137 @@
+-        original_dtype = flow_pred.dtype
++        flow_device, original_dtype = flow_pred.device, flow_pred.dtype
+@@ -139 +139 @@
+-            lambda x: x.double().to(flow_pred.device),
++            lambda x: x.cpu().double(),
+@@ -142 +142 @@
+-            (timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
++            (timesteps.unsqueeze(0) - timestep.cpu().unsqueeze(1)).abs(), dim=1)
+@@ -144 +144 @@
+-        return (xt - sigma_t * flow_pred).to(original_dtype)
++        return (xt - sigma_t * flow_pred).to(flow_device, original_dtype)
+--- a/wan/modules/causal_camera_model_2_2_prope_infinity.py
++++ b/wan/modules/causal_camera_model_2_2_prope_infinity.py
+@@ -37 +37 @@
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].cpu().to(torch.float64).reshape(
+@@ -41 +41 @@
+-            frame_indices = relative_frame_indices.long()
++            frame_indices = relative_frame_indices.cpu().long()
+@@ -52 +52 @@
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
++        x_i = torch.view_as_real(x_i * freqs_i).flatten(2).to(x)
+@@ -598,2 +597,0 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
+--- a/wan/modules/model_2_2.py
++++ b/wan/modules/model_2_2.py
+@@ -18 +18 @@
+-    position = position.type(torch.float64)
++    position = position.cpu().double()
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device="cpu",

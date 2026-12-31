@@ -4069,6 +4069,19 @@ RUN root=/opt/tianyi/lingbot-world-v2-comfy \
     && patch -p1 --fuzz=0 -d "$root/ComfyUI_Rebels_LingBotWorld" < /tmp/lingbot-world-v2-comfy.patch \
     && rm /tmp/lingbot-world-v2-comfy.patch
 
+ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
+COPY ascend910b/dreamx-world.patch /tmp/
+RUN root=/opt/tianyi/dreamx-world \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" -o /tmp/dreamx-world.tgz \
+    && tar -xzf /tmp/dreamx-world.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/inference_ar_forcing.py' '*/configs/dreamx-ar' '*/configs/wan2.2' \
+        '*/pipeline' '*/utils' '*/wan' '*/models' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/dreamx-world.patch \
+    && ln -s /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && rm /tmp/dreamx-world.tgz /tmp/dreamx-world.patch
+COPY ascend910b/dreamx_attention.py /opt/tianyi/dreamx-world/wan/modules/attention.py
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
