@@ -58,6 +58,7 @@ def main(*, ascend=False):
         npu_features = args.model in {
             "ddpm_cifar10_demo",
             "ddpo_aesthetic_celebahq",
+            "google_ddpm_cifar10",
             "pixel_art_jrpg_background",
         }
         device = "npu" if npu_features else "cpu"
