@@ -56,3 +56,29 @@ def scheduler_noise(seed, steps):
         yield stream.draw
         if stream.index != steps:
             raise RuntimeError(f"Expected {steps} DDPM draws, got {stream.index}")
+
+
+@contextmanager
+def sample_noise():
+    from tianyi.platforms.Ascend_910B.noise import sfu_noise
+
+    counter = 0
+
+    def draw(shape, *, generator, device, dtype, **kwargs):
+        nonlocal counter
+        generators = generator if isinstance(generator, list) else [generator]
+        if len(generators) != shape[0]:
+            raise ValueError("DDPM needs one generator per image")
+        # Each image fits in one Philox block per CUDA thread.
+        images = [
+            sfu_noise(
+                shape[1:], generator=g, device="cpu", dtype=dtype, counter=counter
+            )
+            for g in generators
+        ]
+        counter += 1
+        # The final zero-mean shift also maps negative zero to positive zero.
+        return torch.stack(images).add_(0.0).to(device)
+
+    with variance_noise(draw):
+        yield draw

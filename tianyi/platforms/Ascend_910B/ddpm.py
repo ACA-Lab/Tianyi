@@ -1,4 +1,4 @@
-"""Run the DDPM denoising loop with a captured Ascend U-Net graph."""
+"""Sample unconditional DDPM models on Ascend."""
 
 from contextlib import nullcontext
 from functools import partial
@@ -10,7 +10,7 @@ from diffusers.models.attention_processor import AttnProcessor
 from diffusers.utils.torch_utils import randn_tensor
 
 from tianyi.models.unconditional_ddpm import run_cli
-from tianyi.platforms.Ascend_910B.ddpm_noise import scheduler_noise
+from tianyi.platforms.Ascend_910B.ddpm_noise import sample_noise, scheduler_noise
 from tianyi.platforms.Ascend_910B.device import use_fp32
 
 
@@ -29,6 +29,38 @@ def capture(unet, image, timestep):
 
 def save_image(image, args, position):
     image.save(args.output_dir / f"{position:04d}.png")
+
+
+@torch.inference_mode()
+def sample(pipe, config, args, *, save=save_image):
+    unet = pipe.unet.eval()
+    scheduler = pipe.scheduler
+    size = unet.config.sample_size
+    shape = (size, size) if isinstance(size, int) else tuple(size)
+    batch_size = config.get("batch_size", 1)
+    for start in range(0, args.count, batch_size):
+        positions = range(start, min(start + batch_size, args.count))
+        generators = [
+            torch.Generator(unet.device).manual_seed(args.seed + i) for i in positions
+        ]
+        generator = generators[0] if batch_size == 1 else generators
+        with sample_noise() as draw:
+            image = draw(
+                (len(positions), unet.config.in_channels, *shape),
+                generator=generator,
+                device=unet.device,
+                dtype=unet.dtype,
+            )
+            scheduler.set_timesteps(config["num_inference_steps"])
+            timesteps = scheduler.timesteps.to(unet.device)
+            for i, timestep in enumerate(scheduler.timesteps):
+                prediction = unet(image, timesteps[i : i + 1]).sample
+                image = scheduler.step(
+                    prediction, timestep, image, generator=generator
+                ).prev_sample
+        pixels = (image / 2 + 0.5).clamp(0, 1).float().cpu().permute(0, 2, 3, 1)
+        for position, result in zip(positions, pipe.numpy_to_pil(pixels.numpy())):
+            save(result.convert(config.get("output_mode", "RGB")), args, position)
 
 
 @torch.inference_mode()

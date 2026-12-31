@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -6,6 +7,8 @@ from PIL import Image
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from torchvision.datasets import MNIST
+
+CLASSIFIER_SHA256 = "4212f7e0217d7bf1545dd0b1624cb68b96472d66e6210ee3bc4d03f863a78713"
 
 
 class MNISTFeatureNet(nn.Module):
@@ -28,9 +31,9 @@ def pixels(images):
     return torch.from_numpy(np.asarray(images, dtype=np.float32)[:, None] / 255)
 
 
-def fit_classifier(train, seed, device):
+def fit_classifier(train, seed):
     torch.manual_seed(seed)
-    model = MNISTFeatureNet().to(device)
+    model = MNISTFeatureNet().cuda()
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     batches = DataLoader(
         TensorDataset(pixels(train.data), train.targets),
@@ -42,22 +45,31 @@ def fit_classifier(train, seed, device):
     for _ in range(5):
         for images, labels in batches:
             optimizer.zero_grad(set_to_none=True)
-            logits, _ = model(images.to(device))
-            criterion(logits, labels.to(device)).backward()
+            logits, _ = model(images.cuda())
+            criterion(logits, labels.cuda()).backward()
             optimizer.step()
     return model.eval()
 
 
-def extract(images_dir, count, seed, classifier=None, device="cuda"):
+def check_classifier(state):
+    digest = hashlib.sha256()
+    for name in sorted(state):
+        digest.update(state[name].contiguous().numpy().tobytes())
+    if digest.hexdigest() != CLASSIFIER_SHA256:
+        raise ValueError("Classifier tensors differ from the A100 reference")
+
+
+def extract(images_dir, count, seed, *, device="cuda", classifier=None):
     data_dir = Path(torch.hub.get_dir()) / "mnist"
     test = MNIST(data_dir, train=False, download=True)
     if classifier is None:
-        train = MNIST(data_dir, train=True, download=True)
-        model = fit_classifier(train, seed, device)
+        model = fit_classifier(MNIST(data_dir, train=True, download=True), seed)
     else:
-        checkpoint = torch.load(classifier, map_location="cpu", weights_only=True)
+        state = torch.load(classifier, map_location="cpu", weights_only=True)
+        state = state.get("state_dict", state)
+        check_classifier(state)
         model = MNISTFeatureNet()
-        model.load_state_dict(checkpoint["state_dict"])
+        model.load_state_dict(state)
         model = model.to(device).eval()
     generated = []
     for label in range(42, 42 + count):

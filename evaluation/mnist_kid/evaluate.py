@@ -28,7 +28,12 @@ def main(*, ascend=False):
         "CUBLAS_WORKSPACE_CONFIG=:4096:8",
         "python",
     ]
+    classifier = []
     if ascend:
+        weights = args.output_dir / "kid100/classifier.pt"
+        if not weights.is_file():
+            parser.error(f"Copy the A100 classifier to {weights} before scoring")
+        classifier = ["--classifier", "/outputs/kid100/classifier.pt"]
         models = "tianyi/platforms/Ascend_910B"
         directory = directory.with_name(directory.name + "-ascend910b")
         runner = ["bash", ROOT / "scripts/run_ascend910b.sh"]
@@ -47,6 +52,10 @@ def main(*, ascend=False):
         env=env,
         check=True,
     )
+    target = "/outputs"
+    if ascend:
+        env["TIANYI_OUTPUT_DIR"] = str(args.output_dir.resolve())
+        target = f"/outputs/{directory.name}"
     subprocess.run(
         [
             *runner,
@@ -54,12 +63,13 @@ def main(*, ascend=False):
             "evaluation.mnist_kid.score",
             "--device",
             "npu" if ascend else "cuda",
+            *classifier,
             "--images",
-            "/outputs/images",
+            f"{target}/images",
             "--count",
             str(count),
             "--output-dir",
-            "/outputs",
+            target,
         ],
         env=env,
         check=True,

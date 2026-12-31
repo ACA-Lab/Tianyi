@@ -72,6 +72,8 @@ def main():
     if args.device == "npu":
         from tianyi.platforms.Ascend_910B.device import use_fp32
 
+        if args.classifier is None:
+            parser.error("Ascend scoring requires the A100 classifier")
         use_fp32()
     if args.count < 2:
         parser.error("Unbiased MMD needs at least two generated images")
@@ -79,7 +81,7 @@ def main():
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     generated, reference, correct, model = extract(
-        args.images, args.count, SEED, args.classifier, args.device
+        args.images, args.count, SEED, classifier=args.classifier, device=args.device
     )
     metrics, estimates, subsets, bootstrap = score(generated, reference)
     metrics.update(
