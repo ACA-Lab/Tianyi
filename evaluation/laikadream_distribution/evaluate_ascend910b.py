@@ -40,8 +40,11 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_ascend910b.sh",
-            "-m",
-            "evaluation.laikadream_distribution.score",
+            "--bash",
+            "-c",
+            "TORCH_DEVICE_BACKEND_AUTOLOAD=0 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 "
+            'exec python -m evaluation.laikadream_distribution.score "$@"',
+            "bash",
             *crop_args,
         ],
         env=env,
