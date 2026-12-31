@@ -7,6 +7,36 @@ from pathlib import Path
 OUTPUT = Path("/outputs")
 
 
+def trim(native, output, ffmpeg="ffmpeg"):
+    subprocess.run(
+        [
+            ffmpeg,
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            native,
+            "-vf",
+            "trim=start_frame=0:end_frame=16,setpts=PTS-STARTPTS",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-r",
+            "16",
+            "-movflags",
+            "+faststart",
+            output,
+        ],
+        check=True,
+    )
+
+
 def main():
     videos = OUTPUT / "videos"
     videos.mkdir(exist_ok=True)
@@ -29,33 +59,7 @@ def main():
         ).strip()
         if frames != "20":
             raise ValueError(f"{native.name} has {frames} native frames, expected 20")
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-v",
-                "error",
-                "-y",
-                "-i",
-                native,
-                "-vf",
-                "trim=start_frame=0:end_frame=16,setpts=PTS-STARTPTS",
-                "-an",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "18",
-                "-pix_fmt",
-                "yuv420p",
-                "-r",
-                "16",
-                "-movflags",
-                "+faststart",
-                videos / native.name,
-            ],
-            check=True,
-        )
+        trim(native, videos / native.name)
 
 
 if __name__ == "__main__":

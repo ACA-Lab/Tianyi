@@ -3990,6 +3990,23 @@ RUN . /tmp/boogu.env && root=/opt/tianyi/boogu \
     && ln -s /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* "$root/" \
     && rm /tmp/boogu.env /tmp/boogu.tgz /tmp/boogu.patch
 
+ARG COGVIDEO_SAT_REVISION=7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2
+COPY cogvideo-sat-a100.patch sat0412-lazy-training.patch ascend910b/cogvideo-sat.patch /tmp/
+RUN root=/opt/tianyi/cogvideo-sat \
+    && source="CogVideo-$COGVIDEO_SAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/CogVideo/tar.gz/$COGVIDEO_SAT_REVISION" -o /tmp/cogvideo-sat.tar.gz \
+    && echo "cae290c7a2db4faa3235844d6151d80473a9154cd0be61156abe293f3ac3316b  /tmp/cogvideo-sat.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/cogvideo-sat.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/sat" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/cogvideo-sat-a100.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/cogvideo-sat.patch \
+    && python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        SwissArmyTransformer==0.4.12 pytorch-lightning==2.4.0 beartype==0.19.0 tensorboardX==2.6.2.2 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/sat0412-lazy-training.patch \
+    && ln -s /opt/tianyi/arm-nss/torchmetrics /opt/tianyi/arm-nss/lightning_utilities \
+        /opt/tianyi/flashdreams/triton "$root/deps/" \
+    && rm /tmp/cogvideo-sat*.patch /tmp/cogvideo-sat.tar.gz /tmp/sat0412-lazy-training.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

@@ -1068,6 +1068,7 @@
 - [CogVideoX-5B](zai_cogvideox_5b/)
 - [CogVideoX-5B I2V](zai_cogvideox_5b_i2v/)
 - [CogVideoX1.5-5B I2V](zai_cogvideox_15_5b_i2v/)
+- [CogVideoX 1.5 5B SAT](cogvideox15_5b_sat/)
 - [CogVideoX1.5 Prompt Camera Motion](cogvideox_camera_motion/)
 - [FlexiAct](flexiact/)
 - [Video-As-Prompt CogVideoX-5B](video_as_prompt_cogvideox_5b/)

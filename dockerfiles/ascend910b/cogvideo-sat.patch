@@ -1,0 +1,165 @@
+--- a/sat/arguments.py
++++ b/sat/arguments.py
+@@ -69,5 +69,3 @@
+
+-    import deepspeed
+-
+-    parser = deepspeed.add_config_arguments(parser)
++    parser.set_defaults(deepspeed=False, deepspeed_config=None)
+
+@@ -89,16 +87,7 @@
+
+-    args.cuda = torch.cuda.is_available()
+-
+-    args.rank = int(os.getenv("RANK", "0"))
+-    args.world_size = int(os.getenv("WORLD_SIZE", "1"))
+-    if args.local_rank is None:
+-        args.local_rank = int(os.getenv("LOCAL_RANK", "0"))  # torchrun
+-
+-    if args.device == -1:
+-        if torch.cuda.device_count() == 0:
+-            args.device = "cpu"
+-        elif args.local_rank is not None:
+-            args.device = args.local_rank
+-        else:
+-            args.device = args.rank % torch.cuda.device_count()
++    args.cuda = False
++    args.rank = args.local_rank = 0
++    args.world_size = 1
++    args.distributed_backend = "gloo"
++    args.device = "npu:0"
+
+@@ -206,6 +195,2 @@
+     # the automatic assignment of devices has been moved to arguments.py
+-    if args.device == "cpu":
+-        pass
+-    else:
+-        torch.cuda.set_device(args.device)
+     # Call the init process
+@@ -239,30 +224,2 @@
+         initialize_context_parallel(2)
+-    # mpu.initialize_model_parallel(1)
+-    # Optional DeepSpeed Activation Checkpointing Features
+-    if args.deepspeed:
+-        import deepspeed
+-
+-        deepspeed.init_distributed(
+-            dist_backend=args.distributed_backend,
+-            world_size=args.world_size,
+-            rank=args.rank,
+-            init_method=init_method,
+-        )
+-        # # It seems that it has no negative influence to configure it even without using checkpointing.
+-        # deepspeed.checkpointing.configure(mpu, deepspeed_config=args.deepspeed_config, num_checkpoints=args.num_layers)
+-    else:
+-        # in model-only mode, we don't want to init deepspeed, but we still need to init the rng tracker for model_parallel, just because we save the seed by default when dropout.
+-        try:
+-            import deepspeed
+-            from deepspeed.runtime.activation_checkpointing.checkpointing import (
+-                _CUDA_RNG_STATE_TRACKER,
+-                _MODEL_PARALLEL_RNG_TRACKER_NAME,
+-            )
+-
+-            _CUDA_RNG_STATE_TRACKER.add(_MODEL_PARALLEL_RNG_TRACKER_NAME, 1)  # default seed 1
+-        except Exception as e:
+-            from sat.helpers import print_rank0
+-
+-            print_rank0(str(e), level="DEBUG")
+-
+     return True
+--- a/sat/diffusion_video.py
++++ b/sat/diffusion_video.py
+@@ -241,3 +241,3 @@
+         all_out = []
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("npu", enabled=not self.disable_first_stage_autocast):
+             for n in range(n_rounds):
+@@ -261,3 +261,5 @@
+     ):
+-        randn = torch.randn(batch_size, *shape).to(torch.float32).to(self.device)
++        randn = torch.randn(
++            batch_size, *shape, generator=torch.default_generator, device="cpu"
++        ).to(torch.float32).to(self.device)
+         if hasattr(self, "seeded_noise"):
+--- a/sat/dit_video_concat.py
++++ b/sat/dit_video_concat.py
+@@ -299,4 +299,4 @@
+         freqs = freqs.contiguous()
+-        self.freqs_sin = freqs.sin().cuda()
+-        self.freqs_cos = freqs.cos().cuda()
++        self.freqs_sin = freqs.sin().to("npu:0")
++        self.freqs_cos = freqs.cos().to("npu:0")
+         self.text_length = text_length
+--- a/sat/sample_video.py
++++ b/sat/sample_video.py
+@@ -21,2 +21,4 @@
+ from arguments import get_args
++from tianyi.platforms.Ascend_910B.cpu_noise import cpu_generator
++from tianyi.platforms.Ascend_910B.device import use_fp32
+
+@@ -48,3 +50,3 @@
+
+-def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="cuda"):
++def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="npu:0"):
+     batch = {}
+@@ -100,3 +102,3 @@
+             batch[key] = repeat(
+-                torch.tensor([value_dict["cond_aug"]]).to("cuda"),
++                torch.tensor([value_dict["cond_aug"]]).to("npu:0"),
+                 "1 -> b",
+@@ -187,3 +189,3 @@
+                 transform = TT.Compose(chained_trainsforms)
+-                image = transform(image).unsqueeze(0).to("cuda")
++                image = transform(image).unsqueeze(0).to("npu:0")
+                 image = image * 2.0 - 1.0
+@@ -237,3 +239,3 @@
+                 if not k == "crossattn":
+-                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("cuda"), (c, uc))
++                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("npu:0"), (c, uc))
+
+@@ -250,3 +252,3 @@
+                         shape=(T, C, H, W),
+-                        ofs=torch.tensor([2.0]).to("cuda"),
++                        ofs=torch.tensor([2.0]).to("npu:0"),
+                     )
+@@ -258,3 +260,3 @@
+                         shape=(T, C, H // F, W // F),
+-                    ).to("cuda")
++                    ).to("npu:0")
+
+@@ -276,3 +278,3 @@
+                     gc.collect()
+-                    torch.cuda.empty_cache()
++                    torch.npu.empty_cache()
+                     samples_x = model.decode_first_stage(samples_z).to(torch.float32)
+@@ -297,2 +299,3 @@
+
++    use_fp32()
+     args = get_args(args_list)
+@@ -305,2 +308,6 @@
+
+-    sampling_main(args, model_cls=SATVideoDiffusionEngine)
++    try:
++        with cpu_generator():
++            sampling_main(args, model_cls=SATVideoDiffusionEngine)
++    finally:
++        torch.distributed.destroy_process_group()
+--- a/sat/sgm/modules/diffusionmodules/sampling.py
++++ b/sat/sgm/modules/diffusionmodules/sampling.py
+@@ -31,3 +31,3 @@
+         verbose: bool = False,
+-        device: str = "cuda",
++        device: str = "npu:0",
+     ):
+--- a/sat/sgm/modules/encoders/modules.py
++++ b/sat/sgm/modules/encoders/modules.py
+@@ -244,3 +244,3 @@
+         model_dir="google/t5-v1_1-xxl",
+-        device="cuda",
++        device="npu:0",
+         max_length=77,
+@@ -279,3 +279,3 @@
+         tokens = batch_encoding["input_ids"].to(self.device)
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("npu", enabled=False):
+             outputs = self.transformer(input_ids=tokens)
