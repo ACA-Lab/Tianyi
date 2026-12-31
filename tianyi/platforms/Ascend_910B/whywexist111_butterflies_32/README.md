@@ -1,6 +1,6 @@
 # whywexist111/whywexist111-buterfiles-32 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/whywexist111/whywexist111-buterfiles-32) and [A100 settings](../../../models/whywexist111_butterflies_32/config.json).
+Sample up to four images per batch with the [Hugging Face checkpoint](https://huggingface.co/whywexist111/whywexist111-buterfiles-32) and 1,000 DDPM steps.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/whywexist111_butterflies_32/run.sh --seed 42 --output-dir /outputs/whywexist111_butterflies_32
