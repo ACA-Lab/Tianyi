@@ -1300,6 +1300,7 @@
 - [SAMA-14B](sama_14b/)
 - [Wan-Move 14B](wan_move_14b/)
 - [Wan2.1 Native VACE 1.3B](wan21_native_vace_1_3b/)
+- [Wan2.1 VACE 14B](wan21_vace_14b/)
 - [Wan2.1 VACE 1.3B](wan21_vace_1_3b/)
 - [Wan2.2 Attack Sprite Animation](wan22_sprite_animation/)
 - [Wan2.2 Bernini FP8](wan22_bernini_fp8/)

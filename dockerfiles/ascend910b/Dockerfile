@@ -4026,6 +4026,9 @@ COPY ascend910b/ltx-iclora.py /opt/tianyi/ltx-workflow-nodes/LTXVideo/__init__.p
 RUN mkdir /opt/wan-i2v \
     && ln -s /opt/peft017/peft* /opt/wan/imageio* /opt/wan/cv2 /opt/wan/timm /opt/wan-i2v/
 
+RUN echo 'torchao==0.15.0 --hash=sha256:1cbe813201314ba6329a650a76944502f3e8ec4b1b44523f3f48676810d8d1f6' \
+    | python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes --target /opt/torchao015 -r /dev/stdin
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

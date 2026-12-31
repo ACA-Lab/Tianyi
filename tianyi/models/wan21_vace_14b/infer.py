@@ -23,11 +23,16 @@ def reference_image(image, sampling):
     return {"reference_images": [image]}
 
 
-if __name__ == "__main__":
+def main(*, device=None):
     run_cli(
         load_pipeline,
         Path(__file__).with_name("config.json"),
         save_video=write_truncated_video,
         image_conditioned=True,
         prepare_condition=reference_image,
+        device=device,
     )
+
+
+if __name__ == "__main__":
+    main()
