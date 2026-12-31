@@ -1231,6 +1231,7 @@
 - [Wan2.1-Fun-14B-InP Q4_K_M](wan21_fun_inp_14b_q4_k_m/)
 - [Wan2.1 I2V 14B 480p](wan21_i2v_14b_480p/)
 - [Wan2.1 I2V 14B 720p](wan21_i2v_14b_720p/)
+- [Wan2.2-Fun-5B-Control](wan22_fun_5b_control/)
 - [Wan2.2 I2V A14B Lightning](wan22_i2v_lightning_a14b/)
 - [Wan2.1 HuMo 17B Q4_K_S](wan21_humo_17b_q4_k_s/)
 - [SkyReels-V2 I2V 540P Q3_K_S](skyreels_v2_i2v_540p_q3_k_s/)
