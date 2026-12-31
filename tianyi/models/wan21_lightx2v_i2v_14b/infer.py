@@ -9,9 +9,11 @@ from tianyi.models.video_diffusion import read_requests
 from tianyi.models.wan_lightx2v import load_pipeline
 
 
-def main():
+def main(*, sampling_overrides=None):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
+    if sampling_overrides:
+        config["sampling"].update(sampling_overrides)
     pipe = load_pipeline(config)
     for row in requests:
         output = Path(row["output"])
