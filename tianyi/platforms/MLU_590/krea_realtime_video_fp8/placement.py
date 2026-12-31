@@ -33,11 +33,11 @@ def shard(models):
     model.head.register_forward_pre_hook(route_block, with_kwargs=True)
     build_mask = model._prepare_blockwise_causal_attn_mask
 
-    def masks(_device, *args, **kwargs):
+    def masks(device, *args, **kwargs):
         return DeviceMasks(
             {
-                device: build_mask(device, *args, **kwargs)
-                for device in (primary, secondary)
+                target: build_mask(target, *args, **kwargs)
+                for target in (primary, secondary)
             }
         )
 
