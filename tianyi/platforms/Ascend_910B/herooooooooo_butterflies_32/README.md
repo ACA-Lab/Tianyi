@@ -1,6 +1,6 @@
 # herooooooooo/sd-class-butterflies-32 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/herooooooooo/sd-class-butterflies-32) and [A100 settings](../../../models/herooooooooo_butterflies_32/config.json).
+Sample one 32 × 32 image at a time with the [Hugging Face checkpoint](https://huggingface.co/herooooooooo/sd-class-butterflies-32) and 1,000 DDPM steps.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/herooooooooo_butterflies_32/run.sh --seed 42 --output-dir /outputs/herooooooooo_butterflies_32
