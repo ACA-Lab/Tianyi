@@ -149,6 +149,7 @@
 - [Juggernaut Z-Image V1](juggernaut_z_image/)
 - [Beyond Reality Super Z-Image 3.0 BF16](beyond_reality_z_image/)
 - [Pixel Art Style](pixel_art_z_image_turbo/)
+- [Z-Image-Turbo Children’s Drawings](z_image_turbo_childrens_drawings/)
 - [Qinglong Detailed Eyes](qinglong_detailed_eyes/)
 - [Shakker AWPortrait-Z](shakker_awportrait_z/)
 - [Technically Color Z-Image-Turbo](z_image_turbo_technically_color/)
