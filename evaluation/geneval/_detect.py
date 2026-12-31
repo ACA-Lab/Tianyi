@@ -38,4 +38,5 @@ def detect(images, results, *, options=()):
 
 
 if __name__ == "__main__":
-    detect(*sys.argv[1:])
+    images, results, *options = sys.argv[1:]
+    detect(images, results, options=options)
