@@ -1338,6 +1338,7 @@
 - [Wan2.2 Bernini FP8](wan22_bernini_fp8/)
 - [Wan2.2 I2V A14B Q6_K](wan22_i2v_a14b_q6_k/)
 - [Wan2.2 I2V MoE Distill](wan22_i2v_moe_distill_lightx2v/)
+- [Wan2.2 I2V 14B Orbit Shot LoRA](wan22_i2v_orbit_shot/)
 - [Wan2.2 I2V Seko V1](wan22_i2v_seko_v1/)
 - [Wan2.2 Kinestasis LoRA](wan22_kinestasis_lora/)
 
