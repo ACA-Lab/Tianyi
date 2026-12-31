@@ -171,6 +171,7 @@
 
 ## Text to image
 
+- [Boogu Image 0.1 Base](boogu_image_01_base/)
 - [Magic Wan Image V2](magic_wan_image_v2/)
 - [Meissonic](meissonic/)
 - [Monetico](monetico/)

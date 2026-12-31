@@ -3980,6 +3980,16 @@ RUN mkdir /opt/cogvideox040 \
         /opt/wan/imageio /opt/wan/imageio-*.dist-info /opt/tianyi/spatialedit/tokenizers* \
         /opt/tianyi/spatialedit/huggingface_hub* /opt/cogvideox040/
 
+COPY boogu.env ascend910b/boogu.patch /tmp/
+RUN . /tmp/boogu.env && root=/opt/tianyi/boogu \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/boogu-project/Boogu-Image/tar.gz/$BOOGU_REVISION" -o /tmp/boogu.tgz \
+    && echo "20841f9d7d63bb7005d780217cb6a4136946329a834f8687e9406fb4b927bffd  /tmp/boogu.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/boogu.tgz --strip-components=1 -C "$root" --wildcards '*/boogu' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/boogu.patch \
+    && ln -s /opt/tianyi/spatialedit/tokenizers* /opt/tianyi/spatialedit/huggingface_hub* "$root/" \
+    && rm /tmp/boogu.env /tmp/boogu.tgz /tmp/boogu.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \

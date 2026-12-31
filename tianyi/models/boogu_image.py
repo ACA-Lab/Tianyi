@@ -13,7 +13,7 @@ from PIL import Image
 from transformers import Qwen3VLForConditionalGeneration, Qwen3VLProcessor
 
 
-def load_pipeline(config, *, pipeline_class, prompt_list):
+def load_pipeline(config, *, pipeline_class, prompt_list, device="cuda:0"):
     torch.set_num_threads(8)
     root = Path(
         snapshot_download(
@@ -35,21 +35,21 @@ def load_pipeline(config, *, pipeline_class, prompt_list):
         ),
     )
     pipe.enable_model_cpu_offload_flag = True
-    pipe.enable_model_cpu_offload(device="cuda:0")
+    pipe.enable_model_cpu_offload(device=device)
 
     def generate(prompt, *, generator, **sampling):
         instruction = [prompt] if prompt_list else prompt
         return pipe(
-            instruction=instruction, generator=generator, device="cuda:0", **sampling
+            instruction=instruction, generator=generator, device=device, **sampling
         )
 
     return generate
 
 
-def edit_image(generate, request, sampling):
+def edit_image(generate, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         condition = source.convert("RGB")
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(generator_device).manual_seed(request["seed"])
     image = generate(
         request["prompt"],
         input_images=[[condition]],

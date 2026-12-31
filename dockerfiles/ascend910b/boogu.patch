@@ -1,0 +1,69 @@
+--- a/boogu/models/attention_processor.py
++++ b/boogu/models/attention_processor.py
+@@ -22,3 +22,3 @@
+
+-from .embeddings import apply_rotary_emb
++from tianyi.platforms.Ascend_910B.boogu import attention, rotate
+
+@@ -407,4 +407,4 @@
+         if rotary_emb is not None:
+-            query = apply_rotary_emb(query, rotary_emb, use_real=False)
+-            key = apply_rotary_emb(key, rotary_emb, use_real=False)
++            query = rotate(query, rotary_emb)
++            key = rotate(key, rotary_emb)
+
+@@ -808,4 +808,4 @@
+         if rotary_emb is not None:
+-            query = apply_rotary_emb(query, rotary_emb, use_real=False)
+-            key = apply_rotary_emb(key, rotary_emb, use_real=False)
++            query = rotate(query, rotary_emb)
++            key = rotate(key, rotary_emb)
+
+@@ -844,3 +844,3 @@
+
+-        hidden_states = F.scaled_dot_product_attention(
++        hidden_states = attention(
+             query, key, value, attn_mask=joint_attention_mask, scale=softmax_scale
+@@ -1062,4 +1062,4 @@
+         if image_rotary_emb is not None:
+-            query = apply_rotary_emb(query, image_rotary_emb, use_real=False)
+-            key = apply_rotary_emb(key, image_rotary_emb, use_real=False)
++            query = rotate(query, image_rotary_emb)
++            key = rotate(key, image_rotary_emb)
+
+@@ -1213,4 +1213,4 @@
+         if image_rotary_emb is not None:
+-            query = apply_rotary_emb(query, image_rotary_emb, use_real=False)
+-            key = apply_rotary_emb(key, image_rotary_emb, use_real=False)
++            query = rotate(query, image_rotary_emb)
++            key = rotate(key, image_rotary_emb)
+
+@@ -1262,3 +1262,3 @@
+
+-        hidden_states = F.scaled_dot_product_attention(
++        hidden_states = attention(
+             query, key, value, attn_mask=attention_mask, scale=softmax_scale
+--- a/boogu/models/transformers/rope.py
++++ b/boogu/models/transformers/rope.py
+@@ -23,3 +23,3 @@
+ import torch.nn as nn
+-from diffusers.models.embeddings import get_1d_rotary_pos_embed
++from tianyi.platforms.Ascend_910B.boogu import get_1d_rotary_pos_embed
+ from einops import repeat
+--- a/boogu/utils/validator_utils.py
++++ b/boogu/utils/validator_utils.py
+@@ -29,3 +29,3 @@
+         # |cuda:\d+ matches 'cuda:' followed by one or more digits (\d+)
+-        if re.match(r"^(cpu|cuda|cuda:\d+)$", value):
++        if re.match(r"^(cpu|(?:cuda|npu)(?::\d+)?)$", value):
+             return value
+@@ -38,3 +38,3 @@
+         # argparse will automatically catch this and print a user-friendly error message.
+-        allowed_msg = "'cpu', 'cuda', 'cuda:x' (where x is an integer like 'cuda:0')"
++        allowed_msg = "'cpu', 'cuda', or 'npu' with an optional device index"
+         if additional_types:
+@@ -89,3 +89,3 @@
+     device = str(device).strip().lower()
+-    if not re.match(r"^(cpu|cuda|cuda:\d+)$", device):
++    if not re.match(r"^(cpu|(?:cuda|npu)(?::\d+)?)$", device):
+         return False
