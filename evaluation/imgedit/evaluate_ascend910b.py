@@ -107,7 +107,6 @@ JUDGE_451 = {
     "peteromallet_qwen_edit_inscene",
     "qwen_edit_instyle",
     "qwen_edit_insubject",
-    "qwen_white_film_to_material",
     "edit_r1_qwen_2509",
     "qwen_edit_light_restoration",
     "qwen_edit_white_to_scene",
@@ -172,6 +171,7 @@ for name in (
     "klein_real_characters",
     "klein_refcontrol_canny",
     "quantstack_klein_9b_kv_gguf",
+    "qwen_white_film_to_material",
     "sd3_medium_img2img",
     "unipic2_kontext",
 ):
