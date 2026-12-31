@@ -1,6 +1,6 @@
 # LTX-Video 0.9.7 Depth IC-LoRA on Ascend 910B
 
-The [workflow](../../../models/ltx097_depth_control/workflow.json) uses [Depth Anything V2](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) on CPU to turn the input image into a static depth clip. It downloads the [IC-LoRA](https://huggingface.co/Lightricks/LTX-Video-ICLoRA-depth-13b-0.9.7), distilled checkpoint and T5 encoder from Hugging Face and produces 17 frames at 896 × 512.
+[Depth Anything V2](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) computes a single depth map on CPU for all 17 frames (896 × 512). The [workflow](../../../models/ltx097_depth_control/workflow.json) downloads [LTX-Video 13B dev](https://huggingface.co/Lightricks/LTX-Video), [IC-LoRA](https://huggingface.co/Lightricks/LTX-Video-ICLoRA-depth-13b-0.9.7) and [T5](https://huggingface.co/comfyanonymous/flux_text_encoders) from Hugging Face.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/ltx097_depth_control/run.sh \

@@ -13,9 +13,9 @@ from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 from tianyi.models.ltx_iclora_control import crop_reference, run_control_workflow
 
 
-def prepare_depth_clips(requests, folder, config):
+def prepare_depth_clips(requests, folder, config, *, ffmpeg="ffmpeg"):
     weights = snapshot_download(**config["depth_estimator"])
-    processor = AutoImageProcessor.from_pretrained(weights)
+    processor = AutoImageProcessor.from_pretrained(weights, use_fast=False)
     model = AutoModelForDepthEstimation.from_pretrained(weights).eval().to("cpu")
     torch.set_num_threads(4)
     controls = []
@@ -45,7 +45,7 @@ def prepare_depth_clips(requests, folder, config):
         Image.fromarray(gray).convert("RGB").save(frame)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-y",
