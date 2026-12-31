@@ -1,4 +1,5 @@
-from tianyi.platforms.Ascend_910B.qwen_edit import main
+from tianyi.models.qwen_edit_lora import edit_contained
+from tianyi.platforms.Ascend_910B.qwen_edit import run_sequential
 
 if __name__ == "__main__":
-    main("qwen_edit_photo_to_anime", staged=True)
+    run_sequential("qwen_edit_photo_to_anime", edit_contained)
