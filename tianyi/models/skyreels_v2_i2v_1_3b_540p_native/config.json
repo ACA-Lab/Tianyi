@@ -11,7 +11,11 @@
       "google/umt5-xxl/tokenizer_config.json",
       "model.safetensors",
       "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
-      "models_t5_umt5-xxl-enc-bf16.pth"
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "xlm-roberta-large/sentencepiece.bpe.model",
+      "xlm-roberta-large/special_tokens_map.json",
+      "xlm-roberta-large/tokenizer.json",
+      "xlm-roberta-large/tokenizer_config.json"
     ]
   },
   "task": "i2v",
