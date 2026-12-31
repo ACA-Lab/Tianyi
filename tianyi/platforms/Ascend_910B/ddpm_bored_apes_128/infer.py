@@ -1,4 +1,6 @@
+from diffusers.models.attention_processor import AttnProcessor
+
 from tianyi.platforms.Ascend_910B.ddpm import main
 
 if __name__ == "__main__":
-    main("ddpm_bored_apes_128", batch_size=10, philox=True)
+    main("ddpm_bored_apes_128", processor=AttnProcessor())

@@ -1,6 +1,6 @@
 # Bored Apes DDPM 128 on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/CCMat/ddpm-bored-apes-128) and [A100 settings](../../../models/ddpm_bored_apes_128/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/CCMat/ddpm-bored-apes-128) in 1,000 steps per image.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/ddpm_bored_apes_128/run.sh --seed 42 --output-dir /outputs/ddpm_bored_apes_128
