@@ -4023,6 +4023,9 @@ COPY video-sources.env ltx097-control-core.patch ascend910b/install-ltx.sh /tmp/
 RUN bash /tmp/install-ltx.sh && rm /tmp/video-sources.env /tmp/ltx097-control-core.patch /tmp/install-ltx.sh
 COPY ascend910b/ltx-iclora.py /opt/tianyi/ltx-workflow-nodes/LTXVideo/__init__.py
 
+RUN mkdir /opt/wan-i2v \
+    && ln -s /opt/peft017/peft* /opt/wan/imageio* /opt/wan/cv2 /opt/wan/timm /opt/wan-i2v/
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
