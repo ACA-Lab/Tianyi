@@ -108,7 +108,7 @@ def main():
         spawn(score_shard, args=scoring, nprocs=len(groups))
     records = [
         json.loads(line)
-        for gpu in range(len(groups))
+        for shard in range(len(groups))
         for line in (args.output_dir / f"shard-{shard}.jsonl").read_text().splitlines()
     ]
     metrics = summarize(records)
