@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK = "evaluation.coco_person_control._benchmark"
-CANNY = "diffusers_canny_sdxl"
-MODELS = [CANNY, "diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"]
+CANNY = ("diffusers_canny_sdxl", "xinsir_canny_sdxl")
+MODELS = [*CANNY, "diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"]
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     env["TIANYI_ASCEND_PYTHONPATH"] = "/opt/sd1:/opt/sd15"
     runner = ["bash", ROOT / "scripts/run_ascend910b.sh", "-m", BENCHMARK]
-    if args.model == CANNY:
+    if args.model in CANNY:
         subprocess.run(
             [*runner, "prepare", args.model, "--ascend"], env=env, check=True
         )
@@ -63,6 +63,16 @@ def main():
     subprocess.run(
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
+    if args.model == "xinsir_canny_sdxl":
+        runner = [
+            ROOT / "scripts/run_ascend910b.sh",
+            "--bash",
+            "-c",
+            "OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 "
+            'exec python -m "$@"',
+            "bash",
+            BENCHMARK,
+        ]
     subprocess.run([*runner, "score", args.model, "--ascend"], env=env, check=True)
 
 
