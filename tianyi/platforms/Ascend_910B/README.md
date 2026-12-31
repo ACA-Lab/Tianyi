@@ -1254,6 +1254,7 @@
 - [LingBot 1.3B ComfyUI](lingbot_13b_comfy/)
 - [LingBot World V2 14B Q6_K ComfyUI](lingbot_world_v2_comfy/)
 - [LingBot World Base Cam NF4](lingbot_world_base_cam_nf4/)
+- [Wan2.2 I2V Arcshot LoRA](wan22_i2v_arcshot/)
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
 - [Wan2.1 I2V FusionX Q6_K](wan21_i2v_fusionx_q6_k/)
