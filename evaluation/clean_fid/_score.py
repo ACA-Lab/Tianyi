@@ -75,7 +75,7 @@ def main():
     prepare_inception()
     dataset = protocol["reference"]
     batch = protocol["batch_size"]
-    device = protocol.get("device", "cpu")
+    device = "cpu" if args.cpu else protocol.get("device", "cpu")
     if dataset == "ffhq_trainval70k":
         score, kid, count = score_ffhq(generated, batch, device), None, 70000
     else:
