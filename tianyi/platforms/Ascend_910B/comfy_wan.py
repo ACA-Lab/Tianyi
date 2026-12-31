@@ -148,6 +148,10 @@ def lookup(kind):
     import nodes
     from comfy_extras import nodes_hunyuan, nodes_model_advanced, nodes_video, nodes_wan
 
+    if kind == "UnetLoaderGGUF":
+        from gguf_nodes.nodes import UnetLoaderGGUF
+
+        return UnetLoaderGGUF
     if kind == "ModelSamplingSD3":
         return nodes_model_advanced.ModelSamplingSD3
     if kind == "EmptyHunyuanLatentVideo":
@@ -159,11 +163,18 @@ def lookup(kind):
     )
 
 
-def render_video(graph, models, output, target):
+def render_video(graph, models, output, target, *, cache_keys=()):
     from comfy_extras import nodes_video
 
     settings = graph[output]["inputs"]
-    video = render_frames(graph, lookup, models, save_node=output, output_field="video")
+    video = render_frames(
+        graph,
+        lookup,
+        models,
+        save_node=output,
+        output_field="video",
+        cache_keys=cache_keys,
+    )
     video.save_to(
         str(target),
         format=nodes_video.Types.VideoContainer(settings["format"]),
