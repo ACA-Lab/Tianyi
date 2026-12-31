@@ -1,6 +1,6 @@
 # Volodymyr Butterfly DDPM on Ascend 910B
 
-Generate one image with the [Hugging Face checkpoint](https://huggingface.co/Volodymyr/diffusion-on-pokemon-subset) and [A100 settings](../../../models/volodymyr_butterfly_ddpm/config.json).
+Sample with the [Hugging Face checkpoint](https://huggingface.co/Volodymyr/diffusion-on-pokemon-subset) in 1,000 steps, up to 4 images per batch.
 
 ```bash
 bash tianyi/platforms/Ascend_910B/volodymyr_butterfly_ddpm/run.sh --seed 42 --output-dir /outputs/volodymyr_butterfly_ddpm
