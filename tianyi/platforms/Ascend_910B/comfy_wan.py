@@ -103,8 +103,18 @@ def load_transformer(inputs, *, quantized=False):
 
 
 @contextmanager
-def wan_workspace(config, sampler=None, *, npu_solver=False, resolve=download_weight):
-    use_fp32()
+def wan_workspace(
+    config,
+    sampler=None,
+    *,
+    npu_solver=False,
+    resolve=download_weight,
+    disable_hf32=True,
+):
+    if disable_hf32:
+        use_fp32()
+    else:
+        torch.npu.set_device(0)
     with patch.object(sys, "argv", [sys.argv[0], *config["server_args"]]):
         import comfy.options
 
