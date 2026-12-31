@@ -13,7 +13,7 @@ opts=(--network none --cpus 4 --shm-size 2g --entrypoint /usr/bin/env --workdir 
  -v "$PWD:/workspace:ro" -v "$HF_HOME:/hf:ro" -v "$TRITON_ROOT:/vendor:ro"
  -v "$PHOTO_OPS:/opt/tianyi/photomaker:ro" -v "$MATH_TABLE:/assets/photomaker.npz:ro"
  -e HF_HOME=/hf -e TORCH_HOME=/hf/torch -e HOME=/tmp -e HF_HUB_OFFLINE=1 -e OMP_NUM_THREADS=4 -e PYTHONDONTWRITEBYTECODE=1
- -e BACKEND=c500)
+ -e BACKEND=c500 -e MCDNN_USE_DETERMINISTIC_ALGO=1)
 inferpath=/workspace:/vendor:/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/diffusers-0.36:/opt/tianyi/transformers-4.51:/opt/tianyi/imgedit-judge
 cpu=(docker run --pull never --rm --log-driver none --read-only --tmpfs /tmp:rw,exec,size=4g --memory 24g)
 py=("$image" -u PYTORCH_ENABLE_SAME_RAND_A100 /usr/bin/python3 -Bu)

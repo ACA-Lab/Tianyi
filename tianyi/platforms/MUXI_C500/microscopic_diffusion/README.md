@@ -3,7 +3,8 @@
 [Microscopic Diffusion](https://huggingface.co/Fictiverse/Stable_Diffusion_Microscopic_model)
 generates images in the style of microscope photographs. The runner adds
 the author's trigger word `Microscopic` to each prompt. Supply the subject
-without the trigger word.
+without the trigger word. The launcher enables deterministic MCDNN
+convolutions in the C500 container before loading the model.
 
 ## Inference
 
@@ -41,7 +42,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model microscopic_diffusion
 
 ### Replaying the M000658 C500 repair
 
-For the 100-request batch from `repair-20261231-microscopic`, follow the
+For the 100-request batch from `repair-20261231-det658`, follow the
 [offline replay instructions](replay/README.md). This entry pins the FP16
 runtime, checks the A100 call trace and runs the original GenEval CPU
 detector. The controller patch is applied in a separate workspace.

@@ -1,11 +1,13 @@
 # M000658 C500 replay
 
-The archived run `repair-20261231-microscopic` uses a single MetaX C500,
+The archived run `repair-20261231-det658` uses a single MetaX C500,
 MACA 3.5.3, cu-bridge 3.5.3.18, Torch 2.8.0+metax3.5.3.9, Diffusers 0.36.0
 and Transformers 4.51.3. Its 100 inputs come from GenEval. A CPU generator
 uses seeds 42–141. The model adds the `Microscopic ` prefix once and uses
 512 × 512 FP16 images, 50 PNDM steps and guidance scale 7.5. The detector
-reads the original prompts.
+reads the original prompts. Both launchers pass
+`MCDNN_USE_DETERMINISTIC_ALGO=1` to the container before Python starts.
+The preflight checks the flag and the 100 calls against the A100 trace.
 
 ## Prepare a separate workspace
 
@@ -63,7 +65,7 @@ python3 -B summary.py "$PWD/full" >full/geneval_metrics.json
 ```
 
 The score is the mean of the single-object accuracy over 80 cases and the
-two-object accuracy over 20 cases. The original repair yielded 7 and 1 hits
+two-object accuracy over 20 cases. The deterministic C500 run yielded 7 and 1 hits
 respectively, giving 0.06875. The paired A100 reference uses the same
 prefix. Compare new results using the unrounded score. Keep the per-image
 hashes, call trace, CLIP digests and detector decisions for every run.

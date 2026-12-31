@@ -20,5 +20,5 @@ git apply "$here/Tianyi-v2.patch"
 sha256sum -c --quiet "$here/sources.sha256"
 cp -- "$here"/{preflight.sh,container.sh,contract.json,requests.jsonl,geneval.jsonl,control-trace.jsonl,weights.sha256,generate.sh,run_full.sh,run_single.sh,score.sh,summary.py,standalone.sh,fetch.sh,aoss.tsv} .
 cp -- "$here/observe.py.orig" observe.py
-echo "9c3ecf932cdd04de90dfba77068751bbc7b84908d45cae6d66274e1ac1b2d44d  observe.py" | sha256sum -c --quiet -
+echo "970ef06b2919bb628af51efc6edd3f04a67f99de19a21658f4d364d0c65c38e0  observe.py" | sha256sum -c --quiet -
 echo "C500 workspace ready at $work"
