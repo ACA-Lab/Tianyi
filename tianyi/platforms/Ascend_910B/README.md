@@ -1097,6 +1097,7 @@
 - [Motif-Video 2B](motif_video_2b/)
 - [daVinci-MagiHuman FP8](davinci_magihuman_fp8/)
 - [AnimeGen T2V](animegen_t2v/)
+- [Bernini-Diffusers](bernini_diffusers/)
 - [Bernini-R 1.3B](bernini_r_1_3b_diffusers/)
 - [Bernini-R MLX INT4](bernini_r_mlx_int4/)
 - [FastMochi NF4](fastmochi_nf4/)

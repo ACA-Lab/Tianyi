@@ -2817,6 +2817,12 @@ RUN root=/opt/adapters/bernini-mlx \
     && python -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.57.3 diffusers==0.35.2 \
     && ln -s /opt/libreflux/accelerate* "$root/"
 
+RUN --mount=type=bind,source=ascend910b/bernini-t2i.patch,target=/tmp/bernini-t2i.patch \
+    root=/opt/adapters/bernini-t2i && mkdir -p "$root" \
+    && cp -a /opt/adapters/bernini/bernini "$root/" \
+    && ln -sr /opt/adapters/bernini-mlx/transformers* "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bernini-t2i.patch
+
 ARG VOID_REVISION=e3914f8f551dd4b880661991fd6b28cd1699a97a
 RUN --mount=type=bind,source=void-pass1.patch,target=/tmp/void-pass1.patch \
     root=/opt/adapters/void && mkdir -p "$root" \

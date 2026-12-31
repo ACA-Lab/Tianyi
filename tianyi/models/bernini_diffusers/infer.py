@@ -17,13 +17,13 @@ from PIL import Image
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     parser = ArgumentParser()
     add_common_args(parser)
     args = parser.parse_args([])
     args.config = snapshot_download(**config["checkpoint"])
     args.task_type = "t2i"
-    pipe = build_pipeline(args, torch.device("cuda:0"))
+    pipe = build_pipeline(args, torch.device(device))
     defaults = generation_kwargs(args)
     system_prompt = resolve_system_prompt({"task_type": args.task_type}, args)
     return pipe, defaults, system_prompt

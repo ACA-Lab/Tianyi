@@ -1,0 +1,34 @@
+--- a/bernini/data_utils.py
++++ b/bernini/data_utils.py
+@@ -304,5 +304,5 @@
+     pixel_values = pixel_values.type(mllm_model.dtype).to(mllm_model.device)
+     image_grid_thw = image_grid_thw.to(mllm_model.device)
+-    with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
++    with torch.no_grad(), torch.amp.autocast(pixel_values.device.type, dtype=torch.bfloat16):
+         image_embeds = mllm_model.visual(pixel_values, grid_thw=image_grid_thw)
+     split_sizes = (image_grid_thw.prod(-1) //
+@@ -317,5 +317,5 @@
+         raise ValueError(f"Expected image/video tensor with 3 or 4 dims, got shape={tuple(x.shape)}")
+     x = x.unsqueeze(0).type(vae_model.dtype).to(vae_model.device)
+-    with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.float32):
++    with torch.no_grad(), torch.amp.autocast(x.device.type, enabled=False):
+         latent_dist = vae_model.encode(x).latent_dist
+     latent_dist = latent_dist.parameters.detach().cpu()
+--- a/bernini/models/scheduler.py
++++ b/bernini/models/scheduler.py
+@@ -76,5 +76,5 @@
+     def step(self, model_output, timestep, sample, to_final: bool = False, **kwargs):
+         if isinstance(timestep, torch.Tensor):
+-            timestep = timestep.cuda(non_blocking=True)
++            timestep = timestep.to(self.timesteps.device, non_blocking=True)
+         timestep_id = torch.argmin((self.timesteps - timestep).abs())
+         sigma = self.sigmas[timestep_id]
+--- a/bernini/models/diffloss_fm.py
++++ b/bernini/models/diffloss_fm.py
+@@ -158,5 +158,5 @@
+         # Prepare timesteps
+         try:
+-            self.scheduler.set_timesteps(num_inference_steps, training=False)
++            self.scheduler.set_timesteps(num_inference_steps, training=False, device=device)
+         except Exception:
+             self.scheduler.set_timesteps(num_inference_steps, device=device)
