@@ -75,13 +75,14 @@ def load_single(
     pipeline_class=QwenImageEditPlusPipeline,
     cpu_threads=4,
     load_adapter=_load_adapter,
+    offload_device=None,
 ):
     pipe = _load_base(pipeline_class, base, cpu_threads)
     name = config.get("adapter_name")
     load_adapter(pipe, config["lora"], name)
     if "adapter_weight" in config:
         pipe.set_adapters([name], adapter_weights=[config["adapter_weight"]])
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=offload_device)
     return pipe
 
 

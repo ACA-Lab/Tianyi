@@ -117,6 +117,7 @@ JUDGE_451 = {
     "qwen_edit_extract_outfit",
     "qwen_edit_object_remover_v2",
     "qwen_edit_2509_photous",
+    "qwen_edit_thisperson",
     "qwen_edit_inscene_2509",
 }
 

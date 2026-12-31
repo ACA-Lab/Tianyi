@@ -29,6 +29,7 @@ from tianyi.models.qwen_edit_lora import (
     _load_adapter,
     _load_base,
     edit_contained,
+    load_single,
 )
 from tianyi.platforms.Ascend_910B.cpu_noise import cpu_noise, start_generator
 from tianyi.platforms.Ascend_910B.device import use_fp32
@@ -170,6 +171,15 @@ def run_staged(name, loader, edit, *, image_count=None, eager_rms=True, requests
                     if isinstance(layer, RMSNorm):
                         layer.forward = MethodType(rms_norm, layer)
         pipe.edit_batch(requests, edit, config["sampling"])
+
+
+def run_sequential(name, edit, *, eager_rms=False):
+    use_fp32()
+    path = Path(__file__).resolve().parents[2] / "models" / name / "config.json"
+    load = partial(load_single, offload_device="npu:0")
+    norm = patch.object(RMSNorm, "forward", rms_norm) if eager_rms else nullcontext()
+    with real_rope(), edit_noise(), norm:
+        run_cli(load, edit, path, __doc__)
 
 
 def run_checkpoint(name, edit, *, original=False):

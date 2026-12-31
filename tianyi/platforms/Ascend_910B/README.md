@@ -890,6 +890,7 @@
 - [Edit-R1 Qwen Image Edit 2509](edit_r1_qwen_2509/)
 - [FlyMyAI Qwen Edit 2509 InScene](qwen_edit_inscene_2509/)
 - [Qwen Edit 2509 Photous](qwen_edit_2509_photous/)
+- [Qwen Edit 2509 ThisPerson](qwen_edit_thisperson/)
 - [Qwen Edit 2509 Next Scene](qwen_edit_next_scene/)
 - [Qwen Image Edit 2509 Apply Texture](qwen_edit_apply_texture/)
 - [Qwen Edit 2509 Flat Log Color](qwen_edit_flat_log_color/)
