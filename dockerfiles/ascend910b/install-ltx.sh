@@ -40,3 +40,11 @@ fetch_nodes Kosinkadink/ComfyUI-VideoHelperSuite "$VIDEO_HELPER_SUITE_REVISION" 
 python -m pip install --no-cache-dir --no-deps --target "$nodes/deps" \
     SQLAlchemy==2.0.44 greenlet==3.2.4 alembic==1.17.2 Mako==1.3.10
 ln -s /opt/tianyi/bindweave/blake3* "$nodes/deps/"
+
+# Depth conditioning uses the newer in-context sampler.
+workflow=/opt/tianyi/ltx-workflow-nodes
+fetch_nodes Lightricks/ComfyUI-LTXVideo "$LTXVIDEO_REVISION" "$workflow/LTXVideo" \
+    aec9f7629a9ab6c14294db88986942b443d54d35f5df3c5282dbf895b961cc43
+ln -s "$nodes/KJNodes" "$nodes/VideoHelperSuite" "$workflow/"
+mkdir "$workflow/bin"
+ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$workflow/bin/ffmpeg"
