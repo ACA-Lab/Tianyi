@@ -56,6 +56,7 @@ def main(*, ascend=False):
         "wikiart_style",
     ):
         npu_features = args.model in {
+            "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpo_aesthetic_celebahq",
             "google_ddpm_cifar10",
