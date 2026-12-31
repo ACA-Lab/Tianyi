@@ -1,5 +1,6 @@
 """Animate a reference image with StableAnimator on Ascend."""
 
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -26,7 +27,7 @@ def noise(shape, *, generator, device, dtype):
     )
 
 
-def face_weights(folder):
+def face_cache(folder):
     checkpoints = folder / "checkpoints"
     checkpoints.mkdir()
     for name in ("detection_Resnet50_Final.pth", "parsing_parsenet.pth"):
@@ -42,6 +43,7 @@ def face_weights(folder):
         revision="d3ad6bbf8333a8f4286c9cdd71b12dc7cd66fd8a",
     )
     (checkpoints / "parsing_bisenet.pth").symlink_to(bisenet)
+    return folder
 
 
 @torch.inference_mode()
@@ -49,11 +51,10 @@ def main():
     use_fp32()
     with (
         TemporaryDirectory() as folder,
-        patch.object(face_model, "get_dir", return_value=folder),
+        patch.object(face_model, "get_dir", partial(face_cache, Path(folder))),
         patch.object(inference_pipeline_animation, "randn_tensor", noise),
         patch.object(infer, "XFormersAttnProcessor", AttnProcessor2_0),
     ):
-        face_weights(Path(folder))
         infer.main(device="npu:0")
 
 

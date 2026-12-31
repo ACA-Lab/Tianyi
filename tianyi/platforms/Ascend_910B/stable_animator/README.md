@@ -1,6 +1,6 @@
 # StableAnimator on Ascend 910B
 
-Use `--author-poses` for the first 16 pose maps from [StableAnimator](https://huggingface.co/FrancisRing/StableAnimator), or `--poses DIR` for your own numbered `frame_*.png` files. The face models come from the same snapshot, [SkyReels-A1](https://huggingface.co/Skywork/SkyReels-A1/tree/main/eval/face_encoder) and [facexlib](https://huggingface.co/leonelhs/facexlib).
+Use `--author-poses` for the first 16 poses from [StableAnimator](https://huggingface.co/FrancisRing/StableAnimator), or `--poses DIR` for numbered `frame_*.png` files. The face encoder also uses weights from [SkyReels-A1](https://huggingface.co/Skywork/SkyReels-A1/tree/6cee256d5ea38dbbe87ff026566c95b6401d3124/eval/face_encoder) and [facexlib](https://huggingface.co/leonelhs/facexlib).
 
 ```sh
 tianyi/platforms/Ascend_910B/stable_animator/run.sh \
