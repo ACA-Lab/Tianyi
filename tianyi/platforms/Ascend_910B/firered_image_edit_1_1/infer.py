@@ -1,20 +1,23 @@
-from huggingface_hub import snapshot_download
+"""Edit one reference image with FireRed Image Edit 1.1 on Ascend 910B."""
 
+from functools import partial
+from pathlib import Path
+from unittest.mock import patch
+
+from diffusers.models.normalization import RMSNorm
+
+from tianyi.models.firered_image_edit_1_1.infer import load_pipeline
+from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_image_edit_2511.infer import edit
-from tianyi.models.qwen_quanto import load_pipeline as load_quanto_pipeline
-from tianyi.platforms.Ascend_910B.quanto import materialize
-from tianyi.platforms.Ascend_910B.qwen_edit import StagedEditPipeline, run_staged
-
-
-def load_pipeline(config):
-    base = snapshot_download(**config["base"])
-    pipe = load_quanto_pipeline(base, StagedEditPipeline)
-    materialize(pipe.text_encoder)
-    materialize(pipe.transformer)
-    pipe.vae.enable_tiling()
-    pipe.vae.enable_slicing()
-    return pipe
-
+from tianyi.platforms.Ascend_910B.device import use_fp32
+from tianyi.platforms.Ascend_910B.normalization import rms_norm
+from tianyi.platforms.Ascend_910B.qwen_edit import edit_noise, real_rope
 
 if __name__ == "__main__":
-    run_staged("firered_image_edit_1_1", load_pipeline, edit)
+    use_fp32()
+    config = (
+        Path(__file__).resolve().parents[3]
+        / "models/firered_image_edit_1_1/config.json"
+    )
+    with real_rope(), edit_noise(), patch.object(RMSNorm, "forward", rms_norm):
+        run_cli(partial(load_pipeline, device="npu:0"), edit, config, __doc__)

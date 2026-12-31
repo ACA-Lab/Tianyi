@@ -10,12 +10,12 @@ from tianyi.models.qwen_image_edit_2511.infer import edit
 from tianyi.models.qwen_quanto import load_pipeline as load_quanto_pipeline
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = snapshot_download(**config["base"])
     pipe = load_quanto_pipeline(base, QwenImageEditPlusPipeline)
     pipe.vae.enable_tiling()
     pipe.vae.enable_slicing()
-    return pipe.to("cuda")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
