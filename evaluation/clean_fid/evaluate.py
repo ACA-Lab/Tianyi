@@ -55,7 +55,8 @@ def main(*, ascend=False):
         "cifar10_kid",
         "wikiart_style",
     ):
-        score.extend(["--device", "cpu"])
+        device = "npu" if args.model == "pixel_art_jrpg_background" else "cpu"
+        score.extend(["--device", device])
         if args.model == "ncsnpp_bedroom":
             score.extend(["--threads", "8"])
         elif args.model == "ctm_lsun_bedroom":

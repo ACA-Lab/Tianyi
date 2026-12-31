@@ -66,7 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
-    parser.add_argument("--device", choices=("cpu", "cuda"))
+    parser.add_argument("--device", choices=("cpu", "cuda", "npu"))
     parser.add_argument("--threads", type=int)
     args = parser.parse_args()
     if args.threads is not None:
@@ -79,6 +79,11 @@ def main():
     dataset = protocol["reference"]
     batch = protocol["batch_size"]
     device = args.device or protocol.get("device", "cpu")
+    if device == "npu":
+        from tianyi.platforms.Ascend_910B.device import use_fp32
+
+        use_fp32()
+        device = "npu:0"
     if dataset == "ffhq_trainval70k":
         score, kid, count = score_ffhq(generated, batch, device), None, 70000
     else:
