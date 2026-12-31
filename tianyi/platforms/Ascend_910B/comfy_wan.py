@@ -75,8 +75,22 @@ def load_text_encoder(node):
     return gguf_clip_loader().load_clip(**node["inputs"])
 
 
-def load_transformer(inputs):
+def scalar_shifts():
+    from gguf_nodes import dequant
+
+    def shift(blocks, shifts):
+        # Q3_K, Q4_K and Q6_K unpack each byte along the penultimate axis.
+        bits = 8 // shifts.numel()
+        return torch.cat([blocks >> k for k in range(0, 8, bits)], dim=-2)
+
+    return patch.object(dequant, "right_shift", shift)
+
+
+def load_transformer(inputs, *, quantized=False):
     from gguf_nodes import nodes
+
+    if quantized:
+        return nodes.UnetLoaderGGUF().load_unet(**inputs)
 
     load = nodes.gguf_sd_loader
 
@@ -190,20 +204,24 @@ def generate(
     sampler,
     output,
     npu_solver=False,
+    quantized=False,
 ):
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
     graph = json.loads((root / "workflow.json").read_text())
-    with wan_workspace(
-        config, graph[sampler]["inputs"]["sampler_name"], npu_solver=npu_solver
-    ) as (work, nodes):
+    with (
+        wan_workspace(
+            config, graph[sampler]["inputs"]["sampler_name"], npu_solver=npu_solver
+        ) as (work, nodes),
+        scalar_shifts() if quantized else nullcontext(),
+    ):
         from comfy_extras.nodes_model_advanced import ModelSamplingSD3
 
         clip = load_text_encoder(graph["2"])
         if graph["1"]["class_type"] == "UNETLoader":
             model = nodes.UNETLoader().load_unet(**graph["1"]["inputs"])
         else:
-            model = load_transformer(graph["1"]["inputs"])
+            model = load_transformer(graph["1"]["inputs"], quantized=quantized)
         if graph["3"]["class_type"] == "WanPrefixedVAELoader":
             from tianyi.models.calcuis_wan21_t2v_q4_k_m.custom_nodes.wan_vae import (
                 WanPrefixedVAELoader,
@@ -235,6 +253,15 @@ def generate(
             save_animation(frames, settings, work / "output", save, target)
 
 
+def rgb_image(row, graph, models, *, node="4"):
+    import folder_paths
+    from PIL import Image
+
+    path = Path(folder_paths.get_input_directory()) / graph[node]["inputs"]["image"]
+    with Image.open(row["image"]) as image:
+        image.convert("RGB").save(path)
+
+
 def start_image(row, graph, models, *, node="4"):
     import folder_paths
 
@@ -247,7 +274,7 @@ def save_video(webp, target, fps):
     encode_webp([webp], target, fps=fps)
 
 
-def image_to_video(name, *, condition=start_image):
+def image_to_video(name, *, condition=start_image, quantized=False):
     generate(
         name,
         read_requests("Animate a reference image with Wan2.1.", image_conditioned=True),
@@ -258,6 +285,7 @@ def image_to_video(name, *, condition=start_image):
         shift="8",
         sampler="9",
         output="11",
+        quantized=quantized,
     )
 
 
