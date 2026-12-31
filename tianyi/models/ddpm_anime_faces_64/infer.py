@@ -21,21 +21,6 @@ class DDPMSampler:
         self.alpha_products = alphas.cumprod(0).to(device)
         self.timesteps = torch.arange(self.steps - 1, -1, -1, device=device)
 
-    def reverse(self, step, timestep, predicted_noise, image, noise):
-        alpha = self.alphas[step]
-        alpha_product = self.alpha_products[step]
-        mean = (
-            image - (1.0 - alpha) / (1 - alpha_product) ** 0.5 * predicted_noise
-        ) / alpha**0.5
-        if step > 0:
-            inverse_variance = alpha / self.betas[step] + 1.0 / (
-                1.0 - self.alpha_products[step - 1]
-            )
-            noise_scale = (1.0 / inverse_variance) ** 0.5
-        else:
-            noise_scale = torch.zeros_like(timestep)
-        return mean + noise_scale * noise
-
     @torch.inference_mode()
     def sample(self, model):
         size = model.config.sample_size
@@ -44,14 +29,24 @@ class DDPMSampler:
         )
         for step, timestep in zip(range(self.steps - 1, -1, -1), self.timesteps):
             predicted_noise = model(image, timestep).sample
-            image = self.reverse(
-                step, timestep, predicted_noise, image, torch.randn_like(image)
-            )
+            alpha = self.alphas[step]
+            alpha_product = self.alpha_products[step]
+            mean = (
+                image - (1.0 - alpha) / (1 - alpha_product) ** 0.5 * predicted_noise
+            ) / alpha**0.5
+            if step > 0:
+                inverse_variance = alpha / self.betas[step] + 1.0 / (
+                    1.0 - self.alpha_products[step - 1]
+                )
+                noise_scale = (1.0 / inverse_variance) ** 0.5
+            else:
+                noise_scale = torch.zeros_like(timestep)
+            image = mean + noise_scale * torch.randn_like(image)
         pixels = (image / 2.0 + 0.5).clamp(0, 1).cpu().permute(0, 2, 3, 1).numpy()[0]
         return Image.fromarray((pixels * 255).round().astype("uint8"))
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
@@ -66,7 +61,7 @@ def main():
             torch_dtype=torch.float32,
             use_safetensors=True,
         )
-        .to("cuda")
+        .to(device)
         .eval()
     )
     sampler = DDPMSampler(**config["sampling"], device=model.device)
