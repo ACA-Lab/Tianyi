@@ -1,6 +1,7 @@
 """Run the LTX-Video image-to-video graph with ComfyUI's GGUF loader."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -29,6 +30,16 @@ def bf16_weights(tensor, dtype=None, dequant_dtype=None):
         # The packed GGUF words already contain the BF16 bit patterns.
         return torch.Tensor(tensor.data).view(dtype).reshape(tensor.tensor_shape)
     return dequantize_tensor(tensor, dtype, dequant_dtype)
+
+
+def cpu_weights(tensor, dtype=None, dequant_dtype=None):
+    from gguf_nodes.dequant import dequantize_tensor, is_quantized
+
+    if not is_quantized(tensor):
+        return dequantize_tensor(tensor, dtype, dequant_dtype)
+    # Decode one packed matrix at a time so the full model stays quantized.
+    weights = dequantize_tensor(tensor.to("cpu"), dtype, dequant_dtype)
+    return weights.to(tensor.device)
 
 
 def lcm_noise(x, seed=None):
@@ -67,7 +78,7 @@ def save_webp(images, options, directory, output):
 
 
 @torch.inference_mode()
-def run(name, *, image_node):
+def run(name, *, image_node, dequantize=bf16_weights):
     requests = image_requests(__doc__)
     source = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((source / "config.json").read_text())
@@ -94,10 +105,17 @@ def run(name, *, image_node):
         folder_paths.set_output_directory(str(work / "output"))
         handlers = {"UnetLoaderGGUF": UnetLoaderGGUF().load_unet, "VAEDecode": decode}
         models = {}
-        with (
-            patch.object(ops, "dequantize_tensor", bf16_weights),
-            patch.object(sampling, "default_noise_sampler", lcm_noise),
-        ):
+        use_lcm = any(
+            node["class_type"] == "KSamplerSelect"
+            and node["inputs"]["sampler_name"] == "lcm"
+            for node in graph.values()
+        )
+        noise = (
+            patch.object(sampling, "default_noise_sampler", lcm_noise)
+            if use_lcm
+            else nullcontext()
+        )
+        with patch.object(ops, "dequantize_tensor", dequantize), noise:
             for index, row in enumerate(requests):
                 image = work / "input" / f"input-{index:03d}.png"
                 with Image.open(row["image"]) as source_image:
