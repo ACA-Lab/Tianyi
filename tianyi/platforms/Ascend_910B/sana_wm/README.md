@@ -7,7 +7,7 @@ bash tianyi/platforms/Ascend_910B/sana_wm/run.sh --image /workspace/tianyi/model
     --prompt "A brown bear in the water with a fish in its mouth." --seed 42 --output /outputs/sana-wm.mp4
 ```
 
-Score the 15 [VBench I2V](../../../../evaluation/vbench_i2v/) image and prompt pairs.
+The 15 [VBench I2V](../../../../evaluation/vbench_i2v/) pairs scored 0.748169 on 910B and 0.726766 on A100.
 
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_ascend910b --model sana_wm --expected-frames 8

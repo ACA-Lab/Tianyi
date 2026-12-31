@@ -1,5 +1,7 @@
 """Keep the original rotary arithmetic and FP8 values on Ascend 910B."""
 
+from contextlib import contextmanager
+
 import torch
 from torch.nn import functional
 
@@ -24,6 +26,43 @@ def pad(input, pad, mode="constant", value=None):
         right = torch.arange(length - 2, length - 2 - after, -1, device=output.device)
         output = output.index_select(dim, torch.cat((left, middle, right)))
     return output
+
+
+@contextmanager
+def keep_fp8_on_host(hooks):
+    # The refiner calls .to(device) on entire blocks, including their FP8 leaves.
+    saved = {module: module._parameters for module, _ in hooks}
+    try:
+        for module in saved:
+            module._parameters = {}
+        yield
+    finally:
+        for module, parameters in saved.items():
+            module._parameters = parameters
+
+
+def stage_layer(module, hook, device):
+    """Cast the FP8 weights on CPU and keep only the active layer on the NPU."""
+    weights = module._parameters
+
+    def load(layer, *args, **kwargs):
+        layer._parameters = {
+            name: torch.nn.Parameter(
+                weight.detach().to(hook.compute_dtype).to(device),
+                requires_grad=weight.requires_grad,
+            )
+            if weight is not None
+            else None
+            for name, weight in weights.items()
+        }
+        return args, kwargs
+
+    def release(layer, output):
+        layer._parameters = weights
+        return output
+
+    hook.fn_ref.pre_forward = load
+    hook.fn_ref.post_forward = release
 
 
 def install():
@@ -87,20 +126,17 @@ def install():
                         yield module, hook
 
     def move(self, device):
-        target = torch.device(device).type
-        if target == "npu":
-            # Expand the rounded FP8 weights on the host before moving them to Ascend.
-            for module, hook in video_casting_hooks(self.transformer):
-                if hook.storage_dtype == torch.float8_e4m3fn:
-                    hook.pre_forward(module)
-                    hook.storage_dtype = torch.bfloat16
-        result = move_video_modules(self, device)
-        if target == "cpu":
-            for module, hook in video_casting_hooks(self.transformer):
-                if hook.storage_dtype == torch.bfloat16:
-                    hook.storage_dtype = torch.float8_e4m3fn
-                    hook.post_forward(module, None)
-        return result
+        hooks = list(video_casting_hooks(self.transformer))
+        if torch.device(device).type == "npu":
+            with keep_fp8_on_host(hooks):
+                move_video_modules(self, device)
+            for module, hook in hooks:
+                stage_layer(module, hook, device)
+        else:
+            for _, hook in hooks:
+                hook.fn_ref.pre_forward = hook.pre_forward
+                hook.fn_ref.post_forward = hook.post_forward
+            move_video_modules(self, device)
 
     functional.pad = pad
     sana_camctrl_blocks._apply_complex_rope = apply_camera_rope
