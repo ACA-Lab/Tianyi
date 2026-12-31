@@ -31,7 +31,7 @@ def extract_reference(destination):
                     shutil.copyfileobj(source, output)
 
 
-def main(device="cuda", *, sharded=True):
+def main(device="cuda", *, sharded=True, reference_features=None):
     import numpy as np
     import torch
     from cleanfid import fid
@@ -51,9 +51,14 @@ def main(device="cuda", *, sharded=True):
     options = dict(
         model=model, num_workers=0, batch_size=32, device=device, mode="clean"
     )
-    with tempfile.TemporaryDirectory() as folder:
-        extract_reference(Path(folder))
-        reference = fid.get_folder_features(folder, **options)
+    if reference_features is None:
+        with tempfile.TemporaryDirectory() as folder:
+            extract_reference(Path(folder))
+            reference = fid.get_folder_features(folder, **options)
+    else:
+        reference = np.load(reference_features, allow_pickle=False)
+        if reference.shape != (10000, 2048) or reference.dtype != np.float32:
+            raise ValueError("Expected 10,000 float32 ImageNetV2 feature vectors")
     if len(reference) != 10000:
         raise ValueError(
             f"Expected 10,000 ImageNetV2 reference images, got {len(reference)}"
@@ -75,5 +80,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--flat", action="store_true", help="Read one directory of 100 images"
     )
+    parser.add_argument("--reference-features", type=Path)
     args = parser.parse_args()
-    main("cpu" if args.cpu else "cuda", sharded=not args.flat)
+    main(
+        "cpu" if args.cpu else "cuda",
+        sharded=not args.flat,
+        reference_features=args.reference_features,
+    )
