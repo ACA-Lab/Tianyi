@@ -12,6 +12,8 @@ def score(config):
         str(config["feature_raster"]),
         "--device",
         "npu:0",
+        "--batch-size",
+        str(config.get("score_batch_size", 64)),
         "--kid-device",
         "cpu",
     ]

@@ -15,4 +15,4 @@ python3 -m evaluation.nouns.evaluate_ascend910b --model huggingnft_alpacadabraz
 | Single device | FID | KID |
 | --- | ---: | ---: |
 | A100 | 158.92400080328525 | 0.18282401942990417 |
-| Ascend 910B2C | 158.90014588237668 | 0.18277187301021147 |
+| Ascend 910B2C | 158.89939374586658 | 0.1827708717271456 |
