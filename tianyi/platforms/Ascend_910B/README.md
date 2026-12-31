@@ -1236,6 +1236,7 @@
 - [Wan2.1 HuMo 17B Q4_K_S](wan21_humo_17b_q4_k_s/)
 - [SkyReels-V2 I2V 540P Q3_K_S](skyreels_v2_i2v_540p_q3_k_s/)
 - [LingBot 1.3B ComfyUI](lingbot_13b_comfy/)
+- [LingBot World V2 14B Q6_K ComfyUI](lingbot_world_v2_comfy/)
 - [LingBot World Base Cam NF4](lingbot_world_base_cam_nf4/)
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)

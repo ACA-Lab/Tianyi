@@ -4055,6 +4055,20 @@ RUN root=/opt/tianyi/lingbot-comfy \
     && patch -p1 --fuzz=0 -d "$root/ComfyUI_Rebels_LingBot" < /tmp/lingbot-comfy.patch \
     && rm /tmp/lingbot-comfy.patch
 
+ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
+COPY ascend910b/lingbot-world-v2-comfy.patch /tmp/
+RUN root=/opt/tianyi/lingbot-world-v2-comfy \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/Rebels_LingBot-World-V2_GGUF_ComfyUI/tar.gz/$LINGBOT_WORLD_V2_COMFY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBotWorld' '*/README.md' \
+    && mv "$root/README.md" "$root/ComfyUI_Rebels_LingBotWorld/README.md" \
+    && curl -fsSL "https://raw.githubusercontent.com/Robbyant/lingbot-world-v2/1895d300d8ac936401689b26389f51cbd36530eb/LICENSE.txt" \
+        -o "$root/ComfyUI_Rebels_LingBotWorld/LICENSE-WAN.txt" \
+    && python -m pip install --no-cache-dir --no-deps --target "$root" gguf==0.19.0 \
+    && ln -s /opt/insightface/easydict /opt/pixart/ftfy /opt/pixart/wcwidth "$root/" \
+    && patch -p1 --fuzz=0 -d "$root/ComfyUI_Rebels_LingBotWorld" < /tmp/lingbot-world-v2-comfy.patch \
+    && rm /tmp/lingbot-world-v2-comfy.patch
+
 # Pusa Wan2.2 keeps RoPE in complex128 on the host. Share the Wan2.1 source tree.
 FROM ascend_adapters AS ascend_video_adapters
 RUN --mount=type=bind,from=ascend_base,source=/opt/tianyi/pusa,target=/tmp/pusa \
