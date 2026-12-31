@@ -1,4 +1,4 @@
-"""Run the Wan2.2 GGUF workflows with the original FP8 text encoder."""
+"""Run the Wan2.2 GGUF workflows on Ascend."""
 
 import json
 from contextlib import nullcontext
@@ -30,17 +30,27 @@ def cpu_fp8():
     return patch.object(comfy_kitchen, "dequantize_per_tensor_fp8", decode)
 
 
-def generate(name, *, sampler, output, cache_keys, weights=nullcontext):
+def generate(
+    name,
+    *,
+    sampler,
+    output,
+    cache_keys,
+    weights=nullcontext,
+    seed_field="seed",
+    fp8_text_encoder=True,
+):
     requests = read_requests(__doc__, image_conditioned=True)
     root = Path(__file__).resolve().parents[2] / "models" / name
     config = json.loads((root / "config.json").read_text())
     graph = json.loads((root / "workflow.json").read_text())
-    with wan_workspace(config), scalar_shifts(), cpu_fp8(), cpu_generator(), weights():
+    decoder = cpu_fp8() if fp8_text_encoder else nullcontext()
+    with wan_workspace(config), scalar_shifts(), decoder, cpu_generator(), weights():
         models = {}
         for row in requests:
             rgb_image(row, graph, models, node="7")
             graph["5"]["inputs"]["text"] = row["prompt"]
-            graph[sampler]["inputs"]["seed"] = row["seed"]
+            graph[sampler]["inputs"][seed_field] = row["seed"]
             target = Path(row["output"])
             target.parent.mkdir(parents=True, exist_ok=True)
             render_video(graph, models, output, target, cache_keys=cache_keys)
