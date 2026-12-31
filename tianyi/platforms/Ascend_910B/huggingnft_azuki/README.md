@@ -15,4 +15,4 @@ python3 -m evaluation.nouns.evaluate_ascend910b --model huggingnft_azuki
 | Single device | FID | KID |
 | --- | ---: | ---: |
 | A100 | 231.2242702448691 | 0.2560127638869581 |
-| Ascend 910B2C | 231.18255067605614 | 0.2559385457153595 |
+| Ascend 910B2C | 231.1822463371662 | 0.2559376652465823 |
