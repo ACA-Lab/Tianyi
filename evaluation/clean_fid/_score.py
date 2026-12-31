@@ -56,6 +56,7 @@ def score_ffhq(generated, batch_size, device):
             dataset_split="trainval70k",
             mode="clean",
             device=torch.device(device),
+            use_dataparallel=torch.device(device).type == "cuda",
             batch_size=batch_size,
             num_workers=0,
         )

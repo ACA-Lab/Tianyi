@@ -47,13 +47,16 @@ def sample(pipe, config, args, *, save=save_image, processor=None):
     size = unet.config.sample_size
     shape = (size, size) if isinstance(size, int) else tuple(size)
     batch_size = config.get("batch_size", 1)
+    use_cpu = config.get("generator_device") == "cpu"
+    device = "cpu" if use_cpu else unet.device
     for start in range(0, args.count, batch_size):
         positions = range(start, min(start + batch_size, args.count))
         generators = [
-            torch.Generator(unet.device).manual_seed(args.seed + i) for i in positions
+            torch.Generator(device).manual_seed(args.seed + i) for i in positions
         ]
         generator = generators[0] if batch_size == 1 else generators
-        with sample_noise() as draw:
+        noise = nullcontext(randn_tensor) if use_cpu else sample_noise()
+        with noise as draw:
             image = draw(
                 (len(positions), unet.config.in_channels, *shape),
                 generator=generator,
@@ -67,7 +70,7 @@ def sample(pipe, config, args, *, save=save_image, processor=None):
                 image = scheduler.step(
                     prediction, timestep, image, generator=generator
                 ).prev_sample
-        pixels = (image / 2 + 0.5).clamp(0, 1).float().cpu().permute(0, 2, 3, 1)
+        pixels = (image / 2 + 0.5).clamp(0, 1).cpu().permute(0, 2, 3, 1)
         for position, result in zip(positions, pipe.numpy_to_pil(pixels.numpy())):
             save(result.convert(config.get("output_mode", "RGB")), args, position)
 
