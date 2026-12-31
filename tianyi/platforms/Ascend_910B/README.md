@@ -1230,6 +1230,7 @@
 - [Wan2.1-Fun-14B-InP](wan21_fun_14b_inp/)
 - [Wan2.1-Fun-14B-InP Q4_K_M](wan21_fun_inp_14b_q4_k_m/)
 - [Wan2.1 I2V 14B 480p](wan21_i2v_14b_480p/)
+- [Wan2.1 I2V 14B 720p](wan21_i2v_14b_720p/)
 - [Wan2.1 I2V 720p Q3_K_S](wan21_i2v_720p_q3_k_s/)
 - [Wan2.1 I2V 480p Q4_K_M](wan21_i2v_480p_q4_k_m/)
 - [Wan2.1 I2V FusionX Q6_K](wan21_i2v_fusionx_q6_k/)
