@@ -1,8 +1,16 @@
 """Run the Yume-5B image sampler on one Ascend 910B."""
 
+from types import MethodType
+
 import torch
+from torch.nn import functional as F
 
 from tianyi.platforms.Ascend_910B.device import use_fp32
+
+
+def project_fp32(layer, x):
+    """Keep the stored weights in BF16 outside Yume's FP32 projections."""
+    return F.linear(x, layer.weight.float(), layer.bias.float())
 
 
 def cast_inputs(value):
@@ -32,10 +40,14 @@ def generate(args, create_scaled_videos, sample_one):
         t5_cpu=args.t5_cpu,
     )
     model = pipe.model.eval().requires_grad_(False).to(device, torch.bfloat16)
-    # The author disables autocast for the time projections and output head.
-    model.time_embedding.float()
-    model.time_projection.float()
-    model.head.head.float()
+    for name in (
+        "time_embedding.0",
+        "time_embedding.2",
+        "time_projection.1",
+        "head.head",
+    ):
+        layer = model.get_submodule(name)
+        layer.forward = MethodType(project_fp32, layer)
 
     def transformer(x, **kwargs):
         return model(cast_inputs(x), **cast_inputs(kwargs))
