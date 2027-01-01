@@ -53,7 +53,7 @@ def main():
             launcher,
             "--isotropic3d-data",
             "-m",
-            "evaluation.isotropic3d_gso.score",
+            "evaluation.isotropic3d_gso.score_MLU590",
         ],
         env=env,
         check=True,
