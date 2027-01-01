@@ -1,14 +1,12 @@
 """Generate images with the Kipaki embedding on MetaX C500."""
 
-from functools import partial
 from pathlib import Path
-from types import MethodType
 
-import torch
 import torch.nn.functional as F
 from transformers.models.clip.modeling_clip import CLIPAttention
 
 from tianyi.models.kipaki_egyptian_scifi import infer
+from tianyi.platforms.MUXI_C500._fp16_diffusion import configure_sd21
 
 
 def layer_norm(layer, x):
@@ -57,23 +55,8 @@ def spatial_layers(unet):
 
 
 def load_pipeline(config):
-    torch.backends.cuda.matmul.allow_tf32 = False
-    pipe = infer.load_pipeline(config)
-    text = pipe.text_encoder.text_model
-    # Carry CLIP residuals in FP32 while preserving FP16 inputs to LayerNorm.
-    layers = text.encoder.layers
-    layers[0].register_forward_pre_hook(lambda _, args: (args[0].float(), *args[1:]))
-    for layer in layers:
-        layer.self_attn.forward = MethodType(CLIPAttention.forward, layer.self_attn)
-    for module in text.modules():
-        if isinstance(module, torch.nn.LayerNorm):
-            module.forward = partial(layer_norm, module)
-    for module in pipe.unet.modules():
-        if isinstance(module, torch.nn.GroupNorm):
-            module.forward = partial(group_norm, module)
-    for layer in spatial_layers(pipe.unet):
-        layer.forward = partial(conv3x3, layer)
-    return pipe
+    pipe = infer.load_pipeline({**config, "base_weight_format": "bin"})
+    return configure_sd21(pipe, CLIPAttention.forward)
 
 
 if __name__ == "__main__":

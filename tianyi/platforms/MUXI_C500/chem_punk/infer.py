@@ -1,13 +1,11 @@
 """Generate images with the ChemPunk embedding on MetaX C500."""
 
-from functools import partial
 from pathlib import Path
 
-import torch
 import torch.nn.functional as F
 
 from tianyi.models.chem_punk import infer
-from tianyi.platforms.MUXI_C500.kipaki_egyptian_scifi.infer import spatial_layers
+from tianyi.platforms.MUXI_C500._fp16_diffusion import clip_attention, configure_sd21
 
 
 def conv3x3(layer, x, *, memory_format):
@@ -21,24 +19,9 @@ def conv3x3(layer, x, *, memory_format):
     return output.half().contiguous(memory_format=memory_format)
 
 
-def load_pipeline(config, *, memory_format=torch.channels_last):
+def load_pipeline(config):
     pipe = infer.load_pipeline({**config, "base_weight_format": "safetensors"})
-    model = pipe.text_encoder
-    model.config._attn_implementation = "eager"
-    # Pass the causal mask to each CLIP attention layer on C500.
-    mask = torch.full((77, 77), torch.finfo(model.dtype).min, dtype=model.dtype)
-    mask = mask.triu(1)[None, None].to(model.device)
-
-    def apply_mask(module, args, kwargs):
-        kwargs["causal_attention_mask"] = mask
-        return args, kwargs
-
-    for layer in model.text_model.encoder.layers:
-        layer.self_attn.config._attn_implementation = "eager"
-        layer.self_attn.register_forward_pre_hook(apply_mask, with_kwargs=True)
-    for layer in spatial_layers(pipe.unet):
-        layer.forward = partial(conv3x3, layer, memory_format=memory_format)
-    return pipe
+    return configure_sd21(pipe, clip_attention)
 
 
 if __name__ == "__main__":

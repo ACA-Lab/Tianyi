@@ -2,14 +2,13 @@
 
 from pathlib import Path
 
-import torch
-
 from tianyi.models.candy_punk import infer
-from tianyi.platforms.MUXI_C500.chem_punk.infer import load_pipeline as load_sd21
+from tianyi.platforms.MUXI_C500._fp16_diffusion import clip_attention, configure_sd21
 
 
 def load_pipeline(config):
-    return load_sd21(config, memory_format=torch.contiguous_format)
+    pipe = infer.load_pipeline({**config, "base_weight_format": "safetensors"})
+    return configure_sd21(pipe, clip_attention)
 
 
 if __name__ == "__main__":
