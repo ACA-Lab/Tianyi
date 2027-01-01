@@ -20,7 +20,7 @@ def evaluate(output):
         load_model,
     )
 
-    image, reference, transform = prepare(output / "input")
+    image, reference, transform = prepare(output / "input", with_alpha=True)
     transformed = output / "reference.obj"
     transform_reference(reference, transformed, transform)
     generated = output / "mesh.glb"
