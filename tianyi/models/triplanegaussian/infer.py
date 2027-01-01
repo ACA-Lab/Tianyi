@@ -100,7 +100,10 @@ def reconstruct(samples):
     torch.cuda.empty_cache()
 
     model, data_config = load_tgs(
-        hf_hub_download(**config["checkpoint"]), snapshot_download(**config["dino"])
+        hf_hub_download(**config["checkpoint"]),
+        snapshot_download(
+            **config["dino"], local_files_only=os.getenv("HF_HUB_OFFLINE") == "1"
+        ),
     )
     clouds = [
         generate_points(model, data_config, rgba, seed)
