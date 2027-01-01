@@ -91,7 +91,7 @@ def score(root, reference, generated, count, device):
     inception = load_inception(device)
     gen = features(inception, generated, count, device)
     ref = features(inception, reference, count, device)
-    kid, kid_std = polynomial_kid(gen, ref, subset_size=50)
+    kid, kid_std = polynomial_kid(gen, ref, subset_size=50, device=device)
     result = {
         "kid_mean": kid,
         "kid_std": kid_std,
