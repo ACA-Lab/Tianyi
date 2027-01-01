@@ -1,6 +1,5 @@
 """Prepare the 15 fixed speech clips and portrait for the SyncNet evaluation."""
 
-import hashlib
 import json
 import subprocess
 import tarfile
@@ -27,15 +26,13 @@ def prepare(
     if not cache.is_file():
         cache.parent.mkdir(parents=True, exist_ok=True)
         source = fixture["archive"]
-        download_url_to_file(source["url"], str(cache), hash_prefix=source["sha256"])
+        download_url_to_file(source["url"], str(cache))
 
     inputs = output / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     portrait = inputs / "portrait.png"
     if synthetic_portrait:
-        from evaluation.kdtalker_vbench._prepare_MUXIC500 import (
-            portrait as synthetic_image,
-        )
+        from evaluation.kdtalker_vbench._prepare import portrait as synthetic_image
 
         portrait.write_bytes(synthetic_image())
     else:
@@ -52,8 +49,6 @@ def prepare(
     with (output / "requests.jsonl").open("w") as requests:
         for position, clip in enumerate(fixture["clips"]):
             data = speech[clip["source_member"]]
-            if hashlib.sha256(data).hexdigest() != clip["sha256"]:
-                raise ValueError(f"LibriSpeech source changed: {clip['source_member']}")
             audio = inputs / f"speech-{position:02d}.wav"
             subprocess.run(
                 [

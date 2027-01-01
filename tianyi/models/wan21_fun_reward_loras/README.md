@@ -6,11 +6,10 @@ The scored checkpoint uses the 1.3B InP base and the HPS2.1 adapter at weight 0.
 bash tianyi/models/wan21_fun_reward_loras/run.sh --prompt 'a car driving down a road' --seed 42 --output /outputs/sample.mp4
 ```
 
-The A100 run used for the December 15 evaluation (M000088-t2v-18) rounds
-RGB values to the nearest integer after scaling by 255. It encodes the
-17 frames with libx264 at quality 8 and 8 fps. The recorded mean across 16 VBench
-dimensions was **0.645131** on one A100. The rerun reproduced all 15 MP4
-files byte for byte and scored **0.645140** with the repository evaluator. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
+The A100 writer rounds RGB values to the nearest integer and encodes the
+video with libx264 at quality 8. The [VBench evaluation](../../../evaluation/vbench_t2v/README.md)
+averages 16 dimensions over 15 clips. The original score was **0.645131**.
+The current evaluator scored the same videos at **0.645140**.
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model wan21_fun_reward_loras

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
-    from evaluation.kdtalker_vbench.evaluate import PROMPT, prepare
+    from evaluation.kdtalker_vbench.evaluate import MODEL_ARGS, SCORE_ARGS, prepare
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=("kdtalker",))
@@ -27,12 +27,7 @@ def main():
         subprocess.run(
             [
                 ROOT / "tianyi/platforms/MLU_590/kdtalker/run.sh",
-                "--portrait",
-                "/outputs/portrait.png",
-                "--audio",
-                "/outputs/driving.wav",
-                "--output",
-                "/outputs/generated.mp4",
+                *MODEL_ARGS,
             ],
             check=True,
             env=env,
@@ -43,18 +38,7 @@ def main():
             "--vbench-cpu",
             "-m",
             "evaluation.vbench_t2v.score_clip",
-            "--video",
-            "/outputs/generated.mp4",
-            "--prompt",
-            PROMPT,
-            "--expected-frames",
-            "200",
-            "--device",
-            "cpu",
-            "--exclude-dimension",
-            "human_action",
-            "--output",
-            "/outputs/vbench_metrics.json",
+            *SCORE_ARGS,
         ],
         check=True,
         env=env,

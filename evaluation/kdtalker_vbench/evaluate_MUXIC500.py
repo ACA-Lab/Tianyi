@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.kdtalker_vbench.evaluate import PROMPT, ROOT, prepare
+from evaluation.kdtalker_vbench.evaluate import MODEL_ARGS, ROOT, SCORE_ARGS, prepare
 
 
 def main():
@@ -20,16 +20,21 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     runner = ROOT / "scripts/run_muxic500.sh"
     if not args.score_only:
-        prepare(output, muxi_runner=runner)
+        if os.environ.get("TIANYI_KDTALKER_INPUTS"):
+            prepare(output)
+        else:
+            subprocess.run(
+                [runner, "--cpu", "-m", "evaluation.kdtalker_vbench._prepare"],
+                env={
+                    **env,
+                    "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/reactivegwm:/opt/tianyi/humo/deps",
+                },
+                check=True,
+            )
         subprocess.run(
             [
                 ROOT / "tianyi/platforms/MUXI_C500/kdtalker/run.sh",
-                "--portrait",
-                "/outputs/portrait.png",
-                "--audio",
-                "/outputs/driving.wav",
-                "--output",
-                "/outputs/generated.mp4",
+                *MODEL_ARGS,
             ],
             check=True,
             env=env,
@@ -43,18 +48,7 @@ def main():
             "--cpu",
             "-m",
             "evaluation.vbench_t2v.score_clip_MUXIC500",
-            "--video",
-            "/outputs/generated.mp4",
-            "--prompt",
-            PROMPT,
-            "--expected-frames",
-            "200",
-            "--device",
-            "cpu",
-            "--exclude-dimension",
-            "human_action",
-            "--output",
-            "/outputs/vbench_metrics.json",
+            *SCORE_ARGS,
         ],
         check=True,
         env=env,

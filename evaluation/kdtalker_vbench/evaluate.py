@@ -6,14 +6,37 @@ import subprocess
 from pathlib import Path
 
 if __package__:
-    from ._prepare_MUXIC500 import prepare
+    from ._prepare import prepare
 else:
-    from _prepare_MUXIC500 import prepare
+    from _prepare import prepare
 
 ROOT = Path(__file__).resolve().parents[2]
+MODEL_ARGS = (
+    "--portrait",
+    "/outputs/portrait.png",
+    "--audio",
+    "/outputs/driving.wav",
+    "--output",
+    "/outputs/generated.mp4",
+)
 PROMPT = (
     "Audio-driven talking-head video of a man speaking, generated from "
     "the author demo portrait and driving audio."
+)
+
+SCORE_ARGS = (
+    "--video",
+    "/outputs/generated.mp4",
+    "--prompt",
+    PROMPT,
+    "--expected-frames",
+    "200",
+    "--device",
+    "cpu",
+    "--exclude-dimension",
+    "human_action",
+    "--output",
+    "/outputs/vbench_metrics.json",
 )
 
 
@@ -32,12 +55,7 @@ def main():
         subprocess.run(
             [
                 ROOT / "tianyi/models/kdtalker/run.sh",
-                "--portrait",
-                "/outputs/portrait.png",
-                "--audio",
-                "/outputs/driving.wav",
-                "--output",
-                "/outputs/generated.mp4",
+                *MODEL_ARGS,
             ],
             check=True,
             env=env,
@@ -49,18 +67,7 @@ def main():
             "python",
             "-m",
             "evaluation.vbench_t2v.score_clip",
-            "--video",
-            "/outputs/generated.mp4",
-            "--prompt",
-            PROMPT,
-            "--expected-frames",
-            "200",
-            "--device",
-            "cpu",
-            "--exclude-dimension",
-            "human_action",
-            "--output",
-            "/outputs/vbench_metrics.json",
+            *SCORE_ARGS,
         ],
         check=True,
         env=env,
