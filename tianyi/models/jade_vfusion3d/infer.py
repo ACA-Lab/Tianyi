@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from tianyi.models.vfusion3d.infer import export_mesh as export_mesh
+from tianyi.models.vfusion3d.infer import load_model as load_model
 from tianyi.models.vfusion3d.infer import main
 
 if __name__ == "__main__":
