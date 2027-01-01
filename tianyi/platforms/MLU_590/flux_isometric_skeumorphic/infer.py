@@ -9,7 +9,7 @@ from tianyi.platforms.MLU_590.flux_lora_philox import run
 def prepare_pipeline(pipe):
     # Diffusers 0.30 reinstalls the offload hooks without a device after loading a LoRA.
     pipe.enable_model_cpu_offload = partial(
-        pipe.enable_model_cpu_offload, gpu_id=0, device="mlu"
+        pipe.enable_model_cpu_offload, device="mlu:0"
     )
     transformer = inspect.getmodule(type(pipe.transformer))
     rope = transformer.rope
