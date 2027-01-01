@@ -55,10 +55,7 @@ def main(platform="models"):
     image, reference, transform = prepare(
         args.output_dir / "inputs",
         with_alpha=args.model.startswith("openlrm_")
-        or (
-            platform != "platforms.MLU_590"
-            and args.model in ("hunyuan3d_2_shape", "hunyuan3d_21_shape")
-        ),
+        or args.model in ("hunyuan3d_2_shape", "hunyuan3d_21_shape"),
     )
     inference = import_module(f"tianyi.{platform}.{args.model}.infer")
     config_path = (
