@@ -10,9 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def evaluate(output):
+    import torch
     import torch_mlu  # noqa: F401
 
-    from evaluation.gso_spar3d.evaluate import transform_reference
+    from evaluation.gso_spar3d.evaluate import POINT_NOISE_SEED, transform_reference
     from evaluation.gso_tableware.data import prepare
     from evaluation.hy3d_test_object.score import score_mesh
     from tianyi.platforms.MLU_590.stable_point_aware_3d.infer import (
@@ -24,11 +25,14 @@ def evaluate(output):
     transformed = output / "reference.obj"
     transform_reference(reference, transformed, transform)
     generated = output / "mesh.glb"
+    # PointNoise reads the device seed during model construction.
+    torch.mlu.manual_seed(POINT_NOISE_SEED)
     export_mesh(load_model(), image, generated, output / "points.ply")
     metrics = score_mesh(generated, transformed)
     result = {
         "metric": "GSO registered surface Chamfer-L1",
         "value": metrics["chamfer"],
+        "point_noise_seed": POINT_NOISE_SEED,
         **metrics,
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

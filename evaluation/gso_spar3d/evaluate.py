@@ -4,9 +4,14 @@ import argparse
 import json
 from pathlib import Path
 
+import torch
+
 from evaluation.gso_tableware.data import prepare
 from evaluation.hy3d_test_object.score import score_mesh
 from tianyi.models.stable_point_aware_3d.infer import export_mesh, load_model
+
+# Initial point diffusion state recorded in GSO run full-1798175567444092131.
+POINT_NOISE_SEED = 2264076598151319
 
 
 def transform_reference(source, target, transform):
@@ -30,11 +35,14 @@ def main():
     transformed = output / "reference.obj"
     transform_reference(reference, transformed, transform)
     generated = output / "mesh.glb"
-    export_mesh(load_model(), image, generated, output / "points.ply")
+    model = load_model()
+    torch.cuda.manual_seed(POINT_NOISE_SEED)
+    export_mesh(model, image, generated, output / "points.ply")
     metrics = score_mesh(generated, transformed)
     result = {
         "metric": "GSO registered surface Chamfer-L1",
         "value": metrics["chamfer"],
+        "point_noise_seed": POINT_NOISE_SEED,
         **metrics,
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

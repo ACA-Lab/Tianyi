@@ -25,4 +25,4 @@ bash tianyi/platforms/MLU_590/stable_point_aware_3d/run.sh \
 python3 evaluation/gso_spar3d/evaluate_MLU590.py --model stable_point_aware_3d
 ```
 
-The [GSO test](../../../../evaluation/gso_spar3d/) uses one view of TABLEWARE_SET and its registered scan. It samples 20,000 points per mesh with seed 42 and reports symmetric Chamfer-L1 after rigid alignment in `outputs/gso_spar3d/metrics.json`. Only scoring fixes the seed. Each run generates a new point cloud from the device’s random seed, so the mesh and score can vary.
+The [GSO test](../../../../evaluation/gso_spar3d/) uses one view of TABLEWARE_SET and its registered scan. It samples 20,000 points per mesh with seed 42 and reports symmetric Chamfer-L1 after rigid alignment in `outputs/gso_spar3d/metrics.json`. The evaluator sets the point diffusion seed to 2264076598151319 before loading the model. Standalone inference uses the device’s random seed.
