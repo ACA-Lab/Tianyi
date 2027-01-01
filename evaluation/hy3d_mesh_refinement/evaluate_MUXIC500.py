@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     coarse = args.coarse.resolve()
+    if not coarse.is_file():
+        parser.error(f"Missing coarse mesh from the A100 evaluation: {coarse}")
     output = (
         args.output_dir
         or ROOT / "outputs" / args.model / "hy3d_mesh_refinement_muxic500"
@@ -29,8 +31,9 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
-            "-m",
-            "evaluation.hy3d_mesh_refinement.score",
+            "-c",
+            "from evaluation.hy3d_mesh_refinement.score import main; "
+            "main(reuse_coarse=True)",
             "--model",
             args.model,
             "--coarse",
