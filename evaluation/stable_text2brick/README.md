@@ -11,3 +11,15 @@ On MetaX C500, use the shared C500 image and set `MUXI_RENDER_DEVICE` to the all
 ```sh
 python3 -m evaluation.stable_text2brick.evaluate_MUXIC500
 ```
+
+## Read the primary score
+
+All three devices write the connectivity rate to `value` in `metrics.json`. A valid
+structure can still have disconnected components. The auxiliary field
+`valid_structure_rate` only checks structural validity. To verify the primary
+score against all 25 `connected` decisions, run the following command with the
+metrics file from the device being evaluated.
+
+```sh
+python3 -m evaluation.stable_text2brick.score /path/to/metrics.json
+```
