@@ -32,9 +32,7 @@ def linear(x, weight, bias):
         raise ValueError("Projection requires contiguous CPU FP32 tensors")
     output = inputs.new_empty((*inputs.shape[:-1], width))
     # The 64 virtual tracks over eight frames use four partial sums per dot product.
-    name = (
-        "stripe" if rows == 512 and depth == 384 and width in (384, 768) else "project"
-    )
+    name = "stripe" if rows == 512 and width in (384, 768) else "project"
     kernel(name, 3)(
         depth,
         rows,
