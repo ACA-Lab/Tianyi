@@ -1,10 +1,8 @@
 # Cosmos3 GenEval
 
 A100, MLU590 and MetaX C500 use the same 99 prompts from the first 100
-[GenEval](https://github.com/djghosh13/geneval) rows. The shared
-[selection](protocol.py) excludes zero-based position 73 because the archived
-sample did not pass both native safety checks. Each generation runs the native
-prompt and output checks.
+[GenEval](https://github.com/djghosh13/geneval) rows. The [selection](protocol.py) omits row 74, which failed a native safety check.
+The model checks both the input prompt and the output image on every run.
 
 Seeds are `42 + original position`. The output folders use consecutive indices
 `00000` through `00098`. For example, folder `00073` holds original position
