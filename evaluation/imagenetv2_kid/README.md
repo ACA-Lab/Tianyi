@@ -8,6 +8,16 @@ Four independent A100 workers generate 25 images each, covering seeds 42–141. 
 
 The reference is the complete matched-frequency ImageNetV2 split, with ten photographs for each of 1,000 classes. Clean-FID 0.1.35 extracts 2,048-dimensional Inception features in batches of 32 on one GPU and saves both feature matrices. Polynomial KID uses 100 subsets of 100 images per side and NumPy seed 0, drawing generated rows first. The 100 generated samples cover only a subset of the classes. [ImageNetV2](https://github.com/modestyachts/ImageNetV2) · [Frozen archive](https://huggingface.co/datasets/vaishaal/ImageNetV2/tree/d626240be2538720e83103a0e1178d24aca8b12c) · [Clean-FID](https://github.com/GaParmar/clean-fid)
 
+## Cambricon MLU590
+
+Save the A100 `reference_inception_features.npy` as
+`outputs/aim_base/imagenetv2_kid_mlu590/imagenetv2_reference.npy`.
+Use the corresponding output directory for `aim_large` and `aim_xlarge`.
+
+```sh
+python3 -m evaluation.imagenetv2_kid.evaluate_MLU590 --model aim_base
+```
+
 ## MetaX C500
 
 Copy `outputs/aim_base/imagenetv2_kid/reference_inception_features.npy`

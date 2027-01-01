@@ -1,48 +1,11 @@
 """Generate AiM samples on C500 and compare them with A100 ImageNetV2 features."""
 
 import argparse
-import json
 import os
 import subprocess
 from pathlib import Path
 
 from evaluation.imagenetv2_kid.evaluate import ROOT
-
-
-def score():
-    import numpy as np
-    import torch
-    from cleanfid import fid
-
-    from evaluation.clean_fid.metrics import prepare_inception
-
-    output = Path("/outputs")
-    reference = np.load("/assets/reference_inception_features.npy")
-    prepare_inception()
-    device = torch.device("cpu")
-    model = fid.build_feature_extractor("clean", device, use_dataparallel=False)
-    generated = fid.get_folder_features(
-        str(output / "generated"),
-        model=model,
-        device=device,
-        mode="clean",
-        num_workers=0,
-        batch_size=32,
-    )
-    if reference.shape != (10000, 2048) or generated.shape != (100, 2048):
-        raise ValueError("Expected 10,000 ImageNetV2 images and 100 AiM samples")
-    np.random.seed(0)
-    kid = fid.kernel_distance(
-        reference, generated, num_subsets=100, max_subset_size=1000
-    )
-    np.save(output / "generated_inception_features.npy", generated)
-    result = {
-        "kid": float(kid),
-        "generated": len(generated),
-        "reference": len(reference),
-    }
-    (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result))
 
 
 def main():
@@ -76,8 +39,12 @@ def main():
         [
             ROOT / "scripts/run_muxic500.sh",
             "--cpu",
-            "-c",
-            "from evaluation.imagenetv2_kid.evaluate_MUXIC500 import score; score()",
+            "-m",
+            "evaluation.imagenetv2_kid.score",
+            "--cpu",
+            "--flat",
+            "--reference-features",
+            "/assets/reference_inception_features.npy",
         ],
         env=env,
         check=True,

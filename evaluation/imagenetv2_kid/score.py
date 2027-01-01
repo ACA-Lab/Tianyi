@@ -7,10 +7,10 @@ import tarfile
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from huggingface_hub import hf_hub_download
-
 
 def extract_reference(destination):
+    from huggingface_hub import hf_hub_download
+
     archive = hf_hub_download(
         "vaishaal/ImageNetV2",
         "imagenetv2-matched-frequency.tar.gz",
@@ -40,8 +40,9 @@ def main(device="cuda", *, sharded=True, reference_features=None):
 
     root = Path("/outputs")
     generated = root / "generated"
-    expected = {f"{shard}/{i:03d}.png" for shard in range(4) for i in range(25)}
-    if not sharded:
+    if sharded:
+        expected = {f"{shard}/{i:03d}.png" for shard in range(4) for i in range(25)}
+    else:
         expected = {f"{i:03d}.png" for i in range(100)}
     if {str(p.relative_to(generated)) for p in generated.rglob("*.png")} != expected:
         raise ValueError("Expected the 100 numbered AiM images")
@@ -57,17 +58,14 @@ def main(device="cuda", *, sharded=True, reference_features=None):
             reference = fid.get_folder_features(folder, **options)
     else:
         reference = np.load(reference_features, allow_pickle=False)
-        if reference.shape != (10000, 2048) or reference.dtype != np.float32:
-            raise ValueError("Expected 10,000 float32 ImageNetV2 feature vectors")
-    if len(reference) != 10000:
-        raise ValueError(
-            f"Expected 10,000 ImageNetV2 reference images, got {len(reference)}"
-        )
+    if reference.shape != (10000, 2048) or reference.dtype != np.float32:
+        raise ValueError("Expected 10,000 float32 ImageNetV2 feature vectors")
     samples = fid.get_folder_features(str(generated), **options)
-    np.save(root / "reference_inception_features.npy", reference)
+    if reference_features is None:
+        np.save(root / "reference_inception_features.npy", reference)
     np.save(root / "generated_inception_features.npy", samples)
     np.random.seed(0)
-    # The archived AiM run draws generated rows before reference rows.
+    # Clean-FID samples the second matrix first.
     kid = fid.kernel_distance(reference, samples, num_subsets=100, max_subset_size=1000)
     result = {"kid": float(kid), "generated": len(samples), "reference": len(reference)}
     (root / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

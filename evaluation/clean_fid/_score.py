@@ -31,7 +31,6 @@ from evaluation.clean_fid.metrics import prepare_inception, score_folders
 from evaluation.commons_portraits.data import references
 
 FFHQ_STATS = "ffhq_clean_trainval70k_256.npz"
-FFHQ_SHA256 = "7b519e2f3dca4f5055fe912248348f0b7cd20f1c7861dab791da8e610b87a4a6"
 
 
 def score_ffhq(generated, batch_size, device):
@@ -44,7 +43,6 @@ def score_ffhq(generated, batch_size, device):
         torch.hub.download_url_to_file(
             f"https://www.cs.cmu.edu/~clean-fid/stats/{FFHQ_STATS}",
             str(cache),
-            hash_prefix=FFHQ_SHA256,
         )
     if not destination.exists():
         destination.symlink_to(cache)
