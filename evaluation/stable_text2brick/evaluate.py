@@ -8,6 +8,7 @@ from pathlib import Path
 import pyarrow.parquet as parquet
 from huggingface_hub import hf_hub_download
 
+from evaluation.stable_text2brick.score import connectivity_rate
 from tianyi.models.brickgpt.infer import generate, load_model
 
 DATASET = "AvaLovelace/StableText2Brick"
@@ -55,7 +56,7 @@ def main(*, device=None, generate_fn=generate):
         )
     metrics = {
         "metric": "StableText2Brick test25 connectivity",
-        "value": sum(row["connected"] for row in scores) / len(scores),
+        "value": connectivity_rate(scores),
         "valid_structure_rate": sum(row["valid"] for row in scores) / len(scores),
         "samples": scores,
     }

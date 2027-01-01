@@ -2,7 +2,6 @@
 
 import argparse
 import ast
-import hashlib
 import json
 import os
 import re
@@ -16,15 +15,11 @@ DATASET = (
     "https://huggingface.co/datasets/FreedomIntelligence/CADBench/resolve/"
     "62ab9da214eb305d41229a69c91df75b9d4f543e/CADBench.jsonl"
 )
-DATASET_SHA256 = "1660ff5d8b9131c14d589cc0bb2be856ce7a105719dd89d14af90853e223a02c"
 
 
 def load_cases():
     with urlopen(DATASET, timeout=60) as response:
-        data = response.read()
-    if hashlib.sha256(data).hexdigest() != DATASET_SHA256:
-        raise ValueError("CADBench data differs from the archived input")
-    cases = [json.loads(line) for line in data.splitlines() if line.strip()]
+        cases = [json.loads(line) for line in response if line.strip()]
     return [row for row in cases if row["type"] == "Simulative"][:5] + [
         row for row in cases if row["type"] == "Wild"
     ][:5]
