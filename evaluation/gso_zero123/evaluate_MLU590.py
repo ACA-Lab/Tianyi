@@ -13,20 +13,18 @@ def main():
     models = ("zero123", "stable_zero123")
     parser.add_argument("--model", required=True, choices=models)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument(
-        "--calibrated", action="store_true", help="Use the default calibrated views."
-    )
+    parser.add_argument("--calibrated", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / f"gso_{args.model}-mlu590"
     command = [
         ROOT / "scripts/run_mlu590.sh",
         "--zero123",
-        "-c",
-        "from evaluation.gso_zero123.evaluate import main; "
-        f"main('tianyi.platforms.MLU_590', {models!r})",
+        "-m",
+        "evaluation.gso_zero123.evaluate",
+        "--platform",
+        "mlu590",
         "--model",
         args.model,
-        "--calibrated",
         "--output-dir",
         "/outputs",
     ]

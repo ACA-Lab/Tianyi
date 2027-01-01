@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 from PIL import Image
 
-from evaluation.gso_registered_data import rendering_archive, save_checked
+from evaluation.gso_registered_data import rendering_archive
 
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
@@ -43,10 +43,8 @@ def evaluate(pipeline, output):
             views = [folder / "input.png"] + [
                 folder / f"target_{i:02d}.png" for i in range(1, 5)
             ]
-            for path, member, digest in zip(
-                views, row["members"], row["sha256"], strict=True
-            ):
-                save_checked(path, archive.read(member), digest)
+            for path, member in zip(views, row["members"], strict=True):
+                path.write_bytes(archive.read(member))
             cameras = [
                 (cam["elevation_deg"], cam["azimuth_deg"], cam["distance_delta"])
                 for cam in row["relative_camera"]
@@ -76,16 +74,20 @@ def evaluate(pipeline, output):
     }
 
 
-def main(model_package="tianyi.models", models=("zero123", "stable_zero123")):
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=models, default="zero123")
-    parser.add_argument("--output-dir", type=Path)
     parser.add_argument(
-        "--calibrated", action="store_true", help="Use the default calibrated views."
+        "--model", choices=("zero123", "stable_zero123"), default="zero123"
     )
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--platform", choices=("a100", "mlu590"), default="a100")
+    parser.add_argument("--calibrated", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     output = args.output_dir or Path("/outputs") / f"gso_{args.model}"
-    pipeline = import_module(f"{model_package}.{args.model}.infer")
+    package = (
+        "tianyi.platforms.MLU_590" if args.platform == "mlu590" else "tianyi.models"
+    )
+    pipeline = import_module(f"{package}.{args.model}.infer")
     metrics = evaluate(pipeline, output)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 

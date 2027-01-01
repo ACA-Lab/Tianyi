@@ -31,9 +31,8 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
-            "-c",
-            "from evaluation.hy3d_mesh_refinement.score import main; "
-            "main(reuse_coarse=True)",
+            "-m",
+            "evaluation.hy3d_mesh_refinement.score",
             "--model",
             args.model,
             "--coarse",

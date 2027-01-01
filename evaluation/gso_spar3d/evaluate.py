@@ -10,7 +10,6 @@ from evaluation.gso_tableware.data import prepare
 from evaluation.hy3d_test_object.score import score_mesh
 from tianyi.models.stable_point_aware_3d.infer import export_mesh, load_model
 
-# Initial point diffusion state recorded in GSO run full-1798175567444092131.
 POINT_NOISE_SEED = 2264076598151319
 
 

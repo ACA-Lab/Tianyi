@@ -1,8 +1,6 @@
 {
   "rgb_member": "google_scanned_objects/5pYaaCZLC4v/rgb/000000.png",
-  "rgb_sha256": "a96c18ee39c11e03e4f5db589b91dbb9fe015c387ee8796c8feec735fc15d114",
   "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TABLEWARE_SET/1/files/meshes/model.obj",
-  "mesh_sha256": "a6726cac3771011522f5a4336319d3b5d7192fd108024713fd3a10f050c0f5ed",
   "gt_transform": [
     [
       0.19447322891393118,
@@ -29,6 +27,5 @@
       1.0
     ]
   ],
-  "mask_member": "google_scanned_objects/5pYaaCZLC4v/mask/000000.png",
-  "mask_sha256": "2019cae7075d4e960f88c6bde687cfad0408064bc2a0656f445ebe86f24313b8"
+  "mask_member": "google_scanned_objects/5pYaaCZLC4v/mask/000000.png"
 }

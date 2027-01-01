@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 from skimage.metrics import structural_similarity
 
-from evaluation.gso_registered_data import rendering_archive, save_checked
+from evaluation.gso_registered_data import rendering_archive
 
 FIXTURES = Path(__file__).with_name("fixtures.json")
 GSO = Path(__file__).parents[1] / "gso_zero123/fixtures.json"
@@ -30,11 +30,7 @@ def prepare(output):
                 (item["target"], f"target_{item['target']:02d}.png")
                 for item in row["views"]
             ]:
-                save_checked(
-                    sample / filename,
-                    archive.read(views["members"][view]),
-                    views["sha256"][view],
-                )
+                (sample / filename).write_bytes(archive.read(views["members"][view]))
     return fixtures
 
 

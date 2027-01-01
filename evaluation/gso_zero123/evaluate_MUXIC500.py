@@ -34,7 +34,6 @@ def main():
             "evaluation.gso_zero123.evaluate",
             "--model",
             args.model,
-            "--calibrated",
             "--output-dir",
             "/outputs",
         ],

@@ -32,7 +32,9 @@ def main():
             "-c",
             "from tianyi.platforms.MLU_590.precision import set_precision; "
             "from evaluation.hy3d_mesh_refinement.score import main; "
-            "set_precision(); main(reuse_coarse=True)",
+            "set_precision(); main()",
+            "--coarse",
+            "/outputs/coarse.glb",
             "--model",
             args.model,
             "--output-dir",

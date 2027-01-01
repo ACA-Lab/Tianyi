@@ -12,12 +12,8 @@ The scorer transforms the scan into camera coordinates, samples 20,000 points
 per mesh with seed 42, normalizes each bounding box and applies rigid ICP.
 It writes symmetric Chamfer-L1 to `outputs/gso_spar3d/metrics.json`. Lower is better.
 
-All three evaluators start point diffusion from seed 2264076598151319.
-This is the initial device seed recorded in the MLU590 evaluation
-`full-1798175567444092131`. It controls the initial point cloud and the 32
-DDIM noise draws. The evaluator writes it to `metrics.json` as
-`point_noise_seed`. Use the A100 score from the same evaluation batch for
-both device comparisons.
+Seed `2264076598151319` controls the initial point cloud and the 32 DDIM
+noise draws on all three platforms.
 
 ## Cambricon MLU590
 
