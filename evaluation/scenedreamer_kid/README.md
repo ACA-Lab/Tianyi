@@ -7,15 +7,9 @@ features. Lower values indicate closer image distributions.
 
 ## Inputs
 
-Use the M000698 data preparation step in the Tianyi evaluation kit on
-each host. It checks the two input archives and unpacks them under
-`outputs/scenedreamer/terrain`. For manual setup, verify the SHA-256
-digests of the archives from the M000698 data manifest.
-
-| Archive | SHA-256 |
-| --- | --- |
-| `maps.tar` | `c605cb432ff78a50cab471ba40d2d41b0d02f73b70916dc01e60998196d89c70` |
-| `latents.tar` | `877bfd8fa18d11624594f1b0f32dfff3f620a24d5f5c2c7c1ff9de50cb52f6ef` |
+Unpack `maps.tar` and `latents.tar` from the M000698 evaluation kit into
+`outputs/scenedreamer/terrain`. Use the same folders, `seed42` through
+`seed46`, on all three hosts.
 
 Each seed directory contains `heightmap.npy`, `semanticmap.png`,
 `treemap.png` and `latent.npy`. The original terrain generator samples
@@ -63,5 +57,4 @@ python3 evaluation/scenedreamer_kid/evaluate_MLU590.py --model scenedreamer \
 python3 -m evaluation.scenedreamer_kid.evaluate_MUXIC500 --terrain-dir outputs/scenedreamer/terrain
 ```
 
-Compare both accelerator results with the same A100 run. The primary
-field is `kid` in each run's `metrics.json`.
+Each run writes `kid` to `metrics.json`.

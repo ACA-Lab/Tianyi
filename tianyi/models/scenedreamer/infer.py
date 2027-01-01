@@ -9,7 +9,6 @@ from pathlib import Path
 import torch
 from huggingface_hub import hf_hub_download
 from imaginaire.config import Config
-from imaginaire.utils.cudnn import init_cudnn
 from imaginaire.utils.trainer import get_model_optimizer_and_scheduler
 
 HERE = Path(__file__).parent
@@ -17,11 +16,30 @@ TERRAIN = Path("/opt/tianyi/scenedreamer/terrain_generator.py")
 
 
 def load_generator(config, checkpoint, seed):
+    from imaginaire.utils.cudnn import init_cudnn
+
     init_cudnn(config.cudnn.deterministic, config.cudnn.benchmark)
     wrapped = get_model_optimizer_and_scheduler(config, seed=seed, generator_only=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     wrapped.load_state_dict(state["net_G"])
     return wrapped.module.eval().requires_grad_(False), state
+
+
+def generate_terrain(size, seed, output_dir):
+    subprocess.run(
+        [
+            sys.executable,
+            TERRAIN,
+            "--size",
+            str(size),
+            "--seed",
+            str(seed),
+            "--outdir",
+            output_dir,
+        ],
+        cwd=TERRAIN.parent,
+        check=True,
+    )
 
 
 def generate(config, checkpoint, seed, output_dir, *, reuse_terrain=False):
@@ -32,25 +50,8 @@ def generate(config, checkpoint, seed, output_dir, *, reuse_terrain=False):
     torch.manual_seed(seed)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    if reuse_terrain:
-        for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
-            if not (output_dir / name).is_file():
-                raise FileNotFoundError(output_dir / name)
-    else:
-        subprocess.run(
-            [
-                sys.executable,
-                TERRAIN,
-                "--size",
-                str(model.voxel.sample_size),
-                "--seed",
-                str(seed),
-                "--outdir",
-                output_dir,
-            ],
-            cwd=TERRAIN.parent,
-            check=True,
-        )
+    if not reuse_terrain:
+        generate_terrain(model.voxel.sample_size, seed, output_dir)
     model.voxel.next_world(device, str(output_dir), state)
     camera = output_dir / f"camera_{config.inference_args.camera_mode:02d}"
     camera.mkdir(exist_ok=True)

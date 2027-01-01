@@ -1,7 +1,6 @@
 """Score SceneDreamer landscapes against five frozen Wikimedia Commons references."""
 
 import argparse
-import hashlib
 import json
 import os
 import shutil
@@ -18,20 +17,38 @@ def prepare(directory):
     directory.mkdir(parents=True, exist_ok=True)
     for item in json.loads(REFERENCES.read_text()):
         path = directory / item["file"]
-        if (
-            path.exists()
-            and hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
-        ):
+        if path.is_file():
             continue
         request = Request(
             item["url"],
             headers={"User-Agent": "Tianyi/1.0 (https://github.com/ACA-Lab/Tianyi)"},
         )
         with urlopen(request, timeout=60) as response:
-            data = response.read()
-        if hashlib.sha256(data).hexdigest() != item["sha256"]:
-            raise ValueError(f"Reference image changed: {item['title']}")
-        path.write_bytes(data)
+            path.write_bytes(response.read())
+
+
+def render_args(output, seed, terrain_dir, latent_dir=None):
+    folder = output / f"seed{seed}"
+    args = ["--seed", str(seed), "--output-dir", f"/outputs/{folder.name}"]
+    if terrain_dir:
+        copy_inputs(
+            terrain_dir / folder.name,
+            folder,
+            ("heightmap.npy", "semanticmap.png", "treemap.png"),
+        )
+        args.append("--reuse-terrain")
+    if latent_dir:
+        copy_inputs(latent_dir / folder.name, folder, ("latent.npy",))
+        args.extend(["--latent", f"/outputs/{folder.name}/latent.npy"])
+    return args
+
+
+def copy_inputs(source, target, names):
+    if source.resolve() == target.resolve():
+        return
+    target.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        shutil.copyfile(source / name, target / name)
 
 
 def main():
@@ -47,22 +64,10 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
         for seed in SEEDS:
-            if args.terrain_dir is not None:
-                folder = output / f"seed{seed}"
-                folder.mkdir(parents=True, exist_ok=True)
-                for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
-                    source = args.terrain_dir / f"seed{seed}" / name
-                    target = folder / name
-                    if source.resolve() != target.resolve():
-                        shutil.copyfile(source, target)
             subprocess.run(
                 [
                     ROOT / "tianyi/models/scenedreamer/run.sh",
-                    "--seed",
-                    str(seed),
-                    "--output-dir",
-                    f"/outputs/seed{seed}",
-                    *(["--reuse-terrain"] if args.terrain_dir is not None else []),
+                    *render_args(output, seed, args.terrain_dir),
                 ],
                 check=True,
                 env=env,

@@ -10,9 +10,9 @@ from evaluation.inception_kid import features, kid, load_model
 from evaluation.scenedreamer_kid.evaluate import REFERENCES, SEEDS
 
 
-def score(root):
+def score(root, device="cuda"):
     weights = Inception_V3_Weights.IMAGENET1K_V1
-    model = load_model()
+    model = load_model(device)
     transform = weights.transforms()
     refs = json.loads(REFERENCES.read_text())
     reference = features(

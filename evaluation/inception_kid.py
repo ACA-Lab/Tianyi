@@ -6,19 +6,20 @@ from PIL import Image
 from torchvision.models import Inception_V3_Weights, inception_v3
 
 
-def load_model():
+def load_model(device="cuda"):
     model = inception_v3(weights=Inception_V3_Weights.IMAGENET1K_V1)
     model.transform_input = False
     model.fc = torch.nn.Identity()
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 @torch.inference_mode()
 def features(model, transform, paths):
+    device = next(model.parameters()).device
     rows = []
     for path in paths:
         with Image.open(path) as image:
-            batch = transform(image.convert("RGB")).unsqueeze(0).cuda()
+            batch = transform(image.convert("RGB")).unsqueeze(0).to(device)
         rows.append(model(batch).cpu().numpy()[0].astype(np.float64))
     features = np.stack(rows)
     if not np.isfinite(features).all():

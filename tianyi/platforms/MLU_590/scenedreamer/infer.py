@@ -2,8 +2,6 @@
 
 import argparse
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -13,10 +11,8 @@ from huggingface_hub import hf_hub_download
 from imaginaire.config import Config
 from imaginaire.utils.trainer import get_model_optimizer_and_scheduler
 
+from tianyi.models.scenedreamer.infer import HERE, generate_terrain
 from tianyi.platforms.MLU_590.precision import set_precision
-
-HERE = Path(__file__).resolve().parents[3] / "models/scenedreamer"
-TERRAIN = Path("/opt/tianyi/scenedreamer/terrain_generator.py")
 
 
 def load_generator(config, checkpoint, seed):
@@ -38,25 +34,8 @@ def generate(config, checkpoint, seed, output_dir, *, reuse_terrain=False, laten
     torch.mlu.manual_seed(seed)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    if reuse_terrain:
-        for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
-            if not (output_dir / name).is_file():
-                raise FileNotFoundError(output_dir / name)
-    else:
-        subprocess.run(
-            [
-                sys.executable,
-                TERRAIN,
-                "--size",
-                str(model.voxel.sample_size),
-                "--seed",
-                str(seed),
-                "--outdir",
-                output_dir,
-            ],
-            cwd=TERRAIN.parent,
-            check=True,
-        )
+    if not reuse_terrain:
+        generate_terrain(model.voxel.sample_size, seed, output_dir)
     model.voxel.next_world(device, str(output_dir), state)
     camera = output_dir / f"camera_{config.inference_args.camera_mode:02d}"
     camera.mkdir(exist_ok=True)
