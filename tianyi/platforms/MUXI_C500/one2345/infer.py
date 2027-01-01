@@ -23,6 +23,7 @@ def generate(image, output, seed):
         snapshot_download(
             REPO,
             revision=REVISION,
+            local_files_only=os.getenv("HF_HUB_OFFLINE") == "1",
             allow_patterns=[
                 "zero123-xl.ckpt",
                 "sam_vit_h_4b8939.pth",
