@@ -38,7 +38,7 @@ def extract_script(text):
     return (text[bpy_import.start() :] if bpy_import else text).strip()
 
 
-def execute_script(script, image):
+def execute_script(script, blender):
     name = f"tianyi-cadbench-{uuid4().hex}"
     command = [
         "docker",
@@ -67,9 +67,7 @@ def execute_script(script, image):
         "OPENBLAS_NUM_THREADS=1",
         "--mount",
         f"type=bind,src={script},dst=/input/script.py,readonly",
-        "--entrypoint",
-        "/opt/blender-4.0.2/blender",
-        image,
+        *blender,
         "--background",
         "--threads",
         "1",
@@ -90,7 +88,7 @@ def execute_script(script, image):
     return result.returncode == 0, result.stdout
 
 
-def score_case(directory, index, case, image):
+def score_case(directory, index, case, run_blender):
     raw = (directory / f"{index:02}.txt").read_text()
     code = extract_script(raw)
     script = directory / f"{index:02}.py"
@@ -108,7 +106,7 @@ def score_case(directory, index, case, image):
             "error": str(error),
         }
 
-    success, log = execute_script(script, image)
+    success, log = run_blender(script)
     script.with_suffix(".blender.log").write_bytes(log)
     return {**result, "syntax_valid": True, "execution_success": success}
 
@@ -123,7 +121,18 @@ def main(
         "--output-dir", type=Path, default=ROOT / "outputs/blenderllm/cadbench"
     )
     args = parser.parse_args()
-    directory = args.output_dir.resolve()
+
+    def run_blender(script):
+        return execute_script(
+            script, ["--entrypoint", "/opt/blender-4.0.2/blender", image]
+        )
+
+    evaluate(
+        args.output_dir.resolve(), launcher, run_blender, build_command=build_command
+    )
+
+
+def evaluate(directory, launcher, run_blender, *, build_command=None):
     directory.mkdir(parents=True, exist_ok=True)
     cases = load_cases()
     (directory / "requests.jsonl").write_text(
@@ -151,7 +160,8 @@ def main(
         check=True,
     )
     details = [
-        score_case(directory, index, case, image) for index, case in enumerate(cases)
+        score_case(directory, index, case, run_blender)
+        for index, case in enumerate(cases)
     ]
     executed = sum(row["execution_success"] for row in details)
     metrics = {
