@@ -1,9 +1,8 @@
-"""Score the Isotropic3D turntable using the archived Inception-v3 KID proxy."""
+"""Score the Isotropic3D turntable with Inception-v3 KID."""
 
 import json
 from pathlib import Path
 
-import cv2
 import numpy as np
 import torch
 from PIL import Image
@@ -22,6 +21,8 @@ TRANSFORM = Compose(
 
 
 def read_turntable(path):
+    import cv2
+
     capture = cv2.VideoCapture(str(path))
     frames = []
     try:
@@ -62,29 +63,31 @@ def off_diagonal_mean(matrix):
     return (matrix.sum() - np.trace(matrix)) / (count * (count - 1))
 
 
-def main(device="cuda"):
-    output = Path("/outputs")
-    generated = read_turntable(output / "generated/turntable.mp4")
-    with (
-        Image.open(output / "fixture/target_02.png") as first,
-        Image.open(output / "fixture/target_03.png") as second,
-    ):
-        reference = [first.convert("RGB"), second.convert("RGB")]
-    weights = torch.hub.load_state_dict_from_url(
-        Inception_V3_Weights.IMAGENET1K_V1.url, progress=True, check_hash=True
-    )
+def load_inception(device):
+    weights = Inception_V3_Weights.IMAGENET1K_V1
+    if device == "cpu":
+        path = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
+        state = torch.load(path, map_location="cpu", weights_only=True)
+    else:
+        state = weights.get_state_dict(weights_only=True)
     model = inception_v3(
         weights=None, aux_logits=False, transform_input=False, init_weights=False
     )
     model.load_state_dict(
-        {
-            key: value
-            for key, value in weights.items()
-            if not key.startswith("AuxLogits.")
-        }
+        {key: value for key, value in state.items() if not key.startswith("AuxLogits.")}
     )
     model.fc = torch.nn.Identity()
-    model.eval().to(device)
+    return model.eval().to(device)
+
+
+def main(device="cuda", read_frames=read_turntable):
+    output = Path("/outputs")
+    generated = read_frames(output / "generated/turntable.mp4")
+    reference = []
+    for name in ("target_02.png", "target_03.png"):
+        with Image.open(output / "fixture" / name) as image:
+            reference.append(image.convert("RGB"))
+    model = load_inception(device)
     real = features(model, reference)
     fake = features(model, generated)
     kid = (
