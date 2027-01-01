@@ -44,6 +44,7 @@ def load_single_file(
     upcast_vae=False,
     clip_directory=None,
     pipeline_config=None,
+    checkpoint_loader=None,
     **components,
 ):
     checkpoint = hf_hub_download(**config["checkpoint"])
@@ -79,7 +80,9 @@ def load_single_file(
         encoder, torch_dtype=torch.float16, local_files_only=True
     )
     tokenizer = CLIPTokenizer.from_pretrained(tokens, local_files_only=True)
-    pipe = StableDiffusionPipeline.from_single_file(
+    if checkpoint_loader is None:
+        checkpoint_loader = StableDiffusionPipeline.from_single_file
+    pipe = checkpoint_loader(
         checkpoint,
         original_config_file=original_config,
         config=pipeline_config,
