@@ -12,8 +12,11 @@ Camera mode 4 renders a 960 × 540 frame with 40 samples per ray. The image is s
 
 ## Evaluation
 
+Prepare the [shared terrain maps and style vectors](../../../../evaluation/scenedreamer_kid/README.md).
+
 ```sh
-python3 evaluation/scenedreamer_kid/evaluate_MLU590.py --model scenedreamer
+python3 evaluation/scenedreamer_kid/evaluate_MLU590.py --model scenedreamer \
+  --terrain-dir outputs/scenedreamer/terrain --latent-dir outputs/scenedreamer/terrain
 ```
 
 Each seed from 42 to 46 generates one landscape. The scorer compares the five original PNGs with [five Wikimedia Commons photographs](../../../../evaluation/scenedreamer_kid/references.json) using Inception-v3 features on MLU590. This small KID sample is specific to the benchmark.

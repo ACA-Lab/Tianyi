@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -38,6 +39,7 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "outputs/scenedreamer/commons_kid"
     )
+    parser.add_argument("--terrain-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
@@ -45,6 +47,14 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
         for seed in SEEDS:
+            if args.terrain_dir is not None:
+                folder = output / f"seed{seed}"
+                folder.mkdir(parents=True, exist_ok=True)
+                for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
+                    source = args.terrain_dir / f"seed{seed}" / name
+                    target = folder / name
+                    if source.resolve() != target.resolve():
+                        shutil.copyfile(source, target)
             subprocess.run(
                 [
                     ROOT / "tianyi/models/scenedreamer/run.sh",
@@ -52,6 +62,7 @@ def main():
                     str(seed),
                     "--output-dir",
                     f"/outputs/seed{seed}",
+                    *(["--reuse-terrain"] if args.terrain_dir is not None else []),
                 ],
                 check=True,
                 env=env,

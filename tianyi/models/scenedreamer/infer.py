@@ -24,7 +24,7 @@ def load_generator(config, checkpoint, seed):
     return wrapped.module.eval().requires_grad_(False), state
 
 
-def generate(config, checkpoint, seed, output_dir):
+def generate(config, checkpoint, seed, output_dir, *, reuse_terrain=False):
     model, state = load_generator(config, checkpoint, seed)
     torch.cuda.empty_cache()
     device = torch.device("cuda")
@@ -32,20 +32,25 @@ def generate(config, checkpoint, seed, output_dir):
     torch.manual_seed(seed)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            sys.executable,
-            TERRAIN,
-            "--size",
-            str(model.voxel.sample_size),
-            "--seed",
-            str(seed),
-            "--outdir",
-            output_dir,
-        ],
-        cwd=TERRAIN.parent,
-        check=True,
-    )
+    if reuse_terrain:
+        for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
+            if not (output_dir / name).is_file():
+                raise FileNotFoundError(output_dir / name)
+    else:
+        subprocess.run(
+            [
+                sys.executable,
+                TERRAIN,
+                "--size",
+                str(model.voxel.sample_size),
+                "--seed",
+                str(seed),
+                "--outdir",
+                output_dir,
+            ],
+            cwd=TERRAIN.parent,
+            check=True,
+        )
     model.voxel.next_world(device, str(output_dir), state)
     camera = output_dir / f"camera_{config.inference_args.camera_mode:02d}"
     camera.mkdir(exist_ok=True)
@@ -58,11 +63,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--reuse-terrain", action="store_true")
     parser.add_argument("--config", type=Path, default=HERE / "landscape.yaml")
     args = parser.parse_args()
     spec = json.loads((HERE / "config.json").read_text())
     checkpoint = hf_hub_download(**spec["checkpoint"])
-    generate(Config(str(args.config)), checkpoint, args.seed, args.output_dir.resolve())
+    generate(
+        Config(str(args.config)),
+        checkpoint,
+        args.seed,
+        args.output_dir.resolve(),
+        reuse_terrain=args.reuse_terrain,
+    )
 
 
 if __name__ == "__main__":

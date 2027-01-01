@@ -25,5 +25,5 @@ uses the same terrain maps as the A100 run for seeds 42–46. Set
 
 ```sh
 python3 -m evaluation.scenedreamer_kid.evaluate_MUXIC500 \
-  --terrain-dir outputs/scenedreamer/commons_kid
+  --terrain-dir outputs/scenedreamer/terrain
 ```

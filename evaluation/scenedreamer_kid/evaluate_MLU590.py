@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -41,6 +42,8 @@ def main():
         type=Path,
         default=ROOT / "outputs/scenedreamer/commons_kid_mlu590",
     )
+    parser.add_argument("--terrain-dir", type=Path)
+    parser.add_argument("--latent-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
@@ -48,6 +51,23 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
         for seed in SEEDS:
+            if args.terrain_dir is not None:
+                folder = output / f"seed{seed}"
+                folder.mkdir(parents=True, exist_ok=True)
+                for name in ("heightmap.npy", "semanticmap.png", "treemap.png"):
+                    source = args.terrain_dir / f"seed{seed}" / name
+                    target = folder / name
+                    if source.resolve() != target.resolve():
+                        shutil.copyfile(source, target)
+            latent_args = []
+            if args.latent_dir is not None:
+                folder = output / f"seed{seed}"
+                folder.mkdir(parents=True, exist_ok=True)
+                source = args.latent_dir / f"seed{seed}" / "latent.npy"
+                target = folder / "latent.npy"
+                if source.resolve() != target.resolve():
+                    shutil.copyfile(source, target)
+                latent_args = ["--latent", f"/outputs/seed{seed}/latent.npy"]
             subprocess.run(
                 [
                     ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh",
@@ -55,6 +75,8 @@ def main():
                     str(seed),
                     "--output-dir",
                     f"/outputs/seed{seed}",
+                    *latent_args,
+                    *(["--reuse-terrain"] if args.terrain_dir is not None else []),
                 ],
                 check=True,
                 env=env,
