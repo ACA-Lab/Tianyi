@@ -6,6 +6,12 @@ checkpoint from Hugging Face and the original OpenAI CLIP ViT-L/14 weights.
 
 ## Inference
 
+Build the [shared A100 math tables](../../../../scripts/build_mlu590_sincos.py)
+once with `python3 -m scripts.build_mlu590_sincos` on A100 and copy
+`$HF_HOME/tianyi/a100-sincos` to the same cache location on MLU590.
+The sampler uses the seed and these tables to generate the initial latent
+for each view. The evaluation keeps a single stream across the 40 views.
+
 Keep the input under the repository so the container can read it.
 Azimuth and elevation are in degrees.
 
