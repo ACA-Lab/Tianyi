@@ -34,7 +34,6 @@ def dispatch(original, block, q, k, v, *, device_type="mlu"):
     op = block.attention_op
     if (
         not getattr(block, MARKER, False)
-        or not block.training
         or not torch.is_grad_enabled()
         or q.device.type != device_type
         or q.ndim != 3
