@@ -2,21 +2,8 @@
 
 from pathlib import Path
 
-import torch.nn.functional as F
-
 from tianyi.models.chem_punk import infer
 from tianyi.platforms.MUXI_C500._fp16_diffusion import clip_attention, configure_sd21
-
-
-def conv3x3(layer, x, *, memory_format):
-    patches = F.unfold(x.float(), 3, padding=layer.padding, stride=layer.stride)
-    output = layer.weight.float().flatten(1) @ patches
-    output = output + layer.bias.float().view(1, -1, 1)
-    height, width = x.shape[-2:]
-    output = output.view(
-        len(x), layer.out_channels, height // layer.stride[0], width // layer.stride[1]
-    )
-    return output.half().contiguous(memory_format=memory_format)
 
 
 def load_pipeline(config):

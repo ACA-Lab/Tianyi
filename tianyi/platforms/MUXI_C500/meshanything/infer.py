@@ -9,9 +9,7 @@ from tianyi.models.meshanything.infer import load_pipeline, main
 
 
 def _project_kv(self, x):
-    # This projection is independent for each point. Batch smaller row blocks
-    # to avoid the C500 long-matrix GEMM dispatch without splitting the
-    # reduction over features. Keep interleaved K/V columns in original order.
+    # Split points to avoid the C500 long-matrix kernel while keeping K/V pairs intact.
     return torch.cat(
         [F.linear(rows, self.weight, self.bias) for rows in x.split(256, dim=-2)],
         dim=-2,

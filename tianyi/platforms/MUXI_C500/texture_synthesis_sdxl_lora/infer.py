@@ -10,7 +10,7 @@ from diffusers.pipelines.stable_diffusion_xl import pipeline_stable_diffusion_xl
 from peft.tuners.lora import model as lora
 
 from tianyi.models.texture_synthesis_sdxl_lora import infer
-from tianyi.platforms.MUXI_C500.kipaki_egyptian_scifi.infer import layer_norm
+from tianyi.platforms.MUXI_C500.clip_norm import clip_layer_norm
 from tianyi.platforms.MUXI_C500.proteus_v0_1.infer import draw_noise
 
 
@@ -36,7 +36,7 @@ def load_pipeline(config):
             layer.forward = partial(conv3x3, layer)
     for layer in pipe.text_encoder_2.modules():
         if isinstance(layer, torch.nn.LayerNorm):
-            layer.forward = partial(layer_norm, layer)
+            layer.forward = partial(clip_layer_norm, layer)
     return pipe
 
 

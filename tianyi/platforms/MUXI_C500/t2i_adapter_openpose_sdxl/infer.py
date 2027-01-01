@@ -7,7 +7,19 @@ import torch
 import torch.nn.functional as F
 
 from tianyi.models.t2i_adapter_openpose_sdxl import infer
-from tianyi.platforms.MUXI_C500.kipaki_egyptian_scifi.infer import group_norm
+
+
+def group_norm(layer, x):
+    groups = layer.num_groups
+    values = x.float().reshape(len(x), groups, -1, x.shape[2] * x.shape[3])
+    mean = values.mean((2, 3), keepdim=True).half().float()
+    variance = values.var((2, 3), correction=0, keepdim=True)
+    inv_std = (variance + layer.eps).rsqrt().half().float()
+    scale = inv_std * layer.weight.float().view(1, groups, -1, 1)
+    bias = layer.bias.float().view(1, groups, -1, 1) - scale * mean
+    # Round the affine result once to FP32 before returning to FP16.
+    output = values.double() * scale.double() + bias.double()
+    return output.float().half().view_as(x).contiguous()
 
 
 def conv3x3(layer, x):
