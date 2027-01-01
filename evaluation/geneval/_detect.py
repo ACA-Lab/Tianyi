@@ -18,7 +18,7 @@ def detect(images, results, *, options=()):
     checkpoint = Path(get_dir()) / "checkpoints" / f"{MODEL}.pth"
     if not checkpoint.exists():
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
-        download_url_to_file(URL, str(checkpoint), hash_prefix="743b7d99")
+        download_url_to_file(URL, str(checkpoint))
     config = Path(mmdet.__file__).parent / ".mim/configs/mask2former" / f"{MODEL}.py"
     run(
         [

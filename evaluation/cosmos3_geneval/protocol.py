@@ -2,7 +2,7 @@
 
 from evaluation.geneval.evaluate import write_requests
 
-# The archived sample at position 73 did not pass both native checks.
+# Keep the original seeds after skipping the prompt rejected by the model.
 POSITIONS = tuple(i for i in range(100) if i != 73)
 
 

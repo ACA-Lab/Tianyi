@@ -2,11 +2,10 @@
 
 import argparse
 import os
-import subprocess
 from pathlib import Path
 
 from evaluation.cosmos3_geneval.protocol import POSITIONS, write_paired_requests
-from evaluation.geneval.evaluate import ROOT, load_prompts, score
+from evaluation.geneval.evaluate import ROOT, load_prompts, run_inference, score
 
 
 def main():
@@ -25,18 +24,7 @@ def main():
     if not args.score_only:
         directory.mkdir(parents=True, exist_ok=True)
         write_paired_requests(directory, prompts)
-        subprocess.run(
-            [
-                ROOT / "scripts/run_a100.sh",
-                "a100-cu124-cosmos3",
-                "python",
-                "-m",
-                "evaluation.cosmos3_geneval.generate",
-                "/outputs/requests.jsonl",
-            ],
-            env=env,
-            check=True,
-        )
+        run_inference(ROOT / "tianyi/models/cosmos3_super_t2i/run.sh", directory, env)
 
     metrics = score(directory, prompts, env)
     print(

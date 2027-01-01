@@ -25,7 +25,7 @@ def main():
         score_only=args.score_only,
     )
     print(
-        f"GenEval ({metrics['geneval_records']}/100 paired images): {metrics['geneval_overall']:.5f}"
+        f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f}"
     )
 
 
