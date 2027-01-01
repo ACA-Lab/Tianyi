@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.kdtalker_vbench.evaluate import PROMPT, ROOT
+from evaluation.kdtalker_vbench.evaluate import PROMPT, ROOT, prepare
 
 
 def main():
@@ -20,14 +20,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     runner = ROOT / "scripts/run_muxic500.sh"
     if not args.score_only:
-        subprocess.run(
-            [runner, "--cpu", "-m", "evaluation.kdtalker_vbench._prepare_MUXIC500"],
-            env={
-                **env,
-                "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/reactivegwm:/opt/tianyi/humo/deps",
-            },
-            check=True,
-        )
+        prepare(output, muxi_runner=runner)
         subprocess.run(
             [
                 ROOT / "tianyi/platforms/MUXI_C500/kdtalker/run.sh",

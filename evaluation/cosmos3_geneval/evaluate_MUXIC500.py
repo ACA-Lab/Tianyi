@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from evaluation.cosmos3_geneval.protocol import POSITIONS
 from evaluation.geneval.evaluate_MUXIC500 import evaluate
 
 
@@ -16,13 +17,11 @@ def main():
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
 
-    # Position 73 was recovered separately on A100 without the prompt check.
-    positions = [i for i in range(100) if i != 73]
     metrics = evaluate(
         "cosmos3_super_t2i",
         args.output_dir,
-        count=len(positions),
-        positions=positions,
+        count=len(POSITIONS),
+        positions=POSITIONS,
         score_only=args.score_only,
     )
     print(

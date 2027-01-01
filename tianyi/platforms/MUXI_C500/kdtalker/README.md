@@ -25,7 +25,7 @@ KDTalker runs 50 DDIM steps per chunk with seed 42. It renders
 ## Evaluation
 
 The [VBench evaluation](../../../../evaluation/kdtalker_vbench/README.md)
-downloads a synthetic portrait and eight seconds of LibriSpeech audio.
+uses the synthetic id0888 portrait and eight seconds of LibriSpeech audio.
 It scores the resulting 200 frames on CPU across nine visual dimensions.
 
 ```sh

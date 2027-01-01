@@ -13,7 +13,9 @@ def main():
     models = ("zero123", "stable_zero123")
     parser.add_argument("--model", required=True, choices=models)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--calibrated", action="store_true")
+    parser.add_argument(
+        "--calibrated", action="store_true", help="Use the default calibrated views."
+    )
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / f"gso_{args.model}-mlu590"
     command = [
@@ -24,11 +26,10 @@ def main():
         f"main('tianyi.platforms.MLU_590', {models!r})",
         "--model",
         args.model,
+        "--calibrated",
         "--output-dir",
         "/outputs",
     ]
-    if args.calibrated:
-        command.append("--calibrated")
     subprocess.run(
         command,
         env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},

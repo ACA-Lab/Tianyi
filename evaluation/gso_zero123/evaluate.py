@@ -33,7 +33,7 @@ def score_view(predicted, target):
     return {"psnr_db": psnr, "global_ssim": float(similarity.mean())}
 
 
-def evaluate(pipeline, output, calibrated):
+def evaluate(pipeline, output):
     model = pipeline.load_model(seed=pipeline.DEFAULT_SEED)
     rows = []
     with ZipFile(rendering_archive()) as archive:
@@ -47,12 +47,10 @@ def evaluate(pipeline, output, calibrated):
                 views, row["members"], row["sha256"], strict=True
             ):
                 save_checked(path, archive.read(member), digest)
-            cameras = [(0, az, pipeline.NOMINAL_DISTANCE) for az in (0, 90, 180, 270)]
-            if calibrated:
-                cameras = [
-                    (cam["elevation_deg"], cam["azimuth_deg"], cam["distance_delta"])
-                    for cam in row["relative_camera"]
-                ]
+            cameras = [
+                (cam["elevation_deg"], cam["azimuth_deg"], cam["distance_delta"])
+                for cam in row["relative_camera"]
+            ]
             predictions = pipeline.generate_views(model, views[0], cameras)
             scores = []
             for index, (prediction, target) in enumerate(
@@ -71,7 +69,7 @@ def evaluate(pipeline, output, calibrated):
                 }
             )
     return {
-        "camera": "calibrated" if calibrated else "nominal",
+        "camera": "calibrated",
         "mean_psnr_db": float(np.mean([r["psnr_db"] for r in rows])),
         "mean_global_ssim": float(np.mean([r["global_ssim"] for r in rows])),
         "objects": rows,
@@ -82,11 +80,13 @@ def main(model_package="tianyi.models", models=("zero123", "stable_zero123")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=models, default="zero123")
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--calibrated", action="store_true")
+    parser.add_argument(
+        "--calibrated", action="store_true", help="Use the default calibrated views."
+    )
     args = parser.parse_args()
     output = args.output_dir or Path("/outputs") / f"gso_{args.model}"
     pipeline = import_module(f"{model_package}.{args.model}.infer")
-    metrics = evaluate(pipeline, output, args.calibrated)
+    metrics = evaluate(pipeline, output)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
 

@@ -1,4 +1,4 @@
-"""Score KDTalker on MLU590 with the published portrait and audio."""
+"""Score KDTalker on MLU590 with the synthetic id0888 portrait and LibriSpeech clip."""
 
 import argparse
 import os

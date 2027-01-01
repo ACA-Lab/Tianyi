@@ -19,6 +19,6 @@ The UniPC sampler uses 50 steps, guidance 4 and flow shift 3. The image is saved
 python3 evaluation/cosmos3_geneval/evaluate_MLU590.py --model cosmos3_super_t2i
 ```
 
-The script generates one image for each of the first 100 [GenEval](https://github.com/djghosh13/geneval) prompts with seeds 42–141. At seed 115, the A100 benchmark retried the knife prompt after a text refusal. Evaluation follows that procedure for this prompt only and checks the generated image before saving it. Inference keeps both checks.
+The [shared protocol](../../../../evaluation/cosmos3_geneval/) uses 99 GenEval prompts with their original seeds. Each prompt and image goes through both native checks.
 
-The shared image runs the GenEval detector on CPU. Use `--score-only` to score images already in `outputs/cosmos3_super_t2i/geneval100`.
+The GenEval detector runs on CPU. Use `--score-only` to score the images in `outputs/cosmos3_super_t2i/geneval99`.

@@ -23,5 +23,5 @@ bash tianyi/platforms/MLU_590/stable_zero123/run.sh \
 python3 evaluation/gso_zero123/evaluate_MLU590.py --model stable_zero123
 ```
 
-The evaluator downloads the registered GSO renderings and scores four fixed
-azimuths on each of ten objects. It reports PSNR and global SSIM.
+The evaluator downloads the registered GSO renderings and scores four calibrated
+views of each of ten objects. It reports PSNR and global SSIM.

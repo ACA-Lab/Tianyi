@@ -1,42 +1,20 @@
-"""Score KDTalker on the published Ben Cardin portrait and audio example."""
+"""Score KDTalker on the synthetic id0888 portrait and LibriSpeech clip."""
 
 import argparse
-import hashlib
 import os
 import subprocess
 from pathlib import Path
-from urllib.request import urlopen
+
+if __package__:
+    from ._prepare_MUXIC500 import prepare
+else:
+    from _prepare_MUXIC500 import prepare
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = (
-    "https://raw.githubusercontent.com/chaolongy/KDTalker/"
-    "f78bf4c9c48d5ee639f45249be86977f7ef5a8dd/example"
-)
-FIXTURES = (
-    (
-        "source_image/WDA_BenCardin1_000.png",
-        "portrait.png",
-        "bfce30c119f762955b7b3fb5ac21053c51d01a50b33838d384aa5a16c0077ea5",
-    ),
-    (
-        "audio_driven/WDA_BenCardin1_000.wav",
-        "driving.wav",
-        "46cba9e5aa26d94ce13ff5eeef3e40e8086337e07f6c3d553497ea1b9f8a5e23",
-    ),
-)
 PROMPT = (
     "Audio-driven talking-head video of a man speaking, generated from "
     "the author demo portrait and driving audio."
 )
-
-
-def prepare(output):
-    for source, name, sha256 in FIXTURES:
-        with urlopen(f"{DATA}/{source}", timeout=60) as response:
-            content = response.read()
-        if hashlib.sha256(content).hexdigest() != sha256:
-            raise ValueError(f"Author fixture differs from the archive: {source}")
-        (output / name).write_bytes(content)
 
 
 def main():

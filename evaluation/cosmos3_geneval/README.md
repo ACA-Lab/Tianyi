@@ -1,29 +1,38 @@
 # Cosmos3 GenEval
 
-```bash
+A100, MLU590 and MetaX C500 use the same 99 prompts from the first 100
+[GenEval](https://github.com/djghosh13/geneval) rows. The shared
+[selection](protocol.py) excludes zero-based position 73 because the archived
+sample did not pass both native safety checks. Each generation runs the native
+prompt and output checks.
+
+Seeds are `42 + original position`. The output folders use consecutive indices
+`00000` through `00098`. For example, folder `00073` holds original position
+74 with seed 116. GenEval averages the accuracy of the 79 single-object
+prompts and the accuracy of the 20 two-object prompts with equal weight.
+
+Run the corresponding command from the repository root. Use a separate output
+directory for each platform. Add `--score-only` to score an existing batch
+of 99 images and write `geneval_metrics.json`.
+
+## A100
+
+```sh
 GPU_ID=0 python -m evaluation.cosmos3_geneval.evaluate
 ```
 
-The archived A100 run scored 0.99375 on the first 100 prompts of [GenEval](https://github.com/djghosh13/geneval). This subset covers single-object and two-object prompts. The evaluator keeps their original order and uses seeds 42–141, CUDA 12.4 for generation and CUDA 11.7 for GenEval scoring.
+Generation uses CUDA 12.4 and scoring uses CUDA 11.7.
 
-The archive combines 99 samples generated with the native prompt check and one recovered sample at zero-based position 73. The output of the recovered fixture goes through the native output check after decoding. Add `--score-only` to evaluate existing images and write `geneval_metrics.json`.
+## MLU590
+
+```sh
+MLU_CARD=0 python3 evaluation/cosmos3_geneval/evaluate_MLU590.py --model cosmos3_super_t2i
+```
 
 ## MetaX C500
 
-Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/cosmos3_super_t2i/README.md#inference)
-and run from the repository root. Add `--score-only` to reuse the 99 images.
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/cosmos3_super_t2i/README.md#inference).
 
 ```sh
 python3 -m evaluation.cosmos3_geneval.evaluate_MUXIC500
 ```
-
-The paired comparison includes only samples that went through both native
-safety checks on both platforms. It excludes the recovered A100 sample at
-zero-based position 73. Seeds remain `42 + original position`, so position
-74 uses seed 116. The CPU scorer averages accuracy over the 79 single-object
-and 20 two-object prompts with equal weight for each group.
-
-| Paired subset | Single object | Two objects | GenEval |
-| --- | ---: | ---: | ---: |
-| A100 | 78/79 | 20/20 | 0.99367 |
-| C500 | 78/79 | 19/20 | 0.96867 |

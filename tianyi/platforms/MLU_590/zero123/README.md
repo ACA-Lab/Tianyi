@@ -10,7 +10,7 @@ bash tianyi/platforms/MLU_590/zero123/run.sh \
   --azimuth 90 --output /outputs/view.png
 ```
 
-The evaluator scores four views of each of ten Google Scanned Objects and reports PSNR and global SSIM. The default azimuths are 0°, 90°, 180° and 270°.
+The evaluator scores four views of each of ten Google Scanned Objects and reports PSNR and global SSIM. Each view uses the calibrated relative camera in [fixtures.json](../../../../evaluation/gso_zero123/fixtures.json).
 
 ```sh
 python3 evaluation/gso_zero123/evaluate_MLU590.py --model zero123

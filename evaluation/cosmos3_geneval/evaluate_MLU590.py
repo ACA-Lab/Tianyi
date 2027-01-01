@@ -1,4 +1,4 @@
-"""Evaluate Cosmos3 Super on the first 100 GenEval prompts."""
+"""Evaluate Cosmos3 Super on the 99 shared GenEval prompts."""
 
 import argparse
 import json
@@ -10,7 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from evaluation.geneval.evaluate import PROMPTS, ROOT, summarize, write_requests
+from evaluation.cosmos3_geneval.protocol import POSITIONS, write_paired_requests
+from evaluation.geneval.evaluate import PROMPTS, ROOT, summarize
 
 RUN = ROOT / "scripts/run_mlu590.sh"
 
@@ -21,10 +22,10 @@ def main():
         "--model", choices=["cosmos3_super_t2i"], default="cosmos3_super_t2i"
     )
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/cosmos3_super_t2i/geneval100"
+        "--output-dir", type=Path, default=ROOT / "outputs/cosmos3_super_t2i/geneval99"
     )
     parser.add_argument(
-        "--score-only", action="store_true", help="Score the existing 100 images."
+        "--score-only", action="store_true", help="Score the existing 99 images."
     )
     args = parser.parse_args()
 
@@ -38,11 +39,12 @@ def main():
         capture_output=True,
         text=True,
     )
-    prompts = [json.loads(row) for row in rows.stdout.splitlines()[:100]]
-    if len(prompts) != 100:
-        raise ValueError("Expected 100 GenEval prompts")
+    lines = rows.stdout.splitlines()
+    if len(lines) <= max(POSITIONS):
+        raise ValueError("Expected the first 100 GenEval prompts")
+    prompts = [json.loads(lines[i]) for i in POSITIONS]
     if not args.score_only:
-        write_requests(directory, prompts)
+        write_paired_requests(directory, prompts)
         run(
             [RUN, "--cosmos3-super", "-m", "evaluation.cosmos3_geneval.generate_MLU590"]
         )

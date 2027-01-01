@@ -15,8 +15,8 @@ tianyi/platforms/MLU_590/kdtalker/run.sh \
   --output /outputs/kdtalker.mp4
 ```
 
-The evaluation uses the same author demo as A100 and averages the nine
-available VBench dimensions. [Evaluation protocol](../../../../evaluation/kdtalker_vbench/README.md)
+All three devices use the synthetic id0888 portrait and eight seconds of
+LibriSpeech audio for the nine VBench dimensions. [Evaluation protocol](../../../../evaluation/kdtalker_vbench/README.md)
 
 ```bash
 python3 evaluation/kdtalker_vbench/evaluate_MLU590.py --model kdtalker

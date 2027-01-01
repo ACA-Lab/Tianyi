@@ -1,10 +1,23 @@
 # Zero-1-to-3 on Google Scanned Objects
 
-The evaluation downloads the public IBRNet renderings and uses ten objects with one source and four target views each. The archived nominal-angle diagnostic yielded **14.867199337461335 dB** PSNR and **0.6329579438435422** global SSIM. With the published per-view relative cameras, the archived scores were **15.704589238158155 dB** and **0.6995025038820877**. [Frozen view list](fixtures.json)
+Zero-1-to-3 and Stable Zero123 use the same ten objects from the public IBRNet renderings on A100, MLU590 and C500. Each object has one source and four target views. For each target, the evaluator reads the relative elevation, azimuth and distance from [fixtures.json](fixtures.json). Each run sets the seed once for all 40 views, using 428 for Zero-1-to-3 and 1933 for Stable Zero123.
+
+The A100 and MLU590 commands still accept `--calibrated`. Both use the same per-view cameras by default.
+
+## A100
+
+The archived Zero-1-to-3 scores were **15.704589238158155 dB** PSNR and **0.6995025038820877** global SSIM.
 
 ```sh
 bash scripts/run_a100.sh a100-cu124-zero123 python -m evaluation.gso_zero123.evaluate
-bash scripts/run_a100.sh a100-cu124-zero123 python -m evaluation.gso_zero123.evaluate --calibrated --output-dir /outputs/gso_zero123_calibrated
+bash scripts/run_a100.sh a100-cu124-stable-zero123 python -m evaluation.gso_zero123.evaluate --model stable_zero123
+```
+
+## MLU590
+
+```sh
+python3 -m evaluation.gso_zero123.evaluate_MLU590 --model zero123
+python3 -m evaluation.gso_zero123.evaluate_MLU590 --model stable_zero123
 ```
 
 ## Zero-1-to-3 on MetaX C500

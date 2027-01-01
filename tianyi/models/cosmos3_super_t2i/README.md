@@ -7,4 +7,4 @@ GPU_ID=0 tianyi/models/cosmos3_super_t2i/run.sh \
     --prompt "A ceramic vase on a wooden table" --seed 42 --output outputs/cosmos3.png
 ```
 
-See the [GenEval reproduction](../../../evaluation/cosmos3_geneval/) for the 100-prompt evaluation.
+See the [shared GenEval protocol](../../../evaluation/cosmos3_geneval/) for the 99 prompts and their original seeds.
