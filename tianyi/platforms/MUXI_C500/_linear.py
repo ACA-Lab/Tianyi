@@ -35,3 +35,12 @@ def linear_blocks(x, weight, bias, *, rows, columns, tile_rows=False):
         output = linear(values)
     output = output[:count, :out_features].contiguous()
     return output.view(*x.shape[:-1], out_features)
+
+
+def token_projection(values, weight, *, columns):
+    # Each group of 128 tokens sees every input channel.
+    groups = values.contiguous().view(-1, 128, weight.size(1))
+    parts = []
+    for block in weight.split(columns):
+        parts.append(torch.bmm(groups, block.t().expand(len(groups), -1, -1)))
+    return torch.cat(parts, dim=-1).view(-1, weight.size(0))
