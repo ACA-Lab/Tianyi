@@ -12,6 +12,7 @@ from diffusers.utils.torch_utils import randn_tensor
 
 from tianyi.models.meina_mix_v10 import infer
 from tianyi.platforms.MUXI_C500._philox import philox_words
+from tianyi.platforms.MUXI_C500._sd15_projections import use_spatial_projections
 from tianyi.platforms.MUXI_C500.ldm_text2im_large_256.noise import sine
 
 
@@ -34,11 +35,19 @@ def draw_noise(shape, generator, device, dtype):
     return sample.copy_(torch.from_numpy(values).view_as(sample))
 
 
+def load_pipeline(config):
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    pipe = infer.load_pipeline(config)
+    use_spatial_projections(pipe.unet)
+    return pipe
+
+
 if __name__ == "__main__":
     with (
         patch.object(pipeline_stable_diffusion, "randn_tensor", draw_noise),
         patch.object(scheduling_k_dpm_2_ancestral_discrete, "randn_tensor", draw_noise),
     ):
         infer.run_cli(
-            infer.load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__
+            load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__
         )

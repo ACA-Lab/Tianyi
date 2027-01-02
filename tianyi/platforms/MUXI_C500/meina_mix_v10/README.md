@@ -11,7 +11,7 @@ bash tianyi/platforms/MUXI_C500/meina_mix_v10/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/meina_mix_v10/bench.png
 ~~~
 
-The KDPM2 ancestral sampler generates a 512 × 512 image in 20 steps with guidance 7.5, linear timestep spacing and Karras sigmas disabled.
+The KDPM2 ancestral sampler generates a 512 × 512 image in 20 steps with guidance 7.5, linear timestep spacing and Karras sigmas disabled. C500 tiles the UNet projections and output convolution while keeping a single random stream for the initial noise and each ancestral step.
 
 ## Evaluation
 

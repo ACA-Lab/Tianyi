@@ -4640,7 +4640,7 @@ Use the [MeinaMix V10 setup](../../tianyi/platforms/MUXI_C500/meina_mix_v10/READ
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model meina_mix_v10
 ~~~
 
-The CPU detector scores the first 100 prompts. The mean of the single-object and two-object accuracies was 0.68750 on C500 and 0.66875 on A100.
+The CPU detector scores the first 100 prompts. GenEval averages the single-object and two-object accuracies.
 
 ### Hotshot SDXL-512 on MetaX C500
 
