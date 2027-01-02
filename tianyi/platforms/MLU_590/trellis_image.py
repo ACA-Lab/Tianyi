@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 import torch
@@ -11,6 +11,37 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 
 from tianyi.platforms.MLU_590.precision import set_precision
+
+
+def voxel_mean(features, coords, parents, count):
+    """Pool unique 2x2x2 children in spatial order, including the zero row."""
+    z, y, x = coords[:, 1:].unbind(1)
+    child = (z % 2) * 4 + (y % 2) * 2 + (x % 2)
+    slots = parents * 8 + child
+    # Every child has exactly one writer. Atomic FP16 scatter_add can round
+    # differently on successive evaluations of the same sparse structure.
+    packed = features.new_zeros((count * 8, features.shape[1] + 1))
+    packed[slots, :-1] = features
+    packed[slots, -1] = 1
+    sums = packed.view(count, 8, -1).sum(dim=1, dtype=torch.float32)
+    return (sums[:, :-1] / (sums[:, -1:] + 1)).to(features.dtype)
+
+
+def pool_features(module, inputs, output):
+    source = inputs[0]
+    parents = output.get_spatial_cache("upsample_(2, 2, 2)_idx")
+    pooled = voxel_mean(source.feats, source.coords, parents, len(output.coords))
+    return output.replace(pooled)
+
+
+@contextmanager
+def stable_pooling(pipe):
+    # Keep TRELLIS's own coordinate layout and the inverse map used by upsampling.
+    pool = pipe.models["slat_flow_model"].input_blocks[-1].updown
+    if pool.factor != 2:
+        raise ValueError("Expected 2x2x2 TRELLIS downsampling")
+    with pool.register_forward_hook(pool_features):
+        yield
 
 
 def reconstruct(images, output, seed=42, steps=8, *, config, adapt=None):

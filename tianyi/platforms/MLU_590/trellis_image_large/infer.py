@@ -45,16 +45,20 @@ def latent_attention(q, k, v):
 def attention_rows(rows, k, v):
     # Accumulate in FP32, rounding only the unnormalized probabilities to FP16.
     x = rows.float()
+    # Keep the scale and running maximum in the same order as the A100
+    # softmax. The four lanes each own a pair of keys per eight columns.
+    log2_scale = x.new_tensor(0.125 * 1.4426950408889634)
     peak = None
     for start in reversed(range(0, k.shape[-2], 128)):
         tile = slice(start, start + 128)
-        scores = (x @ k[..., tile, :].float().transpose(-2, -1)) * 0.125
+        scores = x @ k[..., tile, :].float().transpose(-2, -1)
         maximum = scores.amax(-1, keepdim=True)
         if peak is not None:
             maximum = torch.maximum(peak, maximum)
-            scale = (peak - maximum).exp()
-        weights = (scores - maximum).exp()
-        total = weights.sum(-1, keepdim=True)
+            scale = torch.exp2((peak - maximum) * log2_scale)
+        weights = torch.exp2(torch.addcmul(-maximum * log2_scale, scores, log2_scale))
+        padded = F.pad(weights, (0, -weights.shape[-1] % 8))
+        total = padded.unflatten(-1, (-1, 4, 2)).sum(dim=(-3, -1))
         values = weights.half().float() @ v[..., tile, :].float()
         if peak is None:
             numerator, denominator = values, total
@@ -62,7 +66,8 @@ def attention_rows(rows, k, v):
             numerator = numerator * scale + values
             denominator = denominator * scale + total
         peak = maximum
-    return (numerator / denominator).half()
+    a, b, c, d = denominator.split(1, dim=-1)
+    return (numerator * ((a + c) + (b + d)).reciprocal()).half()
 
 
 @contextmanager
@@ -91,23 +96,16 @@ def adapt(pipe):
 
     dense = full_attn.sdpa
     sparse = mlu_sdpa.scaled_dot_product_attention
-    sample = pipe.sample_sparse_structure
 
-    def sample_structure(*args, **kwargs):
-        full_attn.sdpa = structure.attention
-        try:
-            return sample(*args, **kwargs)
-        finally:
-            full_attn.sdpa = latent_attention
-
-    pipe.sample_sparse_structure = sample_structure
+    # Apply the same online softmax and probability rounding to both stages.
+    full_attn.sdpa = latent_attention
     mlu_sdpa.scaled_dot_product_attention = latent_attention
     try:
-        yield
+        with trellis_image.stable_pooling(pipe):
+            yield
     finally:
         full_attn.sdpa = dense
         mlu_sdpa.scaled_dot_product_attention = sparse
-        pipe.sample_sparse_structure = sample
 
 
 def reconstruct(images, output):
