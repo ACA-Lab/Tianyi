@@ -27,6 +27,9 @@ bash tianyi/platforms/MUXI_C500/coloringbook_redmond_v2/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
+C500 uses 77-row blocks for CLIP-G and fixed FP16 blocks for the UNet
+while keeping the Euler schedule and the adapter scale.
+
 ## Evaluation
 
 Keep the same card and asset directory selected.
