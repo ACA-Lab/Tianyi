@@ -4,7 +4,7 @@ SDXL PaperCutouts DreamBooth adds a paper-cut style to SDXL 1.0. The runner down
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the [shared image](../README.md#setup) and select a C500 card.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sdxl_paper_cutouts/run.sh \
@@ -12,9 +12,11 @@ bash tianyi/platforms/MUXI_C500/sdxl_paper_cutouts/run.sh \
   --seed 42 --output /outputs/sdxl-paper-cutouts.png
 ```
 
+C500 splits the rank-eight UNet projection into blocks of 64 rows and keeps the LoRA scale from the [A100 configuration](../../../models/sdxl_paper_cutouts/config.json).
+
 ## Evaluation
 
-The evaluator scores object presence and counts using the 100 GenEval prompts. Both C500 and A100 scored **0.21250**. [GenEval data and evaluation](../../../../evaluation/geneval/README.md)
+The evaluator scores object presence and counts using the 100 GenEval prompts. [GenEval data and evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_paper_cutouts
