@@ -1,6 +1,18 @@
 """Generate images with Trinart Stable Diffusion v2 on MetaX C500."""
 
-from runpy import run_module
+from pathlib import Path
+
+from tianyi.models.trinart_stable_diffusion_v2 import infer
+from tianyi.platforms.MUXI_C500._clip_attention import use_clip_attention
+from tianyi.platforms.MUXI_C500._sd15_projections import load_tiled_pipeline
+
+
+def load_pipeline(config):
+    pipe = load_tiled_pipeline(config)
+    pipe.text_encoder.set_attn_implementation("eager")
+    use_clip_attention(pipe.text_encoder)
+    return pipe
+
 
 if __name__ == "__main__":
-    run_module("tianyi.models.trinart_stable_diffusion_v2.infer", run_name="__main__")
+    infer.run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
