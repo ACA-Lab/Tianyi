@@ -53,10 +53,12 @@ def use_fixed_projections(unet):
             layer.forward = partial(project, layer, rows=192, columns=640)
 
 
-def load_tiled_pipeline(config):
+def load_tiled_pipeline(
+    config, *, loader=stable_diffusion.load_pipeline, outputs=(".to_out.0",)
+):
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    pipe = stable_diffusion.load_pipeline(config)
+    pipe = loader(config)
     for name, layer in pipe.unet.named_modules():
         if type(layer) is not torch.nn.Linear or layer.bias is None:
             continue
@@ -65,7 +67,7 @@ def load_tiled_pipeline(config):
             name == "time_embedding.linear_2" or name.endswith(".time_emb_proj")
         ):
             rows, columns = 8, 128
-        elif width == channels == 640 and name.endswith(".to_out.0"):
+        elif width == channels == 640 and name.endswith(outputs):
             rows, columns = 2048, 672
         elif (width, channels) == (5120, 1280):
             rows, columns = 192, 640

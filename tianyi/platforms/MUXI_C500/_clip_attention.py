@@ -83,3 +83,27 @@ def use_eager_clip(text_encoder):
     for layer in text_encoder.text_model.encoder.layers:
         attention = layer.self_attn
         attention.forward = MethodType(CLIPAttention.forward, attention)
+
+
+def causal_attention(attn, hidden_states, **kwargs):
+    # CLIP uses a triangular mask for fixed-length text inputs.
+    batch, length, width = hidden_states.shape
+
+    def split(projection):
+        values = projection(hidden_states)
+        return values.view(batch, length, attn.num_heads, attn.head_dim).transpose(1, 2)
+
+    output = F.scaled_dot_product_attention(
+        split(attn.q_proj),
+        split(attn.k_proj),
+        split(attn.v_proj),
+        is_causal=True,
+        scale=attn.scale,
+    )
+    output = output.transpose(1, 2).reshape(batch, length, width)
+    return attn.out_proj(output), None
+
+
+def use_clip_attention(text_encoder):
+    for block in text_encoder.text_model.encoder.layers:
+        block.self_attn.forward = partial(causal_attention, block.self_attn)
