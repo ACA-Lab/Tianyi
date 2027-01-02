@@ -20,6 +20,7 @@ bash tianyi/platforms/MUXI_C500/baka_diffusion/run.sh \
 
 Run [GenEval](../../../../evaluation/geneval/MUXI_C500.md#baka-diffusion-on-metax-c500)
 on the first 100 prompts with seeds 42–141. Each prompt produces one image.
+C500 scored 0.72500 and A100 scored 0.70625.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model baka_diffusion
