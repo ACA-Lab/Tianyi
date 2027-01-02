@@ -7,15 +7,19 @@ downloads the pinned Diffusers checkpoint.
 [Qualcomm model card](https://huggingface.co/qualcomm/Stable-Diffusion-v1.5) ·
 [Checkpoint](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-v1-5/files?Revision=dc983240dd78d8251f6bbad75fd837e54006b3cc)
 
-Run inference from the repository root with the shared MUXI C500 image.
+## Inference
+
+Run from the repository root with the [shared C500 image](../README.md#setup).
+C500 tiles the UNet projections after loading the ModelScope checkpoint.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/qai_sd15_cuda/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The evaluator uses the same 100 GenEval prompts and seeds as A100. The mean
-category accuracy was 0.65000 on A100 and 0.64375 on C500.
+## Evaluation
+
+The evaluator uses the same 100 GenEval prompts and seeds as A100.
 [GenEval dataset and setup](../../../../evaluation/geneval/README.md)
 
 ```sh
