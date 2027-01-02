@@ -5589,8 +5589,7 @@ loads the Miorine adapter from ikuseiso’s collection. It uses the same
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ikuseiso_miorine_lora
 ```
 
-GenEval averaged the two category accuracies. The overall score was
-0.6000 on C500 and 0.6250 on A100.
+GenEval averages the single-object and two-object accuracies.
 
 ## Z-Image-Turbo Training Adapter v2 on MetaX C500
 
