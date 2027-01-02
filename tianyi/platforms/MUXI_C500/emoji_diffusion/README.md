@@ -3,6 +3,7 @@
 Emoji Diffusion is a Stable Diffusion model that turns text prompts into
 emoji-style illustrations. The launcher downloads the published model and
 uses its PNDM scheduler, FP16 weights, 50 steps and guidance scale 7.5.
+CLIP runs causal attention on C500.
 [Published model](https://huggingface.co/valhalla/emoji-diffusion/tree/590d926ba61e02781bfd4935112015d4432f501d)
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
