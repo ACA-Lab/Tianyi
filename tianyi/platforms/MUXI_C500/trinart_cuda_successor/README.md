@@ -16,11 +16,13 @@ bash tianyi/platforms/MUXI_C500/trinart_cuda_successor/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/trinart_cuda_successor/bench.png
 ```
 
+C500 uses fixed FP16 blocks for the UNet time embeddings, attention and
+feed-forward projections.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
-with seeds 42–141. C500 scored 54/80 on single-object prompts and 3/20 on
-two-object prompts, for a category mean of 0.4125.
+with seeds 42–141. GenEval averages the two category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_cuda_successor
