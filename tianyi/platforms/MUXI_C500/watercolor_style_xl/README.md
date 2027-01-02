@@ -4,12 +4,14 @@ This LoRA gives SDXL images a watercolor style. Both platforms apply the adapter
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated card's render node. [C500 setup](../README.md#setup)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/watercolor_style_xl/run.sh \
   --prompt "a quiet harbor at sunrise" --seed 42 --output /outputs/harbor.png
 ```
+
+C500 tiles the CLIP-G and UNet projections in FP16 and reuses the [A100 loader](../../../models/watercolor_style_xl/infer.py) for FP32 decoding.
 
 ## Evaluation
 
@@ -17,4 +19,4 @@ bash tianyi/platforms/MUXI_C500/watercolor_style_xl/run.sh \
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model watercolor_style_xl
 ```
 
-Both platforms scored **0.0875** on the same 100 GenEval prompts after aligning the VAE decode precision. [GenEval dataset and scoring](../../../../evaluation/geneval/README.md)
+Use the first 100 [GenEval prompts](../../../../evaluation/geneval/README.md) and CPU seeds 42–141.
