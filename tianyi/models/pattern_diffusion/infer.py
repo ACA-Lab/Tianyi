@@ -48,9 +48,4 @@ def main(device="cuda:0"):
 
 
 if __name__ == "__main__":
-    run_cli(
-        load_pattern,
-        Path(__file__).with_name("config.json"),
-        __doc__,
-        generate=generate,
-    )
+    main()
