@@ -384,30 +384,6 @@ METRICS = {
 }
 
 
-def write_krea_fp8_requests(output, score_only):
-    rows = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    rows[10] = {
-        "fixture_id": "vbench-15-010-alt643",
-        "source_index": 643,
-        "prompt": (
-            "A boat sailing leisurely along the Seine River with the Eiffel Tower "
-            "in background, in super slow motion"
-        ),
-        "seed": 52,
-    }
-    output.mkdir(parents=True, exist_ok=True)
-    (output / "fixtures.json").write_text(json.dumps(rows, indent=2) + "\n")
-    if not score_only:
-        with (output / "requests.jsonl").open("w") as stream:
-            for row in rows:
-                request = {
-                    "prompt": row["prompt"],
-                    "seed": row["seed"],
-                    "output": f"/outputs/videos/{row['fixture_id']}.mp4",
-                }
-                stream.write(json.dumps(request) + "\n")
-
-
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
@@ -623,8 +599,6 @@ def evaluate_variant(model, output, score_only, variant=None):
         options = json.loads(config.read_text())
     metric = options.get("vbench_metric", METRICS.get(model))
     cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
-    if model == "krea_realtime_video_fp8":
-        write_krea_fp8_requests(output, score_only)
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         prompts = None
@@ -639,10 +613,9 @@ def evaluate_variant(model, output, score_only, variant=None):
                     f"Capture the A100 initial noise in {output / 'a100-noise'}"
                 )
             initial_noise_dir = "/outputs/a100-noise"
-        if model != "krea_realtime_video_fp8":
-            write_requests(
-                output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
-            )
+        write_requests(
+            output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
+        )
         if model in {
             "hunyuan_video_t2v_q4_k_m",
             "hunyuanvideo_tuxemons",
@@ -757,9 +730,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         )
         return
     fixtures = []
-    if model == "krea_realtime_video_fp8":
-        fixtures = ["--fixtures", "/outputs/fixtures.json"]
-    elif count := options.get("vbench_sample_count"):
+    if count := options.get("vbench_sample_count"):
         fixtures = [
             "--fixtures",
             f"/workspace/evaluation/vbench_t2v/fixtures{count}.json",
