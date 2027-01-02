@@ -4,16 +4,18 @@ AOM3 HLL4 Final is a Stable Diffusion checkpoint for anime illustrations. C500 a
 
 ## Inference
 
-Build the shared C500 image and select a render node. The launcher downloads the pinned checkpoint and CLIP assets on first use. [C500 setup](../whitebox_cartoonizer/README.md) · [AOM3 HLL4 Final weights](https://huggingface.co/hollowstrawberry/holotard/tree/30323ed714a1ac4f22ea11be2e49f19be7f06545/models)
+Build the shared C500 image and select a render node. The launcher downloads the pinned checkpoint and CLIP assets on first use. [C500 setup](../README.md#setup) · [AOM3 HLL4 Final weights](https://huggingface.co/hollowstrawberry/holotard/tree/30323ed714a1ac4f22ea11be2e49f19be7f06545/models)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/aom3_hll4_final/run.sh \
   --prompt 'an anime illustration of a pedestrian bridge over a canal' --seed 42 --output /outputs/canal.png
 ```
 
+C500 tiles the UNet projections and computes the last three decoder normalizations from the group mean and standard deviation in FP16.
+
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.54375** on C500 and **0.55625** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) scores one image per prompt for the first 100 prompts with seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aom3_hll4_final
