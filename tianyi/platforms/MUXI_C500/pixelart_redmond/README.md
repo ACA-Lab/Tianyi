@@ -11,6 +11,8 @@ bash tianyi/platforms/MUXI_C500/pixelart_redmond/run.sh \
   --prompt "a photo of a bench" --seed 42 --output /outputs/pixelart_redmond.png
 ```
 
+C500 pads the attention value heads for the FP16 matrix product, then removes the extra columns before the output projection. The LoRA stays active throughout denoising.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) runs the first 100 prompts unchanged with seeds 42–141. It measures object and count accuracy without adding a style trigger.
