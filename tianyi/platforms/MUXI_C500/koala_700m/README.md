@@ -4,8 +4,8 @@
 is a text-to-image model with a distilled SDXL UNet. It uses the
 [A100 configuration](../../../models/koala_700m/config.json) with FP16
 weights, 50 Euler steps, guidance 7.5 and an empty negative prompt.
-On C500, CLIP-G carries residuals in FP32. Its attention projections
-and the UNet’s 3 × 3 convolutions round to FP16 before adding the bias.
+C500 runs the CLIP-G feed-forward projection, UNet time embeddings and
+attention projections in fixed FP16 blocks.
 
 ## Inference
 
@@ -21,7 +21,7 @@ bash tianyi/platforms/MUXI_C500/koala_700m/run.sh \
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100
-prompts with CPU seeds 42–141. Both platforms scored 0.325.
+prompts with CPU seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model koala_700m
