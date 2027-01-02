@@ -1,76 +1,78 @@
-"""Generate images with the AmbientMix high-resolution preset."""
+"""Generate images with the AmbientMix high-resolution preset on MetaX C500."""
 
+from functools import partial
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
-from diffusers import DPMSolverMultistepScheduler, StableDiffusionImg2ImgPipeline
-from huggingface_hub import hf_hub_download
-from PIL import Image
-from spandrel import ModelLoader
+from torch.nn import functional as F
 
-from tianyi.models import spandrel_sr
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.ambientmix import infer
 from tianyi.platforms.MUXI_C500.kontext_attention import chunked_attention
-from tianyi.platforms.MUXI_C500.x_mix_v2.pipeline import (
-    conditioning,
-    load_legacy_weights,
-    load_pipeline,
-)
+
+
+def aligned_attention(
+    query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, **kwargs
+):
+    # Split the 120 × 80 refinement grid along the query axis only.
+    if (
+        query.ndim == 4
+        and attn_mask is None
+        and not dropout_p
+        and not is_causal
+        and query.size(-2) == key.size(-2) == 9600
+    ):
+        return torch.cat(
+            [
+                chunked_attention(rows.contiguous(), key, value, **kwargs)
+                for rows in query.split(3200, dim=-2)
+            ],
+            dim=-2,
+        )
+    return chunked_attention(
+        query,
+        key,
+        value,
+        attn_mask=attn_mask,
+        dropout_p=dropout_p,
+        is_causal=is_causal,
+        **kwargs,
+    )
+
+
+def context_projection(layer, x):
+    # Contiguous weights keep the two guidance batches independent on C500.
+    weight = layer.weight.t().expand(len(x), -1, -1).contiguous()
+    return torch.bmm(x, weight)
+
+
+def time_basis(frequencies, timesteps):
+    angles = timesteps[:, None].float() * frequencies
+    return torch.cat((angles.cos(), angles.sin()), dim=-1)
 
 
 def load_model(config):
-    pipe = load_pipeline(config, scheduler_class=DPMSolverMultistepScheduler)
-    pipe.scheduler = DPMSolverMultistepScheduler.from_config(
-        pipe.scheduler.config, **config["scheduler"]
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    pipe, upscaler, refine = infer.load_model(config, device="cuda:0")
+    frequencies = torch.load(
+        "/assets/ambientmix-frequencies.pt", weights_only=True, map_location=pipe.device
     )
-    embeddings = config["embeddings"]
-    easy = hf_hub_download(**embeddings["EasyNegative"])
-    pipe.load_textual_inversion(easy, token="EasyNegative")
-    hand = embeddings["badhandv4"].copy()
-    weights = load_legacy_weights(hand, hand.pop("sha256"))
-    (tensor,) = weights["string_to_param"].values()
-    pipe.load_textual_inversion(tensor.contiguous(), token="badhandv4")
-    checkpoint = hf_hub_download(**config["upscaler"])
-    upscaler = ModelLoader().load_from_file(checkpoint).eval().to(pipe.device)
-    return pipe, upscaler, StableDiffusionImg2ImgPipeline.from_pipe(pipe)
-
-
-@torch.inference_mode()
-def generate(
-    model,
-    prompt,
-    *,
-    seed,
-    negative_prompt,
-    clip_skip,
-    upscale,
-    hires_steps,
-    hires_denoise,
-    **sampling,
-):
-    pipe, upscaler, refine = model
-    inputs = conditioning(pipe, prompt, negative_prompt, clip_skip, seed)
-    initial = pipe(**inputs, **sampling).images[0]
-    size = (round(initial.width * upscale), round(initial.height * upscale))
-    enlarged = spandrel_sr.upscale(upscaler, initial)
-    return refine(
-        **inputs,
-        image=enlarged.resize(size, Image.Resampling.LANCZOS),
-        guidance_scale=sampling["guidance_scale"],
-        strength=hires_denoise,
-        num_inference_steps=round(hires_steps / hires_denoise),
-    ).images[0]
-
-
-def main():
-    torch.nn.functional.scaled_dot_product_attention = chunked_attention
-    run_cli(
-        load_model,
-        Path(__file__).with_name("config.json"),
-        __doc__,
-        generate=generate,
-    )
+    pipe.unet.time_proj.forward = partial(time_basis, frequencies)
+    for name, layer in pipe.unet.named_modules():
+        if name.endswith((".attn2.to_k", ".attn2.to_v")) and (
+            layer.in_features,
+            layer.out_features,
+        ) == (768, 320):
+            layer.forward = partial(context_projection, layer)
+    return pipe, upscaler, refine
 
 
 if __name__ == "__main__":
-    main()
+    with patch.object(F, "scaled_dot_product_attention", aligned_attention):
+        infer.run_cli(
+            load_model,
+            Path(infer.__file__).with_name("config.json"),
+            __doc__,
+            generate=infer.generate,
+        )
