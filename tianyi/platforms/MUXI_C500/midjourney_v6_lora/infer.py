@@ -3,16 +3,10 @@
 from functools import partial
 
 import torch
-from torch.nn import functional as F
 
 from tianyi.models.midjourney_v6_lora import infer
+from tianyi.platforms.MUXI_C500._linear import project_rank
 from tianyi.platforms.MUXI_C500._sd15_projections import use_lora_projections
-
-
-def project_rank(layer, x):
-    # Pad only the output units of the low-rank projection.
-    weight = F.pad(layer.weight, (0, 0, 0, 128 - layer.out_features))
-    return F.linear(x, weight)[..., : layer.out_features].contiguous()
 
 
 def load_pipeline(config):

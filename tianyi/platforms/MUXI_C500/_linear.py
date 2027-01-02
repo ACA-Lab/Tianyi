@@ -44,3 +44,9 @@ def token_projection(values, weight, *, columns):
     for block in weight.split(columns):
         parts.append(torch.bmm(groups, block.t().expand(len(groups), -1, -1)))
     return torch.cat(parts, dim=-1).view(-1, weight.size(0))
+
+
+def project_rank(layer, x):
+    # Pad only the output units of the low-rank projection.
+    weight = F.pad(layer.weight, (0, 0, 0, 128 - layer.out_features))
+    return F.linear(x, weight)[..., : layer.out_features].contiguous()
