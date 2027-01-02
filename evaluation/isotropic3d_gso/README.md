@@ -19,8 +19,10 @@ python3 -m evaluation.isotropic3d_gso.evaluate_MUXIC500
 ```
 
 The run uses seed 42 and mixed FP16 precision. Guidance changes over the first
-80 steps and ambient-only lighting lasts 500 steps. The CPU scorer reads every
-17th frame from 0 through 119 and writes `outputs/isotropic3d_gso_muxic500/metrics.json`.
+80 steps and ambient-only lighting lasts 500 steps. FFmpeg extracts eight
+frames at intervals of 17, starting at frame 0. The CPU scorer uses the
+[Inception-v3 weights](https://download.pytorch.org/models/inception_v3_google-1a9a5a14.pth)
+from Torch Hub and writes `outputs/isotropic3d_gso_muxic500/metrics.json`.
 Use `--score-only` to score an existing `generated/turntable.mp4` under `--output-dir`.
 
 ## MLU590

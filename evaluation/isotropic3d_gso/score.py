@@ -63,11 +63,12 @@ def off_diagonal_mean(matrix):
     return (matrix.sum() - np.trace(matrix)) / (count * (count - 1))
 
 
-def load_inception(device):
+def load_inception(device, weights_url=None):
     weights = Inception_V3_Weights.IMAGENET1K_V1
     if device == "cpu":
-        path = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
-        state = torch.load(path, map_location="cpu", weights_only=True)
+        state = torch.hub.load_state_dict_from_url(
+            weights_url or weights.url, map_location="cpu", weights_only=True
+        )
     else:
         state = weights.get_state_dict(weights_only=True)
     model = inception_v3(
@@ -80,14 +81,14 @@ def load_inception(device):
     return model.eval().to(device)
 
 
-def main(device="cuda", read_frames=read_turntable):
+def main(device="cuda", read_frames=read_turntable, *, weights_url=None):
     output = Path("/outputs")
     generated = read_frames(output / "generated/turntable.mp4")
     reference = []
     for name in ("target_02.png", "target_03.png"):
         with Image.open(output / "fixture" / name) as image:
             reference.append(image.convert("RGB"))
-    model = load_inception(device)
+    model = load_inception(device, weights_url)
     real = features(model, reference)
     fake = features(model, generated)
     kid = (

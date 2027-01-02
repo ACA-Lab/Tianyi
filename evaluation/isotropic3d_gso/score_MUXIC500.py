@@ -58,4 +58,8 @@ def extract_frames(video):
 
 
 if __name__ == "__main__":
-    main(device="cpu", read_frames=extract_frames)
+    main(
+        device="cpu",
+        read_frames=extract_frames,
+        weights_url="https://download.pytorch.org/models/inception_v3_google-1a9a5a14.pth",
+    )

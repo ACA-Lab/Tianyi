@@ -3,6 +3,12 @@ FROM mx-official:20261029-env51
 
 ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
 COPY isotropic3d-muxic500.patch /tmp/
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/isotropic-deps \
+        pytorch-lightning==2.4.0 open-clip-torch==3.3.0
+
 RUN root=/opt/tianyi/isotropic3d \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/pkunliu/Isotropic3D/tar.gz/$ISOTROPIC3D_REVISION" \

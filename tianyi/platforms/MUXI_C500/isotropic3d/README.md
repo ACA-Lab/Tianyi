@@ -9,7 +9,8 @@ from Hugging Face.
 ## Inference
 
 Build the image on a C500 host with `mx-official:20261029-env51`. It provides
-the MACA builds of tiny-cuda-nn and nerfacc.
+the MACA builds of tiny-cuda-nn and nerfacc. The image pins Lightning 2.4.0
+and OpenCLIP 3.3.0 so validation restores the same sampling mode as on A100.
 
 ```sh
 docker build -f dockerfiles/Dockerfile_isotropic3d_MUXIC500 -t tianyi:isotropic3d-muxic500 dockerfiles
@@ -25,6 +26,7 @@ bash tianyi/platforms/MUXI_C500/isotropic3d/run.sh \
   --image /workspace/tianyi/models/isotropic3d/mug.png --seed 42
 ```
 
+C500 accumulates ray samples and grid gradients in a fixed order.
 The default 10,000-step run writes `outputs/isotropic3d/turntable.mp4` and
 prints the checkpoint path.
 

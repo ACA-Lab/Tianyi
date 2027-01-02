@@ -9,6 +9,13 @@ import torch.nn.functional as F
 from tianyi.platforms.MUXI_C500._philox import philox_words
 from tianyi.platforms.MUXI_C500.pyramid_flow_sd3.noise import normal
 
+from . import ordered_grid, ordered_occupancy, stable_render
+from .ordered_rays import accumulate_along_rays
+
+# The Isotropic3D launcher starts a separate training process.
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+
 
 def align_camera_stream():
     # At the first camera batch, the C500 runtime has consumed four more
@@ -72,9 +79,30 @@ def encoder_attention(self, x):
     return x + self.proj_out(output.squeeze(1).transpose(1, 2).reshape_as(x))
 
 
+def fixed_rows(self, x):
+    count = x.numel() // self.in_features
+    shape = (count, self.in_features, self.out_features)
+    if shape in ((4096, 2560, 640), (256, 1280, 1280)):
+        values = x.reshape(count, self.in_features)
+        parts = [F.linear(block, self.weight, self.bias) for block in values.split(64)]
+        return torch.cat(parts).view(*x.shape[:-1], self.out_features)
+    if self.in_features == 1280 and x.ndim == 2 and 0 < count < 32:
+        padded = F.pad(x, (0, 0, 0, 32 - count))
+        return F.linear(padded, self.weight, self.bias)[:count].contiguous()
+    return F.linear(x, self.weight, self.bias)
+
+
 def use_sdpa(model):
+    import nerfacc
+
+    ordered_occupancy.install()
+    stable_render.install()
+    ordered_grid.install()
+    nerfacc.accumulate_along_rays = accumulate_along_rays
     for layer in model.model.diffusion_model.modules():
-        if type(layer).__name__ == "CrossAttention":
+        if type(layer) is torch.nn.Linear:
+            layer.forward = MethodType(fixed_rows, layer)
+        elif type(layer).__name__ == "CrossAttention":
             layer.forward = MethodType(cross_attention, layer)
     attention = model.first_stage_model.encoder.mid.attn_1
     attention.forward = MethodType(encoder_attention, attention)
