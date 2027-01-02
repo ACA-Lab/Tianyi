@@ -7,52 +7,41 @@ import torch
 from torch.nn import functional as F
 
 from tianyi.models.el_dorado import infer
-from tianyi.platforms.MUXI_C500.clip_norm import (
-    clip_layer_norm,
-    widen_residual,
-)
+from tianyi.platforms.MUXI_C500._sd15_projections import project
 
 
-def group_norm(layer, x):
-    groups = layer.num_groups
-    values = x.float().reshape(len(x), groups, x.size(1) // groups, -1)
-    mean = values.mean((2, 3), keepdim=True).half().float()
-    variance = values.var((2, 3), correction=0, keepdim=True)
-    inv_std = (variance + layer.eps).rsqrt().half().float()
-    scale = inv_std * layer.weight.float().view(1, groups, -1, 1)
-    bias = layer.bias.float().view(1, groups, -1, 1) - scale * mean
-    return torch.addcmul(bias, values, scale).half().view_as(x)
+def attention_output(layer, x):
+    values = x.reshape(-1, layer.in_features)
+    if len(values) != 2048:
+        return F.linear(x, layer.weight, layer.bias)
+    weight = F.pad(layer.weight, (0, 0, 0, 16))
+    bias = F.pad(layer.bias, (0, 16))
+    return F.linear(values, weight, bias)[:, :640].contiguous().view_as(x)
 
 
-def conv3x3(layer, channels_first, x):
-    patches = F.unfold(x, 3, padding=layer.padding, stride=layer.stride)
-    rows = patches.transpose(1, 2).reshape(-1, patches.size(1))
-    output = F.linear(rows, layer.weight.flatten(1), layer.bias)
-    height, width = x.shape[-2:]
-    image = output.view(
-        len(x), height // layer.stride[0], width // layer.stride[1], layer.out_channels
-    ).permute(0, 3, 1, 2)
-    return image.contiguous() if channels_first else image
+def feed_forward(layer, x):
+    values = x.reshape(-1, layer.in_features)
+    if len(values) != 128:
+        return F.linear(x, layer.weight, layer.bias)
+    return project(layer, x, rows=192, columns=640)
 
 
 def load_pipeline(config):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = True
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     pipe = infer.load_pipeline(config)
-    clip = pipe.text_encoder.text_model
-    clip.encoder.layers[0].register_forward_pre_hook(widen_residual)
-    for layer in clip.modules():
-        if isinstance(layer, torch.nn.LayerNorm):
-            layer.forward = partial(clip_layer_norm, layer)
-
-    # Only the second downsampler returned a contiguous NCHW tensor on C500.
-    downsample = pipe.unet.down_blocks[1].downsamplers[0].conv
-    for layer in pipe.unet.modules():
-        if isinstance(layer, torch.nn.GroupNorm):
-            layer.forward = partial(group_norm, layer)
-        elif isinstance(layer, torch.nn.Conv2d) and layer.kernel_size == (3, 3):
-            layer.forward = partial(conv3x3, layer, layer is downsample)
+    for name, layer in pipe.unet.named_modules():
+        if name == "time_embedding.linear_2" or name.endswith(".time_emb_proj"):
+            layer.forward = partial(project, layer, rows=8, columns=128)
+        elif (
+            name.endswith(".to_out.0")
+            and layer.in_features == layer.out_features == 640
+        ):
+            layer.forward = partial(attention_output, layer)
+    layer = pipe.unet.mid_block.attentions[0].transformer_blocks[0].ff.net[2]
+    layer.forward = partial(feed_forward, layer)
     return pipe
 
 
