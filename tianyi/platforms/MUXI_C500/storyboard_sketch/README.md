@@ -9,8 +9,9 @@ is an SDXL LoRA for grayscale storyboard drawings. The runner adds
 Build the [shared image](../README.md#setup) and set `MUXI_RENDER_DEVICE`
 to your assigned card. The first run downloads SDXL Base 1.0 from ModelScope
 and the LoRA from Hugging Face. C500 uses FP16 weights, 20 Euler steps and
-guidance 5 at 512 × 512. The CPU draws the initial noise. C500 merges the
-LoRA into the UNet and both text encoders before sampling.
+guidance 5 at 512 × 512. The CPU draws the initial noise. The [A100 loader](../../../models/storyboard_sketch/infer.py)
+keeps the adapter active at scale 0.8. C500 tiles the base projections
+in CLIP-G and the UNet.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/storyboard_sketch/run.sh \

@@ -1,36 +1,46 @@
 """Generate Storyboard Sketch images with SDXL on MetaX C500."""
 
+from functools import partial
 from pathlib import Path
-from types import MethodType
 
-from diffusers.models.attention_processor import AttnProcessor
+import torch
 from peft.tuners.lora import model as lora
-from transformers.models.clip.modeling_clip import CLIPAttention
 
-from tianyi.models.diffusion_lora import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.storyboard_sketch import infer
+from tianyi.platforms.MUXI_C500._sd15_projections import (
+    attention_output,
+    feed_forward,
+    project,
+)
 
 
 def load_storyboard(config):
-    pipe = load_pipeline(config)
-    pipe.set_adapters(
-        pipe.get_active_adapters(), adapter_weights=[config["lora_scale"]]
-    )
-    # The adapter weights already include the configured scale.
-    pipe.fuse_lora(
-        components=["unet", "text_encoder", "text_encoder_2"], lora_scale=1.0
-    )
-    pipe.unload_lora_weights()
-
-    pipe.unet.set_attn_processor(AttnProcessor())
-    for encoder in (pipe.text_encoder, pipe.text_encoder_2):
-        for layer in encoder.text_model.encoder.layers:
-            attention = layer.self_attn
-            attention.forward = MethodType(CLIPAttention.forward, attention)
+    lora.is_bnb_available = lambda: False
+    lora.is_bnb_4bit_available = lambda: False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    pipe = infer.load_storyboard(config)
+    for block in pipe.text_encoder_2.text_model.encoder.layers:
+        layer = getattr(block.mlp.fc2, "base_layer", block.mlp.fc2)
+        layer.forward = partial(feed_forward, layer, counts=(77, 512))
+    for name, layer in pipe.unet.named_modules():
+        if type(layer) is not torch.nn.Linear or layer.bias is None:
+            continue
+        name = name.removesuffix(".base_layer")
+        shape = (layer.in_features, layer.out_features)
+        if name in (
+            "time_embedding.linear_2",
+            "add_embedding.linear_2",
+        ) or name.endswith(".time_emb_proj"):
+            layer.forward = partial(project, layer, rows=8, columns=128)
+        elif name.endswith((".to_out.0", ".proj_out")) and shape == (640, 640):
+            layer.forward = partial(attention_output, layer)
+        elif name.endswith(".ff.net.2") and shape == (5120, 1280):
+            layer.forward = partial(feed_forward, layer, counts=(77, 512))
     return pipe
 
 
 if __name__ == "__main__":
-    lora.is_bnb_available = lambda: False
-    lora.is_bnb_4bit_available = lambda: False
-    run_cli(load_storyboard, Path(__file__).with_name("config.json"), __doc__)
+    infer.run_cli(
+        load_storyboard, Path(infer.__file__).with_name("config.json"), __doc__
+    )
