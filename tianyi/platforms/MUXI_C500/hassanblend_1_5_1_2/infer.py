@@ -1,25 +1,14 @@
 """Generate images with HassanBlend 1.5.1.2 and the MSE VAE on MetaX C500."""
 
-from pathlib import Path
+from functools import partial
 
 import torch
-from diffusers import AutoencoderKL
 
-from tianyi.models.stable_diffusion import load_pipeline as load_sd
-from tianyi.models.text_to_image import run_cli
-
-
-def load_pipeline(config):
-    vae = AutoencoderKL.from_pretrained(
-        config["vae"]["repo_id"],
-        revision=config["vae"]["revision"],
-        torch_dtype=torch.float16,
-        use_safetensors=True,
-    )
-    return load_sd(config, vae=vae)
-
+from tianyi.models.hassanblend_1_5_1_2 import infer
+from tianyi.platforms.MUXI_C500._sd15_projections import load_tiled_pipeline
 
 if __name__ == "__main__":
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    load_pipeline = partial(load_tiled_pipeline, loader=infer.load_pipeline)
+    infer.run_cli(load_pipeline, infer.CONFIG, __doc__)

@@ -18,6 +18,9 @@ bash tianyi/platforms/MUXI_C500/hassanblend_1_5_1_2/run.sh \
   --output /outputs/cabin.png
 ```
 
+C500 loads the [A100 configuration](../../../models/hassanblend_1_5_1_2/config.json)
+and MSE VAE, then tiles the FP16 projections in the UNet.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
