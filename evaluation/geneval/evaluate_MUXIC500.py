@@ -1126,7 +1126,6 @@ def evaluate(
         "proteus_v0_3",
         "epic_realism",
         "guofeng_3_4",
-        "flux_yarn_art",
         "trinart_stable_diffusion_v2",
         "emoji_diffusion",
         "any_pastel",

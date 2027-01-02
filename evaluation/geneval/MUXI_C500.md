@@ -1159,6 +1159,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_stable_diffusion
 ~~~
 
 FLUX Yarn Art LoRA uses the same 100 prompts and GPU seeds as A100.
+The shared GenEval detector scores the generated images on CPU.
 [FLUX Yarn Art LoRA inference](../../tianyi/platforms/MUXI_C500/flux_yarn_art/README.md)
 
 ~~~sh

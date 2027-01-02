@@ -8,7 +8,8 @@ downloading the base model for the first time.
 [Published checkpoint](https://huggingface.co/linoyts/yarn_art_Flux_LoRA/tree/fe3f1bf5585105f4942c822799848b20a0b0cf04)
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+render node. The launcher downloads the weights on first use. It encodes
+the prompts with BF16 T5 on CPU and runs the denoiser and VAE on C500.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/flux_yarn_art/run.sh \
@@ -17,7 +18,8 @@ bash tianyi/platforms/MUXI_C500/flux_yarn_art/run.sh \
 ```
 
 Run the same 100 GenEval prompts and seeds as A100.
-C500 scored **0.83125** and A100 scored **0.86875**.
+The CPU evaluator reported **0.86250** and **0.86875** on the two C500
+hosts, compared with **0.89375** on A100.
 [GenEval dataset and results](../../../../evaluation/geneval/README.md)
 
 ```sh
