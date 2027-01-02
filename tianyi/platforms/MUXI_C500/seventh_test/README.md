@@ -17,6 +17,9 @@ bash tianyi/platforms/MUXI_C500/seventh_test/run.sh \
 
 The runner uses 25 DPM++ 2M Karras steps, guidance 7 and a weighted negative prompt. The text encoder and UNet use FP16, and the VAE decodes in FP32. A CPU generator supplies the initial noise for 512 × 512 images.
 
+C500 reuses [7th Test’s prompt weighting](../../../models/seventh_test/infer.py)
+with causal CLIP attention and fixed FP16 blocks in the UNet.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts
