@@ -4,8 +4,8 @@
 guides [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 with a pose map. The [A100 configuration](../../../models/t2i_adapter_openpose_sdxl/config.json)
 uses FP16 weights, 20 steps, guidance 5 and adapter scale 0.8 throughout sampling.
-C500 rounds the UNet group statistics to FP16 and applies convolution biases
-after the projection.
+C500 tiles the CLIP-G and UNet projections in FP16. The adapter receives
+the same pose map and conditioning scale as the A100 pipeline.
 
 ## Inference
 
