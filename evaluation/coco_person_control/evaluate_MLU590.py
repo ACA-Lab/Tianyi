@@ -23,10 +23,20 @@ def main():
         ),
     )
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--conditions-dir", type=Path, help="ZoeDepth maps prepared on A100."
+    )
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "coco-control-mlu590"
     zoe = args.model == "diffusers_zoe_depth_sdxl"
     condition_device = "cpu" if zoe else "mlu:0"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    conditions = []
+    if args.conditions_dir is not None:
+        if not zoe:
+            parser.error("--conditions-dir requires diffusers_zoe_depth_sdxl")
+        env["TIANYI_ASSET_DIR"] = str(args.conditions_dir.resolve(strict=True))
+        conditions = ["--conditions-dir", "/assets"]
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
@@ -39,8 +49,9 @@ def main():
             args.model,
             "--output-dir",
             "/outputs",
+            *conditions,
         ],
-        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
+        env=env,
         check=True,
     )
 

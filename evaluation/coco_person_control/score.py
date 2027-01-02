@@ -123,14 +123,25 @@ def main(model_package="tianyi.models", device="cuda", *, condition_device=None)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--conditions-dir", type=Path)
     args = parser.parse_args()
     infer = import_module(f"{model_package}.{args.model}.infer")
     model = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
     config = json.loads((model / "config.json").read_text())
     kind = config.get("condition", "canny")
-    cases = prepare_cases(
-        args.output_dir, config, kind, device=condition_device or device
-    )
+    if args.conditions_dir is None:
+        cases = prepare_cases(
+            args.output_dir, config, kind, device=condition_device or device
+        )
+    else:
+        if kind != "zoe":
+            parser.error("--conditions-dir requires ZoeDepth")
+        cases = []
+        for index, row in enumerate(captions()):
+            name = f"{index:03d}_{row['image_id']:012d}.png"
+            condition = (args.conditions_dir / name).resolve(strict=True)
+            output = args.output_dir / "images" / name
+            cases.append(dict(row, condition=condition, output=output, seed=42 + index))
     pipe = infer.load_dpm_pipeline(config)
     for row in cases:
         request = {

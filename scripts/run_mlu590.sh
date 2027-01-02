@@ -1281,6 +1281,9 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/zoedepth/zoe:/opt/tianyi/comfy-ltx:/workspace
             -e TIANYI_MIDAS_SOURCE=/opt/tianyi/zoedepth/midas -e OMP_NUM_THREADS=8
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [[ -n "${TIANYI_ASSET_DIR:-}" ]]; then
+            runtime+=(-v "$TIANYI_ASSET_DIR:/assets:ro")
+        fi
         shift
         ;;
     --sdxl-controlnet)
