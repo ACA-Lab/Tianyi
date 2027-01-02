@@ -7,7 +7,7 @@ Example input · [castle.jpg](castle.jpg)
 ```sh
 bash tianyi/models/lumipic_hdr/run.sh \
   --image /workspace/tianyi/models/lumipic_hdr/castle.jpg \
-  --prompt 'Enhance the colors and preserve the highlights.' \
+  --prompt 'Convert this image to HDR' \
   --seed 42 --output /outputs/edited.png
 ```
 

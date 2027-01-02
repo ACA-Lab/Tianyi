@@ -16,18 +16,18 @@ Example input · [castle.jpg](../../../models/lumipic_hdr/castle.jpg)
 export TIANYI_ASSET_DIR="$PWD/outputs"
 bash tianyi/platforms/MUXI_C500/lumipic_hdr/run.sh \
   --image /workspace/tianyi/models/lumipic_hdr/castle.jpg \
-  --prompt 'Enhance the colors and preserve the highlights.' \
+  --prompt 'Convert this image to HDR' \
   --seed 42 --output /outputs/hdr.png
 ```
 
 The author’s LogC3 decoder produces `hdr.exr` in half precision. The PNG
-preview uses Reinhard tonemapping.
+preview uses Reinhard tonemapping. C500 groups image tokens in blocks of
+128 and computes normalization in the BF16 decoder by channel group.
 
 ## Evaluation
 
 Keep `TIANYI_ASSET_DIR` set. [ImgEdit](../../../../evaluation/imgedit/README.md)
 scores the 50 PNG previews with the adjustment rubric and seeds 42–91.
-The normalized mean was **0.310** on C500 and **0.324** on A100.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lumipic_hdr
