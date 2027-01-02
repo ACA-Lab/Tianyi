@@ -17,6 +17,9 @@ tianyi/platforms/MUXI_C500/midjourney_v6_lora/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/midjourney_v6_lora/bench.png
 ```
 
+C500 pads the low-rank feed-forward projection to 128 columns and keeps
+only the original outputs before applying the second LoRA matrix.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) generates one image for
