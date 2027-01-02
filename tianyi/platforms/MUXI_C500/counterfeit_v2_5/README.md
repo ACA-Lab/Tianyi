@@ -4,7 +4,7 @@ Counterfeit V2.5 is a Stable Diffusion checkpoint for generating anime-style ima
 
 ## Inference
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned Diffusers components from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned Diffusers components from Hugging Face. [C500 setup](../README.md#setup)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/counterfeit_v2_5/run.sh \
@@ -14,7 +14,7 @@ bash tianyi/platforms/MUXI_C500/counterfeit_v2_5/run.sh \
 
 ## Evaluation
 
-Mean category accuracy was **0.61250** on both C500 and A100 over the same 100 GenEval prompts. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+On the first 100 GenEval prompts, mean category accuracy was **0.63750** on C500 and **0.61250** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_v2_5
