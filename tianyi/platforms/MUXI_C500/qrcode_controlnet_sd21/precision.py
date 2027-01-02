@@ -6,6 +6,8 @@ import torch.nn.functional as F
 from diffusers.models.resnet import ResnetBlock2D
 from torch import nn
 
+from tianyi.platforms.MUXI_C500._sd15_projections import project
+
 
 def causal_attention(layer, hidden_states, **kwargs):
     batch, length, width = hidden_states.shape
@@ -66,6 +68,10 @@ def configure(pipe):
     separate_bias(control.controlnet_down_blocks[0], unet.conv_out)
     configure_norm(unet.conv_norm_out)
     for net in (unet, control):
+        for name, layer in net.named_modules():
+            if name == "time_embedding.linear_2" or name.endswith(".time_emb_proj"):
+                target = "_old_forward" if hasattr(layer, "_hf_hook") else "forward"
+                setattr(layer, target, partial(project, layer, rows=8, columns=128))
         separate_bias(net.conv_in)
         down = net.down_blocks[0]
         configure_norm(down.attentions[0].norm)

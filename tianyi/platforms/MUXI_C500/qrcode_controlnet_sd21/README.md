@@ -25,6 +25,9 @@ The [configuration](../../../models/qrcode_controlnet_sd21/config.json) sets
 768 × 768 output, 100 DDIM steps, strength 0.9, guidance 20 and ControlNet
 scale 1.5. With strength 0.9, the pipeline runs 90 denoising steps.
 
+C500 uses fixed FP16 blocks for the time embeddings in both ControlNet and
+the UNet. The two networks keep their CPU offload hooks.
+
 ## Evaluation
 
 The [QR-art benchmark](../../../../evaluation/qr_art/README.md) creates 100 QR

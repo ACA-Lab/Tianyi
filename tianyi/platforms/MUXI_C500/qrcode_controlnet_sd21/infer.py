@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import torch
+
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.qrcode_controlnet_sd21 import infer
 
@@ -9,6 +11,8 @@ from .precision import configure
 
 
 def load_pipeline(config):
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
     pipe = infer.load_pipeline(config)
     configure(pipe)
     return pipe
