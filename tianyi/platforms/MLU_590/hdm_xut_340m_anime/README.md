@@ -1,18 +1,32 @@
 # HDM XUT 340M Anime on MLU590
 
-HDM XUT is an anime text-to-image model with a Qwen3 text encoder. The launcher fetches the pinned checkpoint and uses the A100 GenEval preset of 512 × 512, 50 steps and guidance 7.5. MLU590 runs the denoiser and sends the positional map to CPU for bilinear antialiasing. [Checkpoint](https://huggingface.co/KBlueLeaf/HDM-xut-340M-anime/tree/7c9e455a9722811bd9eec7eb38b4c8712a7ef290)
+[HDM XUT](https://huggingface.co/KBlueLeaf/HDM-xut-340M-anime)
+generates anime images from text. The denoiser and Qwen3 text encoder run
+in FP16, and the VAE decodes in FP32. The CPU handles antialiased resizing
+of the position map.
 
 ## Inference
 
+The launcher downloads the [pinned checkpoint](../../../models/hdm_xut_340m_anime/config.json)
+and generates a 512 × 512 image in 50 steps with guidance 7.5 and an empty
+negative prompt.
+
 ```sh
-tianyi/platforms/MLU_590/hdm_xut_340m_anime/run.sh \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/platforms/MLU_590/hdm_xut_340m_anime/run.sh \
+  --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
 ## Evaluation
+
+Run the first 100 [GenEval](../../../../evaluation/geneval/README.md) prompts
+in order in one process. Each prompt has its own noise seed (42–141).
+TREAD uses a separate random stream for token selection that starts with
+the first seed and continues across prompts.
 
 ```sh
 python3 evaluation/geneval/evaluate_MLU590.py --model hdm_xut_340m_anime
 ```
 
-The 100-prompt GenEval run scored 0.01250 on A100 and MLU590.
+The A100 and MLU590 retests both scored 0.00625. Each passed one of 80
+single-object prompts and none of the 20 two-object prompts. The passing
+prompt was 00068 on A100 and 00035 on MLU590.

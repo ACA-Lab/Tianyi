@@ -3,11 +3,13 @@
 import json
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch as patch_module
 
 import torch
 from torch.nn.functional import interpolate
 
 from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.MLU_590.hdm_xut_340m_anime.tread import TreadStream
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/hdm_xut_340m_anime/config.json"
 
@@ -86,9 +88,20 @@ def load_pipeline(config):
     return pipe
 
 
-def main():
-    from tianyi.models.hdm_xut_340m_anime.infer import generate
+def generate(pipe, prompt, *, seed, **sampling):
+    from xut import xut
 
+    from tianyi.models.hdm_xut_340m_anime.infer import generate as generate_image
+
+    # The noise generator is per request. TREAD consumes one continuous
+    # stream over the batch, starting with the first request's seed.
+    if not hasattr(pipe, "tread_stream"):
+        pipe.tread_stream = TreadStream(seed)
+    with patch_module.object(xut, "torch", pipe.tread_stream):
+        return generate_image(pipe, prompt, seed=seed, **sampling)
+
+
+def main():
     run_cli(load_pipeline, CONFIG, __doc__, generate=generate)
 
 
