@@ -24,7 +24,13 @@ def main():
     if not args.score_only:
         directory.mkdir(parents=True, exist_ok=True)
         write_paired_requests(directory, prompts)
-        run_inference(ROOT / "tianyi/models/cosmos3_super_t2i/run.sh", directory, env)
+        # Release the offloaded transformer between groups to limit host memory use.
+        run_inference(
+            ROOT / "tianyi/models/cosmos3_super_t2i/run.sh",
+            directory,
+            env,
+            group_size=4,
+        )
 
     metrics = score(directory, prompts, env)
     print(
