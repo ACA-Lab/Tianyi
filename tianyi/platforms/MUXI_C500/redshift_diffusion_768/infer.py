@@ -7,7 +7,7 @@ from torch import Tensor
 from transformers.utils import ModelOutput
 
 from tianyi.models.redshift_diffusion_768 import infer
-from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.MUXI_C500._sd15_projections import load_tiled_pipeline
 
 
 def first_row(output):
@@ -41,10 +41,10 @@ def use_clip_batch_two(encoder):
 
 
 def load_pipeline(config):
-    pipe = infer.load_pipeline(config)
+    pipe = load_tiled_pipeline(config, outputs=(".to_out.0", ".proj_out"))
     use_clip_batch_two(pipe.text_encoder)
     return pipe
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)
+    infer.run_cli(load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__)

@@ -4,7 +4,7 @@ Redshift Diffusion 768 generates images with a 3D-rendered look. C500 shares the
 
 ## Inference
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned Diffusers components from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the pinned Diffusers components from Hugging Face. [C500 setup](../README.md#setup)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/redshift_diffusion_768/run.sh \
@@ -12,9 +12,11 @@ bash tianyi/platforms/MUXI_C500/redshift_diffusion_768/run.sh \
   --seed 42 --output /outputs/robot.png
 ```
 
+In the UNet, C500 tiles both the attention output and the spatial output projections.
+
 ## Evaluation
 
-Mean category accuracy was **0.51250** on both C500 and A100 over the same 100 GenEval prompts. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+Use the first 100 [GenEval prompts](../../../../evaluation/geneval/README.md) with the same CPU seeds as A100.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model redshift_diffusion_768
