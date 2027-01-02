@@ -8,9 +8,9 @@ mkdir -p "$outputs"
 work=$(mktemp -d "$outputs/.yarn.XXXXXXXX")
 trap 'rm -f "$work/t5.pt"; rmdir "$work"' EXIT
 
-TIANYI_MUXI_PYTHONPATH=/opt/tianyi/torch-2.6-cpu:/assets:/opt/tianyi/transformers-4.57 \
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/torch-2.6-cpu:/opt/tianyi/transformers-4.57 \
 TIANYI_MUXI_OMP_NUM_THREADS=16 \
-    "$runner" --cpu -m tianyi.platforms.MUXI_C500.flux_yarn_art.encode \
+    "$runner" --cpu -m tianyi.platforms.MUXI_C500._flux_t5 flux_yarn_art \
     "/outputs/${work##*/}/t5.pt" "$@"
 
 export PYTORCH_ENABLE_SAME_RAND_A100=1

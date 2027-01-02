@@ -1158,9 +1158,9 @@ Trinart Stable Diffusion v2 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_stable_diffusion_v2
 ~~~
 
-FLUX Yarn Art LoRA uses the same 100 prompts and GPU seeds as A100.
-The shared GenEval detector scores the generated images on CPU.
-[FLUX Yarn Art LoRA inference](../../tianyi/platforms/MUXI_C500/flux_yarn_art/README.md)
+[FLUX Yarn Art](../../tianyi/platforms/MUXI_C500/flux_yarn_art/README.md#inference)
+uses `outputs/a100-trig.npz` for the initial noise. The launcher runs the
+first 100 prompts with seeds 42–141. GenEval scores the images on CPU.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_yarn_art
