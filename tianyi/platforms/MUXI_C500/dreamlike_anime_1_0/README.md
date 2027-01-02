@@ -4,7 +4,7 @@ Dreamlike Anime 1.0 generates anime-style illustrations from text. C500 reuses t
 
 ## Inference
 
-Build the shared C500 image and select a render node. The launcher downloads the pinned weights and configuration from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared C500 image and select a render node. The launcher downloads the pinned weights and configuration from Hugging Face. [C500 setup](../README.md#setup)
 
 ```sh
 bash tianyi/platforms/MUXI_C500/dreamlike_anime_1_0/run.sh \
@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/dreamlike_anime_1_0/run.sh \
 
 ## Evaluation
 
-With the shared GenEval scorer, the archived 100-prompt outputs scored **0.76250** on C500 and **0.73125** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+On the first 100 GenEval prompts, C500 scored **0.73750** and A100 scored **0.73125**. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_anime_1_0
