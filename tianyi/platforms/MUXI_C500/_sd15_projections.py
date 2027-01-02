@@ -23,13 +23,14 @@ def project(layer, x, *, rows, columns, tile_rows=False):
     padding = -layer.out_features % columns
     if padding:
         weight = F.pad(weight, (0, 0, 0, padding))
-        bias = F.pad(bias, (0, padding))
+        if bias is not None:
+            bias = F.pad(bias, (0, padding))
 
     def linear(block):
-        parts = [
-            F.linear(block, w, b)
-            for w, b in zip(weight.split(columns), bias.split(columns))
-        ]
+        parts = []
+        for i, w in enumerate(weight.split(columns)):
+            b = bias[i * columns : (i + 1) * columns] if bias is not None else None
+            parts.append(F.linear(block, w, b))
         return torch.cat(parts, dim=1)
 
     if tile_rows:
@@ -38,6 +39,18 @@ def project(layer, x, *, rows, columns, tile_rows=False):
         output = linear(values)
     output = output[:count, : layer.out_features].contiguous()
     return output.view(*x.shape[:-1], layer.out_features)
+
+
+def project_blocks(layer, x, *, rows, columns):
+    # Pad the last block as well so it uses the same reduction as the first.
+    if x.dtype != torch.float16 or layer.weight.dtype != x.dtype:
+        return F.linear(x, layer.weight, layer.bias)
+    values = x.reshape(-1, layer.in_features)
+    blocks = [
+        project(layer, block, rows=rows, columns=columns)
+        for block in values.split(rows)
+    ]
+    return torch.cat(blocks).view(*x.shape[:-1], layer.out_features)
 
 
 def use_fixed_projections(unet):

@@ -19,11 +19,13 @@ The [A100 configuration](../../../models/sdxl_m3lt/config.json) uses
 512 × 512 images, 20 Euler steps, guidance 5 and the negative prompt
 `bad, messy, ugly`.
 
+C500 tiles the base projections in CLIP-G and the UNet. The LoRA keeps
+its original scale.
+
 ## Evaluation
 
 [GenEval](../../../../evaluation/geneval/README.md) scores 100 prompts
-with seeds 42–141. Both platforms scored 13/80 single-object and 0/20
-two-object prompts for **0.08125** mean category accuracy.
+with seeds 42–141. The score averages both category accuracies.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_m3lt
