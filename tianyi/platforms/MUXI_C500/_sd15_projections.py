@@ -7,38 +7,13 @@ from torch.nn import functional as F
 
 from tianyi.models import stable_diffusion
 
+from ._linear import linear_blocks
+
 
 def project(layer, x, *, rows, columns, tile_rows=False):
-    if tile_rows and (x.dtype != torch.float16 or not x.is_contiguous()):
-        return F.linear(x, layer.weight, layer.bias)
-    values = x.reshape(-1, layer.in_features)
-    count = len(values)
-    if count > rows and not tile_rows:
-        return F.linear(x, layer.weight, layer.bias)
-
-    # Pad only independent rows and outputs so each FP16 dot product stays intact.
-    if count < rows:
-        values = F.pad(values, (0, 0, 0, rows - count))
-    weight, bias = layer.weight, layer.bias
-    padding = -layer.out_features % columns
-    if padding:
-        weight = F.pad(weight, (0, 0, 0, padding))
-        if bias is not None:
-            bias = F.pad(bias, (0, padding))
-
-    def linear(block):
-        parts = []
-        for i, w in enumerate(weight.split(columns)):
-            b = bias[i * columns : (i + 1) * columns] if bias is not None else None
-            parts.append(F.linear(block, w, b))
-        return torch.cat(parts, dim=1)
-
-    if tile_rows:
-        output = torch.cat([linear(block) for block in values.split(rows)])
-    else:
-        output = linear(values)
-    output = output[:count, : layer.out_features].contiguous()
-    return output.view(*x.shape[:-1], layer.out_features)
+    return linear_blocks(
+        x, layer.weight, layer.bias, rows=rows, columns=columns, tile_rows=tile_rows
+    )
 
 
 def project_blocks(layer, x, *, rows, columns):

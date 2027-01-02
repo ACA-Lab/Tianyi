@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu
+export MCDNN_USE_DETERMINISTIC_ALGO=1
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
 export TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
