@@ -5,8 +5,10 @@ C500 and A100 use the published Diffusers checkpoint in FP16 with
 512 × 512 output, 50 PNDM steps, guidance scale 7.5 and a seeded CPU generator.
 [Published checkpoint](https://huggingface.co/lambda/sd-pokemon-diffusers/tree/0e06bf46e55daafe3f19b16943492e3505c62030)
 
-Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
-render node. The launcher downloads the weights on first use.
+## Inference
+
+Follow the [C500 setup](../README.md#setup). The first run downloads the
+weights from Hugging Face. C500 tiles the UNet projections and keeps the CPU noise generator.
 
 ```sh
 bash tianyi/platforms/MUXI_C500/sd_pokemon/run.sh \
@@ -14,9 +16,10 @@ bash tianyi/platforms/MUXI_C500/sd_pokemon/run.sh \
   --output /outputs/sd_pokemon/bench.png
 ```
 
-Run the same 100 GenEval prompts and seeds as A100.
-Both platforms scored **0.11875**.
-[GenEval dataset and results](../../../../evaluation/geneval/README.md)
+## Evaluation
+
+Run the first 100 [GenEval prompts](../../../../evaluation/geneval/README.md)
+with seeds 42–141.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_pokemon
