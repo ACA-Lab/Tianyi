@@ -10,7 +10,7 @@ bash tianyi/platforms/MUXI_C500/hll_5b/run.sh \
   --seed 42 --output /outputs/hll-5b.png
 ```
 
-The separate GenEval entry generates and scores the first 100 prompts. The archived overall scores were 0.61875 on C500 and 0.64375 on A100. [Dataset and evaluation](../../../../evaluation/geneval/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) uses the first 100 prompts with seeds 42–141. The mean category accuracy was 0.61250 on C500 and 0.64375 on A100.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hll_5b
