@@ -53,17 +53,26 @@ def project_blocks(layer, x, *, rows, columns):
     return torch.cat(blocks).view(*x.shape[:-1], layer.out_features)
 
 
+def bind_projection(name, layer):
+    shape = (layer.in_features, layer.out_features)
+    if name == "time_embedding.linear_2" or name.endswith(".time_emb_proj"):
+        layer.forward = partial(project, layer, rows=8, columns=128)
+    elif name.endswith(".to_out.0") and shape == (640, 640):
+        layer.forward = partial(project, layer, rows=2048, columns=656)
+    elif name.endswith(".ff.net.2") and shape == (5120, 1280):
+        layer.forward = partial(project, layer, rows=192, columns=640)
+
+
 def use_fixed_projections(unet):
     for name, layer in unet.named_modules():
-        if not isinstance(layer, torch.nn.Linear) or layer.bias is None:
-            continue
-        shape = (layer.in_features, layer.out_features)
-        if name == "time_embedding.linear_2" or name.endswith(".time_emb_proj"):
-            layer.forward = partial(project, layer, rows=8, columns=128)
-        elif name.endswith(".to_out.0") and shape == (640, 640):
-            layer.forward = partial(project, layer, rows=2048, columns=656)
-        elif name.endswith(".ff.net.2") and shape == (5120, 1280):
-            layer.forward = partial(project, layer, rows=192, columns=640)
+        if isinstance(layer, torch.nn.Linear) and layer.bias is not None:
+            bind_projection(name, layer)
+
+
+def use_lora_projections(unet):
+    for name, layer in unet.named_modules():
+        if type(layer) is torch.nn.Linear and layer.bias is not None:
+            bind_projection(name.removesuffix(".base_layer"), layer)
 
 
 def load_tiled_pipeline(
@@ -131,3 +140,20 @@ def use_spatial_projections(unet):
         ):
             layer.forward = partial(project, layer, rows=2048, columns=656)
     unet.conv_out.forward = partial(output_conv, unet.conv_out)
+
+
+def feed_forward(layer, x, *, counts=None):
+    values = x.reshape(-1, layer.in_features)
+    if counts is not None and len(values) not in counts:
+        return F.linear(x, layer.weight, layer.bias)
+    # Each 128-row slice runs in a 192-row GEMM on C500.
+    blocks = [
+        project(layer, block, rows=192, columns=640) for block in values.split(128)
+    ]
+    return torch.cat(blocks).view(*x.shape[:-1], layer.out_features)
+
+
+def attention_output(layer, x):
+    if x.numel() != 2048 * layer.in_features:
+        return F.linear(x, layer.weight, layer.bias)
+    return project(layer, x, rows=2048, columns=656)
