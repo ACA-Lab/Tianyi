@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def score(ply, reference, output_dir):
+def score(ply, reference, output_dir, *, device="cuda"):
     import numpy as np
     import torch
     from benchmark.utils import (
@@ -24,7 +24,7 @@ def score(ply, reference, output_dir):
         np.asarray(Image.open(reference / name).convert("L"))
         for name in camera["mask_filenames"]
     ]
-    gaussians = load_ply(str(ply)).cuda()
+    gaussians = load_ply(str(ply)).to(device)
     background = (0.5, 0.5, 0.5)
     with torch.inference_mode():
         rendered, alpha = render_from_cameras(
@@ -92,13 +92,13 @@ def score(ply, reference, output_dir):
     }
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ply", type=Path, required=True)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    result = score(args.ply, args.reference, args.output_dir)
+    result = score(args.ply, args.reference, args.output_dir, device=device)
     text = json.dumps(result, indent=2) + "\n"
     (args.output_dir / "metrics.json").write_text(text)
     print(text, end="")
