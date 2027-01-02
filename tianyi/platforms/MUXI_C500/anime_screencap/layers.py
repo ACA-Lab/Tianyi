@@ -6,6 +6,7 @@ import torch
 import torch.nn.functional as F
 
 from tianyi.platforms.MUXI_C500._fp32_conv2d import _SD15_FP32_CONVOLUTIONS
+from tianyi.platforms.MUXI_C500._sd15_projections import use_spatial_projections
 from tianyi.platforms.MUXI_C500.photomaker_v2 import (
     attention,
     normalization,
@@ -57,15 +58,6 @@ def bind_convolution(layer, name):
     layer.forward = conv
 
 
-def output_conv(layer, x):
-    def pack(t):
-        return t.reshape(-1, 10, 32, 9).transpose(2, 3).reshape(-1, 2880)
-
-    a = pack(F.unfold(x, 3, padding=1).transpose(1, 2))
-    y = a @ pack(layer.weight).T + layer.bias
-    return y.view(x.size(0), 64, 64, 4).permute(0, 3, 1, 2).contiguous()
-
-
 def context_projection(x, weight, bias):
     return sum(projections.lanes(x, weight)).half()
 
@@ -98,7 +90,7 @@ def install(net):
     for name in _SD15_FP32_CONVOLUTIONS:
         if name != "conv_out":
             bind_convolution(net.get_submodule(name), name)
-    net.conv_out.forward = partial(output_conv, net.conv_out)
+    use_spatial_projections(net)
     for name, layer in net.named_modules():
         if name.endswith(("attn2.to_k", "attn2.to_v")):
             projections.bind(layer, context_projection)

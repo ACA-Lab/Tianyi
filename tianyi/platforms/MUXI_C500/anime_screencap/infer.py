@@ -4,6 +4,7 @@ from functools import partial
 from pathlib import Path
 
 import diffusers.utils.import_utils as import_utils
+import torch
 
 from . import stem
 
@@ -13,6 +14,8 @@ def load_pipeline(config):
 
     from . import layers
 
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
     pipe = infer.load_pipeline(config)
     layers.encode_text(pipe.text_encoder.text_model)
     layers.install(pipe.unet)

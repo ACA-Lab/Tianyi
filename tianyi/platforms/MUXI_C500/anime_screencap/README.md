@@ -27,8 +27,9 @@ bash tianyi/platforms/MUXI_C500/anime_screencap/run.sh \
 The [A100 settings](../../../models/anime_screencap/config.json) generate
 512 × 512 images with 50 DDIM steps and guidance 7.5. C500 keeps the
 weights and latents in FP16. The first 13 steps use FP32 accumulation in
-the input convolution, then round back to FP16. The shared table matches
-A100 rounding for the DDIM coefficients.
+the input convolution, then round back to FP16. The UNet uses fixed blocks
+for its projections and output convolution. The shared table matches A100
+rounding for the DDIM coefficients.
 
 ## Evaluation
 
