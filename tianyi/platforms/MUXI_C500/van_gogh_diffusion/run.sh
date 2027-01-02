@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu
+export MCDNN_USE_DETERMINISTIC_ALGO=1
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
 export PYTORCH_ENABLE_SAME_RAND_A100=1

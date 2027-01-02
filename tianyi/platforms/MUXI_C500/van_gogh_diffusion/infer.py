@@ -5,10 +5,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import torch
+from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion
 from torch.nn import functional as F
 from torch.nn.functional import scaled_dot_product_attention
 
 from tianyi.models.van_gogh_diffusion import infer
+from tianyi.platforms.MUXI_C500._sd15_projections import use_fixed_projections
+from tianyi.platforms.MUXI_C500.diffusion_noise import initial_noise
 
 
 def attention(
@@ -56,18 +59,58 @@ def group_norm(layer, eps, x):
     return torch.addcmul(bias, scale, values).half().reshape_as(x)
 
 
+def first_time_projection(layer, x):
+    # Round each 128-channel partial sum to FP16 before adding the bias.
+    pieces = [
+        F.linear(a.contiguous(), w.contiguous())
+        for a, w in zip(x.split(128, dim=-1), layer.weight.split(128, dim=1))
+    ]
+    return torch.stack(pieces).sum(dim=0, dtype=x.dtype) + layer.bias
+
+
+def spatial_projection(layer, x):
+    # Match A100 Conv2d's separate FP16 bias on the spatial convolutions.
+    return (
+        F.conv2d(
+            x,
+            layer.weight,
+            None,
+            layer.stride,
+            layer.padding,
+            layer.dilation,
+            layer.groups,
+        )
+        + layer.bias[None, :, None, None]
+    )
+
+
 def load_pipeline(config):
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     torch.set_num_threads(4)
     pipe = infer.load_pipeline(config)
+    use_fixed_projections(pipe.unet)
+    first = pipe.unet.time_embedding.linear_1
+    first.forward = partial(first_time_projection, first)
     for layer in pipe.unet.modules():
         if isinstance(layer, torch.nn.GroupNorm):
             eps = torch.tensor(layer.eps, dtype=torch.float16).item()
             layer.forward = partial(group_norm, layer, eps)
+        elif (
+            isinstance(layer, torch.nn.Conv2d)
+            and layer.kernel_size == (3, 3)
+            and layer.padding_mode == "zeros"
+            and layer.bias is not None
+        ):
+            layer.forward = partial(spatial_projection, layer)
     return pipe
 
 
 if __name__ == "__main__":
-    with patch.object(F, "scaled_dot_product_attention", attention):
+    with (
+        patch.object(F, "scaled_dot_product_attention", attention),
+        patch.object(pipeline_stable_diffusion, "randn_tensor", initial_noise),
+    ):
         infer.run_cli(
             load_pipeline, Path(infer.__file__).with_name("config.json"), __doc__
         )

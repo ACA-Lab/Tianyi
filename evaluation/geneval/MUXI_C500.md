@@ -5547,7 +5547,7 @@ The first 100 prompts use seeds 42–141. GenEval scores the images on CPU and a
 ### Van Gogh Diffusion on MetaX C500
 
 Follow the [Van Gogh Diffusion setup](../../tianyi/platforms/MUXI_C500/van_gogh_diffusion/README.md#inference)
-and keep `MUXI_RENDER_DEVICE` set. The launcher
+and keep `a100-trig.npz` in `outputs/` for the initial noise. The launcher
 generates one image for each of the first 100 prompts with seeds 42–141.
 The detector runs on the C500. GenEval reports the mean of the single-object
 and two-object accuracies.
