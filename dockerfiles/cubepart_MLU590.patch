@@ -7,6 +7,13 @@
 +        with torch.autocast(self.device.type, dtype=torch.bfloat16):
              _, z, _, result_dict = self.system.shape_model.encode(surface)
              if return_mesh:
+@@ -184,5 +184,5 @@
+         for arg, value in locals().items():
+             if arg != "self":  # Exclude `self`
+-                logging.info(f"{arg}:{value}")
++                logging.info("%s", arg)
+
+         self.check_inputs(shape_input)
 --- a/cube_part/utils/mesh.py
 +++ b/cube_part/utils/mesh.py
 @@ -180,34 +180,27 @@
